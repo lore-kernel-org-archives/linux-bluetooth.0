@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796068813;
-	b=0kvdL6oB1IE7B+ssfkmvL+BaLU/mUifoEbxuW/cHLcSpvM3qliGwwtiVLZJE8ldQ0mwL
-	 IpJZ0DJazmNl8pmXLH4bcp6tweZMLB/+venc5L1FIUxiOJorj9RpuBrR0/bbvEI09VtDH
-	 tW/BFRhvyjVRETU1YUfb1nEo3E2+2LO9uz7VTGF6Z0nxo3JtYtAeVnekSsPiwn95Z8IPb
-	 1K8uBipumwXDyqdJPKVKFqHXykYX91ky7YGUrfO30Ter9Jv+gaE35L7MgWXYh/K490ztP
-	 jiZGjKH6QzkuzV/1WEdu5saaNxlSLLltNbcWZPhNIrSOoyq9YjhjpeCukoVVHr9DDuw==
+	t=1796068815;
+	b=PUgBf6qASz4jiplPYhStcUd/htLyu5HSeiw5ZDPiWQdiH1Nl+V2HcwJcD8o8ccHUfULJ
+	 FQLQ3ZUDiEu1xuGosrt7879LPsISz5pc7BEWp6fHVUprVhp4BPIAGEHh2sPM5d+zk0znh
+	 DaoXb/CwTAVrCQY+1CE1OWI7AK5tLd5em9m4/I1wPdf8vWTpAtrvEfZ1BYrnte6kCNvtn
+	 xSRSVx2QE297yoiC9/mwLiUcFxWuOof/YLejPtgDVpR6s22f/WOHfSPtmRrqIyNnvXKqT
+	 31xNSO19eeN+0RRox4jKe/ZPnp041kT2SdegUMN05YfTZSTPYjixff4bujLvjyXabXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796068813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796068815;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=7hUmy4hRsqHvCmIcoFPZ5CQA55At2fsUVJDaCDKV7VQ=;
-	b=zPOGDzQSD4h/59X6vy45c2slRfKJQGy4FPUh/6FgRFztZAI79uTsKYsvFxZp2X49LaYY
-	 g5gEckkrzX5rnMMu59SL5tDYpP6utKqtWsQeeGA1yPsPWA3FL0mp0+B+a19lH+/3Mf+2r
-	 gMpaoFUvb2qz2tBHM9oJCbr/ZyOJMKpl/7Vdd9cLX1bVuz3I6nGHp6KtYokRDy+XjGbOz
-	 zlV6NKtPA0YVUd+U5Be7hZJUC/4XLUUvPkVBbfKj0joqV+8r7l9jQewixGLYymBKuI0Ag
-	 HIuPhGcYGPU2vMitQAY+TMOFqXmn5fOsPHY8tQK4A/VntCybbYiOFL8xARWFPhU8Ldw==
+	bh=7OwIOehwI8ukwR3mmlOkLLY3WWYgELLMBQRaGNs1E3o=;
+	b=GBpnZ1hoMo2fdDu0qyUgjlQR5VzTi3pZ1l1EEm9C4lEIOWFCfcboOJF05w4ey+vAxl9n
+	 1MrojZmll6z5+OuWZCIccFhYlllcw+roFsR2CuF0i35l9b9fYpsn9jIXj02GePYTUtNwn
+	 F/tSi57QjjZCkdEe35QwrZiNQFAWmfrNS0QKZg9AVTFz3KGYt/Ecwhp528fi9XKR9oURF
+	 K++V6YbUQVjchfhuN1iasSd+aMFanLRA0X49NWUaTHJgNffoiw5j53LK0TCslaAnxZMMJ
+	 R4D4yZh1uC+zp0XdtFyEgPMaTZzL/7lm0aN0TW/5aTvR1f3hJNTbNi1SHLrsL3yI48w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfC7ukfK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8waGaCK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE1F8606A6A6;
-	Mon, 30 Nov 2026 20:00:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60879606A32F
+	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 20:00:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfC7ukfK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7ACEB1F00A15;
-	Mon, 30 Nov 2026 20:00:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8waGaCK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 028D01F00A21;
+	Mon, 30 Nov 2026 20:00:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796068813;
-	bh=7hUmy4hRsqHvCmIcoFPZ5CQA55At2fsUVJDaCDKV7VQ=;
+	s=k20260515; t=1796068815;
+	bh=7OwIOehwI8ukwR3mmlOkLLY3WWYgELLMBQRaGNs1E3o=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=hfC7ukfKpGfA7XGV1EgT8SBqXAyvygwy3ESQOkLk9q8kTSEw6rgAgMnakuOYNZJxC
-	 V8FfgrH7EPNtKM0qygrcXDk66ZglMMD2Ly+Ajgs+Hl3CoovejI7IDxODBPR/rhpNSF
-	 Rk1i6moh29r1n9Q83LcALHtiKwxmqZbUQB/wYuSFUB71Y4dVaOMWaEeYDBZlp7jZGI
-	 C/QNeOXyHAX/Q7IBOc4k/3X7kQE2NN9N9V/1UfwdGTJaMWB3u5Vr9sZYQqECcd6wBP
-	 qIzuwVOlhHOIOyNsEgR9lYMje02/y48JzCqwNTJntNJFM9Ieehei4QjpYXS5myMb0F
-	 mAlFu9d0VGa8A==
+	b=N8waGaCKo8jP8rsRO8v5M0RITC+BkKuIGAreQXOiphQ3mQe+nLTBmmDT28wEo0PMB
+	 xAExtYLgiblEDeXP5W1ZQo7+0gpJEfyipldXYi9SqOin/bSH48ajLG5XeIwvT4YPEK
+	 ExatqijjkAVgIiTOmIBpYo/lDOr+Tf+I9nnj1WqT4W+p8GbkDSnRDwc1T9vzgMR2ke
+	 wV2c8ZYx+aXZPKqIveFmJyLsUIl++PB/5buDDw8iew0ax3KAckjSJ1sOyAh9MsPjm8
+	 HNnZu1pm7nlwwS4nLnViov4DNA3OEALdKxsgrixPab0wDIlyza8S2aGUzKSfd9Mq+c
+	 13bXQgn7/hEfw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 7181839E8A71;
-	Mon, 30 Nov 2026 20:00:13 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB8FD39E8A71;
+	Mon, 30 Nov 2026 20:00:14 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
@@ -54,37 +54,35 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v2] Bluetooth: btusb: Add QCA Rome support for Surface
- Laptop
- 3 AMD (0cf3:e303)
+Subject: Re: [PATCH] Bluetooth: L2CAP: Don't lower the MPS of a credit based
+ channel
 From: patchwork-bot+bluetooth@kernel.org
 Message-Id: 
- <179606881199.3991376.8523639166368215539.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 20:00:11 +0000
-References: <20261126194049.123171-1-daan@daanbouwman.nl>
-In-Reply-To: <20261126194049.123171-1-daan@daanbouwman.nl>
-To: Daan Bouwman <daan@daanbouwman.nl>
-Cc: linux-bluetooth@vger.kernel.org, marcel@holtmann.org,
- luiz.dentz@gmail.com, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+ <179606881349.3991376.15319663032893898937.git-patchwork-notify@kernel.org>
+Date: Mon, 30 Nov 2026 20:00:13 +0000
+References: <20261127121317.2377676-1-simon.mikuda@streamunlimited.com>
+In-Reply-To: <20261127121317.2377676-1-simon.mikuda@streamunlimited.com>
+To: Simon Mikuda <simon.mikuda@streamunlimited.com>
+Cc: linux-bluetooth@vger.kernel.org, marcel@holtmann.org, luiz.dentz@gmail.com
 
 Hello:
 
 This patch was applied to bluetooth/bluetooth-next.git (master)
 by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
 
-On Thu, 26 Nov 2026 20:40:49 +0100 you wrote:
-> The Microsoft Surface Laptop 3 (AMD edition) uses a Qualcomm Atheros
-> QCA6174 Bluetooth USB controller with USB ID 0cf3:e303. Without the
-> BTUSB_QCA_ROME quirk, btusb binds to it as a generic controller and
-> never loads the QCA rampatch and NVM firmware, leaving the controller in
-> unpatched ROM mode where BLE connections fail with "unexpected event for
-> opcode 0x2005" errors.
+On Fri, 27 Nov 2026 13:13:17 +0100 you wrote:
+> When the first K-frame of a segmented SDU is shorter than the MPS,
+> l2cap_ecred_data_rcv() lowers chan->mps to its size, to hand out
+> credits for smaller K-frames. The lowered MPS is then also the limit
+> for the K-frames that follow, so a peer that sends a short first
+> K-frame and a longer second one, both within the MPS we announced,
+> gets its channel disconnected:
 > 
 > [...]
 
 Here is the summary with links:
-  - [v2] Bluetooth: btusb: Add QCA Rome support for Surface Laptop 3 AMD (0cf3:e303)
-    https://git.kernel.org/bluetooth/bluetooth-next/c/592206277bd3
+  - Bluetooth: L2CAP: Don't lower the MPS of a credit based channel
+    https://git.kernel.org/bluetooth/bluetooth-next/c/a50bdbf6fcab
 
 You are awesome, thank you!
 -- 
