@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796071590;
-	b=HUto7nHXKDr84VSYukj+lyJKoiq53xhdzsTZohTW+T9clxAXtsoNEQd50Ws8+XIK5irY
-	 OOHeJUgN0MbuEtLFInU5lQXVIFIeI4s9du7ht5TzP3HVs+eCTBCBHfwvqehBn2RMkUm4l
-	 PZxiqv35huLn3Y0RhmDaLllxh/rWkk3wzAKdUSdSXEoibTrRELGugg5Hd/7fQQV8GYT5m
-	 81ivZlkhPM+YpXu6UtoSKTRRtBHxV1GdFyZupZMSPH2MtSpmG4iOo6TjjfKmmi8ILaFFp
-	 jjd22nOVl9EPXJBSfTtMi2DULnssZb8xcddGPoa49xmxk1zZ8ps+9BZIQzruGQBfBWQ==
+	t=1796071592;
+	b=r3Hf9xSf7h4i/zxAJ8Gsx/3cFfGVbVnslC3FOKzn210uH88Kv+9iHkvYOQewSTmA5gDw
+	 atObOSX6MYf4QCC9jbD8uHdLJKlY1Jx2LYkxuaxV4/DFGjxtsONC3/q5XJSSiQS+iyxfk
+	 B4stkinJ/xkKFahBvWeRE5FCSxWN9YQRprZRY31ZRYGLxs0hLVty2TZvnj4nKbl5n5obB
+	 MF35LG3dgEpBvcpsVShu7TPiZd4ddlw39FpKAnwRDjz4hp4653HyprSGuA10hclQ/ClIg
+	 KLeJ9RIeOjhZoHCoSo7R8GwCuCaQWFfp0FsQtBr4mSRYna0x32b3aRZJ4Qr8R86McOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796071590;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796071592;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=GF2+2vd1yAvrNb4NaM8fhUSqbSKFKFgMiVeOo76sxtw=;
-	b=Db1tArGXgSXr37MNEnWJTFeCLXb5Aea2CXTIb8SdnCWhiHBTZ9CYubVrW5pSVAHNZSAT
-	 +IYhqGME3wq2+W6G7pTz0jEmex1gLVa+qcnjmTEbyiopGQxJvZQGZzvY8Y3EORWs4uqhc
-	 Fi+Y53WrkS9NRBSd/RR5fpE4p2+4ibkyRHDsMhVAPE7sshJ9q9c2AkbmqfPInmbXqtoBD
-	 0GFXAEOgCXvNHdMubkbrcwLqMAPpQT3JGMcsOo7lmv8XXnrYgMz5Esogl1jk6WPG2qoBc
-	 /lj4B/y2/WCReF4vjvhpCl1CQOPDbUUop4gN2JeEq8KybZ2jHbaDjbsvc916dhBgClQ==
+	bh=N0hS0c6RgQvanHBvCp2BU8ER+WsClfvc2c5nsQoCXL0=;
+	b=W1S8J8CxiWUoY5jIEG0TvwcdVxKcIQz3PiS0oh+Yo5uVfhAgV6W4gVLWMFCZJMSpOXGv
+	 iUogEu5925S618NTTiOP7BmeRJCwKJGRihbmHapp5fxWKbS+m2iQTXMhHf6SUsbCNZVkE
+	 +94r5WC87jG3q1NYOy+v3D9fjnxp55AthtE5omNcQK1+lJxpgiUHYgSLiszxYFnW5fJpS
+	 iod/dfEJGWwnC8OhPJ684alaGlfIWfzAs3GIxF0gTcQ9rR9mp6Wan2gtnb2jvYx/y4oWj
+	 /XI7rklNqoiAiSYUQTHhtC94Nhp2N7ySCMheTQu9wEgZd4WwptmL1lstQiX1+1JrW8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=googlemail.com;
 	spf=pass smtp.mailfrom=googlemail.com;
-	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=HThPMjMF;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=T1crol9r;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE30A606A325
-	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 20:46:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE30A606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5289606A31A
+	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 20:46:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5289606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=HThPMjMF
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so6998705f8f.2
-        for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 12:46:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=T1crol9r
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a3e706b5dfso6991472f8f.2
+        for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 12:46:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=googlemail.com; s=20260707; t=1796071588; x=1796676388; darn=vger.kernel.org;
+        d=googlemail.com; s=20260707; t=1796071590; x=1796676390; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GF2+2vd1yAvrNb4NaM8fhUSqbSKFKFgMiVeOo76sxtw=;
-        b=HThPMjMFSBeIW2n/rFK43T4oYC38as7TK+12PeUHBq22+LCzJyOQ68qNcwGwN+8m5Z
-         6t4HFMvz2a3i7aUuCHSBD7ZZXNwF2EayP8DhzeL9MF1TrXh2VvwfHUQuS2GW0TMFHDrz
-         ilaUWQs7tRoM/yQTj0k+FV68e9018k++alZgH1qjJhhG1cOWZx9TrCvnaYtOEj++dR21
-         Pkjxh4P88HNEPvDy6yleBSVZVMt5Gv1XHcmNcT3Wn+3NNiVR2cGcYAQK8WbdSFot1KuV
-         cOVeo2t/WP55hvtPTRXc7Ff9mmWjZPnWxzGZcmK93rzEmdrnpGRIPe8l2GJBeLQeNNez
-         /i0Q==
+        bh=N0hS0c6RgQvanHBvCp2BU8ER+WsClfvc2c5nsQoCXL0=;
+        b=T1crol9rz+3xjfOr4u+GdVJIJh1REd984/U+UEHLfyie2GZg02neSGuz8YCeF2vW0q
+         3m5yS/NPtSACzD1ZY+oS6YA2twg+PAPAu4iOQTTvWQopGPGm8K3W8p0yRUWQp9n8/Muw
+         BvS8IfBGzOA3QKqkV4TRcQPTwJqVZzV3ZI2MwZ/Mwzt/Y+9W59Wot15Bxyhb/uOaL5J9
+         ZcBoSHVuVOqg/D8VR6IIyVBNtjOtZ/z3Cuzp9gxcB9MS6FTs2YzucY+Q4DCIuLQe/ynO
+         9dHTBcCcq41IYJHSeDiYuEalpFUhhSUtO6BIpv9ubRdWV13xevunw+zvOWJaX6WZM8D6
+         t5Ww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796071588; x=1796676388;
+        d=1e100.net; s=20260707; t=1796071590; x=1796676390;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GF2+2vd1yAvrNb4NaM8fhUSqbSKFKFgMiVeOo76sxtw=;
-        b=e/73BypIPopZW/zwX3w1SFqXazF7c/2jnNRdjiQuoMDSQ3PqeD+gNweXCipx1YUZGZ
-         oQiOkPaoCYiirRerok5396NvFJPMYRJ9PaaouPF942U7HI2vwWWgmgFn2H0tDAJcVvKv
-         vrSShay8F5X/CUBgNE+eUkXON2Jv3XmRkMqBhuDu6mYLdU5deiPLqIck6mbz5CtbizmR
-         +CETCiIH6bPMJQ+bvf8PVAQmVMmP99jDcCyVR39GLgR09ZqAw9eqC9H2A23ikI/59/YD
-         kwSbUnugZRBm0kfekAW1OwuWwQ1kenOOVCuF6APlHaO0LJA58Nen73m6bMXIKpcsHZIZ
-         GBdw==
-X-Gm-Message-State: APuU4Z/84kHvNXaaWgA20OlLV6VWRetE2XMh9S82uVM3w15mYaHY/RQK
-	sbtHs45eZTSguwM9qzHO9jGf+a+RiXQ1QDDzLIRxTMnjkkW6dHO1U2vCFm71GCTY1iY=
-X-Gm-Gg: AZFdTZcdE/WUltAVz3kHZ1pQ9LWbYnOb7csoCnd8OLcsYwKnPUw+/p25qwBFqiMgNng
-	Q5LOz0XuaLvUyPiLNL56NLeIFmd84V9Aa5NWCBpdFYjwF4ZCuFR8OK83WgX55zfdlE9Wf5kfbRD
-	g2bQwZNg1lgdcSRb00G6rP8gIa8OLw0M6Kn9SAnZ3BiXrSr22myngCLOUGWpSvqGznR94R9vJj3
-	h8CmZcf+AtB71OwBcevZO3+kLkb6dotwfTHx7+m4pXW+9Vhg2ViATNYZw2QqbafN8nF44t0jAVW
-	AsvzR9sTtrrnYTmwY5w5PCgXw/2Y+ozLwBJVEywNqh4SQTUdeJKyZ6hMifb4ZTopmjZkihqLXyN
-	J+xdcMDqCCdS7hp24I0dTymvTSe4d5+xLzYlxApeAPcNKByaaHkS5Pmmozb3bPcEuPb3B26TfGz
-	KTspNUoLdh7sD6qlwYvCSsvh/LPjZ52J0Bj0EZj0ewah/HKvInpnP7oOkgxIQ8MXqyrTT7A5KRr
-	LT7byVfqa/RXx623CK62Yf6GsBxvN6OH+GB1zgb0jjvelJlgRexYgeE/MD0oy//wO6sqf4wLttG
-	wF4LbTjDcsZTj8dCLd8rXhD4IftoBgC3ohGb1Jbfo4hiBGfgi8zLJE+DlYvy0g8rWhseExT4Ecp
-	bkcY=
-X-Received: by 2002:a05:6000:3113:b0:4c0:a100:dc7f with SMTP id ffacd0b85a97d-4c0a100dca2mr24130342f8f.43.1796071587890;
-        Mon, 30 Nov 2026 12:46:27 -0800 (PST)
+        bh=N0hS0c6RgQvanHBvCp2BU8ER+WsClfvc2c5nsQoCXL0=;
+        b=lDKdUq0qkAYK2aITUMdD4OYqsloFqSMOLXVuoIy9b5r89hNQ/mYUVO92ttwWCLJqKL
+         zTm95OGTOubZkjyj+Wni8sGstXjVJ2EhmYuAkgaaMxIhLkUou/YgzQ3mBmOqQceytGBm
+         YBlorn8OHPNFgMmfFZYrFgGp7qZKAZzVLlXVLi+053GXHCZkCqsia3xGFZvtTkMHFNeE
+         luHSWPbfuuANhiUggW3vbJXbGB87Zs9X69o+6gQcBiKSFswHVA5PuE7egjYncO2itivx
+         j80EaLOBiz82Uo/5ldTjRQcjOUyvF9hMG1m4OY1Xiev+MvrVFq0lXCKXw1EbhE+jeoWF
+         KUqA==
+X-Gm-Message-State: APuU4Z/sM1bWkRz18w4a4KbhhcLl4X/2JtPlBcLsi+2Toqg46LMBQkn2
+	x8/8hQXe/3eZEnch6HxA+EqItxpOpLD80IBDjJUis6IhtPilsu7SL74plOG+8wbk3Iw=
+X-Gm-Gg: AZFdTZdUyMydSMvKfTr3ggrHkU1ikejpEnasmiiq/BdaHJRBo2BwGi77Qskiar1OVIz
+	crY1AJHxdm5l8mEbJ2KnVEp8h5NtXM2iAY/1fHbkVx+y3yer3xFdWfv5JudzF8EuxfeJ7GEZo2H
+	byXRgywGmNlvL77vZGx2eNWbvnK+MY3PwQMJ641ewbZf14cYLZ24Cbb19OCjsRf4FB3srWe2X/z
+	e49WuGpWUV5BJy/TK4boswPeHb15aEQQe7V1PNihop385luBfxQAVVOA7CXuvRH+YwshxCM0FSg
+	+bkUlUiaM9VSh7D6KFu6qOKTVPRQFA9G6j2CPVTLzN88/m8z+X60VU4a4QW0L2eYlqMZZMScRWl
+	JgDiJztFCtZ7MyHv4A8zCxXwOFVtBY0oWEFf0XzzX8X8Qn2qISQ9t4AhJAMXTGqOv23spWQmqMe
+	Fb6HzyuDv5XQHNWaCJnhMSBcuIVYOPmzhATKT/9GCtIbeOmw6Ge6BG6mn7lsk7Tb34dZZSl6a1B
+	NdjNVJBTBnLTdP73/5JPAqKQA2sOGXCOpBp1PiaIejP1xtjeWgLn3yV/WGKfMV1YqYWR+VHkqeu
+	6OcHwX9wwVz9HlpMRj2OiCt/jwnEaj0t0+vdb6Exk1+VYO1m8kvEi89dcQ==
+X-Received: by 2002:a05:6000:4b0f:b0:48e:d7c:4bc8 with SMTP id ffacd0b85a97d-4abad6a1782mr63333098f8f.7.1796071589917;
+        Mon, 30 Nov 2026 12:46:29 -0800 (PST)
 Received: from sp8 (213-146-237-228.ptr.skytron.de. [213.146.237.228])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a680483sm67435844f8f.28.2026.11.30.12.46.26
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a680483sm67435844f8f.28.2026.11.30.12.46.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 12:46:27 -0800 (PST)
+        Mon, 30 Nov 2026 12:46:29 -0800 (PST)
 From: Sebastian <seb.witt@googlemail.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: Sebastian <seb.witt@googlemail.com>,
 	"Claude Opus 5.5" <noreply@anthropic.com>
-Subject: [PATCH v2 2/4] main.conf: Add LongReportMap option to [Input]
-Date: Mon, 30 Nov 2026 21:45:54 +0100
-Message-ID: <20261130204556.357834-3-seb.witt@googlemail.com>
+Subject: [PATCH v2 3/4] shared/hog: Add bt_hog_set_long_report_map
+Date: Mon, 30 Nov 2026 21:45:55 +0100
+Message-ID: <20261130204556.357834-4-seb.witt@googlemail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130204556.357834-1-seb.witt@googlemail.com>
 References: <CABBYNZ+GNO-eVNC5B_4SqCdHOE+OHmXUaW0NwStd_BsbUzx35A@mail.gmail.com>
@@ -100,119 +99,139 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add an option to accept HID over GATT Report Maps longer than the 512
-octets an attribute value may have, as exposed by some non-compliant
-devices. It defaults to true, as other operating systems accept them,
-or to false when Testing is enabled so the limit is enforced for
-qualification.
+Add bt_hog_set_long_report_map to accept a Report Map longer than 512
+octets, up to the 4096 octets of HID descriptor UHID_CREATE2 accepts,
+by reading it with bt_gatt_client_read_long_value_max_len. It is
+disabled by default, so the Report Map is read as before.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
- src/btd.h     |  5 +++++
- src/main.c    | 20 ++++++++++++++++++++
- src/main.conf |  7 +++++++
- 3 files changed, 32 insertions(+)
+ src/shared/hog.c | 43 +++++++++++++++++++++++++++++++++++++++----
+ src/shared/hog.h |  5 +++++
+ 2 files changed, 44 insertions(+), 4 deletions(-)
 
-diff --git a/src/btd.h b/src/btd.h
-index 9bf310271..378c567c3 100644
---- a/src/btd.h
-+++ b/src/btd.h
-@@ -126,6 +126,10 @@ struct btd_avrcp_opts {
- 	bool		volume_category;
- };
+diff --git a/src/shared/hog.c b/src/shared/hog.c
+index e62423fa4..1ef886e42 100644
+--- a/src/shared/hog.c
++++ b/src/shared/hog.c
+@@ -56,6 +56,13 @@
+ #define HOG_PROTO_MODE_BOOT    0
+ #define HOG_PROTO_MODE_REPORT  1
  
-+struct btd_input_opts {
-+	bool		long_report_map;
-+};
++/* Some peripherals expose a Report Map longer than the 512 octets an
++ * attribute value may have (Core v5.4, Vol 3, Part F, Section 3.2.9).
++ * When enabled, accept up to the size of HID descriptor UHID_CREATE2 can
++ * take.
++ */
++#define HOG_REPORT_MAP_LONG_MAX_LEN	4096
 +
- struct btd_advmon_opts {
- 	uint8_t		rssi_sampling_period;
- };
-@@ -172,6 +176,7 @@ struct btd_opts {
+ #define HOG_INFO_FLAG_SCI_SUPPORTED	0x04
+ #define HOG_INFO_FLAG_SCI_LOW_POWER	0x08
  
- 	struct btd_avdtp_opts avdtp;
- 	struct btd_avrcp_opts avrcp;
-+	struct btd_input_opts input;
+@@ -88,6 +95,7 @@ struct bt_hog {
+ 	uint16_t		report_map_handle;
+ 	uint8_t			*report_map;
+ 	uint16_t		report_map_len;
++	uint16_t		report_map_max_len;
+ 	uint16_t		sci_mode_handle;
+ 	uint8_t			sci_mode_props;
+ 	unsigned int		sci_mode_id;
+@@ -151,7 +159,8 @@ static void db_value_cb(struct gatt_db_attribute *attr, int err,
+  * The requests are cancelled by cancelling all the requests of the client,
+  * which is a clone owned by hog, once detached.
+  */
+-static void read_char(struct bt_hog *hog, uint16_t handle, bool cache,
++static void read_char_max_len(struct bt_hog *hog, uint16_t handle,
++				bool cache, uint16_t max_len,
+ 				bt_gatt_client_read_callback_t func, void *data)
+ {
+ 	if (cache) {
+@@ -169,11 +178,18 @@ static void read_char(struct bt_hog *hog, uint16_t handle, bool cache,
+ 		}
+ 	}
  
- 	uint8_t		key_size;
- 
-diff --git a/src/main.c b/src/main.c
-index 3a051c5a4..888fe42f6 100644
---- a/src/main.c
-+++ b/src/main.c
-@@ -185,6 +185,11 @@ static const char *avrcp_options[] = {
- 	NULL
- };
- 
-+static const char *input_options[] = {
-+	"LongReportMap",
-+	NULL
-+};
-+
- static const char *advmon_options[] = {
- 	"RSSISamplingPeriod",
- 	NULL
-@@ -210,6 +215,7 @@ static const struct group_table {
- 	{ "CSIS",	csip_options },
- 	{ "AVDTP",	avdtp_options },
- 	{ "AVRCP",	avrcp_options },
-+	{ "Input",	input_options },
- 	{ "ChannelSounding",	bcs_options },
- 	{ "AdvMon",	advmon_options },
- 	{ "HDT",	hdt_options },
-@@ -1400,6 +1406,17 @@ static void parse_avrcp(GKeyFile *config)
- 		&btd_opts.avrcp.volume_category);
+-	if (!bt_gatt_client_read_value(hog->client, handle, func, data,
+-								NULL))
++	if (!bt_gatt_client_read_long_value_max_len(hog->client, handle, 0,
++						max_len, func, data, NULL))
+ 		DBG(hog, "Could not read handle 0x%04x", handle);
  }
  
-+static void parse_input(GKeyFile *config)
++static void read_char(struct bt_hog *hog, uint16_t handle, bool cache,
++				bt_gatt_client_read_callback_t func, void *data)
 +{
-+	/* Cap the Report Map to 512 octets by default when testing, e.g.
-+	 * for qualification.
-+	 */
-+	btd_opts.input.long_report_map = !btd_opts.testing;
-+
-+	parse_config_bool(config, "Input", "LongReportMap",
-+				&btd_opts.input.long_report_map);
++	read_char_max_len(hog, handle, cache, BT_ATT_MAX_VALUE_LEN, func,
++									data);
 +}
 +
- static void parse_advmon(GKeyFile *config)
+ /* Cache a static value in the gatt_db, see read_char */
+ static void cache_value(struct bt_hog *hog, uint16_t handle,
+ 				const uint8_t *value, uint16_t length)
+@@ -1103,7 +1119,9 @@ static void foreach_hog_chrc(struct gatt_db_attribute *attr, void *user_data)
+ 		 * handled by reading it with Read Blob, unless cached.
+ 		 */
+ 		hog->report_map_handle = value_handle;
+-		read_char(hog, value_handle, true, report_map_read_cb, hog);
++		read_char_max_len(hog, value_handle, true,
++					hog->report_map_max_len,
++					report_map_read_cb, hog);
+ 
+ 		gatt_db_service_foreach_desc(attr, foreach_hog_external, hog);
+ 		return;
+@@ -1194,6 +1212,7 @@ static struct bt_hog *hog_new(int fd, const char *name, uint16_t vendor,
+ 	hog->version = version;
+ 	hog->type = type;
+ 	hog->attr = attr;
++	hog->report_map_max_len = BT_ATT_MAX_VALUE_LEN;
+ 
+ 	return hog;
+ }
+@@ -1220,6 +1239,7 @@ static void foreach_hog_service(struct gatt_db_attribute *attr, void *user_data)
+ 	instance->debug_data = hog->debug_data;
+ 	instance->sci_mode_func = hog->sci_mode_func;
+ 	instance->sci_mode_data = hog->sci_mode_data;
++	instance->report_map_max_len = hog->report_map_max_len;
+ 
+ 	queue_push_tail(hog->instances, bt_hog_ref(instance));
+ }
+@@ -1335,6 +1355,21 @@ void bt_hog_set_ids(struct bt_hog *hog, uint16_t vendor, uint16_t product,
+ 		bt_hog_set_ids(entry->data, vendor, product, version);
+ }
+ 
++void bt_hog_set_long_report_map(struct bt_hog *hog, bool enable)
++{
++	const struct queue_entry *entry;
++
++	if (!hog)
++		return;
++
++	hog->report_map_max_len = enable ? HOG_REPORT_MAP_LONG_MAX_LEN :
++							BT_ATT_MAX_VALUE_LEN;
++
++	for (entry = queue_get_entries(hog->instances); entry;
++							entry = entry->next)
++		bt_hog_set_long_report_map(entry->data, enable);
++}
++
+ static void discovery_idle(void *user_data)
  {
- 	parse_config_u8(config, "AdvMon", "RSSISamplingPeriod",
-@@ -1457,6 +1474,7 @@ static void parse_config(GKeyFile *config)
- 	parse_csis(config);
- 	parse_avdtp(config);
- 	parse_avrcp(config);
-+	parse_input(config);
- 	parse_le_cs_config(config);
- 	parse_advmon(config);
- 	parse_hdt(config);
-@@ -1514,6 +1532,8 @@ static void init_defaults(void)
- 	btd_opts.avrcp.volume_without_target = false;
- 	btd_opts.avrcp.volume_category = true;
+ 	struct bt_hog *hog = user_data;
+diff --git a/src/shared/hog.h b/src/shared/hog.h
+index 910a2261b..a4aa8a5d6 100644
+--- a/src/shared/hog.h
++++ b/src/shared/hog.h
+@@ -46,6 +46,11 @@ bool bt_hog_set_debug(struct bt_hog *hog, bt_hog_debug_func_t func,
+ void bt_hog_set_ids(struct bt_hog *hog, uint16_t vendor, uint16_t product,
+ 							uint16_t version);
  
-+	btd_opts.input.long_report_map = true;
++/* Accept a Report Map longer than the 512 octets an attribute value may
++ * have, as exposed by some non-compliant devices. Disabled by default.
++ */
++void bt_hog_set_long_report_map(struct bt_hog *hog, bool enable);
 +
- 	btd_opts.advmon.rssi_sampling_period = 0xFF;
- 	btd_opts.csis.encrypt = true;
+ bool bt_hog_attach(struct bt_hog *hog, struct bt_gatt_client *client);
+ void bt_hog_detach(struct bt_hog *hog, bool force);
  
-diff --git a/src/main.conf b/src/main.conf
-index c9906148d..451a5281f 100644
---- a/src/main.conf
-+++ b/src/main.conf
-@@ -419,6 +419,13 @@
- # notifications.
- #VolumeCategory = true
- 
-+[Input]
-+# Accept HID over GATT Report Maps longer than the 512 octets an attribute
-+# value may have, as exposed by some non-compliant devices, which other
-+# operating systems accept as well.
-+# Defaults to true, or false when Testing is enabled.
-+#LongReportMap = true
-+
- [Policy]
- #
- # The ReconnectUUIDs defines the set of remote services that should try
 -- 
 2.56.1
 
