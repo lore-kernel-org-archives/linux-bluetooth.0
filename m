@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796059918;
-	b=S6XItkavLjtXMTx/2YeOyqKK2yPluluPlhwLz7F0UKsLM3JWKwp9RLiYm96a0bGovG6b
-	 IMehW19s2PAgggVfrlCxjOindsIA4Mbfisx2tmLOrHNbzx40KvFtL6VNopcuZMX+uzEXG
-	 WxkSBCSPXrZl+FqUn4u9NT3lT5Wtl3caJDHlFS8o2tvO1yTCorI1qVea1OYMDNJkA5en3
-	 JiKYChP8oQl/jifFgsny5Zn/nUBhBCXnOjfEvs31bZCu1YoqLBvasC2Xsn0fcb3bWZihK
-	 lKiuwNR6/MHlm+MaFkSCpuh9Onr+QOYFDA8YuodWaq+ovVKLNsOmt48m7G66DAM67Sw==
+	t=1796060007;
+	b=jWajY+akB4NCeS4PgfSYJbhqY7vC0agTybhKHc9YEXSZ1CbxPYYHWgmTikRpXZsYhV4q
+	 eXpj4UkgEKqffhS0Vn+k3iBCKO/Bgq1MB487O5I8MBTPutLHUkzUqwWg9dSnl5PREK05i
+	 65yDNiktVi48FpIxbP8yOdg6O+ff4HTVQETBVw2b+zUdI1kyt4b1M/pe4yTPYeW8c46PP
+	 O7o3qrpaJ1cQoHtKFSSzqm2KOoOaw6iiP4rK/vjfYmVmBc8Yx4750Lw/68VYsidiI5o7L
+	 76l1xmm5ZhzQeiHt6HM1aadu+9n/YMu5NtdsgCwEBEka7wcemkXEbR11m8zwvfgIzdg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059918;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060007;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=i67pxYqfO8edDQud2hAvZLKTau4hg816n3gjIkxPYsk=;
-	b=k7ci0WtQfxO3NvvtQbIwcT/X67875nvX8OcRWEm69v//CljcPWjP3wOco9QKhOj4hskI
-	 r/Xq6cOfBWrK9A+8OlGSDwGLhZR/j6DKNd9B42/qqRa7Ok/t+duenb4pF0ghKLLL2J70I
-	 X9d0DkhQma16nvUbtGtWSW3+AdSVFS7sG7cJp6t0HAlf9iY/5psQ9nSJyWx2mRUH4J1et
-	 PNdWSsT2AkC3FnswH8klMk9ldhYqre90mHbvSSYmGaaERl4/OovMun6yMnqYbfGsLVo/f
-	 QVBoRQr/u20RZ87qfrXFW0hN31ohVgAIfqFl/8Iecvnc+GGq7g1dnAktWQLAyjfFilw==
+	bh=B3YCWfxGlcvAX4d5ZXt+I9cwlm88eeuEMMajLfz76o8=;
+	b=ieSnZSMr66UuTfsnslismRl8GzaPQjY9qGGo/geFoBWw40QRLxqm/si7titHx9RJAdFL
+	 GICEOqJAFxDVuAv3VqXW2OPJTjaEURi2eHTPx6KEBYGIAMPNjLSeJ0mFwAnhUsQLUchcw
+	 feE9fYzJIY2eNhrWZMgl6z129LQvU8s89B02ZNobCd9pOlZysgKJsdI6EKGS+edykMtPR
+	 Sr7G+pVqCXN+r92TWfScX/XkgU7q7XPJRuflE0oUDyfOFzkkd1FCKtVZ8IjLAumkOFIP/
+	 LaPGZPe9SmzS2ANWK0kSxHNSMjQH5UMKb2PhB6AJxbyxkZwQ8P3mDVKR/E8dr2DzbhQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WH3i10Rz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
-Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d+UWBbqO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
+Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C281E606A31C
-	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 17:31:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C281E606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83DB7606A320
+	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 17:33:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83DB7606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WH3i10Rz
-Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-67db3a48dc6so12932755d50.3
-        for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 09:31:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796059917; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d+UWBbqO
+Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-67be4f2f4d4so12580055d50.2
+        for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 09:33:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796060006; cv=none;
         d=google.com; s=arc-20260327;
-        b=AudwQFiD/tG+AIKpoIkuWHxSwavBUQwrWFGd16UVEvXbPfAk9h8ywxVeNXbssL5ufb
-         AfeUERuMYsVg0y+kWSzRL93/z0nSF/u97AICC84dLtPpoVA/bawX+J5L6KBIqejk8i/M
-         1rkBQB26KVZoR5qmqhFU/YhL8u70OCoBM/Z4auoZZvHvmA4DB5oe4FnWjnxrdqcREJ/v
-         0+47MaARga52M/vjG6UeyFC/RzqtkctBTsLpjG9uD4gt6OwOqvbXPj00YCvK2XHUmJ4l
-         XQ0hBCBA+AW7krie7GvXRiyHJD5SH+o0Sh3sWZYFTD2o84aJ/F5QrkrQjLlLXiqfDnYS
-         G2ew==
+        b=R0JF+AxjiOYTh6yKl3N5lZiKeKMPXODBG4yHnwq2x888fUihRUqW5zl1wx1FUSud5S
+         3YfANjP5s65J878PfryKPYWaqDJNOfjQBBMkqYCV/iTTdkU6BgaNLaP7i/jHbsetaSZY
+         LRRH5KzinMQaMZ9zwwqwty10MYzNAKxUJid/Xbet2f0ZiYoTb5Gt5SfV9Gg1EST5MWlU
+         KaJxHGiw9e7aN+1nzynh8Jq8TfgF0PZ/eWMnpiJ7Keu0x5x6zyfRGwNWUftHFkxIsKtq
+         +BqJMQNvb8SXyjiygXTEGPJ7m67yXcFmKnlX7u0kyIFIXpbLtEhATo87fNsbNs+Hxgq2
+         5YfA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=i67pxYqfO8edDQud2hAvZLKTau4hg816n3gjIkxPYsk=;
-        fh=+j0hPdqItX2LMFCIxO596QP7Rx7Ueq0RSnkk97GbpwA=;
-        b=O3+KGrOBNN+OycYxp+nyhrYZCKo2ia8xAL4nenDxOD4RJVc6gdBSP7cRCVtUY38Oq6
-         TdAiPnr2x25IjRLcefmriM1TUah42q+0yroiHAz22lkqgx9t2GF8uCRUI3emu8hzlpXz
-         Z1AhJ3XJzcnnOBSJyLOifQLWK7s++3u9zt8O057+FY/Loxyfch37xL6obSjN35olRVs1
-         dL2plbLWVLdyctiPrIWKHK3lhKnE30at5mKb/D3Hg7tTDZ5tiuvhyj4A1tAdamrRoXl/
-         Q55amWKrXJ6RCYKlE99RiswVqrRtAomZkYXMmEZCdlTVooIWHwJyFxe6J2Fn9XrmAe1O
-         Lhyw==;
+        bh=B3YCWfxGlcvAX4d5ZXt+I9cwlm88eeuEMMajLfz76o8=;
+        fh=IpmK3icinsl3xfLB2C87m0f3SpkPy1MBD0DyJ4vzDOE=;
+        b=GxC1E6MzCvc0yomLMN0EWP8tXejWGxWjpVfqvW8OQLqwDHNDs/SJPPTn10ONEq0kQP
+         ndOSHu9/++vMJjETqbDOGAda+c12Y/UgQ2r/E2ffXzQisJcgW94gakEgMPhx2H/L+CF0
+         GV+5zQH/W0vRPaI3Gi3p4RyxD9Fg448hrTUv2oqVwpd57ib6Q3bl76JywuvRWijjmYwY
+         NrLBo/abyO6oFAU8f3bcr/rp7JarpI6ouekRxC37S0qHYRG12hfCLYjjLWG9zAwA7rd7
+         QPRmPBtJTCPuZofYxUhHQvkPFUg5CcUSFQePf3cujjO0TbuaxtHrbxgqfSky+GlDy2Ln
+         hh/Q==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796059917; x=1796664717; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796060006; x=1796664806; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=i67pxYqfO8edDQud2hAvZLKTau4hg816n3gjIkxPYsk=;
-        b=WH3i10Rzpif/z9Pkj0pBAB3+ryFaiS9xTamrosNj2Fzq2/78LH+SFfpzaufysTDCks
-         bjiecIrF868g0FFqPesP955jFj21hJLHwFXwdPLtpnO9Lzk0RItnRjPdWVig/lWmc3dD
-         4LQ3zF/EoQKBGR4ygTWBq0ETlabQhOE4CMB+kTyI8Czo0lkWyY1kFmIjCAhhCJWj4qRf
-         5MNbJ+1Sv7DTTVIJ71zua5NTovshaC1RcU8t/mFx+eguLYzyZ2nPkQtQLgFkx5xVNFaL
-         tbFtnAV2Wd6yHOiJ5AAwQnaDBbPgYWaLbpqaG+dyVhhMpDXHkhEz9W+pHi3J2NtXdIIA
-         bAdQ==
+        bh=B3YCWfxGlcvAX4d5ZXt+I9cwlm88eeuEMMajLfz76o8=;
+        b=d+UWBbqOswHKCehzjFamcwgD8EKSqb67UCmLM0gSDRe831vX4jz6yoUszyfTYH2IpS
+         rq2U1VxuuWnlUYBvEGw29Rq3C1dM9tfJnwX8cpRC0iKX+TSjJUpzoPtsV8Pcf0DuAQlU
+         s7FiXdMn3VJ2HAXlVbXSO56tGFFcSh+I1BVJSoc8RzXAyz1T5qs13ipAB8D27ozzR5gV
+         1GgZkMXb8a4fkPLLb2tAtxgdmer7APiAQcWOR43yp8CFLYhL95UdiWLnCp6RCzkKf20h
+         ti88UuEXdVcwSCfuOAsEFOnAM9tXXdt0pRnoTySJP+03DiDjSv51QpIjvvAVIqr23X0E
+         OQnw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796059917; x=1796664717;
+        d=1e100.net; s=20260707; t=1796060006; x=1796664806;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=i67pxYqfO8edDQud2hAvZLKTau4hg816n3gjIkxPYsk=;
-        b=G+K99T1I7qdsEXzqb8ktiQwcAoMTwHmiT48gDzrTxtSJPBgnxYBGnhh/9VLg1kndmf
-         HN5RrJQbB7FrdYGqsnIIZzj5r8fuV2HiAI4E3AozH6NxGZbvTJ28TjLcLqC9NbOIIo04
-         ROTpkXZsRIoD7lF68YPfo/wMe/QuXOzaCc+pCdaSdDb0vjFhc4cdVuVOSl6Sdain9mF/
-         ELxp6AG+zEqIiH7HrXdoO63KAF5vjJkvgKK9GKWifkePNUr0OCkWe0VYSf0ERjjdE2Ba
-         NarQn7tTZqsLpIGZvZx+TEx9MWJ7wftcFzEoC9q+kjj1TzeOzU3yVSZIkKEFdIe2bep+
-         rM+w==
-X-Gm-Message-State: APuU4Z+BNggwggm3wPRiqqLxKUmPuspGZTm0iEwLix9v/EAvv7VWFPbs
-	+Rmq37Q8KhmfYGYV4ppKlB9TvmU5GxOcoqPchNX3TS7KOxBVhuhoa9QC7MpBFqRaEYG7wSxhwk+
-	YSSFsrEgl9BjZlcCXxWkRRhWzJcYo4CmS7bhENR4=
-X-Gm-Gg: AZFdTZcfvaguhGjcUsTOidpK+aeRxjQ8DKdU2X3xd5wSoyj4ewL8TYaLXwxmIJY2w3p
-	o3VwNXEGXn4YRCw4YW1vhvJu6PnWYScFDZNiuov+aXdfTzqdxTz9RYLE4mAJrUNRVFnVxUYoXdG
-	xBiYgm7yevnc8xYs3YDC5B99kdXId3M0p9UsRrEMw7IJaPPDKHeqW7J3wtd7EHzr6ahOwZ4rzFC
-	IkO7aHHZKAJB57T/4G6bkDqhNSQYSJn2znvpNJfi6UG4VxgnBJ7wtcwFqi0HWzatP1/dppn2Fut
-	qA6EOHHUbc/iX3McXf9sCzKQRYJPeH4JDA4JohXcGqZ66eXQbN/3UJeahWiAeztYOs30hiI2nsp
-	DBSwrzoeuSjEe9FGsIk7VsK2ptIIEteN7wcLpkDjHWS4vjt6hUqzyVVAeKP8mwn2gQBD5TMQM5K
-	MONwFezqf6XWtWzQOoYjrlBbCMFEZsweaIgf8jTaaiVXMe4TuhNpKMBV4l7gk=
-X-Received: by 2002:a05:690e:4008:b0:67d:e36c:6bc8 with SMTP id
- 956f58d0204a3-67df44c1825mr11567916d50.146.1796059916801; Mon, 30 Nov 2026
- 09:31:56 -0800 (PST)
+        bh=B3YCWfxGlcvAX4d5ZXt+I9cwlm88eeuEMMajLfz76o8=;
+        b=vt/4vfkm7m2Mx31Fee6Q1LZqft9pGBURSPMRT1+RoMMTmY+VkQ70EhH4VgoWH5i11G
+         DWuhiuFvjBgNLqzNqCOWRsdaeAa1M67/Af1j+NRJgtFhbrWk8UOyqphq4Te0RcwYcXTw
+         cS0Y7CskjMZDTypjqcRRqo2qhogAWdj05yeG0436WLRy1dT4Hkc31y/NyngAixLnWAVr
+         /rJJTOd3DMr5mxQ0QHa8ALjNqir6R95O1igN1+uuy4P+Rej4xMHlvMRKVPgY8UDBqRVF
+         JuGnlbRDjR8H7ZWpkcTY5Ob1cSIyfI6T/9sqYsXslSCkMjYFOseUR98Gjrn6n4Q+90R+
+         /pVg==
+X-Gm-Message-State: APuU4Z8GDxyULPYjOCDN1aM43qyx29xms+oahokaxKlC/Difs5HswVRC
+	hHo+vIxUmblCxxIBWmEwhcwG6ZLSUaJl76Ajf2TRCDyU8L6is8fiSilw1+FVNDvIATlJkW+y60N
+	/ZtPg7HtIWR8gj5lWMpdIZHHJTjZRdGQ=
+X-Gm-Gg: AZFdTZdX63mweMManZh0usljLcozXGJyuCIeQJbJqUaXIiIbjWAM8UeehMI85ZgT51y
+	DaVTNtgzr7dA7v25MUDlWYdR6mvlixCLbbGjougI+AqBXC7AEH5B7C6RjxXL/QoSnQ4ohSzwLOo
+	al640DL23HHQAKsZ1jyF6ZPZrs4i5QelaTeM08UGe1vSh56f7cCcW9ZamdHbrl9gGn7RBALiaUM
+	JbuuaS7oXLHOCizo9pvSitlAitz2gUmLmMfj/5GtUF2h8rDRlz+7MnhMUb+paotkZXGxdo99qFn
+	zghdfDl3/o4kbG4Xkq82vMeFZCvFGmDnfD6Ku+RprlOqjaeAeLVhdoIU0l16f/7KbCD1Ga28wCa
+	P0274yJDdPj3zzWLnEwynDytSrzeRLMDA1uj7cNMJ6No8I98Mow+rUxe6HeRE1CoYyU+fbubkm3
+	FWlGzUmUiOumN4Wi3CsdR+wvUUfvi4APQucymf+bjTt1PGnw33w1HjhrJn5hg=
+X-Received: by 2002:a05:690e:144d:b0:67a:8c43:753 with SMTP id
+ 956f58d0204a3-67df44fba7emr12265349d50.97.1796060006391; Mon, 30 Nov 2026
+ 09:33:26 -0800 (PST)
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -104,73 +104,51 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <VE1PR08MB5247BE2C05F27B1A2675FA25D5712@VE1PR08MB5247.eurprd08.prod.outlook.com>
- <6af5086b.afff5b00.2aa0c8.9b05@mx.google.com> <CABBYNZL=1cTSCt_3Nn4HoV62Tqq29Mxi2F73CGG+3hHpdEE-Pw@mail.gmail.com>
- <AM0PR08MB5236476D29AE5CDA369BD6CFD5702@AM0PR08MB5236.eurprd08.prod.outlook.com>
-In-Reply-To: <AM0PR08MB5236476D29AE5CDA369BD6CFD5702@AM0PR08MB5236.eurprd08.prod.outlook.com>
+References: <20260820174633.1570398-1-alishmery18@gmail.com>
+ <6aa2fe72.eac42b64.1fb192.4ea4@mx.google.com> <CA+YCZ+oe9gDvL1VeeXu-kCe-bZu3nbFUKv9JaUiq0BWvNLe_qw@mail.gmail.com>
+In-Reply-To: <CA+YCZ+oe9gDvL1VeeXu-kCe-bZu3nbFUKv9JaUiq0BWvNLe_qw@mail.gmail.com>
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Date: Mon, 30 Nov 2026 12:31:45 -0500
-X-Gm-Features: Aa3M54r2qUl6hnlrqNdrpHLd2ffXPVh3DuAmFT0pMscRVkw4zKtxVj9swNESri0
-Message-ID: <CABBYNZLykm9biYUZeM-doDtJKnizH+MAsy1xxkLTTmZRdLHJCA@mail.gmail.com>
-Subject: Re: Bluetooth: btusb: Wait for setup to finish before system sleep
-To: Jens Willmer <info@jwillmer.de>
-Cc: linux-bluetooth@vger.kernel.org
+Date: Mon, 30 Nov 2026 12:33:14 -0500
+X-Gm-Features: Aa3M54p1NsLHSk9l4GE6E_8zj4G6qrq4NVVBBaSOR6jloMxVQpL7OAXxEWNT19s
+Message-ID: <CABBYNZ+k3FxfbtbenAt6Nb5m375y0+vhYbZju9YO7kKbwbxC0A@mail.gmail.com>
+Subject: Re: Bluetooth: SCO: avoid deadlock in sco_conn_free()
+To: Ali Firas <alishmery18@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org, marcel@holtmann.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Jens,
+Hi Ali,
 
-On Thu, Nov 12, 2026 at 5:35=E2=80=AFPM Jens Willmer <info@jwillmer.de> wro=
-te:
+On Sun, Nov 29, 2026 at 11:51=E2=80=AFAM Ali Firas <alishmery18@gmail.com> =
+wrote:
 >
-> Hi Luiz,
+> Hi Luiz, Marcel,
 >
-> On Thu, Nov 12, 2026 at 14:25 -0500, Luiz Augusto von Dentz wrote:
-> > Sashiko flagged some problems with these changes:
-> >
-> > https://sashiko.dev/#/patchset/VE1PR08MB5247BE2C05F27B1A2675FA25D5712%4=
-0VE1PR08MB5247.eurprd08.prod.outlook.com
+> Gentle ping on this patch submitted on August 20.
 >
-> thanks for the pointer. I went through the report.
+> The Bluetooth CI passed, but I haven't received any review feedback yet.
 >
-> 1) Circular locking with dev->mutex (Medium)
+> Is this patch still under consideration, or should I rebase and retest it=
+ against the recent SCO lifetime changes?
 >
-> The two device locks in the reported chain are different mutexes:
-> btusb_probe()/btusb_disconnect() run under the lock of the main
-> interface (data->intf), while btusb_mtk_claim_iso_intf() takes the lock
-> of btmtk_data->isopkt_intf. For a deadlock, a task would have to hold
-> the ISO interface lock while it waits for pm_chain_head.rwsem. In btusb
-> that would be probe or disconnect running for the ISO interface during
-> setup:
+> Thanks,
+> Ali Firas
 >
-> - btusb_disconnect() returns early there, because the interface is not
->   claimed yet and has no intfdata.
-> - btusb_probe() would have to get past the endpoint checks for
->   interface 2. I do not have MediaTek hardware, so I could not confirm
->   that it never does.
->
-> There is also no lockdep report to expect, since dev->mutex is set to
-> novalidate in device_initialize().
->
-> So I think this is a false positive, but I cannot test it on MediaTek.
-> If you prefer to rule it out by design, I can send a v2 that drops the
-> btusb notifier and does the flush_work(&hdev->power_on) in
-> hci_suspend_notifier() before hci_suspend_dev(), as offered in the
-> notes. Tell me which you prefer.
->
-> 2) Use-after-free in btusb_bcm_set_diag() (Critical)
->
-> As the report says, this is not introduced by this patch. I left it
-> out of scope here.
->
-> The GitLint failure is trailing whitespace in the notes below the
-> "---" line, not in the commit message. It is fixed for a v2.
+> =D9=81=D9=8A =D8=A7=D9=84=D8=AE=D9=85=D9=8A=D8=B3=D8=8C =D9=A1=D9=A0 =D8=
+=B3=D8=A8=D8=AA=D9=85=D8=A8=D8=B1 =D9=A2=D9=A0=D9=A2=D9=A6=D8=8C =D9=A1=D9=
+=A0:=D9=A0=D9=A1 =D9=85 <bluez.test.bot@gmail.com> =D9=83=D8=AA=D8=A8:
+>>
+>> This is automated email and please do not reply to this email!
+>>
+>> Dear submitter,
+>>
+>> Thank you for submitting the patches to the linux bluetooth mailing list=
+.
+>> This is a CI test results with your patch series:
+>> PW Link:https://patchwork.kernel.org/series/1149255/
 
-netdev sashiko found a couple more:
-
-https://netdev-ai.bots.linux.dev/sashiko/#/patchset/VE1PR08MB5247BE2C05F27B=
-1A2675FA25D5712%40VE1PR08MB5247.eurprd08.prod.outlook.com
-
+Please resend, it is no longer listed in PW.
 
 --=20
 Luiz Augusto von Dentz
