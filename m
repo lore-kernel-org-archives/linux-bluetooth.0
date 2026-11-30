@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796029862;
-	b=DYDA+ot1D4WkMUV4kPYdf6BrF+vZjWrucJEidbjjdCEB5q1eIwcx9nTyKOP2vC1OatIi
-	 jKmdn7demUUuix4BDlt56WUxgV6q53drfSoQPpiFOqM8WXJbbmY/0TwCFlMZJggxPKaHd
-	 Anxr1xVcZ5aOY+UX++YbDuL3+jvG5IAgglzHI8iB0vBb0qTd1Ig6kBB5219TtdrLGjlUP
-	 9CpdkdTuh9OLlloODTHee22JZEHiD5R4kU/ld/7ixUqq2GXMvu0QkH0iihYh5/F95zLoz
-	 fOILq+iFe9mmS1ytlyWCal/QEYzJnxpZym5E3TpktXOwhmk28ryuqOpD8cFzi/ZjY8w==
+	t=1796029863;
+	b=Cz6Tuc5mRvEHesEwDxgY6KiMxRmGhXmxj5wKHGNQOa+6s5uGjL3Z0ksL4SB40SAlC/r6
+	 lXOijC/2cZbzQ3qz5jiQdg/eyxdtjwGd/blx789qUvXPuPaAIGdWrId2o/rOuxcGm85Ce
+	 1gWKH0DIKMepxaj2xWsX/jkjY8xQtolktrjNp0BGjseSwNETXbTelcYDpWrkd1snk43Wk
+	 nfgLEWr/nMuMwyVBgw2KIOrDwN6JKZnq6ooR7hMP+prZBqFz3MMsitvdw9m3bYu+XoENd
+	 LRSs+UiB8Z0JrpBIP3Gi9+bmgw8OiD6grJBEE9KUMf9zWEPuvyPybkkD9kzb+P8nS7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796029862;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796029863;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=CVLz/JfbdxD7dSkjK+jkcmNmwvx4zO6Xe86WcScosaY=;
-	b=aA0ges6WWA89qAGdv7yeMVk+7kTxojSWGHgndShb2hnD87tegrgEGU6ojj9Hq/+2tiao
-	 +xHd9ucHScZwqYDW9SUr3AoCKok0zO4adeVH6JsK8Z5CN1lap8HjHj7DzK7bMLsuYliq4
-	 KyVUS2VDSm8t/eSR6oanGEp5D4jaH61IcRJ9Rv3iAF7KGYXVK+juXryR8X57m/FiG/3Bc
-	 9yK/qsqGolwzCLdM0PCMfK3s+LjSKj8CvM3YQX0LHvCyk3mOGlXyuvx/Qjb/OG21brtMh
-	 Sg3cfPvKfl5pStY/7Xoy2lZZzDkUn100TqC8eo4/+Fvm/iR1WpqwHMiXh1sK6MEkLxg==
+	bh=1fMSkyRTpVZHvcoGKrBb/5wodSGCkerzOwgDxeWqTjo=;
+	b=SBbgpzHbWV4fFe0/tKaUrXKRCoxT21V7aaXv/OLxkktqDyvid7QNCFZX+HcNNTp2VbVI
+	 GTS5jhw6piTVz9S6nOLfE+nwugzIH1lfnB7J/JqWgvJvGJu91OF7tEip2/xOejpCbT8TU
+	 n19WCwtW3AmCsQiZG02r4t2+ho/cg2mdsAtQuKRPBp520Tr7XSD9b6RZPB/WgsfumlNLG
+	 Eb7PA7/vTbrao377A8huhTIdLcx1YgV4iqQY8MBY5DYQPm3ERch7zmF+eYMRL+vM4Amhd
+	 K6j+e5l0VgGqPITNQ/I/5Y7TsSj02u9VpAZmvl7LYuhdKn37goImO5quG6fKdYBspqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=J71cDt5K;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=lERv7qYc;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43651606A329
-	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 09:11:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43651606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D815E606A33B
+	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 09:11:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D815E606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=J71cDt5K
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=lERv7qYc
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
 	s=mail; t=1796029859;
-	bh=G1kI0b+EFA+FsovlVxIMXqzI7upXnSx0WDNQiqJVqp0=;
+	bh=EY0L8Qw5XijdeH6YZ96IpdjgiO5oUnD7wuMjJ3XLJ20=;
 	h=From:To:Subject:Date:In-Reply-To:References:From;
-	b=J71cDt5KiSCVtpNvN/q1qIsLTM5fg2giWA9fEMNVY72MTFXKkgAdF5tf+pw4qMALp
-	 o27g9SB9LpLhTdESaGxijAExxBk/kchuRyuYOSSRm5vyJXyvUWhVbvRYHBE69EsDIB
-	 RDKEBeGOxo0SuEOMiOXTNrzGs3Hb/vomI44mh4sCbngJAOH/KwQlbHDGDLmgKXGqNU
-	 AotzJ4372zwrvcDA+aS6QVCHHOkVIOtc/LeRGNGMasMzKRSnEnDVx3RMpnqU5X/oFn
-	 o0GtX+6t3sNMBGpBwFF95rFf3wK/KvperqZoP/zixBK9K8d2+2luNZWUS6EdBFS9Nf
-	 CYsQTkXeMBCLQ==
+	b=lERv7qYcdHZiG7DM7V9ueEYFIpM3iVsv3o3eugu7BYGYQGrQHLzihDMU/MyG4mQ1D
+	 laMU9eKRkOMj1Ai4G0GuQdV4npOp0VdhIB5ZDXr70l/AdxdZSrvAbrpqbtWkZO+voO
+	 y5K2BtyTj7PTCmc3IlEnlBibZRhj7zsq5nU1iF6zC8nam0Ar+SDLVO0NVxoueRSXeC
+	 vPH9VU6pvl2+Snd26XrFnnzzU+ReOrgtt+asaPYLbrDWBk6/QhKTyP7CTstqkepEZX
+	 TKYDq74usMYVbAl6iRzklK7jt+tfZk4izZQMsp6+6wBCGtjyuL0F62qoNGycJbMUPo
+	 pnJmBSflWf47A==
 Received: from fdanis-ThinkPad-X1.. (unknown [100.64.1.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: fdanis)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 9799517E0E01
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id D09EA17E0E34
 	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 10:10:59 +0100 (CET)
 From: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Danis?= <frederic.danis@collabora.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v6 4/6] monitor: Reassemble L2CAP ERTM/Streaming SDUs
-Date: Mon, 30 Nov 2026 10:10:50 +0100
-Message-ID: <20261130091052.383139-5-frederic.danis@collabora.com>
+Subject: [PATCH BlueZ v6 5/6] monitor: Fix RFCOMM UIH frame length and credit-only handling
+Date: Mon, 30 Nov 2026 10:10:51 +0100
+Message-ID: <20261130091052.383139-6-frederic.danis@collabora.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261130091052.383139-1-frederic.danis@collabora.com>
 References: <20261130091052.383139-1-frederic.danis@collabora.com>
@@ -70,676 +70,96 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-From: Frédéric Danis <frederic.danis.oss@gmail.com>
+rfcomm_packet() consumed the trailing 1-byte FCS via a separate
+tmp_frame view over the same bytes, but never trimmed it from
+l2cap_frame itself, so the FCS byte was still included in the
+payload handed to uih_frame()/mcc_frame(). For OBEX traffic this
+showed up as a spurious trailing byte once the OBEX decoder started
+enforcing PDU lengths strictly; drop the byte from l2cap_frame->size
+right after it is read.
 
-L2CAP ERTM/Streaming mode can segment a single upper-layer SDU across
-several I-frames (Start/Continuation/End SAR values). Previously each
-fragment was dissected independently, so OBEX PDUs spanning more than
-one fragment failed to parse ('frame too short') and S-frames (which
-carry no SAR field or payload) were incorrectly sent to the upper
-layer dissector as empty frames, adding further false positives.
+uih_frame() also handed credit-only UIH frames (an RFCOMM credit flow
+control update carrying no information payload, size 0 once the
+optional credits octet is consumed) to the OBEX channel check and
+decoder, which could misdecode them as a 0-length OBEX PDU. Skip
+decoding entirely when no payload bytes remain.
 
-Add per-channel, per-direction SDU reassembly buffers
-(chan->sdu_rx[]), filled across Start/Continuation/End I-frames and
-handed to the upper layer dissector only once the full SDU is
-available. S-frames are now skipped entirely before PSM dispatch.
-Each direction's expected TxSeq is tracked alongside its buffer, as
-well as the TxSeq that started the current SDU
-(sdu->start_seq): a fragment inside the already-received
-start_seq..next_seq-1 range is a retransmitted duplicate and is
-discarded instead of being appended again (any of those fragments
-can be retransmitted after the peer's acknowledgment is lost, not
-just the immediately preceding one), and a fragment whose TxSeq
-falls past that range means a prior fragment was lost, so the
-in-progress SDU is discarded rather than reassembled past the gap.
-
-While an SDU is still being reassembled (Start/Continuation
-fragments), the raw per-fragment payload is still hexdumped so no
-bytes are lost from the trace, but OBEX decoding itself only runs
-once on the complete SDU (on the End fragment).
-
-To avoid printing bytes twice (once as a raw Start/Continuation
-fragment dump, and again inside a header value dump once the full
-PDU is decoded), obex_packet() now also takes the base and size of
-the fragment that triggered the call (the whole buffer for RFCOMM/
-Unsegmented/untracked channels, or just the last physical I-frame's
-payload for a just-completed SAR reassembly). Internal hexdumps in
-obex.c are routed through a small obex_hexdump() helper that clips
-output to only the bytes carried by that fragment.
-
-Since headers are serialized near the start of a PDU while a SAR
-reassembly's last fragment carries only its final bytes, restrict
-this clipping to Body/End-of-Body: Application Parameters and
-Target/Who header values are always shown unclipped, otherwise their
-contents would be dropped whenever they land in an earlier fragment
-than the one that completed reassembly.
-
-A retransmitted duplicate of the Start fragment (same TxSeq) that
-began the SDU currently being reassembled was not recognized as
-such, so any already-buffered Continuation fragments for it were
-discarded and reassembly restarted from scratch even though no data
-was actually lost on the wire. Track the TxSeq of the Start fragment
-that began the in-progress SDU and discard a repeat of it the same
-way a duplicate Continuation/End fragment is discarded.
+rfcomm_packet() parsed the UIH frame's own declared hdr.length but
+never bounded the payload by it, so an L2CAP PDU carrying more than
+one multiplexed RFCOMM frame would feed the next frame's trailing
+bytes into this frame's payload. Clamp l2cap_frame->size to
+hdr.length (plus the leading credit octet, when present) instead.
 
 Assisted-by: Claude:claude-sonnet-5
 ---
-v1->v2: Fix commit title issue
-v2->v3:
-  - Retitled from "monitor: Reassemble L2CAP ERTM/Streaming fragments
-    before dissecting" (subject line was exceeding the mailing list's
-    80-character limit with the series prefix).
-  - Track the expected TxSeq per direction alongside each reassembly
-    buffer: a fragment matching the previous TxSeq is a retransmitted
-    duplicate and is discarded instead of being appended again, and a
-    fragment whose TxSeq doesn't match the expected value means a prior
-    fragment was lost, so the in-progress SDU is discarded rather than
-    reassembled past the gap.
+v2->v3: New in v3.
 v4->v5:
-  - Track the TxSeq of the Start fragment that began the in-progress
-    SDU (start_seq) and compare a new Start fragment against it, so a
-    retransmitted duplicate of that same Start fragment is recognized
-    and discarded instead of needlessly dropping the already-buffered
-    Continuation fragments.
-v5->v6:
-  - Replace the "only check the immediately preceding TxSeq"
-    duplicate-fragment check with a wraparound-aware range check
-    against the whole start_seq..next_seq-1 span of already-received
-    fragments, so a retransmission of an earlier (not just the most
-    recent) fragment doesn't wrongly discard the buffered SDU.
+  - Bound rfcomm_packet()'s payload by the UIH frame's own declared
+    hdr.length (plus the leading credit octet, when present), instead
+    of handing uih_frame()/mcc_frame() the whole remaining L2CAP PDU,
+    so an L2CAP PDU carrying more than one multiplexed RFCOMM frame
+    doesn't leak the next frame's bytes into this frame's payload.
 
- monitor/l2cap.c  | 282 +++++++++++++++++++++++++++++++++++++++++++----
- monitor/obex.c   |  63 ++++++++++-
- monitor/obex.h   |   3 +-
- monitor/rfcomm.c |   2 +-
- 4 files changed, 319 insertions(+), 31 deletions(-)
+ monitor/rfcomm.c | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-diff --git a/monitor/l2cap.c b/monitor/l2cap.c
-index fe95d4084..7f74d91ea 100644
---- a/monitor/l2cap.c
-+++ b/monitor/l2cap.c
-@@ -86,9 +86,27 @@
- #define L2CAP_SAR_START		0x01
- #define L2CAP_SAR_END		0x02
- #define L2CAP_SAR_CONTINUE	0x03
-+#define L2CAP_SAR_NONE		0xff	/* S-frame, no SAR field */
- 
- #define MAX_CHAN 64
- 
-+/* Reassembled L2CAP SDU for ERTM/Streaming mode channels using
-+ * segmentation (SAR Start/Continuation/End). Tracked separately per
-+ * direction since a bidirectional channel may have independent SDUs
-+ * in flight each way.
-+ */
-+struct l2cap_sdu {
-+	uint8_t *data;
-+	uint16_t len;
-+	uint16_t total;
-+	int32_t next_seq;	/* expected TxSeq of the next fragment, or
-+				 * -1 if no reassembly is in progress
-+				 */
-+	int32_t start_seq;	/* TxSeq of the Start segment that began
-+				 * the in-progress SDU, or -1 if none
-+				 */
-+};
-+
- struct chan_data {
- 	uint16_t index;
- 	uint16_t handle;
-@@ -103,11 +121,21 @@ struct chan_data {
- 	uint16_t sdu;
- 	uint8_t  fcs;
- 	int8_t   req_fcs;
-+	struct l2cap_sdu sdu_rx[2];
- 	struct packet_latency tx_l;
- };
- 
- static struct chan_data chan_list[MAX_CHAN];
- 
-+static void reset_sdu_rx(struct chan_data *chan)
-+{
-+	free(chan->sdu_rx[0].data);
-+	free(chan->sdu_rx[1].data);
-+	memset(chan->sdu_rx, 0, sizeof(chan->sdu_rx));
-+	chan->sdu_rx[0].next_seq = -1;
-+	chan->sdu_rx[1].next_seq = -1;
-+}
-+
- static void assign_scid(const struct l2cap_frame *frame, uint16_t scid,
- 			uint16_t psm, uint8_t mode, uint8_t ctrlid)
- {
-@@ -147,6 +175,7 @@ static void assign_scid(const struct l2cap_frame *frame, uint16_t scid,
- 	if (n < 0)
- 		return;
- 
-+	reset_sdu_rx(&chan_list[n]);
- 	memset(&chan_list[n], 0, sizeof(chan_list[n]));
- 	chan_list[n].index = frame->index;
- 	chan_list[n].handle = frame->handle;
-@@ -169,6 +198,10 @@ static void assign_scid(const struct l2cap_frame *frame, uint16_t scid,
- 	chan_list[n].req_fcs = -1;
- 
- 	chan_list[n].seq_num = seq_num;
-+	chan_list[n].sdu_rx[0].next_seq = -1;
-+	chan_list[n].sdu_rx[1].next_seq = -1;
-+	chan_list[n].sdu_rx[0].start_seq = -1;
-+	chan_list[n].sdu_rx[1].start_seq = -1;
- }
- 
- static void release_scid(const struct l2cap_frame *frame, uint16_t scid)
-@@ -184,11 +217,13 @@ static void release_scid(const struct l2cap_frame *frame, uint16_t scid)
- 
- 		if (frame->in) {
- 			if (chan_list[i].scid == scid) {
-+				reset_sdu_rx(&chan_list[i]);
- 				chan_list[i].handle = 0;
- 				break;
- 			}
- 		} else {
- 			if (chan_list[i].dcid == scid) {
-+				reset_sdu_rx(&chan_list[i]);
- 				chan_list[i].handle = 0;
- 				break;
- 			}
-@@ -576,8 +611,11 @@ static char *mode2str(uint8_t mode)
- 	}
- }
- 
--static void l2cap_ctrl_ext_parse(struct l2cap_frame *frame, uint32_t ctrl)
-+static uint8_t l2cap_ctrl_ext_parse(struct l2cap_frame *frame, uint32_t ctrl,
-+					uint16_t *sdu_len, uint16_t *txseq)
- {
-+	uint8_t sar = L2CAP_SAR_NONE;
-+
- 	display_printf("      %s:",
- 		ctrl & L2CAP_EXT_CTRL_FRAME_TYPE ? "S-frame" : "I-frame");
- 
-@@ -589,20 +627,18 @@ static void l2cap_ctrl_ext_parse(struct l2cap_frame *frame, uint32_t ctrl)
- 		if (ctrl & L2CAP_EXT_CTRL_POLL)
- 			display_printf(" P-bit");
- 	} else {
--		uint8_t sar = (ctrl & L2CAP_EXT_CTRL_SAR_MASK) >>
-+		sar = (ctrl & L2CAP_EXT_CTRL_SAR_MASK) >>
- 						L2CAP_EXT_CTRL_SAR_SHIFT;
- 		display_printf(" %s", sar2str(sar));
- 		if (sar == L2CAP_SAR_START) {
--			uint16_t len;
--
--			if (!l2cap_frame_get_le16(frame, &len))
--				return;
-+			if (!l2cap_frame_get_le16(frame, sdu_len))
-+				return L2CAP_SAR_NONE;
- 
--			display_printf(" (len %d)", len);
-+			display_printf(" (len %d)", *sdu_len);
- 		}
--		display_printf(" TxSeq %d",
--			(ctrl & L2CAP_EXT_CTRL_TXSEQ_MASK) >>
--						L2CAP_EXT_CTRL_TXSEQ_SHIFT);
-+		*txseq = (ctrl & L2CAP_EXT_CTRL_TXSEQ_MASK) >>
-+						L2CAP_EXT_CTRL_TXSEQ_SHIFT;
-+		display_printf(" TxSeq %d", *txseq);
- 	}
- 
- 	display_printf(" ReqSeq %d", (ctrl & L2CAP_EXT_CTRL_REQSEQ_MASK) >>
-@@ -610,10 +646,15 @@ static void l2cap_ctrl_ext_parse(struct l2cap_frame *frame, uint32_t ctrl)
- 
- 	if (ctrl & L2CAP_EXT_CTRL_FINAL)
- 		display_printf(" F-bit");
-+
-+	return sar;
- }
- 
--static void l2cap_ctrl_parse(struct l2cap_frame *frame, uint32_t ctrl)
-+static uint8_t l2cap_ctrl_parse(struct l2cap_frame *frame, uint32_t ctrl,
-+					uint16_t *sdu_len, uint16_t *txseq)
- {
-+	uint8_t sar = L2CAP_SAR_NONE;
-+
- 	display_printf("      %s:",
- 			ctrl & L2CAP_CTRL_FRAME_TYPE ? "S-frame" : "I-frame");
- 
-@@ -625,20 +666,17 @@ static void l2cap_ctrl_parse(struct l2cap_frame *frame, uint32_t ctrl)
- 		if (ctrl & L2CAP_CTRL_POLL)
- 			display_printf(" P-bit");
- 	} else {
--		uint8_t sar;
--
- 		sar = (ctrl & L2CAP_CTRL_SAR_MASK) >> L2CAP_CTRL_SAR_SHIFT;
- 		display_printf(" %s", sar2str(sar));
- 		if (sar == L2CAP_SAR_START) {
--			uint16_t len;
--
--			if (!l2cap_frame_get_le16(frame, &len))
--				return;
-+			if (!l2cap_frame_get_le16(frame, sdu_len))
-+				return L2CAP_SAR_NONE;
- 
--			display_printf(" (len %d)", len);
-+			display_printf(" (len %d)", *sdu_len);
- 		}
--		display_printf(" TxSeq %d", (ctrl & L2CAP_CTRL_TXSEQ_MASK) >>
--						L2CAP_CTRL_TXSEQ_SHIFT);
-+		*txseq = (ctrl & L2CAP_CTRL_TXSEQ_MASK) >>
-+						L2CAP_CTRL_TXSEQ_SHIFT;
-+		display_printf(" TxSeq %d", *txseq);
- 	}
- 
- 	display_printf(" ReqSeq %d", (ctrl & L2CAP_CTRL_REQSEQ_MASK) >>
-@@ -646,6 +684,8 @@ static void l2cap_ctrl_parse(struct l2cap_frame *frame, uint32_t ctrl)
- 
- 	if (ctrl & L2CAP_CTRL_FINAL)
- 		display_printf(" F-bit");
-+
-+	return sar;
- }
- 
- #define MAX_INDEX 16
-@@ -2835,6 +2875,149 @@ static void smp_packet(uint16_t index, bool in, uint16_t handle,
- 	opcode_data->func(&frame);
- }
- 
-+/* Reassemble ERTM/Streaming mode SAR fragments (Start/Continuation/End)
-+ * into a single SDU before handing it to the upper layer dissector.
-+ * Returns true when frame now holds a complete payload ready for
-+ * dispatch (either because sar is the end of a multi-fragment SDU, or
-+ * because reassembly could not be tracked and the single fragment
-+ * should be dispatched as-is). Returns false while more fragments are
-+ * still expected. *owned is set to true only when frame->data was
-+ * replaced by a heap-allocated reassembled SDU that the caller must
-+ * free; it is left untouched (false) whenever frame->data still
-+ * points into the original (borrowed) packet buffer.
-+ */
-+static bool l2cap_sdu_reassemble(struct chan_data *chan, bool in,
-+					uint8_t sar, uint16_t sdu_len,
-+					uint16_t txseq, uint16_t seq_mod,
-+					struct l2cap_frame *frame, bool *owned)
-+{
-+	struct l2cap_sdu *sdu;
-+	uint32_t len;
-+
-+	*owned = false;
-+
-+	if (!chan)
-+		return true;
-+
-+	sdu = &chan->sdu_rx[in ? 1 : 0];
-+
-+	if (sar == L2CAP_SAR_START) {
-+		if (sdu->data) {
-+			if (sdu->start_seq == (int32_t) txseq) {
-+				/* Retransmitted duplicate of the Start
-+				 * segment that began the SDU currently
-+				 * being reassembled: no data was lost,
-+				 * keep buffering as before.
-+				 */
-+				print_text(COLOR_ERROR,
-+					"duplicate Start segment TxSeq %u"
-+					" discarded", txseq);
-+				return false;
-+			}
-+
-+			print_text(COLOR_ERROR,
-+				"incomplete SDU replaced by new Start segment");
-+			free(sdu->data);
-+		}
-+
-+		sdu->len = 0;
-+		sdu->total = sdu_len;
-+		sdu->data = malloc(sdu_len);
-+
-+		if (!sdu->data) {
-+			sdu->total = 0;
-+			sdu->next_seq = -1;
-+			sdu->start_seq = -1;
-+			return true;
-+		}
-+
-+		sdu->next_seq = (txseq + 1) % seq_mod;
-+		sdu->start_seq = txseq;
-+	} else {
-+		uint16_t received, offset;
-+
-+		if (!sdu->data) {
-+			print_text(COLOR_ERROR,
-+					"unexpected continuation segment");
-+			return true;
-+		}
-+
-+		if (sdu->next_seq >= 0) {
-+			/* Fragments start_seq..next_seq-1 (mod seq_mod)
-+			 * have already been received and appended; any of
-+			 * them can be retransmitted after the peer's
-+			 * acknowledgment is lost, not just the immediately
-+			 * preceding one, so check the whole received range
-+			 * rather than only the last fragment.
-+			 */
-+			received = (uint16_t)((sdu->next_seq -
-+					sdu->start_seq + seq_mod) % seq_mod);
-+			offset = (uint16_t)((txseq - sdu->start_seq +
-+							seq_mod) % seq_mod);
-+
-+			if (offset < received) {
-+				/* Retransmitted duplicate of an
-+				 * already-received fragment: no data was
-+				 * lost, discard it and keep waiting for the
-+				 * genuine next fragment.
-+				 */
-+				print_text(COLOR_ERROR,
-+					"duplicate segment TxSeq %u discarded",
-+					txseq);
-+				return false;
-+			}
-+
-+			if (offset > received) {
-+				/* A gap means a fragment was lost (or
-+				 * capture started mid-SDU): the SDU can no
-+				 * longer be reassembled correctly, so
-+				 * discard it rather than silently producing
-+				 * a corrupted payload.
-+				 */
-+				print_text(COLOR_ERROR,
-+					"gap in reassembly (expected TxSeq %u"
-+					", got %u), discarding SDU",
-+					sdu->next_seq, txseq);
-+				free(sdu->data);
-+				sdu->data = NULL;
-+				sdu->len = 0;
-+				sdu->total = 0;
-+				sdu->next_seq = -1;
-+				sdu->start_seq = -1;
-+				return true;
-+			}
-+		}
-+
-+		sdu->next_seq = (txseq + 1) % seq_mod;
-+	}
-+
-+	len = sdu->len + (uint32_t) frame->size;
-+	if (len > sdu->total)
-+		len = sdu->total;
-+
-+	if (len > sdu->len)
-+		memcpy(sdu->data + sdu->len, frame->data, len - sdu->len);
-+	sdu->len = len;
-+
-+	if (sar != L2CAP_SAR_END)
-+		return false;
-+
-+	if (sdu->len != sdu->total)
-+		print_text(COLOR_ERROR, "reassembled SDU length mismatch");
-+
-+	frame->data = sdu->data;
-+	frame->size = sdu->len;
-+	*owned = true;
-+
-+	sdu->data = NULL;
-+	sdu->len = 0;
-+	sdu->total = 0;
-+	sdu->next_seq = -1;
-+	sdu->start_seq = -1;
-+
-+	return true;
-+}
-+
- void l2cap_frame(uint16_t index, bool in, uint16_t handle, uint16_t cid,
- 			uint16_t psm, const void *data, uint16_t size)
- {
-@@ -2843,6 +3026,13 @@ void l2cap_frame(uint16_t index, bool in, uint16_t handle, uint16_t cid,
- 	uint32_t ctrl32 = 0;
- 	uint16_t ctrl16 = 0;
- 	uint8_t ext_ctrl;
-+	uint8_t sar = L2CAP_SAR_UNSEGMENTED;
-+	uint16_t sdu_len = 0;
-+	uint16_t txseq = 0;
-+	uint16_t seq_mod = 64;
-+	uint16_t frag_len = size;
-+	void *sdu_buf = NULL;
-+	bool owned;
- 
- 	switch (cid) {
- 	case 0x0001:
-@@ -2909,7 +3099,9 @@ void l2cap_frame(uint16_t index, bool in, uint16_t handle, uint16_t cid,
- 						frame.psm, mode2str(frame.mode),
- 						frame.mode, frame.chan);
- 
--				l2cap_ctrl_ext_parse(&frame, ctrl32);
-+				sar = l2cap_ctrl_ext_parse(&frame, ctrl32,
-+							&sdu_len, &txseq);
-+				seq_mod = 16384;
- 			} else {
- 				if (!l2cap_frame_get_le16(&frame, &ctrl16))
- 					return;
-@@ -2922,7 +3114,9 @@ void l2cap_frame(uint16_t index, bool in, uint16_t handle, uint16_t cid,
- 						frame.psm, mode2str(frame.mode),
- 						frame.mode, frame.chan);
- 
--				l2cap_ctrl_parse(&frame, ctrl16);
-+				sar = l2cap_ctrl_parse(&frame, ctrl16,
-+							&sdu_len, &txseq);
-+				seq_mod = 64;
- 			}
- 
- 			display_printf("\n");
-@@ -2936,6 +3130,46 @@ void l2cap_frame(uint16_t index, bool in, uint16_t handle, uint16_t cid,
- 			if (chan && chan->fcs && frame.size >= 2)
- 				frame.size -= 2;
- 
-+			/* Size of just this I-frame's own payload, before
-+			 * it is possibly replaced by the full reassembled
-+			 * SDU below. Used so the OBEX dissector can limit
-+			 * fallback/binary hexdumps to the bytes carried by
-+			 * the final fragment, instead of repeating bytes
-+			 * already shown while earlier fragments (Start/
-+			 * Continuation) were buffered.
-+			 */
-+			frag_len = frame.size;
-+
-+			if (sar != L2CAP_SAR_UNSEGMENTED &&
-+					sar != L2CAP_SAR_NONE) {
-+				if (!l2cap_sdu_reassemble(chan, frame.in, sar,
-+								sdu_len, txseq,
-+								seq_mod,
-+								&frame,
-+								&owned)) {
-+					/* Still buffering (Start/Continue):
-+					 * show the raw fragment payload, the
-+					 * upper layer dissector only runs
-+					 * once the SDU is fully reassembled.
-+					 */
-+					if (frame.size)
-+						packet_hexdump(frame.data,
-+								frame.size);
-+					return;
-+				}
-+
-+				if (owned)
-+					sdu_buf = (void *) frame.data;
-+			}
-+
-+			break;
-+		}
-+
-+		/* S-frames (supervisory, e.g. RR/REJ) carry no SDU payload
-+		 * and must not be handed to upper layer dissectors.
-+		 */
-+		if (sar == L2CAP_SAR_NONE) {
-+			free(sdu_buf);
- 			break;
- 		}
- 
-@@ -2965,11 +3199,13 @@ void l2cap_frame(uint16_t index, bool in, uint16_t handle, uint16_t cid,
- 		default:
- 			if (obex_psm(index, handle, frame.psm))
- 				obex_packet(&frame, l2cap_chan_key(index, in,
--								handle, cid));
-+							handle, cid), frag_len);
- 			else
- 				packet_hexdump(frame.data, frame.size);
- 			break;
- 		}
-+
-+		free(sdu_buf);
- 		break;
- 	}
- }
-diff --git a/monitor/obex.c b/monitor/obex.c
-index e024f4109..84b30a6d4 100644
---- a/monitor/obex.c
-+++ b/monitor/obex.c
-@@ -1022,6 +1022,36 @@ static void print_unicode_header(const char *label, const uint8_t *data,
- 	print_field("%*c%s: %s", indent, ' ', label, buf);
- }
- 
-+/* When an OBEX PDU was reassembled from multiple L2CAP SAR fragments,
-+ * the Start/Continuation fragments have already been hexdumped as raw
-+ * bytes by the L2CAP layer while they were buffered. Limit hexdumps
-+ * done while decoding the fully reassembled PDU to the bytes carried
-+ * by the final (End) fragment, so the same bytes aren't printed twice.
-+ * base is the start of the reassembled PDU and from is the byte offset
-+ * (from base) where the final fragment begins, or 0 when the whole PDU
-+ * came from a single, unsegmented frame.
-+ */
-+static void obex_hexdump(const uint8_t *base, uint16_t from,
-+					const uint8_t *data, uint16_t len)
-+{
-+	uint32_t offset;
-+
-+	if (!len)
-+		return;
-+
-+	offset = data - base;
-+
-+	if (offset + len <= from)
-+		return;
-+
-+	if (offset < from) {
-+		len -= from - offset;
-+		data += from - offset;
-+	}
-+
-+	packet_hexdump(data, len);
-+}
-+
- /* Application Parameters (Tag/Len/Value) tag tables for profiles whose
-  * tag assignments are known. Tag IDs and names are taken from the
-  * PBAP/MAP/BIP specifications; types indicate how to decode a tag's
-@@ -1200,7 +1230,10 @@ static void obex_print_apparam_tag(enum obex_profile profile, uint8_t tag,
- 
- 		/* Known tag but unexpected length (or a raw-bytes type):
- 		 * still show the tag's name, with a length + hexdump
--		 * instead of a decoded value.
-+		 * instead of a decoded value. Application Parameters are
-+		 * small labeled values (not bulk payload like Body), so
-+		 * always show them in full instead of clipping to the
-+		 * current SAR fragment.
- 		 */
- 		print_field("%*c%s: [len %d]", indent, ' ', table[i].str,
- 									len);
-@@ -1236,7 +1269,8 @@ static void obex_print_apparam(const uint8_t *data, uint16_t size,
- }
- 
- static bool obex_print_headers(struct l2cap_frame *frame, uint8_t indent,
--							uint16_t channel)
-+					uint16_t channel, const uint8_t *base,
-+					uint16_t dump_from)
- {
- 	while (frame->size > 0) {
- 		uint8_t hdr_id;
-@@ -1305,6 +1339,16 @@ static bool obex_print_headers(struct l2cap_frame *frame, uint8_t indent,
- 						obex_get_profile(frame->index,
- 							frame->handle,
- 							channel));
-+				else if (vlen && (hdr_id == OBEX_HDR_BODY ||
-+						hdr_id == OBEX_HDR_BODY_END))
-+					/* Body/End-of-Body can carry large,
-+					 * reassembled payloads spanning
-+					 * several SAR fragments already
-+					 * hexdumped individually; clip to
-+					 * avoid duplicating those bytes.
-+					 */
-+					obex_hexdump(base, dump_from, data,
-+									vlen);
- 				else if (vlen)
- 					packet_hexdump(data, vlen);
- 			}
-@@ -1370,7 +1414,8 @@ static bool obex_setpath_fields(struct l2cap_frame *frame, uint8_t indent)
- 	return true;
- }
- 
--void obex_packet(const struct l2cap_frame *frame, uint16_t channel)
-+void obex_packet(const struct l2cap_frame *frame, uint16_t channel,
-+							uint16_t frag_len)
- {
- 	struct l2cap_frame obex_frame;
- 	struct l2cap_frame *f = &obex_frame;
-@@ -1381,9 +1426,15 @@ void obex_packet(const struct l2cap_frame *frame, uint16_t channel)
- 	bool is_request = false;
- 	const uint8_t *trailer;
- 	uint16_t trailer_len;
-+	const uint8_t *dump_base;
-+	uint16_t dump_from;
- 
- 	l2cap_frame_pull(f, frame, 0);
- 
-+	dump_base = frame->data;
-+	dump_from = (frag_len < frame->size) ?
-+					frame->size - frag_len : 0;
-+
- 	if (f->size < 3)
- 		goto fail;
- 
-@@ -1444,7 +1495,7 @@ void obex_packet(const struct l2cap_frame *frame, uint16_t channel)
- 			goto fail;
- 	}
- 
--	if (!obex_print_headers(f, indent, channel))
-+	if (!obex_print_headers(f, indent, channel, dump_base, dump_from))
- 		goto fail;
- 
- 	if (is_request)
-@@ -1454,12 +1505,12 @@ void obex_packet(const struct l2cap_frame *frame, uint16_t channel)
- 	if (trailer_len) {
- 		print_field("%*cTrailing data: [len %d]", indent, ' ',
- 							trailer_len);
--		packet_hexdump(trailer, trailer_len);
-+		obex_hexdump(dump_base, dump_from, trailer, trailer_len);
- 	}
- 
- 	return;
- 
- fail:
- 	print_text(COLOR_ERROR, "frame too short");
--	packet_hexdump(frame->data, frame->size);
-+	obex_hexdump(dump_base, dump_from, frame->data, frame->size);
- }
-diff --git a/monitor/obex.h b/monitor/obex.h
-index 5af28ea8b..019ed6174 100644
---- a/monitor/obex.h
-+++ b/monitor/obex.h
-@@ -101,7 +101,8 @@
- #define OBEX_HDR_TYPE_UINT8	0x80
- #define OBEX_HDR_TYPE_UINT32	0xc0
- 
--void obex_packet(const struct l2cap_frame *frame, uint16_t channel);
-+void obex_packet(const struct l2cap_frame *frame, uint16_t channel,
-+							uint16_t frag_len);
- 
- void obex_add_channel(uint16_t index, uint16_t handle, uint8_t channel,
- 							const char *profile);
 diff --git a/monitor/rfcomm.c b/monitor/rfcomm.c
-index 89cbf6087..d830684a9 100644
+index d830684a9..90ddc3596 100644
 --- a/monitor/rfcomm.c
 +++ b/monitor/rfcomm.c
-@@ -405,7 +405,7 @@ static bool uih_frame(struct rfcomm_frame *rfcomm_frame, uint8_t indent)
+@@ -404,6 +404,12 @@ static bool uih_frame(struct rfcomm_frame *rfcomm_frame, uint8_t indent)
+ 		print_field("%*cCredits: %d", indent, ' ', hdr->credits);
  	}
  
++	/* A credit-only UIH frame (credit-based flow control update)
++	 * carries no information payload; nothing to decode.
++	 */
++	if (!frame->size)
++		return true;
++
  	if (obex_channel(frame->index, frame->handle, channel, NULL))
--		obex_packet(frame, channel);
-+		obex_packet(frame, channel, frame->size);
+ 		obex_packet(frame, channel, frame->size);
  	else
- 		packet_hexdump(frame->data, frame->size);
+@@ -434,6 +440,7 @@ void rfcomm_packet(const struct l2cap_frame *frame)
+ 	struct rfcomm_frame rfcomm_frame;
+ 	struct rfcomm_lhdr hdr;
+ 	const struct rfcomm_data *rfcomm_data = NULL;
++	uint32_t max_size;
+ 	int i;
  
+ 	l2cap_frame_pull(&rfcomm_frame.l2cap_frame, frame, 0);
+@@ -467,9 +474,31 @@ void rfcomm_packet(const struct l2cap_frame *frame)
+ 	if (!l2cap_frame_get_u8(&tmp_frame, &hdr.fcs))
+ 		goto fail;
+ 
++	/* The trailing FCS byte just consumed via tmp_frame is still
++	 * included in l2cap_frame's size (tmp_frame is a separate view
++	 * over the same bytes). Drop it so the information payload
++	 * handed to uih_frame()/mcc_frame() doesn't include it.
++	 */
++	l2cap_frame->size -= 1;
++
+ 	/* Decoding frame type */
+ 	ctype = RFCOMM_GET_TYPE(hdr.control);
+ 
++	/* An L2CAP PDU may legally carry more than one RFCOMM frame
++	 * back-to-back; bound the information payload to this frame's
++	 * own declared length so trailing bytes belonging to the next
++	 * multiplexed frame aren't mistaken for part of it. A UIH frame
++	 * with the P/F bit set carries a leading credit octet ahead of
++	 * the information field, which isn't covered by hdr.length.
++	 */
++	if (ctype == 0xef && GET_PF(hdr.control))
++		max_size = (uint32_t) hdr.length + 1;
++	else
++		max_size = hdr.length;
++
++	if (l2cap_frame->size > max_size)
++		l2cap_frame->size = max_size;
++
+ 	for (i = 0; rfcomm_table[i].str; i++) {
+ 		if (rfcomm_table[i].frame == ctype) {
+ 			rfcomm_data = &rfcomm_table[i];
 -- 
 2.43.0
 
