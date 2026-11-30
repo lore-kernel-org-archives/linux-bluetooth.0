@@ -1,95 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796035007;
-	b=qf/am2iNndAn5J/WCuD69VjKK47rSIJNsAtiJQ09dUFjdQxPYz9x8Dn7MzyJ0Ws5IJ6X
-	 uetsT74UX6aiu4Zl7rxvMB5MFuK9jIjtUbquHBLiKPwdsUMDa10A2kXpLTDw+CkOMkFeK
-	 THPRHDBJXegYqNg1wTeDb3xACH7k/LbOpEYkOR9bIV2UIFyzIxFhaGgaNI7JzDVfjwjq4
-	 eJMEmZne6cVNEvGZMQpmyjcBa17Gnv7HGPswjr95tEMOYuFSFhHxILwcfHOwvMK2FjSPH
-	 oAKiE+7Wl3AWTw1SaE9fs0Ahnl//wbpDp8rhNXw5g8Eak2HF6GfBU+7Kb02R2Rd3VTg==
+	t=1796035173;
+	b=bS1DlH5gWcgvarh2lYgOlsIYnVoWrMRTIsACoOhHaJ2xDKnYkYXb15vU4d3OGhyX0VXK
+	 sI1FX/cQltKDNYnScLyvZBUAHWTkIX1RmoOFgWyuwfcNGvZbQ2ibbH1VmxBt274iQhqyz
+	 lXeQD+lcGEnNrHgDUaPIklJS20bh4JDP0xbWGllC0oWYE5mZ82YrWTbsnMriTK3yY4saK
+	 KZlo8MUC5+QyfLBrILKQiLIXKQP3uKg8/F87C7G0iRlS6hr9rUG1KgdBrg3PJfrCELiys
+	 E7784PMbPr+yDGeJVAK3wONUN/rAe4BNFrfs9eo2BuYVfIzIp2Nj5ZMrg3Z+JSxeOZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796035007;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796035173;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=H+5YZaMqDZm69NErbtY60LeeI0bTfuEy9AeUv+lDJu0=;
-	b=y2/QlJtuwxgfchxBvh6FzzWuWttsFcgKs8G4cXac1mq9+to1pRnbt0PgpgrATULo2DMv
-	 Mx78WdqMDiz0t04XuKE5ONSgeMww900UQqgJ4i7LQ3lAztfShiy/PrXjT73cJi4Km1yZQ
-	 oCCp65cjwIrxejjdusFSA+tIj29XpNcnxuPlMQ8lQrykVcsxryPCHRPKC0x9NblX+4Y9T
-	 xOR8pP3MzuQGUXWqhRnsN/flWEiuuSGQrw9phMMetpVyKDYE/P3p7IHQa5YCMOywb0OGs
-	 7iLPZv5MQwRe0lBa3eCLp4gsv+q3tOC/yHsAhP5RvGYN5vt7GZmoOLwjupcmy+ae+KA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=yURJlLmbuRo63n+AIpmbwtkEqlqTyifC+TJ25PkIXxg=;
+	b=zRSxHS/xkNjwCyPsQhSjUS5ZQYGgmTmoSlcVl/MDUpSIUzAlZPwqrnRyX30kJp2iWgHn
+	 60I3UJ3W1tUezYlo98ARIdmlruTyvnpQ2+Y9+rA7Vc8+cK6DNn/KDILEuD1ygY+zbpjbb
+	 BJQBp/Qod+oXK3ez1YHNlKPn/n0wbnPoCCxcPTFbP9Huyos9LbeZ8bn+jueA/NVFqpVkG
+	 GwBBMM/R9nsBr5WpB96VkiRFJvLTPUws7hpA5o62tAO2p25spGGiGEU65gqKUN8bij7lx
+	 +YPINbiSWFgbw559upU6QuwNN06X3SiO+GjcjVV4qccy4Cdxn50em6MRxldyeNT2BPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X0q1LerU;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t8kh9n0B;
+	arc=none smtp.remote-ip=209.85.160.49
+Received: from mail-oa1-f49.google.com (mail-oa1-f49.google.com [209.85.160.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E876606A32A
-	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 10:36:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E876606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E65A0606A31C
+	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 10:39:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E65A0606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X0q1LerU
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so6117804f8f.3
-        for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 02:36:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t8kh9n0B
+Received: by mail-oa1-f49.google.com with SMTP id 586e51a60fabf-4bd734cf350so5855949fac.1
+        for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 02:39:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796035005; x=1796639805; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=H+5YZaMqDZm69NErbtY60LeeI0bTfuEy9AeUv+lDJu0=;
-        b=X0q1LerUStj5qbii2MVHr8KRa1tTPhLo3Uag6mHCM663TX/Sdy72HWbrbcKmOFbn9L
-         LTjbVykjhENcqyTQ0wFmJdRURvf86c/lNpZUN05n6Vauim792jRmdxuN52D6WZtUxDDL
-         ztRsMrgAqzibe6CmrkfZbLbGXGoQZYJb6463TfjiQMy+fKBetgXYw31Uj0Zh61nSdyJz
-         aMSd+UNrpQsS1PGfium91xP/pI7tFpEGPylJdP/Ikrv8hJNVINAd4u9i2rP8wJ1obUq2
-         kCQfiI3Otr+Yq2n+jVTEMMozemyCD6PshNStZZD7r/HWGC7o6UdgQAE6pdtMbqXPervj
-         TcNw==
+        d=gmail.com; s=20260707; t=1796035172; x=1796639972; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=yURJlLmbuRo63n+AIpmbwtkEqlqTyifC+TJ25PkIXxg=;
+        b=t8kh9n0BUZ3FLGdcWQ8DHUF3eK4E8JAiBw5jtAzAkT4C5VgaHXMIV3HYURiwmJQgPW
+         gAp0aTLBW+LAckpnQUpEIAaOFSu12O4NEDNufeWrMbHh40xP2ic26eZMRqJBfUGpxAFG
+         9G6zH/PCWi+f+ScYlzMeVzKv5fldYBxOo8QlaRShAQXtWvmApBQUZ6KH5nJYpHSyt1dk
+         0dE8wWnF+NEv+qXvrtZNcAGqwByMps6bvhBnObzuo931OmZ3N/zeimTAPDoj5IbI0MUg
+         TC5yXbOVGyO9SP4m9qsGXAmpCQGbygPgGhtcNsZmSQ03YuFhdqVShpqYQSaddVU9s263
+         wyIA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796035005; x=1796639805;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H+5YZaMqDZm69NErbtY60LeeI0bTfuEy9AeUv+lDJu0=;
-        b=OMk4g+2waIFsjg3jgvcIH7jnFw0nl4Ec3T+nrnZ0b25Ap1sUBfW19jqVT554DG+vNz
-         hDJ/YTq9nZqFW8vmRQDn3y4DA4QnA+tdc1DHHjYCWVk8QSrjtPSuNuhTL7AtFDk1F0wX
-         UnsPnvnnA5IK5ZPSG2AMg4x/F64Q0ErUYgqYeY5e2LjdumihJSOnrKnA9t0TQPJNqBhL
-         /NRYtxM5kqa7Q2owhp4O0J0sjnO+38Q0SHx0UWWtAHpWZkMbbvcHMYmol/Z0sN76n4DW
-         8VAFQkOKHl51IY6S7RWxGfhbq5QMtAE1iK3+l1OX5tlFucHgPbid3Vs1r1ktyBqmx4PI
-         +5Jg==
-X-Gm-Message-State: APuU4Z8AtmNCfxz97IrnkxzswmQaszHBDMetXifkDXJRN0mj70iqRVV+
-	rb2vvswmUpguOIJO7wvCTmVUlE7FAydy6ZkVCvm3UTj/M3wgiagZsCoD
-X-Gm-Gg: AZFdTZehgIQXj7hpfI7PhiF4rhtcR032HIOSp3kQ/OvjduZ/I7dOFi2cYsSqI7ZzPuJ
-	W5hX11HCWt/j7x9zUaIUN/Lmi9Krn+badpajiyPE1sQ8NRA4N4kAU1uFTJwisNPyPKMECt+hVFo
-	u2SiMRdKJP54dE5ZbZVm8vzcizL5CJB+Qb2lZSsRQz6VeotyA9AjcQYRwLX3hQdYqhH2NJJfGcM
-	fhBj/WD88gf1URKeu4T5Wylg76NQbXObBProc5A1h6Xu6JwaDUqfG/2w38YlGaphZ2vbBRSospN
-	c6GZJZ1taNTG6+E++06hOV1zC6B/gdWTGjU+MvACMWMwjYyT8hXBzYfBlPjIhTi4Y4B3TAWkUWc
-	NVZzhawRFrbGvz4reqRIh4pGpYs93SLDKF0/AVjUP0+R0ynQi4WowENX3x2StxFFNdSWuCTgtsR
-	z3o0kqCxt+0aJUrGF5gXy7uaUNy/5Z82WOBGZ750v7vqcxo4Ff4du5cMsX23whysGiik0L4K1v+
-	GiFN5LdDr0u8eNrqCXHQp9PnKsAE57fpdDkDC7625o5S+DlwIX1M/yBouF047pZxquAT2rSoFwU
-	hkF9FPSN0ZNYzkDqvsX1K9cj3ZghTYZorzLLx9rXHW62ljm0wcZ4DUIXpKUKStW8pgdrPPoqxHi
-	ymPlKe874OjEKe2BAWKAwjkOxzQc+QxexKhhuVy/XsEcXp0NK
-X-Received: by 2002:a05:6000:4908:b0:4bc:38c7:aad6 with SMTP id ffacd0b85a97d-4be43dbd129mr20135225f8f.36.1796035004842;
-        Mon, 30 Nov 2026 02:36:44 -0800 (PST)
-Received: from fedora.pigeon-monitor.ts.net (host-79-29-251-162.business.telecomitalia.it. [79.29.251.162])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf630esm65461778f8f.16.2026.11.30.02.36.44
+        d=1e100.net; s=20260707; t=1796035172; x=1796639972;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=yURJlLmbuRo63n+AIpmbwtkEqlqTyifC+TJ25PkIXxg=;
+        b=tOXqisi4jgtTnyq2411nlGLwZcER/SG+J5rzFDnmNVogXdzAMKhj3mFpT1OQGmiJYb
+         OgXy2qcpc7RVT6lZgu60wxcUpohb4kbtE3j6V/12napN+K/ZGlTcpSE3DAFNC4jRvsHa
+         mSXWg5hL2KJ0syatEhfOdihaupRXfA2cUSJdSIhGckE47byAjOCUue/Vv2GQYsqV6DBQ
+         r7wo3KFYB6xMJYqV/h2Vo54aoZjWLFmd1j3qznvyMByaCGRtp2yIDxtfID+E3Lh2vaPF
+         5SdbSFqhTo3MHbhgxNggBRgzLDw+NIdeR0CCAI5Ol78tahoFnREh/FCFC5hKEq3zhDTW
+         mbCQ==
+X-Gm-Message-State: APuU4Z/Boki2lfJGiPsoO+soEnUry6+QyO7diCeWb66nG4lU985CXt8I
+	aQQJ8RCMSD4U8zf+HUwVCVaQzcPAtz5YR9yblFL2CgEd13cwl3WI81K+U+NXQA==
+X-Gm-Gg: AZFdTZezmefo6IHPI+FcPhePx53wyORphRCw8OclAzaExb2Y99LY7IIbrIYeZJkSoqh
+	xhnyHD4YKLebpYArI1ZHFh5Br5W8zYpBUHuTD3PiiK023nhUzX00RaD7nFS4bgMVxT1PMZ1Yrh6
+	/KMwqmxb4IGPTsCtLEb6+L8oPKF5ppqvDKZBAm8wF4xknkYdcgNUNofBTzjr1hxjUqLL3Si/Pa2
+	7lzHXGSrDxrzAlxvPnnCVHb51+Uf9/pA5psAxfsmtvWLKqhBgpowC2+KjX/P2zxKbdYBouhkIY2
+	RIqs53pfIHXCZzzKx/BNVWnnb891o0iv+t3RqrZWh0itV3jtYiigTD3GDB7hhV/K/ZHVGBThlhc
+	FNA3ukDfJzSQ8nHvFaQ2SO1xIOYtY7cAy9WrkkqRO6zFY5itioEO/BVt+5p8OS3etBD3DKsKldy
+	GGs3gzDDtZWkK5qFT5KuNLQ8u13nhudv8Gg/jDml1MM+U+Huj4wi6fdJ7ZcJ9pNkwejUjSUE88a
+	r0fP/bzEjbjlvktM6XCrTd8mqVG3dyIZPsZbmwDv9HWJFSa6AmXW9lUxSw3A60=
+X-Received: by 2002:a05:6870:781b:b0:48f:e25e:e203 with SMTP id 586e51a60fabf-4ca173f9df8mr17528300fac.52.1796035171828;
+        Mon, 30 Nov 2026 02:39:31 -0800 (PST)
+Received: from [172.17.0.2] ([20.65.155.193])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc60497300sm29968944fac.11.2026.11.30.02.39.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 02:36:44 -0800 (PST)
-From: Lorenzo Ferrari <loreferro01@gmail.com>
-To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Marcel Holtmann <marcel@holtmann.org>
-Cc: linux-bluetooth@vger.kernel.org,
-	Lorenzo Ferrari <loreferro01@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] Bluetooth: RFCOMM: Serialize tty unparenting with hci_conn_del_sysfs()
-Date: Mon, 30 Nov 2026 11:35:29 +0100
-Message-ID: <20261130103529.65147-1-loreferro01@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261117185737.3758255-17-luiz.dentz@gmail.com>
-References: <20261117185737.3758255-17-luiz.dentz@gmail.com>
+        Mon, 30 Nov 2026 02:39:31 -0800 (PST)
+Message-ID: <6b0d5263.d0a16cdd.35d7fa.d8f3@mx.google.com>
+Date: Mon, 30 Nov 2026 02:39:31 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============1197115515458338297=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -99,147 +88,110 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, mjg59@srcf.ucam.org
+Subject: RE: shared/gatt-client: Do not assume single descriptor is CCC
+In-Reply-To: <20261130073318.152100-1-mjg59@srcf.ucam.org>
+References: <20261130073318.152100-1-mjg59@srcf.ucam.org>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-An RFCOMM tty device is reparented under the hci_conn device of its peer
-by rfcomm_reparent_device(), which calls device_move() with hdev->lock
-held. When the ACL link goes away, hci_conn_del_sysfs(), also under
-hdev->lock, moves the rfcomm tty children of the connection to no
-parent. Two other paths touch the tty's parent without that lock:
+--===============1197115515458338297==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
 
- - rfcomm_dev_shutdown() moves the tty to no parent itself;
- - rfcomm_dev_destruct() unregisters the tty device. device_del() reads
-   dev->parent once on entry and later calls
-   klist_del(&dev->p->knode_parent) for that parent.
+VGhpcyBpcyBhdXRvbWF0ZWQgZW1haWwgYW5kIHBsZWFzZSBkbyBub3QgcmVwbHkgdG8gdGhpcyBl
+bWFpbCEKCkRlYXIgc3VibWl0dGVyLAoKVGhhbmsgeW91IGZvciBzdWJtaXR0aW5nIHRoZSBwYXRj
+aGVzIHRvIHRoZSBsaW51eCBibHVldG9vdGggbWFpbGluZyBsaXN0LgpUaGlzIGlzIGEgQ0kgdGVz
+dCByZXN1bHRzIHdpdGggeW91ciBwYXRjaCBzZXJpZXM6ClBXIExpbms6aHR0cHM6Ly9wYXRjaHdv
+cmsua2VybmVsLm9yZy9zZXJpZXMvMTIyNjQyMC8KCi0tLVRlc3QgcmVzdWx0LS0tCgpUZXN0IFN1
+bW1hcnk6CkNoZWNrUGF0Y2ggICAgICAgICAgICAgICAgICAgIEZBSUwgICAgICAwLjQzIHNlY29u
+ZHMKR2l0TGludCAgICAgICAgICAgICAgICAgICAgICAgUEFTUyAgICAgIDAuMjcgc2Vjb25kcwpC
+dWlsZEVsbCAgICAgICAgICAgICAgICAgICAgICBQQVNTICAgICAgMTguNzUgc2Vjb25kcwpCbHVl
+ek1ha2UgICAgICAgICAgICAgICAgICAgICBQQVNTICAgICAgMjc2LjA2IHNlY29uZHMKTWFrZUNo
+ZWNrICAgICAgICAgICAgICAgICAgICAgRkFJTCAgICAgIDQuMTIgc2Vjb25kcwpNYWtlRGlzdGNo
+ZWNrICAgICAgICAgICAgICAgICBGQUlMICAgICAgMTEzLjY2IHNlY29uZHMKQ2hlY2tWYWxncmlu
+ZCAgICAgICAgICAgICAgICAgRkFJTCAgICAgIDE3Mi45MyBzZWNvbmRzCkNoZWNrU21hdGNoICAg
+ICAgICAgICAgICAgICAgIFBBU1MgICAgICAyNTIuNTEgc2Vjb25kcwpibHVlem1ha2VleHRlbGwg
+ICAgICAgICAgICAgICBQQVNTICAgICAgOTMuNDAgc2Vjb25kcwpUZXN0RnVuY3Rpb25hbCAgICAg
+ICAgICAgICAgICBQQVNTICAgICAgMTEyOC44NyBzZWNvbmRzCkluY3JlbWVudGFsQnVpbGQgICAg
+ICAgICAgICAgIFBBU1MgICAgICAyNzcuMjQgc2Vjb25kcwpTY2FuQnVpbGQgICAgICAgICAgICAg
+ICAgICAgICBQQVNTICAgICAgOTcxLjg4IHNlY29uZHMKCkRldGFpbHMKIyMjIyMjIyMjIyMjIyMj
+IyMjIyMjIyMjIyMjIyMjClRlc3Q6IENoZWNrUGF0Y2ggLSBGQUlMCkRlc2M6IFJ1biBjaGVja3Bh
+dGNoLnBsIHNjcmlwdApPdXRwdXQ6CnNoYXJlZC9nYXR0LWNsaWVudDogRG8gbm90IGFzc3VtZSBz
+aW5nbGUgZGVzY3JpcHRvciBpcyBDQ0MKRVJST1I6R0lUX0NPTU1JVF9JRDogUGxlYXNlIHVzZSBn
+aXQgY29tbWl0IGRlc2NyaXB0aW9uIHN0eWxlICdjb21taXQgPDEyKyBjaGFycyBvZiBzaGExPiAo
+Ijx0aXRsZSBsaW5lPiIpJyAtIGllOiAnY29tbWl0IGU4YjllNmUzMzA4NyAoInNoYXJlZC9nYXR0
+LWNsaWVudDogQXV0b21hdGljYWxseSBhZGQgQ0NDIHdoZW4gZGlzY292ZXJpbmciKScKIzEwMzog
+CmU4YjllNmUzMzA4NyBpbXBsZW1lbnRzIHRoaXMgbG9naWMsIGFuZCBhc3NpZ25zIHRoZSBkZXNj
+cmlwdG9yIHRvIHRoZQoKV0FSTklORzpDT01NSVRfTE9HX0xPTkdfTElORTogUHJlZmVyIGEgbWF4
+aW11bSA3NSBjaGFycyBwZXIgbGluZSAocG9zc2libGUgdW53cmFwcGVkIGNvbW1pdCBkZXNjcmlw
+dGlvbj8pCiMxMTk6IAogICAgICBkZWNsIDB4MDAxMSwgdmFsdWUgMHgwMDEyLCBwcm9wcyAweDFl
+IChyZWFkL3dyaXRlLW5vLXJlc3Avd3JpdGUvbm90aWZ5KQoKRVJST1I6R0lUX0NPTU1JVF9JRDog
+UGxlYXNlIHVzZSBnaXQgY29tbWl0IGRlc2NyaXB0aW9uIHN0eWxlICdjb21taXQgPDEyKyBjaGFy
+cyBvZiBzaGExPiAoIjx0aXRsZSBsaW5lPiIpJyAtIGllOiAnY29tbWl0IGU4YjllNmUzMzA4NyAo
+InNoYXJlZC9nYXR0LWNsaWVudDogQXV0b21hdGljYWxseSBhZGQgQ0NDIHdoZW4gZGlzY292ZXJp
+bmciKScKIzEzMjogClVzZXIgRGVzY3JpcHRpb24gcmF0aGVyIHRoYW4gQ0NDLiBlOGI5ZTZlMzMw
+ODcgbWVhbnMgd2UgYXNzdW1lIHRoYXQgaXQncwoKRVJST1I6R0lUX0NPTU1JVF9JRDogUGxlYXNl
+IHVzZSBnaXQgY29tbWl0IGRlc2NyaXB0aW9uIHN0eWxlICdjb21taXQgPDEyKyBjaGFycyBvZiBz
+aGExPiAoIjx0aXRsZSBsaW5lPiIpJyAtIGllOiAnY29tbWl0IGU4YjllNmUzMzA4NyAoInNoYXJl
+ZC9nYXR0LWNsaWVudDogQXV0b21hdGljYWxseSBhZGQgQ0NDIHdoZW4gZGlzY292ZXJpbmciKScK
+IzE0MTogClRoaXMgcGF0Y2ggcmV2ZXJ0cyBtb3N0IG9mIGU4YjllNmUzMzA4NyBhbmQgYWRkcyBh
+ZGRpdGlvbmFsIHRlc3QgY2FzZXMKCi9ob21lL3J1bm5lci93b3JrL2JsdWV6L2JsdWV6L3NyYy9w
+YXRjaC8xNTAzNjQzNS5wYXRjaCB0b3RhbDogMyBlcnJvcnMsIDEgd2FybmluZ3MsIDY4IGxpbmVz
+IGNoZWNrZWQKCk5PVEU6IEZvciBzb21lIG9mIHRoZSByZXBvcnRlZCBkZWZlY3RzLCBjaGVja3Bh
+dGNoIG1heSBiZSBhYmxlIHRvCiAgICAgIG1lY2hhbmljYWxseSBjb252ZXJ0IHRvIHRoZSB0eXBp
+Y2FsIHN0eWxlIHVzaW5nIC0tZml4IG9yIC0tZml4LWlucGxhY2UuCgovaG9tZS9ydW5uZXIvd29y
+ay9ibHVlei9ibHVlei9zcmMvcGF0Y2gvMTUwMzY0MzUucGF0Y2ggaGFzIHN0eWxlIHByb2JsZW1z
+LCBwbGVhc2UgcmV2aWV3LgoKTk9URTogSWdub3JlZCBtZXNzYWdlIHR5cGVzOiBDT01NSVRfTUVT
+U0FHRSBDT01QTEVYX01BQ1JPIENPTlNUX1NUUlVDVCBGSUxFX1BBVEhfQ0hBTkdFUyBNSVNTSU5H
+X1NJR05fT0ZGIFBSRUZFUl9QQUNLRUQgU1BEWF9MSUNFTlNFX1RBRyBTUExJVF9TVFJJTkcgU1ND
+QU5GX1RPX0tTVFJUTwoKTk9URTogSWYgYW55IG9mIHRoZSBlcnJvcnMgYXJlIGZhbHNlIHBvc2l0
+aXZlcywgcGxlYXNlIHJlcG9ydAogICAgICB0aGVtIHRvIHRoZSBtYWludGFpbmVyLCBzZWUgQ0hF
+Q0tQQVRDSCBpbiBNQUlOVEFJTkVSUy4KCgojIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMK
+VGVzdDogTWFrZUNoZWNrIC0gRkFJTApEZXNjOiBSdW4gQmx1ZXogTWFrZSBDaGVjawpPdXRwdXQ6
+CgouL3Rlc3QtZHJpdmVyOiBsaW5lIDExOTogNDEzNjYgQWJvcnRlZCAgICAgICAgICAgICAgICAg
+ICAgIiRAIiA+PiAiJGxvZ19maWxlIiAyPiYxCi4vdGVzdC1kcml2ZXI6IGxpbmUgMTE5OiA0MTM3
+NiBBYm9ydGVkICAgICAgICAgICAgICAgICAgICAiJEAiID4+ICIkbG9nX2ZpbGUiIDI+JjEKLi90
+ZXN0LWRyaXZlcjogbGluZSAxMTk6IDQxNDQ2IEFib3J0ZWQgICAgICAgICAgICAgICAgICAgICIk
+QCIgPj4gIiRsb2dfZmlsZSIgMj4mMQouL3Rlc3QtZHJpdmVyOiBsaW5lIDExOTogNDE0ODkgQWJv
+cnRlZCAgICAgICAgICAgICAgICAgICAgIiRAIiA+PiAiJGxvZ19maWxlIiAyPiYxCm1ha2VbM106
+ICoqKiBbTWFrZWZpbGU6MTA0MzY6IHRlc3Qtc3VpdGUubG9nXSBFcnJvciAxCm1ha2VbMl06ICoq
+KiBbTWFrZWZpbGU6MTA1NzE6IGNoZWNrLVRFU1RTXSBFcnJvciAyCm1ha2VbMV06ICoqKiBbTWFr
+ZWZpbGU6MTEwNzQ6IGNoZWNrLWFtXSBFcnJvciAyCm1ha2U6ICoqKiBbTWFrZWZpbGU6MTEwNzY6
+IGNoZWNrXSBFcnJvciAyCiMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIwpUZXN0OiBNYWtl
+RGlzdGNoZWNrIC0gRkFJTApEZXNjOiBSdW4gQmx1ZXogTWFrZSBEaXN0Y2hlY2sKT3V0cHV0OgoK
+bWFrZVs0XTogd2FybmluZzogLWo0IGZvcmNlZCBpbiBzdWJtYWtlOiByZXNldHRpbmcgam9ic2Vy
+dmVyIG1vZGUuCi4uLy4uL3Rlc3QtZHJpdmVyOiBsaW5lIDExOTogNzIxMjMgQWJvcnRlZCAgICAg
+ICAgICAgICAgICAgICAgKGNvcmUgZHVtcGVkKSAiJEAiID4+ICIkbG9nX2ZpbGUiIDI+JjEKLi4v
+Li4vdGVzdC1kcml2ZXI6IGxpbmUgMTE5OiA3MjEzMSBBYm9ydGVkICAgICAgICAgICAgICAgICAg
+ICAoY29yZSBkdW1wZWQpICIkQCIgPj4gIiRsb2dfZmlsZSIgMj4mMQouLi8uLi90ZXN0LWRyaXZl
+cjogbGluZSAxMTk6IDcyMTcxIEFib3J0ZWQgICAgICAgICAgICAgICAgICAgIChjb3JlIGR1bXBl
+ZCkgIiRAIiA+PiAiJGxvZ19maWxlIiAyPiYxCi4uLy4uL3Rlc3QtZHJpdmVyOiBsaW5lIDExOTog
+NzIyMDIgQWJvcnRlZCAgICAgICAgICAgICAgICAgICAgKGNvcmUgZHVtcGVkKSAiJEAiID4+ICIk
+bG9nX2ZpbGUiIDI+JjEKbWFrZVs0XTogKioqIFtNYWtlZmlsZToxMDQzNjogdGVzdC1zdWl0ZS5s
+b2ddIEVycm9yIDEKbWFrZVszXTogKioqIFtNYWtlZmlsZToxMDU3MTogY2hlY2stVEVTVFNdIEVy
+cm9yIDIKbWFrZVsyXTogKioqIFtNYWtlZmlsZToxMTA3NDogY2hlY2stYW1dIEVycm9yIDIKbWFr
+ZVsxXTogKioqIFtNYWtlZmlsZToxMTA3NjogY2hlY2tdIEVycm9yIDIKbWFrZTogKioqIFtNYWtl
+ZmlsZToxMDk5MzogZGlzdGNoZWNrXSBFcnJvciAxCiMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMj
+IyMjIwpUZXN0OiBDaGVja1ZhbGdyaW5kIC0gRkFJTApEZXNjOiBSdW4gQmx1ZXogTWFrZSBDaGVj
+ayB3aXRoIFZhbGdyaW5kCk91dHB1dDoKCnRvb2xzL21nbXQtdGVzdGVyLmM6IEluIGZ1bmN0aW9u
+IOKAmG1haW7igJk6CnRvb2xzL21nbXQtdGVzdGVyLmM6MTQ1MTg6NTogbm90ZTogdmFyaWFibGUg
+dHJhY2tpbmcgc2l6ZSBsaW1pdCBleGNlZWRlZCB3aXRoIOKAmC1mdmFyLXRyYWNraW5nLWFzc2ln
+bm1lbnRz4oCZLCByZXRyeWluZyB3aXRob3V0CjE0NTE4IHwgaW50IG1haW4oaW50IGFyZ2MsIGNo
+YXIgKmFyZ3ZbXSkKICAgICAgfCAgICAgXn5+fgptYWtlWzNdOiB3YXJuaW5nOiAtajQgZm9yY2Vk
+IGluIHN1Ym1ha2U6IHJlc2V0dGluZyBqb2JzZXJ2ZXIgbW9kZS4KLi90ZXN0LWRyaXZlcjogbGlu
+ZSAxMTk6IDEwMjM4OSBBYm9ydGVkICAgICAgICAgICAgICAgICAgICAoY29yZSBkdW1wZWQpICIk
+QCIgPj4gIiRsb2dfZmlsZSIgMj4mMQouL3Rlc3QtZHJpdmVyOiBsaW5lIDExOTogMTAyMzk5IEFi
+b3J0ZWQgICAgICAgICAgICAgICAgICAgIChjb3JlIGR1bXBlZCkgIiRAIiA+PiAiJGxvZ19maWxl
+IiAyPiYxCi4vdGVzdC1kcml2ZXI6IGxpbmUgMTE5OiAxMDI0NTkgQWJvcnRlZCAgICAgICAgICAg
+ICAgICAgICAgKGNvcmUgZHVtcGVkKSAiJEAiID4+ICIkbG9nX2ZpbGUiIDI+JjEKLi90ZXN0LWRy
+aXZlcjogbGluZSAxMTk6IDEwMjQ4OSBBYm9ydGVkICAgICAgICAgICAgICAgICAgICAoY29yZSBk
+dW1wZWQpICIkQCIgPj4gIiRsb2dfZmlsZSIgMj4mMQptYWtlWzNdOiAqKiogW01ha2VmaWxlOjEw
+NDM2OiB0ZXN0LXN1aXRlLmxvZ10gRXJyb3IgMQptYWtlWzJdOiAqKiogW01ha2VmaWxlOjEwNTcx
+OiBjaGVjay1URVNUU10gRXJyb3IgMgptYWtlWzFdOiAqKiogW01ha2VmaWxlOjExMDc0OiBjaGVj
+ay1hbV0gRXJyb3IgMgptYWtlOiAqKiogW01ha2VmaWxlOjExMDc2OiBjaGVja10gRXJyb3IgMgoK
+Cmh0dHBzOi8vZ2l0aHViLmNvbS9ibHVlei9ibHVlei9wdWxsLzI5NDcKCi0tLQpSZWdhcmRzLApM
+aW51eCBCbHVldG9vdGgKCg==
 
-If hci_conn_del_sysfs() moves the tty while device_del() is between
-those two points, the node has already been removed from the parent's
-klist and its klist pointer cleared, and device_del() unlinks it again:
-
-  RFCOMMRELEASEDEV                   HCI Disconnection Complete
-  device_del(tty)
-    parent = dev->parent (hci0:1)
-                                     hci_conn_del_sysfs()
-                                       device_move(tty, NULL)
-                                         klist_remove(knode_parent)
-    klist_del(&dev->p->knode_parent)
-      klist_put(): knode_klist() is NULL
-
-  KASAN: null-ptr-deref in range [0x0000000000000058-0x000000000000005f]
-  RIP: 0010:klist_put+0x47/0x160
-  Call Trace:
-   device_del+0x1ee/0xc90
-   device_destroy+0x8a/0xd0
-   tty_unregister_device+0x79/0x1c0
-   rfcomm_dev_destruct+0x11a/0x280
-   rfcomm_dev_ioctl+0x1b7/0x1a70
-
-Commit 9b851b09b392 ("Bluetooth: hci_sysfs: Fix NULL pointer dereference
-in device_del()") removed the same race for BNEP network devices by
-limiting hci_conn_del_sysfs() to rfcomm ttys again; for the ttys it is
-still there.
-
-Detach the tty from its parent under hdev->lock, found with the same
-route lookup as rfcomm_reparent_device(), in rfcomm_dev_shutdown() and
-before tty_unregister_device() in rfcomm_dev_destruct(). Every move of
-the tty and its unregistration are then serialized with
-hci_conn_del_sysfs(): either it has already moved the tty, or the tty is
-no longer a child of the connection when it looks for it, and
-device_del() always runs with no parent.
-
-Reproduced on bluetooth.git (77bc0f253ff9) with a vhci controller: an
-L2CAP connect brings up an ACL link, RFCOMMCREATEDEV creates a tty that
-is reparented under hci0:1, and RFCOMMRELEASEDEV races an HCI
-Disconnection Complete event. The window is narrow, so it was widened
-with a 200 ms msleep() in device_del() for rfcomm devices; with it the
-first round crashes as above. With this patch, with and without the
-delay, 100 rounds of each ordering, 100 rounds that also open and close
-the tty (rfcomm_dev_shutdown()) and the syzbot BNEP reproducer ran with
-no KASAN or lockdep report.
-The race was analyzed with the help of an AI
-assistant (Claude); the reproducer and the tests above were run locally.
-
-Fixes: acea6852f32b ("[BLUETOOTH]: Move children of connection device to NULL before connection down.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lorenzo Ferrari <loreferro01@gmail.com>
----
-This overlaps with "[PATCH v1 16/16] Bluetooth: RFCOMM: Serialize tty
-device reparenting", which was not applied with the rest of the series.
-An RFCOMM-local mutex serializes shutdown with reparent, but the tty is
-also moved by hci_conn_del_sysfs() under hdev->lock and unregistered by
-rfcomm_dev_destruct() with no lock held. Taking hdev->lock, which
-reparent and hci_conn_del_sysfs() already hold, covers all of these
-paths, so this could replace 16/16. I can share the reproducer if useful.
-
- net/bluetooth/rfcomm/tty.c | 39 ++++++++++++++++++++++++++++++++++----
- 1 file changed, 35 insertions(+), 4 deletions(-)
-
-diff --git a/net/bluetooth/rfcomm/tty.c b/net/bluetooth/rfcomm/tty.c
-index 745cf1e4bb..98ae59a7a4 100644
---- a/net/bluetooth/rfcomm/tty.c
-+++ b/net/bluetooth/rfcomm/tty.c
-@@ -74,6 +74,37 @@ static void rfcomm_dev_modem_status(struct rfcomm_dlc *dlc, u8 v24_sig);
- 
- /* ---- Device functions ---- */
- 
-+/* Detach the tty device from the hci_conn device it was reparented under.
-+ *
-+ * hci_conn_del_sysfs() moves the rfcomm tty children of a connection that
-+ * goes away to no parent, under hdev->lock, and rfcomm_reparent_device()
-+ * moves the tty under a connection with the same lock held. Any other move,
-+ * and the unregistration of the tty device, must be serialized with those:
-+ * device_del() reads dev->parent once and later unlinks the device from that
-+ * parent's klist, so a concurrent device_move() makes it unlink a node that
-+ * is no longer on any list.
-+ */
-+static void rfcomm_dev_unparent(struct rfcomm_dev *dev)
-+{
-+	struct device *tty_dev = READ_ONCE(dev->tty_dev);
-+	struct hci_dev *hdev;
-+
-+	if (!tty_dev)
-+		return;
-+
-+	hdev = hci_get_route(&dev->dst, &dev->src, BDADDR_BREDR);
-+	if (hdev)
-+		hci_dev_lock(hdev);
-+
-+	if (tty_dev->parent)
-+		device_move(tty_dev, NULL, DPM_ORDER_DEV_LAST);
-+
-+	if (hdev) {
-+		hci_dev_unlock(hdev);
-+		hci_dev_put(hdev);
-+	}
-+}
-+
- static void rfcomm_dev_destruct(struct tty_port *port)
- {
- 	struct rfcomm_dev *dev = container_of(port, struct rfcomm_dev, port);
-@@ -89,8 +120,10 @@ static void rfcomm_dev_destruct(struct tty_port *port)
- 
- 	rfcomm_dlc_put(dlc);
- 
--	if (dev->tty_dev)
-+	if (dev->tty_dev) {
-+		rfcomm_dev_unparent(dev);
- 		tty_unregister_device(rfcomm_tty_driver, dev->id);
-+	}
- 
- 	mutex_lock(&rfcomm_dev_lock);
- 	list_del(&dev->list);
-@@ -127,10 +160,8 @@ static bool rfcomm_dev_carrier_raised(struct tty_port *port)
- static void rfcomm_dev_shutdown(struct tty_port *port)
- {
- 	struct rfcomm_dev *dev = container_of(port, struct rfcomm_dev, port);
--	struct device *tty_dev = READ_ONCE(dev->tty_dev);
- 
--	if (tty_dev && tty_dev->parent)
--		device_move(tty_dev, NULL, DPM_ORDER_DEV_LAST);
-+	rfcomm_dev_unparent(dev);
- 
- 	/* close the dlc */
- 	rfcomm_dlc_close(dev->dlc, 0);
--- 
-2.54.0
-
+--===============1197115515458338297==--
