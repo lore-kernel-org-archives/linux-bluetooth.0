@@ -1,92 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796021280;
-	b=uEOEyhtYCcB3OyPzlDDrMAZsxiZlYVX894oi1bKKDwK/chlpa/3ew/C3Qqy1AxHdElsl
-	 B2QInICsFZe03zVVtrL1Y3i6/o+fMyiV2JiUsAg8ZpBR+xXOnJT/BmTzqvqz0AmWT/WPt
-	 eg8HYm9w9+wDeJow0o02j2bRA981mPTxPcAbzHeMOckCgb2aEZtmzBGhHi4jiGFUHN0qi
-	 3FPvlbJNwDEfajS/i4x6wU/Mo1Ti8GCupd5Ro+7WDn3NNOU2ZTlBkJdrhp7dcWPxRN/1E
-	 EvsyzJe+Jtrw8Iye/gA4gsJF3nlQH4TNJQUxcxJhSmnUrt2o7Tc4CmL7bQb1EpZY7qg==
+	t=1796024018;
+	b=dvEU1Dxw9BIe95WsAg+xHwRlq4vcx36Cd+5WPL2R72C/lmqGE0gYFNPcXHveWnLLHD0V
+	 mzifAmLs4eW4NVexbSzsYtdC3hCU4qU8FojeZMiGy0y5LWG9KaRQ7QbEHjCPANMOdn1Pc
+	 +7uT4U07g+1ETxV3w+WI41B/Bj3wGo9f3YQWpRkfaALIJMX1hBSWjLd4t2UQg1RSKdZAi
+	 tBwY/vzIzbs5DEq1VWoOPdb6unpPHQj75ttOnXbtZ/tDeXsbyt6kgb1ZNYQHdcPtgADs/
+	 wrlXjAtlgRB4DiL7otBjDIITxCQJL9AMoHAso8lo3Yuwm8BmjXLWCHm3rbYUelcLhjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796021280;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024018;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/yYoli+fGkNZRmXe6O2vphy7Wf7vGYwtLrvdhiCnNcg=;
-	b=BrVKG0DgF9QqfZVY45tbCqmde1+ZUuJo2ev6shfo+gX994wQN/MWH/gmWIroW2VUOwcG
-	 Cm2C3Vc1VWu4+YUXKhq9JfY0J0NHMm7WBw6CPCCYQEGnQDAuu2ywLSUtVqVrzbjy3VPrb
-	 tkB74AF5YcTkXHZpPE7efF3QVEkXO9TZddUtvGj5aRPOOtilqF/G8A6Fm84KbAsJ1kzpw
-	 x2bac1l4F79tPvG8Q8zyAGBEYio39pbaXAF+OhxyJ4ZkXgBcrBf6G0MfLbYPMogTMVXGW
-	 WnLO5TvEZC6nexdl/Un3/7r69Z0HEcRRKK+yMQXpikbIjjDVNPqG1Sqc27vSpc3gPBQ==
+	bh=863BW43qxY+3Ltrf6MGcIUWlcD8DP1NRlxWVZSR1ylo=;
+	b=HMDTafMvg5+8tFN8IZrYXxkcFbpvY6NG4eNyqh0IZaOb1SSgoq4nYs61adPA6gZrX792
+	 UtM+w+cTI77eLvHGXwt6FhUgfBpAabENqA3i1v1qWhNZlnzjMYPNe2tODdH7HZqtteuro
+	 k9u8GSsAkIg/PT1qs9tHX6xP2MEskkd+32b7eEWgfpVIR328Rr55KWnPxly4p0ip7faXh
+	 58MmvdhTPpIivW2/G85tN8ZdqvrM58FrDq65W3Zd6K/1pWoFkJgHrUEk9OyVLF1BU4HBH
+	 8bP5O2NGEZQTA0tVrgzNyI1eQvVEW1ukE6tDd492g7S5xCcsXv+BfN4/Sw0IVGAgP3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K3OXsUng;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dmarc=fail header.from=srcf.ucam.org;
+	spf=pass smtp.mailfrom=codon.org.uk;
+	arc=none smtp.remote-ip=209.85.215.225
+Received: from mail-pg1-f225.google.com (mail-pg1-f225.google.com [209.85.215.225])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E999606A320
-	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 06:47:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E999606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K3OXsUng
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a5348aaba5so11562995e9.0
-        for <linux-bluetooth@vger.kernel.org>; Sun, 29 Nov 2026 22:47:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796021278; x=1796626078; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/yYoli+fGkNZRmXe6O2vphy7Wf7vGYwtLrvdhiCnNcg=;
-        b=K3OXsUngcwra78cALLU3LBaSSYQWIBsqYL+VEYd6ZFIX2Vs0aL4Dv0c5PEeCVY8gbS
-         KmAcsyJb5EE3807PFWxWbRPyFuD1YO3XKqzHy0ovvfzOK2gB2TAKluVZDM+68NeBl9/T
-         2aiBaBd0jzw33z3uz8kSsrPKKuwcex0IjCrtqJVtBEpOEVpG44vCnG7VAoK2zco07fMt
-         y8pjE5/aH5rnR0XnusQF/qaRPPQp/CHOQvSLl5iYRCrmssX8kVrpBKfpewBQUZwJZUgz
-         OQphbtVTHMap0AR7ZbO4KRS+2mzedH/xO0eHcBDbW+aXIMmI6775HUQ0YJJk0NAv2xRd
-         FZbA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DB3F606A31C
+	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 07:33:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DB3F606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=srcf.ucam.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codon.org.uk
+Received: by mail-pg1-f225.google.com with SMTP id 41be03b00d2f7-cdb684859cbso5885151a12.1
+        for <linux-bluetooth@vger.kernel.org>; Sun, 29 Nov 2026 23:33:37 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796021278; x=1796626078;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/yYoli+fGkNZRmXe6O2vphy7Wf7vGYwtLrvdhiCnNcg=;
-        b=xoBlmh5OOVF0R8/u/iNEPSaxneatr8cuSC614NnBMlM5/LY03yBbpqM0oKFvPiV6lQ
-         IT9sc6Mks00PXm7sJJLM4Pn0XIJC0tEIl5+kcp+s7azZydbslX7XcUhoL3WW9VAGN9Xd
-         7WUw/EmEWR/B7bAmjY8UiY0tfTPssgIeLYaPUOjBBqicqtMwShYHngm1Qkt+6R/bHPHY
-         0DKmSi1ouHyOIi72+nTpbSlURrDhTMFlc55F3SdlQqBUOJDVrswIxwynaBCc7EOjFPip
-         UGxIQ6StJlBrBc+uS3dwKQ+4v7ah9Bda3W0E0TjHUCCsY02J+PoFEbk/p4VPZBUMIjap
-         7Heg==
-X-Gm-Message-State: APuU4Z+1PoiwOY8/BYL5OtEaBjKslsvQWVXDZfdY79B3R3kCSChOMvqN
-	Pkgcl9XPfC9m395FfjrV28i4i075upEG35Lp3/MhCUAE5sEJHkNQ9qeiA/B2ijqn
-X-Gm-Gg: AZFdTZdd7dSonPTjfILVzjObtrIYQ9bu/z0PMjzYZjcELQWlYqs31hgQP74CuvUMIZw
-	KDexj0BcK5bAHTFoPUNghmXckxmXqS3xB0qolgcIrEFLxq4rfv23pe9lziH0PbGUV3/ljqon0qJ
-	brIuHFk851RSOeIdc59d6/tj4GhovXr/AVQjKF/PfPUuDGdEYProi25pv4ezviTJpOhZnB1Uric
-	HDaZe3HONf/K30BAQxtjVrrZrdluyvVbM796KDPnWY4K0Xl4v6rjuGlgY9eu2gijs18YdOTpt+T
-	dL+nLq6MCQ4RwlqZWR1d2F2kSMfhzRGHa6CdfeEe+MpDlooj4Gw5Q+BaY2IwejxnWndpg7Mu53k
-	KDBM8r18wU6SlnAMv9yepI1/QD5tLVYFOWBnRm+UF0ioCD7G/hxoKmSpbTCjryXfDqWcpNgkGJz
-	TOonT/kdeKrCPzzoK+nXBthn9kCoE/5/sl9rSsPDk+3tY3VTRjtfn/SI9DdBMADyJQ3rA2be6xb
-	c7mcqs5WXAQ8nf5pr6n3kSAUPAkIWz1e0cyzGOfA65WH8MSimEbgx8q50l3pV78QbVZVtza7S4+
-	2oQaMR/pRlL4+n9rLpPhdiL0y735MxvUMY5mRW6EtqYhaz1anb/6zDP9qtlQ6/Z/hD/7TcyR
-X-Received: by 2002:a05:600c:34c5:b0:4bb:bf7e:e264 with SMTP id 5b1f17b1804b1-4bbbf7ee3c5mr100062845e9.2.1796021277736;
-        Sun, 29 Nov 2026 22:47:57 -0800 (PST)
-Received: from localhost.localdomain ([193.255.169.14])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b10b2c9sm64802439f8f.31.2026.11.29.22.47.57
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 22:47:57 -0800 (PST)
-From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
+        d=1e100.net; s=20260707; t=1796024017; x=1796628817;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=863BW43qxY+3Ltrf6MGcIUWlcD8DP1NRlxWVZSR1ylo=;
+        b=M1ONYJsbvazEkFb5qNP5NfnxYaHRcK2cf9GnVdWmry+By+D0FDjnDRf5K3thTmSvdl
+         FCOM3MZRQNpqiiNSHeH6Qt7CluljquChi5eTdEM9YucH/1EDInnyM7SOq4//FWCcXGI/
+         DfnGOOujwdVIRCUYnIEl+r767LiZ67P3DB/h12k1s/4kvAPkXHi3mH64zRMpOkTzQBz4
+         gavdiDW/gtRt2XROVdpbLqMRYLBlwyi2tIciyNQkckC7t+EOo2LfpGoqvfsVsRuGxrkm
+         DmiqwfqKVBrut0OYh8ZUC/7E5he+cIV599uGJn5IPrfFzaQyInNXLP4LVM6XYVwo+FYm
+         35Qw==
+X-Gm-Message-State: APuU4Z9Q1XHN4gaPWDsBX8wxOXYc0vOmIidkvtGeWveJ+q74jdOlys0w
+	wU6RbmYwTb7bwa/cKaECIUr0gQz4hZJKGswlTxmvWHUOszevFLzHKWeOyqiju61yyRB9B+NhPwl
+	g/OuZ8zdQFKTCZ41sw7k62uDyZrbHnnRFDMeG
+X-Gm-Gg: AZFdTZdoEUIUq+Rzr7i6D83XD/JpYPrecdhEGDOdQZ+9/ukO6/1M6oYWavq1HR5kXTk
+	lwZMUL9S9Xf0JFbCrwBnvhNKNO63VVix5JsB8YYwYsWkeeW1gHSipyO5M6+oGiOvQ2DijksdVhk
+	1Q4IBqNoiVz4m4mQOt53+hjXa2YH0qPjpwgxaTp3RKadYwZkIB4fbPDyEjhejZwy59+YqjluD7G
+	jEyq+KAKZjxLhh+Hb+prdfVzDWhjU74cjx/tLuAK/4MJpzP48n/LkRkmw5Ay3yM7gzojYnJTSEa
+	sW8Qrdzv7iVfDGhbGr+JBwCWMXr9hgcDOrGv6WlkCov/K6aJehXWOAYCwIEzBrxl5X/G0UMsBHG
+	DNXegsmL16q+dI/TQSowCi6I1ryxw4ZyW
+X-Received: by 2002:a17:90b:2651:b0:3ab:c80:9370 with SMTP id 98e67ed59e1d1-3b4dd2defcbmr12928858a91.20.1796024016698;
+        Sun, 29 Nov 2026 23:33:36 -0800 (PST)
+Received: from cavan.codon.org.uk (207-53-253-74.PUBLIC.monkeybrains.net. [207.53.253.74])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b41ae12863sm21629838a91.6.2026.11.29.23.33.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 23:33:36 -0800 (PST)
+X-Relaying-Domain: codon.org.uk
+Received: from fedora (207-53-253-74.PUBLIC.monkeybrains.net [207.53.253.74])
+	by cavan.codon.org.uk (Postfix) with ESMTPSA id 988741066DED;
+	Sun, 29 Nov 2026 23:33:35 -0800 (PST)
+From: Matthew Garrett <mjg59@srcf.ucam.org>
 To: linux-bluetooth@vger.kernel.org
-Cc: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
-Subject: [PATCH] Bluetooth: btusb: free skb and setup packet of deferred TX URBs
-Date: Mon, 30 Nov 2026 09:47:51 +0300
-Message-ID: <20261130064751.50405-1-ahmetbilalyazicioglu@gmail.com>
-X-Mailer: git-send-email 2.56.0
+Cc: Matthew Garrett <mjg59@srcf.ucam.org>
+Subject: [PATCH] shared/gatt-client: Do not assume single descriptor is CCC
+Date: Sun, 29 Nov 2026 23:33:18 -0800
+Message-ID: <20261130073318.152100-1-mjg59@srcf.ucam.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -96,126 +80,138 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While the adapter is runtime suspended, submit_or_queue_tx_urb() does
-not submit TX URBs but anchors them on data->deferred, so that
-play_deferred() submits them on resume. Until then the driver owns the
-skb in urb->context and the control request in urb->setup_packet,
-which are normally freed by the completion handlers.
+3.3.1.1 of the spec notes that notify and indicate properties require
+that a CCC descriptor must be present, which implies that if a
+characteristic only has a single descriptor it must be a CCC.
+e8b9e6e33087 implements this logic, and assigns the descriptor to the
+characteristic's CCC role.
 
-When these URBs are dropped instead of submitted, only the URB itself
-is freed:
+Unfortunately, reality disagrees. We already handle notification
+characteristics that lack a CCC - we allow notifications to be enabled
+and assume that something else will happen to enable them, and then
+deliver them. But because of e8b9e6e33087, if a notification
+characteristic has a single descriptor following it, we will assume that
+it's a CCC and so will assume that we can write to it in order to enable
+notifications, and will error out if we can't.
 
- - btusb_close() and the failed path of btusb_resume() discard them
-   with usb_scuttle_anchored_urbs(), leaking both the skb and the
-   setup packet.
- - play_deferred() frees the setup packet but not the skb, both when
-   usb_submit_urb() fails and for the URBs left on the anchor after
-   that.
+The GE Cync bulbs that I have here have make use of the Telink BLE mesh
+protocol. They provide a service with the following characteristics:
 
-On a ThinkPad T480 (Intel 8265, 8087:0a2b) this happens every time
-Bluetooth is switched off from the desktop while the adapter is
-autosuspended. thinkpad_acpi cuts power to the USB device, the
-HCI_Reset sent by btintel_shutdown_combined() gets deferred, the
-resume in btusb_close() fails and the queued command is dropped:
+  Service 00010203-0405-0607-0809-0a0b0c0d1910 (handle 0x0010)
+    Characteristic 00010203-0405-0607-0809-0a0b0c0d1911
+      decl 0x0011, value 0x0012, props 0x1e (read/write-no-resp/write/notify)
+      Descriptor 0x0013: 0x2901 (User Description), value "Status"
+    Characteristic 00010203-0405-0607-0809-0a0b0c0d1912
+      decl 0x0014, value 0x0015, props 0x0e (read/write-no-resp/write)
+      Descriptor 0x0016: 0x2901 (User Description), value "Command"
+    Characteristic 00010203-0405-0607-0809-0a0b0c0d1913
+      decl 0x0017, value 0x0018, props 0x06 (read/write-no-resp)
+      Descriptor 0x0019: 0x2901 (User Description), value "OTA"
+    Characteristic 00010203-0405-0607-0809-0a0b0c0d1914
+      decl 0x001a, value 0x001b, props 0x0e (read/write-no-resp/write)
+      Descriptor 0x001c: 0x2901 (User Description), value "Pair"
 
-  usb 1-7: USB disconnect, device number 25
-  Bluetooth: hci0: HCI reset during shutdown failed
-  Bluetooth: hci0: Error when powering off device on rfkill (-19)
+Note that ...1911 has notify support, but the following descriptor is
+User Description rather than CCC. e8b9e6e33087 means we assume that it's
+a CCC anyway, and as a result attempting to enable notifications results
+in a write to 0x13 which is read-only and gets an error and we're all
+sad. We do not get any notifications today, or any other day. What the
+hardware actually expects is that we write 0x01 to 0x0012, at which
+point notifications are enabled, but if we've already errored out on
+notification enabled then they'll never be delivered even if the
+hardware is sending them.
 
-kmemleak reports three objects per toggle (skb head, skb data and the
-8 byte setup packet, 880 bytes in total), allocated from
-hci_cmd_sync_alloc() and alloc_ctrl_urb().
+This patch reverts most of e8b9e6e33087 and adds additional test cases
+that correspond to the behaviour seen in this device, and now I get
+notifications.
 
-Add btusb_free_deferred(), which frees the setup packet, the skb and
-the URB of every URB on the deferred anchor, and use it in
-btusb_close(), btusb_resume() and play_deferred(). Also free the skb
-when usb_submit_urb() fails in play_deferred().
-
-Tested on a ThinkPad T480 with KASAN, kmemleak and lockdep enabled,
-switching Bluetooth off and on through blueman 10 times per run:
-30 objects leaked without this patch and none with it, in two runs.
-There were no KASAN or lockdep reports, and suspend/resume and Wi-Fi
-rfkill kept working. Only the btusb_close() path was exercised; the
-btusb_resume() and play_deferred() changes are covered by code
-inspection only.
-
-I ran a debug kernel with kmemleak on my ThinkPad T480 together with
-Claude Code, which ran the tests and found the leak. It also helped
-with the analysis and this changelog. I wrote the fix and reviewed the
-analysis and the test results.
-
-Fixes: 7bee549e197c ("Bluetooth: Add USB autosuspend support to btusb driver")
-Fixes: 7b8e2c1db0f3 ("fix memory leak in fixed btusb_close")
-Fixes: 19cfe912c37b ("Bluetooth: btusb: Fix memory leak in play_deferred")
-Signed-off-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
+Fixes: e8b9e6e33087 ("shared/gatt-client: Automatically add CCC when discovering")
 ---
- drivers/bluetooth/btusb_main.c | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ src/shared/gatt-client.c | 19 -------------------
+ unit/test-gatt.c         | 31 ++++++++++++++++++++++++++++++-
+ 2 files changed, 30 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index 95398e2ca..12396ed93 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -2122,6 +2122,18 @@ static void btusb_isoc_tx_complete(struct urb *urb)
- 	kfree_skb(skb);
- }
+diff --git a/src/shared/gatt-client.c b/src/shared/gatt-client.c
+index 31982bd29..6b177ebc0 100644
+--- a/src/shared/gatt-client.c
++++ b/src/shared/gatt-client.c
+@@ -787,25 +787,6 @@ static bool discover_descs(struct discovery_op *op, bool *discovering)
  
-+static void btusb_free_deferred(struct btusb_data *data)
-+{
-+	struct urb *urb;
+ 		desc_start = chrc_data->value_handle + 1;
+ 
+-		if (desc_start == chrc_data->end_handle &&
+-			(chrc_data->properties & BT_GATT_CHRC_PROP_NOTIFY ||
+-			 chrc_data->properties & BT_GATT_CHRC_PROP_INDICATE)) {
+-			bt_uuid_t ccc_uuid;
+-
+-			/* If there is only one descriptor that must be the CCC
+-			 * in case either notify or indicate are supported.
+-			 */
+-			bt_uuid16_create(&ccc_uuid,
+-					GATT_CLIENT_CHARAC_CFG_UUID);
+-			attr = gatt_db_insert_descriptor(client->db, desc_start,
+-							&ccc_uuid, 0, NULL,
+-							NULL, NULL);
+-			if (attr) {
+-				free(chrc_data);
+-				continue;
+-			}
+-		}
+-
+ 		/* Check if the start range is within characteristic range */
+ 		if (desc_start > chrc_data->end_handle) {
+ 			free(chrc_data);
+diff --git a/unit/test-gatt.c b/unit/test-gatt.c
+index 3a35ccbc1..e25991639 100644
+--- a/unit/test-gatt.c
++++ b/unit/test-gatt.c
+@@ -321,7 +321,9 @@ struct context {
+ 		raw_pdu(0x09, 0x07, 0x02, 0x00, props, 0x03, 0x00, 0x05,\
+ 				0x2a),					\
+ 		raw_pdu(0x08, 0x03, 0x00, 0x04, 0x00, 0x03, 0x28),	\
+-		raw_pdu(0x01, 0x08, 0x03, 0x00, 0x0a)
++		raw_pdu(0x01, 0x08, 0x03, 0x00, 0x0a),			\
++		raw_pdu(0x04, 0x04, 0x00, 0x04, 0x00),			\
++		raw_pdu(0x05, 0x01, 0x04, 0x00, 0x02, 0x29)
+ 
+ #define SERVER_MTU_EXCHANGE_PDU raw_pdu(0x02, 0x17, 0x00)
+ 
+@@ -3922,6 +3924,33 @@ int main(int argc, char *argv[])
+ 			raw_pdu(),
+ 			raw_pdu(0x1B, 0x03, 0x00, 0x01, 0x02, 0x03));
+ 
++	/*
++	 * Characteristic declaring Notify with a single non-CCC descriptor
++	 * (0x2901 User Description): descriptor discovery must not assume
++	 * 0x2902, and notification registration must succeed without writing
++	 * to the non-CCC descriptor.
++	 */
++	define_test_client("/robustness/notify-single-non-ccc-desc",
++			test_client, NULL, &test_notification_1,
++			CLIENT_INIT_PDUS,
++			raw_pdu(0x10, 0x01, 0x00, 0xff, 0xff, 0x00, 0x28),
++			raw_pdu(0x11, 0x06, 0x01, 0x00, 0x04, 0x00, 0x10, 0x19),
++			raw_pdu(0x10, 0x05, 0x00, 0xff, 0xff, 0x00, 0x28),
++			raw_pdu(0x01, 0x10, 0x05, 0x00, 0x0a),
++			raw_pdu(0x10, 0x01, 0x00, 0xff, 0xff, 0x01, 0x28),
++			raw_pdu(0x01, 0x10, 0x01, 0x00, 0x0a),
++			raw_pdu(0x08, 0x01, 0x00, 0x04, 0x00, 0x02, 0x28),
++			raw_pdu(0x01, 0x08, 0x01, 0x00, 0x0a),
++			raw_pdu(0x08, 0x01, 0x00, 0x04, 0x00, 0x03, 0x28),
++			raw_pdu(0x09, 0x07, 0x02, 0x00, 0x10, 0x03, 0x00, 0x11,
++					0x19),
++			raw_pdu(0x08, 0x03, 0x00, 0x04, 0x00, 0x03, 0x28),
++			raw_pdu(0x01, 0x08, 0x03, 0x00, 0x0a),
++			raw_pdu(0x04, 0x04, 0x00, 0x04, 0x00),
++			raw_pdu(0x05, 0x01, 0x04, 0x00, 0x01, 0x29),
++			raw_pdu(),
++			raw_pdu(0x1B, 0x03, 0x00, 0x01, 0x02, 0x03));
 +
-+	/* Deferred URBs were never submitted, so their completion won't run. */
-+	while ((urb = usb_get_from_anchor(&data->deferred))) {
-+		kfree(urb->setup_packet);
-+		kfree_skb(urb->context);
-+		usb_free_urb(urb);
-+	}
-+}
-+
- static int btusb_open(struct hci_dev *hdev)
- {
- 	struct btusb_data *data = hci_get_drvdata(hdev);
-@@ -2235,7 +2247,7 @@ static int btusb_close(struct hci_dev *hdev)
- 	usb_autopm_put_interface(data->intf);
- 
- failed:
--	usb_scuttle_anchored_urbs(&data->deferred);
-+	btusb_free_deferred(data);
- 	return 0;
- }
- 
-@@ -5000,6 +5012,7 @@ static void play_deferred(struct btusb_data *data)
- 				BT_ERR("%s urb %p submission failed (%d)",
- 				       data->hdev->name, urb, -err);
- 			kfree(urb->setup_packet);
-+			kfree_skb(urb->context);
- 			usb_unanchor_urb(urb);
- 			usb_free_urb(urb);
- 			break;
-@@ -5010,10 +5023,7 @@ static void play_deferred(struct btusb_data *data)
- 	}
- 
- 	/* Cleanup the rest deferred urbs. */
--	while ((urb = usb_get_from_anchor(&data->deferred))) {
--		kfree(urb->setup_packet);
--		usb_free_urb(urb);
--	}
-+	btusb_free_deferred(data);
- }
- 
- static int btusb_resume(struct usb_interface *intf)
-@@ -5073,7 +5083,7 @@ static int btusb_resume(struct usb_interface *intf)
- 	return 0;
- 
- failed:
--	usb_scuttle_anchored_urbs(&data->deferred);
-+	btusb_free_deferred(data);
- done:
- 	spin_lock_irq(&data->txlock);
- 	clear_bit(BTUSB_SUSPENDING, &data->flags);
+ 	/* Service Changed with Indicate: indications are enabled */
+ 	define_test_client("/robustness/svc-chngd-indicate", test_client,
+ 			NULL, &test_svc_chngd_register_1,
 -- 
-2.56.0
+2.55.0
 
