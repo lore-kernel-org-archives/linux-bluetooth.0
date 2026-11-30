@@ -1,61 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796029861;
-	b=Z1fIqMaGAhEryUiX0PTe7l2yiL452OdSlA0xFCA4dPOBvHH8S4jhXNogy1qOTzoDLfCI
-	 SLh5bmXd72gpooDB/07L7uTJNaKKYuJfbShN/zd/PLkxCtlhydmdAlz1qBAGcEthebRBJ
-	 j72IC9Q5gXwI90yiTR4recx226eQrxQ7J7e68opVf5twA7NvjN69m+e4NiKfnatg/+HSS
-	 KkSxyCR/naoAOhAOsmfxaYQJHvUfXT3Cd0bjdmLappCssRdnvgMO/1JjtR0M71StneO4Z
-	 q/3l7ZjD1zKTUMGNDu419EjMxcbmNSp32wn/fzXWl+PpFBwHsYc0GhUuVW+vZ0uYLmw==
+	b=ur2w3HqMhLKplmn2r9So9yvvleRakX0f8wkgHITdRZkRmXRSi5e/jT4j8DkmoS9PuQLj
+	 rHQlXPwZCU7cywf7AIZpxzwbjTcnj0vZqxEFGJswwsepUWqGEBQ7yU/jagYcF6+81uaXJ
+	 8AtvkXzteiwXzrzS1J8BN91sINJIEYoozctJ5BdaCFddZU4mPtaJc/QRwgBVQ38MpeFS+
+	 oxPLmvev7nT/LIH+BwbMgEqX0Iwav2hg+bJ+vEHkFeYVy4uWb9FY+Ld7CR90hXb9kfZPJ
+	 d5k98wE3xE22VL6RqPPnpstgYBshvw9RUq7Y3XwO0U/n0+NFU7svEbKOnucgjrq7xbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796029861;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Type:Content-Type:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=wQzePTfe6JIaeVf1E+Asz0QzerhYWhsUM5EZ4OTiZtw=;
-	b=JLGViIIXSztGUATFmqn9FTT2Wh/X53AZFiNlJlQOlKk9Q5G4L+sf4RcGgI13RozUp6vW
-	 3rS0r6fpX791dk+kS4lDTge4vH5IQL7wKTPonilw6UyXkG692ozuWgLVEbn/DiILc8Q7u
-	 o8qL23fX2rwe62VFQwBGjVpc0+Z33Yef/6ZEmw8kClk/3UEx9uzwdMc+7qXM6uDTyavgK
-	 GaJWiGIJKkaYCmumRtUQwqP8vU9r5ROpVmd5WPXhdGLV1uVzcImKi84EQU9DK0ZAG1tIG
-	 WjAehM+50DHodaqgTQFVxivxjX+HFUGhJeSHVJZRsczWeqkZrCBbwuPNYCSsFnZByvw==
+	bh=fxnFO7x0Bau7qM12LGWlQmSSaSJpVxHiNpimxM+AcN4=;
+	b=3HBwV0Bk7q9AuBVV+b4M3w/AqlAWbYWRBl5GULl6UpRoXfthxIJN9GG0cYcRJ6fHtDQj
+	 fnVkUGRvs4xGD0VzlaodB6G0e+dDJvExpZNjB2S9fblJW67i3L4MAX4ut8kSWXFiDjTRS
+	 z9wAXnLIwcKPWuU6UJjHeNJJc4Kbjo2aaVjYYzaOe/3rnm9rKdH3iofIWRMdQFTF7A7J0
+	 A0hnrmb5ra3zcj7ZmFKFZGbJjznh6lqE1qibaFwY6peP1ig779QS2VCQXriQdYsxm0KDr
+	 kq99xnMF/G6Zqi52fgH/dVRLdgLrjcXa88IRYXOXpzFThwsU7n5LMn8uYd8wScKfJ7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=M8aJxPfT;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=WvtWnIcX;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 811E4606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE7A2606A327
 	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 09:11:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 811E4606A31C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE7A2606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=M8aJxPfT
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=WvtWnIcX
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796029858;
-	bh=uVA/1EQw6J3h7d7lwCJFBgSgaJNJtcsq/HQZbnzblIA=;
-	h=From:To:Subject:Date:From;
-	b=M8aJxPfT60fL6nv4imNAR1dTSJNXb59oYb6BJaomh7Zc2HqH7JigOqSRO9gb0yajA
-	 AjpuMH4PA3+iP42cvxIXCIW/iOmwXmYovEzqiY3XVsNwc+8E4sbJ7fLYET904kbHrs
-	 QO8rr+M2sN9dOnp2mHlxO70W56hJWJdB7GDzSxgfH/FtEvpyWPCKyGe0JLeJpkm/S0
-	 pLCbwTATpYaFMbSKiB2FQ9h4MTM6Qe+QSctW19JxjkPZg4+ni1WxMfM4IeSohNTQeL
-	 bsEBxHXXNHhwK+MqVCE28UojXaOcHqWC+jwTg3jMjNzteDbuIetKxmckhEZDp/M1c4
-	 bMiQud4+Pjx0g==
+	s=mail; t=1796029859;
+	bh=eaWe6OlCu0lnB+6sQQv+r2qsCiVLJYgKqpcBxoaOe/E=;
+	h=From:To:Subject:Date:In-Reply-To:References:From;
+	b=WvtWnIcXL+MR9zb1AiuWXGsjxEL2VEUkUzWa3kCaZgWN7OvwqVvksL5Cu9ajeecVr
+	 Jq5eItVTz2FdzLhzJ/DqZC7AlsZoM/WajhmZsjKow5+1Y5Xv96oGWtt+M8S9AsVp0o
+	 gTyJS2TnjZaw0Rc2YipMDTJb8wLk5s1jIDYMr10LUf7hOKksanA9lyQtoyEiTA6aZP
+	 n/eqbRF1RGR4xJWOe44j4MIhNg16rTWTmF9l1gJ4xyFmm0JyOSF0SH0qdElUa0nlIW
+	 aU630RUyOnzNGB9PgEYvcJmLV3jdH8DTViyF7BG59m07vsyN6JNlJHmBrdLO41MsAk
+	 wz35qNGs7/j2A==
 Received: from fdanis-ThinkPad-X1.. (unknown [100.64.1.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: fdanis)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 7F8DD17E054F
-	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 10:10:58 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 5D2EF17E0C99
+	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 10:10:59 +0100 (CET)
 From: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Danis?= <frederic.danis@collabora.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v6 0/6] monitor: Add an OBEX protocol decoder to btmon
-Date: Mon, 30 Nov 2026 10:10:46 +0100
-Message-ID: <20261130091052.383139-1-frederic.danis@collabora.com>
+Subject: [PATCH BlueZ v6 3/6] monitor: Decode PBAP/MAP/BIP Application Parameters tags
+Date: Mon, 30 Nov 2026 10:10:49 +0100
+Message-ID: <20261130091052.383139-4-frederic.danis@collabora.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130091052.383139-1-frederic.danis@collabora.com>
+References: <20261130091052.383139-1-frederic.danis@collabora.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -65,166 +67,535 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-btmon currently hexdumps all OBEX traffic (RFCOMM and L2CAP GOEP), making
-PBAP/MAP/BIP/OPP sessions hard to follow in a trace. This series adds a
-dedicated OBEX dissector (monitor/obex.c) and wires it into the RFCOMM,
-L2CAP and SDP monitors.
+From: Frédéric Danis <frederic.danis.oss@gmail.com>
 
-Patch 1 adds the core decoder: opcodes, response codes, CONNECT/SETPATH
-fixed fields, all generic header IDs, BIP's IMG-Handle/IMG-Descriptor
-extension headers, and Target/Who UUID recognition for the well known
-OBEX profiles.
-It tracks sessions on both RFCOMM (learned from SDP
-ProtocolDescriptorList) and L2CAP (a dynamically negotiated PSM
-learned from the GoepL2capPsm SDP attribute), keyed
-direction-independently so CONNECT requests and responses are correctly
-matched to the same session.
+Application Parameters (Tag/Len/Value) were only shown generically
+as 'Tag 0xNN len N' plus a hexdump, with no knowledge of what each
+tag means. Add per-profile tag tables (name + value type) for PBAP,
+MAP and BIP, sourced from their respective specifications, and decode
+known tag values as numbers/strings instead of a raw hexdump.
 
-Patch 2 adds per-profile Application Parameters (Tag/Len/Value) decoding
-for PBAP, MAP and BIP, replacing the generic 'Tag 0xNN len N' hexdump with
-named, typed values, using the profile learned from each session's
-Target/Who header.
+Since Application Parameters headers don't repeat which profile a
+session belongs to, remember the profile classification learned from
+a session's CONNECT Target/Who header (already decoded by the
+existing Target/Who profile lookup) in a small per-session table,
+keyed the same way as the existing last-request tracking. Sessions
+with no recognized Target/Who (or none yet seen) keep today's
+generic Tag/Len/Value dump.
 
-Patch 3 adds SDU reassembly for L2CAP ERTM/Streaming mode, since OBEX PDUs
-routinely span multiple SAR fragments; without it, any segmented PDU
-failed to parse ('frame too short'). Reassembled PDUs are decoded once, on
-the End fragment, while raw per-fragment hexdumps are kept for
-Start/Continuation fragments so no bytes are lost from the trace.
+The matching obex_profile_list entries are cleared from
+obex_remove_channel(), obex_remove_session() and
+obex_disconnect_handle() whenever a session, channel, or handle goes
+away, and on every CONNECT request, so a later session reusing the
+same index/handle/channel triplet cannot inherit a profile learned by
+an unrelated earlier session.
 
-Sample decode, a PBAP CONNECT followed by a GET with Application
-Parameters:
+Assisted-by: Claude:claude-sonnet-5
+---
+v2->v3:
+  - Clear the learned profile classification from
+    obex_remove_channel(), obex_remove_session() and
+    obex_disconnect_handle() on session/channel/handle teardown, and
+    also reset it on every CONNECT, so a later session reusing the same
+    index/handle/channel triplet can't inherit a stale profile from an
+    unrelated earlier session.
+v3->v4:
+  - Explain in a comment above obex_remove_channel() why the
+    SDP-learned obex_chan_list mapping itself is kept across RFCOMM
+    teardown (a reconnect on the same ACL link must still resolve the
+    channel), and bail out early when called with a zero channel.
+  - Use a channel-zero check (!channel) instead of an explicit
+    handle == 0x0000 comparison to detect free obex_profile_list
+    slots.
 
-OBEX: Connect (0x00) final 1 len 35
-   Version: 1.0
-   Flags: 0x00
-   Max Packet Length: 8087
-   Target: Phonebook Access (PBAP)
-   Application Parameters: [len 6]
-     Supported Features: 1023 (0x000003ff)
-...
-OBEX: Get (0x03) final 1 len 87
-   Connection ID: 1 (0x00000001)
-   Single Response Mode: 1 (0x01)
-   Name: telecom/fav.vcf
-   Type: x-bt/phonebook
-   Application Parameters: [len 21]
-     Format: 1 (0x01)
-     Max List Count: 65535 (0xffff)
-     Filter: 0x0000000018b111af
-     List Start Offset: 0 (0x0000)
+ monitor/obex.c | 365 +++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 352 insertions(+), 13 deletions(-)
 
-v1->v2: Fix commit title issue
-v2->v3: Address review feedback:
-  - Patch 2 (OBEX protocol decoder): fix a possible uint32_t overflow in
-    the SDP element-length parsing, fix obex_de_uuid16() extracting the
-    short value from the wrong half of a 32-bit UUID, and stop treating
-    L2CAP PSM 0x1001 as always running OBEX.
-  - Patch 3 (PBAP/MAP/BIP Application Parameters): clear the learned
-    profile classification on session/channel/handle teardown and on a
-    new CONNECT, so a later session can't inherit a stale profile.
-  - Patch 4 (L2CAP SDU reassembly, retitled): track the expected TxSeq
-    per direction to discard retransmitted/duplicate fragments and stop
-    reassembling past a lost fragment, and fix l2cap_sdu_reassemble()
-    reporting success on an End fragment with no buffered Start, which
-    could free a borrowed packet buffer.
-  - New patch 5: trim the trailing RFCOMM FCS byte from the payload
-    handed to upper layer dissectors, and skip credit-only UIH frames.
-  - New patch 6: reassemble OBEX PDUs split across several RFCOMM UIH
-    frames, since the RFCOMM MTU is typically smaller than the maximum
-    OBEX PDU length.
-v3->v4: Address review feedback:
-  - Patch 1 (L2CAP FCS): apply an FCS value requested by a Config
-    Request on a successful, option-free Config Response too.
-  - Patch 2 (OBEX protocol decoder): fix the disconnect handler's
-    swapped SCID/DCID session resolution, stop obex_remove_channel()
-    from dropping the SDP-learned channel mapping so a reconnect on
-    the same ACL link doesn't need SDP repeated, validate 128-bit
-    UUIDs against the Bluetooth Base UUID before treating them as
-    16-bit assigned numbers, recognize OBEX running directly over a
-    dedicated L2CAP PSM (e.g. BIP's AVRCP Cover Art), only trust a
-    GOEP L2CAP PSM attribute once the record is confirmed to speak
-    OBEX, and decode UTF-16 surrogate pairs correctly.
-  - Patch 3 (PBAP/MAP/BIP Application Parameters): document why
-    obex_remove_channel() keeps the channel mapping, and use a
-    channel-zero check consistently to detect free profile slots.
-  - Patch 6 (OBEX PDU reassembly over RFCOMM): free a handle's
-    reassembly buffers when the ACL link itself is disconnected
-    without a per-channel RFCOMM DISC/DM, and widen the reassembly
-    length/position tracking to avoid truncating a malformed
-    declared length's remaining byte count.
-v4->v5: Address review feedback:
-  - Patch 1 (L2CAP FCS): discard a pending requested FCS value when
-    its Config Request is rejected with Unknown Options, so a later
-    unrelated successful Config Response doesn't apply it.
-  - Patch 2 (OBEX protocol decoder): use the processed frame's
-    data/size, not the original pre-FCS-strip/pre-reassembly packet
-    parameters, in the default-PSM hexdump fallback.
-  - Patch 4 (L2CAP SDU reassembly): track the TxSeq of the Start
-    fragment that began the in-progress SDU and compare a new Start
-    fragment against it, so a retransmitted duplicate of that Start
-    fragment doesn't needlessly discard the already-buffered
-    Continuation fragments.
-  - Patch 5 (RFCOMM UIH length/credit handling): bound the payload
-    handed to uih_frame()/mcc_frame() by the UIH frame's own declared
-    hdr.length, so an L2CAP PDU carrying more than one multiplexed
-    RFCOMM frame doesn't leak the next frame's bytes into this
-    frame's payload.
-  - Patch 6 (OBEX PDU reassembly over RFCOMM): hexdump an
-    incomplete, still-buffered PDU's own payload instead of showing
-    nothing, key the reassembly buffer and OBEX session state on the
-    full DLCI instead of just the server channel number, clear every
-    data channel's OBEX state on a DLCI 0 (multiplexer) or RFCOMM
-    L2CAP transport teardown, and bounds-check a chan_list[] index
-    derived from an unresolved CID before dereferencing it.
-v5->v6: Address review feedback:
-  - Patch 1 (L2CAP FCS): only apply a Config Response's FCS option on
-    a definitively successful result instead of on any response, and
-    extend discarding a pending requested FCS value to any final
-    failure result (not just Unknown Options), leaving it alone while
-    the result is Pending or the response is a non-final fragment.
-  - Patch 2 (OBEX protocol decoder): special-case the SDP Nil type to
-    a zero data length in obex_de_next(), instead of the 1 byte it
-    shares with 8-bit Int/UInt, so scanning a Nil-valued attribute
-    doesn't desync.
-  - Patch 4 (L2CAP SDU reassembly): replace the "only check the
-    immediately preceding TxSeq" duplicate check with a
-    wraparound-aware range check covering every already-received
-    fragment, so a retransmission of an earlier (not just the most
-    recent) fragment doesn't wrongly discard the buffered SDU.
-  - Patch 6 (OBEX PDU reassembly over RFCOMM): track which device
-    sent the DLCI 0 SABM establishing each ACL's RFCOMM multiplexer
-    session, and have obex_channel()/obex_add_channel() skip a
-    channel-number match whose stored role disagrees with the live
-    session's, so a server channel number reused independently by
-    each peer isn't confused between them; add l2cap_remove_handle()
-    to release a handle's chan_list[] entries (and SAR reassembly
-    buffers) on HCI Disconnection Complete without a per-channel
-    L2CAP Disconnection Response.
-
-Frédéric Danis (6):
-  monitor: Strip trailing L2CAP FCS before upper layer dissectors
-  monitor: Add OBEX protocol decoder
-  monitor: Decode PBAP/MAP/BIP Application Parameters tags
-  monitor: Reassemble L2CAP ERTM/Streaming SDUs
-  monitor: Fix RFCOMM UIH frame length and credit-only handling
-  monitor: Reassemble OBEX PDUs split across RFCOMM UIH frames
-
- Makefile.tools   |    1 +
- monitor/l2cap.c  |  541 +++++++++++++++-
- monitor/l2cap.h  |    4 +
- monitor/obex.c   | 1602 ++++++++++++++++++++++++++++++++++++++++++++++
- monitor/obex.h   |  121 ++++
- monitor/packet.c |    7 +-
- monitor/rfcomm.c |  330 +++++++++-
- monitor/sdp.c    |   12 +-
- 8 files changed, 2583 insertions(+), 35 deletions(-)
- create mode 100644 monitor/obex.c
- create mode 100644 monitor/obex.h
-
+diff --git a/monitor/obex.c b/monitor/obex.c
+index b11267e2e..e024f4109 100644
+--- a/monitor/obex.c
++++ b/monitor/obex.c
+@@ -45,6 +45,18 @@
+ #define MAX_OBEX_CHAN 64
+ #define MAX_OBEX_REQ  32
+ 
++/* Profiles with a known Application Parameters tag set, used to
++ * select the right tag table when decoding the Application Parameters
++ * header. OBEX_PROFILE_UNKNOWN falls back to a generic Tag/Len/Value
++ * dump.
++ */
++enum obex_profile {
++	OBEX_PROFILE_UNKNOWN,
++	OBEX_PROFILE_PBAP,
++	OBEX_PROFILE_MAP,
++	OBEX_PROFILE_BIP,
++};
++
+ struct obex_chan_data {
+ 	uint16_t index;
+ 	uint16_t handle;
+@@ -202,17 +214,59 @@ static void obex_clear_request(uint16_t index, uint16_t handle,
+ 	}
+ }
+ 
++/* Profile classification (PBAP/MAP/BIP/unknown) of an ongoing OBEX
++ * session, learned from a CONNECT's Target/Who header and remembered
++ * per session so that later Application Parameters headers (which
++ * don't repeat the Target/Who UUID) can be decoded using the right
++ * profile-specific tag table.
++ */
++#define MAX_OBEX_PROFILE 32
++
++struct obex_profile_data {
++	uint16_t index;
++	uint16_t handle;
++	uint16_t channel;
++	enum obex_profile profile;
++};
++
++static struct obex_profile_data obex_profile_list[MAX_OBEX_PROFILE];
++
++static void obex_clear_profile(uint16_t index, uint16_t handle,
++							uint16_t channel)
++{
++	int i;
++
++	for (i = 0; i < MAX_OBEX_PROFILE; i++) {
++		if (obex_profile_list[i].index == index &&
++				obex_profile_list[i].handle == handle &&
++				obex_profile_list[i].channel == channel)
++			memset(&obex_profile_list[i], 0,
++					sizeof(obex_profile_list[i]));
++	}
++}
++
++/* The RFCOMM channel is being torn down (DISC/DM), but the SDP-learned
++ * service-to-channel mapping in obex_chan_list is kept: a peer can
++ * reopen the same RFCOMM service on the still-up ACL link without
++ * repeating SDP, and obex_channel() needs the mapping to still resolve
++ * for that reconnection. Only the per-session request/profile state is
++ * cleared here; the mapping itself is only dropped by a later SDP
++ * update (via obex_add_channel()) or when the ACL handle disconnects
++ * (obex_disconnect_handle()).
++ */
+ void obex_remove_channel(uint16_t index, uint16_t handle, uint8_t channel)
+ {
+ 	if (!channel)
+ 		return;
+ 
+ 	obex_clear_request(index, handle, channel);
++	obex_clear_profile(index, handle, channel);
+ }
+ 
+ void obex_remove_session(uint16_t index, uint16_t handle, uint16_t channel)
+ {
+ 	obex_clear_request(index, handle, channel);
++	obex_clear_profile(index, handle, channel);
+ }
+ 
+ void obex_disconnect_handle(uint16_t index, uint16_t handle)
+@@ -244,6 +298,16 @@ void obex_disconnect_handle(uint16_t index, uint16_t handle)
+ 			memset(&obex_psm_list[i], 0,
+ 						sizeof(obex_psm_list[i]));
+ 	}
++
++	for (i = 0; i < MAX_OBEX_PROFILE; i++) {
++		if (!obex_profile_list[i].channel)
++			continue;
++
++		if (obex_profile_list[i].index == index &&
++				obex_profile_list[i].handle == handle)
++			memset(&obex_profile_list[i], 0,
++					sizeof(obex_profile_list[i]));
++	}
+ }
+ 
+ static void obex_set_last_request(uint16_t index, uint16_t handle,
+@@ -291,6 +355,52 @@ static bool obex_last_request_is(uint16_t index, uint16_t handle,
+ 	return false;
+ }
+ 
++static void obex_set_profile(uint16_t index, uint16_t handle,
++					uint16_t channel,
++					enum obex_profile profile)
++{
++	int i, n = -1;
++
++	for (i = 0; i < MAX_OBEX_PROFILE; i++) {
++		if (!obex_profile_list[i].channel && n < 0) {
++			n = i;
++			continue;
++		}
++
++		if (obex_profile_list[i].index == index &&
++				obex_profile_list[i].handle == handle &&
++				obex_profile_list[i].channel == channel) {
++			n = i;
++			break;
++		}
++	}
++
++	if (n < 0)
++		return;
++
++	obex_profile_list[n].index = index;
++	obex_profile_list[n].handle = handle;
++	obex_profile_list[n].channel = channel;
++	obex_profile_list[n].profile = profile;
++}
++
++static enum obex_profile obex_get_profile(uint16_t index, uint16_t handle,
++							uint16_t channel)
++{
++	int i;
++
++	for (i = 0; i < MAX_OBEX_PROFILE; i++) {
++		if (obex_profile_list[i].handle != handle ||
++				obex_profile_list[i].index != index ||
++				obex_profile_list[i].channel != channel)
++			continue;
++
++		return obex_profile_list[i].profile;
++	}
++
++	return OBEX_PROFILE_UNKNOWN;
++}
++
+ /*
+  * Minimal SDP Data Element reader, mirroring monitor/sdp.c's
+  * decode_data_elements() size/type decoding, but returning the decoded
+@@ -792,24 +902,31 @@ static const struct {
+ 	const uint8_t uuid[16];
+ 	uint8_t len;
+ 	const char *str;
++	enum obex_profile profile;
+ } obex_target_table[] = {
+ 	{ { 0x79, 0x61, 0x35, 0xf0, 0xf0, 0xc5, 0x11, 0xd8,
+ 	    0x09, 0x66, 0x08, 0x00, 0x20, 0x0c, 0x9a, 0x66 }, 16,
+-					"Phonebook Access (PBAP)" },
++					"Phonebook Access (PBAP)",
++					OBEX_PROFILE_PBAP },
+ 	{ { 0xf9, 0xec, 0x7b, 0xc4, 0x95, 0x3c, 0x11, 0xd2,
+ 	    0x98, 0x4e, 0x52, 0x54, 0x00, 0xdc, 0x9e, 0x09 }, 16,
+-					"File Transfer (FTP)" },
++					"File Transfer (FTP)",
++					OBEX_PROFILE_UNKNOWN },
+ 	{ { 0xbb, 0x58, 0x2b, 0x40, 0x42, 0x0c, 0x11, 0xdb,
+ 	    0xb0, 0xde, 0x08, 0x00, 0x20, 0x0c, 0x9a, 0x66 }, 16,
+-					"Message Access (MAP)" },
++					"Message Access (MAP)",
++					OBEX_PROFILE_MAP },
+ 	{ { 0xbb, 0x58, 0x2b, 0x41, 0x42, 0x0c, 0x11, 0xdb,
+ 	    0xb0, 0xde, 0x08, 0x00, 0x20, 0x0c, 0x9a, 0x66 }, 16,
+-					"Message Notification (MNS)" },
++					"Message Notification (MNS)",
++					OBEX_PROFILE_MAP },
+ 	{ { 0x71, 0x63, 0xdd, 0x54, 0x4a, 0x7e, 0x11, 0xe2,
+ 	    0xb4, 0x7c, 0x00, 0x50, 0xc2, 0x49, 0x00, 0x48 }, 16,
+-				"Basic Imaging (BIP, AVRCP Cover Art)" },
++				"Basic Imaging (BIP, AVRCP Cover Art)",
++					OBEX_PROFILE_BIP },
+ 	{ { 'I', 'R', 'M', 'C', '-', 'S', 'Y', 'N', 'C' }, 9,
+-					"Synchronization (IrMC/SyncML)" },
++					"Synchronization (IrMC/SyncML)",
++					OBEX_PROFILE_UNKNOWN },
+ 	{ }
+ };
+ 
+@@ -828,6 +945,22 @@ static const char *obex_target_str(const uint8_t *data, uint16_t len)
+ 	return NULL;
+ }
+ 
++static enum obex_profile obex_target_profile(const uint8_t *data,
++							uint16_t len)
++{
++	int i;
++
++	for (i = 0; obex_target_table[i].len; i++) {
++		if (obex_target_table[i].len != len)
++			continue;
++
++		if (!memcmp(obex_target_table[i].uuid, data, len))
++			return obex_target_table[i].profile;
++	}
++
++	return OBEX_PROFILE_UNKNOWN;
++}
++
+ static void print_unicode_header(const char *label, const uint8_t *data,
+ 						uint16_t len, uint8_t indent)
+ {
+@@ -889,8 +1022,200 @@ static void print_unicode_header(const char *label, const uint8_t *data,
+ 	print_field("%*c%s: %s", indent, ' ', label, buf);
+ }
+ 
++/* Application Parameters (Tag/Len/Value) tag tables for profiles whose
++ * tag assignments are known. Tag IDs and names are taken from the
++ * PBAP/MAP/BIP specifications; types indicate how to decode a tag's
++ * value when its length matches what the spec defines for it.
++ */
++enum obex_aparam_type {
++	OBEX_APARAM_U8,
++	OBEX_APARAM_U16,
++	OBEX_APARAM_U32,
++	OBEX_APARAM_U64,
++	OBEX_APARAM_U128,
++	OBEX_APARAM_STR,
++	OBEX_APARAM_BYTES,
++};
++
++struct obex_aparam_tag {
++	uint8_t tag;
++	const char *str;
++	enum obex_aparam_type type;
++};
++
++static const struct obex_aparam_tag obex_pbap_aparam_table[] = {
++	{ 0x01, "Order",			OBEX_APARAM_U8	},
++	{ 0x02, "Search Value",			OBEX_APARAM_STR	},
++	{ 0x03, "Search Attribute",		OBEX_APARAM_U8	},
++	{ 0x04, "Max List Count",		OBEX_APARAM_U16	},
++	{ 0x05, "List Start Offset",		OBEX_APARAM_U16	},
++	{ 0x06, "Filter",			OBEX_APARAM_U64	},
++	{ 0x07, "Format",			OBEX_APARAM_U8	},
++	{ 0x08, "Phonebook Size",		OBEX_APARAM_U16	},
++	{ 0x09, "New Missed Calls",		OBEX_APARAM_U8	},
++	{ 0x0a, "Primary Folder Version",	OBEX_APARAM_U128 },
++	{ 0x0b, "Secondary Folder Version",	OBEX_APARAM_U128 },
++	{ 0x0c, "vCard Selector",		OBEX_APARAM_U64	},
++	{ 0x0d, "Database Identifier",		OBEX_APARAM_U128 },
++	{ 0x0e, "vCard Selector Operator",	OBEX_APARAM_U8	},
++	{ 0x0f, "Reset New Missed Calls",	OBEX_APARAM_U8	},
++	{ 0x10, "Supported Features",		OBEX_APARAM_U32	},
++	{ }
++};
++
++static const struct obex_aparam_tag obex_map_aparam_table[] = {
++	{ 0x01, "Max List Count",			OBEX_APARAM_U16	},
++	{ 0x02, "List Start Offset",			OBEX_APARAM_U16	},
++	{ 0x03, "Filter Message Type",			OBEX_APARAM_U8	},
++	{ 0x04, "Filter Period Begin",			OBEX_APARAM_STR	},
++	{ 0x05, "Filter Period End",			OBEX_APARAM_STR	},
++	{ 0x06, "Filter Read Status",			OBEX_APARAM_U8	},
++	{ 0x07, "Filter Recipient",			OBEX_APARAM_STR	},
++	{ 0x08, "Filter Originator",			OBEX_APARAM_STR	},
++	{ 0x09, "Filter Priority",			OBEX_APARAM_U8	},
++	{ 0x0a, "Attachment",				OBEX_APARAM_U8	},
++	{ 0x0b, "Transparent",				OBEX_APARAM_U8	},
++	{ 0x0c, "Retry",				OBEX_APARAM_U8	},
++	{ 0x0d, "New Message",				OBEX_APARAM_U8	},
++	{ 0x0e, "Notification Status",			OBEX_APARAM_U8	},
++	{ 0x0f, "MAS Instance ID",			OBEX_APARAM_U8	},
++	{ 0x10, "Parameter Mask",			OBEX_APARAM_U32	},
++	{ 0x11, "Folder Listing Size",			OBEX_APARAM_U16	},
++	{ 0x12, "Listing Size",				OBEX_APARAM_U16	},
++	{ 0x13, "Subject Length",			OBEX_APARAM_U8	},
++	{ 0x14, "Charset",				OBEX_APARAM_U8	},
++	{ 0x15, "Fraction Request",			OBEX_APARAM_U8	},
++	{ 0x16, "Fraction Deliver",			OBEX_APARAM_U8	},
++	{ 0x17, "Status Indicator",			OBEX_APARAM_U8	},
++	{ 0x18, "Status Value",				OBEX_APARAM_U8	},
++	{ 0x19, "MSE Time",				OBEX_APARAM_STR	},
++	{ 0x1a, "Database Identifier",			OBEX_APARAM_BYTES },
++	{ 0x1b, "Conversation Listing Version Counter", OBEX_APARAM_BYTES },
++	{ 0x1c, "Presence Availability",		OBEX_APARAM_U8	},
++	{ 0x1d, "Presence Text",			OBEX_APARAM_STR	},
++	{ 0x1e, "Last Activity",			OBEX_APARAM_STR	},
++	{ 0x1f, "Filter Last Activity Begin",		OBEX_APARAM_STR	},
++	{ 0x20, "Filter Last Activity End",		OBEX_APARAM_STR	},
++	{ 0x21, "Chat State",				OBEX_APARAM_U8	},
++	{ 0x22, "Conversation ID",			OBEX_APARAM_BYTES },
++	{ 0x23, "Folder Version Counter",		OBEX_APARAM_BYTES },
++	{ 0x24, "Filter Message Handle",		OBEX_APARAM_STR	},
++	{ 0x25, "Notification Filter Mask",		OBEX_APARAM_U32	},
++	{ 0x26, "Conversation Parameter Mask",		OBEX_APARAM_U32	},
++	{ 0x27, "Filter Message Source Type",		OBEX_APARAM_U8	},
++	{ 0x29, "MAP Supported Features",		OBEX_APARAM_U32	},
++	{ }
++};
++
++static const struct obex_aparam_tag obex_bip_aparam_table[] = {
++	{ 0x01, "Number of Returned Handles",	OBEX_APARAM_U16	},
++	{ 0x02, "List Start Offset",		OBEX_APARAM_U16	},
++	{ 0x03, "Latest Captured Images",	OBEX_APARAM_U8	},
++	{ 0x04, "Partial File Length",		OBEX_APARAM_U32	},
++	{ 0x05, "Partial File Start Offset",	OBEX_APARAM_U32	},
++	{ 0x06, "Total File Size",		OBEX_APARAM_U32	},
++	{ 0x07, "End Flag",			OBEX_APARAM_U8	},
++	{ 0x08, "Remote Display",		OBEX_APARAM_U8	},
++	{ }
++};
++
++static void obex_print_apparam_tag(enum obex_profile profile, uint8_t tag,
++				const uint8_t *data, uint8_t len,
++				uint8_t indent)
++{
++	const struct obex_aparam_tag *table;
++	int i;
++
++	switch (profile) {
++	case OBEX_PROFILE_PBAP:
++		table = obex_pbap_aparam_table;
++		break;
++	case OBEX_PROFILE_MAP:
++		table = obex_map_aparam_table;
++		break;
++	case OBEX_PROFILE_BIP:
++		table = obex_bip_aparam_table;
++		break;
++	case OBEX_PROFILE_UNKNOWN:
++	default:
++		table = NULL;
++		break;
++	}
++
++	for (i = 0; table && table[i].str; i++) {
++		if (table[i].tag != tag)
++			continue;
++
++		switch (table[i].type) {
++		case OBEX_APARAM_U8:
++			if (len == 1) {
++				print_field("%*c%s: %d (0x%02x)", indent, ' ',
++						table[i].str, data[0],
++						data[0]);
++				return;
++			}
++			break;
++		case OBEX_APARAM_U16:
++			if (len == 2) {
++				uint16_t val = get_be16(data);
++
++				print_field("%*c%s: %u (0x%04x)", indent, ' ',
++						table[i].str, val, val);
++				return;
++			}
++			break;
++		case OBEX_APARAM_U32:
++			if (len == 4) {
++				uint32_t val = get_be32(data);
++
++				print_field("%*c%s: %u (0x%08x)", indent, ' ',
++						table[i].str, val, val);
++				return;
++			}
++			break;
++		case OBEX_APARAM_U64:
++			if (len == 8) {
++				print_field("%*c%s: 0x%016" PRIx64, indent,
++						' ', table[i].str,
++						get_be64(data));
++				return;
++			}
++			break;
++		case OBEX_APARAM_U128:
++			if (len == 16) {
++				print_field("%*c%s: 0x%016" PRIx64 "%016"
++						PRIx64, indent, ' ',
++						table[i].str, get_be64(data),
++						get_be64(data + 8));
++				return;
++			}
++			break;
++		case OBEX_APARAM_STR:
++			print_field("%*c%s: %.*s", indent, ' ', table[i].str,
++							len, data);
++			return;
++		case OBEX_APARAM_BYTES:
++			break;
++		}
++
++		/* Known tag but unexpected length (or a raw-bytes type):
++		 * still show the tag's name, with a length + hexdump
++		 * instead of a decoded value.
++		 */
++		print_field("%*c%s: [len %d]", indent, ' ', table[i].str,
++									len);
++		if (len)
++			packet_hexdump(data, len);
++		return;
++	}
++
++	print_field("%*cTag 0x%02x len %d", indent, ' ', tag, len);
++	if (len)
++		packet_hexdump(data, len);
++}
++
+ static void obex_print_apparam(const uint8_t *data, uint16_t size,
+-								uint8_t indent)
++				uint8_t indent, enum obex_profile profile)
+ {
+ 	uint16_t pos = 0;
+ 
+@@ -903,15 +1228,15 @@ static void obex_print_apparam(const uint8_t *data, uint16_t size,
+ 			break;
+ 		}
+ 
+-		print_field("%*cTag 0x%02x len %d", indent, ' ', tag, len);
+-		if (len)
+-			packet_hexdump(data + pos + 2, len);
++		obex_print_apparam_tag(profile, tag, data + pos + 2, len,
++								indent);
+ 
+ 		pos += 2 + len;
+ 	}
+ }
+ 
+-static bool obex_print_headers(struct l2cap_frame *frame, uint8_t indent)
++static bool obex_print_headers(struct l2cap_frame *frame, uint8_t indent,
++							uint16_t channel)
+ {
+ 	while (frame->size > 0) {
+ 		uint8_t hdr_id;
+@@ -952,6 +1277,10 @@ static bool obex_print_headers(struct l2cap_frame *frame, uint8_t indent)
+ 				if (profile) {
+ 					print_field("%*c%s: %s", indent, ' ',
+ 							label, profile);
++					obex_set_profile(frame->index,
++						frame->handle, channel,
++						obex_target_profile(data,
++								vlen));
+ 				} else {
+ 					print_field("%*c%s: [len %d]", indent,
+ 							' ', label, vlen);
+@@ -972,7 +1301,10 @@ static bool obex_print_headers(struct l2cap_frame *frame, uint8_t indent)
+ 
+ 				if (hdr_id == OBEX_HDR_APPARAM)
+ 					obex_print_apparam(data, vlen,
+-								indent + 2);
++						indent + 2,
++						obex_get_profile(frame->index,
++							frame->handle,
++							channel));
+ 				else if (vlen)
+ 					packet_hexdump(data, vlen);
+ 			}
+@@ -1093,6 +1425,13 @@ void obex_packet(const struct l2cap_frame *frame, uint16_t channel)
+ 			(opcode & OBEX_FINAL_BIT) ? 1 : 0, length);
+ 
+ 	if (is_request && code == OBEX_OP_CONNECT) {
++		/* A new CONNECT drops any profile classification learned
++		 * from a previous session reusing this index/handle/channel
++		 * key, in case this CONNECT's Target/Who header (if any)
++		 * doesn't repeat it.
++		 */
++		obex_clear_profile(frame->index, frame->handle, channel);
++
+ 		if (!obex_connect_fields(f, indent))
+ 			goto fail;
+ 	} else if (!is_request && obex_last_request_is(frame->index,
+@@ -1105,7 +1444,7 @@ void obex_packet(const struct l2cap_frame *frame, uint16_t channel)
+ 			goto fail;
+ 	}
+ 
+-	if (!obex_print_headers(f, indent))
++	if (!obex_print_headers(f, indent, channel))
+ 		goto fail;
+ 
+ 	if (is_request)
 -- 
 2.43.0
 
