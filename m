@@ -1,87 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.228.134
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058577;
-	b=tsu7THxHtiRab5BMWu22q5LbZhSY6EhRnwaQweoq0DKMYDuH0Nuw7oqINE3v9a/OmvxH
-	 WcGfeBEST+uraarvn666yHd5tiYSG+alyhwbB0SkgmZ/JSQiz2L3gwJhqgiHNze1KP1Ga
-	 kHKogqvqqBh46vf09QFhKNgK6jrw3x4UJVoh3UAJDSpEBZLT1tjhUAjzEXDYTNVzQpBAW
-	 lNR4JhYJ0tOGhiqCkUAIUYYYWwVx9riOV+VBcwaxxUOP6fwXx+vGpqZ8O245ZsL0Cq1bS
-	 MQyoAMKGwcWQeP2fovMTHyZOPc/Wx2kKEn9tGiMfJ5/O+HRfPaVErh7OqyiuKRR7Rag==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058577;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796059616;
+	b=xhE+qJ2O7TpO2GYlDUk3yAPNbjlbfR1EnCnlJGax2X4ALlzErCFFNFchKDXi+wJq1Ylg
+	 taLtPFZT+NFL6AIX6nIAMfyjDJd/ngNmjSB2cC/0djcv/eWdWbhQAJSH/4rO6Dy0jwNnb
+	 Ux1m6mBQknBpeVvYE+GFVDx9CD5yCIDpClYw0dTK6IN0n1P77Mkh38oRQepMVic1w/XQ1
+	 h6j8LQYcSE17U5lWv6od8PXsTJWSi7r0YxkCXX3+P++2vV53KWtWvZnAO3zZyx6tBeYdS
+	 uBdZWwH44SNApU1xdEoT51I6S6qBjpDCcfQ/pPZ4ZojR1lSY5OhEc0O6rmYrU/s+qzg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059616;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:To:
-	 Content-Type:Message-ID;
-	bh=yYAsL8oajdKllTq4kgkRzMm7BMqQOwLhLWwCqeK/5hs=;
-	b=ostXRoJ8Uall/NB0+YUS0DMJjS0Av1fFn0BJT3CLH3REvbIvIx3Aodyth+OpFMSefhwe
-	 +aJftyrJQBJJ3CLT/XC6uXjgBoaE4ky6fxNKdriVFnoYiNoy2pqtgUJoV1IHi9E9YRTNR
-	 MBukK6f5/mNC5Q2Bt4NGMYwnytskjPWIBcyI1SDw4a48kgiAwfbR8CULbOtAvO6qIqJua
-	 QBodpYL8rfpBvdBNhB+tyDtRh758tZPXdmVW7xgDCRwCnRBXYIT+BTcZJ4Yl6zPt0SzED
-	 ErV2Jlf85ZOQ3/9Z1VAS64PECF00aDelzbijt5E179iL4bDD0ZPLsmroADvARXGsXkQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=KILH40ghbnR+kRPTccbRjTJ1Td6FdmL8oPqO0TDcE+k=;
+	b=yk1c5osfgJnc7CK2DoJhleHn7FfYHwWPf3VQIQVv9f7M5tGh/htrzD5HWqHW3iPCgfgP
+	 JAJ2xN6Pvp/sJFSVL8gGIswc6071zqqJokUO9tf5kPp1xEwx+Ug1agvLmjqvkFt4JqQHi
+	 WNrErdjdfzu97B7Q9Qefcs8kGIMQrV2yecxn6/N/qQdK2WCjStS2J//BimxFG9l7Cralt
+	 AXCX627bvNleEcU4SwTtfjQQdJ7PcovWp2O9pWPmG5P2bRvjhyKTPjAhgv5iWCVO1Dl1J
+	 7rUkJjFw6u4vzAbeZ2Aif+zlJ188q2ZM+nHNFBMnbro50a3bKFwQYUahBfb8CimNfjQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m8RHlWQT;
-	arc=none smtp.remote-ip=74.125.228.134
-Received: from mail-ej2-f6.google.com (mail-ej2-f6.google.com [74.125.228.134])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lyWlZ9hk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
+Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 648D9606A329
-	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 17:09:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 648D9606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDF5C606A332
+	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 17:26:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDF5C606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m8RHlWQT
-Received: by mail-ej2-f6.google.com with SMTP id a640c23a62f3a-c410cdcab7dso305483166b.0
-        for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 09:09:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lyWlZ9hk
+Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-67dc7eb1442so11583365d50.0
+        for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 09:26:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796059615; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AlEl+jxgACaFQ8HSqXxnj7f6d6MsFOJ80Idsnf6PFyRPRl+kiPlT87kCkFKOTSeb4d
+         +OFchsVVRfuhAIvzLULjJWy9iwc8ooqO9+5RS7ZZ4EgR0t4thMYl8KSWe2GjOrlQKie8
+         ZvHWGV8OlUIZrRZ33Dtzw7WARp1Mp2lIEYnkfsA2Q8bNxCXIwrG86GGOKmPjQE6BmMBD
+         3ytV/JnUBBVfSZg5AWiKLznEmcsfnDFT+EiOjG/E5V2fv4fblfjC8MlPZYAoHgCMUIUT
+         1UkJS18EYD05pnUnIa2mhzJQZG4W8fFeD1UL+tbk6FWaH1GTkC+hDBVcFOY30Dy18+OZ
+         6MQg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=KILH40ghbnR+kRPTccbRjTJ1Td6FdmL8oPqO0TDcE+k=;
+        fh=D1tzlqqCS4cipyiplet89Q2Oi9/CnN+yer6x14NVmso=;
+        b=GjoojRUGHCNcjUhGG25sgPLhlMACY1k4MrqbmKS4VBVE7/OZfhRL/uZhu6q2CJFNwc
+         /QOKYVZo3EF0KTzMHpBi0MWdwVwi3ZvQNE2AsugasZOfVEOAL0ncRkQIlaWTfjNh3ln8
+         q3t/yAUHOPAmCiNsR3D6GtBybW6gbaBv3eIaIqEIK9XaP6bE+364A/EhHcuqbWKQ4sQH
+         A7eugAdET76HUY2GFclk86JI2zW8D9PwYIly9hofk/ko6J2u35dsdW0inwKhM9GYbRLw
+         vYWHKtCHamU4NH193C8IyVLHTh3lAJQqvepHnIcm1epxv+yS2R23oElC1lFfMB1wfpvc
+         p3Vg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796058576; x=1796663376; darn=vger.kernel.org;
-        h=message-id:content-type:to:subject:date:from:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796059615; x=1796664415; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=yYAsL8oajdKllTq4kgkRzMm7BMqQOwLhLWwCqeK/5hs=;
-        b=m8RHlWQTktv5NipSlTI6nO5cn8xcX1RuzppWTgJihuLFmrtU0wBg5byxzpujVf1jvP
-         P0+FUSc8+0+1SwC47v2MdIy0VUJ2Du9PEvdX5l9exo/KuUqL3xxcPh1N8oo3mHmL9XGC
-         m/q3eV27ZDOf43y4Zomg9138lrZ0PqX++VIdCMcZRF8+lzjhM8HigFe+dQYRauvAnZbY
-         YUmnA2Y+6cpaZzKo/tSnraealwjrdCOXgvsToTgIZm0JsM9+BLlvXTt7j4QKm6sH/SRt
-         gMXwJJWnLfvaja/F05icaOG468J3+4QONdjN9IhKflqZGjBsp9pV7ly7hB2eKHnfx95K
-         YgVQ==
+        bh=KILH40ghbnR+kRPTccbRjTJ1Td6FdmL8oPqO0TDcE+k=;
+        b=lyWlZ9hkTj6hOmCBuDHwxTmrS25skUWujrxra64ILXKiu4D8LjIXISfXKUu7z3egky
+         0SsqVYve1d9o0VVMPccORU6y/H5vjULUbBWcn1qO3aZhc1JNQg5ijrRcsiiSIE7oEpnt
+         jnym2q+vYzn5o6Kw/VM4ldyaSVlDUoZO1YCKdAmoxAwcutRJy6ytU+sM2hAEJgOoG/35
+         mMyl5/4PHXo0Qxj+tR1r2odC1GDbamBMl5Pn3jFf6UiiFAx+HsKzkNKUJ0vVMKwjTocw
+         BuHAkgXSu8BuBpas0hgV7uFPSBVyAcPqu9gFkBPkCXN8e4rIZEZG0zEhRRD1XmPcYPSP
+         k06Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796058576; x=1796663376;
-        h=message-id:content-type:to:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796059615; x=1796664415;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yYAsL8oajdKllTq4kgkRzMm7BMqQOwLhLWwCqeK/5hs=;
-        b=tQzV/V4WG90obmbJ0H+reatQ1iBNkn1dhavA441DwB5nOk8QPa6v7DyS8kZJKu2t9x
-         0ezpBO/ABahLG9/i7yA6vcFXEWzHzcWJJ0SPkgSaBI5duJ5F6F3rdJVX82PtehLkZw0G
-         uj+haFmmY/erUfgoWpRkGm2iqZqkjFl9KUdtugSsKdHMDTt+vqQ0DJ74wl5O/LUWQgO1
-         icZcwBC/ibEfswBnK3XHvOXlPR39iXR8YXFkmJh8mKugejkiZp9RwgtPoMCBMEOjGSQH
-         op6me5PX5+noRH7vBhDKpiUvMBvWZ0bHmbKv8zIl0sX67A7Zd7NJOpVJV5WiEKwvXVBW
-         ZN9g==
-X-Gm-Message-State: APuU4Z9L2h53B1rV46tsvNvSu/k4nhyacZCcy89TlBAcpRl3qc2z9Btc
-	R6QwvqS1G5eYPLPYDloJHTgM88b+R3B/ImxeVd8I45TBv3FBoPEacRcC718dqC5teei10A==
-X-Gm-Gg: AZFdTZf8OuZOQ8dRiimXGqcFXYwo5j2IJZI4LG60PZ5F8a79loHO45ory1CCyyYsqS0
-	wHEAKRyeZKLcuNQVuulLIw0zuH/+82JTgIQJL14IAdU/5Es/0SOwior9k0jOay5srNt+IwRpzcU
-	ewVn7Rj8C5Cyo64cXIA0bnZKOobwcaMIUxbQl2YuyRJ274/3lwtg19muftOV3Hr5cWchGOJ75zR
-	KYP3zmagNBZkjuGfaRGV/Sdhe3WqYoTo29CCCnWfWTgdXzLBSb6nKTXp2v5JRXW9fDWUKXBom52
-	KOYzjnaFkciIPtcw+G83It8EOCv4G0c9nBEVIWLMxMmJPsECQwzH4eQB1cYWcKZd7ul40m6L/TF
-	wKLKjdr5I3iek+BsPkPUh6LSE72kG2N91MnUisa9FEzBHiVTXtdqg+Ykz6tu71UtH3SQLX0wXYU
-	8G+1s7cHL3egPhOmCEMnekN9Vj/43DAuslghEo/NJWrBWSo5+iVRwl0+d8EucKrZc+o00d6bKCl
-	OFvZ56NhYZqA1NyB+YOBPdxP520R1b0FR1kGNgwrTe7WhGXlw5cSn1cBs3b0ohJ4PzPCph9VX/Q
-	Sp7gM/9YyH57KIs+TTxZgU3m/qBwyxKw2d4WPS32cuDmyAaRxsiVN9mWk8evqkNbNtQ=
-X-Received: by 2002:a17:906:9d04:b0:c44:9a32:b27 with SMTP id a640c23a62f3a-c513a846655mr2098759666b.25.1796058575566;
-        Mon, 30 Nov 2026 09:09:35 -0800 (PST)
-Received: from [127.0.1.1] (31-207-25-210.static.ef-service.nl. [31.207.25.210])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc679bsm1183858866b.63.2026.11.30.09.09.35
-        for <linux-bluetooth@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 09:09:35 -0800 (PST)
-From: Andrea Daoud <andreadaoud6@gmail.com>
-Date: Mon, 30 Nov 2026 18:09:35 +0100
-Subject: [PATCH BlueZ] adapter: Load defaults before probing drivers
-To: linux-bluetooth@vger.kernel.org
-Content-Type: text/plain; charset=UTF-8
-Message-ID: <179605857505.1239633.6683321244449767140@gmail.com>
+        bh=KILH40ghbnR+kRPTccbRjTJ1Td6FdmL8oPqO0TDcE+k=;
+        b=BV1ynRwiYQk1+dGlWRZNd9fSuRgUMYKzc5BcIjGdhCtsuBk9JXTbRULbJsTET+enxc
+         A5XUMqqwJTn6pPO4ubGiX7FGXfQh9MvmU8O1Q/QBlVdpYm1fdia4LeBlyQXi6/1uLVIx
+         XpgbwQK9cGjHzHQFPb9eeCfuXedIySa/qJuv2Smxs68dJh2rAtxHx7yBUteapzuvX98j
+         uG/3kRYZNnmNiR5k2Tk4xBOMRNJFb52h/jhSvlPi2t4c3KmR8evl7CaakAmlrBTcV2Zm
+         sdEP2lKU29Cj4bX2CZcPV8BIXv5JNtZBjjE1FcYKc3SPP/ziIHy5gMnBppqOlmF79Fjv
+         hg6g==
+X-Forwarded-Encrypted: i=1; AL+hErGY/6vGijZa2I3FUJsEY5kKNtWB1McjLzwnLWdoJ7Mt0H5IHeqFCtIzXtQ/PQwMaJ5JY4TDtGsiAqYBWat2tFs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9AOmWugXutZl1nEwkvB4v3XhN033HM0ZNJdz9chpHfMC99rw4L
+	/Bg1T96RfFYQYP0VxhmPPWZ05c4vmhJYVQ4YC3a52WZOUjbdHnK+DUPVKY/ox7C3/aEDeSntBMO
+	kqC8+PTBZQjyo0EcvMaVnjH82E4ehtSY=
+X-Gm-Gg: AZFdTZdHAadKoz1nBTz/xFpKL5SIZAtr4hizgCZlTP1Dvfyuue9B09sqr//6fyKadJW
+	x4ri1O8s4yuqUXpLm8KajIc0bBhXnaE4tXih13dqeCfyIAjWAXxFuOX7ZwUzJjASAZyOrzyM6lp
+	SNdYUKbL2pOZF5qUBpvT5DcVkHpX8rzETw20kl+2A2zyH1fFN8fNvKFhRx0Qd8yw/X/KuK2wPfx
+	iXSG73r2mIIJJmWY+jWnwvVo0HwEDlQljKcmw45lN6FqFAKq3r4L1sRVO7ITgtBC2I5+dk8Etav
+	1eQgFiCQe2bJvrRIPKd52vEeqcvinVOPcu/Yi2MYBkHJQTh/96DQtVmMx1NJM0zImJvMwpZcxrr
+	mtNyRMUq0vHA3MbTWpQlZA7nxdmZbGT7mYTgw3/BdQ2hs2cnt9LsFgLZBT5ThYr7GLjCNalWvhD
+	TqDuM63h5fTJ6BqXIBwcJ3RscOVcj1rI27XzB+uVu2TdVUXu6kPy7LRGsu
+X-Received: by 2002:a05:690e:4806:b0:67c:6cfe:877 with SMTP id
+ 956f58d0204a3-67df43f35d2mr10115981d50.19.1796059614838; Mon, 30 Nov 2026
+ 09:26:54 -0800 (PST)
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -90,83 +104,80 @@ List-Subscribe: <mailto:linux-bluetooth+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261125084703.1578601-1-hildawu@realtek.com>
+In-Reply-To: <20261125084703.1578601-1-hildawu@realtek.com>
+From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Date: Mon, 30 Nov 2026 12:26:43 -0500
+X-Gm-Features: Aa3M54r1ZEP3Vqqj5KRu-19V7IbnGK4vy0JFlZaIBNoV87U0FMS5wnsYarFgYx4
+Message-ID: <CABBYNZJ0Y06UrVz2qR9qmHqOvBYX75StdWi-HojM10aOj6=G3A@mail.gmail.com>
+Subject: Re: [PATCH v11 0/2] Bluetooth: btrtl: Add firmware format v3 support
+ and RTL8922D
+To: Hilda Wu <hildawu@realtek.com>
+Cc: marcel@holtmann.org, linux-bluetooth@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, alex_lu@realsil.com.cn, 
+	jason_mao@realsil.com.cn, zoey_zhou@realsil.com.cn, max.chou@realtek.com, 
+	kidman@realtek.com, arunr@valvesoftware.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-With AutoEnable=true, the first automatic power-on can ignore the
-PageScanInterval set in main.conf. The controller starts listening for
-BR/EDR connections at its previous interval. The configured interval
-takes effect only on the next power-on. The reason is that the policy 
-driver's probe can queue Set Powered before adapter registration
-queues Set Default System Configuration. Linux therefore
-programs the controller before it receives the configured interval.
+Hi Hilda,
 
-Queue the defaults before probing adapter drivers so the first automatic
-power-on uses the configured parameters.
----
-Explanations:
+On Wed, Nov 25, 2026 at 3:47=E2=80=AFAM Hilda Wu <hildawu@realtek.com> wrot=
+e:
+>
+> This series adds support for the new Realtek firmware format v3 and for
+> the first controller that uses it, the RTL8922D.
+>
+> Format v3 replaces the flat epatch container with a section/subsection
+> layout that can carry several independently configurable images, selected
+> by key id and IC cut, each with its own register fixups and optional
+> per-image config file.  Patch 1 adds the parser and the downloader.  The
+> new code lives in btrtl_enh.c, which is linked into the same module as
+> btrtl_main.c, so the lifetime of the parsed image list follows the existi=
+ng
+> btrtl_device_info and no extra module or symbol_get() dependency is
+> introduced.  Support for the existing v1 and v2 firmware is unchanged.
+>
+> Patch 2 adds the RTL8922D id table entry, the matching quirks and the
+> MODULE_FIRMWARE() entries.  The firmware binary will be submitted to the
+> linux-firmware project separately.
+>
+> Both patches are needed for a working RTL8922D. Patch 2 depends only on
+> patch 1 and the series should be applied as a whole.
+>
+> btrtl.c is renamed to btrtl_main.c so that it and btrtl_enh.c can be
+> built as one composite object while keeping the module name btrtl.ko.
+> The CONFIG_BT_RTL option and the exported symbols are unchanged.
+>
+> v11 fixes a link error reported by the kernel test robot and addresses
+> the Sashiko review of v10; see the changelog in patch 1.
+>
+> Testing was done on RTL8922D over USB (0bda:a82d, chip id 55) with
+> rtl8922du_fw.bin; the boot log is included in patch 1.
+>
+> Alex Lu (1):
+>   Bluetooth: btrtl: Add firmware format v3 support
+>
+> Hilda Wu (1):
+>   Bluetooth: btrtl: Add the support for RTL8922D
+>
+>  drivers/bluetooth/Makefile                  |   2 +
+>  drivers/bluetooth/btrtl.h                   |  87 ++-
+>  drivers/bluetooth/btrtl_enh.c               | 794 ++++++++++++++++++++
+>  drivers/bluetooth/{btrtl.c =3D> btrtl_main.c} | 238 ++++--
+>  drivers/bluetooth/btusb_main.c              |  26 +-
+>  5 files changed, 1066 insertions(+), 81 deletions(-)
+>  create mode 100644 drivers/bluetooth/btrtl_enh.c
+>  rename drivers/bluetooth/{btrtl.c =3D> btrtl_main.c} (88%)
+>
+> --
+> 2.34.1
 
-During adapter registration, load_drivers() probes the policy plugin.
-With AutoEnable enabled and the adapter off, policy_adapter_probe() calls
-btd_adapter_restore_powered(), which queues Set Powered (0x0005).
-Registration then calls load_defaults(), which queues Set Default System
-Configuration (0x004c).
+netdev sashiko found the following problem:
 
-At power-on, Linux programs the controller with the page scan values
-currently stored in hci_dev. The later Set Default System Configuration
-command updates hci_dev, so the controller picks up the new values only on
-the next power-on.
+https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125084703.1578601-=
+1-hildawu%40realtek.com
 
-To reproduce this issue, use a BR/EDR adapter that supports interlaced page scan.
-Leave fast connectable mode disabled so Linux uses the configured page
-scan type and interval. Set the following in /etc/bluetooth/main.conf:
-
-    [Policy]
-    AutoEnable=true
-
-    [BR]
-    PageScanType=1
-    PageScanInterval=1024
-    PageScanWindow=36
-
-Boot with the adapter present. Before toggling adapter power, read the
-kernel defaults and the two controller registers:
-
-    bluetoothctl mgmt.read-sysconfig
-    bluetoothctl mgmt.hci-cmd 0x0c1b 0 2
-    bluetoothctl mgmt.hci-cmd 0x0c46 0 2
-
-The management types 0x0000, 0x0001 and 0x0002 are page scan type,
-interval and window. The HCI commands are Read Page Scan Activity and
-Read Page Scan Type. Interval and window use 0.625 ms units.
-
-## Hardware results
-
-Tested on an Intel AX200 using the existing Linux BR/EDR page-scan
-implementation.
-                                        Interval   Window     Type
-    BlueZ 5.87, first power-on           1280 ms   11.25 ms   standard
-    BlueZ 5.87, after manual off/on       640 ms   22.5 ms    interlaced
-    BlueZ 5.87 + patch, first power-on    640 ms   22.5 ms    interlaced
-
-On both boots, the kernel reported the configured values. On the first
-power-on, the controller's activity/type replies changed from
-"00 00 08 12 00" / "00 00" to "00 00 04 24 00" / "00 01" with the patch.
-
- src/adapter.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/src/adapter.c b/src/adapter.c
-index 112312651..1ec1c7039 100644
---- a/src/adapter.c
-+++ b/src/adapter.c
-@@ -10011,10 +10011,10 @@ load:
- 
- 	load_config(adapter);
- 	fix_storage(adapter);
-+	load_defaults(adapter);
- 	load_drivers(adapter);
- 	btd_profile_foreach(probe_profile, adapter);
- 	clear_blocked(adapter);
--	load_defaults(adapter);
- 	load_devices(adapter);
- 
- 	/* restore Service Changed CCC value for bonded devices */
+--=20
+Luiz Augusto von Dentz
