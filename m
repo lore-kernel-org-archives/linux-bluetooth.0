@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796068819;
-	b=mYj0Isn6HWnjSPIiYUWtAl6JaH9A9m21piOWQcHtJ0yx3KJ+F3MKO+3N6l2+hpWkHJ3K
-	 Gvuc4L7PnOcZK/1MWsSXsE5TYNUqveIiKUNQtD6uruMCFo6ns39Rs+/d/7STdZkbChuVq
-	 +1295LpvKkQjebL5Q7ko7FgnbhsajcZlk9LjFxHrXXlPtGsdgf2Q4p6GPDxzgpheSxlLk
-	 pvzbOrREvb8AbfNfQZcGNFIUQAsFfCwMp2tSd4NVTOhMv+M63nJbfY2v7bUXlW7VDi2Cs
-	 8N/qlihWaSTF7FkW0g712sgex91z30Ve4TZvtvXe0P+uNdl7I3083qF7fWrKlnPNznw==
+	t=1796068821;
+	b=zWttAiXcRU2D4iqXNlKcyKOdg4Z9Kvi01J/bnoR6mHS4Atqt6fiOOWcRptbQZjRCgGjy
+	 n6v2Fnc/DuadTKgCUnpBEunirabOE/v0JsIvi2RRxhp4z29vtIuhhlfQGWNNILv0MVest
+	 decDZ4tPTZ9/46qBAajDUpLmlYVMNIYdxEUPWwVmkspmxN4hBn1L5TjTVyA8wyWPm1fSS
+	 vpr8wURIj20dbsLDtYBM4Fhywn5fJZj/4Fmz4UJaG6u/sy5vDA0UsrzqTxEi7WqeK+CfR
+	 U0ht/Sfm9X98q6a5wIUgHZstlZ00wq/XJ4F2ZnYhDNNwrID4HzTm2jDHANzOtEJo43A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796068819;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796068821;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=Ch4KLoWJpAa4lSNEs+TCa5oCRnIIKruwrrCDar4Wo7o=;
-	b=C9Nt5ZfKdcc894Nja4LAyF5lDvhb3fJl/t44/6bu5G1cnonKBH8xWWcW9lcivLNd1cZu
-	 BJNMPMcJCukYJyd/4DlaM/fx/jewjimO4HwjEy5TfFvzw05p442S2J5XQ6jcgJ3EwDghU
-	 Xwqyeyn6880qkmEWNtO85NEcgRXd+NjH+RI5CFbe8Gofkw59kImLWODqaq/pijWxLHOK5
-	 7NqBpT4u+08dw6qsh8TMSGz3Pnu70xWiUGQLaWhXTPTZBzQHreNXpf2IS0OzxUX3DPHzw
-	 DDLJwBJYiKJ7JxV4j/1ScY8U2QdRLdQbQvl3bZ7ce/y7UAaM+SPXWciS9a8Zh3v88AA==
+	bh=Ed1TPXk/23uekycx6y3V3LpOCUNyJIEup6f/nMZmAIQ=;
+	b=5P79HxyGcwU096HKmaQXJICXQ6jrjW2VCcLztWSMTCWSu6T9HcOv9QK3HzEVecuVtjRT
+	 KdTlQL7OSSqhwlnu3HfqkAdHES6aKiDQ27nwxJ2DeGuWAopgyNc2gZwG1QYx0SxTA24dz
+	 hU3Tg+crC/2Z8JQombsj2yB4FpgpegtP6QkdIO4lGqU0rG3XSrxU/sSLrFI3iVPIHMZ+2
+	 ZOOydOhL+wwPDmWi8O/b3e0c0MyxTPsaBXDjLCz2MdaqDoLx8hFrJ9qVjPaak9vMZrzTg
+	 zBhsrCTy0cZqJiMs3zJjcHBGkXZdwcADWuIdtKhKZwRKjJ3sY7FoDoZEMgC2iYZ95Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="C5/9IN36";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjfCujC5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC9A3606A33B;
-	Mon, 30 Nov 2026 20:00:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E7E2606A320
+	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 20:00:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C5/9IN36
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79CE01F00931;
-	Mon, 30 Nov 2026 20:00:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjfCujC5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 006AA1F00A16;
+	Mon, 30 Nov 2026 20:00:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796068819;
-	bh=Ch4KLoWJpAa4lSNEs+TCa5oCRnIIKruwrrCDar4Wo7o=;
+	s=k20260515; t=1796068821;
+	bh=Ed1TPXk/23uekycx6y3V3LpOCUNyJIEup6f/nMZmAIQ=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=C5/9IN36exJp9Ai5jKsvggPRlnCtKsoGqoTfNgwyeXwqI9nSS1qsmCOM825/z6HLp
-	 VqOeUzza/Gsg6IwMlcTkHvdqdiyYr9t1h0l/o+zvVaohx1PBJIIFCqKKCvhAj04lEv
-	 ArT4smecuSTPWre3rH2GdeKkYxFk2QgaCnlA2TGFRIZadIE7xJPNWrIJOI99RL/0Ps
-	 QYwlCemrLxkxVP+VulDKpDR/XDw16X6myc8KQvOk22zXB4NUf4lf1ya4bZ0PNLCiwL
-	 v58xVS4QRiTvukAqi2nMFwgpWaNWfr2vdUEkEikWWsWAAVK3xHaMd5xJsIHMJuwo+Q
-	 iufg3YYUwvv4A==
+	b=OjfCujC5/9uT6tmE8D/x3CLlYA4kyAiov58it8DbGbzJBUBX0b+wZQegfRcL82Oor
+	 cTjVG9ft+iHVNxVE2dMoFS36kWcEn+K1qZ5wemSSSiRKlif7Sk/q+9Q9c9/jZ72llL
+	 43UoY9DNzTphK47QUryinREcMEC0ybBR3vNbz6tTs1kkMbAO5HBaMfQAAarL6GDGWy
+	 ZrBG20ZbxW/x/7iYHihvQqvL72U3nFIx4NPRChWTPcXjBWDh3ivtGVwz3s776pfi3u
+	 4+zMAy1tVDuGSpPTjz+xdpbmQyYWul51DIRDS01uKKiwf73FRyir+/e2bcGKIx8mfw
+	 iXM1EVcIRu/5Q==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 717EA39E8A71;
-	Mon, 30 Nov 2026 20:00:19 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB87B39E8A71;
+	Mon, 30 Nov 2026 20:00:20 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
@@ -54,37 +54,35 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH] Bluetooth: MGMT: Fix Read Advertising Features hiding
- instances
+Subject: Re: [PATCH v2] Bluetooth: btintel_pcie: Fix RX hdev publication race
 From: patchwork-bot+bluetooth@kernel.org
 Message-Id: 
- <179606881799.3991376.11787369999469899091.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 20:00:17 +0000
-References: <20261126161933.923041-1-yaroslav.voytovych@gmail.com>
-In-Reply-To: <20261126161933.923041-1-yaroslav.voytovych@gmail.com>
-To: Iaroslav Voitovych <yaroslav.voytovych@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org, marcel@holtmann.org,
- luiz.dentz@gmail.com, brian.gix@gmail.com, stable@vger.kernel.org
+ <179606881949.3991376.868806568356954733.git-patchwork-notify@kernel.org>
+Date: Mon, 30 Nov 2026 20:00:19 +0000
+References: <20261130142944.251379-1-kiran.k@intel.com>
+In-Reply-To: <20261130142944.251379-1-kiran.k@intel.com>
+To: Kiran K <kiran.k@intel.com>
+Cc: linux-bluetooth@vger.kernel.org, chethan.tumkur.narayan@intel.com,
+ chandrashekar.devegowda@intel.com
 
 Hello:
 
 This patch was applied to bluetooth/bluetooth-next.git (master)
 by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
 
-On Thu, 26 Nov 2026 17:19:33 +0100 you wrote:
-> read_adv_features() is meant to report instances 1 to
-> le_num_of_adv_sets and to leave out the mesh instance, which is
-> numbered le_num_of_adv_sets + 1. Instead it compares each instance
-> number with the number of instances, so an instance numbered above
-> the current number of instances is left out: with instances 1 and 2
-> added and instance 1 removed, for example after its timeout, instance
-> 2 remains active but is no longer reported.
+On Mon, 30 Nov 2026 19:59:44 +0530 you wrote:
+> hci_register_dev() queues hci_power_on without waiting for
+> hdev->setup(), so setup can run before btintel_pcie_setup_hdev()
+> returns and publishes data->hdev. Publish data->hdev at the start of
+> hdev->setup(), when the hdev is fully registered, so the command/event
+> exchange finds it. Publishing before registration would expose a
+> partially initialised hdev to RX and the dump workers.
 > 
 > [...]
 
 Here is the summary with links:
-  - Bluetooth: MGMT: Fix Read Advertising Features hiding instances
-    https://git.kernel.org/bluetooth/bluetooth-next/c/1ba14ad45de9
+  - [v2] Bluetooth: btintel_pcie: Fix RX hdev publication race
+    https://git.kernel.org/bluetooth/bluetooth-next/c/1d21ebf69810
 
 You are awesome, thank you!
 -- 
