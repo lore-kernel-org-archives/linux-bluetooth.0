@@ -1,96 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795998788;
-	b=vOWGMDlTY1k8vYrgasvq4yLFVlreSDxLlJUECXfi7IiMgljQkB5PhrCGEjbXnNJpeJ4b
-	 i4SBkjkJj0vA7ZFD5UvWNxHfRTFrtPi+WiY8ja1PLjaMiuwpc6B4l2eQsyNtBBiGos7N2
-	 V6nglqV5MGUC3tYIZDu7NYdEGMI1LJHjeYQqDOYm/wFrlIOcnzAoHCqrZZAxv4cqBuKoi
-	 hR/e5/F5JwGmjoHtnsm6m8qi+lNZOtzjA31+l/DJTARruwbO68cdWK+xm2bR9hhaqQMvM
-	 PgxGnvTF5suFO55TG7TVoWHMqGX3MjmJh1C/wqnr1YWkmqrh3lnokC9hxYzw7ddsidg==
+	t=1796005672;
+	b=ui5jAgNaW33rMaE0NOEWiLQXOvdw1hS/7ZkosLvMoIUWXLC6syMbPbchogEiBMzW9Gu/
+	 B1dW4aM86HLMhXIZfJRTCB2thdhiexykNK0Yd/SzH5d12kiBguwZrgPscTHrur+j8EILL
+	 +MqJPR+VfEa4XBuobxh8EpcUia8imus5XmDcZ82xvGNlW6uZPSzpJ6Eglwg0YJPlinwFL
+	 ZSeTAogsK/P01HEHWn/yhbYx9urnXgSwsSqsGQuKfEJZNbysI5K5l9hFQrJa2qEGu1Rkd
+	 LqFV/E8S3E5bxOgIbK5iJEzX1v5o51+/RxuDOxhalnLCuVAJBxwuZcJpIdfd5QXMp2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795998788;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=34tU6HrMJek3yd07dTVyy3fYYHk17RtxRCj9NQDeJFw=;
-	b=00sHcXlcny5sX/PxQMAoLs9PO6ts7eIREcI1c11dthSSrdH+mLvik6gp1EjLBznD+xeV
-	 vq67HuGQTe0aOMIRNzpcSDCn/14z064E0UKAApmV7CTmlRktfJrwmTb3pANWDKK7eNmSd
-	 OqkUyCx//wgWlA9l08X1389i8fCnGvBdUXNKbpgJUwE/9/zpyG5c5Nn7EjKLewg8qKIxG
-	 qRW7YhesvSn2x/Kpt0Wd0OavuUkkN+1QkY9O85sPS0R3Bu0V0lXVlV/b9zQh5BjOvyOpM
-	 EfSCH9ycqw7xe4KOeK/ByDPUf6wWRVshaK7wqs4Pieliz0eVaclEguReEk4MlLBvRww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796005672;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=qd7v1zUZNRX9W3r0iyZhvqkW/OVnypDjM2mfxWjDC7o=;
+	b=aeOIUVp6yQz+/z4wQTJCZv92e6Q4DULc/NgroN9nM8NvXJVOxhw+86ZAkLzuA1SEmN1R
+	 tvZgdK7NbBEWFvBvsbc0amqj/IKqJd4kee0CPuHgE+sCoXI5PYhbtp/VUuj1NjldLYhLo
+	 La7rjNeRiZVmsC9/5TGpeY+wWQGXwcshTv9hQbQxSzmEJcEA+fEBK2McgVx5Qk/uF/Ljt
+	 64tWOKxOqHXs5bw0CgK6QOtMZZhf08JL6hstgcJqXQLulACfvlSuR+5SnSSywCTQLNbor
+	 7Nr+jX1SL+opP/nZp8tT6jz5BBYkcTaSmETRXij/uUqqYoUl7YLA/nxQZk4ww9DTzmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ngLj0V1R;
-	arc=none smtp.remote-ip=209.85.167.173
-Received: from mail-oi1-f173.google.com (mail-oi1-f173.google.com [209.85.167.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=pB7OgvVl;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7596606A325
-	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 00:33:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7596606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50BA6606A31C
+	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 02:27:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50BA6606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ngLj0V1R
-Received: by mail-oi1-f173.google.com with SMTP id 5614622812f47-57728d87699so3923478b6e.2
-        for <linux-bluetooth@vger.kernel.org>; Sun, 29 Nov 2026 16:33:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795998787; x=1796603587; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=34tU6HrMJek3yd07dTVyy3fYYHk17RtxRCj9NQDeJFw=;
-        b=ngLj0V1RoH847lw+7wJ35Fytgs149HlYoYP4yW30Mexwzm/g5iDwdDKFzfkpLqa18W
-         yW/DAZCc6c/Fe2rUSwOn4VNnmD4jZs1xwbWvx6vYSsCPRx9Rpm836oDXCztK2xDbGssp
-         WDw+P7GFGK9YS1IW8c4PQx1izjeU70tmdGyLwOBrCK6Za2lH0QYjwXX7zgFKIFKueCj+
-         nvOGIeKbb9kh1MCLAAi3Yr09xNp8h2sriXnbk/ZZf+AG2tfRiPcReUgevcIMC9aKXW7j
-         57P4pTYvy/vR2Ynktsj30+0zaui6Ng9zAhhNzN/3cTHvjuPXjOWw75cGJsyzEwWjJeRO
-         K04g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795998787; x=1796603587;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=34tU6HrMJek3yd07dTVyy3fYYHk17RtxRCj9NQDeJFw=;
-        b=j2tlWajW4xlhHZHi5nDsou1ScjJ64OeC72jnPPp9OwPnogQOqf0zeIGZjMalUYS9Fi
-         Qlg/sMM+FhMOhBJVMUgboymTP8DVMebYuI3zWa7c3Zg9nN049V87PFimtDM8BC+alETp
-         W7m0+hgKeiatFITXO7pjdA0QFjd3gn9oTOtGPoFlV93cZerXmWuiNkjmRy7c+XCpOuAo
-         xmdJGOn/tSX5Tt0I6Ya9afaYanIrLCSr5A00V+c0NMzDOFji63RFtUt0rfPhyRUroUuO
-         q2uE2lYDbOKswUKfE3NUvw5CtW5t4fzYHBz0Vp3b9wG9SoCcwDVlBUh+bWHOK2va9Wk7
-         QHNQ==
-X-Forwarded-Encrypted: i=1; AL+hErHJPxJoNL9SJ9HyKjIBqVp2k+ZjsaonzEvpL17ANbd3NAhERCw/5Y/ZubPyPuOuXB7Mnk+g98JWj3pDWMK/tS4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8IukV+tdrbBCZg4UINgOxCUTjBj2u0x+VuE9nDeSrqgMbnqhbh
-	nK8ui4U17aS/Y+w2bSAl9D9cF/5LbPKi8Yixxz1gPPzHjpMExH9H3LfA
-X-Gm-Gg: AZFdTZflUp+DrumTIcawrxUaGt7o0Wr9Lx6mPvhbSxqYo7o+QvZxQrE4+zlMVGI/0yT
-	ZqaIgdxRW/vXGCx2ryTY9CQVkukM7iPKwJ0Iqzg0pKQVzDKo3uoj5Hnls0/WA3t6IN9CttIqQZl
-	h3ngK5vHm0CSQ6gMHvZ/EWypWt/5oY524MYQYQRBr1xd135JbrnPTtfvmXn1250SwVxhdVmv5mE
-	FUPl6S9X/aUuoBZ522k8P/WfHi012/98PY/pb5ezEMPmwO4OqymgvENIFVQfcj/1ug1v4cP79G0
-	1SFdarrLWdW4dR/XSX1VPcHNluPObpiUlGEMMLgw3aVffSsIMF1AyDogVPOInP5cRbhmbDXTlMS
-	wQRq2f//qpp4XjekBe9kHpyfssinLjke9o/SNjNjbbkR4QyH0sw2I9vDUMYlJg176HLoAgtcokf
-	AJSnh/5wUbO5pQIgie3HPRkSO3lN7H/ZJiJi9P8DJYpnzdiFARtXCqRHm0IwIV5VRSGgY4HDT3U
-	Qkm04t/lM4I4b1o3C6NpJuO0G+uF1M85PP6O7b8lHU1CiL57DMhuPD8HxWoo3FTP9ZBm4TrJrl9
-	bKv32WgIKj6z4/boUKHfP0gfBBwAQgWAsE7VSXhA4Q5II+BWDTPyUXXpdQqvgLulndgcvw1O27O
-	Eg2PbmLw07gvUb0fYZ2PI2HXlFZKiUetcKsr1OH8lsefVD4sJWegjHoh7HQeIPvl/G2M=
-X-Received: by 2002:a05:6808:c3eb:b0:4b9:e5fa:8a17 with SMTP id 5614622812f47-57a0a913526mr30631410b6e.28.1795998786674;
-        Sun, 29 Nov 2026 16:33:06 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a2eb50d63sm23932048b6e.0.2026.11.29.16.33.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 16:33:05 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Kiran K <kiran.k@intel.com>,
-	Ajaykv <ajay.k.v@intel.com>,
-	Tedd Ho-Jeong An <tedd.an@intel.com>,
-	linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH] Bluetooth: btintel_pcie: Clear bus master before freeing DMA buffers
-Date: Mon, 30 Nov 2026 00:32:52 +0000
-Message-ID: <20261130003300.1166041-2-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=pB7OgvVl
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6AU2Re0B22989603, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1796005660; bh=qd7v1zUZNRX9W3r0iyZhvqkW/OVnypDjM2mfxWjDC7o=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=pB7OgvVl3jdRm2u2kth8yWhrwc8P3HQaZfZtkkasQuJLzMSaQ4P0N3u47CuKWfY29
+	 B/IjOsuStocXw0kN2nqLKhqN51htCHHTr5wHTDyTr6b1MLCogUhT2v5Vap8z0o/kc9
+	 95Q62t/mVMEu1TitVJiKVql1qcyiqpIHQgij8UKVTt1FQQo7EUROFxsR/rWhjKiB3e
+	 QsMxaiqAkEkJQSQ1UMvxtWS+0zQio0s2qXfF+yFifEqp33hguGMrZGmvbT778kirv5
+	 IyqPYGlUDV2mXmt/uqoNTScxGc9UNJAGMKzzg2+aYg0GtVYS+9zmxwByMqXFLh2i4N
+	 3ynLh6Odz1pag==
+Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6AU2Re0B22989603
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Mon, 30 Nov 2026 10:27:40 +0800
+Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
+ RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 30 Nov 2026 10:27:40 +0800
+Received: from RTKEXHMBS03.realtek.com.tw (10.21.1.53) by
+ RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 30 Nov 2026 10:27:39 +0800
+Received: from RTKEXHMBS03.realtek.com.tw ([fe80::1920:edfe:5bbf:bb01]) by
+ RTKEXHMBS03.realtek.com.tw ([fe80::1920:edfe:5bbf:bb01%9]) with mapi id
+ 15.02.2562.056; Mon, 30 Nov 2026 10:27:39 +0800
+From: Max Chou <max.chou@realtek.com>
+To: deniz <denizgu@protonmail.ch>, =?utf-8?B?VmV5c2kgw5Z6Z8O8bg==?=
+	<veysiiozgun@gmail.com>
+CC: Hilda Wu <hildawu@realtek.com>, "linux-bluetooth@vger.kernel.org"
+	<linux-bluetooth@vger.kernel.org>, Ping-Ke Shih <pkshih@realtek.com>, Timlee
+	<timlee@realtek.com>, Zong-Zhe Yang <kevin_yang@realtek.com>,
+	"alex_lu@realsil.com.cn" <alex_lu@realsil.com.cn>, zoey_zhou
+	<zoey_zhou@realsil.com.cn>, =?utf-8?B?6Zmz5rOT5Y+h?= <kevinchen@realtek.com>,
+	Blc Dragon <fenix78563@gmail.com>
+Subject: RE: rtl_bt: RTL8852BU rom_version 3 has no matching in
+ rtl8852bu_fw.bin
+Thread-Topic: rtl_bt: RTL8852BU rom_version 3 has no matching in
+ rtl8852bu_fw.bin
+Thread-Index: AQHdInrfCmeFZYwQHE6ZIBmMM4B5DLac8LMAgEPAuYCAZG3jgIABf95Q
+Date: Mon, 30 Nov 2026 02:27:39 +0000
+Message-ID: <fb939060a1ff4cde9882ac7a485706bb@realtek.com>
+References: <6fA7_pnseglPl3sGOhJ9Blqy9rvnEcG0jTZEaJxRmt7Z9hyouvO-WtWss7N_xgZMoV7kzNlEDt4sBFiCIiyfsfpUUnB-uAtOMwVjVeX-SDg=@protonmail.ch>
+ <6027f64b0658478a91f0cadd4a6b051d@realtek.com>
+ <20260926135219.13925-1-veysiiozgun@gmail.com>
+ <yc7VRLmLN-PDdYMwaXvI3sFisOWdaDx-i1fC4oPWi_BnHhQR_PGwuXACYNEG-BbojooSsVrY_nYAFdWgf9lFIN1wRvtllooKnXD9ziU-xws=@protonmail.ch>
+In-Reply-To: <yc7VRLmLN-PDdYMwaXvI3sFisOWdaDx-i1fC4oPWi_BnHhQR_PGwuXACYNEG-BbojooSsVrY_nYAFdWgf9lFIN1wRvtllooKnXD9ziU-xws=@protonmail.ch>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -100,63 +94,82 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-btintel_pcie_remove() and the probe error path free the RX/TX buffers
-and the DMA pool before calling pci_clear_master(). The result of
-btintel_pcie_reset_bt() is ignored there, so a controller that failed
-to reset can still write to the freed buffers. Clear bus master before
-freeing them.
-
-Fixes: c2b636b3f788 ("Bluetooth: btintel_pcie: Add support for PCIe transport")
-Fixes: 8bb9a261e856 ("Bluetooth: btintel_pcie: Add initial YoYo debug support")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
----
-I used an LLM to help write this patch and its changelog.
-
-Compile-tested only: QEMU has no Intel Bluetooth PCIe controller, and
-KASAN cannot see writes made by the device. Based on bluetooth-next,
-where the probe error path frees the buffers since 8bb9a261e856.
-
- drivers/bluetooth/btintel_pcie.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/bluetooth/btintel_pcie.c b/drivers/bluetooth/btintel_pcie.c
-index 3b2c8bbb36e9..ceba0fbc5405 100644
---- a/drivers/bluetooth/btintel_pcie.c
-+++ b/drivers/bluetooth/btintel_pcie.c
-@@ -4972,14 +4972,14 @@ static int btintel_pcie_probe(struct pci_dev *pdev,
- 	if (pcie_configured)
- 		btintel_pcie_probe_cleanup(data);
- 
-+	pci_clear_master(pdev);
-+
- 	if (data->pcie_alloc_init)
- 		btintel_pcie_free(data);
- 
- 	destroy_workqueue(data->dump_workqueue);
- 	destroy_workqueue(data->workqueue);
- 
--	pci_clear_master(pdev);
--
- 	pci_set_drvdata(pdev, NULL);
- 
- 	return err;
-@@ -5043,10 +5043,10 @@ static void btintel_pcie_remove(struct pci_dev *pdev)
- 	destroy_workqueue(data->dump_workqueue);
- 	destroy_workqueue(data->workqueue);
- 
--	btintel_pcie_free(data);
--
- 	pci_clear_master(pdev);
- 
-+	btintel_pcie_free(data);
-+
- 	pci_set_drvdata(pdev, NULL);
- }
- 
-
-base-commit: f57f78086ab54f3b3122fbaeba2c842ba7bb6d00
--- 
-2.56.1
-
+SGkhIERlbml6LA0KUGxlYXNlIHVwZGF0ZSB0aGUgcnRsX2J0L3J0bDg4NTJidV9mdy5iaW4gZnJv
+bSBsaW51eC1maXJtd2FyZSBwcm9qZWN0Lg0KVGhlIGxhdGVzdCBmaXJtd2FyZSBmaWxlIGhhcyBi
+ZWVuIHVwZGF0ZWQuIA0KDQpCUnMsDQpNYXgNCg0KLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0N
+CkZyb206IGRlbml6IDxkZW5pemd1QHByb3Rvbm1haWwuY2g+IA0KU2VudDogU3VuZGF5LCBOb3Zl
+bWJlciAyOSwgMjAyNiA3OjMyIFBNDQpUbzogVmV5c2kgw5Z6Z8O8biA8dmV5c2lpb3pndW5AZ21h
+aWwuY29tPg0KQ2M6IEhpbGRhIFd1IDxoaWxkYXd1QHJlYWx0ZWsuY29tPjsgbGludXgtYmx1ZXRv
+b3RoQHZnZXIua2VybmVsLm9yZzsgUGluZy1LZSBTaGloIDxwa3NoaWhAcmVhbHRlay5jb20+OyBU
+aW1sZWUgPHRpbWxlZUByZWFsdGVrLmNvbT47IFpvbmctWmhlIFlhbmcgPGtldmluX3lhbmdAcmVh
+bHRlay5jb20+OyBNYXggQ2hvdSA8bWF4LmNob3VAcmVhbHRlay5jb20+OyBhbGV4X2x1QHJlYWxz
+aWwuY29tLmNuOyB6b2V5X3pob3UgPHpvZXlfemhvdUByZWFsc2lsLmNvbS5jbj47IOmZs+azk+WP
+oSA8a2V2aW5jaGVuQHJlYWx0ZWsuY29tPjsgQmxjIERyYWdvbiA8ZmVuaXg3ODU2M0BnbWFpbC5j
+b20+DQpTdWJqZWN0OiBSZTogcnRsX2J0OiBSVEw4ODUyQlUgcm9tX3ZlcnNpb24gMyBoYXMgbm8g
+bWF0Y2hpbmcgaW4gcnRsODg1MmJ1X2Z3LmJpbg0KDQoNCkV4dGVybmFsIG1haWwgOiBUaGlzIGVt
+YWlsIG9yaWdpbmF0ZWQgZnJvbSBvdXRzaWRlIHRoZSBvcmdhbml6YXRpb24uIERvIG5vdCByZXBs
+eSwgY2xpY2sgbGlua3MsIG9yIG9wZW4gYXR0YWNobWVudHMgdW5sZXNzIHlvdSByZWNvZ25pemUg
+dGhlIHNlbmRlciBhbmQga25vdyB0aGUgY29udGVudCBpcyBzYWZlLg0KDQoNCg0KSGVsbG8gSGls
+ZGEsIHNpbmNlIHlvdSBtZW50aW9uZWQgTm92ZW1iZXIgaW4geW91ciBlYXJsaWVyIGVtYWlsLCBJ
+IHdhbnRlZCB0byBhc2sgaWYgdGhlIG5ldyBmaXJtd2FyZSBpcyBhdmFpbGFibGUgb24gbGludXgt
+ZmlybXdhcmUuDQoNClRoYW5rcywNCkRlbml6DQoNCg0KDQotLS0tLS0tLSBPcmlnaW5hbCBNZXNz
+YWdlIC0tLS0tLS0tDQpPbiBTYXR1cmRheSwgMDkvMjYvMjYgYXQgMTU6NTIgVmV5c2kgw5Z6Z8O8
+biA8dmV5c2lpb3pndW5AZ21haWwuY29tPiB3cm90ZToNCkhpIEhpbGRhLCBhbGwsDQoNClRoYW5r
+cyBmb3IgY29uZmlybWluZyB0aGF0IGVjbyA0IGZpcm13YXJlIGlzIHBsYW5uZWQuIEkgaGF2ZSB0
+aGUgc2FtZSBjb250cm9sbGVyICgwYmRhOmI4NTMsIHJvbV92ZXJzaW9uIDMpIGFuZCBnb3QgaXQg
+d29ya2luZyB3aXRoIHRoZSBwYXRjaCBmcm9tIHRoZSBXaW5kb3dzIGRyaXZlci4gQWxvbmcgdGhl
+IHdheSBJIGZvdW5kIHNvbWV0aGluZyB0aGF0IG1heSBtYXR0ZXIgZm9yIHRoZSBMaW51eCByZWxl
+YXNlOiBmb3IgdGhpcyBST00gcmV2aXNpb24sIHRoZSBXaW5kb3dzIGRyaXZlciBzZW5kcyBhbiBl
+eHRyYSB2ZW5kb3IgY29tbWFuZCBiZWZvcmUgZWFjaCBwYXRjaCBzZWdtZW50LiBUaGUgY3VycmVu
+dCBidHJ0bCBkb3dubG9hZCBwYXRoIG5ldmVyIHNlbmRzIGl0Lg0KDQpIYXJkd2FyZSAvIHNvZnR3
+YXJlDQotLS0tLS0tLS0tLS0tLS0tLS0tDQogIE1hY2hpbmUgICA6IExlbm92byBMT1EgMTVBUlAx
+MEUgKDgzUzApDQogIEJUICAgICAgICA6IDBiZGE6Yjg1MywgaGNpX3JldiAweDAwMGIsIGxtcF9z
+dWJ2ZXIgMHg4ODUyLCByb21fdmVyc2lvbiAzDQogIFdpLUZpICAgICA6IFJUTDg4NTJCRSAocnR3
+ODlfODg1MmJlKSwgd29ya3MgZmluZQ0KICBLZXJuZWwgICAgOiA3LjEuNSAoS2FsaSksIEJsdWVa
+IDUuODcNCiAgV2luZG93cyAgIDogUmVhbHRlayBkcml2ZXIgMTguNDAzMi4wLjMwMDggKHJ0a2J0
+ZmlsdGVyLmluZiksDQogICAgICAgICAgICAgIHBhdGNoIGZpbGUgcnRsODg1MmJkX21wX2NoaXBf
+bmV3LmRhdA0KDQpXaGF0IFdpbmRvd3Mgc2VuZHMgKFVTQlBjYXAgY2FwdHVyZSBvZiBhIHJhZGlv
+IG9mZi9vbiBjeWNsZSkNCi0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
+LS0tLS0tLS0tLS0tLS0tLS0tLQ0KICBIQ0lfUmVhZF9Mb2NhbF9WZXJzaW9uDQogIGZvciBlYWNo
+IG9mIHRoZSAzIHNlZ21lbnRzOg0KICAgIDB4ZmM2MiBwbGVuIDk6IDIxIHwgbGUzMiAweDgwMTIw
+MGNjIHwgbGUzMiA8c2VnbWVudCBhZGRyPiAgLT4gc3RhdHVzIDANCiAgICAweGZjMjAgZnJhZ21l
+bnRzIG9mIDI1MiBieXRlcywgaW5kZXggMS4uMHg3ZiB0aGVuIHdyYXBzIHRvIDEsDQogICAgICBp
+bmRleCByZXN0YXJ0cyBhdCAxIGZvciBldmVyeSBzZWdtZW50LA0KICAgICAgbm8gMHg4MCBmbGFn
+IGF0IHRoZSBlbmQgb2YgYSBzZWdtZW50DQogIHRoZW4gb25lIDB4ZmMyMCB3aXRoIGluZGV4IDB4
+ODAgYW5kIG5vIGRhdGEgLT4gc3RhdHVzIDANCg0KICBzZWdtZW50IGFkZHIgICAgc2l6ZQ0KICAw
+eDgwMTBmNzIwICAgICAgNjE1NTINCiAgMHg4MDEwZTk5MCAgICAgICAgNTY4DQogIDB4ODAxMDg0
+ZTAgICAgICAgMjkwMA0KDQpBZnRlcndhcmRzIFJlYWRfTG9jYWxfVmVyc2lvbiByZXR1cm5zIGhj
+aV9yZXYgMHgzYzkxIGFuZCBsbXBfc3VidmVyIDB4OTUwZS4NCg0KVGhlIGZyYWdtZW50cyBhcmUg
+Ynl0ZS1pZGVudGljYWwgdG8gdGhlIHBheWxvYWQgb2YgZWFjaCBCVE5JQzAwMyBlbnRyeSAoY2hp
+cF9pZCAweDE0LCBlY28gNCkuIEluIGVhY2ggZW50cnksIHRoZSB0d28gYWRkcmVzc2VzIGFyZSBh
+dCArMHgzZGYgYW5kDQorMHgzZTcsIHRoZSBwYXlsb2FkIGxlbmd0aCBpcyBhdCArMHg0MDAsIGFu
+ZCB0aGUgcGF5bG9hZCBzdGFydHMgYXQgKzB4NDA4Lg0KVGhlIGZpcnN0IHNlZ21lbnQgaGFzIHRo
+ZSBzYW1lIGxheW91dCBhcyB0aGUgZWNvIDEvMiBzdWJzZWN0aW9ucyBpbiBydGw4ODUyYnVfZncu
+YmluIChjb2RlIHN0YXJ0cyB3aXRoIGY4NjMwZjYyIGFuZCBlbmRzIHdpdGggdGhlIDA3MDcyZGIx
+IHRyYWlsZXIpLg0KDQpXaGF0IGRvZXMgTk9UIHdvcmsNCi0tLS0tLS0tLS0tLS0tLS0tLQ0KMS4g
+QWRkaW5nIHRoZSBlY28gNCBwYXlsb2FkIGFzIGFuIGV4dHJhIFJUQlRDb3JlIHN1YnNlY3Rpb24g
+YW5kIGxvYWRpbmcgaXQNCiAgIHRocm91Z2ggdGhlIGV4aXN0aW5nIHYyIHBhdGggKHdpdGhvdXQg
+MHhmYzYyKS4gVGhlIGNvbnRyb2xsZXIgc3RvcHMNCiAgIHJlc3BvbmRpbmcgaW4gdGhlIG1pZGRs
+ZSBvZiB0aGUgZG93bmxvYWQgKCJjb21tYW5kIDB4ZmMyMCB0eCB0aW1lb3V0IiwNCiAgICJkb3du
+bG9hZCBmdyBjb21tYW5kIGZhaWxlZCAoLTExMCkiKS4gQWZ0ZXIgdGhhdCwgZXZlbiAweGZjNjEg
+dGltZXMgb3V0DQogICBhbmQgdXNiY29yZSBrZWVwcyByZXNldHRpbmcgdGhlIGRldmljZS4gT25s
+eSBhIGZ1bGwgcG93ZXItb2ZmIHJlY292ZXJzIGl0Lg0KDQoyLiBMb2FkaW5nIHRoZSBwYXRjaCBm
+cm9tIHVzZXJzcGFjZSAobGlidXNiKSB3aXRoIHRoZSBXaW5kb3dzIHNlcXVlbmNlDQogICBiZWZv
+cmUgYnR1c2IgYmluZHMuIFRoZSBwYXRjaCBpdHNlbGYgaXMgYWNjZXB0ZWQgKGxtcF9zdWJ2ZXIg
+YmVjb21lcw0KICAgMHg5NTBlKSwgYnV0IHRoZW4gYnRydGxfaW5pdGlhbGl6ZSgpIGZpbmRzIG5v
+IGljX2luZm8gZm9yIDB4OTUwZSwgc2V0cw0KICAgZHJvcF9mdywgc2VuZHMgMHhmYzY2IGFuZCB0
+aGUgY29udHJvbGxlciBnb2VzIGJhY2sgdG8gUk9NLg0KDQpXaGF0IHdvcmtzDQotLS0tLS0tLS0t
+DQpJIGFkZGVkIGEgc21hbGwgcGF0aCB0byBidHJ0bF9zZXR1cF9ydGw4NzIzYigpIGZvciA4ODUy
+QS1pZCAvIGhjaV9yZXYgMHhiIC8gVVNCIC8gcm9tX3ZlcnNpb24gMy4gSXQgdXNlcyByZXF1ZXN0
+X2Zpcm13YXJlKCkgb24gdGhlIEJUTklDMDAzIGZpbGUgYW5kIHJlcGxheXMgdGhlIHNlcXVlbmNl
+IGFib3ZlLiBXaXRoIGl0LCB0aGUgY29udHJvbGxlciBjb21lcyB1cCB3aXRoIGl0cyByZWFsIEJE
+X0FERFIsIHJlZ2lzdGVycyB3aXRoIG1nbXQgYW5kIHNjYW5zIG5vcm1hbGx5Lg0KVGhpcyBpcyBv
+bmx5IGEgcHJvb2Ygb2YgY29uY2VwdCBhbmQgbm90IG1lYW50IGZvciBtZXJnaW5nIChpdCBwYXJz
+ZXMgdGhlIHZlbmRvciBXaW5kb3dzIGZpbGUpLiBJJ20gaGFwcHkgdG8gc2hhcmUgdGhlIGRpZmYg
+YW5kIHRoZSBwY2FwbmcgaWYgdGhleSBoZWxwLg0KDQpRdWVzdGlvbg0KLS0tLS0tLS0NCldpbGwg
+dGhlIHVwY29taW5nIGVjbyA0IGZpcm13YXJlIHdvcmsgd2l0aCB0aGUgZXhpc3RpbmcgUlRCVENv
+cmUgZG93bmxvYWQgcGF0aCwgb3IgZG9lcyB0aGlzIFJPTSByZXZpc2lvbiBhbHNvIG5lZWQgMHhm
+YzYyIChvciBzaW1pbGFyKSBvbiB0aGUgZHJpdmVyIHNpZGU/IEVpdGhlciB3YXksIEkgY2FuIHRl
+c3QgcHJlLXJlbGVhc2UgZmlybXdhcmUgb3IgZHJpdmVyIHBhdGNoZXMgb24gdGhpcyBoYXJkd2Fy
+ZS4NCg0KVGhhbmtzLA0KVmV5c2kgw5Z6Z8O8bg0KDQo=
