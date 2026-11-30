@@ -1,49 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796068823;
-	b=rurT9z8dQdyMrT6aPJxTeVakLG31Z8VCd/DGElscPJoT5t8bdSfjhpxAU0mZioc9YT4F
-	 IOnIL1WSOaANdAFIA+xG4pE5MnfD2rAk/Yq53zulwTfj1XX0HFioz+ghvQHMk/Da1N6su
-	 Ty8FQ/yDeJvXtrGgnfNTUfNhsbAGtEbN6w2fxMAbOE3FOiIdKq4z7/OgtuqKvFM1XlASo
-	 KNP+Yc6Rpjn5jBMSey+oo4cE8DVPO/kyQ9lRPUDqAT5bwSwzOfaOh4C+nOE/B2rckYbxz
-	 XhuniGBAkFOj/r44L3tH6Q5vr6P0LRIhwDY8aK39qE5Vgq0D9XjhD20PI8xrG5eUdwA==
+	t=1796071587;
+	b=i34mj2vtrJ3t3kNNdvo0KBPGAMcLYw85KFgyPcvOl8XYTSwuw6PV9ztjjRMT+jSXmyGu
+	 t9m9cHrAqltu1MtCLP3fgwOFt9lJNiV6rRKLrxtmXT29WhtPK740R7FrZgn17eQ/wuTbn
+	 HNdN1NKMGSWlyASirOB99/2ZJVKDQbWvOKutkPgjDjhZ1wv3s6po8qPiQ9bTqONmBR6k0
+	 BCCRo//zivcZXSw4Y4vWNyhpxQsplJb9n4vnarFEMNgJ+KDmeZSRcVr+wRx9SqFspIMYJ
+	 gxyH0PCLj/5Eao9qQKtrmOda7dz+jj897WxZTqw990Ov7U91JnWKI55CViMZ8R4mkeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796068823;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=5ofckDITaITvjoXK2k9unkhMBOEy6pO1fPZKlzZxIjg=;
-	b=hNCeVpDgqv/R06vwlJwIS9tyUEKQeKedGyrVJ8Ap68LQVsUZU8q73rSZpAE+f6CkvM3x
-	 oOcaGVWYnbUN34rwQ1GNgrO2645hi3y9pPl0mh7a2S7XEM5wrV76YiDfyFOK7OTDzUX25
-	 uPy1h2YaYs0h1Dcb2C5Lf5EHywyb9/vWFTiLXIe1epJN8JHwhvUdlmxkv5nYFIVvcjml4
-	 BMsSmcoXDWLwutxZEUzfwtRC7VXKf+ZLLYTH1wO92Py1pHk6LcBhigztplPoJlL/e6hzr
-	 GOtmiHtb8T6k0ODxvhzZq/Zxu1wrY3wKhPQzFIisSSKe3INsz5KU3cSjDgEQchuMepA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796071587;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4MZxx0pZu+QjDcqMzismskgOh2QULkSzkto8+PzyjIY=;
+	b=KhHGbMV2TGBU4lywUa4yOLQWMeCnfSGtD9Tmu3lszQEUpc1rQMRwlopVnXm+/gF3Z9d9
+	 mabNAOjQCLQRAatHE5GfYglS+uEzYv/JkBdIhsCfHEcT0zMuGOGF2yWfO/v4xoElox70o
+	 5BAkcCyEJx7C7BLi4r8YjQPaLIrsDHU3OdpYCFZ/uJm+MY7MNogCyqKkGsVoEUBkkwl+D
+	 iFUcNvM5hF0WR2unahh8ZjJDNn7i0lQLEmEJ2hv9Vwy8F0xUMETcK1vk8omUmblitACDp
+	 6nmty3AAFv5N8e4BveP5hAAMEHTwchJj6xfnk8mpDF08iSmqXnZD4ffh7114kuj7mAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohdPKzxd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=googlemail.com;
+	spf=pass smtp.mailfrom=googlemail.com;
+	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=cR6UvYDL;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4CA6606A68B
-	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 20:00:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 748A7606A31A
+	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 20:46:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 748A7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohdPKzxd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79FBC1F00896;
-	Mon, 30 Nov 2026 20:00:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796068822;
-	bh=5ofckDITaITvjoXK2k9unkhMBOEy6pO1fPZKlzZxIjg=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ohdPKzxd+Q8nLDegx7lqscbtaasKsIuSt6QXYWri8/x4Jm3noJ0VV20acckOKAU1E
-	 0LxzfpDLDMXnvV5Nrdvkx89GsKyFdc6rctIbYfK4npgvwl5t0RHVVktdtKvnITJVvP
-	 /xCv883j/OB/LzRiZ79aJB7zfoMtihFzYoOl5a48ej60tqsLaEdftNjkdX4bKrOQMS
-	 7CZt3uwy7UE43qINZg1pyNsQE5eyPq/kbEhJIKAdr54rZ+3dGJFTjemV95qTKtca5t
-	 Ji/TGTaT1gZGjTdz0hLvK7jLz6PXvt29NuH2EDGw4d4boF5NjsZM7dl6su/w/JUWH1
-	 +Co9uhoDSamgA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 7181239E8A71;
-	Mon, 30 Nov 2026 20:00:22 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=cR6UvYDL
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so85845755e9.2
+        for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 12:46:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=googlemail.com; s=20260707; t=1796071586; x=1796676386; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4MZxx0pZu+QjDcqMzismskgOh2QULkSzkto8+PzyjIY=;
+        b=cR6UvYDLXUaky6+SiPoSuA5SHKd+76qz/rrZNAQKxXAkifFEGbV5ieedhZNclc/ZC1
+         fAjCUjkneJ9yZx6dPPWZZlWUipMBD2rTxbsIvdsF7NwLHOtD7O4y4N40VMvs8uHVj8Pn
+         fNmvz/ERcMRMyoLMN7HUrYdYOsL/bVopJ3JhXCj2x9QMS++CJdwdcRL9mUBl3+klpkLw
+         b1LJKFHuUEaoAa4Y1RnfqN36x6/WOGG7ZNbcUVRhuIlKz34jUlMrf8EBd20cunTn0NWg
+         VBeInirwp09X4SBOHttn8e5P2eYxePhr7aL7cVLR/VjKXhvyzBwvUym9w9RTG4hpVcp2
+         2+Hg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796071586; x=1796676386;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4MZxx0pZu+QjDcqMzismskgOh2QULkSzkto8+PzyjIY=;
+        b=qbZVuWARLZ4PQ7C6fzNMvRVo3d/27DH8ApgGWr72GRn7SQlVCJzHxNklusc/kCgysQ
+         zSoG5EboZT0UsXdq9ffKKrCoS0URPiyAeBXE3SUIjgjQ4bj0jCBmBwnCy5LU4C76OLGq
+         IydqGnmEASLUktg6bhuZVqA9J/FzOldlPV0CISLOLJNc/l3UUhzRKQzl/1cyjY1otaXi
+         4XyI4dlJpuhQMtiBlEz5TfT/bUguYIojugEZj2BPn2w8PomHeEQ3gYeh8mTNVcZ8QAQY
+         IH3aBSdyLOHA4pFLlnfKKwxPsTiIunkX882YKRFn6ZrOr3/y6ats7Jqtz7kvIRD03HRv
+         ZLBg==
+X-Gm-Message-State: APuU4Z9gooGbF3QmmnbIfO+2GW9hcSoK1wUWsNoE1GsPy4Bs8x6ukCMd
+	AQKQPpEHMCHs22jR4Ers9v4L9zvf8vonB3mCgzA6y7xQ5phR2LB2PZE04r9+bdlcvzI=
+X-Gm-Gg: AZFdTZeLlN8/0CmmBQKAlpJ9/LUviFcobvxW2pdx6W0tj0pC9Ww07OodzjDcM4yZRBU
+	eENzpyygOZ48HQj2fv2PrsXNkeaef3uRfNUzSc8blB4Enzt7wzxMhKtV3K6DaRVBeZ+IUomXcXB
+	lUBIiX3LooObyuzmCywW/zbFUBhJ5v5X/qOVoEtbc7o6XATNziwPvQ/dlphO7JNZ9JT96ejl/WH
+	SVTZPu6zpCJZQnCGZ7gUQvHuE+hgpiqLszbkiuY9skcb24jR1iKINU/iJ8f6CLLsnaoDQp9Pnii
+	yLnbXunwxW+1SCotZhxqJWNALZFqiBJLpPNKHX3liI1ogAYhWiYAN81aYeIILy+w2pejCEkfGe+
+	5hlQeIlOnYlptwO9hB5TZFV/O/dixVReftUpHoYGAMh3QHr08qoNpwPgWgzr8Q20ptteZGhIrv8
+	S9zLHc+hqeagLETbO/tPUxOjCVXn4ERUYhv4gGOQ0guUkGV/Btb88N7Cweup4bdEf7qRd75o3AC
+	afemsen5qzajDEDCHHKNMAQHdfokXrpWZJH4nDlGWvLKEwx74xVEwV/WrsHSkzaX5Ul4/2OsIcP
+	dPw+q3EHekoHP72ciGF2NIsVREU2mvU8TBC2tL7mT04dANlt2ERw5Vn+Z9ykzrJhwkBkSrbDrqK
+	w40w=
+X-Received: by 2002:a05:600c:a115:b0:4bb:a5e1:74ac with SMTP id 5b1f17b1804b1-4bba5e195bcmr287828015e9.4.1796071585571;
+        Mon, 30 Nov 2026 12:46:25 -0800 (PST)
+Received: from sp8 (213-146-237-228.ptr.skytron.de. [213.146.237.228])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a680483sm67435844f8f.28.2026.11.30.12.46.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 12:46:25 -0800 (PST)
+From: Sebastian <seb.witt@googlemail.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: Sebastian <seb.witt@googlemail.com>
+Subject: [PATCH v2 0/4] Accept HoG Report Map longer than 512 octets
+Date: Mon, 30 Nov 2026 21:45:52 +0100
+Message-ID: <20261130204556.357834-1-seb.witt@googlemail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CABBYNZ+GNO-eVNC5B_4SqCdHOE+OHmXUaW0NwStd_BsbUzx35A@mail.gmail.com>
+References: <CABBYNZ+GNO-eVNC5B_4SqCdHOE+OHmXUaW0NwStd_BsbUzx35A@mail.gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -54,44 +97,48 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH bluetooth] Bluetooth: hci_event: Requeue failed name
- resolutions
-From: patchwork-bot+bluetooth@kernel.org
-Message-Id: 
- <179606882099.3991376.4250760495505839764.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 20:00:20 +0000
-References: <20261127-bt-inqcache-v1-1-9610f88a2a49@certik.com>
-In-Reply-To: <20261127-bt-inqcache-v1-1-9610f88a2a49@certik.com>
-To: Dickson Wu <dickson.wu@certik.com>
-Cc: linux-bluetooth@vger.kernel.org, luiz.dentz@gmail.com,
- marcel@holtmann.org, johan.hedberg@gmail.com
 
-Hello:
+Since 5.88, HID over GATT devices with a Report Map longer than 512
+octets no longer work: the Report Map is truncated, the kernel fails to
+parse it and no input device is created. Several keyboards and
+touchpads are affected, see https://github.com/bluez/bluez/issues/2814.
+Mine, an Inateck KB05113, sends 637 octets.
 
-This patch was applied to bluetooth/bluetooth-next.git (master)
-by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
+As discussed, accepting them is now controlled by a LongReportMap
+option in a new [Input] section of main.conf, enabled by default and
+disabled when Testing is, so the limit is enforced for qualification.
+shared/hog itself keeps reading at most 512 octets unless told
+otherwise with bt_hog_set_long_report_map.
 
-On Fri, 27 Nov 2026 15:46:47 +0000 you wrote:
-> From: Dickson Wu <dickson.wu@certik.com>
-> 
-> When a Remote Name Request fails, hci_check_pending_name() removes the
-> inquiry entry from the resolve list and changes its state to
-> NAME_NOT_KNOWN, but does not add it to the unknown list.
-> 
-> If an Extended Inquiry Result later supplies a complete name for the
-> same address, hci_inquiry_cache_update() treats the NAME_NOT_KNOWN
-> entry as linked and deletes it again. This corrupts the list in
-> hci_rx_work.
-> 
-> [...]
+The default depends on Testing as set from main.conf or with -T, as
+parse_input runs after both; without any main.conf the option keeps
+its default of true.
 
-Here is the summary with links:
-  - Bluetooth: hci_event: Requeue failed name resolutions
-    https://git.kernel.org/bluetooth/bluetooth-next/c/344f98be337b
+I took [Input] to mean a new section of main.conf, like [AVRCP], rather
+than one in input.conf; I can move it there if you prefer.
 
-You are awesome, thank you!
+v2:
+ - Add the LongReportMap option to [Input] in main.conf
+ - Keep the 512 octet limit by default in shared/hog, add
+   bt_hog_set_long_report_map
+ - Rebase on master
+
+Sebastian (4):
+  shared/gatt-client: Add bt_gatt_client_read_long_value_max_len
+  main.conf: Add LongReportMap option to [Input]
+  shared/hog: Add bt_hog_set_long_report_map
+  input/hog: Accept Report Map longer than 512 octets
+
+ profiles/input/hog.c     |  8 ++++++--
+ src/btd.h                |  5 +++++
+ src/main.c               | 20 +++++++++++++++++++
+ src/main.conf            |  7 +++++++
+ src/shared/gatt-client.c | 40 +++++++++++++++++++++++++++++++++----
+ src/shared/gatt-client.h |  7 +++++++
+ src/shared/hog.c         | 43 ++++++++++++++++++++++++++++++++++++----
+ src/shared/hog.h         |  5 +++++
+ 8 files changed, 125 insertions(+), 10 deletions(-)
+
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.56.1
 
