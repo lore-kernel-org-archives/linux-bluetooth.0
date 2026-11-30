@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796008879;
-	b=2AgpV/UqcZKW9yMHuQLVX5WNHPMKHjUDMnJ+xa4Ay0NVEGLoyVM5kgM/8flRj7V64Snw
-	 xwCNjOxGAshle41wwPZ1MmkK4jCkAFalyuPPo760KM94n6MSFOJaAz3Ka/dXfw6ewv0hv
-	 P1WwtKT2iuwNCOwTBwd0YjQU6yIYdwuk2PaeIpwH0GRT9PxydYLOtkFLXuTBA9N8VVtVD
-	 QR9Bp6qtT1wJIIKP87jlkxjVBxyNQFPt6IOKRtARLeLR7q4iM7VWK75IxRaKJI4VHDKo3
-	 rlZe8zUcan9MvZicSrtKcmXGYrbtkIEDHiMfumpxddjNbx2O8hgMzHHBg4Fm7X9lE6w==
+	t=1796009175;
+	b=B4ebom86yXqIVXfJ8esFdskPsOcV2aDH7UH4KA4j59MqK/5pIT4dO4fJKEw6ayyIu8Cq
+	 THDi1AWcFUefU2Rqk4Ys35xfoT26wYeQXCrhNHn5c5hhq7F2qCM/DMQ47YdF2sRS5N997
+	 ks2shclYMOdFt0eEFjcajOTLmQ3WWeIWyAP88Ioc/SBj+3d37+x7+E+DtmI4van+vIfDZ
+	 p+OaAtO5d/hFIs14jSVPMMRTbR70zKG0o5eRZ0WOwYmc9QFJaHS5M2bYBoNC1nGpAqY6Z
+	 +S9X5ay+gIgncyS9Rs1PO9riDUxftiJHUYZ3Pco2yr2DSURnXwT5ROJytD5JBka4nzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796008879;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796009175;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WzwFFkEdMPZvKvgRLOpMEByhGKaQWI/9wMQ8hTBVaiY=;
-	b=iLhJo/82T/zU2s1pRfnnMyT3THRc+7tgSbxWgKBuqpkyBv+W13UzZoAEczOod3lbZeDq
-	 AeR2txnmSuF0HnbU9NLqgjI0SoilGwzy0wJlRuZqQo+dAHe4dJ4357pSvwJJYZsrqzABn
-	 QuFLdM2bc2cHDIa8jlI5kcMVIqKvZ6FiJtWbsuvy+avWGITBCje/zFV/3l7zWnfmwu4Ny
-	 ya//2Yf71tOy5xQx3ISYRscqxnsfhQONI4R6Kgn8EciNPKUpj1iq+GGfqvSnG7k4dF/D/
-	 gl0EFqqhd9IuRpn96IC8YcP/iZP9n1UrEpAflqAhlmMBy6HSpQgRy/9B7eDLkwhdyPQ==
+	bh=1EzjSRhkqZmD792a/JryL2FUwDstHJ+iFZg9MAcqPsY=;
+	b=WOFcQCmN6/d5GEg1UWm3Hk6sQpmfTzLuoOUt0WS9OrGhk9UT2AUkErvgFnUgnQbO2Yxj
+	 HgiW6riNZP1ZICyU2NNvRHZfBy+CUbmfvvTB2faaIIBEmJpJq+UmsVGnNW4RwPUWkvCS4
+	 CCTYJqAaje3rOGfOm+RG6qIqnGoMG+5Tw2KMPM73kdkrZ2iK/1N4JwFshnLorRiCCiPmK
+	 Bfesjs0sv9Kto86+pUfMLcQYW+Q/fCR7OdLsYS80lfK0Q7VKw905CWqWI/np7kdIp8AJZ
+	 Ho7i9NrV01tjAG0IuvmZsOKYW/nJql+HUmq12R1AUtfwwTYNKFSati/yt/6YsdW65uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=archive.org;
 	spf=pass smtp.mailfrom=archive.org;
-	dkim=pass header.d=archive.org header.i=@archive.org header.a=rsa-sha256 header.s=google header.b="ZC6Mk/3y";
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	dkim=pass header.d=archive.org header.i=@archive.org header.a=rsa-sha256 header.s=google header.b=ejrVgToI;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 090E8606A327
-	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 03:21:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 090E8606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48CC1606A31C
+	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 03:26:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48CC1606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=archive.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=archive.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=archive.org header.i=@archive.org header.a=rsa-sha256 header.s=google header.b=ZC6Mk/3y
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b546061d58so2921454c88.1
-        for <linux-bluetooth@vger.kernel.org>; Sun, 29 Nov 2026 19:21:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=archive.org header.i=@archive.org header.a=rsa-sha256 header.s=google header.b=ejrVgToI
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-380c28f9e35so10911034eec.1
+        for <linux-bluetooth@vger.kernel.org>; Sun, 29 Nov 2026 19:26:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=archive.org; s=google; t=1796008878; x=1796613678; darn=vger.kernel.org;
+        d=archive.org; s=google; t=1796009174; x=1796613974; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WzwFFkEdMPZvKvgRLOpMEByhGKaQWI/9wMQ8hTBVaiY=;
-        b=ZC6Mk/3ymdASUcktfepLKhFa8sProkR6Cezot/3ewToygIaFaAWxU+kYDo67jJOlHK
-         pESTLzPVkhjfpbtqu8swgCLmHgcgPddT9eUbtvM0GzK+n0a88B8y8oNjlOcK68VI7bk0
-         oG+L/95XXGrl1ecOa1wE0zZdOwuVOsNfEpYhJ1UcC9fiMs5yUHIt+6hMx6ksy/e+kPHD
-         aFOnOuEwaazEiHNBDtPCXVi6WaFKGWo1OWWh0iKzG4bVamIPo3jrgkMxxLwlawjnzZCJ
-         E5SQm7x7jHpQnfwO0d9ms/I6TITjNuHKZhLOfuGXJ+UtfUsqHOijfhpBCtkX0yQvlPAA
-         0pfQ==
+        bh=1EzjSRhkqZmD792a/JryL2FUwDstHJ+iFZg9MAcqPsY=;
+        b=ejrVgToIPiSd+fgHl+N5z2j1/KCdl5olyc/l4RCdrG9vvojteP+8jWpd6ZK+Pl42JQ
+         PWjtYF3Ry02F3LTyL9byCKNF03VN2Byyhy9JTsmd5XvRnEZbw+tKFND0ukMjPtgulxxP
+         Ni1EuI0aIDooNnMIYdy2FQuP/E72u0dJCmhYdikbqoXxTfY6C7wKG/3xK/+evnoEDYJs
+         wap8ZQi2I+XJGNZGvvRofiWTg4n1jOKxufUCPQlwLV3dIYL/DHsgisq412KfXsfZ7q2l
+         SPWCV3T1Tutc43PBF89IeZJW7B28O4pmPc1XtAj0zQId8Y6feiu90Szy0h2eW9S6lcyv
+         yG6A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796008878; x=1796613678;
+        d=1e100.net; s=20260707; t=1796009174; x=1796613974;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WzwFFkEdMPZvKvgRLOpMEByhGKaQWI/9wMQ8hTBVaiY=;
-        b=uAFnUnUqnPTl/tkWxFzmJDwtmueAoM2EMc4gvcyFeXQEiWdfih/6wXvp8DZPRtXIQ3
-         NWD0BSNDpGfhKGi8aF55xmldIpi9ssl+wwDad9jT8fVOvxALIU3IjQiFgoDuToGWicTA
-         W3v0yytZupZ/eD/vGhCYikW34hLUPFxJ+VvYn5eoQOzEyL2s8rwcLegi5cdJQUTehW5y
-         M/SCNjcAxlKCe/HFBVBz4aVnN7imI1hlwSBJmkdASSKOFvVsB9qFL/A+hmn8mUtaSUm8
-         dWxXYFv13P17gUGMhQMMFVmyN3uNqns/MYU7VEQEoUd7wz2iA0EGJNop8Yo6pDC6G4cU
-         SaeQ==
-X-Forwarded-Encrypted: i=1; AL+hErEBeum2/ObqZOH2JhC/UvrqUSGuVp+SNY12SjYT6ITap2I/pfGsya/UUt7oRjR9tIbpgL0BqtSD0qSa5v0PLkg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/re5vT++5VjaLBn/o6uImbbd5SH5lDaInv+5Nst2AUsJEbcbqK
-	/DO1Y/8K1W9D5rn8cx4/jAHhB9z4FK7Rc7kqxg/X332SgGu28vfz2XDYME9LF/gt+cM=
-X-Gm-Gg: AZFdTZcXCsQ0epyESEso1OFI/s+9XQfJouk9KI2LZs0EUJi9m8iPDYcDaY5xyYqxC8D
-	BSKRgS0TVSTcYlF4Y4Q/6aRz4TAyv/11zwYxD6iVVvC3NznxaoSVQIdtbuNYAaiP8JIzZOpMx05
-	3pDmzZOMnABPxbvH50mSs4VE+/zMqn4MqJMfD4I7J1yPQP8WG5C7gIG0I2Tj0BF3d0ziN/f7VSw
-	6eiza+FNeSG4CJWE7pLA3gR/plPfMTYlSh2C2ZiA4AnvyUOClxPg624y2JUL+WhJKb3AK+NuPSj
-	dAGkENzrlE4hjscwVLi6wW2Ke5uq/HSpDFTumVkUl1STyvkcL2YWJb3u9zEJ7cQ65lFO5SuNoEB
-	lkrUfRgeuwzj0tqhlBEYwqP2AbR/E1BRrNEX2sty0Nv6Zj4I73X0neJmRA1hxEFECYraHUrLZCK
-	JzDN/gMf0ApgjBCnsKjOQ/mdDT03LO0mIpPthuFdOvNBx81+qGigvkHC5C9KY/AZ1aShoxyMyGh
-	f3ZRoa/IKwsiDTVG2g+PIE9gPCfX40dmerj3RNQzDZe+QPMwvKrb2EiOGieGWsoNrtGkzhR71tR
-	dCcQhxbbwwdCE7OjesF0mh71BA==
-X-Received: by 2002:a05:693c:8604:b0:386:b3e6:e741 with SMTP id 5a478bee46e88-386b3e6e883mr19027260eec.26.1796008878101;
-        Sun, 29 Nov 2026 19:21:18 -0800 (PST)
+        bh=1EzjSRhkqZmD792a/JryL2FUwDstHJ+iFZg9MAcqPsY=;
+        b=E9q8xXPRzyNBZH7fhwinn1+EyC9Iam+PG90Iyns42lCjmJvS0IHHi0Qp7Yu1h54DEY
+         NvIsvddu83OlF3xBe7qfi/T3gKfIVcab3zpI18hqOYI+Bx8kmn0jjFG0xkzkKQSKjbvH
+         aJkspm5+cp/DwBOQr6UNQkUozxysVLRMDEXzNUK7hA9qzkjeY5o73OIpqmYnyFLj5VG1
+         vc9YiE5zVQfDu62vn2L1eBPgeZczwTNQYofH64fp1Sar7zPYOvHibswWevZ6JsXyWMLJ
+         L0iSj6G6agFWp84RudguWJHzYXI7fyeDdbOhVOKEi/ytgU22jsseBOP0lVTGWECyOGJ0
+         X7SA==
+X-Forwarded-Encrypted: i=1; AL+hErFbresJFC+aozYDLKHExV3EqdP6257FGQrwwmHdf3B0h2jYcQN4jjM/svYepHTN68TIIcPsAUL2Qj1qicPv91A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9EvYOWQGahgnuLIZLib/eMPstHMOGfVWM1aj1bWFATYpJBVFrI
+	+B+apD4NgDrsOGTDI22T1C6zOvr17Ispq69cRfzBKH2t5apTjxsCX8EAA4ZdD22H9BI=
+X-Gm-Gg: AZFdTZepzoF53upIFQvnxjoK1nuRY7PWSUrNNoeTrt3zULEtZY8fpSX/5Rae1fqrWaI
+	HATtSaUK26IhVDIec+WBl8mnqDnaRPSVNB6lTieWzdwt96f78W7yWrGjsUwD7Jb5bScK1Elw6JT
+	qynLNm90ro2znrwH2jenNqEm//Tn7KKMnm3ux72GGZ0wJPyapGlNQsHA8zdYNCluHoUOU1y11Ka
+	UR6hGkSS3w+bEz3r8JiH5mLqYVoLD3pD4tpRTCordn8mBah0GrQR7ZMcANO0LlYQT3n6iXqlzuE
+	yDHGuIQTRAnzMY3veVmhOS789T00KnfVUYt0trIpORqQn+qO/5bEGb6k16zulHcZLClIoJDQc6O
+	u7A5A/aSm8Z6V8EDHvkyagdqf0xnmI7X0qv0By8FTxK5tUSWEJujk48otx+dBNHXnNouFldpyz4
+	/0EoPznNEx79aqFyicu8q7/lKBlVDifBkNQ+erkggoSd9vy+6GPDYBsQEiv7mHb7VrkKw0dH95F
+	9ApW2xqxhf22rT1N1POtflHL9Fyzd6Yuc0CAZsNCwmEnMcGEjaotw6fdR7vNQwKaBoNhuoC72/s
+	zDF7bh5G4TD8b5R2CAsBYbBK
+X-Received: by 2002:a05:7022:4181:b0:14a:a6dc:9cbf with SMTP id a92af1059eb24-1b5568abf0bmr43579250c88.4.1796009174316;
+        Sun, 29 Nov 2026 19:26:14 -0800 (PST)
 Received: from omarchy ([98.47.114.6])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386992b404bsm79385114eec.1.2026.11.29.19.21.17
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55ff0e4e6sm66048806c88.11.2026.11.29.19.26.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 19:21:17 -0800 (PST)
+        Sun, 29 Nov 2026 19:26:13 -0800 (PST)
 From: Raymond Berger <ray.berger@archive.org>
 To: dev@deq.rocks
 Cc: Sven Peter <sven@kernel.org>,
@@ -89,12 +89,12 @@ Cc: Sven Peter <sven@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/3] Bluetooth: hci_bcm4377: probe again after a resume through firmware
-Date: Sun, 29 Nov 2026 19:20:58 -0800
-Message-ID: <20261130032058.26628-1-ray.berger@archive.org>
+Subject: Re: [PATCH v3 3/3] Bluetooth: hci_bcm4377: keep ASPM off only while the firmware boots
+Date: Sun, 29 Nov 2026 19:25:06 -0800
+Message-ID: <20261130032506.27039-1-ray.berger@archive.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261127132501.262651-3-dev@deq.rocks>
-References: <20261127132501.262651-1-dev@deq.rocks> <20261127132501.262651-3-dev@deq.rocks>
+In-Reply-To: <20261127132501.262651-4-dev@deq.rocks>
+References: <20261127132501.262651-1-dev@deq.rocks> <20261127132501.262651-4-dev@deq.rocks>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -106,39 +106,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Tested on a MacBookAir9,1 on 7.2.15, with your "wifi: brcmfmac: reload
-the firmware after a missing D3 ACK" (as carried in linux-t2-patches
-PR 80 [1]) for Wi-Fi, not your brcmfmac S3 series. Bluetooth came back
-after S3: 4 of 4 resumes on AC, 8 of 8 on battery (45 s to 15 min) and
-3 of 3 with audio streaming, plus the 8 short ones in my 3/3 reply.
-Most of these runs had 3/3 applied too; 3 of the battery resumes had
-only 1/3 and 2/3. One other resume failed, but not because of this
-patch; see below.
+On Fri, Nov 27, 2026 at 02:25:01PM +0100, Andre Eikmeyer wrote:
+>  static void bcm4377_disable_aspm(struct bcm4377_data *bcm4377)
+>  {
+[...]
+> +	pcie_capability_read_word(bcm4377->pdev, PCI_EXP_LNKCTL,
+> +				  &bcm4377->link_ctl);
+>  	pcie_capability_clear_word(bcm4377->pdev, PCI_EXP_LNKCTL,
+>  				   PCI_EXP_LNKCTL_ASPMC);
+>  }
+[...]
+> @@ -2425,6 +2436,9 @@ static int bcm4377_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+>  	if (ret)
+>  		return ret;
+>
+> +	if (bcm4377->hw->disable_aspm)
+> +		bcm4377_restore_aspm(bcm4377);
+> +
 
-One observation: the re-probe's function reset lands at nearly the
-same moment as brcmfmac's firmware reload on the Wi-Fi function. In 59
-of 65 logged resumes the two were within 50 ms (mostly with PR 87's
-re-probe; with this patch, 8 of 8 at 13-27 ms). Once, with PR 87, the
-Wi-Fi firmware crashed 2 s after the overlapping reset ("Firmware has
-halted or crashed") and Wi-Fi stayed down until reboot. I now unbind
-Bluetooth before suspend and bind it again once Wi-Fi is back, from
-userspace, so the re-probe path isn't used; that has given 0 failures
-in over 140 resumes. I can't prove the overlap caused the firmware
-crash, but it may matter for the brcmfmac series too.
+I think ASPM can end up off for good when a probe fails between these
+two. Any error return between bcm4377_disable_aspm() and
+bcm4377_restore_aspm() (enabling the device, BAR mapping, OTP read,
+IRQ setup, firmware boot, RTI setup) leaves ASPM cleared in LNKCTL.
+The next probe, after a rebind or a reload, saves that cleared value
+and later "restores" it, so ASPM stays off until reboot. Restoring the
+saved value on the error paths, for example with a devm action
+registered right after bcm4377_disable_aspm(), would avoid that. I
+haven't written or tested such a change.
 
-The failed resume, with all three of your patches, was the only one I
-started with a bare "rtcwake -m mem" instead of systemctl suspend.
-While suspending, before entering S3, the root port logged a DPC
-containment event (status 0x1f01) and both functions "AER: can't
-recover". On resume brcmfmac's reload read 0xffffffff and failed
-(-19), then the re-probe failed reading the OTP (-2). The machine hung
-on the next suspend. I've seen the same DPC/AER pair once before
-(August, 7.1.8, in-tree drivers), so I don't think the re-probe caused
-it.
+Failed probes do happen on this MacBookAir9,1. With all three patches,
+Bluetooth hung during setup on most boots, and on the rebinds that
+followed, probes often failed with -110 (firmware boot timeout) before
+one succeeded. On those boots lspci showed ASPM disabled on the
+Bluetooth function afterwards; after a clean probe it shows L1
+enabled. The timeouts themselves came from outside this series:
+brcmfmac's probe reset the whole chip while hci_bcm4377 was still
+starting, because my distribution loads hci_bcm4377 first. Loading it
+after Wi-Fi is up fixed that (50 of 50 clean boots, 10 of them with
+all three patches).
 
-[1] https://github.com/t2linux/linux-t2-patches/pull/80
+ASPM on the Bluetooth function is what moves the package C-state here.
+Idle, with its ASPM bits cleared by hand (setpci) and then restored to
+what 3/3 leaves, each pair measured back to back in one boot:
+
+  AC, screen on:       PC3 28%, 2.49 W  ->  PC6 22%, 1.97 W  (package)
+  AC, screen off:      PC3 55%, 1.51 W  ->  PC6 54%, 0.90 W  (package)
+  battery, screen off: PC3 54%, 1.45 W  ->  PC6 53%, 0.93 W  (package)
+                       3.35 W  ->  2.67 W  (whole system, discharge)
+
+Your commit message says this model reaches PC8; here it stops at PC6
+(PC7 to PC10 stayed at 0 where I logged them). Did your PC8 run
+include other changes?
+
+With ASPM actually on (after a clean probe; in my earlier runs failed
+probes had left it off), resumes with all three patches were fine
+apart from the rtcwake one in my 2/3 reply: 7 of 7 with Bluetooth
+unbound around suspend from userspace (ASPM on again after each), and
+8 of 8 that went through the re-probe from 2/3, alternating ASPM on
+and off before suspend. That's too few to rule ASPM out, but it
+doesn't seem to trigger that failure by itself.
 
 Tested-by: Raymond Berger <ray.berger@archive.org>
 
-I used Claude Opus 5.5 to help run these tests and go through the
-logs.
+I used Claude Opus 5.5 to help run these tests. It spotted this issue
+while going through the code.
