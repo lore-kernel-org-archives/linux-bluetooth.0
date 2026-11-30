@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.18.0.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.18.0.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796052115;
-	b=Y8yzJ/JqsJFjVUIJQaREs988Y37NtTL4Drf0iJE/VV7StYmdwi5bPFSs1JVighaeOxgo
-	 Rh5BndXYt5izLWWUHZZ4KmJCSEnKZVznKE9Qdk6m+AhPF1zIHshsP4mh48TyXRWSGtlZh
-	 xI/VVH7L4AzyoRzjlQcqALgeN346YSrlutjPpoLc/Z+fdUtoTdjBM+uTUxXZi1cXppuUa
-	 +G5z8umfBEyaJPiMcJOPT5m4EpUge8Xen/v+afAGRQA+wjATXgskluuYj6aGzRzorDslp
-	 EYkdidxuortXIY7KFlbNWbL/RjPk+cKsEEOjdUkhRSBKCEibt0WG6pFN8Jo8UStI8lw==
+	b=3nSsWyTSmwflN8RnerYKIFJAVwWfP3YhBH6rxECKjCIMHwlJhzUNvujFr3+Dd6SNxDkd
+	 hnug0pD4qIAiFWM3BHRTsasDjsBjZjoP1D7RFZwdJc7SO/Yqeh/5k8wETINdTh50i02DR
+	 YAJHCnHFQZ9eYTq5lPRdIJY/azcOPomqQ9VFN6OZhcZZIjaLXiDLifTn7gAw2/LolKVNz
+	 hu3E5vSPxJWPeDtb6K65r4RR70zSqK7HxaWdwWoHvcG9TFXFoSFp1MchGMkepHl+kcadM
+	 DshQVrJ9RPkeQbaFTQqT8vyWPLdpezk+r4k/TZFXWuAwR4JaQdO0Y0L0YgQyrV8iJQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796052115;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Auth-Info:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=B2H1wjockQAGyOmkXD0vnJMcGO5rHir4cjSrh4SrL+k=;
-	b=mk38ZrreosBPb9Q9e8etfVmgQ2Ekt1JKJoy8Ugu/jgjKkqOmesRUmZAfRX8AbLhz40Ml
-	 gB4TGfUFE2Q6QZfDdrkmdjREq/niLJda7yrRlU2VeiGsCf5eEX/LhTO2qtjuoHTZKbXd2
-	 Xxeaz9UmJWea7Tzz89ElmE4YLEb8jYsTDkB8TiaVKT7PpZseJ1cMwAR33HNBn9e/DsrTo
-	 47DuJycLCP78HLeCJiqqN/lNywwn7/nsmQzLDRvLHvggcg+30fJSrRrCjieN86pxC9ekh
-	 JAUUBhlcYEVNVDg1ysk5dP4s1c7T3SJA2ZUXCdX4n2hDXSr9TAUYZMP7gFg5/pakWSA==
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+3DRDc2AKtFJyx7N+xysrbmyQzvYxuAbTJiSJ/n3qOY=;
+	b=CRyh/jm2kruv8YP/XOdoq2NdTr3jEUIJgXZHXveYpHcijVbqIHca3lpNUk5V6nO9Dqi0
+	 0x4ITtAGeuKfdFkeag2hnob+aavMao/38EL7GA4o6zIzGsSSZ+sQZODhzqz0jVM+kkpQ6
+	 0i3zl2QcoJb0OyWJ2JQkErbQQvh+lAtAkCmYtAtWBLBqBon1UoGyPupk8DOZu84scd6hq
+	 2YvOhqq3zd1jDHgzEkrGjqV2iEWxMLHaLvR+f24yPc2Fty59vC7WhBlFVVukvucjnIum2
+	 n4wLUpEzE3A6HyMioUSWehmfXJJJm2jxFoREzBBbaDiSkf6kI3nOBvi6YMfFfh47hew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=muenchen-mail.de;
 	spf=pass smtp.mailfrom=muenchen-mail.de;
-	dkim=pass header.d=muenchen-mail.de header.i=@muenchen-mail.de header.a=rsa-sha256 header.s=r1 header.b=tY9dQ653;
-	arc=none smtp.remote-ip=212.18.0.10
-Received: from mail-out.m-online.net (mail-out.m-online.net [212.18.0.10])
+	dkim=pass header.d=muenchen-mail.de header.i=@muenchen-mail.de header.a=rsa-sha256 header.s=r1 header.b=EI1wyske;
+	arc=none smtp.remote-ip=212.18.0.9
+Received: from mail-out.m-online.net (mail-out.m-online.net [212.18.0.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 691EC606A33B;
-	Mon, 30 Nov 2026 15:21:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 691EC606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 379B0606A327;
+	Mon, 30 Nov 2026 15:21:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 379B0606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=muenchen-mail.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=muenchen-mail.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=muenchen-mail.de header.i=@muenchen-mail.de header.a=rsa-sha256 header.s=r1 header.b=tY9dQ653
-Received: from mail-out.m-online.net (localhost [127.0.0.1])
-	by mail-out.m-online.net (Postfix) with ESMTP id 4jdSRY2N1wz1sQ4F;
-	Mon, 30 Nov 2026 16:21:45 +0100 (CET)
-DKIM-Signature: a=rsa-sha256; bh=B2H1wjockQAGyOmkXD0vnJMcGO5rHir4cjSrh4SrL+k=;
+	dkim=pass (2048-bit key, unprotected) header.d=muenchen-mail.de header.i=@muenchen-mail.de header.a=rsa-sha256 header.s=r1 header.b=EI1wyske
+Received: from mail-out.m-online.net (mail-out.m-online.net [212.18.0.9])
+	by mail-out.m-online.net (Postfix) with ESMTP id 4jdSRX1khRz1r86q;
+	Mon, 30 Nov 2026 16:21:44 +0100 (CET)
+DKIM-Signature: a=rsa-sha256; bh=+3DRDc2AKtFJyx7N+xysrbmyQzvYxuAbTJiSJ/n3qOY=;
         c=relaxed/relaxed; d=muenchen-mail.de;
         h=Date:From:To:Message-ID:Subject;
-        s=r1; t=1796052105; v=1;
-        b=tY9dQ653tu8NUV354leEJbqa3RQ0SkHq7kr7ZG+YiUSn9ZZ9t24Gh/kLLi+Q15FC
-         xbkkvJEva4HTtTj25j18Jh+utLlCnar6or3tlMNVXt/yMQFQ3BhUeoTTlDgxSjTU
-         XDhFB1wH2CqW5be+r7XBXtldpFutu2bRKseLrdI7AzNdvJPfEoymZQJ/DVQNKQlg
-         b53fu0sKORQzrzXghiYf3mzjqcNzi53KaK+cgxNYG9KNDOetyEPSKoJ6hCzsm7WJ
-         6a20ENI1WCxbvSssKUB8haBbcYJxpZtyJbH+nUpfsu68wnZkWOtUrkAuvkBlf8oL
-         I5uxarYyzpAnuyvUeq7dBQ==
+        s=r1; t=1796052104; v=1;
+        b=EI1wyske88LuroKLPl2aSPmkM0VQqpPYEwOHGFvQbja5qN5hrt7Hr4FAbFbXR/Ie
+         lXWyC9AIr8zpHcKd6K08XdnXkxesLew2PZcoVaA6zoYAg0JvexicbyflB4Ll4zZS
+         Ida8X/2BrVJFhiEdFiUum8tPF5Q9OltnSiFKVwBeKI9W+RSeVlOhr8Z1zsCU8xD+
+         bHM8ygf4kF6F3GGn+vpuKwnOXkSUkqTLnsW1xMUP10LjY1BTms69Yy14Et310Ofr
+         c9eUTZ0U1n6XLi1nwv2AuwAFlUoy6AgPRm4xpmp2WRF3veEQAcse7eH91xtHF0iU
+         CsqvIXYOzc1Vypps+c0Bxw==
 Received: from frontend03.mail.m-online.net (unknown [192.168.6.182])
-	by mail-out.m-online.net (Postfix) with ESMTP id 4jdSRW4DnFz1sQ4D;
+	by mail-out.m-online.net (Postfix) with ESMTP id 4jdSRW73hFz1r86j;
 	Mon, 30 Nov 2026 16:21:43 +0100 (CET)
-X-Auth-Info: D4MEIjDlkrlFSdwtY27N+kcPC2ppGrpyT0M3hRPLAR2/zRg0C2Hgmj5Akw+yA7Zo
+X-Auth-Info: DNZX0QPSwXBjw/H2ey05XTLs6OpEseMFy23O24ihkRiOR+wX+91by3wLj5TPDRJ8
 Received: from wiesel.intern (ppp-212-114-182-19.dynamic.mnet-online.de [212.114.182.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits))
 	(No client certificate requested)
-	by mail.mnet-online.de (Postfix) with ESMTPSA id 4jdSRT03q3z1qqlR;
-	Mon, 30 Nov 2026 16:21:40 +0100 (CET)
+	by mail.mnet-online.de (Postfix) with ESMTPSA id 4jdSRT31Xgz1qqlW;
+	Mon, 30 Nov 2026 16:21:41 +0100 (CET)
 Received: from murmel.intern (unknown [IPv6:fdea:9b79:8984:1:bc7f:36b8:d897:ad34])
-	by wiesel.intern (Postfix) with ESMTP id 8B64A79A077B;
+	by wiesel.intern (Postfix) with ESMTP id 19F8479A0456;
 	Mon, 30 Nov 2026 16:21:40 +0100 (CET)
 From: Thomas Gerner <thomas.gerner@muenchen-mail.de>
 To: Marcel Holtmann <marcel@holtmann.org>,
@@ -76,12 +76,10 @@ Cc: Thomas Gerner <thomas.gerner@muenchen-mail.de>,
 	linux-kernel@vger.kernel.org,
 	linux-riscv@lists.infradead.org,
 	devicetree@vger.kernel.org
-Subject: [PATCH v3 2/2] riscv: dts: thead: Bluetooth: Enable bt on BeagleV-Ahead
-Date: Mon, 30 Nov 2026 16:20:51 +0100
-Message-ID: <20261130152100.164892-3-thomas.gerner@muenchen-mail.de>
+Subject: [PATCH v3 0/2] Enable bluetooth on BeagleV-Ahead
+Date: Mon, 30 Nov 2026 16:20:49 +0100
+Message-ID: <20261130152100.164892-1-thomas.gerner@muenchen-mail.de>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130152100.164892-1-thomas.gerner@muenchen-mail.de>
-References: <20261130152100.164892-1-thomas.gerner@muenchen-mail.de>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -93,137 +91,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On the BeagleV-Ahead the bluetooth module of the Ampak AP6203BM is
-identified by the btbcm driver as BCM4362A2. The module is connected by
-UART4, several gpio pins and an I2S interface. The I2S is not yet
-used as there is no driver. It may be added in a later patch.
+The single board system BeagleV-Ahead uses a Ampak AP6203BM chip for wifi
+and bluetooth. Wifi is already enabled for this board. The bluetooth
+module of the chip connects by UART and PCM to the TH1520 SOC. The PCM
+interface is currently not used because of missing I2S drivers for the
+SOC and may be added with a later patch.
 
-Signed-off-by: Thomas Gerner <thomas.gerner@muenchen-mail.de>
----
-Changes in v3:
- - fix some spaces and tabs found by checkpatch
- - As suggested by Drew Fustini use regulator names from the board schema
- - Use regulator properties which fits to the board schema
+This patch set enables bluetooth.
 
-Changes in v2:
- - use default pinctrl definition for bluetooth in and out pins
+The patch to the bluetooth driver btbcm.c prevents the error message
+
+Bluetooth: hci0: unexpected cc 0x204b length: 1 < 3
+Bluetooth: hci0: Opcode 0x204b failed: -38
+
+printed by the hci driver which prevents bluetooth from successful
+initializing.
+
+The patch to th1520-beaglev-ahead.dts adds the bluetooth module to the
+BeagleV-Ahead device tree.
+
+Thomas Gerner (2):
+  Bluetooth: btbcm: disable read tx power for BeagleV-Ahead
+  riscv: dts: thead: Bluetooth: Enable bt on BeagleV-Ahead
 
  .../boot/dts/thead/th1520-beaglev-ahead.dts   | 84 +++++++++++++++++++
- 1 file changed, 84 insertions(+)
+ drivers/bluetooth/btbcm.c                     |  9 ++
+ 2 files changed, 93 insertions(+)
 
-diff --git a/arch/riscv/boot/dts/thead/th1520-beaglev-ahead.dts b/arch/riscv/boot/dts/thead/th1520-beaglev-ahead.dts
-index e16484a47653..0c2581897a0b 100644
---- a/arch/riscv/boot/dts/thead/th1520-beaglev-ahead.dts
-+++ b/arch/riscv/boot/dts/thead/th1520-beaglev-ahead.dts
-@@ -76,6 +76,22 @@ led-5 {
- 		};
- 	};
- 
-+	reg_dvdd18_ap: regulator-dvdd18-ap {
-+		compatible = "regulator-fixed";
-+		regulator-always-on;
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <1800000>;
-+		regulator-name = "dvdd18_ap";
-+	};
-+
-+	reg_vdd_3v3: regulator-vdd-3v3 {
-+		compatible = "regulator-fixed";
-+		regulator-always-on;
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		regulator-name = "vdd_3v3";
-+	};
-+
- 	hdmi-connector {
- 		compatible = "hdmi-connector";
- 		type = "d";
-@@ -152,6 +168,28 @@ led-pins {
- };
- 
- &padctrl0_apsys {
-+	bluetooth_pins: bluetooth-0 {
-+		in-pins {
-+			bias-disable;
-+			drive-strength = <1>;
-+			function = "gpio";
-+			input-enable;
-+			input-schmitt-enable;
-+			pins = "GPIO2_30";
-+			slew-rate = <0>;
-+		};
-+
-+		out-pins {
-+			bias-disable;
-+			drive-strength = <3>;
-+			input-disable;
-+			input-schmitt-disable;
-+			pins = "SDIO1_DETN",	/* GPIO2_29 */
-+			       "SDIO1_WPRTN";	/* GPIO2_28 */
-+			slew-rate = <0>;
-+		};
-+	};
-+
- 	gmac0_pins: gmac0-0 {
- 		tx-pins {
- 			pins = "GMAC0_TX_CLK",
-@@ -268,6 +306,30 @@ reg-on-pins {
- 	};
- };
- 
-+&padctrl1_apsys {
-+	uart4_pins: uart4-0 {
-+		rx-pins {
-+			bias-disable;
-+			drive-strength = <1>;
-+			function = "uart";
-+			input-enable;
-+			pins = "UART4_RXD", "UART4_CTSN";
-+			input-schmitt-enable;
-+			slew-rate = <0>;
-+		};
-+
-+		tx-pins {
-+			bias-disable;
-+			drive-strength = <3>;
-+			function = "uart";
-+			input-disable;
-+			pins = "UART4_TXD", "UART4_RTSN";
-+			input-schmitt-disable;
-+			slew-rate = <0>;
-+		};
-+	};
-+};
-+
- &sdio0 {
- 	bus-width = <4>;
- 	max-frequency = <198000000>;
-@@ -314,3 +376,25 @@ &uart0 {
- 	pinctrl-0 = <&uart0_pins>;
- 	status = "okay";
- };
-+
-+&uart4 {
-+	pinctrl-0 = <&uart4_pins>;
-+	pinctrl-names = "default";
-+	uart-has-rtscts;
-+
-+	status = "okay";
-+
-+	bluetooth {
-+		compatible = "brcm,bcm4329-bt";
-+		device-wakeup-gpios = <&gpio2 29 GPIO_ACTIVE_HIGH>;
-+		interrupt-parent = <&gpio2>;
-+		interrupts = <30 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "host-wakeup";
-+		max-speed = <921600>;
-+		pinctrl-0 = <&bluetooth_pins>;
-+		pinctrl-names = "default";
-+		shutdown-gpios = <&gpio2 28 GPIO_ACTIVE_HIGH>;	/* BT-REG-ON */
-+		vbat-supply = <&reg_vdd_3v3>;
-+		vddio-supply = <&reg_dvdd18_ap>;
-+	};
-+};
 -- 
 2.53.0
 
