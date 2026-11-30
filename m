@@ -1,88 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041680;
-	b=xnC3cbWXJQjF8CKrCjgx2OZcoPaezkKjJ+1sT0NjSOjUqoozT+W8v8rW4ZNNBgufPQSA
-	 V4YH9wTirM4SEUSWFaa/7aY2/WaKgkj64pyVrMNWfvNQQ6CKa7jyyK+6wrlmz5oYi3RC1
-	 C82AaD+qUUYmtV6W4D4oV/foD/X075dhlvic9fmZ2XDVLf3f6nYzGZ9z1yCKCISzfcT4d
-	 SQ/0zu0jqkJP6D7MBgdg/A0RnOzlV28Ft5I7yYtZy1fsON2B+XPGcZnfgD406kuWCQ3mo
-	 SKPeVdnYFkVwjksYJ7gedGdsmx1B/4QBfSBFrPDgOtHEAw+x+GnXc+8o9S9Akdu6dGg==
+	t=1796041897;
+	b=YI4WC0jW4xRvOj3Hw1J8UpJVYfe5EdCrBDycbFYkRTJCZPw/itATuGUvG34qSHCsgOIE
+	 m9VFiMn0/xEyFQ8cyYCo3niTeiWhyuho2/8jHE2rGZZ8yI+ppfDPqY16w6kVKzf2VhiSG
+	 EFEwDrLuiIBZjuXR9wfm7Bx7lBT4siuGvSvUEYGzw1Tsap1So5AQxbmYfF6SiFvRiKnp3
+	 5+vydZaBnnjH16vMkT8EtRIpwnMn0ho2oomGWamlj1YrGcBLgsxQM1dwvaS3DaNmNuHTh
+	 MCMwu6b+XH7iFV8VaYoKlTDeTRKV5KDF8s+fkdX+aGH5cIvwMdreztVngdG14ihysrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041680;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=DF1HPu38pEzPVe/duXy5KCtwHAZpbuhkdWHqP2TnXQw=;
-	b=Auc8bsZHqfITxLbtQFxEGG7upmPvVJJBhEALGCRtQEqV4z8/1kTmnGlN2YxUioKaZ2uF
-	 gi9Jibge27gkM5l82VsvttNVRJO3U57OxpZx/XmssknowE0wxJybyPzCh8Hj8SwrPehtg
-	 MW9Z+ZOhLFR0Elm1P/yn+YxW1RLp3f/p3SvyAEBn366JhCgJWwBw0NtBBKd6Via+FY/Br
-	 rmGZA3iOdU6/5iZ8VeTu4aRhvPJ6CAcHbV+aEPD9spGOpc8aTDddtbazmP4QBOTnOeHIE
-	 eDA28vWWKWWMC2zkdlaiKEcgh9FlKfP0pPeI3PwR8zsBXyV9hGIyCT4Rhx2ladwF12A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041897;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qodQuDQ+tMeHxQRTrjErif+aGGcVopO9JAlF8cviP8U=;
+	b=mEpY57M/fVYhm7C+1NxV01tEs1X3boCVe00wE3z6lZWESNMwUIlPvXF7cWz9VaakanFq
+	 Cspsmuc1Je227Q5ELft2Oud7Mz6kdfwpdVppW59lGXUmfzUa6O6B2yvqTcHz+w/PM8Hl7
+	 jgd57Ku0BYTPFNDSCnQQqz0BTpTRfzQyKLJ+EuwKzgr/M70FU2aTW5cNlmS1T4iQTYj5H
+	 Ia02cd0IAR9fsL7JmG2vKpRZZp8gfDC7h3lwbB/rrYrgAJr7x32Tl9xeZlRkXRfPh8tD1
+	 Hmob/t7jxVDa36YSEKZ7ap4xZ91m52zf1LG7PQeg6Pm7U8MZ3D2eN2gg/MhnMgEwCeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flipper.net;
-	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=rFo3yICA;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lSG58fM5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3D8B606A31C
-	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 12:27:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3D8B606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97AD0606A31C;
+	Mon, 30 Nov 2026 12:31:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=rFo3yICA
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb61185057so65848675e9.1
-        for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 04:27:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796041678; x=1796646478; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=DF1HPu38pEzPVe/duXy5KCtwHAZpbuhkdWHqP2TnXQw=;
-        b=rFo3yICA4zJeaO8lWLyinee9Fb8XAce5jumjCYRfW2uyJ0kth1kYDuJCT3EpGxFKj2
-         wikhZuHYVcmB/vzZ9/o49yMpn+OytT996yDlgN5nGSSNSLvVQmA/8PlHSGUgsvxAmi4n
-         s1vJJwzQbgnQvR3GhlgHxib7qMVDOAjhKqjh6PDnK1TFDOEmdghHd1DBMeSzob8c3w4Y
-         ZByyEOUVWAxfjOu9/O32zxCTtb25pHurJ/N8MDJ6+FDMSJAWZ1avQdT6qOqAnwmspYZY
-         yQhh1Y7oABB4JwzWabZnG2HvJyVx0RPUSdLtq/JowcRO41pbzLZt2RZDEfPiZDVO9i35
-         mMIg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796041678; x=1796646478;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=DF1HPu38pEzPVe/duXy5KCtwHAZpbuhkdWHqP2TnXQw=;
-        b=PUzYN9Tj1VKFbc0wMOxTPsvZhjaX2zRRgxi/uYLrKrMXO5m0IlS8v3MdhXQ6vM/N/p
-         Rh9Q6lvpIzlOzsN/mBlNaIaOYVwmnUoPd1ecnYQXqU+1tG256N2R6BAsS2CcOuZlySXY
-         P9Qur7xjpbNDgxNiyyPSxfzhdrcGPUtrTPs904F7a8N/xCQRnOwUKWgGkeZ0LeQuaT+Q
-         O6S49hONSF++LQCccrhBkX6CyjqD/hF5OoWXHq6DRQY1M8lc2GKGyM9Ri6EWEWiESFKr
-         zJQHoNa68PSCWm216rkWpg90FTSATJZG8b/4QXpMTpp45AmqAlpBiGnhGAemNrJB6exX
-         1Grw==
-X-Gm-Message-State: APuU4Z8489A5k043evG0arGcCIV1CTExtTAYrhmZgz2sR1e+0vfKTSOR
-	B5jD6lVyNoybmKTjQTqYEuj21sSBuJiDaCx5MKfMtJKintn8O/denCi3zCof50fvoyg=
-X-Gm-Gg: AZFdTZfR7jddJ+kBRAJK0cVr6iRte06CclsDG2TZ+n6zIa0waYtDbLjoHxgsvXcemHD
-	BmHQJX2s3yjtUkeOwBwhGv3sE/0nDsvb0FYHX8hDVsIti0HkJnSPnRUUuB24Q6+yNv2lwE/gcwP
-	XWLitLC+L+wMN/4Jxv5KPpJ9broRngmsJhAEU4fEgfddfM+xwsKMUwvGYUpk3ngGJozjQx7Q2wf
-	NXyoIbFJIX4kpKwx1xlsIR0heCVetPKzibtMSw2QnTVSDEjDsSINI1fSNeurhBiqkohZV2eMqXp
-	Sm25bZ+xMzk7P306Chwx2N6652BuEooPhYDmGmqA+o+8J5hHI1CRtGr5Gw1EpN4R4guo9eQ9j6W
-	mCe8jdBsMHjqxXzZjO8pa68E/+IXRDTXyQPiflUHBzwiS6hcofjQP8RoafA2BGh9Ml1IFszgK9o
-	DCit4y8bEj05PgstF0f5hJrc5n43TY+FkbRldZcnH4t9IhPJiig9aU2yhtHwxdcLKTEtb7bvV38
-	kqoHnXVEKeg0n7V5Zt3MAjX5PitTHvfcOoEzWqh3e8dPHZcdVBtb9Q4wAWHSrR+2a4mz6FIVxyV
-	wux8QTL7hkfKqPmzWWeLlkmfZ8zUIWaGa6I+2RQaCFPN1LWT2+AbfHV+xj4gzf73nIy8wioRuH0
-	OOsVhFkyrQQ==
-X-Received: by 2002:a05:600c:3b94:b0:4bb:6f41:39be with SMTP id 5b1f17b1804b1-4bb8880ca3cmr806978635e9.15.1796041678034;
-        Mon, 30 Nov 2026 04:27:58 -0800 (PST)
-Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae. [86.98.194.229])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1142808855e9.6.2026.11.30.04.27.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 04:27:57 -0800 (PST)
-From: Alexey Charkov <alchark@flipper.net>
-Date: Mon, 30 Nov 2026 16:27:57 +0400
-Subject: [PATCH] Bluetooth: btusb: Pick the MediaTek ACL OUT endpoint by
- number
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lSG58fM5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C9681F00896;
+	Mon, 30 Nov 2026 12:31:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796041897;
+	bh=qodQuDQ+tMeHxQRTrjErif+aGGcVopO9JAlF8cviP8U=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lSG58fM5IDVwsTh1pwYfdgFq8Gu4f/oVnibn7oMs9TKuAVrGaNs3ixCd2F6RzKsdM
+	 msTQ0w3fpPgLJNX5vBD5YFIhAeXanteHLDJtM5S5l2OmSGX7jwbEQ+xJ1FZyxVY7b6
+	 BFUp/bKglPxYyqfB2QhjM/FoLLm8ZDpL7B2m+pzJ2BcaZKFGyETnSexjM+vxM5Vsjp
+	 +rWCOG/BKhOw014gTidGogEFfkb1EUHg/xbgqsLBK4vCszCmCEwKndIJTAwfjVCwf7
+	 5xA4GqdhRvK4he8/HkuuZ+rrTp4f/dY8fMt6nkhn3mf0mQYHSvff26X2a7KoX5u/SN
+	 b3TG8Z5RDRyfw==
+Date: Mon, 30 Nov 2026 14:31:33 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Zhenzhong Duan <zhenzhong.duan@intel.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH 16/17] driver core: Document trust admission and initrd
+ authorization
+Message-ID: <20261130123133.GB31440@unreal>
+References: <20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com>
+ <20261105-device-trust-core-v1-16-1e536825b4eb@nvidia.com>
+ <awzfVpjr0UWk5PJD@gnr-sp-2s-612>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -92,111 +89,211 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-btusb-mt-usb30-v1-1-b23101b58349@flipper.net>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDQ2MD3aSS0uIk3dwSXSAF5CZaGqalGBkYJxpYGCsBNRUUpaZlVoANjI6
- F8ItLk7JSk0tApijV1gIAx6Dh+XIAAAA=
-X-Change-ID: 20261130-btusb-mt-usb30-a91fd203a083
-To: Marcel Holtmann <marcel@holtmann.org>, 
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org, Alexey Charkov <alchark@flipper.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3290; i=alchark@flipper.net;
- h=from:subject:message-id; bh=uoZDuI+nGG3YKSkZY1tXfbUJ4ZnmuAAAagCnsxxUwjQ=;
- b=owGbwMvMwCW2adGNfoHIK0sZT6slMWTzZl+IX1bk7Lk7Rze10YOv66PN/duT+6evv9NnI5mRa
- G20f7NAx0QWBjEuBksxRZa535bYTjXim7XLw+MrzBxWJpAh0iINDEDAwsCXm5hXaqRjpGeqbahn
- aKRjrGPEwMUpAFPNtorhf4xlTNjmh7y2fCpb21I8t5762HP/58KvLTcrHgW//8P8cCPD/9IbIod
- m5sb8/+dqYaG+blnc/vVCxa/uCjapPGr3XB9/gQ8A
-X-Developer-Key: i=alchark@flipper.net; a=openpgp;
- fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awzfVpjr0UWk5PJD@gnr-sp-2s-612>
 
-Some MT7921 modules list two bulk OUT endpoints on their HCI interface:
+On Mon, Nov 30, 2026 at 10:28:38AM +0800, Zhenzhong Duan wrote:
+> On Thu, Nov 05, 2026 at 01:42:29PM +0200, Leon Romanovsky wrote:
+> > From: Leon Romanovsky <leonro@nvidia.com>
+> > 
+> > Policy agents and bus drivers need a shared definition of authorization,
+> > commitment and active trust across boot and device lifetime.
+> > 
+> > Document the admission state machine and disabled-to-authorized initrd
+> > sequence, including built-in probes and pending work. Explain DMA domain
+> > preparation, binding restrictions, device replacement and current userspace
+> > integration requirements. Distinguish attestation and containment from the
+> > permission to bind a functional driver.
+> > 
+> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+> > ---
+> >  .../driver-api/driver-model/device-trust.rst       | 294 +++++++++++++++++++++
+> >  Documentation/driver-api/driver-model/index.rst    |   1 +
+> >  2 files changed, 295 insertions(+)
 
-T:  Bus=02 Lev=02 Prnt=02 Port=00 Cnt=01 Dev#=  4 Spd=5000 MxCh= 0
-D:  Ver= 3.20 Cls=ef(misc ) Sub=02 Prot=01 MxPS= 9 #Cfgs=  1
-P:  Vendor=0e8d ProdID=7961 Rev= 1.00
-S:  Manufacturer=MediaTek Inc.
-S:  Product=Wireless_Device
-C:* #Ifs= 4 Cfg#= 1 Atr=a0 MxPwr=160mA
-I:* If#= 0 Alt= 0 #EPs= 5 Cls=e0(wlcon) Sub=01 Prot=01 Driver=btusb
-E:  Ad=81(I) Atr=03(Int.) MxPS=  64 Ivl=125us
-E:  Ad=01(O) Atr=02(Bulk) MxPS=1024 Ivl=0ms
-E:  Ad=82(I) Atr=02(Bulk) MxPS=1024 Ivl=0ms
-E:  Ad=02(O) Atr=02(Bulk) MxPS=1024 Ivl=0ms
-E:  Ad=8f(I) Atr=03(Int.) MxPS=   2 Ivl=125us
+<...>
 
-usb_find_common_endpoints() picks 0x01 for ACL OUT. With it the controller
-scans, but connections never complete. ACL data goes through 0x02, the
-endpoint that pairs with the bulk IN 0x82.
+> > +``device_trust.driver=`` sets policy by driver name::
+> > +
+> > +  device_trust.driver=pci:e1000=disabled,pci:nvme=full
+> > +
+> > +Each entry is ``<bus>:<driver>=<policy>``. Use exact names from
+> > +``/sys/bus/<bus>/drivers/<driver>``, not module names or aliases. The name
+> > +restrictions and list handling are the same as for device entries. The
+> > +two lists are independent. Driver rules cover built-in drivers, modules,
+> > +and hotplug.
+> > +
+> > +The first bind attempt with a matching driver rule applies it before
+> > +resolution and setup. It overrides bus and global defaults, including
+> > +global disabled. It cannot override a per-device entry, any successful
+> > +sysfs policy write, or an existing authorization or commitment. It applies
+> > +only once per device object, even if resolution or setup fails.
+> 
+> In a corner case, if two drivers matching a device, first failed probe and
+> next driver inherits a policy that was chosen for a different driver.
+> E.g., device_trust.driver=pci:drvA=full,pci:drvB=adversary
+> 
+> drvB's policy is ignored, and drvB runs at FULL instead of the ADVERSARY level
+> it was configured for.
+> 
+> Do we allow driver policy outlive beyong that driver's binding lifetime.
 
-This follows the module, not the link speed. The same module lists the
-same endpoints at High-Speed and fails the same way there, as it does with
-every Bluetooth and Wi-Fi firmware version tried. An ALFA AWUS036AXML also
-lists both at High-Speed, while a COMFAST CF-953AX at SuperSpeed has only
-0x02.
+Yes, we need to do this until ATS and IOMMU support is changed. These
+settings cannot be changed after the device has selected them. Once the
+support is extended, we can relax the policy and reset it on failure or
+unbind.
 
-Prefer the bulk OUT endpoint that shares its number with the bulk IN one,
-so modules with a single bulk OUT keep their current selection.
+However, we can improve command-line parsing and reject the second driver
+if the first has already been committed.
 
-Signed-off-by: Alexey Charkov <alchark@flipper.net>
----
- drivers/bluetooth/btusb_main.c | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
+Thanks
 
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index 95398e2ca098..b95098a98767 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -2995,6 +2995,33 @@ static int btusb_recv_event_realtek(struct hci_dev *hdev, struct sk_buff *skb)
- 	return hci_recv_frame(hdev, skb);
- }
- 
-+/*
-+ * The ACL OUT endpoint shares its number with the bulk IN one. Some modules
-+ * list an extra bulk OUT endpoint ahead of it.
-+ */
-+static void btusb_mtk_find_bulk_tx_ep(struct usb_interface *intf,
-+				      struct btusb_data *data)
-+{
-+	struct usb_host_interface *alt = intf->cur_altsetting;
-+	int num = usb_endpoint_num(data->bulk_rx_ep);
-+	int i;
-+
-+	if (usb_endpoint_num(data->bulk_tx_ep) == num)
-+		return;
-+
-+	for (i = 0; i < alt->desc.bNumEndpoints; i++) {
-+		struct usb_endpoint_descriptor *ep = &alt->endpoint[i].desc;
-+
-+		if (usb_endpoint_is_bulk_out(ep) && usb_endpoint_num(ep) == num) {
-+			dev_dbg(&intf->dev, "using bulk OUT 0x%02x instead of 0x%02x\n",
-+				ep->bEndpointAddress,
-+				data->bulk_tx_ep->bEndpointAddress);
-+			data->bulk_tx_ep = ep;
-+			return;
-+		}
-+	}
-+}
-+
- static void btusb_mtk_claim_iso_intf(struct btusb_data *data)
- {
- 	struct btmtk_data *btmtk_data;
-@@ -4621,6 +4648,7 @@ static int btusb_probe(struct usb_interface *intf,
- 		hdev->reset = btmtk_reset_sync;
- 		hdev->set_bdaddr = btmtk_set_bdaddr;
- 		hdev->send = btusb_send_frame_mtk;
-+		btusb_mtk_find_bulk_tx_ep(intf, data);
- 		hci_set_quirk(hdev, HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN);
- 		hci_set_quirk(hdev, HCI_QUIRK_NON_PERSISTENT_SETUP);
- 		data->recv_acl = btmtk_usb_recv_acl;
-
----
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
-change-id: 20261130-btusb-mt-usb30-a91fd203a083
-
-Best regards,
---  
-Alexey Charkov <alchark@flipper.net>
-
+> 
+> Thanks
+> Zhenzhong
+> 
+> > +
+> > +After a disabled driver rule applies, rejected probes and driver changes
+> > +leave the device in WAITING until userspace authorizes it. Before any rule
+> > +applies, a driver with no matching rule may still bind. Use global or
+> > +per-device disabled to block every driver.
+> > +
+> > +For example, an initrd can hold all devices except one needed at boot::
+> > +
+> > +  device_trust.default=disabled device_trust=pci:0000:00:01.0=full
+> > +
+> > +Include exceptions for every device and supplier needed to reach the
+> > +initrd and perform attestation. These exceptions allow operation before
+> > +fresh initrd attestation. Unlisted devices stay disabled even if their
+> > +bus would normally choose adversary or full.
+> > +
+> > +Global and per-device rules apply before device registration. Buses that
+> > +need policy earlier call ``device_trust_init()`` after setting the bus,
+> > +name, and initial policy. PCI does this during discovery, before header
+> > +fixups, ACS setup, and IOMMU configuration. PCI applies topology and
+> > +removability defaults only to default policy. A child's explicit boot
+> > +entry overrides inherited policy. Driver rules wait until a candidate
+> > +driver is known and cannot change these earlier discovery choices.
+> > +
+> > +All boot rules remain available for newly discovered devices. Reapplying
+> > +initialization to an already registered device does not reset its state.
+> > +These options are not runtime controls or proof of hardware identity.
+> > +Disabled blocks early binding and allows later authorization. Adversary
+> > +and full permit early binding without fresh initrd attestation.
+> > +
+> > +DMA containment
+> > +===============
+> > +
+> > +Disabled blocks driver binding, not DMA that hardware starts on its own.
+> > +The bus and IOMMU must provide containment while a device waits for
+> > +authorization.
+> > +
+> > +For PCI devices whose policy is disabled or adversary at discovery, the
+> > +IOMMU core selects a strict translated default domain for the whole group.
+> > +AMD domain selection and Intel bypass checks apply the same restriction.
+> > +This prepares a disabled device for later adversary authorization without
+> > +granting permission to bind. Later full authorization may keep these
+> > +restrictions. PCI does not record the ATS capability of such a device, even
+> > +after a later full authorization, and sets ACS Translation Blocking for it
+> > +where the path supports it.
+> > +
+> > +Adversary does not require an IOMMU. Without an IOMMU group, or with IOMMU
+> > +support compiled out, binding uses the platform's normal DMA configuration.
+> > +Adversary policy alone does not provide DMA isolation.
+> > +
+> > +Binding does not check the IOMMU domain. Neither a driver rule nor a sysfs
+> > +policy write reconfigures it, so a policy selected after discovery may
+> > +bind with an identity or deferred-invalidation domain. Select the policy
+> > +with ``device_trust=`` or ``device_trust.default=`` for it to apply at
+> > +discovery. Outside PCI, discovery does not select a domain. Changing a
+> > +group's domain type through sysfs is not checked against trust. A setup
+> > +failure after commitment leaves the chosen mode fixed; it cannot fall back
+> > +to full.
+> > +
+> > +Adversarial IOMMU mappings that are not aligned to IOMMU pages need an
+> > +active SWIOTLB bounce-buffer pool. Low-memory x86 systems may need
+> > +``swiotlb=force`` to keep this pool available. Without it, mappings can fail
+> > +even after the driver binds.
+> > +
+> > +Drivers marked ``driver_managed_dma`` bypass the kernel DMA API's default
+> > +domain handling and must provide their own DMA containment. Drivers that
+> > +do not use DMA need no domain.
+> > +
+> > +Initrd attestation sequence
+> > +===========================
+> > +
+> > +For a device that uses normal driver attachment, such as a PCI function:
+> > +
+> > +1. Boot with ``device_trust.default=disabled`` to hold all devices, or
+> > +   ``device_trust=pci:0000:01:00.0=disabled`` to hold one. Add exceptions
+> > +   needed to reach the initrd and provide DMA containment while waiting.
+> > +   ``device_trust.driver=pci:e1000=disabled`` can instead hold a known
+> > +   driver; global disabled also covers other drivers. Disabled attempts
+> > +   remain in WAITING, including attempts by built-in drivers.
+> > +2. In the initrd, control probing and attest the current device through a
+> > +   transport that works without its functional driver. Keep policy disabled
+> > +   during verification and preparation. Leave it disabled if verification
+> > +   fails or is unavailable. Removal or replacement invalidates the result;
+> > +   a reused bus address is not proof of identity. Repeat attestation if a
+> > +   reset or preparation step invalidates the evidence.
+> > +3. Once all checks and preparation are complete, write adversary or full
+> > +   to ``trust_policy``. This locks the choice and allows binding.
+> > +4. Request binding through ``drivers_probe`` or another attach path. The
+> > +   kernel commits the operating level before setup. Retries keep the same
+> > +   policy and level. An attachment deferred before the driver's probe
+> > +   callback returns ``-EAGAIN``; retry later. A successful write does not
+> > +   guarantee that a driver bound, so check the device's ``driver`` link.
+> > +
+> > +Queued or concurrent probes may start as soon as step 3 completes, before
+> > +step 4. Evidence must still be valid when authorizing the device.
+> > +Boot exceptions that permit adversary or full allow early operation
+> > +without fresh initrd attestation.
+> > +
+> > +The kernel interface provides neither an attestation transport nor a verifier.
+> > +
+> > +Driver use and independent properties
+> > +=====================================
+> > +
+> > +Drivers read active trust with ``device_get_trust_level()`` or
+> > +``device_is_adversarial()``. They may cache it while bound, but must not
+> > +change requested policy or treat trust as proof of other security
+> > +properties. Use the adversary check for features such as peer-to-peer DMA,
+> > +device memory, PASID/SVA, or paths that bypass the DMA API. General DMA
+> > +containment belongs in bus and IOMMU code.
+> > +
+> > +Discovery code uses ``device_policy_is_adversarial()`` to check requested
+> > +policy before binding or after unbind. This helper does not resolve
+> > +default policy or report active trust.
+> > +
+> > +Code that needs the level fixed for the device's lifetime can use
+> > +``device_get_committed_trust_level()``. It returns disabled before
+> > +commitment and the fixed level afterwards, including after failed setup
+> > +or unbind. It does not permit operation while unbound.
+> > +
+> > +Trust does not describe transport protection, TDISP T=1/RUN, link
+> > +encryption, private MMIO, verified evidence, or access to private versus
+> > +shared memory. T=1 can use either adversary or full. In particular,
+> > +``force_dma_unencrypted()`` describes DMA addressability and must not be
+> > +derived from trust.
+> > +
+> > +Policy writes cannot revoke authorization or switch an operating device
+> > +between adversary and full. Stopping it requires a separate procedure to
+> > +quiesce the driver, tear down DMA, and contain the device on its bus.
+> > diff --git a/Documentation/driver-api/driver-model/index.rst b/Documentation/driver-api/driver-model/index.rst
+> > index abeb4b36636b6..af547cd13b2c4 100644
+> > --- a/Documentation/driver-api/driver-model/index.rst
+> > +++ b/Documentation/driver-api/driver-model/index.rst
+> > @@ -9,6 +9,7 @@ Driver Model
+> >     bus
+> >     design-patterns
+> >     device
+> > +   device-trust
+> >     devres
+> >     driver
+> >     overview
+> > 
+> > -- 
+> > 2.56.0
+> > 
+> 
