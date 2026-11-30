@@ -1,87 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796066742;
-	b=CaE9h1yKv3M4371RaO+Zd5N2dNaICAJ/NUPjts83xS5MQRh1yJixlmHXy/i9q2VxK8mt
-	 tJSFFqzPCpC+g5U1+u1+AlstQr8hRCzapEoFanTLI3xtoGco3KG82yTWYClkfp19A0MMW
-	 eIaAkT4cQQ2q0S5ZN/OuuYlbPTZdpT41KjehyCNEo/n1uZCvBLFXlCqiiDM+zn5G1jCvw
-	 L+Pv6aoQA/jSKfmBBTNCbklIknXU9vTpBCe4Qk3mdPgMGrpaoZVSe53GHPllYJPqNuqVV
-	 gxUBGn/ML529Zbq3CH0LElzK59F8DBgzU8D6Y2EAqTn53w6+z0XFWoy4hSuR61RBT2g==
+	t=1796066743;
+	b=JQOBQdr0oS1p2A3I5dxLFqDbU79Wx6gmj4DN3ewH3GVgU2kREoOaWeVZ09lWDe95k4jy
+	 HMSuSEsxVQYrTYxGX1uA21AIcPMTXoQ5jB0PvdbElxE6fa4aGLsqrIfJsTbWs8F1c4gqc
+	 qXZGbdADjlh+GIPQpwFSOmQAtHlzQQX6vbW/PVcNGi1pyr9gmlrS1//58aI9+352V6gQp
+	 5LO0Cg7VNASnKPUAj+eQl1SEzKO3zIe13uVD7csuBR+cwgOGnPzpINPs3nLnSlAL9+RYM
+	 J7j46H26E0OFSFfACHO/R2D1chp230U0bYeeaNl7V0YNK5DiqxAlDqng6L3gt7zQmvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796066742;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796066743;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=FwTItI6MAlIj81XotCIOgsaFqMyXJWdZCvwmmbvhnN4=;
-	b=MiJ2k9E45Qo7OiYytilcBHWP1oLRkY6R5rtvZ8OzXt/NmhqcJqpn0Kf2QYtOzuu506VW
-	 /ud9qdlWFnU6KX1e2M68NrBobOVnYSN/n3LbstZ8eyDyR/j8FIGlNh/1yuIwNC2QUkKDF
-	 Q8nTo6fV7usCSL6OrJ5V9n/UKkmYayRw6znJsNRSD+//qs8tMPehC/9xQMqQCed7LhOw4
-	 MF1XG4uQ+rBjHmkiHuvoNX49SSPNZE9eutEb7aZbAx7Riz6LSE+nWcBeKGFoTrV7pzCkM
-	 DOvT4dpHKcHU1aoGlTuZrWg87Jq6A91H3YYw53hIHGriM44OA4IX9FHdNEraLTWu2Hg==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=CYBvfwJW5RTdy+KPHqBpl3R+oklBfTP1ysqOJjvOiYU=;
+	b=di/ttyISj6izxuu+ZPquISoTP70+AzpiBAU7V2kLbeC5Y/rlHHUEycU8NcA3CJV6gXHJ
+	 yuzOlUIfo32VYUO0pFjyMgujN45ViHYL0MeToVwSHjB1bviNIaFPh6mV+7GJBsK1NPTyq
+	 H6vXj7Cl8kPPB8eFQ4u9xNAe+eHTvcC2OupiP43qL1QTS0HWuzJhw6+8PY0gm75wXnLw+
+	 CSyhq0f0kZ10ngjH2lZAqtvmSAc0wNT0WkI/Hxz5C83qAaX5inHjmHcpz/btaEe3ERJxE
+	 7s6YOS5VLa3/TWOBztSm+z6gPo7dM8g8R1gn12O7gFY4Phwr0/dSmwYbEJFweg9g4sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=googlemail.com;
 	spf=pass smtp.mailfrom=googlemail.com;
-	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=cHU5g7we;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=bbuvc06T;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7FD2606A31C
-	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 19:25:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7FD2606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4926606A32E
+	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 19:25:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4926606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=cHU5g7we
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a358881793so5797834f8f.0
-        for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 11:25:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=bbuvc06T
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-48e09aa5264so6411296f8f.2
+        for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 11:25:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=googlemail.com; s=20260707; t=1796066740; x=1796671540; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FwTItI6MAlIj81XotCIOgsaFqMyXJWdZCvwmmbvhnN4=;
-        b=cHU5g7wemzFqoSZgv+zk7JNmtegdpHe0CUtLZvu8c6MLZsbRy32j4hXrEpiTOD+RKI
-         bBA3dF+mo4BTg308LMNzCdZ+XfWCYfKsQEum7Tqrlpx62XD31MCpq0mVeZ/m3HCH+AO1
-         tTMw08EP5TpP2uDX/JXcwgH1xofS+0II2d++Q64XubmIGPDvlNdRYNbwud1zNzesQ3XN
-         3ZWCpF/MLfXfsRCqcC0120riYDP2EAm6ZpDYs9wTCqx8T6GXdZLj1xsKTGulg7aqNVUa
-         lg2w4Zv3vG0pt9/r3BT7AmLdkeuaKfRpyFvaepNVCGGDBUqpJqSEvg4x1J57tRV00ABV
-         KDBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796066740; x=1796671540;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=googlemail.com; s=20260707; t=1796066741; x=1796671541; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FwTItI6MAlIj81XotCIOgsaFqMyXJWdZCvwmmbvhnN4=;
-        b=lqBUCwBx8AH9O7qYMIwrS26l2V9A90VNT3REtrvr05FdQo5AIYZOBHpPuM9H6Wd+0r
-         XoIz5HZgX8G22Ne07YA0xXuH5EP+MbjANaLddIi1u9efbqj0p6X7amq8qy0Mr9g0CqBL
-         q7tqDeuKdBmoGCTsMMyHq+DXiMtST0OJzAQ7SsjdOUyiiaw9IdxHx0bQuqApRlHWL8ZW
-         oqRODSGMDL29G/sUHHUpfTOtkuZL+wXfk73ercopUSd49qMgKOtPXqQmUiJmF/kR3S3E
-         Ro389bYmdWvncV6gebZd0kwROvRpGLbXAXyCLBGlhUR+3q7gLK7MLzKEnHeIIWAPxmla
-         ypDQ==
-X-Gm-Message-State: APuU4Z8HCXZtNFiy4aAn3scjYgVuagVwZOCMJtxRBxxLUyIeyxr778vR
-	nShREvJ0G/QJpFnQR6bObTA3vjhVEE3aV9Iwe8K7At5wuXgOxmiZI6aMtepLm8O1eEo=
-X-Gm-Gg: AZFdTZdbG6nSMBYt2zqBCwBWJYvsKUwHlYGAMKUIkbO5x+yCK7MUjkkwTiwSjnGGw/E
-	oer2af0AEBCRgDl+0DlwmGtYniEVSdBiVerkWcbGEmyER6z1GBgSrBwA5h9yuNFqqsnFM8pYsc/
-	+6eoN/E3f96TjdA02Uui+9j5uFpFIL3aKKtAPW90xlMh94DKcOUrYwAz6pq99cosDuiLbpf3B3T
-	R4G7Y/+azgdLHtLIYeQPlaMJ4MhqHI3gAenbkCyBRFVNXgGE94G1CkUjml2qez3ME5s1RyZIXA2
-	lIMzzvzm6jReYQCUrxCSENnBYl+bV3dWnxwSGtHEVy/PaANswxjpHKjlJa/BX/URTmO79uHC9BV
-	wPUKWczEhxO35RtB3swwAqcwlPofJsrvwLB8OQHrBKk/4px45zJgNMV82nSesEyHkWFqE9M4LSN
-	1Lb4K/k+DcPIQiH4efIEakzrJw4VS5wn4VZSCGrcwgMUXsLdtNNBEtBCYEa4LP07rj2MyrqJfcY
-	psjHP5we9FzqWnbN5NGR/vEsnupukC8t3rfmhexRF3cU0kqs8zKefz2uI2HUWKOJo0hNL0PkHl+
-	giu7nnjtZDjDQyeXGg0FsmGe7TDOqkgR4YG7ilyvD6A2lqR9V+PfKPbIvQ==
-X-Received: by 2002:a05:6000:2f87:b0:4a6:bc53:246b with SMTP id ffacd0b85a97d-4abb5144ebdmr66792036f8f.30.1796066740112;
-        Mon, 30 Nov 2026 11:25:40 -0800 (PST)
+        bh=CYBvfwJW5RTdy+KPHqBpl3R+oklBfTP1ysqOJjvOiYU=;
+        b=bbuvc06TVED5Z+v5AWo3nJi5o8rrY1i4e8uJrqBMdfAFyGqlOZp2knMq7g0F1wNCaQ
+         mvPZ4OrlbjtsUWYPX+SVryvfDCwEso50naDbvXx+QoTubUJjG0KyjYgx7P9rUqi5RK7C
+         BCRhc9HIomoYjdYvh++W+hUso2zfgv33qPA/Ky7TOW9LQ1AuNNL4JUWu7BfAu50JJqNu
+         DrHXxlLgTIld/yjvl8/s8nDpQv5jpSCiR5uNCxa8D6G0vEh7y9/fxrlbbE07Cshef3Pm
+         2kl17pN9rrf/z6fBjzD/Hz+ZnvP7cRXAQ2f/qFf0BfhhWIKB6uCraiGX+kFlqwYmtDLJ
+         l9Ww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796066741; x=1796671541;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CYBvfwJW5RTdy+KPHqBpl3R+oklBfTP1ysqOJjvOiYU=;
+        b=Cp2avjua3RfsgNwlBZrGbDlpOvxUE3fcby5m//ciVcF5VixUywhNulL5eqQcTzQmEc
+         1oo2Yl3uA9aTPYhMfhCK+3b4kZ2CWnYAOXqvZT9cZ322ryudaLq2r6L+ohAl1XseF4fJ
+         i8qDVM8XnDbg2w7uYBERH66uM9a6wCSXIPqlCTI+uocTGblYE5jNV9DaFdL8V4OLHTbD
+         zzc56LlVJanRWg8xgYxVcmngdgUE4tA4elQJUAjuyzGeUcVV3I7RwXSY2Rsrr0Lmfgxt
+         FdPCHf+z5z8owr7ATnt/h+MvMx8BDDnlQjioZZOVR4VAY0XqZR4eCIFKsp6RBe482slO
+         az/Q==
+X-Gm-Message-State: APuU4Z9MCp6+p2oVoFSGaGHG9cmrmQ7tkBasuVHyQeC3d8ho5ZeTuWi1
+	Um8K6O92cFzleaVgJH9nchOhj6Q8fSI9rpKzOQThrImrmL6iiqyv4xPmO+lXYXvkDLc=
+X-Gm-Gg: AZFdTZe79bM4VAej89LQ5GsBiou+FvQpkiwAjrv0JJBG7aJM2La2u2shyrwbCc8fRKz
+	VgKW/T6sPiKmUvenc+8yKG5Quq9kzAYQRlTaCbhudUUBWCJV6+ClgsLLSGAXtLwlOaaaezIbQ18
+	9tVoCwoi1tgEcVV6D/+oQIMsRfpzq4EotOObe/2js4+TxuARNuuKEeRV84Vkx1PyzD4WB3vRqEO
+	YWU0DlbRKqo88tMBc3mAWrqPkc70eQzoIJtllz07GOMkg9+f7VttiQjzYh7D+CPfZPkYrUjKLdL
+	8uKS+c0+E8BmbA9BCt5Dj3E2rOnUJpYKTTmrxfoYUNYX3Eh9DhUcCJCc1ug29DEPHp5O9oRjF6V
+	Br80qfAeDtH+wGy0ztnp6cAWHy80bZZxEmQJnGVh29pgV02t/qgFSIl00iNw6Kg+kmg288uKl44
+	RB2m5oBvUB9j+RMedvoBaFcUsppnbjANdY6MTkkZYao63WN4zqhGD2WiVTnNRCj5R4mmJboNQjH
+	jfG5UgCJiCCr7JQYT/56IX8POJC5Nl30p/VXU6NBfRWgifL4DHa5Bxa5b041fe6/CJrDQJ84WMO
+	87tOEFOE3fmHLPMwJfcv2pP7/d0uxn1I8yPOkxELkbRPIkhW+gZ5dX5jfA==
+X-Received: by 2002:a05:6000:4a03:b0:4ae:f6b2:9fa4 with SMTP id ffacd0b85a97d-4aef6b2a3b1mr56062438f8f.47.1796066741157;
+        Mon, 30 Nov 2026 11:25:41 -0800 (PST)
 Received: from sp8 (213-146-237-228.ptr.skytron.de. [213.146.237.228])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm65688773f8f.4.2026.11.30.11.25.39
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm65688773f8f.4.2026.11.30.11.25.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 11:25:39 -0800 (PST)
+        Mon, 30 Nov 2026 11:25:40 -0800 (PST)
 From: Sebastian <seb.witt@googlemail.com>
 To: linux-bluetooth@vger.kernel.org
-Cc: Sebastian <seb.witt@googlemail.com>
-Subject: [PATCH 0/2] Read the PnP ID before creating the uHID device
-Date: Mon, 30 Nov 2026 20:25:19 +0100
-Message-ID: <20261130192521.246374-1-seb.witt@googlemail.com>
+Cc: Sebastian <seb.witt@googlemail.com>,
+	"Claude Opus 5.5" <noreply@anthropic.com>
+Subject: [PATCH 1/2] shared/hog: Read the PnP ID before creating the uHID device
+Date: Mon, 30 Nov 2026 20:25:20 +0100
+Message-ID: <20261130192521.246374-2-seb.witt@googlemail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130192521.246374-1-seb.witt@googlemail.com>
+References: <20261130192521.246374-1-seb.witt@googlemail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -93,26 +98,134 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since 5.88, on the first connection after pairing a HID over GATT
-device, the uHID device is created with vendor and product 0000:0000,
-as the PnP ID hasn't been read by the deviceinfo plugin yet. Drivers
-and quirks matching the device then don't apply until it reconnects.
-hog-lib read the PnP ID itself before creating the uHID device, this
-series does the same in shared/hog.
+Since commit 96f1201f5ac2 ("input/hog: Use shared/hog") the vendor,
+product and version of the uHID device are the ones of the btd_device
+when the connection is accepted. On the first connection after pairing
+they are not known yet, as the deviceinfo plugin reads the PnP ID
+concurrently, so the uHID device is created with 0000:0000 and the
+kernel drivers and quirks matching the device don't apply until it
+reconnects:
 
-Seen with an Inateck KB05113 keyboard: right after pairing it was
-created as 0005:0000:0000, after reconnecting as 0005:3373:7713. The
-series is independent of "Accept HoG Report Map longer than 512
-octets", and applies with or without it.
+  hid-multitouch 0005:0000:0000.001C: input,hidraw1: BLUETOOTH HID v0.00
 
-Sebastian (2):
-  shared/hog: Read the PnP ID before creating the uHID device
-  unit/test-hog: Add test for the PnP ID
+hog-lib used to read the PnP ID itself before creating the uHID device,
+so read it again, if the Device Information Service has one, along with
+the other characteristics the uHID device is created after.
 
+Fixes: 96f1201f5ac2 ("input/hog: Use shared/hog")
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
  src/shared/hog.c | 76 ++++++++++++++++++++++++++++++++++++++++++++++++
- unit/test-hog.c  | 67 +++++++++++++++++++++++++++++++++++++++---
- 2 files changed, 139 insertions(+), 4 deletions(-)
+ 1 file changed, 76 insertions(+)
 
+diff --git a/src/shared/hog.c b/src/shared/hog.c
+index e62423fa4..ed89b3960 100644
+--- a/src/shared/hog.c
++++ b/src/shared/hog.c
+@@ -61,6 +61,10 @@
+ 
+ #define HID_INFO_SIZE			4
+ 
++#define DIS_UUID16		0x180A
++#define DIS_PNP_ID_UUID		0x2A50
++#define PNP_ID_SIZE		7
++
+ struct bt_hog {
+ 	int			ref_count;
+ 	char			*name;
+@@ -78,6 +82,7 @@ struct bt_hog {
+ 	uint16_t		bcdhid;
+ 	uint8_t			bcountrycode;
+ 	uint16_t		info_handle;
++	uint16_t		pnp_id_handle;
+ 	uint16_t		proto_mode_handle;
+ 	uint16_t		cp_handle;
+ 	uint8_t			flags;
+@@ -1335,6 +1340,74 @@ void bt_hog_set_ids(struct bt_hog *hog, uint16_t vendor, uint16_t product,
+ 		bt_hog_set_ids(entry->data, vendor, product, version);
+ }
+ 
++static void pnp_id_read_cb(bool success, uint8_t att_ecode,
++					const uint8_t *value, uint16_t length,
++					void *user_data)
++{
++	struct bt_hog *hog = user_data;
++	struct iovec iov = { (void *)value, length };
++	uint8_t source;
++
++	if (!success) {
++		DBG(hog, "PnP ID read failed: 0x%02x", att_ecode);
++		return;
++	}
++
++	if (length < PNP_ID_SIZE) {
++		DBG(hog, "Malformed PnP ID: length %u", length);
++		return;
++	}
++
++	cache_value(hog, hog->pnp_id_handle, value, length);
++
++	if (!util_iov_pull_u8(&iov, &source) ||
++			!util_iov_pull_le16(&iov, &hog->vendor) ||
++			!util_iov_pull_le16(&iov, &hog->product) ||
++			!util_iov_pull_le16(&iov, &hog->version))
++		return;
++
++	DBG(hog, "source: 0x%02X vendor: 0x%04X product: 0x%04X "
++			"version: 0x%04X", source, hog->vendor, hog->product,
++			hog->version);
++}
++
++static void foreach_dis_chrc(struct gatt_db_attribute *attr, void *user_data)
++{
++	struct bt_hog *hog = user_data;
++	bt_uuid_t uuid, pnp_id_uuid;
++	uint16_t value_handle;
++
++	gatt_db_attribute_get_char_data(attr, NULL, &value_handle, NULL,
++					NULL, &uuid);
++
++	bt_uuid16_create(&pnp_id_uuid, DIS_PNP_ID_UUID);
++	if (!bt_uuid_cmp(&pnp_id_uuid, &uuid))
++		hog->pnp_id_handle = value_handle;
++}
++
++static void foreach_dis_service(struct gatt_db_attribute *attr,
++							void *user_data)
++{
++	gatt_db_service_foreach_char(attr, foreach_dis_chrc, user_data);
++}
++
++/* Read the PnP ID of the Device Information Service, if any, so the uHID
++ * device is created with the vendor, product and version of the device
++ * even on the first connection, when they are not known yet.
++ */
++static void read_pnp_id(struct bt_hog *hog)
++{
++	bt_uuid_t uuid;
++
++	hog->pnp_id_handle = 0;
++
++	bt_uuid16_create(&uuid, DIS_UUID16);
++	gatt_db_foreach_service(hog->db, &uuid, foreach_dis_service, hog);
++
++	if (hog->pnp_id_handle)
++		read_char(hog, hog->pnp_id_handle, true, pnp_id_read_cb, hog);
++}
++
+ static void discovery_idle(void *user_data)
+ {
+ 	struct bt_hog *hog = user_data;
+@@ -1376,6 +1449,9 @@ bool bt_hog_attach(struct bt_hog *hog, struct bt_gatt_client *client)
+ 	DBG(hog, "HoG discovering characteristics");
+ 	gatt_db_service_foreach_char(hog->attr, foreach_hog_chrc, hog);
+ 
++	if (!created)
++		read_pnp_id(hog);
++
+ 	/* Create the uHID device once every request is complete, including
+ 	 * the ones made once others complete, e.g. the CCC once the Report
+ 	 * Reference is read, even if some failed, e.g. reading an optional
 -- 
 2.56.1
 
