@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796061819;
-	b=eo1leubcLE9X4grmwg932tmOWUsv1U6htjnsJgxKsKxAttUjieiZPP3ViWUCU5GYt4yk
-	 HnIgLaJIYXTfzI8pbEXb0I1hSaTFXnENDeQJyN3DJmmRz9I06ziKzwjKesIQ7fls9TnK+
-	 O19c65Ewaf5cZEx+55eBHxk72XFQMUak4ZFb/yNa/+o7oLRHFILGaP3EvoqTpI7WqLBnW
-	 MNYSQhHmf/oexx+61PRet5ZAxUGdfl+wtJdVNrehSzpI7nwMtuDnFRf4PdKXvBiKYi+st
-	 ppsU9uLKmch64+QMORjSPJuaQGRZzcZ3EKmy3P5ywekvcZJKCua/FTV0FHHZkDNKQMw==
+	t=1796064678;
+	b=vC7EHWqoky3qyCuSIDQ/vfbrRm5RjrfiezkQtE9uhqSgAO1XceBj+BkGJ74uNQYDUMaD
+	 0kOJULoLDlxv4ydJuSiSzOVW7CwSLxXwFfC/Dr/3CWDyB4W7AVu3d3AlP/2fCJZVnGbzF
+	 01rcJ2GUXkU1Nw0Qkw9JK/M6wt7wcGvYci6/S/uiiVOb6Y8oN6of/fntVF4vusREZaZ4z
+	 POBwGElZFpNKstbUwPTroP7o+n07dant6i4fMxx8okz+N3hFSYp+TvFYedVxvOeqXnFYg
+	 anPHyzIjxrUlNEs0ScEE440jKBwemixD4d/xw3OYr4NOJjN91QEbovURwsYWSaXHaRg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796061819;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796064678;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=bV+Q1ZqzRWaL+Jds8C1cPtkC54xgYUq4tTQokdeRqLA=;
-	b=FoA1OnD41YV5t0QQaAj/fTkIRRAe8oHZ1zMS5sMESzBymwcyJiq0jYkg5g7ENrlp+nYm
-	 Qx7D6U8H70e2lkZwymnmNFbkjnSoEkw3WkXUb5OFhYHUwhzSkzBX4uUSVLh/2rEPzOUFA
-	 ySVi1qiRpkqYZjfJzOjpPDg9z3GQ/vc9lEziAlQgRXigH4O0FvZ8jdIDGmP5BkbAe3jPZ
-	 yuFIALzKB10QCKuSHGk5ahxTMpupgWfe1d/V0G1WVFjE577oh3EfIaHoUvfuHKmwNBznw
-	 ANDzI52bAtRe75CsrhVZpXJhTHSXI7w1dC4K14nCtmMo7J+oGLTR3CI/6ZGnYQdIyVQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=lwzLDnJms/7ZW1y8lp76o0M4htumOaNQW/F5gZ52fH4=;
+	b=4PclHPxlL332qiurmNkGD8s4JBqppbT7DawjnHTboLynH1tUU7O215OwZ2LtsCaA/x9p
+	 AZGqZuYxA8C3hJPZIwksW3XmT8GmTKMBKo4WeXW2Zxsu9VB0zko9V+y7NogSOEa3bMvYH
+	 X6nKfzT7tyq2NfiwNlPdYhY6E0ae0fDaJ7rKlxPVkF/umTNIbxkihmjD5UUrYOCU91l2L
+	 2TKVZ3b6HW54l+AOKNyEAFyiYFU610lM5ncQzPmpaimmoiGzA3QhRDjJTAu7JUilUyccw
+	 eSEgBoE0ohZlRQLkzh9cpjNEPs7YIs0VKiv4HyqazG8LTkdWxOxLmC06PkvicFMFExg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BlB2UL+Q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
-Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RQjkAqeN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 141DE606A31C
-	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 18:03:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 141DE606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29A3B606A31C
+	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 18:51:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29A3B606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BlB2UL+Q
-Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-67db8985419so381742d50.1
-        for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 10:03:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796061818; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RQjkAqeN
+Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-67be9601f31so9287824d50.3
+        for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 10:51:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796064677; cv=none;
         d=google.com; s=arc-20260327;
-        b=BdMUHl0z6M6Mwx7uEZKckoTkhfYnznSVkUPBCRHg6eY+7dCXCEuEKOR8y9kMuty3jj
-         FZNtGkOQXOFLrscaccIFbJNgcQOcMVqnKSjdjiooKj5KmQUwOyurfKbJXxw1chc9qbKD
-         H7MmEsh5RF7noGCaV9h1PsxWT/YR6ka8SntvZFUzawldef9pKMoyfFwnFTDs+V+cZWa3
-         58ZhXg/3OCZdCo4qFWQsAyBwSRYiF8PNmviS0Q9w35bGhGgPKKcU+rwj9m5GcCcWGEy7
-         zd/zIdjNaRrBykAgmf+E4HZLJHf0mmXGfmKnJZKU2epNCVY6U/a44bvIRlE99RgIxuCX
-         Z2WQ==
+        b=jQ2CrPo2/RHG/RjO3930h3tx5TJz7WsEptdnSz3ll6Fa54u3Fux62feMK3CC74+RBV
+         IeF8rWRsArZ7J6D79XYzVxL1NDXRResHOVXKnZkoZzWYAArJAoHNLQmmCfd42dgn9IH/
+         ShzE6zszC9ITXLiS1ght9vY/HrquBFZmlxzdXRaLvo2heqHqlyMoeCYtYfDfpI2Fc/Q7
+         z89ne4EyQ1sfldJ0zaY3+Ifd6bvcijulX5Wo9WrkPqcGaEd2846fgspv0VmgXgFeGI/K
+         iU7AGgwc1p+3/HmkfPrvdrTE0b4YXETy/UTAI7EieVJCYBnMqlTgyuI4lBNvtj42gaVL
+         2EtQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=bV+Q1ZqzRWaL+Jds8C1cPtkC54xgYUq4tTQokdeRqLA=;
-        fh=zPJvwMGECCZKqEagkGCCh+tgvAQo+D1GIQq7Mvr51YY=;
-        b=eI2XID3ToXiAAM7BLfT3sO5dPCUjLcekUkrBytFc7JZu2hnkWEDT0HxzDy7/OvX4RY
-         9i3Se1THb5CwhYWLlbW2Z7ihRdI2TaCLmxp4gq++e3TxWzz7nBrx7k2H29R8hOQ3cRFP
-         A61wi5YmZdXhtiKr3jlf8AJUmB3OMpuWdRZaYPlPExWxo1a46GV40qRviXjQzv+tswrp
-         K7zlmWYkuWG8whzp/bHix41bIa6UNFHJXbb3m4k4UaBDkK8bGmOuIoFyRJe0kEkf1I1q
-         Z69xKkZgf7UdyCnHozgExhqy0oPU7VyeQcJBylxoAyjP7Lh8eQgNeNqEDiNgZPALR2wp
-         4txg==;
+        bh=lwzLDnJms/7ZW1y8lp76o0M4htumOaNQW/F5gZ52fH4=;
+        fh=kOW8a5BJ8AmT8OlFy/ASRw3I/wJRlj4M7ycUBgnv14I=;
+        b=m2ZdlOYJPrUNpxwzAYt11B/9WYRaQwhGnkyZorrEV8RC/9F21xuyczmdUbtg/mJcpO
+         5JuFVeObnrhE6cal/WKms6ZC8iwotGHeY84mAgm7hvjIHeLYkGQOUFoosKYlXYSeZ9SP
+         EEZ7BmNSvC16YPck6uLgLI9VFmL43L7uFJDmyfZTu+uJ0yk9okGOrg49CRZysEPzSqFi
+         sdw8ZhpBETiWpQ7QcVqBpOXuPJpkE+kx48knqjfOzGl4wEKx8lrA7Ygsn5OJq6h0SKFb
+         HGw4AkjzFKJQJ63ob6nNIwgi1oNGsDTJSofpXpYvplqELfRt0C/MY2UDJHNSSqRn9Ed5
+         cpLQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796061818; x=1796666618; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796064677; x=1796669477; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=bV+Q1ZqzRWaL+Jds8C1cPtkC54xgYUq4tTQokdeRqLA=;
-        b=BlB2UL+QNAYbKt5feQJYFrY+r4Lp7BKvYdFdlEF8aj70VejIfNPsrWKgag3HhYKwAl
-         M/x9Ku0MIWymHfxhELKDFomy4I04Nql1C5OVrzHkGDBkpW2e0gXEXgSBsjXv7Clw9RS/
-         WgWby6SM6AAY6Cw6xAb+8/CyMbWLktsGyQKZmdlinj/IeHHqd5mp7XUrr7KqbuS7XMYv
-         1WqwjwNMQdo+86eQNNmrJM8tWBp3Q/kr5lanVFwoIpBSi74dVVK0K3q4SOACHA4ou59K
-         9HN7tVGrCv6hGEc+B/+Fy/D/gb0Nr2DnDA6MQ1Jc7d1TZMkiZRVqIvU67OdWCRGIWoyR
-         4oTw==
+        bh=lwzLDnJms/7ZW1y8lp76o0M4htumOaNQW/F5gZ52fH4=;
+        b=RQjkAqeNDGLZSPuUpAIVKsKYr6RoeUy83E/AtEh6hSAT97nsm6JTYkF3Dq9sCZSSYE
+         lv04typKCPfTkmpKcspXVTbN1kSC9uqcnEZdUzZzPedacsKWX+LhgDm4hcQZmz7/skQv
+         7L2dwkWzS+nwTuk8OcPsr+My5OKGwGwCl+nXsKiiaeAdbia6JBHLPp2h+aEQX4wrkJA8
+         Z0UMxxNz2u4G7Bh8Bvryre6NzbwVV7C31XTqXVW9ZQkMwBrJC0/sdgbL613wvjyl68zC
+         Wz7qOBnVUZp/RgG7QtHhe+V9eJTO1vCFp9SO8UTh4wh5Da75wkivehA2DSZ6SoAuldJ4
+         lfYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796061818; x=1796666618;
+        d=1e100.net; s=20260707; t=1796064677; x=1796669477;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bV+Q1ZqzRWaL+Jds8C1cPtkC54xgYUq4tTQokdeRqLA=;
-        b=diADGjEWASTYMVSm/lZxUOrCbnzPcowkD6J/VxnUMgOqNzO0a4D6bnz0znGy1LLiag
-         U5fO6d7MAsfDnY6KBEqKCY2cwqGysJF768IF1CFLhlxJQtmL4iwhYJ0BppR9KyJZZUar
-         fwO5T6DSlnp6407YE/F/ANX9PP2s+IcJKAPI+ghvQ+R0soxJwLAdDxERGXWyROo9o04D
-         Rd1wMiLpp3JhRwgix9qjK5MpFtsg/FhMwBuqdGapx4KF32eu9Wjq1YhtvZLU+qz8cUW7
-         zoqspmoauTQyCgXC4AlUMzjBnob40/A3BAeSxQGNOloFnk6nCxMwmJWa2sk55DHTADdy
-         0pig==
-X-Forwarded-Encrypted: i=1; AL+hErGHrkH5SSJs1E8iCksq78jOut9o8lFT2F0U16AcGJvpf5ZBTfgYon78zgCty8ERCbT+yVQdKXxoL0YFr0QwI3o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Elg6QfmR0a9cbzSozMUvuY2WQXuk3FMmxov2zzALlLIygWIEu
-	5T8RHR1+F/dOazKUe3RQOn6Bfg5tGPV17IpdWhStrr66cPh1l+ZgDhUbVQ9CyZoagBOKyvbo+NR
-	lQG+/Zv+IOWi/AUd5JX/UQ/dM2isb3V8=
-X-Gm-Gg: AZFdTZddZAt+elRdnilHLR7Ix7lq7vWza4zowwJnMvQcIBWzzoDMYlrVyDrCHOohr/b
-	r1fWvBUj8Y/N6K83saYlO3iyRqgLtTwcl+Oc/6xMtAno7i64MAVfDVTQBTH8nfbzfErqMBnZlEs
-	/MQrxL1odhhsS+p/yciNbk90BXu4DtnmvfZQh3hRMyZecWMuUN1drEWoTkASjhOu4XfZg6ESzF0
-	pzIfTvXC8EkKVrsvJOtOgGGS3BQ7Se7SCbIXug7tiND44im1edYIZYc6fnsC/b6gyPpQxSixP6Q
-	a7z+VlSS8e/zVfT95FVfG+S+webZx49p+TAB5B8tRehADSqvgGTeWd+1yHrR5EMbsiwLES0XLpE
-	SOiP5/7/JghAY86jioE6lUzqSIMHmcGc/+5WB/enF3ApcaoXGftK5KZZ2+o20GgEuuNY4MK5Lrj
-	1OrHsvEFgYTDUHSt9AB6ruGhPp87ovI7Ro9q8ZQZb2IbQ53ldnPTxrufAc7bM=
-X-Received: by 2002:a05:690e:43ce:b0:67d:c7ea:fc9c with SMTP id
- 956f58d0204a3-67df42c47b2mr10540390d50.4.1796061817729; Mon, 30 Nov 2026
- 10:03:37 -0800 (PST)
+        bh=lwzLDnJms/7ZW1y8lp76o0M4htumOaNQW/F5gZ52fH4=;
+        b=1w1SNyXmVfZ3JwBCu/klMNPrUO3K/XdpR7ki7f/OpBzAtsiLCL1P1BMqgAepHzT9rH
+         u5ssyWT0A9DWUUIKb36du5f4kEISYu+eEGVbUJXOTdSMdPP+Q1xIYTIAYl4A7Eq11GMu
+         gnAAEgX/rfjgDtRCKh9cvJQpUrdf5KNevKPcGUV3rm98GJqWvNP/eY2CR4zdnCG2v05j
+         4RZcD9WF60RDpbXdHEid+Pku3633jBOWBGxxyC1jz4U5nyA3X9caGS9AvKA4dMw0WuA0
+         mMkAgvtc3hoQcpgYR9A2wTMhPmC/ncJxQSSJae+M9i0g/R1nZJjHfVJBMjxV7ZjkYHN4
+         Wm6g==
+X-Gm-Message-State: APuU4Z/R8UrsEmgJPuBfvh+s77ost0DdGCOop7OR4iYftyyORCaCUhSn
+	LM976uDekGC+8r9NEnOF4tjil8zFROJDTQoeUooKnZzQNKF6IGPVTo1/9YWeckyeqJxCqaD7lZn
+	vdYL5eQGPqlBrtVRORWhEc5E/KHbM5f9iJej1kjU=
+X-Gm-Gg: AZFdTZe69MvZPQKZVLS7cgA9hI/MPd4shoeUej95rAEewMzASAxXxuvD4AChQRo9unH
+	jAiT2VO8AFuFOaW4nAFd8fO5CQJYGJe13kS430PzfSTtkXK3RB6cCdHf05hkIwiS5llMv3rf3aT
+	LAHC3viCRZgmNc+ds6ysx8X/3VI2uzAlKyZ8E8e/NQfRKAnmvdVcrpBNK9OaSLXxKZb6rwUIGVk
+	WNFA+qe2pzKWDQ5yU62mqOLbVwurDYCsVKIqOlZeI7IbcG1E4rpIw+BJPKlaZ+0GVZzyGb/exc9
+	5gnnTCL9KzE8hoxdJcwTBpY9KcsZnCtlO9m8g57Y8hfDoksDnuwhqgFlNqnvgvDbzY5rslmIQMU
+	8Xg4yPm4SvUEplD21fuG41fVtddpMUUpvt1XhgWIKKRrHDa0JpbOQFoshufLytfJ5MKMZUmXpaM
+	IxE8+mF1GK6n9nblQDU1jcIryXXeJ0WwRvwB4vT2DPaC62/aOKSXBMB6psjmUzryTrRwvOAfoYH
+	ql6/Zrg
+X-Received: by 2002:a05:690e:13c6:b0:67b:fce3:45e8 with SMTP id
+ 956f58d0204a3-67df44e1036mr12251442d50.94.1796064677074; Mon, 30 Nov 2026
+ 10:51:17 -0800 (PST)
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -105,125 +105,186 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130-btusb-mt-usb30-v1-1-b23101b58349@flipper.net>
-In-Reply-To: <20261130-btusb-mt-usb30-v1-1-b23101b58349@flipper.net>
+References: <20261130073318.152100-1-mjg59@srcf.ucam.org>
+In-Reply-To: <20261130073318.152100-1-mjg59@srcf.ucam.org>
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Date: Mon, 30 Nov 2026 13:03:25 -0500
-X-Gm-Features: Aa3M54rdR8ay5iYBVv9iL2WO4QClcPLmyKfOL-nX_EWRHyvX2wchtOtas3GZTCM
-Message-ID: <CABBYNZKydb-Mkx0RoseXbRWHu0Nv+bhXbSasjxANUpP25gxyQg@mail.gmail.com>
-Subject: Re: [PATCH] Bluetooth: btusb: Pick the MediaTek ACL OUT endpoint by number
-To: Alexey Charkov <alchark@flipper.net>
-Cc: Marcel Holtmann <marcel@holtmann.org>, linux-bluetooth@vger.kernel.org
+Date: Mon, 30 Nov 2026 13:51:05 -0500
+X-Gm-Features: Aa3M54qBa9oZ8DFvu9ec0hCEFg0rutbkLPq0y6mMj47jRUc5PDXUrXAfphoKumM
+Message-ID: <CABBYNZKXeYuhfLs2+1+J5Le3GW5ET2De0UUCUq-jYnC7FhS+JA@mail.gmail.com>
+Subject: Re: [PATCH] shared/gatt-client: Do not assume single descriptor is CCC
+To: Matthew Garrett <mjg59@srcf.ucam.org>
+Cc: linux-bluetooth@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Alexey,
+Hi Matthew,
 
-On Mon, Nov 30, 2026 at 7:27=E2=80=AFAM Alexey Charkov <alchark@flipper.net=
-> wrote:
+On Mon, Nov 30, 2026 at 2:34=E2=80=AFAM Matthew Garrett <mjg59@srcf.ucam.or=
+g> wrote:
 >
-> Some MT7921 modules list two bulk OUT endpoints on their HCI interface:
+> 3.3.1.1 of the spec notes that notify and indicate properties require
+> that a CCC descriptor must be present, which implies that if a
+> characteristic only has a single descriptor it must be a CCC.
+> e8b9e6e33087 implements this logic, and assigns the descriptor to the
+> characteristic's CCC role.
 >
-> T:  Bus=3D02 Lev=3D02 Prnt=3D02 Port=3D00 Cnt=3D01 Dev#=3D  4 Spd=3D5000 =
-MxCh=3D 0
-> D:  Ver=3D 3.20 Cls=3Def(misc ) Sub=3D02 Prot=3D01 MxPS=3D 9 #Cfgs=3D  1
-> P:  Vendor=3D0e8d ProdID=3D7961 Rev=3D 1.00
-> S:  Manufacturer=3DMediaTek Inc.
-> S:  Product=3DWireless_Device
-> C:* #Ifs=3D 4 Cfg#=3D 1 Atr=3Da0 MxPwr=3D160mA
-> I:* If#=3D 0 Alt=3D 0 #EPs=3D 5 Cls=3De0(wlcon) Sub=3D01 Prot=3D01 Driver=
-=3Dbtusb
-> E:  Ad=3D81(I) Atr=3D03(Int.) MxPS=3D  64 Ivl=3D125us
-> E:  Ad=3D01(O) Atr=3D02(Bulk) MxPS=3D1024 Ivl=3D0ms
-> E:  Ad=3D82(I) Atr=3D02(Bulk) MxPS=3D1024 Ivl=3D0ms
-> E:  Ad=3D02(O) Atr=3D02(Bulk) MxPS=3D1024 Ivl=3D0ms
-> E:  Ad=3D8f(I) Atr=3D03(Int.) MxPS=3D   2 Ivl=3D125us
+> Unfortunately, reality disagrees. We already handle notification
+> characteristics that lack a CCC - we allow notifications to be enabled
+> and assume that something else will happen to enable them, and then
+> deliver them. But because of e8b9e6e33087, if a notification
+> characteristic has a single descriptor following it, we will assume that
+> it's a CCC and so will assume that we can write to it in order to enable
+> notifications, and will error out if we can't.
 >
-> usb_find_common_endpoints() picks 0x01 for ACL OUT. With it the controlle=
-r
-> scans, but connections never complete. ACL data goes through 0x02, the
-> endpoint that pairs with the bulk IN 0x82.
+> The GE Cync bulbs that I have here have make use of the Telink BLE mesh
+> protocol. They provide a service with the following characteristics:
+>
+>   Service 00010203-0405-0607-0809-0a0b0c0d1910 (handle 0x0010)
+>     Characteristic 00010203-0405-0607-0809-0a0b0c0d1911
+>       decl 0x0011, value 0x0012, props 0x1e (read/write-no-resp/write/not=
+ify)
+>       Descriptor 0x0013: 0x2901 (User Description), value "Status"
+>     Characteristic 00010203-0405-0607-0809-0a0b0c0d1912
+>       decl 0x0014, value 0x0015, props 0x0e (read/write-no-resp/write)
+>       Descriptor 0x0016: 0x2901 (User Description), value "Command"
+>     Characteristic 00010203-0405-0607-0809-0a0b0c0d1913
+>       decl 0x0017, value 0x0018, props 0x06 (read/write-no-resp)
+>       Descriptor 0x0019: 0x2901 (User Description), value "OTA"
+>     Characteristic 00010203-0405-0607-0809-0a0b0c0d1914
+>       decl 0x001a, value 0x001b, props 0x0e (read/write-no-resp/write)
+>       Descriptor 0x001c: 0x2901 (User Description), value "Pair"
+>
+> Note that ...1911 has notify support, but the following descriptor is
+> User Description rather than CCC. e8b9e6e33087 means we assume that it's
+> a CCC anyway, and as a result attempting to enable notifications results
+> in a write to 0x13 which is read-only and gets an error and we're all
+> sad. We do not get any notifications today, or any other day. What the
+> hardware actually expects is that we write 0x01 to 0x0012, at which
+> point notifications are enabled, but if we've already errored out on
+> notification enabled then they'll never be delivered even if the
+> hardware is sending them.
+>
+> This patch reverts most of e8b9e6e33087 and adds additional test cases
+> that correspond to the behaviour seen in this device, and now I get
+> notifications.
 
-We probably need someone from mediatek to attest this is how it is
-supposed to work or perhaps there is a bug in the firmware, etc.
+So rather than reporting the device as non-compliant we prefer to work
+around its lack of a CCC? I think they just got away with it during
+qualification because 00010203-0405-0607-0809-0a0b0c0d1911 is a vendor
+specific UUID which might skip attribute validation. In that case, I'd
+skip the CCC auto-detection only for vendor-specific UUIDs, where the
+vendor may get 'creative' regarding how their attributes behave. For
+BT-SIG UUIDs, however, pretty much every service requires things like
+service discovery to come up exactly as mandated in the specs.
 
-> This follows the module, not the link speed. The same module lists the
-> same endpoints at High-Speed and fails the same way there, as it does wit=
-h
-> every Bluetooth and Wi-Fi firmware version tried. An ALFA AWUS036AXML als=
-o
-> lists both at High-Speed, while a COMFAST CF-953AX at SuperSpeed has only
-> 0x02.
->
-> Prefer the bulk OUT endpoint that shares its number with the bulk IN one,
-> so modules with a single bulk OUT keep their current selection.
->
-> Signed-off-by: Alexey Charkov <alchark@flipper.net>
+> Fixes: e8b9e6e33087 ("shared/gatt-client: Automatically add CCC when disc=
+overing")
 > ---
->  drivers/bluetooth/btusb_main.c | 28 ++++++++++++++++++++++++++++
->  1 file changed, 28 insertions(+)
+>  src/shared/gatt-client.c | 19 -------------------
+>  unit/test-gatt.c         | 31 ++++++++++++++++++++++++++++++-
+>  2 files changed, 30 insertions(+), 20 deletions(-)
 >
-> diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_mai=
-n.c
-> index 95398e2ca098..b95098a98767 100644
-> --- a/drivers/bluetooth/btusb_main.c
-> +++ b/drivers/bluetooth/btusb_main.c
-> @@ -2995,6 +2995,33 @@ static int btusb_recv_event_realtek(struct hci_dev=
- *hdev, struct sk_buff *skb)
->         return hci_recv_frame(hdev, skb);
->  }
+> diff --git a/src/shared/gatt-client.c b/src/shared/gatt-client.c
+> index 31982bd29..6b177ebc0 100644
+> --- a/src/shared/gatt-client.c
+> +++ b/src/shared/gatt-client.c
+> @@ -787,25 +787,6 @@ static bool discover_descs(struct discovery_op *op, =
+bool *discovering)
 >
-> +/*
-> + * The ACL OUT endpoint shares its number with the bulk IN one. Some mod=
-ules
-> + * list an extra bulk OUT endpoint ahead of it.
-> + */
-> +static void btusb_mtk_find_bulk_tx_ep(struct usb_interface *intf,
-> +                                     struct btusb_data *data)
-> +{
-> +       struct usb_host_interface *alt =3D intf->cur_altsetting;
-> +       int num =3D usb_endpoint_num(data->bulk_rx_ep);
-> +       int i;
-> +
-> +       if (usb_endpoint_num(data->bulk_tx_ep) =3D=3D num)
-> +               return;
-> +
-> +       for (i =3D 0; i < alt->desc.bNumEndpoints; i++) {
-> +               struct usb_endpoint_descriptor *ep =3D &alt->endpoint[i].=
-desc;
-> +
-> +               if (usb_endpoint_is_bulk_out(ep) && usb_endpoint_num(ep) =
-=3D=3D num) {
-> +                       dev_dbg(&intf->dev, "using bulk OUT 0x%02x instea=
-d of 0x%02x\n",
-> +                               ep->bEndpointAddress,
-> +                               data->bulk_tx_ep->bEndpointAddress);
-> +                       data->bulk_tx_ep =3D ep;
-> +                       return;
-> +               }
-> +       }
-> +}
-> +
->  static void btusb_mtk_claim_iso_intf(struct btusb_data *data)
->  {
->         struct btmtk_data *btmtk_data;
-> @@ -4621,6 +4648,7 @@ static int btusb_probe(struct usb_interface *intf,
->                 hdev->reset =3D btmtk_reset_sync;
->                 hdev->set_bdaddr =3D btmtk_set_bdaddr;
->                 hdev->send =3D btusb_send_frame_mtk;
-> +               btusb_mtk_find_bulk_tx_ep(intf, data);
->                 hci_set_quirk(hdev, HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_=
-CONN);
->                 hci_set_quirk(hdev, HCI_QUIRK_NON_PERSISTENT_SETUP);
->                 data->recv_acl =3D btmtk_usb_recv_acl;
+>                 desc_start =3D chrc_data->value_handle + 1;
 >
-> ---
-> base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
-> change-id: 20261130-btusb-mt-usb30-a91fd203a083
+> -               if (desc_start =3D=3D chrc_data->end_handle &&
+> -                       (chrc_data->properties & BT_GATT_CHRC_PROP_NOTIFY=
+ ||
+> -                        chrc_data->properties & BT_GATT_CHRC_PROP_INDICA=
+TE)) {
+> -                       bt_uuid_t ccc_uuid;
+> -
+> -                       /* If there is only one descriptor that must be t=
+he CCC
+> -                        * in case either notify or indicate are supporte=
+d.
+> -                        */
+> -                       bt_uuid16_create(&ccc_uuid,
+> -                                       GATT_CLIENT_CHARAC_CFG_UUID);
+> -                       attr =3D gatt_db_insert_descriptor(client->db, de=
+sc_start,
+> -                                                       &ccc_uuid, 0, NUL=
+L,
+> -                                                       NULL, NULL);
+> -                       if (attr) {
+> -                               free(chrc_data);
+> -                               continue;
+> -                       }
+> -               }
+> -
+>                 /* Check if the start range is within characteristic rang=
+e */
+>                 if (desc_start > chrc_data->end_handle) {
+>                         free(chrc_data);
+> diff --git a/unit/test-gatt.c b/unit/test-gatt.c
+> index 3a35ccbc1..e25991639 100644
+> --- a/unit/test-gatt.c
+> +++ b/unit/test-gatt.c
+> @@ -321,7 +321,9 @@ struct context {
+>                 raw_pdu(0x09, 0x07, 0x02, 0x00, props, 0x03, 0x00, 0x05,\
+>                                 0x2a),                                  \
+>                 raw_pdu(0x08, 0x03, 0x00, 0x04, 0x00, 0x03, 0x28),      \
+> -               raw_pdu(0x01, 0x08, 0x03, 0x00, 0x0a)
+> +               raw_pdu(0x01, 0x08, 0x03, 0x00, 0x0a),                  \
+> +               raw_pdu(0x04, 0x04, 0x00, 0x04, 0x00),                  \
+> +               raw_pdu(0x05, 0x01, 0x04, 0x00, 0x02, 0x29)
 >
-> Best regards,
+>  #define SERVER_MTU_EXCHANGE_PDU raw_pdu(0x02, 0x17, 0x00)
+>
+> @@ -3922,6 +3924,33 @@ int main(int argc, char *argv[])
+>                         raw_pdu(),
+>                         raw_pdu(0x1B, 0x03, 0x00, 0x01, 0x02, 0x03));
+>
+> +       /*
+> +        * Characteristic declaring Notify with a single non-CCC descript=
+or
+> +        * (0x2901 User Description): descriptor discovery must not assum=
+e
+> +        * 0x2902, and notification registration must succeed without wri=
+ting
+> +        * to the non-CCC descriptor.
+> +        */
+> +       define_test_client("/robustness/notify-single-non-ccc-desc",
+> +                       test_client, NULL, &test_notification_1,
+> +                       CLIENT_INIT_PDUS,
+> +                       raw_pdu(0x10, 0x01, 0x00, 0xff, 0xff, 0x00, 0x28)=
+,
+> +                       raw_pdu(0x11, 0x06, 0x01, 0x00, 0x04, 0x00, 0x10,=
+ 0x19),
+> +                       raw_pdu(0x10, 0x05, 0x00, 0xff, 0xff, 0x00, 0x28)=
+,
+> +                       raw_pdu(0x01, 0x10, 0x05, 0x00, 0x0a),
+> +                       raw_pdu(0x10, 0x01, 0x00, 0xff, 0xff, 0x01, 0x28)=
+,
+> +                       raw_pdu(0x01, 0x10, 0x01, 0x00, 0x0a),
+> +                       raw_pdu(0x08, 0x01, 0x00, 0x04, 0x00, 0x02, 0x28)=
+,
+> +                       raw_pdu(0x01, 0x08, 0x01, 0x00, 0x0a),
+> +                       raw_pdu(0x08, 0x01, 0x00, 0x04, 0x00, 0x03, 0x28)=
+,
+> +                       raw_pdu(0x09, 0x07, 0x02, 0x00, 0x10, 0x03, 0x00,=
+ 0x11,
+> +                                       0x19),
+> +                       raw_pdu(0x08, 0x03, 0x00, 0x04, 0x00, 0x03, 0x28)=
+,
+> +                       raw_pdu(0x01, 0x08, 0x03, 0x00, 0x0a),
+> +                       raw_pdu(0x04, 0x04, 0x00, 0x04, 0x00),
+> +                       raw_pdu(0x05, 0x01, 0x04, 0x00, 0x01, 0x29),
+> +                       raw_pdu(),
+> +                       raw_pdu(0x1B, 0x03, 0x00, 0x01, 0x02, 0x03));
+> +
+>         /* Service Changed with Indicate: indications are enabled */
+>         define_test_client("/robustness/svc-chngd-indicate", test_client,
+>                         NULL, &test_svc_chngd_register_1,
 > --
-> Alexey Charkov <alchark@flipper.net>
+> 2.55.0
+>
 >
 
 
