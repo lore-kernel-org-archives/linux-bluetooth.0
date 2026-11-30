@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796009175;
-	b=B4ebom86yXqIVXfJ8esFdskPsOcV2aDH7UH4KA4j59MqK/5pIT4dO4fJKEw6ayyIu8Cq
-	 THDi1AWcFUefU2Rqk4Ys35xfoT26wYeQXCrhNHn5c5hhq7F2qCM/DMQ47YdF2sRS5N997
-	 ks2shclYMOdFt0eEFjcajOTLmQ3WWeIWyAP88Ioc/SBj+3d37+x7+E+DtmI4van+vIfDZ
-	 p+OaAtO5d/hFIs14jSVPMMRTbR70zKG0o5eRZ0WOwYmc9QFJaHS5M2bYBoNC1nGpAqY6Z
-	 +S9X5ay+gIgncyS9Rs1PO9riDUxftiJHUYZ3Pco2yr2DSURnXwT5ROJytD5JBka4nzw==
+	t=1796012363;
+	b=SleSAdqcjk2eQ5IC/pL7Xd4IX9djgl9zbTVQ6QM5cI1tedhM8YHmk53T9n/qIUy6oinx
+	 BmRwNCCmMMoLspqLcNxrOjbxD54g9uZDVn8RQFC0X9Fza3WoZm1r6dY9GUsf5zbWP7IMV
+	 wGHYz7Ila+RPyUuYilbe1yr9VJCTzx0NevhP0Lg38RV/QBQAJRKMVQWz9YQ7PC0DMaQ10
+	 +WOefP4ATxZdSDkho4KTOBuNCJOrgEBypGqtSS4d4IlNJQrRwSgbFm7QgnmhgGLMhy0hw
+	 rhkgUtJNaXz+JLX+bRICOeASlOPvc5IcJM8XmscOYHLl1Rruu1BOV4BEIcWGIa9hjZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796009175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796012363;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1EzjSRhkqZmD792a/JryL2FUwDstHJ+iFZg9MAcqPsY=;
-	b=WOFcQCmN6/d5GEg1UWm3Hk6sQpmfTzLuoOUt0WS9OrGhk9UT2AUkErvgFnUgnQbO2Yxj
-	 HgiW6riNZP1ZICyU2NNvRHZfBy+CUbmfvvTB2faaIIBEmJpJq+UmsVGnNW4RwPUWkvCS4
-	 CCTYJqAaje3rOGfOm+RG6qIqnGoMG+5Tw2KMPM73kdkrZ2iK/1N4JwFshnLorRiCCiPmK
-	 Bfesjs0sv9Kto86+pUfMLcQYW+Q/fCR7OdLsYS80lfK0Q7VKw905CWqWI/np7kdIp8AJZ
-	 Ho7i9NrV01tjAG0IuvmZsOKYW/nJql+HUmq12R1AUtfwwTYNKFSati/yt/6YsdW65uQ==
+	bh=sYXttp5IHiAYnW11ypM02EEaWDWeTG7LOMGX4FtIjME=;
+	b=YNAQ7usuibDlpEGS7zXxF/4BTydzbOn6G3NSYrSFjVi+NbII7RwFKcT0pc1m2gWuyM7/
+	 u6aWQRaPIkfHSGY19JxXL4RfB5DpfKf9X5Jowr+p+J+WTHZ1pFJt4yONGj5kH2s5j2X0A
+	 PxYFaFkKSg3bdjTBg5EL5/zgJ4HNGyKZ1sUodhdTC1RpMxS0IpREljYb2FOa0bxRfGAyu
+	 /GgdmuZLRRC05gTfUQNlfdnFrstiQ7/hw3OlbUVCnCrtGl6JidjOGzx/H0U9ogCOuEPof
+	 29WqkUMppxBRn/Pc3OK14wh+CnoU8RDhkVm7MUTaWMds/HWRc4R++tjKYfXCRPqZNFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=archive.org;
-	spf=pass smtp.mailfrom=archive.org;
-	dkim=pass header.d=archive.org header.i=@archive.org header.a=rsa-sha256 header.s=google header.b=ejrVgToI;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q2cTSS56;
+	arc=none smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48CC1606A31C
-	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 03:26:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48CC1606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=archive.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=archive.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D7C606A325
+	for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 04:19:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77D7C606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=archive.org header.i=@archive.org header.a=rsa-sha256 header.s=google header.b=ejrVgToI
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-380c28f9e35so10911034eec.1
-        for <linux-bluetooth@vger.kernel.org>; Sun, 29 Nov 2026 19:26:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q2cTSS56
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cdb8c4233b8so441140a12.0
+        for <linux-bluetooth@vger.kernel.org>; Sun, 29 Nov 2026 20:19:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=archive.org; s=google; t=1796009174; x=1796613974; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796012362; x=1796617162; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1EzjSRhkqZmD792a/JryL2FUwDstHJ+iFZg9MAcqPsY=;
-        b=ejrVgToIPiSd+fgHl+N5z2j1/KCdl5olyc/l4RCdrG9vvojteP+8jWpd6ZK+Pl42JQ
-         PWjtYF3Ry02F3LTyL9byCKNF03VN2Byyhy9JTsmd5XvRnEZbw+tKFND0ukMjPtgulxxP
-         Ni1EuI0aIDooNnMIYdy2FQuP/E72u0dJCmhYdikbqoXxTfY6C7wKG/3xK/+evnoEDYJs
-         wap8ZQi2I+XJGNZGvvRofiWTg4n1jOKxufUCPQlwLV3dIYL/DHsgisq412KfXsfZ7q2l
-         SPWCV3T1Tutc43PBF89IeZJW7B28O4pmPc1XtAj0zQId8Y6feiu90Szy0h2eW9S6lcyv
-         yG6A==
+        bh=sYXttp5IHiAYnW11ypM02EEaWDWeTG7LOMGX4FtIjME=;
+        b=Q2cTSS56q6Iy1EP0CMHGNVtGyWxAZTV1xxt3t44sFQp5iye33m9bEFx9lOZx0I5mHE
+         fNNGzDzQHVHG5rye/Ebgmu1e7/PfZg8GgUI+3cB0dXgeoFQpyEKus+MYT49ZTOnJeSB4
+         RMHkM6xaiRCG+ZytAeC11/j8fJgsySZaAmmtp1OVDKULhisEYtDZf/3xlgi/5pCMFrF1
+         hYyZDiy0Upd4Vju6kteo38Udry0eBhPjArFMuomBSSj4za7ZumUJbuEr7WHrpcJD/YiZ
+         h1Wu+j54GHlMVI2UJ7UsHUAwfWxuK18tBYiRhhqYcfinEyJSI0s9VYfdk1fWp7CIGLcl
+         QXqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796009174; x=1796613974;
+        d=1e100.net; s=20260707; t=1796012362; x=1796617162;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1EzjSRhkqZmD792a/JryL2FUwDstHJ+iFZg9MAcqPsY=;
-        b=E9q8xXPRzyNBZH7fhwinn1+EyC9Iam+PG90Iyns42lCjmJvS0IHHi0Qp7Yu1h54DEY
-         NvIsvddu83OlF3xBe7qfi/T3gKfIVcab3zpI18hqOYI+Bx8kmn0jjFG0xkzkKQSKjbvH
-         aJkspm5+cp/DwBOQr6UNQkUozxysVLRMDEXzNUK7hA9qzkjeY5o73OIpqmYnyFLj5VG1
-         vc9YiE5zVQfDu62vn2L1eBPgeZczwTNQYofH64fp1Sar7zPYOvHibswWevZ6JsXyWMLJ
-         L0iSj6G6agFWp84RudguWJHzYXI7fyeDdbOhVOKEi/ytgU22jsseBOP0lVTGWECyOGJ0
-         X7SA==
-X-Forwarded-Encrypted: i=1; AL+hErFbresJFC+aozYDLKHExV3EqdP6257FGQrwwmHdf3B0h2jYcQN4jjM/svYepHTN68TIIcPsAUL2Qj1qicPv91A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9EvYOWQGahgnuLIZLib/eMPstHMOGfVWM1aj1bWFATYpJBVFrI
-	+B+apD4NgDrsOGTDI22T1C6zOvr17Ispq69cRfzBKH2t5apTjxsCX8EAA4ZdD22H9BI=
-X-Gm-Gg: AZFdTZepzoF53upIFQvnxjoK1nuRY7PWSUrNNoeTrt3zULEtZY8fpSX/5Rae1fqrWaI
-	HATtSaUK26IhVDIec+WBl8mnqDnaRPSVNB6lTieWzdwt96f78W7yWrGjsUwD7Jb5bScK1Elw6JT
-	qynLNm90ro2znrwH2jenNqEm//Tn7KKMnm3ux72GGZ0wJPyapGlNQsHA8zdYNCluHoUOU1y11Ka
-	UR6hGkSS3w+bEz3r8JiH5mLqYVoLD3pD4tpRTCordn8mBah0GrQR7ZMcANO0LlYQT3n6iXqlzuE
-	yDHGuIQTRAnzMY3veVmhOS789T00KnfVUYt0trIpORqQn+qO/5bEGb6k16zulHcZLClIoJDQc6O
-	u7A5A/aSm8Z6V8EDHvkyagdqf0xnmI7X0qv0By8FTxK5tUSWEJujk48otx+dBNHXnNouFldpyz4
-	/0EoPznNEx79aqFyicu8q7/lKBlVDifBkNQ+erkggoSd9vy+6GPDYBsQEiv7mHb7VrkKw0dH95F
-	9ApW2xqxhf22rT1N1POtflHL9Fyzd6Yuc0CAZsNCwmEnMcGEjaotw6fdR7vNQwKaBoNhuoC72/s
-	zDF7bh5G4TD8b5R2CAsBYbBK
-X-Received: by 2002:a05:7022:4181:b0:14a:a6dc:9cbf with SMTP id a92af1059eb24-1b5568abf0bmr43579250c88.4.1796009174316;
-        Sun, 29 Nov 2026 19:26:14 -0800 (PST)
-Received: from omarchy ([98.47.114.6])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55ff0e4e6sm66048806c88.11.2026.11.29.19.26.13
+        bh=sYXttp5IHiAYnW11ypM02EEaWDWeTG7LOMGX4FtIjME=;
+        b=MJucAh1CmZmjtdhCqdUi4z2gLmSyYpcmkX+PyGeUIFa9SZ5seAzG/kk7SiW6jqr1HI
+         u5Duf04y5hhquadMiAYDMkSjkc+ygLs16jeOAfEdV2TfY9NSUsWdU2gKiyEj5ynqy9pL
+         GCR2G31Wbqa81sXDS5sE6DJudoLzkZUL47SP5qxocLmG+DPjGudWMMKL+75SOCmxKXpJ
+         djUMdU9NDE+lRx1HNeY3FZY0YY8yzubhUsp+MH/+/ZBtl65Zhj7Yemzp7E9VE6XlhbFN
+         7TbutkSiPTrqadC3ZTaEgblrCheSWMiVTvmB72hnZjuh+10ZSDbIB/FQ89S/H9bPRKJs
+         bIhw==
+X-Forwarded-Encrypted: i=1; AL+hErFrjp92NjenzPDYrApfqXWmCJRVlnWkos1daZllSUWsuTu3xmXoTChi45M/R6VaZKOGnD8rXKsFa/o7JxwKqA0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/vhTTNkJmYIpoBy+WfyK6gCgwRLr3wEfSOeLQMW3b9VcCxVHLi
+	6Srpih5VmSmkO+WfPU/0/NPVuaG0IEp6+f78K01T2ignpWBknXPlZmTE
+X-Gm-Gg: AZFdTZdmmuzgH9Qvnb7+GBlXYCNnU396EksBKPAblYUVlnwXNHQGRg30OfY4icmie6v
+	QT2ewCkTPj3hjm2sR5p3S8C6YGKj1YfxuUvaaRUV2t/fIHC2N4ONErr898mtqfjI8seVwj1BwBi
+	gQ71GQ47MpTdZcZ5SEDZqL7QaJMBm+cksC05Dv6gFGsc8UTz4HsU6W7Cs657ajcMOqGgZJtiv/T
+	hCF/OrXZ814JcJL5+R08/AjXILIFvhH/lW2wZRtTY6d290pCiyI6TUuzl7EcL/EBiWVPFLmeKuZ
+	NTjzkrkOO6S/bLFETqxubjknhHzVvEcN1dWIQbJH9BBrFz4g2z4v3XQjJ3xJwVA30FJy2uQdYeT
+	CbJhaeYyKPRuk2X8hHiZVjMBTnKCrgHVubEC3t3+ZNyKphLU1bxYdrOmA6kY2g++z6QhdHNUVok
+	LvwDNqi1b6OfD4C4bsFRElGuEd9/YKrl7WRlGTzrqSON8QsUnVbvZX+KV3xsJ6QHJynS4Qp7EO5
+	EwPxdg3oMmbSE/qxgYCc2jJ8ZuNIENVBupXZbyarcYKHUgizZhlMSpKgaIKGyM7pLclFRZHU+wm
+	slQnz7ebK9AXsA7Pz4wG7j/jJmpvhgIIPYcwMTjTXVINdUPu1GE=
+X-Received: by 2002:a17:903:298c:b0:2ed:4b23:c41b with SMTP id d9443c01a7336-2f03f151d00mr511560125ad.3.1796012361709;
+        Sun, 29 Nov 2026 20:19:21 -0800 (PST)
+Received: from security.datascience.hku.hk ([175.159.181.20])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f105b76sm159432355ad.50.2026.11.29.20.19.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 19:26:13 -0800 (PST)
-From: Raymond Berger <ray.berger@archive.org>
-To: dev@deq.rocks
-Cc: Sven Peter <sven@kernel.org>,
+        Sun, 29 Nov 2026 20:19:21 -0800 (PST)
+From: Yu Junzhe <junzheyu1@gmail.com>
+To: stable@vger.kernel.org
+Cc: Yu Junzhe <junzheyu1@gmail.com>,
 	Marcel Holtmann <marcel@holtmann.org>,
+	Johan Hedberg <johan.hedberg@gmail.com>,
 	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Janne Grunau <j@jannau.net>,
-	Neal Gompa <neal@gompa.dev>,
-	asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
 	linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 3/3] Bluetooth: hci_bcm4377: keep ASPM off only while the firmware boots
-Date: Sun, 29 Nov 2026 19:25:06 -0800
-Message-ID: <20261130032506.27039-1-ray.berger@archive.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261127132501.262651-4-dev@deq.rocks>
-References: <20261127132501.262651-1-dev@deq.rocks> <20261127132501.262651-4-dev@deq.rocks>
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>,
+	syzbot+d32d77220b92eddd89ad@syzkaller.appspotmail.com,
+	Pauli Virtanen <pav@iki.fi>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Subject: [PATCH 6.12.y v2] Bluetooth: hci_core: lookup hci_conn on RX path on protocol side
+Date: Mon, 30 Nov 2026 04:19:14 +0000
+Message-ID: <20261130041916.132-1-junzheyu1@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <2026112622-galley-skipping-e8a2@gregkh>
+References: <20261118123533.25-1-junzheyu1@gmail.com> <20261119035758.45-1-junzheyu1@gmail.com> <2026-11-19-1-daily-reply-0012@kernel.org> <20261126075554.106-1-junzheyu1@gmail.com> <2026112622-galley-skipping-e8a2@gregkh>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -106,67 +107,305 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Fri, Nov 27, 2026 at 02:25:01PM +0100, Andre Eikmeyer wrote:
->  static void bcm4377_disable_aspm(struct bcm4377_data *bcm4377)
->  {
-[...]
-> +	pcie_capability_read_word(bcm4377->pdev, PCI_EXP_LNKCTL,
-> +				  &bcm4377->link_ctl);
->  	pcie_capability_clear_word(bcm4377->pdev, PCI_EXP_LNKCTL,
->  				   PCI_EXP_LNKCTL_ASPMC);
->  }
-[...]
-> @@ -2425,6 +2436,9 @@ static int bcm4377_probe(struct pci_dev *pdev, const struct pci_device_id *id)
->  	if (ret)
->  		return ret;
->
-> +	if (bcm4377->hw->disable_aspm)
-> +		bcm4377_restore_aspm(bcm4377);
-> +
+From: Pauli Virtanen <pav@iki.fi>
 
-I think ASPM can end up off for good when a probe fails between these
-two. Any error return between bcm4377_disable_aspm() and
-bcm4377_restore_aspm() (enabling the device, BAR mapping, OTP read,
-IRQ setup, firmware boot, RTI setup) leaves ASPM cleared in LNKCTL.
-The next probe, after a rebind or a reload, saves that cleared value
-and later "restores" it, so ASPM stays off until reboot. Restoring the
-saved value on the error paths, for example with a devm action
-registered right after bcm4377_disable_aspm(), would avoid that. I
-haven't written or tested such a change.
+commit 79a2d4678ba90bdba577dc3af88cc900d6dcd5ee upstream.
 
-Failed probes do happen on this MacBookAir9,1. With all three patches,
-Bluetooth hung during setup on most boots, and on the rebinds that
-followed, probes often failed with -110 (firmware boot timeout) before
-one succeeded. On those boots lspci showed ASPM disabled on the
-Bluetooth function afterwards; after a clean probe it shows L1
-enabled. The timeouts themselves came from outside this series:
-brcmfmac's probe reset the whole chip while hci_bcm4377 was still
-starting, because my distribution loads hci_bcm4377 first. Loading it
-after Wi-Fi is up fixed that (50 of 50 clean boots, 10 of them with
-all three patches).
+The hdev lock/lookup/unlock/use pattern in the packet RX path doesn't
+ensure hci_conn* is not concurrently modified/deleted. This locking
+appears to be leftover from before conn_hash started using RCU
+commit bf4c63252490b ("Bluetooth: convert conn hash to RCU")
+and not clear if it had purpose since then.
 
-ASPM on the Bluetooth function is what moves the package C-state here.
-Idle, with its ASPM bits cleared by hand (setpci) and then restored to
-what 3/3 leaves, each pair measured back to back in one boot:
+Currently, there are code paths that delete hci_conn* from elsewhere
+than the ordered hdev->workqueue where the RX work runs in. E.g.
+commit 5af1f84ed13a ("Bluetooth: hci_sync: Fix UAF on hci_abort_conn_sync")
+introduced some of these, and there probably were a few others before
+it.  It's better to do the locking so that even if these run
+concurrently no UAF is possible.
 
-  AC, screen on:       PC3 28%, 2.49 W  ->  PC6 22%, 1.97 W  (package)
-  AC, screen off:      PC3 55%, 1.51 W  ->  PC6 54%, 0.90 W  (package)
-  battery, screen off: PC3 54%, 1.45 W  ->  PC6 53%, 0.93 W  (package)
-                       3.35 W  ->  2.67 W  (whole system, discharge)
+Move the lookup of hci_conn and associated socket-specific conn to
+protocol recv handlers, and do them within a single critical section
+to cover hci_conn* usage and lookup.
 
-Your commit message says this model reaches PC8; here it stops at PC6
-(PC7 to PC10 stayed at 0 where I logged them). Did your PC8 run
-include other changes?
+syzkaller has reported a crash that appears to be this issue:
 
-With ASPM actually on (after a clean probe; in my earlier runs failed
-probes had left it off), resumes with all three patches were fine
-apart from the rtcwake one in my 2/3 reply: 7 of 7 with Bluetooth
-unbound around suspend from userspace (ASPM on again after each), and
-8 of 8 that went through the re-probe from 2/3, alternating ASPM on
-and off before suspend. That's too few to rule ASPM out, but it
-doesn't seem to trigger that failure by itself.
+    [Task hdev->workqueue]          [Task 2]
+                                    hci_disconnect_all_sync
+    l2cap_recv_acldata(hcon)
+                                      hci_conn_get(hcon)
+                                      hci_abort_conn_sync(hcon)
+                                        hci_dev_lock
+      hci_dev_lock
+                                        hci_conn_del(hcon)
+      v-------------------------------- hci_dev_unlock
+                                      hci_conn_put(hcon)
+      conn = hcon->l2cap_data (UAF)
 
-Tested-by: Raymond Berger <ray.berger@archive.org>
+Fixes: 5af1f84ed13a ("Bluetooth: hci_sync: Fix UAF on hci_abort_conn_sync")
+Reported-by: syzbot+d32d77220b92eddd89ad@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=d32d77220b92eddd89ad
+Signed-off-by: Pauli Virtanen <pav@iki.fi>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Cc: stable@vger.kernel.org # 6.12.y
+Signed-off-by: Yu Junzhe <junzheyu1@gmail.com>
+---
+v2: standalone linux-6.12.y backport. Subject and changelog match
+79a2d4678ba9. This tree has l2cap_conn_hold_unless_zero() and
+iso_conn_hold_unless_zero(). sco_conn has no kref, so the SCO path
+is unchanged.
 
-I used Claude Opus 5.5 to help run these tests. It spotted this issue
-while going through the code.
+ include/net/bluetooth/hci_core.h | 11 +++++----
+ net/bluetooth/hci_core.c         | 49 +++++++++++++---------------------------
+ net/bluetooth/iso.c              | 30 ++++++++++++++++++++----
+ net/bluetooth/l2cap_core.c       | 23 +++++++++++++++----
+ 4 files changed, 66 insertions(+), 47 deletions(-)
+
+diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
+index f846865db..22ac4870a 100644
+--- a/include/net/bluetooth/hci_core.h
++++ b/include/net/bluetooth/hci_core.h
+@@ -843,7 +843,8 @@ extern struct mutex hci_cb_list_lock;
+ /* ----- HCI interface to upper protocols ----- */
+ int l2cap_connect_ind(struct hci_dev *hdev, bdaddr_t *bdaddr);
+ int l2cap_disconn_ind(struct hci_conn *hcon);
+-void l2cap_recv_acldata(struct hci_conn *hcon, struct sk_buff *skb, u16 flags);
++int l2cap_recv_acldata(struct hci_dev *hdev, u16 handle, struct sk_buff *skb,
++		       u16 flags);
+ 
+ #if IS_ENABLED(CONFIG_BT_BREDR)
+ int sco_connect_ind(struct hci_dev *hdev, bdaddr_t *bdaddr, __u8 *flags);
+@@ -862,16 +863,18 @@ static inline void sco_recv_scodata(struct hci_conn *hcon, struct sk_buff *skb)
+ 
+ #if IS_ENABLED(CONFIG_BT_LE)
+ int iso_connect_ind(struct hci_dev *hdev, bdaddr_t *bdaddr, __u8 *flags);
+-void iso_recv(struct hci_conn *hcon, struct sk_buff *skb, u16 flags);
++int iso_recv(struct hci_dev *hdev, u16 handle, struct sk_buff *skb, u16 flags);
+ #else
+ static inline int iso_connect_ind(struct hci_dev *hdev, bdaddr_t *bdaddr,
+ 				  __u8 *flags)
+ {
+ 	return 0;
+ }
+-static inline void iso_recv(struct hci_conn *hcon, struct sk_buff *skb,
+-			    u16 flags)
++static inline int iso_recv(struct hci_dev *hdev, u16 handle,
++			   struct sk_buff *skb, u16 flags)
+ {
++	kfree_skb(skb);
++	return -ENOENT;
+ }
+ #endif
+ 
+diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
+index 3a713084f..fe2900960 100644
+--- a/net/bluetooth/hci_core.c
++++ b/net/bluetooth/hci_core.c
+@@ -3865,13 +3865,14 @@ static void hci_tx_work(struct work_struct *work)
+ static void hci_acldata_packet(struct hci_dev *hdev, struct sk_buff *skb)
+ {
+ 	struct hci_acl_hdr *hdr;
+-	struct hci_conn *conn;
+ 	__u16 handle, flags;
++	int err;
+ 
+ 	hdr = skb_pull_data(skb, sizeof(*hdr));
+ 	if (!hdr) {
+ 		bt_dev_err(hdev, "ACL packet too small");
+-		goto drop;
++		kfree_skb(skb);
++		return;
+ 	}
+ 
+ 	handle = __le16_to_cpu(hdr->handle);
+@@ -3883,23 +3884,13 @@ static void hci_acldata_packet(struct hci_dev *hdev, struct sk_buff *skb)
+ 
+ 	hdev->stat.acl_rx++;
+ 
+-	hci_dev_lock(hdev);
+-	conn = hci_conn_hash_lookup_handle(hdev, handle);
+-	hci_dev_unlock(hdev);
+-
+-	if (conn) {
+-		hci_conn_enter_active_mode(conn, BT_POWER_FORCE_ACTIVE_OFF);
+-
+-		/* Send to upper protocol */
+-		l2cap_recv_acldata(conn, skb, flags);
+-		return;
+-	} else {
++	err = l2cap_recv_acldata(hdev, handle, skb, flags);
++	if (err == -ENOENT)
+ 		bt_dev_err(hdev, "ACL packet for unknown connection handle %d",
+ 			   handle);
+-	}
+-
+-drop:
+-	kfree_skb(skb);
++	else if (err)
++		bt_dev_dbg(hdev, "ACL packet recv for handle %d failed: %d",
++			   handle, err);
+ }
+ 
+ /* SCO data packet */
+@@ -3940,13 +3931,14 @@ static void hci_scodata_packet(struct hci_dev *hdev, struct sk_buff *skb)
+ static void hci_isodata_packet(struct hci_dev *hdev, struct sk_buff *skb)
+ {
+ 	struct hci_iso_hdr *hdr;
+-	struct hci_conn *conn;
+ 	__u16 handle, flags;
++	int err;
+ 
+ 	hdr = skb_pull_data(skb, sizeof(*hdr));
+ 	if (!hdr) {
+ 		bt_dev_err(hdev, "ISO packet too small");
+-		goto drop;
++		kfree_skb(skb);
++		return;
+ 	}
+ 
+ 	handle = __le16_to_cpu(hdr->handle);
+@@ -3956,22 +3948,13 @@ static void hci_isodata_packet(struct hci_dev *hdev, struct sk_buff *skb)
+ 	bt_dev_dbg(hdev, "len %d handle 0x%4.4x flags 0x%4.4x", skb->len,
+ 		   handle, flags);
+ 
+-	hci_dev_lock(hdev);
+-	conn = hci_conn_hash_lookup_handle(hdev, handle);
+-	hci_dev_unlock(hdev);
+-
+-	if (!conn) {
++	err = iso_recv(hdev, handle, skb, flags);
++	if (err == -ENOENT)
+ 		bt_dev_err(hdev, "ISO packet for unknown connection handle %d",
+ 			   handle);
+-		goto drop;
+-	}
+-
+-	/* Send to upper protocol */
+-	iso_recv(conn, skb, flags);
+-	return;
+-
+-drop:
+-	kfree_skb(skb);
++	else if (err)
++		bt_dev_dbg(hdev, "ISO packet recv for handle %d failed: %d",
++			   handle, err);
+ }
+ 
+ static bool hci_req_is_complete(struct hci_dev *hdev)
+diff --git a/net/bluetooth/iso.c b/net/bluetooth/iso.c
+index 2733cc8b8..4e3584266 100644
+--- a/net/bluetooth/iso.c
++++ b/net/bluetooth/iso.c
+@@ -2424,13 +2424,30 @@ static void iso_disconn_cfm(struct hci_conn *hcon, __u8 reason)
+ 	iso_conn_del(hcon, bt_to_errno(reason));
+ }
+ 
+-void iso_recv(struct hci_conn *hcon, struct sk_buff *skb, u16 flags)
++int iso_recv(struct hci_dev *hdev, u16 handle, struct sk_buff *skb, u16 flags)
+ {
+-	struct iso_conn *conn = hcon->iso_data;
++	struct hci_conn *hcon;
++	struct iso_conn *conn;
+ 	__u16 pb, ts, len;
+ 
+-	if (!conn)
+-		goto drop;
++	hci_dev_lock(hdev);
++
++	hcon = hci_conn_hash_lookup_handle(hdev, handle);
++	if (!hcon) {
++		hci_dev_unlock(hdev);
++		kfree_skb(skb);
++		return -ENOENT;
++	}
++
++	conn = iso_conn_hold_unless_zero(hcon->iso_data);
++	hcon = NULL;
++
++	hci_dev_unlock(hdev);
++
++	if (!conn) {
++		kfree_skb(skb);
++		return -EINVAL;
++	}
+ 
+ 	pb     = hci_iso_flags_pb(flags);
+ 	ts     = hci_iso_flags_ts(flags);
+@@ -2480,7 +2497,7 @@ void iso_recv(struct hci_conn *hcon, struct sk_buff *skb, u16 flags)
+ 			/* Complete frame received */
+ 			hci_skb_pkt_status(skb) = flags & 0x03;
+ 			iso_recv_frame(conn, skb);
+-			return;
++			goto done;
+ 		}
+ 
+ 		if (pb == ISO_SINGLE) {
+@@ -2556,6 +2573,9 @@ void iso_recv(struct hci_conn *hcon, struct sk_buff *skb, u16 flags)
+ 
+ drop:
+ 	kfree_skb(skb);
++done:
++	iso_conn_put(conn);
++	return 0;
+ }
+ 
+ static struct hci_cb iso_cb = {
+diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
+index bab8caf18..e7915e847 100644
+--- a/net/bluetooth/l2cap_core.c
++++ b/net/bluetooth/l2cap_core.c
+@@ -7895,13 +7895,24 @@ struct l2cap_conn *l2cap_conn_hold_unless_zero(struct l2cap_conn *c)
+ }
+ EXPORT_SYMBOL(l2cap_conn_hold_unless_zero);
+ 
+-void l2cap_recv_acldata(struct hci_conn *hcon, struct sk_buff *skb, u16 flags)
++int l2cap_recv_acldata(struct hci_dev *hdev, u16 handle,
++		       struct sk_buff *skb, u16 flags)
+ {
++	struct hci_conn *hcon;
+ 	struct l2cap_conn *conn;
+ 	int len;
+ 
+-	/* Lock hdev to access l2cap_data to avoid race with l2cap_conn_del */
+-	hci_dev_lock(hcon->hdev);
++	/* Lock hdev for hci_conn, and race on l2cap_data vs. l2cap_conn_del */
++	hci_dev_lock(hdev);
++
++	hcon = hci_conn_hash_lookup_handle(hdev, handle);
++	if (!hcon) {
++		hci_dev_unlock(hdev);
++		kfree_skb(skb);
++		return -ENOENT;
++	}
++
++	hci_conn_enter_active_mode(hcon, BT_POWER_FORCE_ACTIVE_OFF);
+ 
+ 	conn = hcon->l2cap_data;
+ 
+@@ -7909,12 +7920,13 @@ void l2cap_recv_acldata(struct hci_conn *hcon, struct sk_buff *skb, u16 flags)
+ 		conn = l2cap_conn_add(hcon);
+ 
+ 	conn = l2cap_conn_hold_unless_zero(conn);
++	hcon = NULL;
+ 
+-	hci_dev_unlock(hcon->hdev);
++	hci_dev_unlock(hdev);
+ 
+ 	if (!conn) {
+ 		kfree_skb(skb);
+-		return;
++		return -EINVAL;
+ 	}
+ 
+ 	BT_DBG("conn %p len %u flags 0x%x", conn, skb->len, flags);
+@@ -8028,6 +8040,7 @@ void l2cap_recv_acldata(struct hci_conn *hcon, struct sk_buff *skb, u16 flags)
+ unlock:
+ 	mutex_unlock(&conn->lock);
+ 	l2cap_conn_put(conn);
++	return 0;
+ }
+ 
+ static struct hci_cb l2cap_cb = {
+
+-- 
+2.53.0
