@@ -1,112 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796133936;
-	b=ujRR3s3kAt3t4Hk2AHtlWfQokjTTrr16NIHJc6POc16PXmox5QTTJaFc3IHI0KLrySeb
-	 ITUKJQDaEHM3cdFlDayIvuGTpZ4We0DfnNGBxip0Ve8Jp/RyKh5t3gZ5B6UZmhBP6yLJz
-	 hbiujlobaqXHy4uv+YJ8b89TK579Usm8l1KOSMwhTvajtnql8Cmh1v1ajMxijLgh8or7h
-	 LqeMDGst2XwDdzKDifJr1e6uTDqR+cHigbYv+Tm9gT4ZJhFK8FQqXdSpNuU0KPCyKhzOn
-	 PwQBzN6Zi4BftPhWg3n943OFOCe3Fv6sv8xPndnKTR6qmG2F36xbp+UyPYA1yre2Alg==
+	t=1796138402;
+	b=bhxVVTnyMeTxWUKaadx1AsWlkFesktVXQhTs8PKleRn+WRKGuYzckeqrVyiua1yC7NMG
+	 MoO8qfkWoHHwxildpHJvQ+szilFtikzWPpKo9dqbv/gtzD1LG3aEUVEsIR+8WZVlFnhAS
+	 6VWUi+GZLPmONa+LNFhYflZLr/BO+5NPabDyZor9eMeGXPOjwwSj/ixMAIeQB7JOfrjXf
+	 3Ks8v8u2IceMDRPWFuDKbntJg0x094JWEoZrMv3h0NGI+t00cMnXFDXinp4h0yVMNuL0O
+	 Amn1L/5csFCnGGPWiTnOifPUysaCxdA5VsOHNLOZSuoPUiiToEzqOIxmaUJSKo/eXdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796133936;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=SeCSsT26+NolHOBKWLZM2krtQ0yerZH1GLA00cEEvVM=;
-	b=fZozXOfHe3ewma9x9VKxjov/Enni79rhhBSopV/MLJgliQyQdJl78iJDhLvuNdUCAJph
-	 gqpadSvvV2CpV8zhBc9fhenRdFSrXJr1dKsccdGuxOnlE84XpE9zsSQpxeXoYJeiZeCY2
-	 BmTFkpMQtJ5r8GLeClKnFMomb1d5Zl++UIChsyVTGRypRChJ/cfkL5Mw3E1NcehZdj6wq
-	 LjMvhyIxoGKz5Jdw0VzhT8Ce40lWhJ5bIE/LTPQPR8xziQsHS0/+zs+MQiq+7YUZfsSYt
-	 COcEJevcfx9d9ZAoCn8qICMCpu15pRaRwwIzhH0MIBrWutmwMThpA8l+bjhOu6Sb6vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138402;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=1wWHiA/YHqTMiQVavEX4Z3pqrC/cFoVXmtLkTinf3Mg=;
+	b=rmtGy+lNsw1tCvAw7CxbOu3PYFFe7ibHH9QsbOKLw/hqJkkSHppIj6EGhHvrPEV7vfW5
+	 IaQcBlJD+DKGp6/wMalIHb0b6ahzycT4WxZysz6B4D+uJiPG3e4ZAIvo4gPujNHVZRz0W
+	 gCGFo2BTyRp0eDOpG6MIlTvdgDkV2zqji5kNXORuzVQz93Lfod1Amezeec26WAOyJgw4Y
+	 j64rR8TsRnWPRpndzEbzqbXLepwI9Nehc7wZpaimKlv6qVPtU1OQEkV5sX7d2G+tvSebS
+	 eVaMErPhCqGeRkRPzWDG2fP/2zGerjN8b1qnQrRs6zgsfYAGvnpH7Zpv/dKn4DcP7zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Pd1nUb2j;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SeN08pF2;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JSgFbESB;
+	arc=none smtp.remote-ip=209.85.222.41
+Received: from mail-ua1-f41.google.com (mail-ua1-f41.google.com [209.85.222.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9522D606A6AB
-	for <linux-bluetooth@vger.kernel.org>; Tue,  1 Dec 2026 14:05:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9522D606A6AB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C6E8606A31A
+	for <linux-bluetooth@vger.kernel.org>; Tue,  1 Dec 2026 15:20:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C6E8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Pd1nUb2j;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SeN08pF2
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1D1VaQ1826051
-	for <linux-bluetooth@vger.kernel.org>; Tue, 1 Dec 2026 14:05:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	SeCSsT26+NolHOBKWLZM2krtQ0yerZH1GLA00cEEvVM=; b=Pd1nUb2jY3M4iZ02
-	Gb4EojGpmUOHn7pyUsKI2lA4J+8xTASXqmtRUXBcGYJ5BcJxGE6RW1am7Kbxf3bH
-	+yiuIsAZ702Axhhnm2M1eU00wiU3O3U7XwD9Nux2gzaM4jtWR9H4xr+uF8Z+uX5x
-	c2DLc4h4O9bsdk9ZU7zFUBZtGaeKIlzHfxNPjwEoao+4nwoQZIKSGa/r5I6uqUy1
-	L26+tLf5qJUwlXGAL27ME1WJrzxz3gE5CZt9gbGhjrDe7fpolqovrM95lr29rLa6
-	HvqxmVgKw9eIS7PHvb/Nct11LMHYObggaqgWyvhoj7fEBXIOWom3jusMBgYLooqc
-	c05UFw==
-Received: from mail-yx1-f70.google.com (mail-yx1-f70.google.com [74.125.224.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9qn4t68g-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-bluetooth@vger.kernel.org>; Tue, 01 Dec 2026 14:05:34 +0000 (GMT)
-Received: by mail-yx1-f70.google.com with SMTP id 956f58d0204a3-677c4ca22c5so17879371d50.3
-        for <linux-bluetooth@vger.kernel.org>; Tue, 01 Dec 2026 06:05:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JSgFbESB
+Received: by mail-ua1-f41.google.com with SMTP id a1e0cc1a2514c-990a39ba4fbso3045134241.0
+        for <linux-bluetooth@vger.kernel.org>; Tue, 01 Dec 2026 07:20:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796133934; x=1796738734; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SeCSsT26+NolHOBKWLZM2krtQ0yerZH1GLA00cEEvVM=;
-        b=SeN08pF233JzeYvsDVBM8sT1Hl0PZ+5P+PUlVIpkX2Y8hyh0TShFpvrUG3AnlY7dQH
-         5pTZuN+Nc44vUxihghdSE3c2/+SCFOpFpIAKDuEpUFeueU2WA8o5jDpYG0WlqaVibngV
-         ytAg7pwAxuv3t2YHDDSIbTpAXXBPJN13p+lL2P2SV/CEGK/AecUNQc54inZu+RyGdy6y
-         XFQ5lQP7bfuSsXBtgqOLpkTxQhBJXm6Pz4xXE14fMvn21U9xvPZdFZ+lkS+IegUaffgB
-         PEXMtQxJVAMhSAUnEMcekiFXj+A2SEyo+QEnKdcL7cUjax/n2vBErMdR7yQtN0iibNRp
-         LdtQ==
+        d=gmail.com; s=20260707; t=1796138400; x=1796743200; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1wWHiA/YHqTMiQVavEX4Z3pqrC/cFoVXmtLkTinf3Mg=;
+        b=JSgFbESBHUH6zTu0BvnlPqDAn2aj1ZvBaxdMr3MgouDi8hcM2LKvgYHNkwS+FuI+A0
+         ZOr8wrs+DcLOLxD3a+Kn/WQUqr7B+gDOdNSrYQkbd1zfYTDDRVk1t4UI77K/zkf+9VcK
+         w9Yv0Vw5GQWTmp9fw7M9phX50Ij/wOLyQ8MKcHgVyxJ83n0K5EjOwsxyoraXVUL+tHnx
+         k3BKFoCuiJjIBvfvhwFAE5g2ZDBkqHkEmt0L7nh2CRWS49N4flQOoDdMpMZO3g3EduSa
+         Txx+WVKJI0WUO0g80BAzgQ5WBWjYQTtkxUyEXaa8DMHjC7yXhGP7fWPR6xKqF4c9fGCP
+         GhjA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796133934; x=1796738734;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SeCSsT26+NolHOBKWLZM2krtQ0yerZH1GLA00cEEvVM=;
-        b=c1FOYvYY77709E2IdqatdcQNrx6b17P2p6tGIcZfZtAHGz2Od+u65LMCOf3EMZ/NbA
-         PrunWrvXeeQldyoSPbY1CGZt7rCuyJ5HHGeR+orB2rmiEFpULzq7Pme7TWE1DwdA0A3N
-         ER5+kOC6RvPjz0TtXsC0LkG2ZQ79C/PfzksCTpnwOEheTP4xOINaNkQs+t4eigllVLxp
-         o7lNlTLHzA6TIY3j2gZK5ydc4AQlZ4yjhptdcJHb+LNpNs2QSmJVMMz7Du0sz9pHqDs+
-         DUxo/fnGvY/TOKEiuathX0XOwNfV99wnyE/hChdQuZSR4xT3/ww5Q5gkWbuxasVTLQLQ
-         2r7w==
-X-Forwarded-Encrypted: i=1; AL+hErH7z8ByYtME2CqBgJbnDQR6dlMGLuvxsYfxyDt3o+tNnwIh5McMifqXJIW151Pyq8pj7cLoJ73fAi0dy/Aessg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/+LJWJY5CffmJie2GdZGhFP55RKdim8irluQT+3xMWcqZ79NX+
-	Fc0ECr802iUOf4HHb1V7qJo+4V39B+dtwVuL/Ge8RpTm3A4lzE1cWqNWoBsXFj+L7inoZGdV/U9
-	pw3On6LSmZYDjWQKlpWfSDCxrRpA7Dw6irNa+j5lbaUM6LFqGSqELGTde+Xfmkd1iIW5XfAk=
-X-Gm-Gg: AZFdTZf7S5uiefDHJ1h/x9H+Wabr5nEwKq14ZiUPTaXxOBBKNsEK6Bn1U9pCZQkRgZS
-	ytSDlNlY+uKNDHtzpptFi7reCU3l38KbVJmTEpEqLwj+pLHFo7c/Xs7JCpEsgp+FvUiTFWAEzLN
-	RAHGx6HzNWLYm1Pr9mklXDXfJE0E9BHgLJoOEluRt26yu1zYF/4ESbvO9z4FIyugObyjhoCnaBU
-	VuqpIEydeaA2YhXDz72bBtlQ+1T7h7kKL2M9O1MO6V4Z6XBlapm8VdEUsRv7/Asoh6rnJRP/DEW
-	9rI9il0MQg9Gmat2OU8+kDJr/OPpx+7SMhgfFmw/N2munGf63DvX1YduZ3O5CbErw4j3IradBAY
-	z6rp/X94oAQ1Sm1T/MYHiJnuk0o62YW0DxBvNBxw4InhGP6mRbtz6mwEKujB9nGI/shG76UZSJL
-	byEAGqW7+lJE6mR8LMSJXKEQn58FPt96U3l6WJ0OTmSP1bVontCvHHsOUIU8KmQcj0tQvciyNUy
-	B1jM/x4/if3jEwNZmGfCPYmxIdS
-X-Received: by 2002:a05:690e:484d:b0:67d:ea8d:e437 with SMTP id 956f58d0204a3-67df4442fe0mr10172395d50.73.1796133933459;
-        Tue, 01 Dec 2026 06:05:33 -0800 (PST)
-X-Received: by 2002:a05:690e:484d:b0:67d:ea8d:e437 with SMTP id 956f58d0204a3-67df4442fe0mr10172304d50.73.1796133932572;
-        Tue, 01 Dec 2026 06:05:32 -0800 (PST)
-Received: from QCOM-eG0v1AUPpu.na.qualcomm.com ([2a01:e0a:830:450:2022:3328:5af7:2b49])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bba6a0d65fsm538404065e9.3.2026.12.01.06.05.30
+        d=1e100.net; s=20260707; t=1796138400; x=1796743200;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=1wWHiA/YHqTMiQVavEX4Z3pqrC/cFoVXmtLkTinf3Mg=;
+        b=jlU7eXgP8JJIEJEufLkH8kQDbQrKRuoM5ZnYGFjoZbIojkJqWGeo9F/NV27ZSpl4bQ
+         UpHtxT1qyHRQ8fjvoB9sD4DFIHJ+Hrui0hVeAZK7J2WUw1+8hyE/TO7p5KGWl4MoL9AA
+         FVCUg6jazzPbcdzItdsyxpMQHje5I5N7lB8gjL3e9rRlFKmDRkpkgAvgYFGSQexbC+Oz
+         0YHT1FOo0Z5boE9VPMd9JXCmGMCE8tEi++PnqkTdRLcDsUgvv4PwgpK7AfRP5StssyG4
+         qHwIGxLTKUQ0gGjTXGQZPY6YYCgSAtFK6mv3/hiA16N5fKZTQ4Xd8pRh5C4uN9QY2Eb3
+         ns7Q==
+X-Gm-Message-State: APuU4Z9whUZ+2J3sXXqZ4Erms1n9P40eHaQ83kLtLbvvVySQRurdI+ld
+	yYKgI5ec5F173sYmb13o8oLQLvpY3DqEwoZSlfhj/3hdhG3lpaKMWKzi2YjBpL6tLdw=
+X-Gm-Gg: AZFdTZd/Wo68azAHk4SnWUrzd3gqiK342/DRs5RnJnX8nUKini71pOk4sikOPogjSk3
+	z0mS76GCKLnQ0iyGlqDg5wJ5ooNCqfKPqxEB8F+GkYiLrfYRIi48iG/Y5h0CU7roYlKI4Qy/45Q
+	mJoy0bvx/TzKLIOx4PjqCf9F3yoifNJrt5D0NpBZ4l2pBvSXtnw/h7kQ2EJqFG/OWFI92mvqW+1
+	cWaS8/EzLX1DMgJIVMiF0Vd9nVwIWWyyeXXDqaTO8SPEyR4SXdttDUHZFlTLUHV0eMbioNjYBlM
+	iEumr+bGsrpimAE2xr1YVhcesiNZYIulwsH8gZXPQut+hpAPMYrp2npBC0NVTbbJ5QAi0n+xYAo
+	9A0kvYCNaW2LFObgpHr9BjQTRA/Ryn+AgsQSI1KKPhnEr8H7On9fnhDslG+mTMBS2JuWRlxm8n7
+	raXFPFfnS32RI0lyLXWpD5vxyzNyyFLfc8rx7s9wtp2a30gKCvVBsmYKm1dU9yhQXqfVaCFFXv2
+	1tARwh5UZ7fTF3xs85L1yi4glMZe1tIovWUkM3vAAbVaVNj2aZ1Ry+qud0jZvC9htTvsWvSPTmQ
+	1zadBkp8Er3PuNewFJAFdH0KD5NqxZ3WtVOHLTYLR25WOJczHSP3WhBRoykCeOiNLlvF3JIbtH3
+	jzISmS9S9PfFAtDpe6zApLFNuU3qyyIg8/MObvpSgnoi5DPAEyLhUewONM3bsdwVE7typooe/0Q
+	TG6CM=
+X-Received: by 2002:a05:6102:5cca:b0:785:c39b:6a1 with SMTP id ada2fe7eead31-7d7393a114amr20781719137.6.1796138400045;
+        Tue, 01 Dec 2026 07:20:00 -0800 (PST)
+Received: from lvondent-mobl5.taila91cb8.ts.net ([72.188.211.115])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7d6e7b12eb7sm38796000137.0.2026.12.01.07.19.59
+        for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 06:05:31 -0800 (PST)
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Tue, 01 Dec 2026 15:05:25 +0100
-Subject: [PATCH v14 2/2] block: implement NVMEM provider
+        Tue, 01 Dec 2026 07:19:59 -0800 (PST)
+From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+To: linux-bluetooth@vger.kernel.org
+Subject: [PATCH v10 0/6] L2CAP: Fix channels being established with insufficient security
+Date: Tue,  1 Dec 2026 10:19:52 -0500
+Message-ID: <20261201151958.1111284-1-luiz.dentz@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -116,410 +93,190 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-block-as-nvmem-v14-2-3a07f4ff246c@oss.qualcomm.com>
-References: <20261201-block-as-nvmem-v14-0-3a07f4ff246c@oss.qualcomm.com>
-In-Reply-To: <20261201-block-as-nvmem-v14-0-3a07f4ff246c@oss.qualcomm.com>
-To: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-        Johannes Berg <johannes@sipsolutions.net>,
-        Jeff Johnson <jjohnson@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Marcel Holtmann <marcel@holtmann.org>,
-        Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-        Balakrishna Godavarthi <quic_bgodavar@quicinc.com>,
-        Rocky Liao <quic_rjliao@quicinc.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-        Simon Horman <horms@kernel.org>,
-        Srinivas Kandagatla <srini@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
-        Heiner Kallweit <hkallweit1@gmail.com>,
-        Russell King <linux@armlinux.org.uk>,
-        Saravana Kannan <saravanak@kernel.org>,
-        Christian Marangi <ansuelsmth@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Eric Dumazet <edumazet@kernel.org>
-Cc: linux-mmc@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-block@vger.kernel.org, linux-wireless@vger.kernel.org,
-        ath10k@lists.infradead.org, linux-bluetooth@vger.kernel.org,
-        netdev@vger.kernel.org, daniel@makrotopia.org,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        Christoph Hellwig <hch@lst.de>
-X-Mailer: b4 0.14.2
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1NSBTYWx0ZWRfX+ehKbUQVSI3p
- +NB1z+bup4xdw2MWrn3VbbqxCNN21lESOLqBmNjDsahSsQ1QaiNr8EzNLr/iLeB458NkBQFlvqI
- HtxEsbG8EjCLBha+gezjtRHS9tAimlaPqS2VjJFacjvJsRY+sWOfAH/2zVJMEdhFEMl/ljxZkh7
- e95U03hLKABJQd9wDAwmtIETiOpUp+glXDDf2/j6qjUn0tHu/FS8f8a6yOUqTTzAq/mEDUVAduC
- GPh6QP7t8Oh10uFUj42lG4g3QjyE9GdugZrWfbqE5Z4Gs65qvvZjhMEfNopeQ90WyTZqhmLTf9c
- prfPhraNJL60TKZuPG6G9g1wBXVq7x1blLKP/uU4imK6pi3YhNE/lVITdwiqNnQU3jh1xgxDdl0
- WHNgE0im2Cz6kpVS6nu5+Vk6HX26YotSiELXjoEXCzDZ8UTuvIotqAUEprdSuMl0lmFO/m4APyl
- QYf8TStoK4te3hOY5Ow==
-X-Authority-Analysis: v=2.4 cv=JoBkP84C c=1 sm=1 tr=0 ts=6b0ed42e cx=c_pps
- a=S/uc88zpIJVNbziUnJ6G4Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
- a=VwQbUJbxAAAA:8 a=VT4XjZGOAAAA:8 a=PlhdpwwxGme58_HcCFAA:9 a=QEXdDO2ut3YA:10
- a=nd2WpGr1bMy9NW-iytEl:22 a=6CpsfURP9XNmmWg3j1mJ:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1NSBTYWx0ZWRfX2k7fTMjLD8kc
- FdDax/UNsnutBp3rSUEUpPhNlqoWI9VFql9truuwDzQBfjNeKKI2vOJsUhcW5loBzlCUi3V0Brf
- D2SkziZLfSJj6484jNk/A/mfo8Yly8A=
-X-Proofpoint-GUID: gYTQ6uvyE5pHYnWcmBlxkrz8bcT7xpEC
-X-Proofpoint-ORIG-GUID: gYTQ6uvyE5pHYnWcmBlxkrz8bcT7xpEC
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 impostorscore=0 clxscore=1015
- phishscore=0 suspectscore=0 spamscore=0 bulkscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612010055
+Content-Transfer-Encoding: 8bit
 
-On embedded devices using an eMMC it is common that one or more partitions
-on the eMMC are used to store MAC addresses and Wi-Fi calibration EEPROM
-data. Allow referencing the partition in device tree for the kernel and
-Wi-Fi drivers accessing it via the NVMEM layer.
+From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-NVMEM is registered for a block device whose OF node describes an NVMEM
-layout, either via an "nvmem-layout" child or by being a "fixed-layout"
-node itself (e.g. an eMMC boot partition associated through its mmc-card
-node). In the latter case the NVMEM core populates the layout device on the
-block device's own OF node, so that node ends up marked OF_POPULATED_BUS
-and shared with the layout device for as long as the block device exists.
+l2cap_security_cfm() lowers the security level of a channel to the one
+of the link when encryption completes, and accepts channels waiting for
+the security to be met as long as the status is success, so a channel
+can end up established, or be offered to a listener using
+BT_DEFER_SETUP, over a link that doesn't meet the security level it
+requires, e.g. if the peer disables encryption while the channel waits
+for userspace to authorize it.
 
-The NVMEM device is a read-only side channel onto a block device that stays
-fully usable, and it never takes ownership of it. Reads are served from the
-page cache of the block device, the same way the partition table itself is
-read (see read_part_sector()), so they are coherent with the other users of
-that same block device, but the data is only as stable as whatever owns the
-block device keeps it.
+The first patch disconnects the link when the encryption key size
+couldn't be read or is too small, since the upper layers were only
+notified of the error, leaving the channels already established open over
+a link that is no longer encrypted.
 
-Going through the page cache instead of opening the block device is what
-makes the lifetime of the NVMEM device work out. blk_nvmem_del() runs under
-disk->open_mutex (drop_partition()) and has to wait, through
-nvmem_unregister(), for the in-flight readers to drain before the NVMEM
-device is gone, as it is a child of the block device that is about to be
-deleted. A reader that opened the block device would take disk->open_mutex
-itself and deadlock against that wait. A read stuck on dead hardware
-instead delays the partition removal until the driver times out.
+The second patch fixes deferred LE Credit Based and Enhanced Credit
+Based channels being disconnected by their timer once accepted, since
+they were moved to BT_CONNECTED without stopping it.
 
-Registering a partition happens under the same mutex, and synchronously
-probes the layout driver, which for all in-tree layouts is device tree
-parsing plus reads through the same page cache path.
+The third and fourth patches fix the handling of Enhanced Credit Based
+requests when only some of their channels are refused, e.g. when the
+listener limits the number of channels: the response accepts the
+channels that were authorized instead of rejecting all of them, and the
+socket of a refused channel is no longer leaked. The refusal done by the
+fifth patch relies on them.
 
-Exclusive openers are turned away with -EBUSY instead, a block device
-described as an NVMEM provider in the device tree is not a filesystem, md
-or dm member. Openers that do not ask for exclusive access (udev, blkid,
-dd, and provisioning tools that do not use O_EXCL) keep working and see the
-same data through the shared page cache.
+The fifth patch makes l2cap_security_cfm() compare the security level
+of the link with the one required by the channel, which is now kept
+apart from the one of the link in min_sec_level: encryption completing
+below it is a downgrade, so the channel is no longer lowered to match
+it but disconnected, or refused if it was still pending, and the link is
+disconnected if the channel is a fixed one since it can't be
+disconnected at L2CAP. Channels waiting to be accepted or started only
+proceed if the link is encrypted and meets their security level, and
+deferred LE and Enhanced Credit Based channels are refused when
+userspace authorizes them if it no longer does.
 
-Consumers looking up a cell before the provider shows up get -EPROBE_DEFER
-from the NVMEM core and retry later.
+The sixth patch makes a BR/EDR channel visible to the listener only
+once it is offered to it, after the security is met, instead of as soon
+as the connection request is responded as pending, so a listener that
+accepts without waiting to be notified can't authorize a connection
+while authentication is still pending.
 
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
----
- MAINTAINERS               |   1 +
- block/Kconfig             |  11 +++++
- block/Makefile            |   1 +
- block/bdev.c              |   7 +++
- block/blk-nvmem.c         | 121 ++++++++++++++++++++++++++++++++++++++++++++++
- block/blk.h               |  18 +++++++
- block/genhd.c             |   4 ++
- block/partitions/core.c   |   5 ++
- include/linux/blk_types.h |   4 ++
- 9 files changed, 172 insertions(+)
+The tests are sent to the BlueZ mailing list as "[PATCH BlueZ v4 0/6]
+Add tests for security of deferred setup".
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index c00d3612c9acf4665bf89376877f1ca883cb1b2a..0527aff11c92291aca50a4e716eca0438a583b28 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -20323,6 +20323,7 @@ S:	Maintained
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/srini/nvmem.git
- F:	Documentation/ABI/stable/sysfs-bus-nvmem
- F:	Documentation/devicetree/bindings/nvmem/
-+F:	block/blk-nvmem.c
- F:	drivers/nvmem/
- F:	include/dt-bindings/nvmem/
- F:	include/linux/nvmem-consumer.h
-diff --git a/block/Kconfig b/block/Kconfig
-index 70e4a66d941ff66ecb0ec34f4f7eff7fd1e4be40..4899ad572c71ffdbb62460d57623216254893ddc 100644
---- a/block/Kconfig
-+++ b/block/Kconfig
-@@ -209,6 +209,17 @@ config BLK_INLINE_ENCRYPTION_FALLBACK
- 	  by falling back to the kernel crypto API when inline
- 	  encryption hardware is not present.
- 
-+config BLK_NVMEM
-+	bool "Block device NVMEM provider"
-+	depends on OF
-+	depends on NVMEM
-+	help
-+	  Allow block devices (or partitions) to act as NVMEM providers,
-+	  exposing factory-provisioned data such as MAC addresses or Wi-Fi
-+	  calibration blobs to the drivers that consume them. This is
-+	  typically used on embedded devices where such data is stored in a
-+	  dedicated area of an eMMC, instead of a separate EEPROM or OTP.
-+
- source "block/partitions/Kconfig"
- 
- config BLK_PM
-diff --git a/block/Makefile b/block/Makefile
-index e7bd320e3d6971a8abf584f5de42776bb54e8216..826af86edce4e86eceb06c744e740abd0cab139f 100644
---- a/block/Makefile
-+++ b/block/Makefile
-@@ -39,3 +39,4 @@ obj-$(CONFIG_BLK_INLINE_ENCRYPTION)	+= blk-crypto.o blk-crypto-profile.o \
- 					   blk-crypto-sysfs.o
- obj-$(CONFIG_BLK_INLINE_ENCRYPTION_FALLBACK)	+= blk-crypto-fallback.o
- obj-$(CONFIG_BLOCK_HOLDER_DEPRECATED)	+= holder.o
-+obj-$(CONFIG_BLK_NVMEM)		+= blk-nvmem.o
-diff --git a/block/bdev.c b/block/bdev.c
-index e0a3dbb06837f0e82016cd531264e7d55cfddc23..730a42c6161afadb0cdcae6f9681f5f84afcfee5 100644
---- a/block/bdev.c
-+++ b/block/bdev.c
-@@ -976,6 +976,13 @@ int bdev_open(struct block_device *bdev, blk_mode_t mode, void *holder,
- 	int ret;
- 
- 	if (holder) {
-+		/*
-+		 * A block device providing NVMEM cells is not a filesystem,
-+		 * md or dm member and must not be claimed exclusively.
-+		 */
-+		if (bdev_is_nvmem(bdev))
-+			return -EBUSY;
-+
- 		mode |= BLK_OPEN_EXCL;
- 		ret = bd_prepare_to_claim(bdev, holder, hops);
- 		if (ret)
-diff --git a/block/blk-nvmem.c b/block/blk-nvmem.c
-new file mode 100644
-index 0000000000000000000000000000000000000000..8d29fd338f0b070f30e70aabb80df8be4d4845a3
---- /dev/null
-+++ b/block/blk-nvmem.c
-@@ -0,0 +1,121 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * block device NVMEM provider
-+ *
-+ * Copyright (c) 2024 Daniel Golle <daniel@makrotopia.org>
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ *
-+ * Useful on devices using a whole disk or a partition (e.g. an eMMC boot
-+ * partition) to store MAC addresses, Bluetooth addresses or Wi-Fi
-+ * calibration EEPROM data.
-+ *
-+ * The NVMEM device is a read-only side channel onto a block device that stays
-+ * fully usable, and never takes ownership of it. Reads go through the page
-+ * cache of the block device, so they are coherent with the other users of that
-+ * same block device, but the data is only as stable as whatever owns the block
-+ * device keeps it.
-+ */
-+
-+#include <linux/device.h>
-+#include <linux/highmem.h>
-+#include <linux/nvmem-provider.h>
-+#include <linux/of.h>
-+#include <linux/pagemap.h>
-+
-+#include "blk.h"
-+
-+static int blk_nvmem_reg_read(void *priv, unsigned int from,
-+			      void *val, size_t bytes)
-+{
-+	struct block_device *bdev = priv;
-+	struct address_space *mapping = bdev->bd_mapping;
-+	loff_t pos = from;
-+
-+	/* the device may have shrunk since the NVMEM device was registered */
-+	if (pos + bytes > bdev_nr_bytes(bdev))
-+		return -EIO;
-+
-+	while (bytes) {
-+		struct folio *folio;
-+		size_t offset, len;
-+
-+		folio = read_mapping_folio(mapping, pos >> PAGE_SHIFT, NULL);
-+		if (IS_ERR(folio))
-+			return PTR_ERR(folio);
-+
-+		offset = offset_in_folio(folio, pos);
-+		len = min(bytes, folio_size(folio) - offset);
-+		memcpy_from_folio(val, folio, offset, len);
-+		folio_put(folio);
-+
-+		val += len;
-+		pos += len;
-+		bytes -= len;
-+	}
-+
-+	return 0;
-+}
-+
-+void blk_nvmem_add(struct block_device *bdev)
-+{
-+	struct device *dev = &bdev->bd_device;
-+	struct device_node *np = dev_of_node(dev);
-+	loff_t size = bdev_nr_bytes(bdev);
-+	struct nvmem_config config = {
-+		.id		= NVMEM_DEVID_NONE,
-+		.owner		= THIS_MODULE,
-+		.word_size	= 1,
-+		.stride		= 1,
-+		.read_only	= true,
-+		.root_only	= true,
-+		.ignore_wp	= true,
-+		.dev		= dev,
-+		.name		= dev_name(dev),
-+		.of_node	= np,
-+		.priv		= bdev,
-+		.reg_read	= blk_nvmem_reg_read,
-+	};
-+	struct nvmem_device *nvmem;
-+	struct device_node *child;
-+
-+	/* skip devices which do not have a device tree node */
-+	if (!np)
-+		return;
-+
-+	/*
-+	 * Only register devices which the device tree describes a layout for,
-+	 * either in an "nvmem-layout" child node or on the node itself, as
-+	 * of_nvmem_layout_get_container() looks it up.
-+	 */
-+	child = of_get_child_by_name(np, "nvmem-layout");
-+	if (child)
-+		of_node_put(child);
-+	else if (!of_device_is_compatible(np, "fixed-layout"))
-+		return;
-+
-+	/* nvmem_config.size is an int, so reject anything that would overflow */
-+	if (size > INT_MAX) {
-+		dev_warn(dev, "block device too large to be an NVMEM\n");
-+		return;
-+	}
-+
-+	config.size = size;
-+
-+	nvmem = nvmem_register(&config);
-+	if (IS_ERR(nvmem)) {
-+		dev_err(dev, "Failed to register NVMEM device (%pe)\n", nvmem);
-+		return;
-+	}
-+
-+	WRITE_ONCE(bdev->bd_nvmem, nvmem);
-+}
-+
-+/*
-+ * Relies on GD_DEAD being set before, so that nvmem readers error out
-+ * instead of waiting for the unfreeze.
-+ */
-+void blk_nvmem_del(struct block_device *bdev)
-+{
-+	nvmem_unregister(bdev->bd_nvmem);
-+	WRITE_ONCE(bdev->bd_nvmem, NULL);
-+}
-diff --git a/block/blk.h b/block/blk.h
-index 105fff157bfbd453ae4cfa993e8971ceb36d916e..94f871c04665937160daa5643e3a15ebc4a14b91 100644
---- a/block/blk.h
-+++ b/block/blk.h
-@@ -839,4 +839,22 @@ static inline void blk_debugfs_unlock(struct request_queue *q,
- 	memalloc_noio_restore(memflags);
- }
- 
-+#ifdef CONFIG_BLK_NVMEM
-+void blk_nvmem_add(struct block_device *bdev);
-+void blk_nvmem_del(struct block_device *bdev);
-+
-+static inline bool bdev_is_nvmem(struct block_device *bdev)
-+{
-+	return READ_ONCE(bdev->bd_nvmem);
-+}
-+#else
-+static inline void blk_nvmem_add(struct block_device *bdev) {}
-+static inline void blk_nvmem_del(struct block_device *bdev) {}
-+
-+static inline bool bdev_is_nvmem(struct block_device *bdev)
-+{
-+	return false;
-+}
-+#endif
-+
- #endif /* BLK_INTERNAL_H */
-diff --git a/block/genhd.c b/block/genhd.c
-index 69204d44adae11eb8bccf5db8d5d5eaa0fa186a8..39adc6f5e44cf736161c67e63602249a32b42751 100644
---- a/block/genhd.c
-+++ b/block/genhd.c
-@@ -417,6 +417,8 @@ static void add_disk_final(struct gendisk *disk)
- 		 */
- 		dev_set_uevent_suppress(ddev, 0);
- 		disk_uevent(disk, KOBJ_ADD);
-+
-+		blk_nvmem_add(disk->part0);
- 	}
- 
- 	blk_apply_bdi_limits(disk->bdi, &disk->queue->limits);
-@@ -708,6 +710,8 @@ static void __del_gendisk(struct gendisk *disk)
- 
- 	disk_del_events(disk);
- 
-+	blk_nvmem_del(disk->part0);
-+
- 	/*
- 	 * Prevent new openers by unlinked the bdev inode.
- 	 */
-diff --git a/block/partitions/core.c b/block/partitions/core.c
-index eee954df1ac6ef7dd4f02ad5c9d49aed778bf015..c83227710584a6feb25c8abae3b319cfae9cce5b 100644
---- a/block/partitions/core.c
-+++ b/block/partitions/core.c
-@@ -289,6 +289,8 @@ void drop_partition(struct block_device *part)
- 	xa_erase(&part->bd_disk->part_tbl, bdev_partno(part));
- 	kobject_put(part->bd_holder_dir);
- 
-+	blk_nvmem_del(part);
-+
- 	device_del(&part->bd_device);
- 	put_device(&part->bd_device);
- }
-@@ -406,6 +408,9 @@ static struct block_device *add_partition(struct gendisk *disk, int partno,
- 	/* suppress uevent if the disk suppresses it */
- 	if (!dev_get_uevent_suppress(ddev))
- 		kobject_uevent(&pdev->kobj, KOBJ_ADD);
-+
-+	blk_nvmem_add(bdev);
-+
- 	return bdev;
- 
- out_del:
-diff --git a/include/linux/blk_types.h b/include/linux/blk_types.h
-index 644b9528f2749f82df4d014adc0149dc42c986a8..6c442546623e31aae3d4e5c7e64b0b1836ef254b 100644
---- a/include/linux/blk_types.h
-+++ b/include/linux/blk_types.h
-@@ -15,6 +15,7 @@
- struct bio_set;
- struct bio;
- struct bio_integrity_payload;
-+struct nvmem_device;
- struct page;
- struct io_context;
- struct cgroup_subsys_state;
-@@ -74,6 +75,9 @@ struct block_device {
- 	int			bd_writers;
- #ifdef CONFIG_SECURITY
- 	void			*bd_security;
-+#endif
-+#ifdef CONFIG_BLK_NVMEM
-+	struct nvmem_device	*bd_nvmem;
- #endif
- 	/*
- 	 * keep this out-of-line as it's both big and not needed in the fast
+A channel requiring a security level that pairing can't provide, e.g.
+BT_SECURITY_HIGH when the IO capability is NoInputNoOutput, is now
+refused instead of being connected with the security level the link
+ended up with.
+
+v10:
+ - Add a patch stopping the timer of deferred LE Credit Based and
+   Enhanced Credit Based channels once accepted, which disconnected them
+   after being established.
+ - Decide whether each channel of an Enhanced Credit Based request is
+   accepted only once, when building the response, and derive the result
+   from it, instead of counting them first, which could disagree.
+ - Only set the security level requested with BT_SECURITY once it is
+   accepted instead of restoring it if it fails, so a transient value is
+   never seen by the other channels.
+ - Disconnect the link when a security upgrade requested for a fixed
+   channel fails, since it can't be disconnected at L2CAP.
+v9:
+ - Decide per channel whether the response to an Enhanced Credit Based
+   request accepts it, so it always has as many destination CIDs as the
+   request even if a channel changes after the result was decided.
+ - Don't delete a refused Enhanced Credit Based channel before the
+   response of its request when it is closed again, e.g. by its owner or
+   its timer, and refuse an accepted one that is closed before the
+   response instead of disconnecting it.
+ - Only leave alone the Enhanced Credit Based channels accepted and
+   waiting for the response in l2cap_security_cfm(), so outgoing deferred
+   ones in BT_CONNECT are still refused when the link doesn't meet their
+   security level, and don't include those in the request of the others.
+ - Check the security level when authorizing any deferred channel, not
+   only LE and Enhanced Credit Based ones.
+ - Disconnect an established channel whose security upgrade failed
+   instead of leaving it suspended.
+v8:
+ - Add a patch disconnecting the link when the encryption key size is not
+   valid, which was sent separately before.
+ - Only count the channels the response of an Enhanced Credit Based
+   request includes when deciding its result, since idents are not
+   unique among the channels of a connection.
+ - Kill the socket of a channel without an owner from
+   l2cap_sock_teardown_cb() instead of tearing the refused channel down
+   early, which left the channel in the connection without a socket,
+   covering the sockets never accepted as well as the ones released.
+ - Refuse the channels in BT_CONNECT whenever the link doesn't meet their
+   security level, not only on a downgrade, so they are also refused if
+   the connection request was already sent.
+ - Make all the channels wait while the link is waiting for the
+   encryption to be enabled instead of only the pending ones.
+ - Don't disconnect the Enhanced Credit Based channels accepted while the
+   response of their request is pending on a downgrade, since the peer
+   doesn't know about them yet, refuse them in the response instead if
+   the link doesn't meet their security level by then.
+v7:
+ - Add a patch fixing the response to an Enhanced Credit Based request
+   rejecting all of its channels, including the ones accepted, when only
+   some of them are refused.
+ - Add a patch fixing the socket of a refused Enhanced Credit Based
+   channel being leaked when the others of the request are still pending.
+ - Authentication completing before encryption is enabled is not
+   considered encryption being disabled: channels in BT_CONNECT and
+   BT_CONNECT2 wait for it, and fixed channels are not disconnected.
+ - Also refuse outgoing channels in BT_CONNECT on a downgrade when the
+   connection request was already sent.
+ - Restore the security level requirement of a channel if setting it
+   with BT_SECURITY fails.
+v6:
+ - Evaluate the requirement of the channel in l2cap_security_cfm() after
+   taking chan->lock, since it can be changed by setsockopt() meanwhile.
+ - Treat encryption being disabled as a downgrade for fixed channels,
+   since l2cap_check_encryption() doesn't handle them, and don't resume
+   channels the link doesn't meet the security level of.
+ - Also refuse outgoing channels in BT_CONNECT on a downgrade.
+ - Close a deferred channel refused when userspace authorizes it with the
+   channel kept locked, so it can't be authorized by another thread
+   meanwhile.
+v5:
+ - Require the link to be encrypted for channels above
+   BT_SECURITY_LOW, since the security level of the link is updated when
+   authentication completes, before encryption is enabled.
+ - Disconnect the link if a fixed channel is downgraded no matter its
+   state, so one still waiting for security doesn't bypass it.
+ - Keep the security level required by a channel in min_sec_level
+   instead of comparing with sec_level, which follows the one of the
+   link, so channels that only asked for BT_SECURITY_LOW, like SMP, are
+   not considered downgraded when the link is paired again with a lower
+   security level.
+ - Refuse deferred LE Credit Based and Enhanced Credit Based channels
+   when userspace authorizes them if the link doesn't meet their
+   security level, instead of closing them from l2cap_security_cfm(),
+   since rejecting an Enhanced Credit Based channel deletes the others
+   of the same request.
+ - Refuse deferred LE Credit Based channels in l2cap_security_cfm() when
+   the link doesn't meet their security level.
+v4:
+ - Disconnect the link instead of the channel if a fixed channel is
+   downgraded, since it can't be disconnected at L2CAP.
+ - Call chan->ops->close() when a channel was deleted by the downgrade,
+   so its socket is not leaked, and also refuse deferred LE Credit
+   Based channels in BT_CONNECT2.
+ - Only start channels in BT_CONNECT if the link meets their security
+   level.
+v3:
+ - Don't use l2cap_chan_check_security(), which may start
+   authentication or encryption, compare the security levels instead.
+ - Treat encryption completing below the security level of a channel as
+   a downgrade and disconnect it instead of lowering its security
+   level.
+ - Only let accept() return children in BT_CONNECT2, as
+   bt_accept_poll() does.
+v2:
+ - Drop BT_SK_ACCEPTED and the changes to l2cap_sock_defer().
+ - Add the second patch for listeners accepting while the security is
+   still pending.
+
+Luiz Augusto von Dentz (5):
+  Bluetooth: hci_event: Disconnect if the encryption key size is not
+    valid
+  Bluetooth: L2CAP: Fix deferred LE channels being disconnected once
+    accepted
+  Bluetooth: L2CAP: Fix rejecting all Enhanced Credit channels if one is
+    refused
+  Bluetooth: L2CAP: Fix leaking sockets released before their channel is
+    deleted
+  Bluetooth: L2CAP: Don't offer deferred channels before security is met
+
+Mohammed Alquraini (1):
+  Bluetooth: L2CAP: Fix accepting channels with insufficient security
+
+ include/net/bluetooth/l2cap.h |   7 +
+ net/bluetooth/af_bluetooth.c  |   6 +-
+ net/bluetooth/hci_event.c     |   8 ++
+ net/bluetooth/l2cap_core.c    | 262 +++++++++++++++++++++++++++++++---
+ net/bluetooth/l2cap_sock.c    |  66 +++++++--
+ net/bluetooth/rfcomm/core.c   |   1 +
+ 6 files changed, 321 insertions(+), 29 deletions(-)
 
 -- 
-2.34.1
+2.56.0
 
