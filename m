@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796151816;
-	b=CwffA/Sn2JE6s+HkZFN0r1ZP1lCC5TY+AIyv1B8/3TtaACAde8sQKe1KD5pVNOaVp7tJ
-	 emxt5Kl2wTBe/XkBJurfdONHTy68pgdWKGeZKqvVzZK1pMLSLtWMxATolQ8X8nTMdJ5JV
-	 94tsbvZe9ImXrXBAV5nKSWssbSxd1d2vomlzkCXDqD7oEhFlFTyYXDN7yrKgwWPfOO5W1
-	 FBVLnCNFQddLS+JT6FO+m/VMefZQNBysaRmamutXrcZTq5peCqHZKrxLNhm55FbSkq19t
-	 O71dbv72GZ/i6hMvd5RYKRQlEQH2GE3T0KOC6BitonRXo9ANCdEczg1rkl7z7TFndOQ==
+	t=1796151817;
+	b=xo9EChXZYQqSpfz1bbSsr3n5U0UxuVGdPsKnjaqlKW2DtbgY9l8iGxvzJ2YM2czzA5jM
+	 JJ68a/oKB0y7xj/zhsqVxYfnV3Bu9nZRz84Ogq/lrUYMawMCJRGQSbTxiUBt0+0okMyz3
+	 ecbu4Z1rtmjlMLjSkGEKF5ql6MMN4zX3UaelHw43q2Ew7IUa4YwlfZKsBZdE2UipVR7Dd
+	 UZ6y4Lfs6rWfugDUxGO8ULxE23m5EiCHhwcy1kJNwixHwOok4QyXIyh5GMWdVbFBWmKqw
+	 E467d3fQl2AHp2gWN/BFB9EdX5y6jJHO3sQn2tAW9zoCSQPne4VFDSe0aHf9F+CtadA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796151816;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796151817;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ggwX2Okb7YBMsvFZXPNBB1clkekiTWEobTAVRD1EX14=;
-	b=SFGyPWoEpvruhFTw0TTGq0hi37OTK3+ps0GnCKEYycuGY8FHxr4IznQF6UPxxDlUatYU
-	 EoP/c1k6kb2RCsnU3ljqH/b31haaLms3dNK9dvfNNjdyoZZkOfyo5KmP3nNjU6qgxS/+r
-	 DBUCHmYhF+Fbg/fEgm2VSp1zchQYaItJ0FyBiID5pDzK0nvqxtcI26/LIeUiEiiujE/5i
-	 xQlPRpRsgUO3F/wPnhab5caQKum70DV1hiCXgPMgc/M2Rb0nzakgNZ9QWEgKMoUybJfM7
-	 +p6wJu+WzrdYMpN7iXSJVZdPKzDSzDp/0IcE0OSXJmJNIibLsMpt9Kz64npE0y7dCbQ==
+	bh=klJx3e0U3CvTinI3+BYkxo5xhTwrNjY6z/6+bO5ts2o=;
+	b=jxc3Xmt42n7utlpKyJ5OO8JT1sDm6Uy57kgHXEvCIWm9xzUHNGjH0ZJIcRCSZBiFtdV0
+	 3BFyeyMgal+poQWuyVvNxX5JYQX6yX65XwTm0Xwbo7ckar90uvxgNdNDrAXNOyfpj0HSB
+	 j01SbHhqmU/O+VqjINTXfGsEQ39WAVMSh9o0q2f2smTEtn8CVyswL3RG3nI/fHuKz3dtL
+	 Psc0dJTam6gynkP/mUJTuxgiJh+xYpmqPmr3QKrOoazQxyi0IRAaLsWJ2O2+Cbg/KxogC
+	 I7hJLLbAjH0LLZBR0L0jEkcElK0Dg86mTzBSyzijJ8gYQQ3cLjOFPi7OjqVWCIDfQ8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EO4sWngc;
-	arc=none smtp.remote-ip=209.85.222.51
-Received: from mail-ua1-f51.google.com (mail-ua1-f51.google.com [209.85.222.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JxMdxLmt;
+	arc=none smtp.remote-ip=209.85.222.44
+Received: from mail-ua1-f44.google.com (mail-ua1-f44.google.com [209.85.222.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5284A606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB0B6606A32A
 	for <linux-bluetooth@vger.kernel.org>; Tue,  1 Dec 2026 19:03:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5284A606A322
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB0B6606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EO4sWngc
-Received: by mail-ua1-f51.google.com with SMTP id a1e0cc1a2514c-9912c47367cso7840661241.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JxMdxLmt
+Received: by mail-ua1-f44.google.com with SMTP id a1e0cc1a2514c-99edbaa94b1so1282735241.2
         for <linux-bluetooth@vger.kernel.org>; Tue, 01 Dec 2026 11:03:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796151815; x=1796756615; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796151816; x=1796756616; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=ggwX2Okb7YBMsvFZXPNBB1clkekiTWEobTAVRD1EX14=;
-        b=EO4sWngcRozrHO7z8TffgKKC3lI9fPCeoQuDYNqA9adGE7dAj4LyJXz5Dt8GueK/FT
-         LEtH0fvjMRfkwVvqaFbnFMbzarDqNXlJW2CPDI6kK4W7JzmRzeZYE/lVTx+gmfO0MJab
-         5DyXDY0gbkTJMb4ih+CI+dFRs03Q/BXEBqSBzT4uR/UEpfRjvNWMuPON3KxWJQJ9+cRv
-         Ifl8GwEtle+dyaah6x6ODK0/BLwKHW44VCZQLdrkCUTytEatZ1LhTYavW4X2DacDt2ba
-         2fkZ56/u3aRi4D4H38WSrWjODkbaXuCL48MWa4krP9P/DTTM3u+4XXMl7yZTaQ+9N9EN
-         cCeA==
+        bh=klJx3e0U3CvTinI3+BYkxo5xhTwrNjY6z/6+bO5ts2o=;
+        b=JxMdxLmtjflz/jk8EZhqbUUq21IF7rJa+OjSszPnda+R23TlHy7hpoiZhtneGxZRm/
+         G2FKvzQLCfw61sQ7Mjrzcq70vjxJ6Tx96O0ngf98TSopnKa5UYcq/MFDuYkb6hn07eSM
+         REEsgaZW7dv6Dmt1+KIqE7Uh7HKC9zloDiru9iya5fjuntU8khIX+0bdTda99GLuboIE
+         SN9JJ0IluW/nvB/BaOenN/dL/ZvahZy0C0BGFC3fGLv8kUoXUZUDVyD8QbNjQwVoNRWP
+         PugaduO17YgO2LHkCsE4IoMUqwiKrvfkUnZ8RZiKipfy681rHuu5aMdtUuFaz5Zc2PXC
+         pxEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796151815; x=1796756615;
+        d=1e100.net; s=20260707; t=1796151816; x=1796756616;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=ggwX2Okb7YBMsvFZXPNBB1clkekiTWEobTAVRD1EX14=;
-        b=WNyCSS+QxuvP9GawxsZVc3giTrMdWiOWk3SEuPtFNAKtQfu5Bj1r3TJCxDyLD7KhgN
-         jbx6rtZpndtwHRBWj4xC5Jo9UUJAJ8ykSOSxvqaWv67ijepHkCtgQiEpDmReaY/9DsUK
-         o0OaNv3IM+DNWicVsMHsipJPpDJ9WC0UY1TPkKK3l5IlNIBOtlhehDtMKAHSM2EU0BUN
-         vLntyWEhB5oOZoTkL05QmLV+wmOvRmAVoks0t7EjWNikEa5vnTlwFqEoyWla1sH+yMxx
-         k2H2DhtZoys30jv+sgTbsgRI8KjRZUH0c2aZLV85y8EXwUqfTo4PSMSMBBkVxlgiB0Z5
-         G6og==
-X-Gm-Message-State: APuU4Z/zR2rB//M2+RbFYKLsfR3a0QzLGK0Ho0iUXVQg1IB+3BK5gUtS
-	UBoyWjraA2H0g2ClfDI8QcybjEoQjXmrhJr5UgX5XuFwcNIxgUM2+PvjdLjwJhohjjg=
-X-Gm-Gg: AZFdTZdhTx8Q10tBqV9EM2lHE2l0V2S4KqNtZU+Wpe9bpyN7Ayol1Eu2CqAEQ1oDTnH
-	sZBsrxhl9vxLvxWGsiBT2iktzMGPK6lsRXlZFeN0dgzIIC/+kZI6pVNWT2fCfR9OS5wclrxquNR
-	UgnuWSNnLTGDBzHu6UZvAu7fcbCvWwGN7ICVbdtSN40UxTUAakV6cw/8mvrfGGqt/6/P1OfCPBR
-	fSTHuEfiMIYTAmg4yjMnu9IWZHVCuhj39muUOy0X2jPHnYPtr5pfIgKVz8WG2cD0SQEIXaUkGJc
-	lT2PKzSJZhvSpRMlsE4MnISapUidBKo06moJQbbkc5UIQivvlKSO1zgtZOisWOcZOiKBOD4OkKv
-	0f2aRr3W7eBzFXOUJb5P3M0oyXKZZy5Wi0BmpGEBJnKJEgLjQrq/h25j3EA/yPKfMkfEmV8mZtJ
-	svJc1An2cCHgY7+QEexpSNKCBrh06qRBpf78HYZTqkkBF8fFwkQ0YYybdqBDAunNKRrjvLgblia
-	6dVDI5kjwzrd59Y612lt7nZeDm5W6r5fEp/Juuf/BOf8uWt9ZJXLP4MXK4x2SbnSE1BqWBFFMAW
-	jhhErJ06Gc6Iy0hkQIp4fIPXou9NV6x4kO0hjG8fEuzSHHEJHdJzTkDeTO9swlpIJ3MugSbkZor
-	sOzNL0U+y35bTjkQpLS8SIq06XqV/yX1fStMvUVAnP9QLwWF0KtSOEHM=
-X-Received: by 2002:a05:6122:3a0b:b0:5ea:cf9d:a5fe with SMTP id 71dfb90a1353d-5ee827438acmr16969308e0c.14.1796151815017;
+        bh=klJx3e0U3CvTinI3+BYkxo5xhTwrNjY6z/6+bO5ts2o=;
+        b=X6zTYvn1gRRjwAXojqhWCU0pew4k4Bef083pWK59sbYdWLv+ib1yYNQd+qBDsT6xJD
+         mu/XruC11jSwM/Ejjxvx0up6DASL3ByUVtmwqxtokfw52LtjJcF3qlBtANktaF0se84R
+         yyEUxuNeul3g6LCezOwx9yK8vRHvKHthGC9uWueH55UOdhvzfJ1GSIoCkYTDpA32TMQ4
+         hg2b4oM3utKsxjTUznq+kkSPVcp70jM73QKSCvtP+xB/hoRdqrRyK6+UnBv0ga7sNXip
+         ABiPKaW24A0qrmsI/W6c1wgKFmYNWzF1iRsQCMP7Si9lKYsEGg+QWWTQQrNN2jnkcvzl
+         IRjw==
+X-Gm-Message-State: APuU4Z8Vgb9Cg6Xl3BvwzQ/yG2gnFIXTsNK7qO8wgHFj+CTPKfxOJLnh
+	AHYlck52tvzeXIKVXWO5G0KRjiraSwOPgZusAXYi8bGp0+CjQEMaB50YftZdqy5JniQ=
+X-Gm-Gg: AZFdTZegevccTjCZgvDq6qUDNBeY5OCB2/5jPJoE7YBCPpHtKiWDC4BrAWHTZm2Qco4
+	6bPWPoEugKnMpquBJ7SXTUDJHrsU+/laNbrEKcAAJP4b+xhRiAVHGtwq2daJHuw2sdQKdh+2BmR
+	pTpFC7Jj781KXF+VaVo+ZQXe5wI69xUN0N5aiJoBPVkyfGq7v0Bpa33msh65AX3o9OUadAH608d
+	oG3cfUslVdMOOd9UCeXtHXaqCr9abQDqtr7sBcVoEEg0mHK44GfC8vEWOfzrj1xOaMBHpfGaDtH
+	rQWKPwkKm4JPQ8TGt0qWHL7ZxqklZZNALaV+MY0gmue7EZ5VtruiBqa4M/Ca8S44f7yvOY3V3IR
+	tINf5uECEHIiDaUmH03ViGWhBkZhjzmCLU0SQZ1nqjq8EmaX8RUp8m3yTOwX2uCBZ78XFFwUTiN
+	7bhd+kBRWgBo7fJ5q/MtWNB25zGWroU4dCNAgj8QBNGXYcyV1Hrc+KGjOOTDv58RRHBulyLusza
+	Nd3dGegPwd4iHeXwjTGKtGDHZUrsL71HCRd9Wb3Exw/cF7H+4HOG68OOD/WcFAg1nwsmutcq+Jj
+	X5zDl1uDV0gyyNkOAz/HAtuMxBcltOjTxqVOTIXjV0WyutIPfwzbb9a29fYiGZotH4Y+YIFU18p
+	R41UXkXjrGV6JELNmvLhGXFzpJy4YS5ApazZCnWG1YiOG6dB/rBa2pG8=
+X-Received: by 2002:a05:6122:1b0a:b0:5ee:5b43:215c with SMTP id 71dfb90a1353d-5ee8af731a5mr25344888e0c.20.1796151815820;
         Tue, 01 Dec 2026 11:03:35 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99e6dfc0b22sm38919229241.6.2026.12.01.11.03.34
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99e6dfc0b22sm38919229241.6.2026.12.01.11.03.35
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 11:03:34 -0800 (PST)
+        Tue, 01 Dec 2026 11:03:35 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH v12 3/6] Bluetooth: L2CAP: Fix rejecting all Enhanced Credit channels if one is refused
-Date: Tue,  1 Dec 2026 14:03:22 -0500
-Message-ID: <20261201190325.110874-4-luiz.dentz@gmail.com>
+Subject: [PATCH v12 4/6] Bluetooth: L2CAP: Fix leaking sockets released before their channel is deleted
+Date: Tue,  1 Dec 2026 14:03:23 -0500
+Message-ID: <20261201190325.110874-5-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201190325.110874-1-luiz.dentz@gmail.com>
 References: <20261201190325.110874-1-luiz.dentz@gmail.com>
@@ -100,198 +100,90 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-l2cap_ecred_rsp_defer() responds to a request that has some of its
-channels refused with a rejection for all of them, deleting the channels
-that userspace has already accepted as well, e.g. when the listener
-limits the number of channels, like bluetoothd does for EATT.
+When a socket without an owner is closed while its channel is still
+around, l2cap_sock_kill() doesn't kill it since it is not flagged
+SOCK_ZAPPED yet, which only chan->ops->teardown() does. This happens
+with deferred Enhanced Credit Based channels refused while other
+channels of the same request are still waiting to be authorized, either
+by userspace releasing the socket or, for the ones never accepted, by
+the listener being closed.
 
-A L2CAP_CREDIT_BASED_CONNECTION_RSP can accept only some of the
-channels of the request: the destination CID of the ones refused is set
-to 0x0000 and the result tells that only some of the connections were
-refused.
+The channels that are deleted by something else afterwards, like
+l2cap_ecred_rsp_defer() does once it sends the response that includes
+them, don't call chan->ops->close() either, so nobody kills the
+orphaned socket anymore and it is leaked along with the references it
+holds.
 
-Fix this by responding with L2CAP_CR_LE_NO_MEM if only some of the
-channels were refused, with the destination CID of the ones accepted and
-none for the refused ones, and by deleting only the refused ones. If all
-of them are refused the response is unchanged. Whether a channel is
-accepted is decided only once, per channel, when building the response
-and the result follows from it, so the response always matches the
-request.
-
-A channel of the request can't be deleted before the response is sent
-since it has to be included in it, nor be disconnected since the peer
-doesn't know about it yet, so closing a channel that is waiting for the
-response refuses it if it was accepted, and leaves it to be deleted by
-the response if it was already refused, e.g. when it is closed again by
-its owner or its timer.
+Fix this by calling l2cap_sock_kill() from l2cap_sock_teardown_cb()
+once the socket is flagged SOCK_ZAPPED, which only kills it if it has
+no owner. The ones closing the channel afterwards do nothing since the
+socket is no longer linked to it. Like the rest of
+l2cap_sock_teardown_cb(), the socket is locked with the nesting level
+of the channel, since it may be called with a sibling channel locked,
+e.g. by the response of an Enhanced Credit Based request.
 
 Fixes: 9aa9d9473f15 ("Bluetooth: L2CAP: Fix responding with wrong PDU type")
 Assisted-by: OpenCode:claude-fable-5.2
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 ---
- net/bluetooth/l2cap_core.c | 91 +++++++++++++++++++++++++++++++++-----
- 1 file changed, 80 insertions(+), 11 deletions(-)
+ net/bluetooth/l2cap_sock.c | 23 +++++++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
 
-diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index be07b7b9cfb0..ad5a3cba708c 100644
---- a/net/bluetooth/l2cap_core.c
-+++ b/net/bluetooth/l2cap_core.c
-@@ -864,12 +864,41 @@ static void l2cap_chan_connect_reject(struct l2cap_chan *chan)
- 	l2cap_send_cmd(conn, chan->ident, L2CAP_CONN_RSP, sizeof(rsp), &rsp);
+diff --git a/net/bluetooth/l2cap_sock.c b/net/bluetooth/l2cap_sock.c
+index 9ead47ca846e..e46487bfabf8 100644
+--- a/net/bluetooth/l2cap_sock.c
++++ b/net/bluetooth/l2cap_sock.c
+@@ -1393,7 +1393,7 @@ static void l2cap_sock_put_chan(struct sock *sk)
+ /* Kill socket (only if zapped and orphan)
+  * Must be called on unlocked socket, with l2cap channel lock.
+  */
+-static void l2cap_sock_kill(struct sock *sk)
++static void __l2cap_sock_kill(struct sock *sk, int subclass)
+ {
+ 	if (!sock_flag(sk, SOCK_ZAPPED) || sk->sk_socket)
+ 		return;
+@@ -1403,7 +1403,7 @@ static void l2cap_sock_kill(struct sock *sk)
+ 	/* Take lock to synchronize against access without owning sk->sk_socket,
+ 	 * eg. in l2cap_sock_cleanup_listen(). proto_ops etc. don't need lock.
+ 	 */
+-	lock_sock(sk);
++	lock_sock_nested(sk, subclass);
+ 	l2cap_sock_put_chan(sk);
+ 	release_sock(sk);
+ 
+@@ -1412,6 +1412,11 @@ static void l2cap_sock_kill(struct sock *sk)
+ 	sock_put(sk);
  }
  
-+/* Check if the channel is part of an Enhanced Credit Based request whose
-+ * response has not been sent yet, which is only sent once all of its channels
-+ * are authorized or refused and has to include all of them.
-+ */
-+static bool l2cap_chan_ecred_rsp_pending(struct l2cap_chan *chan)
++static void l2cap_sock_kill(struct sock *sk)
 +{
-+	return chan->mode == L2CAP_MODE_EXT_FLOWCTL &&
-+	       test_bit(FLAG_DEFER_SETUP, &chan->flags) &&
-+	       !test_bit(FLAG_ECRED_CONN_REQ_SENT, &chan->flags);
++	__l2cap_sock_kill(sk, 0);
 +}
 +
- static void __l2cap_chan_close(struct l2cap_chan *chan, int reason)
+ static int __l2cap_wait_ack(struct sock *sk, struct l2cap_chan *chan)
  {
- 	struct l2cap_conn *conn = chan->conn;
+ 	DECLARE_WAITQUEUE(wait, current);
+@@ -1806,6 +1811,20 @@ static void l2cap_sock_teardown_cb(struct l2cap_chan *chan, int err)
+ 	/* Only zap after cleanup to avoid use after free race */
+ 	sock_set_flag(sk, SOCK_ZAPPED);
  
- 	BT_DBG("chan %p state %s", chan, state_to_string(chan->state));
- 
-+	/* A channel waiting for the response of its request can't be
-+	 * disconnected nor deleted since the peer doesn't know about it yet:
-+	 * refuse it if it was accepted, and leave it to be deleted by the
-+	 * response if it was already refused, e.g. when closed again by its
-+	 * owner or its timer.
++	/* A socket without an owner, either because it was released while the
++	 * channel was still around or because it was never accepted, can't be
++	 * killed before it is zapped, and nobody else will once the channel is
++	 * deleted by something else, e.g. the response of a request that
++	 * included it, so do it now. l2cap_sock_kill() does nothing if the
++	 * socket still has an owner, and the ones that close the channel
++	 * afterwards do nothing either since the socket is no longer linked
++	 * to it.
++	 *
++	 * Like above, the socket is locked with the nesting level of the
++	 * channel since this may be called with a sibling channel locked,
++	 * e.g. by the response of an Enhanced Credit Based request.
 +	 */
-+	if (l2cap_chan_ecred_rsp_pending(chan)) {
-+		switch (chan->state) {
-+		case BT_CONNECTED:
-+			l2cap_chan_ecred_connect_reject(chan);
-+			return;
-+		case BT_DISCONN:
-+			return;
-+		default:
-+			break;
-+		}
-+	}
-+
- 	switch (chan->state) {
- 	case BT_LISTEN:
- 		chan->ops->teardown(chan, 0);
-@@ -4072,6 +4101,23 @@ static void l2cap_ecred_list_defer(struct l2cap_chan *chan, void *data)
- 	}
++	__l2cap_sock_kill(sk, atomic_read(&chan->nesting));
  }
  
-+static void l2cap_ecred_list_pending(struct l2cap_chan *chan, void *data)
-+{
-+	int *pending = data;
-+
-+	/* The idents are not unique among the channels of the connection, so
-+	 * only count the ones l2cap_ecred_rsp_defer() responds to.
-+	 */
-+	if (chan->mode != L2CAP_MODE_EXT_FLOWCTL ||
-+	    test_bit(FLAG_ECRED_CONN_REQ_SENT, &chan->flags) ||
-+	    !test_bit(FLAG_DEFER_SETUP, &chan->flags))
-+		return;
-+
-+	/* Still pending accept */
-+	if (chan->state == BT_CONNECT2)
-+		(*pending)++;
-+}
-+
- struct l2cap_ecred_rsp_data {
- 	struct l2cap_chan *locked_chan;
- 	struct {
-@@ -4079,6 +4125,8 @@ struct l2cap_ecred_rsp_data {
- 		__le16 scid[L2CAP_ECRED_MAX_CID];
- 	} __packed pdu;
- 	int count;
-+	int accepted;
-+	int refused;
- };
- 
- /* Lock @chan if it is not @locked_chan, and has same or lower nesting level.
-@@ -4148,12 +4196,21 @@ static void l2cap_ecred_rsp_defer(struct l2cap_chan *chan, void *data)
- 	chan->ident = 0;
- 
- 	/* Unreachable, check in l2cap_ecred_conn_req. If reached, drop rest */
--	if (WARN_ON_ONCE(rsp->count >= ARRAY_SIZE(rsp->pdu.scid)))
-+	if (WARN_ON_ONCE(rsp->count >= ARRAY_SIZE(rsp->pdu.scid))) {
- 		rsp->pdu.rsp.result = cpu_to_le16(L2CAP_CR_LE_NO_MEM);
-+		rsp->refused++;
-+		l2cap_chan_del(chan, ECONNRESET);
-+		goto done;
-+	}
- 
--	/* Include all channels pending with the same ident */
--	if (!rsp->pdu.rsp.result) {
-+	/* Include all channels pending with the same ident, which is decided
-+	 * per channel while building the response so it always matches the
-+	 * result: the refused ones are responded with no destination CID,
-+	 * which are dropped if all of them were refused.
-+	 */
-+	if (chan->state == BT_CONNECTED) {
- 		rsp_flex->dcid[rsp->count++] = cpu_to_le16(chan->scid);
-+		rsp->accepted++;
- 
- 		/* The response establishes the channel, which was already
- 		 * moved to BT_CONNECTED when userspace authorized it, so
-@@ -4166,8 +4223,12 @@ static void l2cap_ecred_rsp_defer(struct l2cap_chan *chan, void *data)
- 		else
- 			chan->ops->resume(chan);
- 	} else {
--		/* Nothing was sent by the channel, but clear its configuration
--		 * so its queue is purged like for any other.
-+		rsp_flex->dcid[rsp->count++] = 0;
-+		rsp->refused++;
-+
-+		/* The channel may have been accepted before being refused,
-+		 * clear its configuration so its queue is purged like for any
-+		 * other.
- 		 */
- 		chan->conf_state = 0;
- 		l2cap_chan_del(chan, ECONNRESET);
-@@ -4184,8 +4245,8 @@ void __l2cap_ecred_conn_rsp_defer(struct l2cap_chan *chan)
- {
- 	struct l2cap_conn *conn = chan->conn;
- 	struct l2cap_ecred_rsp_data data;
-+	int pending = 0;
- 	u16 id = chan->ident;
--	int result = 0;
- 
- 	if (!id)
- 		return;
-@@ -4204,17 +4265,25 @@ void __l2cap_ecred_conn_rsp_defer(struct l2cap_chan *chan)
- 	data.pdu.rsp.result  = cpu_to_le16(L2CAP_CR_LE_SUCCESS);
- 
- 	/* Verify that all channels are ready */
--	__l2cap_chan_list_id(conn, id, l2cap_ecred_list_defer, &result);
-+	__l2cap_chan_list_id(conn, id, l2cap_ecred_list_pending, &pending);
- 
--	if (result > 0)
-+	if (pending)
- 		return;
- 
--	if (result < 0)
--		data.pdu.rsp.result = cpu_to_le16(L2CAP_CR_LE_AUTHORIZATION);
--
- 	/* Build response */
- 	__l2cap_chan_list_id(conn, id, l2cap_ecred_rsp_defer, &data);
- 
-+	/* Only some of the channels may have been refused, e.g. if the
-+	 * listener limits the number of channels, in which case the others
-+	 * are accepted. If all of them were refused, none is included.
-+	 */
-+	if (!data.accepted) {
-+		data.pdu.rsp.result = cpu_to_le16(L2CAP_CR_LE_AUTHORIZATION);
-+		data.count = 0;
-+	} else if (data.refused) {
-+		data.pdu.rsp.result = cpu_to_le16(L2CAP_CR_LE_NO_MEM);
-+	}
-+
- 	l2cap_send_cmd(conn, id, L2CAP_ECRED_CONN_RSP,
- 		       sizeof(data.pdu.rsp) + (data.count * sizeof(__le16)),
- 		       &data.pdu);
+ static void l2cap_sock_state_change_cb(struct l2cap_chan *chan, int state,
 -- 
 2.56.1
 
