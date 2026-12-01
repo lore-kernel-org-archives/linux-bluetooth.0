@@ -1,49 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796163010;
-	b=xQAVVo75UK1popWXjmKX516m0aMxCDkIIA0BBk+0GGGbVxHIOsdOfxplCP1AP896Kt7U
-	 Eia8xnL62VSAYwKJAe9UNSXXThFY3EW20LRdiRtwcUHZAqwxkRdmFkO1lTMyQq+s1IIkL
-	 YMuazG/doiTc80bum59Mm6XKbRTu4xCxTfCRpFCR7/7SifvXb7BEa8/2zr8HzauhAL6Os
-	 x3hzitYdPTGD4DiIJmof4iM5InOYPKKeJBKhiy6yLajCmTdBXwaFNavGTV50yWIxm7l5o
-	 4iHW3LO7x3KbMa6l8A5f9YBTH7AbzVGg0zV3XT5HRKDhXuRVjEQoJgTMunNgWI86cWQ==
+	t=1796167138;
+	b=Js04Yse1D6KtBsR42rAGr/O6rZm2KttKtN5hy2MtWJTYZ53OZxxzcq7pXZzfd42OdC21
+	 MmQy8P3inkv7lmMIV6cKzVJob4BYZqleBZ+90U2zugm/jQbrCRiWskR11bRHsVZZ77se8
+	 gYFYWiKgbFnZlCoh+cZydVI8xrjDS/1c0TEQkiuz1gHcb3azTJ6Q/Of6UoMBIB21XH/4P
+	 RmwzfTJFgxmX2PgSaQNvqzwxpvz0SG/9aUcW2hC4rLm5szIYwKQ4Wo37M06oOK+DkwHue
+	 zmmG+TtdQQzLjx4xUiX901yb2goHX+uBmNAOc1YKWJ79ltFVsXJkxerBWlaB0mnUqng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796163010;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=NzuU0IH8MOIiB+ii1JcfdmoMdr0+lE+WxqD3zfdpaJg=;
-	b=LJ8ljwDEqDyTYInH2ptQfEEJwSKQ87dpDcrnmZMAWusWT1bmqiEDb4Epu2y4L9xq+QgQ
-	 Dhy1JA8AnrNpT1awQCX/L2feexW4MK4owOuHpuvnuRh3auu2NVrS7aEkC+Wes1mn7XM5v
-	 EWYuCnXHOf9XbPxeXX6Uck4WSoPU3SIyHiMkC1yMsOFIRo8O+lz6zXYVYnCNhMhOnAZ3o
-	 1N3FoV0ZYXh1hojU/AM56gaLsP0q38Q5oNwf/T937SfpH5gwSFeCcxt8PxFbtMd1izi/R
-	 ex5tmWvSHeXwGbx5IKHswFYinCKSnbnFuYk0bWiMwFw2DRpWbNsTqKwy9Zw/Lf0CBXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796167138;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=oeKbYB2akmJ5xekg0pFLRCE7sJu47aDuzYQzpu95j3A=;
+	b=Yp8fFN/UUd/rzIPiIlHfb57MVHbQeMlKnWDR8ummeDF3t+h1zMcB8FTImi2ptOPhXlYe
+	 f2zjA3rlkxw1vvi2/K1rOFamKTEhOGs9u8GmLl8yHemlEj766MvucTO6z7JDn3+5lyy/+
+	 /RvAovPm9ojEuycNCnfeuNzwo6ApCEyqH0ejap0KDWZd6WdZZCOAu7YpTMldqZDjArPGP
+	 fOKj7A3tW2xEJk8ttiebktDXKaWfFEi2+qWch40tTvznORd2/4JYocLB50NRIN+4BEB+I
+	 3BIZGrOgmK+LtyJSoSv0K3uj4n04hxkkrQVXjSk9hRZoTiFPOjlqJ+8WFUZ5EvqRfyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MWabX77N;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--durandal.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Z1FgXb/N";
+	arc=none smtp.remote-ip=209.85.219.71
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4248B606A31A;
-	Tue,  1 Dec 2026 22:10:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71FDC606A31A
+	for <linux-bluetooth@vger.kernel.org>; Tue,  1 Dec 2026 23:18:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71FDC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--durandal.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MWabX77N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6D0C1F000C1;
-	Tue,  1 Dec 2026 22:10:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796163009;
-	bh=NzuU0IH8MOIiB+ii1JcfdmoMdr0+lE+WxqD3zfdpaJg=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=MWabX77NtvDoQQb1cWb4h5UXpkP0TymqxpwAZCyqq0Iq5fI7eBGrVsqyu8ptjpKod
-	 K6Rpqu1TnzVHO/0HPkqjHguz89/12/F9iUAY2m+pUiOp85SrcZhK6eNtsSgfHi+tGy
-	 kdc2jaZBlYYnfYqioZcn+vgNV3/H/zxAY1RQecs3pwfj0H3UuQWB1r0zgolvDJ9irl
-	 SAVFUCMCHi+j1P66t7dwBdLyAc9Wb714jS28F+fMe18tLPAXyUsns4rOrovsDrxdmT
-	 kTH8/KzwcFauhC+GcKwzAoG1xliJFWVBv4mRnDMC+YpUJaZzH/APqaDnlhQVMij58Y
-	 X2wHW1tMOdPmg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE7DB380821E;
-	Tue,  1 Dec 2026 22:10:09 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z1FgXb/N
+Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-9213659143bso165466756d6.0
+        for <linux-bluetooth@vger.kernel.org>; Tue, 01 Dec 2026 15:18:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796167137; x=1796771937; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oeKbYB2akmJ5xekg0pFLRCE7sJu47aDuzYQzpu95j3A=;
+        b=Z1FgXb/NIsKW5sFzwv64x1N5ZIHBMasotD0ME3bNIW4ey4k5a7igu7F6GUn6vcdPmX
+         WVVbpI5e4srsw0Q/UqyzVWxxB8mF9hsNCrKB//qWyeJISWBD1/5vHQVvllqxCiRJfylq
+         va4+vW+UGO20zMgGL7v0suj6uDrii/x+qz2TCXq0wri0FpE6r0mpxV1f4FOzN83gqupY
+         79aegypLEYCBuHi+hS+CETvU5+UMvdMS4W/XW5f3WPYgU7RtyMYI7kpZLP/qLr4uMcqD
+         lQZuNuVmGakwjRaz8p0Kbb42+K4AG2cDKHDiZTBewyd/3CK/Gkr3QsITmsEjuHwhZGyE
+         DeAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796167137; x=1796771937;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oeKbYB2akmJ5xekg0pFLRCE7sJu47aDuzYQzpu95j3A=;
+        b=G0MtUMhvsuSopVevIs0+LkLsKssVFSzZTkWcp8Ph6IiGyNAUGaNM2/gSPDYBslb9K5
+         xvHUj/2F7uoDGe7IKaKYLxfaPasTyD0RlBB4IdwmQh2YSrg/nSR7HFFkuVMfDMaE0B0y
+         8gxgAq8DhuienoFrWBr7inNO5RZVa9gJqhnKMwyVqrBUYfsf+PsmSYp8bG/UYRnKuqCT
+         bi/QZvTLPj6MrJajn1cu4q9gEcLc27gLJ+a13h9TlmdqMK3TTyP9IOdJ8ad3MR3B7Z73
+         KVn7Lt6Kf9xndqi1l4/AsJXq8yUEBw7srN3HagRFWHITKzIazEgaKeCyMiGU6IjDCSah
+         DNSA==
+X-Gm-Message-State: APuU4Z/dEqkkSpwvsYxAnW2BlbIDaIhICk+j5cWX5QOoT5dcSJ5HuQQb
+	CckD2gdsnZTQYoqxwP8jA/IBaYa8sBL2iW4+dzel0d7pnAPUgMrwAAO61qXIEEY4avwDDpDDNpu
+	mJ2340aJWqDppm3wn+2okEWy1USyBsMlpFD7tXv+79G8oQwaAeiORsfRJfsQw+otHF8wteB32wc
+	hWaaETUgRkg47GLulGy7uZ8Z5F9thZWMpYc9/IsuoAAHlmxeZQgH74Xo/n3NU=
+X-Received: from qvcu14.prod.google.com ([2002:a05:6214:1c0e:b0:921:532:e1c9])
+ (user=durandal job=prod-delivery.src-stubby-dispatcher) by
+ 2002:ad4:5c4c:0:b0:921:c462:c399 with SMTP id 6a1803df08f44-921c462c535mr37017196d6.14.1796167136919;
+ Tue, 01 Dec 2026 15:18:56 -0800 (PST)
+Date: Tue,  1 Dec 2026 18:18:50 -0500
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -52,42 +75,41 @@ List-Subscribe: <mailto:linux-bluetooth+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [GIT PULL] bluetooth 2026-11-30
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179616300850.1032040.11187506973336952408.git-patchwork-notify@kernel.org>
-Date: Tue, 01 Dec 2026 22:10:08 +0000
-References: <20261130173722.334272-1-luiz.dentz@gmail.com>
-In-Reply-To: <20261130173722.334272-1-luiz.dentz@gmail.com>
-To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: davem@davemloft.net, kuba@kernel.org, linux-bluetooth@vger.kernel.org,
- netdev@vger.kernel.org
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261201231851.2801255-1-durandal@google.com>
+Subject: [PATCH sbc] sbc: Fix SBC_ALIGNED attribute order in sbv_priv
+From: James Getzendanner <durandal@google.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: James Getzendanner <durandal@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Hello:
+Found by clang with -Wignored-attributes
 
-This pull request was applied to netdev/net.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+https://godbolt.org/z/7rGM6dKbY
 
-On Mon, 30 Nov 2026 12:37:22 -0500 you wrote:
-> The following changes since commit 4fe38719e6738feaa90486e36b0790dd5d960a96:
-> 
->   Bluetooth: btintel_pcie: Fold MAC_INIT into btintel_pcie_get_mac_access() (2026-11-20 10:57:23 -0500)
-> 
-> are available in the Git repository at:
-> 
->   git://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth.git tags/for-net-2026-11-30
-> 
-> [...]
+Signed-off-by: James Getzendanner <durandal@google.com>
+---
+ sbc/sbc.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Here is the summary with links:
-  - [GIT,PULL] bluetooth 2026-11-30
-    https://git.kernel.org/netdev/net/c/0a0ed7e313b8
-
-You are awesome, thank you!
+diff --git a/sbc/sbc.c b/sbc/sbc.c
+index 2fab366..c8aaff5 100644
+--- a/sbc/sbc.c
++++ b/sbc/sbc.c
+@@ -981,9 +981,9 @@ static void sbc_encoder_init(bool msbc, struct sbc_encoder_state *state,
+ struct sbc_priv {
+ 	bool init;
+ 	bool msbc;
+-	struct SBC_ALIGNED sbc_frame frame;
+-	struct SBC_ALIGNED sbc_decoder_state dec_state;
+-	struct SBC_ALIGNED sbc_encoder_state enc_state;
++	SBC_ALIGNED struct sbc_frame frame;
++	SBC_ALIGNED struct sbc_decoder_state dec_state;
++	SBC_ALIGNED struct sbc_encoder_state enc_state;
+ 	int (*unpack_frame)(const uint8_t *data, struct sbc_frame *frame,
+ 			size_t len);
+ 	ssize_t (*pack_frame)(uint8_t *data, struct sbc_frame *frame,
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.56.1.911.g883d8bcb20-goog
 
