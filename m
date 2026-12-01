@@ -1,86 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796154803;
-	b=sjO9o6z4C+TfV0wTr3aIKdaT23iR9AXipUBEmkJmwlRqbAb3TC/jGLYXBjVmjLALNQD8
-	 X4o65XoMGgGDeRthOadYYNSoZLpBgKPbF3pkXk2/iU9wAmkTnTpsdAOfsvN3BIHt1o8Ru
-	 NJbL6/LmLKQyU2CdrGoXMQlqVk7x7rDoCOw0zIQhtug7wBwGdOXbnuZ0QPhBxKO67nvdp
-	 3Dr4yQ6XauHz9wHCC8agmj/g/U3BvqS4bRGhaxCB10BdGOO2ukT3JzT3UlsQW5KMQNVYJ
-	 pFzp6l2VbsohGlKBMq7ZX3cL8gLZkDsYKT9EYtnnyNU78hx/yDZlVhnikNQpR+Ft/Rw==
+	b=3nDrBeQg4i31gLo25pOZ1AXQe5sHxtTB6dACthX07NNrfijV7qu4+t8BFIpqRaUMRHL5
+	 bp5ocZnL3uVRVernuHieIPWG4eDZ7zl9AxHSyrHVt50F700pAESBrYpZn23CzwnLrUedo
+	 CXBO3TvK5dZTaaOzDwTLKSgI8c7orBxlfobYhXKvaLgM5lKxkLPbaVofOxcJv5fKt/BcS
+	 8eWaAx/T39emcoiT3zJ5TqzSsNY5WQD6mRZ0N69w5Zw3/obl7xMyYmY+nJ1AFcXhcpyu5
+	 M/8k2Z9WJY1mUOrwcrHqTY4yWrLp8h2d1s2nNijXXCQnpM1mIL2IojcaETYpJ+HZ2jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796154803;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=0mAJQG8ulHT90AuRb4hTHoYK+0v5iUp9TI0hCYb+ozQ=;
-	b=RRWj+kof20ELDMHOB5Ag80JusCF13q5Nt1D+3Yqq2oi+GfJbkjZwOJapWkbDlBLZtS2Q
-	 BVnstPsgbGNvMNbhU1s7aAkqETy6RDz5KGNqDEwIfTzOjsDPWHX/L4JnrXhrDSoaM5UQX
-	 SekNcDHuqXSjA8GwWKyrZ3xGbmrLlQ8h06c8OkxUluDZW7SPqU+NXqPK367qAPGfljE4w
-	 UvDvHIll1tX7MwSR+jjbjDHf3HAfF3lCMYKpmRIY1WoTHiK/gn0zjseZvkYEUKOxELZhU
-	 nTl5fJdSw5QLKZjYCjoR8djukFHl1AOdGbBdSnwBdiAORfVGlGq3C9EPsgF/zPJd1ew==
+	bh=SMqfaErYDiZvPx537cYfFP3ZLPiyMVz3FQhi8wo2i7g=;
+	b=h7K04bagjS/GcjMdwkZ+D2qnHc9VwWC8KvlyaITntUne/e66CvRSjt9Yk4787NSkNmDe
+	 epQN5cp6RO8dGpnA1voQOOGJmod5Fv2cwWfqOVnEAjGJelItwWu32eBkCTXTmswqS8Zk3
+	 fOxnEQt4C5kCu9ZkgqsAMr3a74FNBHDqHcYJmlhwhhyPFWkiEdQdmvPmv/Xo98ocm0pbB
+	 6CbQmidZ/azxtjm3bSp4012aElZJEZ0VaKwhRigRKiIcjRi00P2lqjEClTyeoJeZx9PNy
+	 5nLPjJavxLftFp8d+Yzpg2Igg8mG4lMSNGW30jzi216Byk+vlwgxQK33/cJPIDA+MFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=streamunlimited.com;
 	spf=pass smtp.mailfrom=streamunlimited.com;
-	dkim=pass header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=09oj0p8c;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=I7SRaSMf;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B733D606A325
-	for <linux-bluetooth@vger.kernel.org>; Tue,  1 Dec 2026 19:53:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B733D606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61AC1606A322
+	for <linux-bluetooth@vger.kernel.org>; Tue,  1 Dec 2026 19:53:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61AC1606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=streamunlimited.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=streamunlimited.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=09oj0p8c
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so155129195e9.1
-        for <linux-bluetooth@vger.kernel.org>; Tue, 01 Dec 2026 11:53:22 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=I7SRaSMf
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso5634059f8f.1
+        for <linux-bluetooth@vger.kernel.org>; Tue, 01 Dec 2026 11:53:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=streamunlimited.com; s=google; t=1796154801; x=1796759601; darn=vger.kernel.org;
+        d=streamunlimited.com; s=google; t=1796154802; x=1796759602; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0mAJQG8ulHT90AuRb4hTHoYK+0v5iUp9TI0hCYb+ozQ=;
-        b=09oj0p8caj1xKFesJ+HPYol8ohEQ0PjJROX55+Qm53wnzLHLxHdo39g8PhejAB2dhj
-         uY0Ib6jSY+o4q2F21jKozCEkH/0L/tPOWv5+h8Lsir66GFFG9zzDWRFA+A716I4iwdO2
-         hczfwwba/6HEnhLa8xIvbF8wgEZjhzHbL5gbE=
+        bh=SMqfaErYDiZvPx537cYfFP3ZLPiyMVz3FQhi8wo2i7g=;
+        b=I7SRaSMf80UBngNETW3kmdJlKPv+dTQjjQy2ZuxaXgeFS/jbfAhr/1AAf0EJeZBEt/
+         NbUYP6fhAXz4SqJIJca1qjnD72TM/gOB01XFL+MPD2zZonrTUAfsns3EdGxpfMlv2s+y
+         Pd8oZ3P+/Roq7qVdMlGSnaPxIPgrbj/8zS8Zs=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796154801; x=1796759601;
+        d=1e100.net; s=20260707; t=1796154802; x=1796759602;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0mAJQG8ulHT90AuRb4hTHoYK+0v5iUp9TI0hCYb+ozQ=;
-        b=skhrBhnWwKGIwlaA/d5VCwkUM5dY1+dKD9OZcFcaj/l5QXINJF4x2nwbtthU3TLqGb
-         nQ9cfZBZDY5uHKtAhKQqsdZc8+mQH6jnB6cSlt96WutlxEvi19JT0fJKFpeEYGTJYPFm
-         dDCr/eHrFrdIXJlPJwR6bIxEbCwUfH8BZ1mEm9pvzHvxR8UtpkBVJjjrNSaSAIdXll5O
-         KcrW7IBRS4ewsiBjFEz9s29r6DBLBTRp5KSZc6Pud10rPmY91w/2NVNw+B88hxYyu8gn
-         Vv7hwkQ+hfRSMQWRO3DlG96J+7jufPLrPvGpzViIC2rmQnIu8GsvxHZ/wjweDMvyoMUC
-         rHHw==
-X-Gm-Message-State: APuU4Z/zItv/Az2oDPkhRh+o3jeE+f8JYp94y3qIoeL0CzsbQkc6CIEL
-	MJXdNHwDADnJNC+EQVZI2uk4ToU+dDKlZt3Gu4k77QfuWT9HS40WZGUw8+HsYRAjjsB9CjUBGSi
-	MF/Cj
-X-Gm-Gg: AZFdTZeJ0Q/Km4Kwf+dist3oS0cnqkkma0Qmmfq6kc8vYyYie4EY8N7x/3iClCuCppk
-	YK3TvdnVJ4xb6v2Mr52isg2Sci5kGTK/GCuIpc1ddDCm+fQaAe834QYP5jTOQaiD//zHuGPts/V
-	2O3Y2IMZ7yUw5YUBifCO+sm7PO4HszaMDw1ag5uU36k9d2dI96ajPBNfx0U3Kc9C4eEOCthY1rO
-	9803sIVl7CWuDXj00XxxqOBGyRa+yRuMkuE3RdTsu974/8SuWmR6NPf8nDU0MGIBUE8pL9QZFNz
-	TjCwLnIRyBFNX4X2KfnguMI0VNm9Rg98ZcDdCM3zhgxEattXX5zr8M6VOF5rIkfkMUp2waaVPnt
-	Tfespql2rLHToxW8Idy2XqSQUqMcntt7/sKS2Lsx04UMwuPKdhDwiGrqj2Mja2r7XB3R3erKAOD
-	E1raCp0oSjdw77fZ+HvdV1xH3gDc5kEUKOGGUSb1xELI8KM1IjcpFbLq4g6cnOJjxL/glEuEw/9
-	TlLFl14kBcyenWI63ZFxqmX99hkteX6fSjWqbn0nLw+PqHDbHLdNabEOJ66g46f9qlPg4oEurIU
-	GRxW8t2FAFhpTQmKsuqwH9qo8b/JfEw71NZZndMsih6jUNYHlnlSwWjxjNWNoAk2GA==
-X-Received: by 2002:a05:600c:3223:b0:4bb:60b3:7ea9 with SMTP id 5b1f17b1804b1-4bb8609c755mr548154765e9.0.1796154801246;
+        bh=SMqfaErYDiZvPx537cYfFP3ZLPiyMVz3FQhi8wo2i7g=;
+        b=2UlOu7cIUbJ/huVNtUUMRmwgiSEa05lcGjDh+Ob31qyp9vKGjONvPboo++hxf3uwqg
+         kF5xenIemhne3iXjWfYLFRvSYI2dmIdIHVBNL88KW35HFR5jaHffiMEN7wfvtqCG/siU
+         7GKA/RKBAvaR38ZwNODxOWu8lcUvLRQqNERMxaMioE6J1X+r/SO64HiqqK3pmn1N1IVJ
+         AqCJe57x10cY038EyAaMJm3SUuy+f1SVu0M/tRk6uf9DDjMSMWrhQiWxDWskjh34g2w6
+         kmyStzT490o0ySMKH+Gm9EdmtpV/wE6Q65KJdYGiaqOlFxLmAFZm7sqq+49uil7mfjKy
+         Jxlw==
+X-Gm-Message-State: APuU4Z85CJAlmqX0celA2cqhFUo/obJI+qMWjjSXzRc9nrfZj2eRwC5c
+	B56jSK8KaiexhFOJJ+vXavXjnLK4c3QO9k3DBkpefazKpDi+wOKVE84qlMUHeZ8tCP5++uzNgaC
+	bhJE6
+X-Gm-Gg: AZFdTZee5eMD6ZZP6MBwM83qEoeQ+usHdXZobayICky8JZxZVwHVzxdeVwS8cDxkvkM
+	7XEnQECgr1AH3luODU5b3sYSHnC2gswNIFGkG300/CFqwXh92IlLCE0FjU9Mom+jelE0ZUElkKP
+	LZUwKFatoIKzLZyVJrR4S7XaBWp6DiQQ92JGIEVjfqWBqu9aWwNSk1Q3kaOSIjkb4Dk8FxVe+Oq
+	JZWIharhBBz94LGjReQZSKLV7jgwYQiUx+eBmieNmEcT0SjBdI5AU73aUcn5/7fV3LLLhrc6t4K
+	6dYgqiJAmGMaiLt78HvUEW+I5m+TSB37yDFd4lzf4CI90nrCpZMxHX1OQyswOvHDOW4LVG9qUzP
+	kKBUEsurykeITkysxtWFNvMdxT5fDdbapq8GCfU0zW6oQYR/35NMatcEvGo8a4qwLqQxDVafYSr
+	EbvGDfl7xNqhmP4mhBvibnqURB99VDLfmz5ZTdlF0kk9WDB/csSkWonH/mBi6JwL0lVSMz+jOrp
+	HYAKyBi0rpf9H6zBMRR/cV0i9rPdRRY4s6ASc0lKxA+6HdsRC/IMVMDhxtBR2nTrXsc6pKX6flf
+	muJYT0LsNeorvIrE8OTNPYmgxAiSnEg9uqVglFtCCkOZ1wHNlYJIRx0c4TVTww/FltndqVVDSss
+	S4lL4xnC5op8y
+X-Received: by 2002:a05:6000:4a14:b0:49d:7e8c:e89c with SMTP id ffacd0b85a97d-4abb6a26cfbmr70732346f8f.42.1796154801885;
         Tue, 01 Dec 2026 11:53:21 -0800 (PST)
 Received: from SMI-ubuntu.tail1789c7.ts.net ([2a01:390:0:101:ee93:d613:741b:a9ba])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa3882sm71343451f8f.49.2026.12.01.11.53.20
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa3882sm71343451f8f.49.2026.12.01.11.53.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 11:53:20 -0800 (PST)
+        Tue, 01 Dec 2026 11:53:21 -0800 (PST)
 From: Simon Mikuda <simon.mikuda@streamunlimited.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: Simon Mikuda <simon.mikuda@streamunlimited.com>
-Subject: [PATCH BlueZ v3 5/9] gatt-client: Don't connect EATT on an ATT bearer over BR/EDR
-Date: Tue,  1 Dec 2026 20:53:09 +0100
-Message-ID: <20261201195313.3564498-6-simon.mikuda@streamunlimited.com>
+Subject: [PATCH BlueZ v3 6/9] profiles: Set the LE bearer for TMAP, GMAP and RAP
+Date: Tue,  1 Dec 2026 20:53:10 +0100
+Message-ID: <20261201195313.3564498-7-simon.mikuda@streamunlimited.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261201195313.3564498-1-simon.mikuda@streamunlimited.com>
 References: <20261201195313.3564498-1-simon.mikuda@streamunlimited.com>
@@ -95,34 +96,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With Channels set above 1, btd_gatt_client_eatt_connect() connects the
-EATT channels to the device's LE address also when ATT runs over BR/EDR:
+TMAP and GMAP are LE Audio roles and RAP uses Channel Sounding, which
+all run over LE only, but unlike the other LE Audio profiles they don't
+set the bearer.
 
-  EATT bt_io_connect(<addr>): connect to <addr>: Invalid argument (22)
-
-Only connect EATT channels next to an ATT bearer over LE.
-
-Fixes: 45219190617b ("gatt: Enable EATT bearer support")
 Assisted-by: Claude:claude-opus-5-5
 ---
- src/gatt-client.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ profiles/audio/gmap.c  | 1 +
+ profiles/audio/tmap.c  | 1 +
+ profiles/ranging/rap.c | 1 +
+ 3 files changed, 3 insertions(+)
 
-diff --git a/src/gatt-client.c b/src/gatt-client.c
-index 2d58ee2e5..449f85fc4 100644
---- a/src/gatt-client.c
-+++ b/src/gatt-client.c
-@@ -2361,6 +2361,10 @@ void btd_gatt_client_eatt_connect(struct btd_gatt_client *client)
- 	if (bt_att_get_channels(att) == btd_opts.gatt_channels)
- 		return;
+diff --git a/profiles/audio/gmap.c b/profiles/audio/gmap.c
+index cf9b43ca1..c196da8a3 100644
+--- a/profiles/audio/gmap.c
++++ b/profiles/audio/gmap.c
+@@ -169,6 +169,7 @@ static void gmap_adapter_remove(struct btd_profile *p,
+ static struct btd_profile gmap_profile = {
+ 	.name		= "gmap",
+ 	.priority	= BTD_PROFILE_PRIORITY_MEDIUM,
++	.bearer		= BTD_PROFILE_BEARER_LE,
+ 	.remote_uuid	= GMAS_UUID_STR,
  
-+	/* EATT channels are connected over LE only */
-+	if (bt_att_get_link_type(att) == BT_ATT_BREDR)
-+		return;
-+
- 	ba2str(device_get_address(dev), addr);
+ 	.device_probe	= gmap_probe,
+diff --git a/profiles/audio/tmap.c b/profiles/audio/tmap.c
+index 23e72165e..5c1e07b4e 100644
+--- a/profiles/audio/tmap.c
++++ b/profiles/audio/tmap.c
+@@ -172,6 +172,7 @@ static void tmap_adapter_remove(struct btd_profile *p,
+ static struct btd_profile tmap_profile = {
+ 	.name		= "tmap",
+ 	.priority	= BTD_PROFILE_PRIORITY_MEDIUM,
++	.bearer		= BTD_PROFILE_BEARER_LE,
+ 	.remote_uuid	= TMAS_UUID_STR,
  
- 	for (i = bt_att_get_channels(att); i < btd_opts.gatt_channels; i++) {
+ 	.device_probe	= tmap_probe,
+diff --git a/profiles/ranging/rap.c b/profiles/ranging/rap.c
+index f1717d932..727bba155 100644
+--- a/profiles/ranging/rap.c
++++ b/profiles/ranging/rap.c
+@@ -1216,6 +1216,7 @@ static void rap_server_remove(struct btd_profile *p,
+ static struct btd_profile rap_profile = {
+ 	.name		= "rap",
+ 	.priority	= BTD_PROFILE_PRIORITY_MEDIUM,
++	.bearer		= BTD_PROFILE_BEARER_LE,
+ 	.remote_uuid	= RAS_UUID,
+ 	.local_uuid	= RAS_UUID,
+ 
 -- 
 2.43.0
 
