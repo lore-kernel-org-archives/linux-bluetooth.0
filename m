@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796151817;
-	b=xo9EChXZYQqSpfz1bbSsr3n5U0UxuVGdPsKnjaqlKW2DtbgY9l8iGxvzJ2YM2czzA5jM
-	 JJ68a/oKB0y7xj/zhsqVxYfnV3Bu9nZRz84Ogq/lrUYMawMCJRGQSbTxiUBt0+0okMyz3
-	 ecbu4Z1rtmjlMLjSkGEKF5ql6MMN4zX3UaelHw43q2Ew7IUa4YwlfZKsBZdE2UipVR7Dd
-	 UZ6y4Lfs6rWfugDUxGO8ULxE23m5EiCHhwcy1kJNwixHwOok4QyXIyh5GMWdVbFBWmKqw
-	 E467d3fQl2AHp2gWN/BFB9EdX5y6jJHO3sQn2tAW9zoCSQPne4VFDSe0aHf9F+CtadA==
+	t=1796151818;
+	b=GjvpYxe1kgw7FE8WeQO2ojVrI76D3ZUwAMrHXSZF3vGa2hFeyAzrkY72WJxI2C8AyOSg
+	 4+6t41DnUIz3GWmonc5H6N4w+D1S4PytF5IUd9CBJcFtLGUnC3rlbtvhTKLA4zxN6mIDA
+	 uQTIUsZe6SgUiOxnqnkUCn+Z4B2uRXtf2sgK4OtwP0y479NZg9rCUpIiDGF4UzRxJiSA5
+	 fTMTtdPEccXJBpVDimzCqKFCqtYbIFyO3tZp+baszLCtFbFEKi5tZkqPCSrsV1Xo0zzf4
+	 Vr7swWtw1FSDHJq767hW1UiMfS3xNLguq8SE0iGG0xThq3qtMa1sr/d4f8CW7eNlAYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796151817;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796151818;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=klJx3e0U3CvTinI3+BYkxo5xhTwrNjY6z/6+bO5ts2o=;
-	b=jxc3Xmt42n7utlpKyJ5OO8JT1sDm6Uy57kgHXEvCIWm9xzUHNGjH0ZJIcRCSZBiFtdV0
-	 3BFyeyMgal+poQWuyVvNxX5JYQX6yX65XwTm0Xwbo7ckar90uvxgNdNDrAXNOyfpj0HSB
-	 j01SbHhqmU/O+VqjINTXfGsEQ39WAVMSh9o0q2f2smTEtn8CVyswL3RG3nI/fHuKz3dtL
-	 Psc0dJTam6gynkP/mUJTuxgiJh+xYpmqPmr3QKrOoazQxyi0IRAaLsWJ2O2+Cbg/KxogC
-	 I7hJLLbAjH0LLZBR0L0jEkcElK0Dg86mTzBSyzijJ8gYQQ3cLjOFPi7OjqVWCIDfQ8A==
+	bh=VCBBjXa7oMpear2ZWFWucKN/k4U9H6GStUvsg+c/X/8=;
+	b=L54SxRbdsutJawP81hEmChsJe+ZoV1+/k4fHf9TaFcy33mMKp0IC1NTmwN1rBpPgGDQd
+	 +RfRW+263GVfthFGmUqiMN0OSBnxIkOFi2I+MzlhNRNQEsQuyvSKoGUhFHA1uPOjya3FH
+	 rBZzGnfOQ4D6VSErEJF0bVcm+nJ/OXRTWIFKcCFB57COK7f1SKZbQo37cwhSZLWsas6G4
+	 152lqERlXo9Mj5dpzYXZtThKsByE1mg/s7IO4+3S9z38YiJJdSGyLIYWdV1AnOc+4lMvJ
+	 Mr87ENsiR3wy3tVOfrPG75H0TrehoPBKq1G94F/lSFrWzbz3xX49unttgof4TBLZhTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JxMdxLmt;
-	arc=none smtp.remote-ip=209.85.222.44
-Received: from mail-ua1-f44.google.com (mail-ua1-f44.google.com [209.85.222.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GRoRHSm8;
+	arc=none smtp.remote-ip=209.85.217.46
+Received: from mail-vs1-f46.google.com (mail-vs1-f46.google.com [209.85.217.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB0B6606A32A
-	for <linux-bluetooth@vger.kernel.org>; Tue,  1 Dec 2026 19:03:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB0B6606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8599D606A322
+	for <linux-bluetooth@vger.kernel.org>; Tue,  1 Dec 2026 19:03:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8599D606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JxMdxLmt
-Received: by mail-ua1-f44.google.com with SMTP id a1e0cc1a2514c-99edbaa94b1so1282735241.2
-        for <linux-bluetooth@vger.kernel.org>; Tue, 01 Dec 2026 11:03:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GRoRHSm8
+Received: by mail-vs1-f46.google.com with SMTP id ada2fe7eead31-7cc0e865dd1so4166819137.1
+        for <linux-bluetooth@vger.kernel.org>; Tue, 01 Dec 2026 11:03:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796151816; x=1796756616; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796151817; x=1796756617; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=klJx3e0U3CvTinI3+BYkxo5xhTwrNjY6z/6+bO5ts2o=;
-        b=JxMdxLmtjflz/jk8EZhqbUUq21IF7rJa+OjSszPnda+R23TlHy7hpoiZhtneGxZRm/
-         G2FKvzQLCfw61sQ7Mjrzcq70vjxJ6Tx96O0ngf98TSopnKa5UYcq/MFDuYkb6hn07eSM
-         REEsgaZW7dv6Dmt1+KIqE7Uh7HKC9zloDiru9iya5fjuntU8khIX+0bdTda99GLuboIE
-         SN9JJ0IluW/nvB/BaOenN/dL/ZvahZy0C0BGFC3fGLv8kUoXUZUDVyD8QbNjQwVoNRWP
-         PugaduO17YgO2LHkCsE4IoMUqwiKrvfkUnZ8RZiKipfy681rHuu5aMdtUuFaz5Zc2PXC
-         pxEQ==
+        bh=VCBBjXa7oMpear2ZWFWucKN/k4U9H6GStUvsg+c/X/8=;
+        b=GRoRHSm8OlflA0jxcsbj91Wy71dIFSD4Smsz3TpHUJaRgUY/wwmXRLhEcf/x4SGv3m
+         TYaW21xf2KCYLjq0XPySOvrc92kSIQTpUGM8aw6aQWNupyFq3WkZJ9oOwOj+eBKN5ai5
+         Oh6MnaX2MCksp7X6BIcEQRhB7S9BB1WbGj22OeGkFrEuYULS0rna4aKaDMMF0nqNSS6b
+         e6rBXgSerw2E4vRMtls+3mgB2tX4cvZ99yS+xWYrEL3B9hkQ+bpDKkM1/P/RaQr4OXrT
+         nBp8qROP8sgSek1AdXxAyw1dmHMXNRPDv04glUBokFX8jku6SpTuLv0/c43wIa3LmiSj
+         pJCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796151816; x=1796756616;
+        d=1e100.net; s=20260707; t=1796151817; x=1796756617;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=klJx3e0U3CvTinI3+BYkxo5xhTwrNjY6z/6+bO5ts2o=;
-        b=X6zTYvn1gRRjwAXojqhWCU0pew4k4Bef083pWK59sbYdWLv+ib1yYNQd+qBDsT6xJD
-         mu/XruC11jSwM/Ejjxvx0up6DASL3ByUVtmwqxtokfw52LtjJcF3qlBtANktaF0se84R
-         yyEUxuNeul3g6LCezOwx9yK8vRHvKHthGC9uWueH55UOdhvzfJ1GSIoCkYTDpA32TMQ4
-         hg2b4oM3utKsxjTUznq+kkSPVcp70jM73QKSCvtP+xB/hoRdqrRyK6+UnBv0ga7sNXip
-         ABiPKaW24A0qrmsI/W6c1wgKFmYNWzF1iRsQCMP7Si9lKYsEGg+QWWTQQrNN2jnkcvzl
-         IRjw==
-X-Gm-Message-State: APuU4Z8Vgb9Cg6Xl3BvwzQ/yG2gnFIXTsNK7qO8wgHFj+CTPKfxOJLnh
-	AHYlck52tvzeXIKVXWO5G0KRjiraSwOPgZusAXYi8bGp0+CjQEMaB50YftZdqy5JniQ=
-X-Gm-Gg: AZFdTZegevccTjCZgvDq6qUDNBeY5OCB2/5jPJoE7YBCPpHtKiWDC4BrAWHTZm2Qco4
-	6bPWPoEugKnMpquBJ7SXTUDJHrsU+/laNbrEKcAAJP4b+xhRiAVHGtwq2daJHuw2sdQKdh+2BmR
-	pTpFC7Jj781KXF+VaVo+ZQXe5wI69xUN0N5aiJoBPVkyfGq7v0Bpa33msh65AX3o9OUadAH608d
-	oG3cfUslVdMOOd9UCeXtHXaqCr9abQDqtr7sBcVoEEg0mHK44GfC8vEWOfzrj1xOaMBHpfGaDtH
-	rQWKPwkKm4JPQ8TGt0qWHL7ZxqklZZNALaV+MY0gmue7EZ5VtruiBqa4M/Ca8S44f7yvOY3V3IR
-	tINf5uECEHIiDaUmH03ViGWhBkZhjzmCLU0SQZ1nqjq8EmaX8RUp8m3yTOwX2uCBZ78XFFwUTiN
-	7bhd+kBRWgBo7fJ5q/MtWNB25zGWroU4dCNAgj8QBNGXYcyV1Hrc+KGjOOTDv58RRHBulyLusza
-	Nd3dGegPwd4iHeXwjTGKtGDHZUrsL71HCRd9Wb3Exw/cF7H+4HOG68OOD/WcFAg1nwsmutcq+Jj
-	X5zDl1uDV0gyyNkOAz/HAtuMxBcltOjTxqVOTIXjV0WyutIPfwzbb9a29fYiGZotH4Y+YIFU18p
-	R41UXkXjrGV6JELNmvLhGXFzpJy4YS5ApazZCnWG1YiOG6dB/rBa2pG8=
-X-Received: by 2002:a05:6122:1b0a:b0:5ee:5b43:215c with SMTP id 71dfb90a1353d-5ee8af731a5mr25344888e0c.20.1796151815820;
-        Tue, 01 Dec 2026 11:03:35 -0800 (PST)
+        bh=VCBBjXa7oMpear2ZWFWucKN/k4U9H6GStUvsg+c/X/8=;
+        b=c09YV5CzlYsDJ4Z+d0akBuxVyUWJQD5FrJceSpV/2mXMQ5bPzfI2SVQ2UeNYLZTu9H
+         hDT8+IPnhjL+z2HBp843qa4Ww5mFLWTwTvAmJDbAJ5873PJnV0HjrNhVJK6zGa0C6zhR
+         ApS89em6AVoUlYu1sghOaiVw/fFUWhLC79s42M28LP9CzzUe1FAXy81P58H598xfZr7M
+         +9PcaTeoXm/DRT/Cq1uozagdCHLuqrcheTj46qt5RBJTlQuYsbXvDE8qp2tjViv9soVI
+         qlEhtHXqF7PsdKVtR0frmcOQLcEGE0jcXLXfR7pF6qy4PSUMscPE7ATQGk8R7xMlWTXm
+         pdyg==
+X-Gm-Message-State: APuU4Z/D+yT52K/t73W1tprGoKEva+1+Fr0r7os6XcIdOZmBhG/LOmCA
+	EMKxaVUD4pWKxAOPZXeKsazSflP6RcWtDjXiM7WW35VsQ2ky4Y6Cogs+HT/I1txsD4g=
+X-Gm-Gg: AZFdTZfUthKEI26ebVDeatZACIi3eTEyHq6m0DOpaknroESEt+wYaZF1Av/cQoDvNTl
+	xBXexUM0/0arvYsn+o1/jC8RMtyNjFydWbT686wnnNwnLvP+ysnTt6GDwtykeSTj2AxzLWBSV/D
+	tM0p9G8YRQNKRm8YTt00RfT15Z75xewp+Rk3T1GoBvqy857h5pTFJRv2KRnhA52r0KNlBzQzvwL
+	SvSURHLsLUZUJtRYs07pzNj1HJLiXlHj0GHXuSebUsn43lUsQ63YSI1nD+WyibVB6/OiON9Nywe
+	RsqNd4vIDfztuKRDu+uXZCimTJOQRW+54ZIk/RvpSbjX22IxRMwpSWyhgAQFAV7MzW0f5ol6fWj
+	aAJ7cxg2sVjf7NBrg8+FDIQYbe0NsEsTpx5FurNV39HNZeKFtBYRApUGDVc+MgQfiC93JdsqMbi
+	7nJC+zbfcWVlKEeFdmfGFtm81B4S2BoLJ/DtV7G1Zfg/nh6+PYHxnLs8mfn6eJ3NIzdnAfWkn52
+	B//YqO9CYfT0VPvl3KLfdA0S8l/XO/75H3NO0yEpkrz7REXs4IDBc8pS/3YAzwnDx6DrJ9D65W8
+	xu/iQmmImIRwRFn2S+B0rnwuvhRgG5mMtEOrm1qyKLhhPN1haujjmsAYyaXoYlLL6S/LZTarZjE
+	zk7XrfwzCben9Astk7forlcqTeXU/1pJar3njOm6BPGCGoNA5Ct+OB1E=
+X-Received: by 2002:a05:6102:b03:b0:7d2:b199:6712 with SMTP id ada2fe7eead31-7d739629c4bmr24818675137.30.1796151817429;
+        Tue, 01 Dec 2026 11:03:37 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99e6dfc0b22sm38919229241.6.2026.12.01.11.03.35
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99e6dfc0b22sm38919229241.6.2026.12.01.11.03.36
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 11:03:35 -0800 (PST)
+        Tue, 01 Dec 2026 11:03:37 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH v12 4/6] Bluetooth: L2CAP: Fix leaking sockets released before their channel is deleted
-Date: Tue,  1 Dec 2026 14:03:23 -0500
-Message-ID: <20261201190325.110874-5-luiz.dentz@gmail.com>
+Subject: [PATCH v12 6/6] Bluetooth: L2CAP: Don't offer deferred channels before security is met
+Date: Tue,  1 Dec 2026 14:03:25 -0500
+Message-ID: <20261201190325.110874-7-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201190325.110874-1-luiz.dentz@gmail.com>
 References: <20261201190325.110874-1-luiz.dentz@gmail.com>
@@ -100,90 +100,84 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-When a socket without an owner is closed while its channel is still
-around, l2cap_sock_kill() doesn't kill it since it is not flagged
-SOCK_ZAPPED yet, which only chan->ops->teardown() does. This happens
-with deferred Enhanced Credit Based channels refused while other
-channels of the same request are still waiting to be authorized, either
-by userspace releasing the socket or, for the ones never accepted, by
-the listener being closed.
+A BR/EDR channel is moved to BT_CONNECT2 as soon as the connection
+request is answered as pending, no matter if it is waiting for the
+information exchange, for the link security or for userspace to
+authorize it, and the socket state follows the channel state.
 
-The channels that are deleted by something else afterwards, like
-l2cap_ecred_rsp_defer() does once it sends the response that includes
-them, don't call chan->ops->close() either, so nobody kills the
-orphaned socket anymore and it is leaked along with the references it
-holds.
+bt_accept_poll() assumes that a child in BT_CONNECT2 of a listener
+using BT_DEFER_SETUP is waiting to be authorized, and
+bt_accept_dequeue() returns any child of such a listener, so although
+the listener is only notified once the security is met, a listener
+that doesn't wait for it can accept() the child and then authorize it
+with recvmsg() while authentication is still pending.
+l2cap_sock_defer() then moves the channel to BT_CONFIG and responds
+with L2CAP_CR_SUCCESS, and if authentication fails afterwards the
+channel is left open since l2cap_security_cfm() doesn't close channels
+in BT_CONFIG.
 
-Fix this by calling l2cap_sock_kill() from l2cap_sock_teardown_cb()
-once the socket is flagged SOCK_ZAPPED, which only kills it if it has
-no owner. The ones closing the channel afterwards do nothing since the
-socket is no longer linked to it. Like the rest of
-l2cap_sock_teardown_cb(), the socket is locked with the nesting level
-of the channel, since it may be called with a sibling channel locked,
-e.g. by the response of an Enhanced Credit Based request.
+Fix this by only moving the socket to BT_CONNECT2 when the channel is
+offered to the listener with l2cap_sock_defer_cb(), which is only
+called once the security is met, and by only letting accept() return a
+child of a listener using BT_DEFER_SETUP once it is in BT_CONNECT2, as
+bt_accept_poll() does. The child stays in the accept queue so the
+backlog limit and the cleanup done when the listener is closed are not
+affected.
 
-Fixes: 9aa9d9473f15 ("Bluetooth: L2CAP: Fix responding with wrong PDU type")
+Fixes: f66dc81f44d9 ("Bluetooth: Add support for deferring L2CAP connection setup")
 Assisted-by: OpenCode:claude-fable-5.2
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 ---
- net/bluetooth/l2cap_sock.c | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ net/bluetooth/af_bluetooth.c |  6 +++++-
+ net/bluetooth/l2cap_sock.c   | 10 +++++++++-
+ 2 files changed, 14 insertions(+), 2 deletions(-)
 
+diff --git a/net/bluetooth/af_bluetooth.c b/net/bluetooth/af_bluetooth.c
+index 7758e9ea3848..103d61d13fbf 100644
+--- a/net/bluetooth/af_bluetooth.c
++++ b/net/bluetooth/af_bluetooth.c
+@@ -330,8 +330,12 @@ struct sock *bt_accept_dequeue(struct sock *parent, struct socket *newsock)
+ 			continue;
+ 		}
+ 
++		/* With deferred setup only a child in BT_CONNECT2 has been
++		 * offered to the listener, see bt_accept_poll().
++		 */
+ 		if (sk->sk_state == BT_CONNECTED || !newsock ||
+-		    test_bit(BT_SK_DEFER_SETUP, &bt_sk(parent)->flags)) {
++		    (test_bit(BT_SK_DEFER_SETUP, &bt_sk(parent)->flags) &&
++		     sk->sk_state == BT_CONNECT2)) {
+ 			bt_accept_unlink(sk);
+ 			if (newsock)
+ 				sock_graft(sk, newsock);
 diff --git a/net/bluetooth/l2cap_sock.c b/net/bluetooth/l2cap_sock.c
-index 9ead47ca846e..e46487bfabf8 100644
+index 4e45da2b5975..4e7787ec033c 100644
 --- a/net/bluetooth/l2cap_sock.c
 +++ b/net/bluetooth/l2cap_sock.c
-@@ -1393,7 +1393,7 @@ static void l2cap_sock_put_chan(struct sock *sk)
- /* Kill socket (only if zapped and orphan)
-  * Must be called on unlocked socket, with l2cap channel lock.
-  */
--static void l2cap_sock_kill(struct sock *sk)
-+static void __l2cap_sock_kill(struct sock *sk, int subclass)
- {
- 	if (!sock_flag(sk, SOCK_ZAPPED) || sk->sk_socket)
- 		return;
-@@ -1403,7 +1403,7 @@ static void l2cap_sock_kill(struct sock *sk)
- 	/* Take lock to synchronize against access without owning sk->sk_socket,
- 	 * eg. in l2cap_sock_cleanup_listen(). proto_ops etc. don't need lock.
- 	 */
--	lock_sock(sk);
-+	lock_sock_nested(sk, subclass);
- 	l2cap_sock_put_chan(sk);
- 	release_sock(sk);
+@@ -1861,7 +1861,13 @@ static void l2cap_sock_state_change_cb(struct l2cap_chan *chan, int state,
  
-@@ -1412,6 +1412,11 @@ static void l2cap_sock_kill(struct sock *sk)
- 	sock_put(sk);
- }
+ 	lock_sock(sk);
  
-+static void l2cap_sock_kill(struct sock *sk)
-+{
-+	__l2cap_sock_kill(sk, 0);
-+}
-+
- static int __l2cap_wait_ack(struct sock *sk, struct l2cap_chan *chan)
- {
- 	DECLARE_WAITQUEUE(wait, current);
-@@ -1806,6 +1811,20 @@ static void l2cap_sock_teardown_cb(struct l2cap_chan *chan, int err)
- 	/* Only zap after cleanup to avoid use after free race */
- 	sock_set_flag(sk, SOCK_ZAPPED);
- 
-+	/* A socket without an owner, either because it was released while the
-+	 * channel was still around or because it was never accepted, can't be
-+	 * killed before it is zapped, and nobody else will once the channel is
-+	 * deleted by something else, e.g. the response of a request that
-+	 * included it, so do it now. l2cap_sock_kill() does nothing if the
-+	 * socket still has an owner, and the ones that close the channel
-+	 * afterwards do nothing either since the socket is no longer linked
-+	 * to it.
-+	 *
-+	 * Like above, the socket is locked with the nesting level of the
-+	 * channel since this may be called with a sibling channel locked,
-+	 * e.g. by the response of an Enhanced Credit Based request.
+-	sk->sk_state = state;
++	/* BT_CONNECT2 also covers a channel still waiting for the information
++	 * exchange or link security. Only l2cap_sock_defer_cb() moves the
++	 * socket to BT_CONNECT2, once the channel can be offered to the
++	 * listener.
 +	 */
-+	__l2cap_sock_kill(sk, atomic_read(&chan->nesting));
- }
++	if (state != BT_CONNECT2)
++		sk->sk_state = state;
  
- static void l2cap_sock_state_change_cb(struct l2cap_chan *chan, int state,
+ 	if (err)
+ 		sk->sk_err = err;
+@@ -1929,6 +1935,8 @@ static void l2cap_sock_defer_cb(struct l2cap_chan *chan)
+ 
+ 	lock_sock(sk);
+ 
++	sk->sk_state = BT_CONNECT2;
++
+ 	parent = bt_sk(sk)->parent;
+ 	if (parent)
+ 		parent->sk_data_ready(parent);
 -- 
 2.56.1
 
