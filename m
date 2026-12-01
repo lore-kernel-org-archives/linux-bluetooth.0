@@ -1,75 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796104409;
-	b=TDHB7AwOQvSiDwOgdPi+Nt5eoHxmvmkHhDQvtUr5oqqwoXh2WE574BpxMWajcdoJRYG4
-	 FLQFan3acDRKi2mOWXdjeRbDC8pPWtTBFTroiaVkxasal/VtLwGJ7j/aSXNfvooXCUswM
-	 9aFluRgdf+gRTbQQvcqwl8hLAF/ZbQj9OuRU86re5M5/89YxHWcjsMoTg2jAuPDUNQ/B2
-	 QkE526/eOMPWtgND3+j+5ms/qdteL6EtTABzvi8jxvD4u60NB7cmZhNS5e7ffxaZYQzzP
-	 c7t4h02lUbBSOejAGkgDIckQDErdcAeKFoJHe2+LN9OvpSVe91DXA4xatLmN0QUuOPQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796104409;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=TZIpckIVTKpKUNosOpgyGb/HDqzidO9lWh1iyDHfM0o=;
-	b=G8q0zZQjjE5K+at4BGAOXO0lDPRFRzRIxOcwGSrLLb+3IyVkBUYmUoJzfN3ymjB9ImPu
-	 aqlPprkFN6qh5HAD7SPQ0D2y7fcAV+7pVQraqs0Ji2dXnPtGq+bUx4NFXCQLYs4vjyhRY
-	 0h94dWJKm2at7tYKH99LH57VYipHGnlMlYmxR4giN7pCJFxsUHGXnzDhSiXf+RwvZjL5P
-	 LzirSBfWYE+yf6tlNg2VQkPCOTyXviM+TljxOMOdd1C3rSFUuoVHgcEy0KFB5jSzla3tD
-	 ip/tvQHGogFCdS/Xm8o4iCUgxPjKIeIVn3A3K3YC9Eu9vNwFoScn9ruphK0CpWjfPKQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W7P3uQ6R;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796105567;
+	b=GjkRCd+a2J3uAoXkIEq66tEtTElDHNOObhLlO6A7iHQzSw0Z4msAYtHqJ4LNn/vH1Mr0
+	 3357KT7JS5NKHxp0CgVSD7ArKc43+q/ZmJyX2/jzNt3YPWXBcXJccCTtqZyJdzNzuklMG
+	 ltTE2XIf3+SMq9gYUkl7eb4dYiQKXdec4jZGo/Vupae70OS9wBDMQBEr6CySr2QC51e6H
+	 2DVcszOuXy4cf+AjVZlsLWgomlE3UN6gGbARCs8kDW9FBnYX4t399YJ8DhOMARBoOrTJS
+	 wDCTCgOyeKYC7cr7I2tR8i8KPwAJIRts3VKB9ERqOrA++AUku2jcq9TpJg6Wt+E2Ziw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796105567;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=oyyLK49HgGLnAhI6d6x4gf15TUeeaMq+26DF9R42BJY=;
+	b=h7Bl+onTSMyRt1gi/pBMOODdhGv8QTMTbDAmGEIvmR8UmGQbZzrnGthw8v+d5cOoY5Ra
+	 T8hDxmofIe7JJJewNthmy7XgMiIfKk19K0VKHK7XYTTVGNC5X7O/dTfGn2iYcPHxAfqRA
+	 7zjjVN8vorF1BSeC8XxtX/Uf+wI2JXh3jPUrY9YeK+6xvx/d15hNT8rzgisVneGdeLQNh
+	 tc73d67B+UdDZ9s+VPodrvQJ8DQlmVdjNR9apGtSYn3Vw6+a/GmcKVcFfPDFQC9O4KmcD
+	 pHV9q2dhNfGuzXP5U4MLBO/kQo6hIxfMk6qZJiGNmAILep6MP2GRuB9mAn4Hy8caBQA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=YQ1e7LZE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.50
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011050.outbound.protection.outlook.com [40.107.130.50])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1366606A31A
-	for <linux-bluetooth@vger.kernel.org>; Tue,  1 Dec 2026 05:53:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1366606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAAC0606A31A;
+	Tue,  1 Dec 2026 06:12:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAAC0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W7P3uQ6R
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796104409; x=1827640409;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=TZIpckIVTKpKUNosOpgyGb/HDqzidO9lWh1iyDHfM0o=;
-  b=W7P3uQ6Ru3i+cZuZQkseULlYySBhGS+7tbTQ07Jp3ybf3JOXGCpfzc5g
-   +9JY9AnVsk7Z09XqFyRhSDdLboPVszCTpj23OnwBlHgHadQiXrD9asf7F
-   gvNsqKEows+HehKjbsLbnUCyTPyfiKsuyuynx1LZJkAOSE2x+bBApRXYd
-   tmRgJUhNrs7JX68zKco9cl8slSO5Xdxrb83xaYXMdV3ond4zWEV31jlYK
-   46x9915V07A3mXfcuebr6Bz54AN0/WQiJUsYIgFMGU6Cwpd78fzyuk+hT
-   bnyKs32cQDPeoVzetW3Mn7ryz69go7XCi/xPZTXTJDKg2PfamBhosACWa
-   g==;
-X-CSE-ConnectionGUID: t2lNmA7gQMak6kLZ7DGbCw==
-X-CSE-MsgGUID: qo8+p9ZQSIWl6407oS7bog==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4869718"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4869718"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 21:53:28 -0800
-X-CSE-ConnectionGUID: pnM5iBRuTxWAaz2EW9SAzA==
-X-CSE-MsgGUID: kXkgGxYuRcK6rTj//veH8Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="12984471"
-Received: from weba0957.iind.intel.com (HELO WEBA0932.iind.intel.com) ([10.224.186.34])
-  by orviesa004.jf.intel.com with ESMTP; 30 Nov 2026 21:53:27 -0800
-From: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
-To: linux-bluetooth@vger.kernel.org
-Cc: luiz.dentz@gmail.com,
-	chethan.tumkur.narayan@intel.com,
-	kiran.k@intel.com,
-	Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
-Subject: [PATCH v4] Bluetooth: btintel_pcie: Add support for paging over DRAM
-Date: Tue,  1 Dec 2026 11:22:39 +0530
-Message-ID: <20261201055239.3518180-1-chandrashekar.devegowda@intel.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=YQ1e7LZE
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=c1M7xfurHxpp/hwdhJoVCpuljqT/CLsGqRxIy2Bqxc88RCagyCBh1X+0BWvjhIxphJp8NF4ZG6RxnSHR/45jUjd84TGXIzJgTL6QItprdXeBwd/WvEfsdwQCJEYofKStdRY68JDncbGsdmsu57AiDkYwX76zuCpnAeglpPGZ4mlxQcflgQel4XyjR3PEKT0Dncdj3wdTH5yPUjHGuezlLzvyyUVpcSeuiNzdkBZOUebNDZ6ZmF76+Fam/OsnKq0pAUydm8jR7Q3TitwpiwsHjBznJVfS2TmkNWcTU651b7+Wnozwz0pieWgoYWo3sqV1Qm1C+kyC1igrImvEc+s/bA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=oyyLK49HgGLnAhI6d6x4gf15TUeeaMq+26DF9R42BJY=;
+ b=jHQbNDQTHWZTgnS7a30hBiECFGEIn8IHzmHraZXaAft1fBH1jLvXp3kHReYRMdE3xJlrFUaWLOKbPu43MSIn0Xovc0gyKsaJBZF6/eQ1jIm9kKUA6eYj/pTP87s0Zh0yrHBiJQrkULm5RxM++GvljWeohtv9gBNnoveghGe+Lj6QVfa9/IYiC09nA0EZi/HZJWtq4yseE2Fzd7gbpa2aM/KAUdY4dPQOkGwrygvKC3fMuV0fooKYJhgTjYDpAlshXEEASSYE1uV20ApX+ta5PlwmaMZNywyvwIDKJi7Pa3CUwHt1vOQFTPwOJOK0S7PNHa2wLjPKy2PXH8hdVDd2pQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=oyyLK49HgGLnAhI6d6x4gf15TUeeaMq+26DF9R42BJY=;
+ b=YQ1e7LZEX8eSeG4vKGmVdbGhmzb6JnowCSzuxHBE68EJKH782u+guvvXUAaISyN5wTsPHbKnKBma9bVFphhIL/Ndx8rqldtwMrkgwX+mOH6FQp7xy6cgUoGFd/JFtA5j0gxG4A1Vl2+ifkhH/SHRHoUASQDBt7kGdeTAf2sE3nY9BPv1FdvuNRL7wJgTA8AGAT0EirQtQK3PeZ6YF4TTEp2TZjkDg3S+I0yINOYF/lbASOQnrGV9IxRK8Y0MOwc6lwR3f1ATszWJ62TVGRP/GMCHnG+GjhXlw8y/tq6zAXvH9S88HXiDnRS7vZ2XoTwh6K7L+uq2rRy6e9W0zBHa2w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from DBAPR04MB7335.eurprd04.prod.outlook.com (2603:10a6:10:1b1::22)
+ by AMBPR04MB775636.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 1 Dec
+ 2026 06:12:43 +0000
+Received: from DBAPR04MB7335.eurprd04.prod.outlook.com
+ ([fe80::b593:638:1155:c067]) by DBAPR04MB7335.eurprd04.prod.outlook.com
+ ([fe80::b593:638:1155:c067%6]) with mapi id 15.21.0662.004; Tue, 1 Dec 2026
+ 06:12:43 +0000
+From: alex.zhou@oss.nxp.com
+To: linux-kernel@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org,
+	sherry.sun@nxp.com,
+	luiz.dentz@gmail.com,
+	marcel@holtmann.org,
+	lgirdwood@gmail.com,
+	broonie@kernel.org,
+	neeraj.sanjaykale@nxp.com
+Cc: amitkumar.karwar@nxp.com,
+	song.xue_1@nxp.com,
+	alex.zhou@nxp.com
+Subject: [PATCH v1] Bluetooth: btnxpuart: fix power sequencing and baudrate on reopen
+Date: Tue,  1 Dec 2026 07:12:37 +0100
+Message-Id: <20261201061237.1776685-1-alex.zhou@oss.nxp.com>
+X-Mailer: git-send-email 2.34.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: FR4P281CA0187.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:ca::9) To DBAPR04MB7335.eurprd04.prod.outlook.com
+ (2603:10a6:10:1b1::22)
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -79,281 +100,238 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: DBAPR04MB7335:EE_|AMBPR04MB775636:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 28e8ed6d-63be-4f54-bb8d-6396a3cf4013
+request-id: e2bd341c-6d5c-4570-608d-08df4f721c9a
+X-MS-Office365-Filtering-Correlation-Id: e2bd341c-6d5c-4570-608d-08df4f721c9a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|376014|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022075727099003|261021123027099003|261021121427099003|261022105027099003|261102123227099003|261009223027099003|18002099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	IAIa3mkc8lFw9A/6+sLTc8Ftj8HnYErNXty5Vv6SnRn5708VcFqy7Bi4+d3Ix2UjMqNrWoVQcLxM0axsrp/2eLGDilmJLqCmiehyVQMADqe+auZ2uIsnVU7A6Bif1hrrFJULxe+LSOWdSEJu14x+ax/vUG3EvkLuvzSBTatILlXNwjHLvc3mYvUfFdhSIIP7Hz1I8aFnFqlRKwup7ah7Zzlg8vaOLqdDg0/FSGHf0Bqgk7rDfc7gJbPsMq6l/hCkhKZQZsWyo0dKqNZKhyLR026zWyh4U1WuyzaUmVygq4FuC7zlznbdDXA4xIt+XtZUXl4sEBdUOWPW6KcQ2RGXnedwi1XeHOX5vnWDmK0gbkBgUxMIWfgWYoBMzJMe2JOSkLNa8EauOuJqp9IF+AJiCGwCrivbztxmN/DYN4vRjoF63iWzvNjhzqLGjX/bmexbGrwbm1eHBvl6s2VLXiLq+wf5Ds39oNN2V+5Z4GowzAyTo4nwly8unVUtP6LgqKMcbuBGAHI+6VshDD9c4QWrTXjQ+s0J7EADo+MSjMrCWkzVmBCoYMTAqoY3b0VtOP07rnwZkAXAb074ua98plkp/ta2Sp49SNd340//pk2rDrevx8JMy3veX5mMRj7HbXDpQ4JbO10Y03YFIWQKyuFIfVqeFUEP1ynhWEj/Qvxi9oU=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(376014)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022075727099003)(261021123027099003)(261021121427099003)(261022105027099003)(261102123227099003)(261009223027099003)(18002099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?XY3StRmFoE0w4WSGqeBvPMSrJ1QYs9aaCvzFy372IPtKNls53QBy0kguLjZI?=
+ =?us-ascii?Q?zKjMPz+F0p3UNxOFFA5QH9D0noLKaGE4Npy0qNXLlS1SN1EHPpE2uyKrcuJz?=
+ =?us-ascii?Q?FixYxNrmRaJeZisKU+YJFE58tQAjgivHJl06KdsiXcE+N9VpWwurYBmtzGYM?=
+ =?us-ascii?Q?DJXkab9qRymX+42ixLIoJ9iQn+mZSMcZ/A19cPRl+kTu8Zjm4FAgQG87nCLF?=
+ =?us-ascii?Q?iNdkuHuWx9YijUvPhXxVZ8RLckMRgclKhqjfH68Z0LYUs9Re5n+WdJvS7gPq?=
+ =?us-ascii?Q?/LEN/t2d9BO/fLTJJgfJiV/FFv32ZsEc1SyPLuFqpwH+SC8xnJ6qTfT/X8+q?=
+ =?us-ascii?Q?RI23SLqVjGEQzXC01HuoB2k8iNZ90fWIkF7o6Un9gkEJfAbwUwFuh+RX2aU1?=
+ =?us-ascii?Q?xzO5CWgTeL9NIH0coWSu72KGIXP4Q1OUvispD+UNuYr1Usd68Mxsz2KdAa5X?=
+ =?us-ascii?Q?dKrPcC33CVJi26m4w9w4jmELntEUgNj6ihKdtmOXY2bpFpPeRAEHikEhGL7A?=
+ =?us-ascii?Q?teZ/K7zRKkol3UOX4c1UaOfaxJ0CvKqRMr0N0+V5hmxPGicAMy8ZlYj0ssQ4?=
+ =?us-ascii?Q?gvHgtkpanpq5Wa8H0DiVARhvxJj66OihiMtrKdHVtCnVY15PZXIXZx+kuaMn?=
+ =?us-ascii?Q?RcLGC/iWSnm4boxILzHhD6rT1JlxVym7Uz6JImrWb5QaxwE9qiN041YIRjoC?=
+ =?us-ascii?Q?byh6g2FwfBBW/7qSMIzCwVF+m51IrTJmuwav9KdhqKaD2coNkjxAPKc8HHf3?=
+ =?us-ascii?Q?TJ1RqRnqk/15ssa4W9b9SYC5ZORrpyg93wmxO11HYj99gxBEilvCDyJJyJ+1?=
+ =?us-ascii?Q?p8YVtkqP3EwY4SP6tqd3t7eJCHFCTZ3M8d/6r7NuZE900ItYUHPKy7bS1As+?=
+ =?us-ascii?Q?J8R+8WM+vZ+xfQ0ZBPmwEo/7x9mTPCNZGSDupBuIwcXoC+XT+wqoR+vNBdVS?=
+ =?us-ascii?Q?YGHwxNpG/b/4xAuBN8cM+w0wbrO8aIg5Vpc/u4OloimtjvuH1zWK5n2xVQYT?=
+ =?us-ascii?Q?Gq8GqwJMQ+/wWArZmZC5e/GGpWUtZ2A3aSPFJK7YQ0PcJqM0mAEnRMJjYAIx?=
+ =?us-ascii?Q?wsVZBzHF0OYRlOEGXGe3iT9bApnpkft+M6J8yWhmDhfzsvSsx+7BZ6whdZDH?=
+ =?us-ascii?Q?ZCENGcRHa0PNkIjTyXA6To0Hxh+UtB6bK7pzPcuk2vBbFdalqvOCNHpdWvXU?=
+ =?us-ascii?Q?YXUPWA8JEWLcbq7R4mG0EL5K/RKdhWLEw1PmWLs9UJAjXrTecLQGjiCA4E0y?=
+ =?us-ascii?Q?9bN1AAJQ2EazXHhHmw1hgcbSIWcAFadQ1YeT/gMibCK1qF9vC3H41dDXqs47?=
+ =?us-ascii?Q?+/Z3Ai+yIwY5dVmuns/NC+64EWB6lGmyA4dLFLZM795IXKBBk/bBA2b88zJv?=
+ =?us-ascii?Q?G6Ajff92ifJBGGB2eTBL86YBN84s5IlfThFQ2wkF0mM9Q91GYWkuoASk8VJk?=
+ =?us-ascii?Q?+0w94yxF3NGHlHeGxBJOdv4o9YbgR1r5Hv3TCUbaUay9wr9msWrLX/gdv2K2?=
+ =?us-ascii?Q?cz8brlyJ6vM+c9CKCrtQKspN60XuECXmjF0YqkkIDYiID9iDm6t8wMt+voF5?=
+ =?us-ascii?Q?fV4XWTxIkJzhMK35zlsDOFcWk1XOKnS2TrdeYKq43HIbWjeY2/TF2SvDXvWd?=
+ =?us-ascii?Q?AedQN0iqDrMjym78yIYMI1faMIeQc6Ch+7h7RfPgTxf+z4STwjsW+3tpf2EG?=
+ =?us-ascii?Q?8uPwagmv4F5fqwUQpFUaALMTVXx/WmW4Y3SUCMjH0VmIE1igDzU9e/pU6erC?=
+ =?us-ascii?Q?i0laCLMok5MzApaHIYrhcRWj5hlctnQirUVCFLTdARtyEh3/rWXl?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e2bd341c-6d5c-4570-608d-08df4f721c9a
+X-MS-Exchange-CrossTenant-AuthSource: DBAPR04MB7335.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 06:12:43.6600
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 8WM5gTIy4ttZg4arrThW1IM+NcazY9H0lVTPlM57WVMRx2d8nwbk5Anx9iNkv5Xp4ju2zx1ebJwOdPRMwKPasSBFbPuPoqUKP5/n1qa+MnBC+43JVN2r5KmNjaoQEB4W
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR04MB775636
 
-Configure the extended context info so that the controller can page
-firmware code over host DRAM. Allocate DMA memory for the paging TLV, the
-paged DRAM table and the pages it describes, and pass their address and
-size to the controller through the extended context info address and size
-fields of the context info. The extended context info is set in blocking
-mode, in which the controller performs the DMA copy of the paged data
-synchronously.
+From: Alex Zhou <alex.zhou@nxp.com>
 
-Paging is not supported on BlazarI (Lunar Lake and Wildcat Lake), so the
-extended context info is set up for all other device IDs. BlazarI keeps
-the extended context info address and size at zero, as before.
+Manage the optional vcc regulator on HCI open and close instead of
+keeping it enabled for the entire driver lifetime. Track the enable
+state to balance regulator references. Release any retained reference
+on removal.
 
-All allocations are device managed, so no additional cleanup is needed in
-the error or remove paths.
+Separate reset control from regulator state and enable non-persistent
+setup when vcc is present so firmware setup runs again after power loss.
+Close the UART if regulator enable fails.
 
-Tested on Nova Lake platform by downloading the firmware with the extended
-context info configured. The download completes and the controller comes
-up.
+After firmware download, initialize the UART and tracked baudrate to
+fw_init_baudrate. When firmware is already running, restore the tracked
+baudrate instead of unconditionally switching to fw_init_baudrate.
 
-Fixes: c2b636b3f788 ("Bluetooth: btintel_pcie: Add support for PCIe transport")
-Fixes: 6b8c05e52d66 ("Bluetooth: btintel_pcie: Add device id of Whale Peak")
-Fixes: 6053b532d345 ("Bluetooth: btintel_pcie: Add support for device 0x4d76")
-Fixes: 5741118b5da3 ("Bluetooth: btintel_pcie: Add device id of Scorpious2, Nova Lake-PCD-S")
-Signed-off-by: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
+Signed-off-by: Alex Zhou <alex.zhou@nxp.com>
 ---
-Changes in v4:
-- Enable paging on all controllers except BlazarI (Lunar Lake and
-  Wildcat Lake) instead of only on SCP2 and newer, which adds the
-  Panther Lake device IDs.
-- Add Fixes tags for the commits that added the device IDs, so the
-  patch can be backported to older kernels.
-- Rebase on bluetooth-next (e0e943a9dbcd).
+ drivers/bluetooth/btnxpuart.c | 78 ++++++++++++++++++++++++++++++-----
+ 1 file changed, 68 insertions(+), 10 deletions(-)
 
-Changes in v3:
-- Set up the extended context info only for SCP2 and newer device IDs
-  (Nova Lake, Draco, Titan Lake), so older controllers are unchanged.
-- Explain the blocking mode in the commit message.
-- Tested on Nova Lake; update the commit message to match.
-- Rebase on bluetooth-next (f57f78086ab5).
-
-Changes in v2:
-- Rebase on bluetooth-next (cf357cfc025e); the exit_error_rxq label used
-  by this patch comes from 19a13d870f04 ("Bluetooth: btintel_pcie:
-  Configure YoYo DBGC buffer allocations"), which is in bluetooth-next
-- Update the kernel-doc of ctx_info.ext_size for the blocking mode and
-  valid bits
-- State in the commit message that paging is not device specific
-
-v3: https://lore.kernel.org/linux-bluetooth/20261127132114.3481678-1-chandrashekar.devegowda@intel.com/
-v2: https://lore.kernel.org/linux-bluetooth/20261123152504.3413550-1-chandrashekar.devegowda@intel.com/
-v1: https://lore.kernel.org/linux-bluetooth/20261119174149.3355356-1-chandrashekar.devegowda@intel.com/
- drivers/bluetooth/btintel_pcie.c | 91 ++++++++++++++++++++++++++++++++
- drivers/bluetooth/btintel_pcie.h | 65 ++++++++++++++++++++++-
- 2 files changed, 155 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/bluetooth/btintel_pcie.c b/drivers/bluetooth/btintel_pcie.c
-index e033bfed589a..9b6595d05905 100644
---- a/drivers/bluetooth/btintel_pcie.c
-+++ b/drivers/bluetooth/btintel_pcie.c
-@@ -7,6 +7,7 @@
-  */
+diff --git a/drivers/bluetooth/btnxpuart.c b/drivers/bluetooth/btnxpuart.c
+index 5c730e336114..1d8e54229567 100644
+--- a/drivers/bluetooth/btnxpuart.c
++++ b/drivers/bluetooth/btnxpuart.c
+@@ -210,12 +210,14 @@ struct btnxpuart_dev {
+ 	enum bootloader_param_change timeout_changed;
+ 	enum bootloader_param_change baudrate_changed;
+ 	bool helper_downloaded;
++	bool supply_enabled;
  
- #include <linux/kernel.h>
-+#include <linux/bitfield.h>
- #include <linux/module.h>
- #include <linux/firmware.h>
- #include <linux/overflow.h>
-@@ -3541,6 +3542,90 @@ static int btintel_pcie_config_pcie(struct pci_dev *pdev,
- 	return 0;
+ 	struct ps_data psdata;
+ 	struct btnxpuart_data *nxp_data;
+ 	struct pwrseq_desc *pwrseq;
+ 	struct reset_control *pdn;
+ 	struct hci_uart hu;
++	struct regulator *supply;
+ };
+ 
+ #define NXP_V1_FW_REQ_PKT	0xa5
+@@ -890,6 +892,40 @@ static bool fw_dump_in_progress(struct btnxpuart_dev *nxpdev)
+ 	return test_bit(BTNXPUART_FW_DUMP_IN_PROGRESS, &nxpdev->tx_state);
  }
  
-+/* Paging is supported on all controllers except BlazarI */
-+static bool btintel_pcie_is_paging_supported(struct btintel_pcie_data *data)
++static int btnxpuart_disable_supply(struct btnxpuart_dev *nxpdev)
 +{
-+	switch (data->pdev->device) {
-+	case BTINTEL_PCIE_DEVICE_ID_WCL_BZRI:
-+	case BTINTEL_PCIE_DEVICE_ID_LNL_BZRI:
-+		return false;
-+	case BTINTEL_PCIE_DEVICE_ID_PTL_FMP2:
-+	case BTINTEL_PCIE_DEVICE_ID_NVL_S_SCP2:
-+	case BTINTEL_PCIE_DEVICE_ID_NVL_Hx_SCP2:
-+	case BTINTEL_PCIE_DEVICE_ID_DRACO_0:
-+	case BTINTEL_PCIE_DEVICE_ID_DRACO_1:
-+	case BTINTEL_PCIE_DEVICE_ID_TTL_SCP2:
-+	default:
-+		return true;
-+	}
++	int err;
++
++	if (!nxpdev->supply || !nxpdev->supply_enabled)
++		return 0;
++
++	err = regulator_disable(nxpdev->supply);
++	if (err)
++		bt_dev_err(nxpdev->hdev,
++			   "Failed to disable vcc regulator: %d", err);
++	else
++		nxpdev->supply_enabled = false;
++
++	return err;
 +}
 +
-+/* Set up the extended context info with the paging TLV and the DRAM pages
-+ * the controller can use for paging. All memory is device managed and is
-+ * released when the driver is unbound.
-+ */
-+static int btintel_pcie_alloc_ext_ctxt_info(struct btintel_pcie_data *data)
++static int btnxpuart_enable_supply(struct btnxpuart_dev *nxpdev)
 +{
-+	struct device *dev = &data->pdev->dev;
-+	struct btintel_pcie_page_table *page_table;
-+	struct btintel_pcie_paging_tlv *paging;
-+	struct btintel_pcie_ext_ctxt *ext_ci;
-+	u32 ext_ci_size;
-+	size_t info_size, total_size;
-+	dma_addr_t p_addr, page_p_addr;
-+	void *v_addr;
-+	int i;
++	int err;
 +
-+	info_size = ALIGN(sizeof(*ext_ci), BTINTEL_PCIE_DMA_ALIGN_128B);
-+	total_size = info_size + ALIGN(sizeof(*page_table),
-+				       BTINTEL_PCIE_DMA_ALIGN_128B);
++	if (!nxpdev->supply || nxpdev->supply_enabled)
++		return 0;
 +
-+	v_addr = dmam_alloc_coherent(dev, total_size, &p_addr,
-+				     GFP_KERNEL | __GFP_NOWARN);
-+	if (!v_addr)
-+		return -ENOMEM;
++	err = regulator_enable(nxpdev->supply);
++	if (err)
++		bt_dev_err(nxpdev->hdev,
++			   "Failed to enable vcc regulator: %d", err);
++	else
++		nxpdev->supply_enabled = true;
 +
-+	ext_ci = v_addr;
-+	page_table = v_addr + info_size;
++	return err;
++}
 +
-+	ext_ci->version = cpu_to_le16(BTINTEL_PCIE_EXTCTXT_INFO_VER);
-+	ext_ci->size_dw = cpu_to_le16(sizeof(*paging) / sizeof(u32));
+ static bool process_boot_signature(struct btnxpuart_dev *nxpdev)
+ {
+ 	if (test_bit(BTNXPUART_CHECK_BOOT_SIGNATURE, &nxpdev->tx_state)) {
+@@ -1458,9 +1494,12 @@ static int nxp_setup(struct hci_dev *hdev)
+ 		err = nxp_download_firmware(hdev);
+ 		if (err < 0)
+ 			return err;
++		serdev_device_set_baudrate(nxpdev->serdev, nxpdev->fw_init_baudrate);
++		nxpdev->current_baudrate = nxpdev->fw_init_baudrate;
+ 	} else {
+ 		bt_dev_info(hdev, "FW already running.");
+ 		clear_bit(BTNXPUART_FW_DOWNLOADING, &nxpdev->tx_state);
++		serdev_device_set_baudrate(nxpdev->serdev, nxpdev->current_baudrate);
+ 	}
+ 
+ 	snprintf(device_string, 30, "BTNXPUART_DEV=%s", dev_name(&serdev->dev));
+@@ -1469,9 +1508,6 @@ static int nxp_setup(struct hci_dev *hdev)
+ 		   event_string);
+ 	kobject_uevent_env(&serdev->dev.kobj, KOBJ_CHANGE, envp);
+ 
+-	serdev_device_set_baudrate(nxpdev->serdev, nxpdev->fw_init_baudrate);
+-	nxpdev->current_baudrate = nxpdev->fw_init_baudrate;
+-
+ 	ps_init(hdev);
+ 
+ 	if (test_and_clear_bit(BTNXPUART_IR_IN_PROGRESS, &nxpdev->tx_state))
+@@ -1707,9 +1743,24 @@ static int btnxpuart_open(struct hci_dev *hdev)
+ 	if (err) {
+ 		bt_dev_err(hdev, "Unable to open UART device %s",
+ 			   dev_name(&nxpdev->serdev->dev));
+-	} else {
+-		set_bit(BTNXPUART_SERDEV_OPEN, &nxpdev->tx_state);
++		return err;
+ 	}
++	set_bit(BTNXPUART_SERDEV_OPEN, &nxpdev->tx_state);
 +
-+	paging = &ext_ci->paging;
-+	paging->type = cpu_to_le16(BTINTEL_PCIE_PAGING_TYPE);
-+	paging->len_dw = cpu_to_le16((sizeof(*paging) -
-+				      offsetof(struct btintel_pcie_paging_tlv,
-+					       high)) / sizeof(u32));
-+	paging->high = cpu_to_le32(upper_32_bits(p_addr + info_size));
-+	paging->low = cpu_to_le32(lower_32_bits(p_addr + info_size));
-+	paging->size = cpu_to_le32(sizeof(*page_table));
-+
-+	page_table->num_of_pages = cpu_to_le32(BTINTEL_PCIE_PAGING_NUM_PAGES);
-+	page_table->bytes_per_page = cpu_to_le32(BTINTEL_PCIE_PAGING_PAGE_SIZE);
-+
-+	for (i = 0; i < BTINTEL_PCIE_PAGING_NUM_PAGES; i++) {
-+		if (!dmam_alloc_coherent(dev, BTINTEL_PCIE_PAGING_PAGE_SIZE,
-+					 &page_p_addr,
-+					 GFP_KERNEL | __GFP_NOWARN))
-+			return -ENOMEM;
-+
-+		page_table->pages[i].addr_high =
-+			cpu_to_le32(upper_32_bits(page_p_addr));
-+		page_table->pages[i].addr_low =
-+			cpu_to_le32(lower_32_bits(page_p_addr));
++	if (hci_test_quirk(hdev, HCI_QUIRK_NON_PERSISTENT_SETUP)) {
++		clear_bit(BTNXPUART_FW_DOWNLOAD_ABORT, &nxpdev->tx_state);
++		set_bit(BTNXPUART_FW_DOWNLOADING, &nxpdev->tx_state);
 +	}
 +
-+	ext_ci_size = FIELD_PREP(BTINTEL_PCIE_EXT_CI_SIZE_MASK,
-+				 sizeof(*ext_ci)) |
-+		      BTINTEL_PCIE_EXT_CI_BLOCKING_MODE |
-+		      BTINTEL_PCIE_EXT_CI_VALID;
-+
-+	data->ci->ext_addr = p_addr;
-+	data->ci->ext_size = ext_ci_size;
++	err = btnxpuart_enable_supply(nxpdev);
++	if (err)
++		goto close_serdev;
 +
 +	return 0;
-+}
 +
- static void btintel_pcie_init_ci(struct btintel_pcie_data *data,
- 				 struct ctx_info *ci)
- {
-@@ -3827,6 +3912,12 @@ static int btintel_pcie_alloc(struct btintel_pcie_data *data)
- 	data->ci = v_addr;
- 	data->ci_p_addr = p_addr;
++close_serdev:
++	clear_bit(BTNXPUART_SERDEV_OPEN, &nxpdev->tx_state);
++	serdev_device_close(nxpdev->serdev);
+ 	return err;
+ }
  
-+	if (btintel_pcie_is_paging_supported(data)) {
-+		err = btintel_pcie_alloc_ext_ctxt_info(data);
-+		if (err)
-+			goto exit_error_rxq;
-+	}
-+
- 	/* Initialize the CI */
- 	btintel_pcie_init_ci(data, data->ci);
+@@ -1724,7 +1775,7 @@ static int btnxpuart_close(struct hci_dev *hdev)
+ 		nxpdev->rx_skb = NULL;
+ 	}
+ 	clear_bit(BTNXPUART_SERDEV_OPEN, &nxpdev->tx_state);
+-	return 0;
++	return btnxpuart_disable_supply(nxpdev);
+ }
  
-diff --git a/drivers/bluetooth/btintel_pcie.h b/drivers/bluetooth/btintel_pcie.h
-index 97267a7e9762..c12383fce9f3 100644
---- a/drivers/bluetooth/btintel_pcie.h
-+++ b/drivers/bluetooth/btintel_pcie.h
-@@ -133,9 +133,20 @@
- #define BTINTEL_PCIE_MDBGC_ALLOCATIONID_2		1
- #define BTINTEL_PCIE_MDBGC_ALLOCATIONID_3		2
+ static int btnxpuart_flush(struct hci_dev *hdev)
+@@ -1888,10 +1939,13 @@ static int nxp_serdev_probe(struct serdev_device *serdev)
+ 	if (IS_ERR(nxpdev->pdn))
+ 		return PTR_ERR(nxpdev->pdn);
  
-+#define BTINTEL_PCIE_DEVICE_ID_WCL_BZRI		0x4D76
-+#define BTINTEL_PCIE_DEVICE_ID_LNL_BZRI		0xA876
- #define BTINTEL_PCIE_DEVICE_ID_NVL_S_SCP2	0x6E74
- #define BTINTEL_PCIE_DEVICE_ID_NVL_Hx_SCP2	0xD346
- #define BTINTEL_PCIE_DEVICE_ID_PTL_FMP2		0xE476
-+#define BTINTEL_PCIE_DEVICE_ID_DRACO_0		0x2731
-+#define BTINTEL_PCIE_DEVICE_ID_DRACO_1		0x2732
-+#define BTINTEL_PCIE_DEVICE_ID_TTL_SCP2		0x9329
-+
-+/* Extended context information */
-+#define BTINTEL_PCIE_EXTCTXT_INFO_VER		0xA00A
-+#define BTINTEL_PCIE_PAGING_TYPE		0x0081
-+#define BTINTEL_PCIE_PAGING_NUM_PAGES		256
-+#define BTINTEL_PCIE_PAGING_PAGE_SIZE		(4 * 1024)
+-	err = devm_regulator_get_enable(&serdev->dev, "vcc");
+-	if (err) {
+-		dev_err(&serdev->dev, "Failed to enable vcc regulator\n");
+-		return err;
++	nxpdev->supply = devm_regulator_get_optional(&serdev->dev, "vcc");
++	if (IS_ERR(nxpdev->supply)) {
++		err = PTR_ERR(nxpdev->supply);
++		if (err != -ENODEV)
++			return dev_err_probe(&serdev->dev, err,
++					     "Failed to get vcc regulator\n");
++		nxpdev->supply = NULL;
+ 	}
  
- /* Causes for the FH register interrupts */
- enum msix_fh_int_causes {
-@@ -279,6 +290,17 @@ enum {
- #define BTINTEL_PCIE_TLV_TYPE_ECL_MEM_ADDRESS         0x07
- #define BTINTEL_PCIE_TLV_TYPE_SMEM_ADDRESS	      0x08
+ 	if (nxp_m2_connector_is_available(&serdev->ctrl->dev)) {
+@@ -1944,6 +1998,9 @@ static int nxp_serdev_probe(struct serdev_device *serdev)
+ 	if (bacmp(&ba, BDADDR_ANY))
+ 		hci_set_quirk(hdev, HCI_QUIRK_USE_BDADDR_PROPERTY);
  
-+/*
-+ * Extended context info size, written to ctx_info.ext_size
-+ * bits[0:15] - extended context info size in bytes
-+ * bits[16:29] - reserved
-+ * bit[30] - blocking_mode
-+ * bit[31] - valid
-+ */
-+#define BTINTEL_PCIE_EXT_CI_SIZE_MASK		GENMASK(15, 0)
-+#define BTINTEL_PCIE_EXT_CI_BLOCKING_MODE	BIT(30)
-+#define BTINTEL_PCIE_EXT_CI_VALID		BIT(31)
++	if (nxpdev->supply)
++		hci_set_quirk(hdev, HCI_QUIRK_NON_PERSISTENT_SETUP);
 +
- /*
-  * Struct for Context Information (v2)
-  *
-@@ -319,7 +341,8 @@ enum {
-  *	 0=BT DBGC, 1=WiFi DBGC, 2=NPK }
-  * @dbg_preset: Debug preset
-  * @ext_addr: Address of context information extension
-- * @ext_size: Size of context information part
-+ * @ext_size: Size of context information extension, with the blocking
-+ *	mode and valid bits (see BTINTEL_PCIE_EXT_CI_*)
-  *
-  * Total 38 DWords
-  */
-@@ -709,6 +732,46 @@ struct btintel_pcie_ini_dump_info {
- 	/* no cfg_names for BT - keep zero-length */
- } __packed;
+ 	err = hci_register_dev(hdev);
+ 	if (err < 0) {
+ 		dev_err(&serdev->dev, "Can't register HCI device\n");
+@@ -1993,6 +2050,7 @@ static void nxp_serdev_remove(struct serdev_device *serdev)
+ 	}
  
-+/* TLV describing the paged DRAM table
-+ * @type: The TLV id
-+ * @len_dw: The TLV payload length in dwords
-+ * @high: The MSB of the paged DRAM table address
-+ * @low: The LSB of the paged DRAM table address
-+ * @size: The size of the paged DRAM table in bytes
-+ */
-+struct btintel_pcie_paging_tlv {
-+	__le16	type;
-+	__le16	len_dw;
-+	__le32	high;
-+	__le32	low;
-+	__le32	size;
-+} __packed;
-+
-+/* Extended context info, pointed to by ctx_info.ext_addr
-+ * @version: The extended context info version
-+ * @size_dw: The size of all the TLVs that follow in dwords
-+ * @paging: The paging TLV
-+ */
-+struct btintel_pcie_ext_ctxt {
-+	__le16	version;
-+	__le16	size_dw;
-+	struct btintel_pcie_paging_tlv paging;
-+} __packed;
-+
-+/* Paged DRAM table
-+ * @num_of_pages: Total number of pages allocated in host DRAM
-+ * @bytes_per_page: Size of each page in bytes
-+ * @pages: DMA address of each page
-+ */
-+struct btintel_pcie_page_table {
-+	__le32 num_of_pages;
-+	__le32 bytes_per_page;
-+	struct {
-+		__le32 addr_high;
-+		__le32 addr_low;
-+	} pages[BTINTEL_PCIE_PAGING_NUM_PAGES];
-+} __packed;
-+
- /* struct btintel_pcie_data
-  * @pdev: pci device
-  * @hdev: hdev device
-
-base-commit: e0e943a9dbcd7675652e2900d09e8595f28f724e
+ 	ps_cleanup(nxpdev);
++	btnxpuart_disable_supply(nxpdev);
+ 	hci_unregister_dev(hdev);
+ 	reset_control_assert(nxpdev->pdn);
+ 	if (nxpdev->pwrseq)
 -- 
-2.43.0
+2.34.1
 
