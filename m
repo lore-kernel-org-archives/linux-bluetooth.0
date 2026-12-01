@@ -1,79 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796146180;
-	b=fa3wqk75mqXoYiItvWRx11U+26WFvGS4gfDCUYj3fNfeC+az/JLSIor5B2fm49bvPqiz
-	 vq6twcJw4T1ckLi3CUWiJWlH4b3IvuVmVzBZaSe0edvZ0LBHtGrVAsFIBvPjE5+XV80xj
-	 bGwbq8ke/mnyiHN1kto+gACbMRpyxpcpknsecth4xFhRwowaBfrVf0odugSWVHZIV/3ZC
-	 b/A7tJ63ssJjal2K+frOapSG04vcRoU2cezzKDgTgoDioQaQ59RlrtoC82cTCB0/5nDk1
-	 FPbW/ZJ5ZYC0h6NfIy4n/TlK/YhxZaJ85YkbgxkkfC3GbtaS48PusfnTlcTt/z/rUDw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146180;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CS+lv1pHnts2e5qIKqoYPsBwPqdbObgyYdHkFdZctkc=;
-	b=ozTZM3KPGGtQlcIzLhEJKaGE7m7ewE8HB8MBZcfnkzWob5Vfz7eflg7Dhyt+BK9im9PU
-	 9gIjDGYNEFaQVFMRvs+48byUwsnNqLahpl4CbXGTaMILl8Z2WbK2uwlqc51yOzWy4dMIJ
-	 hTrqW19zzD9bWvOeA3KY7LkN+bpjS024q9pZxfaBe0CwMYYPWG3V+uA9g8oNKBBrHQxcN
-	 GJj25KvWy6RJYinhERkBb+5wPvZXGNCsPt9HsVk1SbBdrHxqJ1taxs48sO4JO6Lns/gAE
-	 88ehk1SZR7VV+QHm/fR2I98ult290Su+PUwd238TPFPnGb7mt4db41MgbZGp67FRIOA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKPTFXfY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E54B8606A31A;
-	Tue,  1 Dec 2026 17:29:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKPTFXfY
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796146179;
-	b=dUpr7Bznq9LS3pj751fd2DW/xgvkgm1fs7tiRyJr0Y5wjq72m80Gv3kCl6zpXVrfA5HO
-	 ruh2N+JMYQ49L5dmU9/DDi4zTXbr8ZfBMl3t1WlX/L/v9d0vsrE5V5euEOHa2TZvti1nh
-	 5bpvYe6VVhqy9UfikWGqLtnshFVLlKWSsTHuspNsc2Pei6Gifw2JGYy0DosFBXg3nUE1+
-	 Uw+XhbAPH6jbwX3rNfYU+1ZRfzkSDG2Z4iPUgvrmJv3b9yzJcudpgFBqjl5AVD9cP18+R
-	 Wi1wSVzghjnR6mOfInz7bdGMVVu9Z1gUs06bnuVjsVf7jzSUVOhYORVhaU9UqrRSA6g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796146179;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CS+lv1pHnts2e5qIKqoYPsBwPqdbObgyYdHkFdZctkc=;
-	b=2Q/4VtyYKwPIINVW0Wrbx61r5GznUwFEI1/iuOvet4jEP0xNMoRvK0rxcNZNsGozLzJD
-	 VGWucbuIn9JLWhiX4JGjtPj5RpKQfrjGCuTqNRCutnJxI62Q+GJ4b6qdrrgmI803+rSvZ
-	 5xSrPEXpuTbujM9OJ6QjlnOe+04auk7Z05RQoSBCJ+ECoB5+IkaglJ3tAaoSf5A7iCWQC
-	 o+vQy0VsZBHzTuq0nssoLfmup8BEDP6QNi7/yhdW2ERKGGoo0f63mOyI9nxqnKsofEjpQ
-	 9Qycai8+QNzI8YodN8VqdaDdheadnm2M9FPgFn90pxLkFQCdrHjgyG05T8RTPf+2tFg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796151814;
+	b=1dvfLMaZcpmbmYkamXBywasDWZBFPIajDzpHoAxchQFNTjJ7kV8HPQDLX2ARRMJk014r
+	 oL7WxZBadLWA7jGOLAOJJ/Y2/AjgOIoHxbL3al3005If0vx7gXKqeHYdF6ykyqVkpNCZb
+	 2mw+Ul9N18Va2XXDu2if6bPeRzKeyDMX7ErNfvRjh5uybbLePHwc3rY/7WEcUkMLUnDs2
+	 q14frXHUpKpfjb5FUUhlJhAc7SRulXaHysbz1w8WaHSI9q74QXPQ0pA/CiK+VjZXXEq5k
+	 dvdQun/xfEsr1Ca36LxegRGVKGOAvrbBUVEEgRH5BM5QTKkdNiRiFpql/ees7UAQ67g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796151814;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=O8NkacMaamZ5ZMdmUkKM65iMka9EM3WZy977KnHkUdc=;
+	b=txwJQgOeUOR9UbgH0zjwFd3p4+pGW9MaXFBcObVWnexmNC3TMWyQVIpyygALZ6U5t/e/
+	 1nnkkRn9/34BXQheJ+lU5E3jMkON1Yp7xdKF1f3z0fFHOI78kPmnfYyKjEbeZ0zBwWyvX
+	 zF8k0EOR5WE/O59B7M0I7lAaNFBDmyv7zrP2GKSU3OgZ+cec1DHH3ErShPEmXixLb9MVS
+	 lEwe/LfMWfNUH6sxCKIWu4lDKHHptta7VuptoC98Jyz18q4/ORMR18v159Pc7QgmMlou5
+	 GFIzM7a3h7EK4Y4o4/lMyQ8z2jF8Qjw4fk6+rD+LoxMP+G7WCOAicQF8ZSbtWMeT3NA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HBlmaFMw;
+	arc=none smtp.remote-ip=209.85.222.48
+Received: from mail-ua1-f48.google.com (mail-ua1-f48.google.com [209.85.222.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AD87C1F000C1;
-	Tue,  1 Dec 2026 17:29:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796146179;
-	bh=CS+lv1pHnts2e5qIKqoYPsBwPqdbObgyYdHkFdZctkc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=kKPTFXfY36Ty0nm23YaMwdwmtWr7LlzGM0vUxhKOCJR/arIuVp/7l6QS2RtByt/wv
-	 gyKW23jCzkpTPaNqg5q6PBmsFa7XCJlz1zi9tLSRAkTju1zL9K9xl8S8nKjCb9dhQl
-	 rOPUKPRbkDMoRQJ+OUaC5/J9zl1rAHQ2+8n79IrtdNtUKgSYR7yD+I7n6HcN4lW+zl
-	 iXoCi/0BFJ2lDFgbJTFFheqKd8ubCGKBg8TmC0ZXWtC0o+AUpG+Xl4HDC1NvZ8Ukq6
-	 8puxXTtQOaVoISvtMyryS5CpXLqsB2Qee/vNl6xDXLJpgRfkozvc6JqXgxI7u1swmP
-	 FDzEYqORyCdZw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 05D844EEE0;
-	Tue,  1 Dec 2026 17:29:38 +0000 (UTC)
-From: Birk Skyum via B4 Relay <devnull+birk.skyum.pm.me@kernel.org>
-Date: Tue, 01 Dec 2026 18:29:37 +0100
-Subject: [PATCH v3] Bluetooth: hci_qca: Reset the in-band sleep state on
- power off
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCE5E606A320
+	for <linux-bluetooth@vger.kernel.org>; Tue,  1 Dec 2026 19:03:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCE5E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HBlmaFMw
+Received: by mail-ua1-f48.google.com with SMTP id a1e0cc1a2514c-99e1b352df9so3475110241.1
+        for <linux-bluetooth@vger.kernel.org>; Tue, 01 Dec 2026 11:03:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796151813; x=1796756613; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=O8NkacMaamZ5ZMdmUkKM65iMka9EM3WZy977KnHkUdc=;
+        b=HBlmaFMw0p+xYF/3yhhgeDazm7KcfuRKV0WaMzHgZcJMpvs4hcYncJYMfM/76+BTxa
+         CaSF2+n+Wvt4DD3qYtsgg/lvaMmWDOKQrH0MRNlqPknFsEgQGPfRrhCI5R5xYO3hFCwd
+         dyljuJdwnKbcZvEWfDdOb95+xQccPm7m6YBlXkTWFi1zKBl9bHYp93ytuX1Jd5hMxDQv
+         P8uqlERsrA7yhn7bO1DYt6RJQ3zkYCe8pOqxvBK759heDpKDmq1n4Nxx/CqrYlS54viR
+         R84WMWkSkqWffAU4WkyXyfZkxeYyQ3FQSBGPTM4+3XmKLxDWzmrKEaJVDI6FbgFXY/Ib
+         JfOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796151813; x=1796756613;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=O8NkacMaamZ5ZMdmUkKM65iMka9EM3WZy977KnHkUdc=;
+        b=m7ya47o6mgVCLL49NofhG0qtD6p9WzZ+FoCdXYX2V+y4Fu8YB2TmdP3QLO25+w/p7A
+         rOFrtL0qALibv1cV83gEAqWVmmPOKxsDzX4z9KN9/pCVcSwvPX2u6cxiypXcikAeT7Pc
+         2w5xododgnbYNCbWBUisGs2sZr2mx5CNdwSg1Kr6sxu2yZe5WGz38tmhymepm2hwK+Z1
+         sr4qURYymagdyEw35U5ePzw5YW4gRjdoVtAVAyg0vg6V9GlL3/e0twfdFZcAP0yVBuKL
+         9l2dbE350AwfoJo9J/aK6hS/qxrvOzCtbC+viwT52ZE/M64NJ/qlt/zgwrRezqaqDWoD
+         jWPA==
+X-Gm-Message-State: APuU4Z8k/wdhGOus/4E4UJfg73PF/m+MKMd6UXDlijDHbNwtFuXCFk56
+	vUquQZWzPH4aPPkvtXX5wU1QQgvMzM4BzhWecdj7R4jwVSOPZNOj5rtrztcoxAmxxwY=
+X-Gm-Gg: AZFdTZdrvaUZlYCcEBn8Oc87k+q5jRio5J93kdLEd+0LrOyP/bynIM4kiFNeAv9+KWq
+	vtQyw+3gNFZ/TwfRK9jRwCzKZjUUjaHG+jto++T3x+PgI2lIYjBvdhnD9X17Oiz5yrK7XLWvO1m
+	LxiC0mgiXcdAwdCCwyYrvhMwa/Tb8nG3GbCo0HFQzSJczMiNzJ3ss6MnB/uIlNo7uMLLrNmk0vs
+	03mQiG2QeHXG4FB33C1uqPgMscidiUNhUGhaUTnieBWuef1rMUHL34kBN5qUVRucOcKH/1+kPrE
+	zjIp35EqFiv1UqeWxZ+n3B59aYs1bijdBrWAqumAZWHD+EH2VEixAG7zJX80nhAeLnVzTZBXAsF
+	AwpNARql5W0z3YDOnvPCvZiyRT0FdmlGSCbPyZrwgCOI4tJuWLgEF1grtNvEnxGsjSkQU1kzoWa
+	GrnV8zJBmLzkAJ6EZxjEyZDQnXW16TB8GxiQaJ8r6cdWGhNfRK7pj7hXj6RZPiYhv1fLcPCYc9n
+	sO5oWS5Dj/A1I3F9FQCmaDm7knqSBJ3R48Gsa9ZpWgEUy/O8PBt/i7PEBjNVv6wRHS9JYX7c+kZ
+	FgVEXu2acLeru4N7VEnoDY0V8B0dN+QD9dgC9Cjj90IRPmuB4LyzN4IqyOtNiUNnqOnN4FILYpJ
+	QnU3vlEj6vSWc4WFK9vtMlZV8O2cN19tmLy6PtDM5H7d1L07AYLLtPCUlCI+rdABsT26pcHm0BF
+	7p
+X-Received: by 2002:a05:6102:41ab:b0:7cc:2152:4f79 with SMTP id ada2fe7eead31-7d73943e0b5mr23291421137.16.1796151812202;
+        Tue, 01 Dec 2026 11:03:32 -0800 (PST)
+Received: from lvondent-mobl5 ([72.188.211.115])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99e6dfc0b22sm38919229241.6.2026.12.01.11.03.31
+        for <linux-bluetooth@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 11:03:31 -0800 (PST)
+From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+To: linux-bluetooth@vger.kernel.org
+Subject: [PATCH v12 0/6] L2CAP: Fix channels being established with insufficient security
+Date: Tue,  1 Dec 2026 14:03:19 -0500
+Message-ID: <20261201190325.110874-1-luiz.dentz@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -83,153 +93,206 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-bluetooth-hci-qca-ibs-reset-v3-1-87a25a8dc998@pm.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBAF0KuUWTuQRLHiVcRFkn7NiDSaSYtQe
- vdGXb7NW0hRBErnbqGCWVTy2LDfdRSTH+9gGZrJGXe0zlgOzwk155o4ReF39CxBuUBR2Z48Ag5
- 9742hNrwKbvL57Zfr3zqFB2L9lrSuG5qSp0N/AAAA
-X-Change-ID: 20261201-bluetooth-hci-qca-ibs-reset-18aebe477a00
-To: Bartosz Golaszewski <brgl@kernel.org>, 
- Marcel Holtmann <marcel@holtmann.org>, 
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Vladyslav Tymoshchuk <tvlad744@gmail.com>, 
- linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Birk Skyum <birk.skyum@pm.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796146177; l=5419;
- i=birk.skyum@pm.me; s=20261201; h=from:subject:message-id;
- bh=Q32ngvuAKUpFTwVoU77Hwr3o0ZoAzLgPmB+GBsve7Bc=;
- b=g1Il8H3O1EOL9UwQ93ZjtR5/6hfR1GfmWgwSpABkg6hEB31DwiQLdfHTdY8dPCdzqSK343PKD
- 3TzIs1pQjBQBO1jOSz0+UevyYfNinBKKsqV0GVhFBQwBARYTIebTaoP
-X-Developer-Key: i=birk.skyum@pm.me; a=ed25519;
- pk=larBsKApouuUWo4r/sm8B5rrJR9lnlpxuR0Cc29nYu8=
-X-Endpoint-Received: by B4 Relay for birk.skyum@pm.me/20261201 with
- auth_id=1710
-X-Original-From: Birk Skyum <birk.skyum@pm.me>
-Reply-To: birk.skyum@pm.me
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Birk Skyum <birk.skyum@pm.me>
+From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-qca_power_off() cuts the power of the controller but leaves the host
-side of the in-band sleep (IBS) protocol as it was. tx_ibs_state and
-rx_ibs_state are initialised in qca_open() only, so a controller that
-qca_setup() powers on again meets whatever state the last session ended
-in.
+l2cap_security_cfm() lowers the security level of a channel to the one
+of the link when encryption completes, and accepts channels waiting for
+the security to be met as long as the status is success, so a channel
+can end up established, or be offered to a listener using
+BT_DEFER_SETUP, over a link that doesn't meet the security level it
+requires, e.g. if the peer disables encryption while the channel waits
+for userspace to authorize it.
 
-If that state is HCI_IBS_TX_AWAKE, the host sends the frames after the
-next setup without a wake indication. qca_hci_shutdown() stops both IBS
-timers, but the pre-shutdown command it sends afterwards goes through
-qca_enqueue() and arms tx_idle_timer again for 2 s, so a power on within
-those 2 s finds the state at AWAKE. On a OnePlus Pad 3 (WCN7880) this
-happens with a power off and on within 2 s, and at every boot of a board
-without local-bd-address when user space sets the address right after
-the controller registers. The controller comes back asleep, and the
-first command after it has gone to sleep breaks the link:
+The first patch disconnects the link when the encryption key size
+couldn't be read or is too small, since the upper layers were only
+notified of the error, leaving the channels already established open over
+a link that is no longer encrypted.
 
-  Bluetooth: hci0: Frame reassembly failed (-84)
-  Bluetooth: hci0: Opcode 0x0c56 failed: -110
-  Bluetooth: hci0: crash the soc to collect controller dump
+The second patch fixes deferred LE Credit Based and Enhanced Credit
+Based channels being disconnected by their timer once accepted, since
+they were moved to BT_CONNECTED without stopping it.
 
-The timer left armed can also send HCI_IBS_SLEEP_IND in the middle of
-the next setup.
+The third and fourth patches fix the handling of Enhanced Credit Based
+requests when only some of their channels are refused, e.g. when the
+listener limits the number of channels: the response accepts the
+channels that were authorized instead of rejecting all of them, and the
+socket of a refused channel is no longer leaked. The refusal done by the
+fifth patch relies on them.
 
-If the state is HCI_IBS_TX_WAKING, the host is waiting for a wake
-acknowledgment, and qca_hci_shutdown() has deleted the timer that
-sends the wake indication again. The setup still works, because frames
-bypass IBS while QCA_IBS_DISABLED is set. Once the flag is cleared,
-qca_enqueue() puts every frame on tx_wait_q and nothing takes it off:
+The fifth patch makes l2cap_security_cfm() compare the security level
+of the link with the one required by the channel, which is now kept
+apart from the one of the link in min_sec_level: encryption completing
+below it is a downgrade, so the channel is no longer lowered to match
+it but disconnected, or refused if it was still pending, and the link is
+disconnected if the channel is a fixed one since it can't be
+disconnected at L2CAP. Channels waiting to be accepted or started only
+proceed if the link is encrypted and meets their security level, and
+deferred LE and Enhanced Credit Based channels are refused when
+userspace authorizes them if it no longer does.
 
-  Bluetooth: hci0: QCA setup on UART is completed
-  Bluetooth: hci0: Opcode 0x0c03 failed: -110
+The sixth patch makes a BR/EDR channel visible to the listener only
+once it is offered to it, after the security is met, instead of as soon
+as the connection request is responded as pending, so a listener that
+accepts without waiting to be notified can't authorize a connection
+while authentication is still pending.
 
-A restore from hibernation gets there on a Lenovo Yoga Slim 7x
-(WCN7850). The controller has been through a power cycle, while the
-restored kernel holds the state from before the image was taken. Its
-wake indications go unanswered, the commands behind them time out, and
-the core closes the device and sets it up again. From then on
-tx_ibs_state reads 1 in debugfs and Bluetooth stays dead until hci_uart
-is reloaded.
+The tests are sent to the BlueZ mailing list as "[PATCH BlueZ v4 0/6]
+Add tests for security of deferred setup", which also updates L2CAP
+BR/EDR Client SSP - Success 2 to set an IO capability that allows the
+BT_SECURITY_HIGH it requests, otherwise it fails with this series since
+the channel is no longer connected with a lower security level.
 
-When the controller loses power, cancel the IBS work, wait for the IBS
-timers, drop what was queued and put both sides back to asleep, which
-is where qca_open() starts. The timer callbacks take hci_ibs_lock, so
-the timers are deleted outside of it. All callers of qca_power_off()
-can sleep, and the work items do not call it.
+A channel requiring a security level that pairing can't provide, e.g.
+BT_SECURITY_HIGH when the IO capability is NoInputNoOutput, is now
+refused instead of being connected with the security level the link
+ended up with.
 
-Fixes: 3e4be65eb82c ("Bluetooth: hci_qca: Add poweroff support during hci down for wcn3990")
-Cc: stable@vger.kernel.org
-Co-developed-by: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-Signed-off-by: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-Signed-off-by: Birk Skyum <birk.skyum@pm.me>
----
-Changes since v2:
-- Rebased onto bluetooth-next (e0e943a9d) after the qca_serdev refactor
-- Dropped Assisted-by: trailer per Bartosz Golaszewski's review
-- No functional changes from v2
-- v2: https://lore.kernel.org/r/20261014180201.57109-1-birk.skyum@pm.me
+v12:
+ - Suspend a deferred Enhanced Credit Based channel when it is
+   authorized until the response of its request is sent, so it can't
+   send data before it, and purge the queue of a refused channel.
+ - Lock the socket in l2cap_sock_resume_cb() with the nesting level of
+   the channel, since the response now resumes sibling channels.
+ - Resume a deferred channel suspended for a security level requested
+   with BT_SECURITY once it is met.
+ - Annotate __l2cap_le_connect_rsp_defer() with the locks it requires.
+v11:
+ - Lock the socket killed from l2cap_sock_teardown_cb() with the nesting
+   level of the channel, like the rest of it, since it can be called with
+   a sibling channel locked, which lockdep reported.
+v10:
+ - Add a patch stopping the timer of deferred LE Credit Based and
+   Enhanced Credit Based channels once accepted, which disconnected them
+   after being established.
+ - Decide whether each channel of an Enhanced Credit Based request is
+   accepted only once, when building the response, and derive the result
+   from it, instead of counting them first, which could disagree.
+ - Only set the security level requested with BT_SECURITY once it is
+   accepted instead of restoring it if it fails, so a transient value is
+   never seen by the other channels.
+ - Disconnect the link when a security upgrade requested for a fixed
+   channel fails, since it can't be disconnected at L2CAP.
+v9:
+ - Decide per channel whether the response to an Enhanced Credit Based
+   request accepts it, so it always has as many destination CIDs as the
+   request even if a channel changes after the result was decided.
+ - Don't delete a refused Enhanced Credit Based channel before the
+   response of its request when it is closed again, e.g. by its owner or
+   its timer, and refuse an accepted one that is closed before the
+   response instead of disconnecting it.
+ - Only leave alone the Enhanced Credit Based channels accepted and
+   waiting for the response in l2cap_security_cfm(), so outgoing deferred
+   ones in BT_CONNECT are still refused when the link doesn't meet their
+   security level, and don't include those in the request of the others.
+ - Check the security level when authorizing any deferred channel, not
+   only LE and Enhanced Credit Based ones.
+ - Disconnect an established channel whose security upgrade failed
+   instead of leaving it suspended.
+v8:
+ - Add a patch disconnecting the link when the encryption key size is not
+   valid, which was sent separately before.
+ - Only count the channels the response of an Enhanced Credit Based
+   request includes when deciding its result, since idents are not
+   unique among the channels of a connection.
+ - Kill the socket of a channel without an owner from
+   l2cap_sock_teardown_cb() instead of tearing the refused channel down
+   early, which left the channel in the connection without a socket,
+   covering the sockets never accepted as well as the ones released.
+ - Refuse the channels in BT_CONNECT whenever the link doesn't meet their
+   security level, not only on a downgrade, so they are also refused if
+   the connection request was already sent.
+ - Make all the channels wait while the link is waiting for the
+   encryption to be enabled instead of only the pending ones.
+ - Don't disconnect the Enhanced Credit Based channels accepted while the
+   response of their request is pending on a downgrade, since the peer
+   doesn't know about them yet, refuse them in the response instead if
+   the link doesn't meet their security level by then.
+v7:
+ - Add a patch fixing the response to an Enhanced Credit Based request
+   rejecting all of its channels, including the ones accepted, when only
+   some of them are refused.
+ - Add a patch fixing the socket of a refused Enhanced Credit Based
+   channel being leaked when the others of the request are still pending.
+ - Authentication completing before encryption is enabled is not
+   considered encryption being disabled: channels in BT_CONNECT and
+   BT_CONNECT2 wait for it, and fixed channels are not disconnected.
+ - Also refuse outgoing channels in BT_CONNECT on a downgrade when the
+   connection request was already sent.
+ - Restore the security level requirement of a channel if setting it
+   with BT_SECURITY fails.
+v6:
+ - Evaluate the requirement of the channel in l2cap_security_cfm() after
+   taking chan->lock, since it can be changed by setsockopt() meanwhile.
+ - Treat encryption being disabled as a downgrade for fixed channels,
+   since l2cap_check_encryption() doesn't handle them, and don't resume
+   channels the link doesn't meet the security level of.
+ - Also refuse outgoing channels in BT_CONNECT on a downgrade.
+ - Close a deferred channel refused when userspace authorizes it with the
+   channel kept locked, so it can't be authorized by another thread
+   meanwhile.
+v5:
+ - Require the link to be encrypted for channels above
+   BT_SECURITY_LOW, since the security level of the link is updated when
+   authentication completes, before encryption is enabled.
+ - Disconnect the link if a fixed channel is downgraded no matter its
+   state, so one still waiting for security doesn't bypass it.
+ - Keep the security level required by a channel in min_sec_level
+   instead of comparing with sec_level, which follows the one of the
+   link, so channels that only asked for BT_SECURITY_LOW, like SMP, are
+   not considered downgraded when the link is paired again with a lower
+   security level.
+ - Refuse deferred LE Credit Based and Enhanced Credit Based channels
+   when userspace authorizes them if the link doesn't meet their
+   security level, instead of closing them from l2cap_security_cfm(),
+   since rejecting an Enhanced Credit Based channel deletes the others
+   of the same request.
+ - Refuse deferred LE Credit Based channels in l2cap_security_cfm() when
+   the link doesn't meet their security level.
+v4:
+ - Disconnect the link instead of the channel if a fixed channel is
+   downgraded, since it can't be disconnected at L2CAP.
+ - Call chan->ops->close() when a channel was deleted by the downgrade,
+   so its socket is not leaked, and also refuse deferred LE Credit
+   Based channels in BT_CONNECT2.
+ - Only start channels in BT_CONNECT if the link meets their security
+   level.
+v3:
+ - Don't use l2cap_chan_check_security(), which may start
+   authentication or encryption, compare the security levels instead.
+ - Treat encryption completing below the security level of a channel as
+   a downgrade and disconnect it instead of lowering its security
+   level.
+ - Only let accept() return children in BT_CONNECT2, as
+   bt_accept_poll() does.
+v2:
+ - Drop BT_SK_ACCEPTED and the changes to l2cap_sock_defer().
+ - Add the second patch for listeners accepting while the security is
+   still pending.
 
-Changes since v1:
-- Cancel both IBS work items and wait for both timers before the reset,
-  with the timers deleted outside hci_ibs_lock, and flush after that, as
-  the Sashiko review of v1 pointed out (Vladyslav)
-- Describe the AWAKE trigger next to the WAKING one
-- Add Fixes: and Cc: stable
-- v1: https://lore.kernel.org/r/179163212446.46972.2306254853726299632@pm.me
+Luiz Augusto von Dentz (5):
+  Bluetooth: hci_event: Disconnect if the encryption key size is not
+    valid
+  Bluetooth: L2CAP: Fix deferred LE channels being disconnected once
+    accepted
+  Bluetooth: L2CAP: Fix rejecting all Enhanced Credit channels if one is
+    refused
+  Bluetooth: L2CAP: Fix leaking sockets released before their channel is
+    deleted
+  Bluetooth: L2CAP: Don't offer deferred channels before security is met
 
-Testing notes (carried from v2, identical code):
-- Vladyslav tested this patch on a OnePlus Pad 3 (SM8750, WCN7880): in
-  five quick power cycles, four fail without it and none with it [1].
-- On a Lenovo Yoga Slim 7x (X1E80100, WCN7850) with v7.3-rc7, debugfs
-  reads tx_ibs_state=2 and rx_ibs_state=1 after power off on stock and
-  0 and 0 with this patch.
-- Compiled cleanly on arm64 against bluetooth-next with W=1.
+Mohammed Alquraini (1):
+  Bluetooth: L2CAP: Fix accepting channels with insufficient security
 
-[1] https://lore.kernel.org/r/20261014162025.3733-1-tvlad744@gmail.com
----
- drivers/bluetooth/hci_qca.c | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ include/net/bluetooth/l2cap.h |  10 +-
+ net/bluetooth/af_bluetooth.c  |   6 +-
+ net/bluetooth/hci_event.c     |   8 +
+ net/bluetooth/l2cap_core.c    | 280 +++++++++++++++++++++++++++++++---
+ net/bluetooth/l2cap_sock.c    |  89 +++++++++--
+ net/bluetooth/rfcomm/core.c   |   1 +
+ 6 files changed, 361 insertions(+), 33 deletions(-)
 
-diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-index d51db761f..835874260 100644
---- a/drivers/bluetooth/hci_qca.c
-+++ b/drivers/bluetooth/hci_qca.c
-@@ -2265,12 +2265,25 @@ static void qca_power_off(struct hci_uart *hu)
- 	bool sw_ctrl_state;
- 
- 	/* From this point we go into power off state. But serial port may
--	 * still be open, stop queueing the IBS data and flush all the buffered
--	 * data in skb's.
-+	 * still be open, stop queueing the IBS data.
- 	 */
- 	spin_lock_irqsave(&qca->hci_ibs_lock, flags);
- 	set_bit(QCA_IBS_DISABLED, &qca->flags);
-+	spin_unlock_irqrestore(&qca->hci_ibs_lock, flags);
-+
-+	/* The controller loses the IBS state with its power and comes back
-+	 * with both sides asleep, as qca_open() assumes. Stop the IBS work and
-+	 * timers, drop what they queued and start over from there.
-+	 */
-+	cancel_work_sync(&qca->ws_awake_device);
-+	cancel_work_sync(&qca->ws_awake_rx);
-+	timer_delete_sync(&qca->wake_retrans_timer);
-+	timer_delete_sync(&qca->tx_idle_timer);
-+
-+	spin_lock_irqsave(&qca->hci_ibs_lock, flags);
- 	qca_flush(hu);
-+	qca->tx_ibs_state = HCI_IBS_TX_ASLEEP;
-+	qca->rx_ibs_state = HCI_IBS_RX_ASLEEP;
- 	spin_unlock_irqrestore(&qca->hci_ibs_lock, flags);
- 
- 	/* Non-serdev device usually is powered by external power
-
----
-base-commit: e0e943a9dbcd7675652e2900d09e8595f28f724e
-change-id: 20261201-bluetooth-hci-qca-ibs-reset-18aebe477a00
-
-Best regards,
---  
-Birk Skyum <birk.skyum@pm.me>
-
+-- 
+2.56.1
 
