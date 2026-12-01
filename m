@@ -1,85 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796108397;
-	b=D5IpVM8xLaJwWS4j4RUiwwkksXuT15iaM0uxeUt4T8RiN05OtbpzXXtYdoXLqTQ8iOjG
-	 jbbRY0V2uZ9gzp9waYvvU3ILB4bwOA15wMPo7IvzSW01dVEzOhyk2T2HLjzKDYaEkR6va
-	 IkqL2/ctV5RDbMIUOnkPcL0o8ITp1D/RDhlk/bX8N8KEN9tgZDifHPTnpgSQhjQY73kR4
-	 GJ0VSHJd4OLGZQg62M1UOoACCAwOLpeyU2GF+oBmU0xdFynu7cCGKDt2QTURcHWKEWb0x
-	 4AXvHYI7+cES7Bp8S9ZwPVxiF/uxWkLKvhJtniXnOJLrL+ceDB8/bRPHdKQR9kMNPgQ==
+	t=1796108435;
+	b=XFJL0sZ/CQ+8rRRiIHHAbkcHs/4KroZuIHaVX76tywp7eQjdkt6ZXFaD1EtjcKD/ObLm
+	 3iKzdaKfrSbN+TyWu4GVmK+Qj3KZKXYqnCp7rkH27JqwoFsxbPcrd69gazMrCExOZ/AJR
+	 UGsz7/Od7e6JWxkZVVJPG/56cb6b23xzATmFCGRYK//Hjlcfh5+4JhlYGN78weHroowWl
+	 Pia/WuyfZfS7FEhCFFYdyr1dqEpomZOV8hxexAohnuUoDz5+3PjDHECgzqjaWSSfnSasE
+	 PLGhcN3Xe3ixHiZpGzoVgyX7p0hRP/Gpg2EIw/rkHxhq0F/IBoq7+sVfRabaahpgt+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796108397;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796108435;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=Zi74akTsbEv0aeXDugPzN9GUP8uVrYyX4I90LIcgFss=;
-	b=UWO2TIvpG9UDxOwKT68IPSKSOnh3nr1oRyBawD3Oli0rgykYwuMTVrngDTBlogVXrRRB
-	 Ssl9ZIwj941vIAzC6kzVaf79B8dsuJwGxjU04T6VW0BE4OJT2UK26trBFffTeVCQiBPuT
-	 fxFlo2Pr/cxhLoAuq2VG2pT4Z0D6zTeu091mJCToy3LPXFC3O9Kz7rz14EMvyoj/dJ2NR
-	 K1R9DwFnv1+ouN0BT9D/+cWhYBRCy3Gvjo1kUoNuZSyHhzbI0MyDgQnKuYSb2dlIQWwC9
-	 iTHGd8C4pDTX/ObxWpSjKavPx/FO9CG4B4H+GrVtgKLIeNI5VZpw2KyaTp7T82Jq2Rg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=MBtQ6yWkR1apqck8cVJk/uTLKAt5sJ62L9jMNGTAiAI=;
+	b=hrykwJ3h2+tByPMIO5QwBX500T4HUAqIYcd/XNH//a43kasv1dQbXyhOqj30sAmpEjqT
+	 DvV61MMtx5GsdIhuitJqidWwltntQ0+IwmoxyHR5mpqlm9OMsdeOfaSvRVwBQ54Fvetqu
+	 MVPZv8kaChEqmcZ7aGz8sfVl6ZUACBlqQUWkavM+stGOpsbZVGmE+6ruZ1W2o290V3rgM
+	 6h14mlk1jBFBPNsn1+ugXbjIOBgl5bI7gE0QPdOKAnMZmV3Jnj91DWbqMNnfpLxpWWsLM
+	 R7+Nu6ZXABJdvb/UG49s1Qe2OTNlCJ7fhWP5UNrWqM6Z2ybSWmRtg1efF0RdFzVqEPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GjZ65vE2;
-	arc=none smtp.remote-ip=209.85.167.180
-Received: from mail-oi1-f180.google.com (mail-oi1-f180.google.com [209.85.167.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pGdt44Dr;
+	arc=none smtp.remote-ip=209.85.160.178
+Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76EFD606A682
-	for <linux-bluetooth@vger.kernel.org>; Tue,  1 Dec 2026 06:59:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76EFD606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54D71606A6B3
+	for <linux-bluetooth@vger.kernel.org>; Tue,  1 Dec 2026 07:00:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54D71606A6B3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GjZ65vE2
-Received: by mail-oi1-f180.google.com with SMTP id 5614622812f47-4af81963f35so8096990b6e.0
-        for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 22:59:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pGdt44Dr
+Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-53634b8328eso107958151cf.0
+        for <linux-bluetooth@vger.kernel.org>; Mon, 30 Nov 2026 23:00:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796108394; x=1796713194; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Zi74akTsbEv0aeXDugPzN9GUP8uVrYyX4I90LIcgFss=;
-        b=GjZ65vE24f3Iw1zhNGT8QAfpbL9S/ayNLZxjvNYH0k47yqVMYTSKMwyYnokwlWb07Z
-         eMl9QRo8JPxugKlQ+aIdVgjf8W38iFXPTXqqW7yLvNRVgfT/ecMpHVfBYDDXnEmZGLht
-         nA6BUZb+aUmzh+j7u2GEOle93lx0di1IDWvB4y89BcFA5VaKPIvQHzap56vNjBK4V3Rn
-         bmS3lmzlWWCwwYWWD/vy8GHYxvG4f4oE8lnrsvqchM9ZK5Od8w3zLOYhWGPoK10M/Bm2
-         oT7Fnxq7ozOD4kDlB21Z+OJBpyuMEM2AYJCXu9kTLfnJzSYuY5PSlxJBHFHHYLSPHUep
-         wN7g==
+        d=gmail.com; s=20260707; t=1796108432; x=1796713232; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MBtQ6yWkR1apqck8cVJk/uTLKAt5sJ62L9jMNGTAiAI=;
+        b=pGdt44Drd41h/nehFMMczTKMUPkheMjUHlqAlKv6NNb+O8mrHiJaxYTq64kPk1liyg
+         p3Qas1au2ZJjlXeimMdxT+dFMSORl45+iSSuI8rb+frHtJQIhkLUt6/urBIwEp+fP9a5
+         nnBOygw45I1vup19EisD/RS0KItCFfgpIKK5Cgx37VlwWDpK3lRPFhimh0mHeJhjLwI3
+         q5EAY8s/sD9w8IbfXq+eQAtM+YRuvI0vkb18pSvCep6BLfCNR0U2cl4qTmwiAb8A1qs5
+         ZwmmMoIrokqCQApokNAj49FVwd3o+QOZMcpfTBWB/hUdxl5IzP/t/XKTHGyQfsx3dCKI
+         cqsg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796108394; x=1796713194;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Zi74akTsbEv0aeXDugPzN9GUP8uVrYyX4I90LIcgFss=;
-        b=YqryVefCkYri5tN9x3y2W6RXGKN25LqhmYxo4BrjW+9i836MuqEf2fquRHcB859eOL
-         CyznQwr4Ox+ZwwF74KMW4aIU5NaloHD8MpIps3Np/Ewa+7MVHM6ePSG0RUgg8B9AS2ay
-         btbrZ2gKI4UTd0uPtfIUTUrTnCvqMc86GwyAtFTlZK6w3La8jo0QWDl3zO8xTNRX+mTu
-         aWSkKZMDDmEKZRqMdd/LUbS+Fo3Dt0xfQCXivRkXw3GSSaU7arFweZLVUlECfr4rWq/j
-         f8EO76Y3xe9EPHuPRHQjcn7zap/Chfh4hcmNqaSARU1DmW23iexqLgtk1dfLiBznGjmv
-         43gQ==
-X-Gm-Message-State: APuU4Z/FVoxBgmH9ODYz/Bz4QUpuKG+Zs3+QyN/vDCk/TCUXj0APrY4H
-	k3lzBILIKtMpDm9+tisgSLUJrndqLO3m+FNkE532NL1g5I4ClSnB2gj+WTPNoA==
-X-Gm-Gg: AZFdTZdMtx/i2+Ox2pYO2ht+ViVZoyieJ4U74Y4cTfMjjves6s2OWXMONZ3efcv4XXD
-	bciad4tTu0s2K70Z3H1xZNaK2aMtoLdl5kIL/0cVBSAnTJig7C96IqclQ4GYpj1X3GZbo/G/Uuo
-	9QOJ/tFbPBIY18vDpSu/Bg9P+tGJTNfR4T5Vkt+H1Dm7Rvhoc7/XTGRQZqqAUe25Mqt/UDtYfge
-	UP8ICY/K/qtprnfDCBvQHpVDUKE6fuo1Lkva8o7i29F83MJAh5uhBsY7dLxIgnbS1FmR5YyiFe/
-	hymR5QWq0LtbVT5mInF91wHM/v+af8GyO4NNNy6xJ1sJB2g1GvPWdY1v9RoxGXvCrjesVa24iEt
-	xKpf7TMr/sIP2k43MTZcL6Rh3ia/IdI3KPrxTrZxa0fxHgd1k7+9c1LxtX3OIxwV3u56Gln2Aab
-	RzSyRVlfWDNZNd98PXL2O5r5F0wSQ6SlJwFEPk3VREL53+r7P439sq4cdTue+RKW5YUS+/Y5e+q
-	duyP+o2Jn2T/wzkOhHfb270yffs2FiJ9bTzIy7KLPuVmZFYaQjnRwHsQ4S0kpG4J/WlZzD02XMn
-	czKEf4Ky
-X-Received: by 2002:a05:6808:c123:b0:4f5:e12:b47c with SMTP id 5614622812f47-57a0be9dc7amr31850828b6e.48.1796108394403;
-        Mon, 30 Nov 2026 22:59:54 -0800 (PST)
-Received: from [172.17.0.2] ([52.176.38.192])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a34252987sm25972113b6e.4.2026.11.30.22.59.53
+        d=1e100.net; s=20260707; t=1796108432; x=1796713232;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MBtQ6yWkR1apqck8cVJk/uTLKAt5sJ62L9jMNGTAiAI=;
+        b=opVAjSteHmMWDb3wkqBdKgG209OYYTPd15JUbvi+94kMXh05P3ROqsp5qjETNhN2/n
+         NcPcPxraHKvEQfgt/ZQTWpGo78YlQuxwiTLJSCl9ogDIwBoXM0zezuvULhlYt3PTT6FJ
+         /dMuRS88q+C1jH2A/aD2Ln0m3pasnKJ73xHlUTOL5WC+BBSNRxo4fO5/4yCMIqV9gGjk
+         ka2fPY8mbcNyABCCUsHOnpQ/LkJUn2TJ30jWgt/q2PX/g6CKwQLooB9bFfct19wRhjk/
+         quIdsv6hajue4pkHq8qh+Ks873NvUiEt7bsgw/Fu5ht9/esyW8852d90xf7pIBdwKtPc
+         Cc5w==
+X-Gm-Message-State: APuU4Z8UckhmNgp7NusueCx+Flg3JMnLfWCAp+kijsppM3SYpDQxJa9/
+	PZ8qpSnZrDZkQK9sGhMLJfRuzcaR4h8EZhUW3WFo7KQSjjBv/KmCKGmz3EAfhS1p
+X-Gm-Gg: AZFdTZeToyZJfdaIxTXZMw29nZwn433Y5+wCUUujQccKanvumR0ZCADiStG4w0XzjYh
+	WCR+JS2UGnUos4ad6YfWWUOZJJxfkETc6nZ1FSjYQSARADOgZip9aDqmQFU7WxiTOIuz2ypnStl
+	IFaOr7UjJlzb9Qc+3GVuGOLA1y2FadVll0kvmYESV5hxZVdCaIzJmcVSH8i5csNCtHeyhZYfFYW
+	IkwZ72PBvejFSbxQYyj+XZlVarQROp7kNgcYmDeWq4M3CGsRzf7j08ka5lYwJ2qmdbz0gktfTTh
+	V6BPNBMT1NrGRwtrE63RlAy6YQTb70EhnLHp7kfGkdlfnnOpUHYU4OSxOi5bFOMSsPhMXUJrFXI
+	Krhr7+bfIcGCAuRTqGD4lP4JFU/6qtsBxs1vu+pGcwe6L43vZ756iGEfvu6lCiFytJsAR2PG0X0
+	LwP2U3wJykPy/98hUkkTuRet13v+IBO49HTqRzJL20QM6gNLVjR++hwnw3yAFJAyDIhCkEyJjCz
+	TvCrbPugxwvh9IS2PIkU8QHoiTPZ5BFtDFaGxocSgwKSwF818JLRt0+t/oCnd3YEDtBdvsohptD
+	A4oBB0KKpuycSRUbLmIO7QtH/dI5xIxO5BrmN1SztE9HK/lpbU1IMgDxc/xzXw/dcQ7qUIg4+we
+	v2agkgDJrZbDgzIOPk4OOVXf4uHX51rE=
+X-Received: by 2002:a05:622a:1aaa:b0:536:6586:4f93 with SMTP id d75a77b69052e-55d76a624efmr658286071cf.42.1796108432004;
+        Mon, 30 Nov 2026 23:00:32 -0800 (PST)
+Received: from Apollo.mynetworksettings.com ([2600:4040:a89a:c500:ff86:5e4e:eb13:93a7])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d78451407sm306483811cf.2.2026.11.30.23.00.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 22:59:53 -0800 (PST)
-Message-ID: <6b0e7069.d4759c36.1d1170.5c47@mx.google.com>
-Date: Mon, 30 Nov 2026 22:59:53 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============8715935409084178070=="
+        Mon, 30 Nov 2026 23:00:26 -0800 (PST)
+From: Enjan Chou <zhouer@gmail.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Siwei Zhang <oss@fourdim.xyz>,
+	linux-kernel@vger.kernel.org,
+	Enjan Chou <zhouer@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] Bluetooth: hci_conn: Don't leak hci_conn when dequeuing its create command
+Date: Tue,  1 Dec 2026 01:59:27 -0500
+Message-ID: <20261201065927.1189739-1-zhouer@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,50 +97,174 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, loreferro01@gmail.com
-Subject: RE: [v2] Bluetooth: RFCOMM: Serialize tty unparenting with hci_conn_del_sysfs()
-In-Reply-To: <20261130173508.78016-1-loreferro01@gmail.com>
-References: <20261130173508.78016-1-loreferro01@gmail.com>
-Reply-To: linux-bluetooth@vger.kernel.org
+Content-Transfer-Encoding: 8bit
 
---===============8715935409084178070==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+When hci_cancel_connect_sync() dequeues a create connection command,
+hci_abort_conn() returns without queuing abort_conn_sync(). Nothing else
+cleans up the hci_conn, so it is left behind with abort_reason set and
+can no longer be aborted.
 
-This is automated email and please do not reply to this email!
+If an LE connection made through L2CAP is left like this, the next
+create command for it connects in the controller, but
+hci_conn_set_handle() refuses the handle because abort_reason is set.
+The hci_conn then stays in BT_CONNECT and blocks all other LE connection
+attempts until the adapter is powered off.
 
-Dear submitter,
+Commit 881559af5f5c ("Bluetooth: hci_sync: Attempt to dequeue connection
+attempt") added the early return when only BT_OPEN connections were
+dequeued. Commit 12917f591cea ("Bluetooth: hci_conn: Fix null ptr deref
+in hci_abort_conn()") dropped that state check, so LE connections in
+BT_CONNECT hit it too.
 
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1227174/
+Always queue abort_conn_sync(). If nothing reached the controller
+(BT_OPEN, or LE still scanning), it sends no HCI command and just fails
+the connection.
 
----Test result---
+hci_conn_timeout() calls hci_abort_conn() without hdev->lock, so a new
+connect() can still reuse the hci_conn and queue a create command ahead
+of abort_conn_sync(). If the peer accepts, the handle is refused and
+nothing disconnects the link. Make the ACL and LE create callbacks
+return -ECANCELED when abort_reason is set. It is set before the dequeue
+takes cmd_sync_work_lock, so a create command queued after that always
+sees it.
 
-Test Summary:
-CheckPatch                    PASS      0.73 seconds
-VerifyFixes                   PASS      0.09 seconds
-VerifySignedoff               PASS      0.10 seconds
-GitLint                       PASS      0.28 seconds
-SubjectPrefix                 PASS      0.09 seconds
-BuildKernel                   PASS      30.84 seconds
-CheckAllWarning               PASS      34.91 seconds
-CheckSparse                   PASS      37.50 seconds
-BuildKernel32                 PASS      30.53 seconds
-CheckKernelLLVM               PASS      35.20 seconds
-TestRunnerSetup               PASS      757.90 seconds
-TestRunner_rfcomm-tester      PASS      5.52 seconds
-IncrementalBuild              PASS      28.97 seconds
+Tested on bluetooth.git (0b70f26a31f3) with an RTL8761BU in a KVM guest:
+the hci_conn was left behind in all 6 LE and 3 ACL rounds without this
+patch, and in none of 42 LE and 5 ACL rounds with it. With an emulated
+controller and a test-only sleep after the dequeue, connecting again
+during the sleep left a link in all 10 rounds without the abort_reason
+checks, and in none of 10 with them.
 
+An AI coding assistant (Claude) helped find and analyse the problem,
+write the reproducer, and draft this patch and message.
 
-
-https://github.com/bluez/bluetooth-next/pull/1261
-
+Fixes: 881559af5f5c ("Bluetooth: hci_sync: Attempt to dequeue connection attempt")
+Fixes: 12917f591cea ("Bluetooth: hci_conn: Fix null ptr deref in hci_abort_conn()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Enjan Chou <zhouer@gmail.com>
 ---
-Regards,
-Linux Bluetooth
+v2:
+- Return -ECANCELED from hci_acl_create_conn_sync() and
+  hci_le_create_conn_sync() when abort_reason is set, to close the
+  window Sashiko found between the dequeue and queuing
+  abort_conn_sync(). Describe and test that window.
+- Shorten the commit message and move the test details below.
+- Rebase on bluetooth.git master (0b70f26a31f3).
 
+v1: https://lore.kernel.org/linux-bluetooth/20261126234701.215190-1-zhouer@gmail.com/
 
---===============8715935409084178070==--
+Found on a desktop running Ubuntu's 7.0.0-44 kernel, which carries
+12917f591cea: after repeated failed connection attempts to a BLE device
+the adapter could not make any LE connection (noticed when a BLE scale
+stopped connecting) until it was powered off. What kept the cmd_sync
+worker busy at that moment was not captured; the reproducer uses a page
+instead. The same reproducer also leaves the stale hci_conn on that
+kernel, and does not with v1 of this patch.
+
+hci_cancel_connect_sync()'s return value is now unused (hci_abort_conn()
+is its only caller). I left it as is to keep the fix small for stable.
+
+A create callback that has passed the abort_reason check but has not set
+HCI_CONN_CREATE yet when hci_abort_conn() runs can still leave such a
+link. That window was there before this patch and I did not change it.
+
+Test details:
+- RTL8761BU, passed through to the guest, without bluetoothd: an L2CAP
+  ATT socket connects to an advertising LE peer while a BR/EDR connect
+  to a non-existent address keeps the cmd_sync worker busy paging, and
+  the LE socket is closed before the page times out. The LE create
+  command was dequeued in every round, with or without discovery
+  running, and LE connections kept working with the patch. For ACL, a
+  second BR/EDR connect queued behind the page is closed.
+- Emulated controller (VHCI): the sleep was one second, between the
+  dequeue and queuing abort_conn_sync(), with 5 ACL and 5 LE rounds per
+  kernel. For LE, connect() can only reuse the hci_conn in that window
+  while HCI_ADVERTISING is set.
+- KASAN, lockdep, DEBUG_LIST and DEBUG_OBJECTS reported nothing in any
+  of these tests.
+
+Reproducer:
+
+  # Reproducer for hci_abort_conn() leaking an hci_conn whose create command
+  # was dequeued.  Python >= 3.14 (LE L2CAP addresses), run as a normal user.
+  # Needs an advertising LE peer; bluetoothd and discovery are not required.
+  import socket, subprocess, time
+
+  PEER = "E1:E9:83:B4:21:65"      # advertising LE peer (random address)
+  NOBODY = "02:00:00:00:00:01"    # BR/EDR address that does not exist
+
+  le = socket.socket(socket.AF_BLUETOOTH, socket.SOCK_SEQPACKET,
+                     socket.BTPROTO_L2CAP)
+  le.bind(("00:00:00:00:00:00", 0, 4, socket.BDADDR_LE_PUBLIC))
+  le.setblocking(False)
+  page = socket.socket(socket.AF_BLUETOOTH, socket.SOCK_SEQPACKET,
+                       socket.BTPROTO_L2CAP)
+  page.setblocking(False)
+
+  le.connect_ex((PEER, 0, 4, socket.BDADDR_LE_RANDOM))
+  page.connect_ex((NOBODY, 1))    # pages ~5.12 s, keeping cmd_sync busy
+  time.sleep(3.5)                 # peer's advertising queues the LE create
+  le.close()                      # hci_abort_conn() dequeues it
+  time.sleep(3)
+  page.close()
+  time.sleep(30)
+  # Without the fix the LE connection to PEER is still listed (state 5).
+  print(subprocess.run(["hcitool", "con"], capture_output=True,
+                       text=True).stdout)
+
+ net/bluetooth/hci_conn.c |  9 +++++----
+ net/bluetooth/hci_sync.c | 10 ++++++++--
+ 2 files changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
+index e86b7a310a..3b172e8f13 100644
+--- a/net/bluetooth/hci_conn.c
++++ b/net/bluetooth/hci_conn.c
+@@ -3311,11 +3311,12 @@ int hci_abort_conn(struct hci_conn *conn, u8 reason)
+ 
+ 	conn->abort_reason = reason;
+ 
+-	/* Cancel the connect attempt. A return of 0 means the create command
+-	 * was still queued and got dequeued, so there is nothing to disconnect.
++	/* Cancel the connect attempt. If the create command was still queued
++	 * and got dequeued, nothing reached the controller, but the connection
++	 * still has to be failed: abort_conn_sync() does that without sending
++	 * any HCI command.
+ 	 */
+-	if (!hci_cancel_connect_sync(hdev, conn))
+-		return 0;
++	hci_cancel_connect_sync(hdev, conn);
+ 
+ 	/* Run immediately if on cmd_sync_work since this may be called
+ 	 * as a result to MGMT_OP_DISCONNECT/MGMT_OP_UNPAIR which does
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index 23e151cbd9..184549764b 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -7368,7 +7368,10 @@ static int hci_le_create_conn_sync(struct hci_dev *hdev, void *data)
+ 	int err;
+ 	struct hci_conn *conn = data;
+ 
+-	if (!hci_conn_valid(hdev, conn))
++	/* Nothing to do if the connection is gone or is being aborted. In the
++	 * latter case abort_conn_sync() takes care of cleaning it up.
++	 */
++	if (!hci_conn_valid(hdev, conn) || conn->abort_reason)
+ 		return -ECANCELED;
+ 
+ 	bt_dev_dbg(hdev, "conn %p", conn);
+@@ -7712,7 +7715,10 @@ static int hci_acl_create_conn_sync(struct hci_dev *hdev, void *data)
+ 	struct hci_cp_create_conn cp;
+ 	int err;
+ 
+-	if (!hci_conn_valid(hdev, conn))
++	/* Nothing to do if the connection is gone or is being aborted. In the
++	 * latter case abort_conn_sync() takes care of cleaning it up.
++	 */
++	if (!hci_conn_valid(hdev, conn) || conn->abort_reason)
+ 		return -ECANCELED;
+ 
+ 	/* Many controllers disallow HCI Create Connection while it is doing
+-- 
+2.53.0
+
