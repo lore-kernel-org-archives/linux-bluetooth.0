@@ -1,85 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796154800;
-	b=SUrP/35MaM926be1dsBvfCHq93dVwX1v/o2EMaKje7eaiuZ3RrQwrhZO7OVzaU+uf/0P
-	 3ynK5TZUmW2eAUZlnridD6ow6qxoHLExrbOhEHXBjt0hb9qRyOJC3wNTs1ZP+gHVs6Lbv
-	 ouix6q0u9AxBaey+pWHFHGQEyKlAS/7WZctz0/BitXNjDAE88RTz5HEsp8jlX9+zUxhTJ
-	 AYjsHgIIWIE0suFrAUQmMfRDa5KBDJWtuNrB9QPUI2GtqRn2zYv0pPiscrh1Ur56STYKm
-	 i+N7HuMKAv5CDIz4LXDjxUhXrTqMyqkDNmKfKH7P5XHkEaReLv1YcCV/vYhShS+IG3Q==
+	t=1796154801;
+	b=PL3ec+VFptp49jDe7srE3VBHqewXOWUde79UMWQi7fNQ99QjH3yqFRC0LtH33JMlGqX4
+	 h5b9w2mi0l7zqOdIp3q5rgDx0cxhdBHHfnzn0+Pzml4AHbGTWuYafs9CRxvbD33K6cSMc
+	 mUv5qpc/3CcvOWC1lGOUGYc+194854upVMcKdeTAUpxdT34hlvy28C0wvA4nXoYUX0JzX
+	 Zgn1qliuUeYzm2Z4uFufCKtS4lTOl64jYODMrFmhUdrGbAet15Dbnsb5ze1Dq5JG2CJQe
+	 eaBJ9Yf+hbUC53wgm/a99XyzcX6M8XhFlOX/Vm/69NGaXV/22SqR3R9hWqbFtL10hHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796154800;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796154801;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=fIIiGRl5wfAzcO4V1HcQmLRNkTdiKLMktoV21gdS8+w=;
-	b=lXQTzJWMnDIrM2tc1w0dY3GPuQz7R7nOuiL9fsJWuVhP0tzzCoEpoIkT4eUVXpTGY2Mg
-	 2EQg/3NJAPr3Oom3VLiHmDqy1wVnq2X1vav0B5NiZQKocI+Kdf26yZ06t5HqLHlcr1STY
-	 ZbmyEE53dkJUGP4uWHRxkc+tgn8p8efYowv/ogy/HPY72/G5/6OtWQ3jCtLyPVEOXGHoT
-	 f5FMnU1jY6BAY1EI69BTPvDe75JAtzBrBnolmKtBXtoW5kL1JcSqnjEN4qybZnQD9QPS5
-	 Mnte5NtCSzlBF5Uih1Cfoj84IpuQQuq4Yup1KNL57bvWpPvYDXgmIUJpu0zuHTRYcKg==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Qu4hHh6qhawkalCxCIplUfASAch41TEA9bSJn8G62Q8=;
+	b=shhlHCCduYktaNWOUGCXkbdWO+o0CuPUynilUAzQkkMMx4uzNwhbzw/E+jU97I5AC6C8
+	 cb045b9AYMHMmiyfjshuzUoIs/EujOoAlWVd1Fqz/bHwhE/UzGk7oumaKbb7FdK2hOJz9
+	 HLjtf+KVbgSbnUCSDd6VaRFPYbPlh4B6GhJIxT1hs38fbqSrxwNYPAEcruezZ8nZIRoK8
+	 pEMsB0hAZA2TAM2BlYYgAbQsOrjThwHjlTr+9mffrms5oT5mbQIEfrx412fs7k5ED2W06
+	 MWJ4FrAbVOIF1uQBRWeJElaCX77ls/LrORpAWwo5yW7Nfw2HcWc7cz212p+VOEtV0MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=streamunlimited.com;
 	spf=pass smtp.mailfrom=streamunlimited.com;
-	dkim=pass header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=gc6soKp9;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=rP09Mh5T;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD3E606A31A
-	for <linux-bluetooth@vger.kernel.org>; Tue,  1 Dec 2026 19:53:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDD3E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3370606A329
+	for <linux-bluetooth@vger.kernel.org>; Tue,  1 Dec 2026 19:53:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3370606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=streamunlimited.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=streamunlimited.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=gc6soKp9
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so99012725e9.3
-        for <linux-bluetooth@vger.kernel.org>; Tue, 01 Dec 2026 11:53:19 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=rP09Mh5T
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso5647015f8f.1
+        for <linux-bluetooth@vger.kernel.org>; Tue, 01 Dec 2026 11:53:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=streamunlimited.com; s=google; t=1796154798; x=1796759598; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fIIiGRl5wfAzcO4V1HcQmLRNkTdiKLMktoV21gdS8+w=;
-        b=gc6soKp9754FEzdixVMhue2YvHOsurRq1p2luvT4BETk0JuhcNEOdOVEH/lNOXSfxo
-         nBBrGlu5toQL7dtn3ZnV5UYTRosOtg4QGQXz72DrYpzcT88R79NDIov9C7GRYHE+t8Tz
-         41yzgNg8ooTSvqeCMHDXA2XIfPTpdBdgSra0U=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796154798; x=1796759598;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=streamunlimited.com; s=google; t=1796154799; x=1796759599; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fIIiGRl5wfAzcO4V1HcQmLRNkTdiKLMktoV21gdS8+w=;
-        b=1wMzfpOzln+GKKfZ3TApdRNcm3a6X/Ocu73kWYxhlcw/4ZVTqEEAFkGxvbc6UyGeX9
-         5HslkvDBV4ilPgiQpOam/DFq7aqrCK7KATBZH9Ct+6N7LfcDADfcPICKpnE+pCt3Ue8t
-         etGMRVEizFrRZ0b8OmrTQ+BfssFm5/cW37+U9v/3K9NZbMzATCpSvjLxpASZe4cD/COM
-         4nbrtjm9F686xwML52YWUFarOBh6oPA7eZXw4IIBw2eHutASZLWeV3Q4NpS5TSeg2v1y
-         tQd5zh7Z0p/XNcHwtHP8I+pMlg6ZJZmRypHKiXflYA8wlEHiPJh64rLFn0Ho7n5JfAC+
-         8tKA==
-X-Gm-Message-State: APuU4Z/nMdi/COJl6pGyZiGWUD27xW30PjdfkD1eO/gf4GVDBJKIUGII
-	lW2DKJhnzbCJcEOA6MfzxODrZm52nhgC9Ua+Qh9Kv2imUyKVMPri+tI36ISmRzJnRySOnxw7Qb1
-	Pn6AP
-X-Gm-Gg: AZFdTZf2nfVOvgrMUxug7LAm9+HWEbWIM/BmcMMSiBWRzui4k0YZ2HeKESLTMMuvUGW
-	EzpQNded/Utl5nFSVhd9gsfCc6bO0aqPbBXeDqQxEqC2PabK1FMfTIC9ZC+6bMZ+Vqo0s9FMbxt
-	C9n0nzaqdlXmsGAOXbTajaytl1Rp9BMakpjqDrA1cQKzUKmGFB2QPCI2ykinwHlYc9QixDBXqvc
-	PXuEKf0gJPV4Xtjtyg7GN9XP/mY2MLXNX6VsszogMKm/DzTdojOAQwB6oLPoT/oGAX5MyRUgfpf
-	JNDwubecQ1per95x1QMoPM1sDVCemZwARYKMVNcbsKvcT6UsRJFXROure1IDXqWoshachoVmIEf
-	DaxEIb1BGxTUwIh28z+TLXzw4n/Uv3XI+dIyj8QrxCh7AZIke8EIk37csGoXgs6uQBb7vQM+IK1
-	SMU8EpJfXX9zE5HWOopqPCe8xiD3AQrSZTmlhsjND/Q8dgK6N3mjqqwdw25NV4XsppjHzfwr8N/
-	0I9iBmDd9kveyKF0c7YpB/yxVn0KD05tTg73rX+zBR74qf1tfgGqS9Vgz2/lU4vfqGmJlyiAC6h
-	Y3I/3WELpNreX9fwOx7hqaeEO0C9ho30E8cB0VAy2dLmIXhxfKChFocU2e7TyDVwTA==
-X-Received: by 2002:a05:600c:1d86:b0:4a1:fa27:df7c with SMTP id 5b1f17b1804b1-4bb88922972mr793214995e9.34.1796154798265;
+        bh=Qu4hHh6qhawkalCxCIplUfASAch41TEA9bSJn8G62Q8=;
+        b=rP09Mh5Tn5jenIoNyYVhbLz3ZCjvWaxZjO3KzZf+MiSpAgkYLiP6CseWxCTUPpGLiI
+         ECIbdpdZXg5eX13oLtI3A5nIbe2bA2aadyW4ndPxprTDKxWEbZ/JbCWvupIknk5whHOL
+         dUeAorhpVNzrH5jatCKjaeQ3vMyAYFshGT+bE=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796154799; x=1796759599;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Qu4hHh6qhawkalCxCIplUfASAch41TEA9bSJn8G62Q8=;
+        b=u2+OZ5t+V3CP758ykpPqEzuJSz0R1J3bK7b/xRZEU5/2GbJdBzv6u9dONHsjnRV3ov
+         3smhKvV8QVf9Ma2S/woK1F58RGZgnKkKRZ6stzk6wNPonU1wqU3UM4GW/iEND2bAJZFt
+         ESTkp3rCkv1tWswzIA6KYHwhXJUiykpi6w7RS0stj5iJH18nsrp82UqHx7GanhT1SIHK
+         LXFOF7TsiPbkQ/7Z7Fn6M0KOUPqH9+gzUF1W90tU8Ursm0t6SH8z0UnWHuXgnx2M4Iyy
+         j/DpWdVxDLhelVziR7vocmAJcmQsph5gZqLQevEhO70Sy1cfSV0oOt5+zHdZsijxZ/a2
+         PwKQ==
+X-Gm-Message-State: APuU4Z9kso4/E42XW1xzrypOMg/hjufA4FK3U/Nse55+QmhZhLYnnIbD
+	UzX4AndWUid+VH9yivq/C0y7OQK8erJ97EtHYbDbMO+FmYb/ocdbxHF1zhwFzO91qmmZAy0IDDn
+	cAIBm
+X-Gm-Gg: AZFdTZdrY2x6o7N6FNwyX94Eo5CA9hqDE7uFQlqJjo8q4CGlTNjUOiWW8L4xc9Zchq2
+	QOeTxAHLPQ6i5r7O2l/PRfoWj5andXgLnUUHQ3xPEe8TJtgwun89gIur4EbWlXMHMh7b9dbOzJX
+	bxnVek0Gjwz82HJJBjuKFlYv3IGWQjUGYmNfJ8e4ZMNSbH4D0PAca3KoHpZsUFaqx5c9eYvZM0O
+	MHTm7TtNoDs52z4sGnSSepWVdRaS5mQYoSG2tjdyuAyNLMw/kydqGoZ4Tw/NDnJUPo0hXiA8Yig
+	5PbxkIqknqTCOBemuIeFZHRTEb999PRzyD68QNl/dAXX709kobRUQe1ZODXbQnoi6ubUi6R3jc4
+	9jzwlBmgMks/ka4/1mX6cD6iZRg5pDPGEX0x6ZmKXytD6YkjTP5u6QQWk6z2JP+xB1wi/Dgk6Ch
+	PF3ifO6rH6Gmuc6EmXHc99fVV5Y+bfy6RZsUa1fKe+nuVHnhqPBwrx+DfMPRKDmYJR1rNyZuYVo
+	PGUHCjZMBGQeJ8h5KLcHysDNZQcnUOw7GaSIbqtzt5BMI08ImNzKjvtsEAqscMoklN6KgAu4jk5
+	Q2CEk98zlNCGaUNQjqA9qy9rtEo8c6civNs9dVb6E3nq8gbXI6gk6SMz0C/ZERGiA9E=
+X-Received: by 2002:a05:6000:2c05:b0:48e:6651:5956 with SMTP id ffacd0b85a97d-4aa488c85eamr80849907f8f.0.1796154798793;
         Tue, 01 Dec 2026 11:53:18 -0800 (PST)
 Received: from SMI-ubuntu.tail1789c7.ts.net ([2a01:390:0:101:ee93:d613:741b:a9ba])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa3882sm71343451f8f.49.2026.12.01.11.53.17
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa3882sm71343451f8f.49.2026.12.01.11.53.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Tue, 01 Dec 2026 11:53:18 -0800 (PST)
 From: Simon Mikuda <simon.mikuda@streamunlimited.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: Simon Mikuda <simon.mikuda@streamunlimited.com>
-Subject: [PATCH BlueZ v3 0/9] Fix GATT over BR/EDR
-Date: Tue,  1 Dec 2026 20:53:04 +0100
-Message-ID: <20261201195313.3564498-1-simon.mikuda@streamunlimited.com>
+Subject: [PATCH BlueZ v3 1/9] tools/btgatt-client: Add BR/EDR support
+Date: Tue,  1 Dec 2026 20:53:05 +0100
+Message-ID: <20261201195313.3564498-2-simon.mikuda@streamunlimited.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261201195313.3564498-1-simon.mikuda@streamunlimited.com>
+References: <20261201195313.3564498-1-simon.mikuda@streamunlimited.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -91,58 +95,127 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-We need GATT over BR/EDR to pass PTS qualification of a dual-mode
-device, and bluetoothd only handled it when the remote opened ATT and
-both L2CAP MTUs matched:
+Add the bredr address type: btgatt-client then connects ATT over the
+BR/EDR ATT PSM, and -m sets the L2CAP MTU, which is the ATT MTU there.
 
-- the ATT_MTU was our incoming MTU instead of the smaller of the two,
-  so a remote with a smaller MTU never finished discovery (2-3)
-- GATT discovery marked the BR/EDR services resolved before SDP had
-  finished (4)
-- EATT was connected to the LE address next to a BR/EDR bearer (5)
-- LE only profiles (BAP, VCP, MCP, BASS, RAP, ...) attached over
-  BR/EDR (6-7)
-- bluetoothd couldn't open ATT over BR/EDR itself (8): it now does on
-  ConnectProfile with the GATT UUID, Connect() is unchanged
+  btgatt-client -t bredr -d 00:11:22:33:44:55 -m 48
 
-btgatt-client gets BR/EDR support (1) to reproduce the MTU case. Tested
-between two BlueZ boards (Intel BE200 and Broadcom BCM4359) over BR/EDR,
-next to A2DP.
+Assisted-by: Claude:claude-opus-5-5
+---
+ tools/btgatt-client.c | 53 ++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 42 insertions(+), 11 deletions(-)
 
-Changes in v3:
-- shared/att: new bt_att_shutdown(); DisconnectProfile closes ATT over
-  BR/EDR with it, so the disconnect handlers run from the I/O event
-  instead of a direct att_disconnected_cb() call
-- DisconnectProfile during ConnectProfile answers the ConnectProfile
-  request
-- ConnectProfile returns -EBUSY while ATT is up or connecting on LE,
-  instead of a false success
-- the SDP record is checked on connect instead of probe: a GATT UUID
-  first seen in EIR left the service unprobed after SDP
-
-Simon Mikuda (9):
-  tools/btgatt-client: Add BR/EDR support
-  shared/att: Use the smaller L2CAP MTU as ATT MTU
-  device: Don't override the ATT MTU over BR/EDR
-  device: Don't resolve services on GATT over BR/EDR
-  gatt-client: Don't connect EATT on an ATT bearer over BR/EDR
-  profiles: Set the LE bearer for TMAP, GMAP and RAP
-  device: Don't accept LE profiles over ATT on BR/EDR
-  shared/att: Add bt_att_shutdown
-  device: Connect GATT over BR/EDR with ConnectProfile
-
- profiles/audio/gmap.c  |   1 +
- profiles/audio/tmap.c  |   1 +
- profiles/ranging/rap.c |   1 +
- src/device.c           | 175 +++++++++++++++++++++++++++++++++++++----
- src/gatt-client.c      |   4 +
- src/shared/att.c       |  63 +++++++++++++--
- src/shared/att.h       |   1 +
- tools/btgatt-client.c  |  53 ++++++++++---
- 8 files changed, 265 insertions(+), 34 deletions(-)
-
-
-base-commit: eecfd959cf5ae9a24ee007975439747779804be1
+diff --git a/tools/btgatt-client.c b/tools/btgatt-client.c
+index 667b3d651..5a2f5fc09 100644
+--- a/tools/btgatt-client.c
++++ b/tools/btgatt-client.c
+@@ -1631,8 +1631,8 @@ static void signal_cb(int signum, void *user_data)
+ 	}
+ }
+ 
+-static int l2cap_le_att_connect(bdaddr_t *src, bdaddr_t *dst, uint8_t dst_type,
+-									int sec)
++static int l2cap_att_connect(bdaddr_t *src, bdaddr_t *dst, uint8_t dst_type,
++							int sec, uint16_t mtu)
+ {
+ 	int sock;
+ 	struct sockaddr_l2 srcaddr, dstaddr;
+@@ -1644,9 +1644,10 @@ static int l2cap_le_att_connect(bdaddr_t *src, bdaddr_t *dst, uint8_t dst_type,
+ 		ba2str(src, srcaddr_str);
+ 		ba2str(dst, dstaddr_str);
+ 
+-		printf("btgatt-client: Opening L2CAP LE connection on ATT "
+-					"channel:\n\t src: %s\n\tdest: %s\n",
+-					srcaddr_str, dstaddr_str);
++		printf("btgatt-client: Opening L2CAP %s connection on ATT "
++				"channel:\n\t src: %s\n\tdest: %s\n",
++				dst_type == BDADDR_BREDR ? "BR/EDR" : "LE",
++				srcaddr_str, dstaddr_str);
+ 	}
+ 
+ 	sock = socket(PF_BLUETOOTH, SOCK_SEQPACKET, BTPROTO_L2CAP);
+@@ -1658,7 +1659,8 @@ static int l2cap_le_att_connect(bdaddr_t *src, bdaddr_t *dst, uint8_t dst_type,
+ 	/* Set up source address */
+ 	memset(&srcaddr, 0, sizeof(srcaddr));
+ 	srcaddr.l2_family = AF_BLUETOOTH;
+-	srcaddr.l2_cid = htobs(BT_ATT_CID);
++	if (dst_type != BDADDR_BREDR)
++		srcaddr.l2_cid = htobs(BT_ATT_CID);
+ 	srcaddr.l2_bdaddr_type = 0;
+ 	bacpy(&srcaddr.l2_bdaddr, src);
+ 
+@@ -1678,10 +1680,35 @@ static int l2cap_le_att_connect(bdaddr_t *src, bdaddr_t *dst, uint8_t dst_type,
+ 		return -1;
+ 	}
+ 
++	/* On BR/EDR the ATT MTU is the L2CAP MTU */
++	if (dst_type == BDADDR_BREDR && mtu) {
++		struct l2cap_options l2o;
++		socklen_t len = sizeof(l2o);
++
++		memset(&l2o, 0, sizeof(l2o));
++		if (getsockopt(sock, SOL_L2CAP, L2CAP_OPTIONS, &l2o,
++								&len) < 0) {
++			perror("Failed to get L2CAP options");
++			close(sock);
++			return -1;
++		}
++
++		l2o.imtu = mtu;
++		if (setsockopt(sock, SOL_L2CAP, L2CAP_OPTIONS, &l2o,
++								len) < 0) {
++			perror("Failed to set L2CAP MTU");
++			close(sock);
++			return -1;
++		}
++	}
++
+ 	/* Set up destination address */
+ 	memset(&dstaddr, 0, sizeof(dstaddr));
+ 	dstaddr.l2_family = AF_BLUETOOTH;
+-	dstaddr.l2_cid = htobs(BT_ATT_CID);
++	if (dst_type == BDADDR_BREDR)
++		dstaddr.l2_psm = htobs(BT_ATT_PSM);
++	else
++		dstaddr.l2_cid = htobs(BT_ATT_CID);
+ 	dstaddr.l2_bdaddr_type = dst_type;
+ 	bacpy(&dstaddr.l2_bdaddr, dst);
+ 
+@@ -1707,8 +1734,10 @@ static void usage(void)
+ 	printf("Options:\n"
+ 		"\t-i, --index <id>\t\tSpecify adapter index, e.g. hci0\n"
+ 		"\t-d, --dest <addr>\t\tSpecify the destination address\n"
+-		"\t-t, --type [random|public] \tSpecify the LE address type\n"
+-		"\t-m, --mtu <mtu> \t\tThe ATT MTU to use\n"
++		"\t-t, --type [random|public|bredr] \tSpecify the address "
++								"type\n"
++		"\t-m, --mtu <mtu> \t\tThe ATT MTU to use (BR/EDR: the "
++							"L2CAP MTU)\n"
+ 		"\t-s, --security-level <sec> \tSet security level (low|medium|"
+ 								"high|fips)\n"
+ 		"\t-v, --verbose\t\t\tEnable extra logging\n"
+@@ -1783,9 +1812,11 @@ int main(int argc, char *argv[])
+ 				dst_type = BDADDR_LE_RANDOM;
+ 			else if (strcmp(optarg, "public") == 0)
+ 				dst_type = BDADDR_LE_PUBLIC;
++			else if (strcmp(optarg, "bredr") == 0)
++				dst_type = BDADDR_BREDR;
+ 			else {
+ 				fprintf(stderr,
+-					"Allowed types: random, public\n");
++					"Allowed types: random, public, bredr\n");
+ 				return EXIT_FAILURE;
+ 			}
+ 			break;
+@@ -1841,7 +1872,7 @@ int main(int argc, char *argv[])
+ 
+ 	mainloop_init();
+ 
+-	fd = l2cap_le_att_connect(&src_addr, &dst_addr, dst_type, sec);
++	fd = l2cap_att_connect(&src_addr, &dst_addr, dst_type, sec, mtu);
+ 	if (fd < 0)
+ 		return EXIT_FAILURE;
+ 
 -- 
 2.43.0
 
