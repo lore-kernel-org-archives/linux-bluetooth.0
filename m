@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796138404;
-	b=p3mhWl0ltESvPSb2AOexoz3RZTBNU3/1oj3vuoijQfTuZRfrGq0tN8PxP5cHx7EMjUD8
-	 72aCazVJtA8H3LUVoi7gwynPkiMRpyhzJuqjCN8jRDH0KuLT1xFrbLpgZbjxzBD8e8L4o
-	 pJ1kQA0jkmWXQBj1r/oAsWXO2OI5TQrQFhJnnlf5QMm8110avdqoOBnIN2Qy2EDV/gI+1
-	 434rgM2Rc7k9MjYJ6WYSdSiONT6wi1EOkqhQJZL91ze071O6g0CsT35p5pJVH7wpL1ou4
-	 pV6yPEbe2MJNqQzYNyUjHPvWSAj/SGWHkgbBDR7tRsYmFgQ62gRhzs8eiU7B1PkjnNw==
+	t=1796138405;
+	b=3yrzGsWGDxHowF8mWEggRDD7CmlmJFAS7plUI8XLn9BhZMBQhkEwEQPalwmyOE9vAWcy
+	 sGBZ2YsSfFeI1Zw/OrC3u3yz49hr9HekzyzJXwtlNLN066A7SSdfCDvuDwmsL8sJY7c0R
+	 +sXYRSu7FoO6cb22DFpkS/K5VFLaiCBWKjK5Uly+8wsdXlUA9bx0WSJQLP84molX0fa8o
+	 9BS+iV/ymY5HcO65yUOSmWQ0xviU7zYIHtu+gX6cLr305tAXA/UqRDOD4l8v4GTDngWAi
+	 VaETxkC2EAboDa93t/F4uJqWm+yGds9PbP3/BGwouwZAbs//Ul+HhBthmGjmowquc2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138405;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=9Sz7oZlVgRbdpFLiwz7qwppy3s6qmoayIRpCqoJoB20=;
-	b=i03ylsCc0cZjYs3Emb771YN7jBRHx4RnEIxJzyteIsUvfY41uqiUJpHqFvUcWmvDcHnp
-	 ATL/cgPBRJuDNl/ad6Rk3zNzTonCGW0yTNOEnTZKra6MHzZSt7RjV9pRUdbgCcwLy1VAQ
-	 HZqCU4zdAlkiInHfXpxQSy37XmgJsQXPPgT2xqRoE3Kny2GbK6pdQf2LWJEjofAiY/iih
-	 fXmr9MIhgE4QAuMEFCLfjUBdP3DjNvykRcvJcGoqUEJ15m3QX9FgDmHIW0/vE3e0ERMm+
-	 GDhdLWW0Uu1R6+Qrb3S3ozq7sP2wVqmk5pDJyIlRvyyzaNEab/7HpK8C1nuPKTNhKeg==
+	bh=VSeC5jI85Ky+9MgBvuoGpkGw0022u7OSCesTqD45aNg=;
+	b=SgCI+mE9r/d/Snm/ynunoGIu1VKCq4RXK49tssJg5UFfwoi13OdWf9yAqIkAqC5dccI3
+	 Kkoo6L9BdGAMMk4HNM7P3U10JXi+awpffJPCjM48HEHNooOOtTL3UtE3jP1KUdlioDLxA
+	 apWI0RgCvUxCdBKO7x867AV9xWYwTL5vepEtlLAsBO4S6XXIrEh++BiAKpOh0qzBuYR//
+	 6GyWbxAVwF+cFRAp/TWd2cDoItZjJ6wGQh2IZRGe80o9aynWaZ4j4QVd+uS9NQQThMD0u
+	 5X3+pWiScPXM1WJ1d0ZExtfb5L1fW7+6+4ogsQIofOfFvlIqlcnvd7mBV6wD4v3z9SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="gH0Y/lxQ";
-	arc=none smtp.remote-ip=209.85.222.50
-Received: from mail-ua1-f50.google.com (mail-ua1-f50.google.com [209.85.222.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tqd4zL6L;
+	arc=none smtp.remote-ip=209.85.217.50
+Received: from mail-vs1-f50.google.com (mail-vs1-f50.google.com [209.85.217.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C74E2606A332
-	for <linux-bluetooth@vger.kernel.org>; Tue,  1 Dec 2026 15:20:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C74E2606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DEF9606A336
+	for <linux-bluetooth@vger.kernel.org>; Tue,  1 Dec 2026 15:20:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DEF9606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gH0Y/lxQ
-Received: by mail-ua1-f50.google.com with SMTP id a1e0cc1a2514c-99071945aa7so6275925241.3
-        for <linux-bluetooth@vger.kernel.org>; Tue, 01 Dec 2026 07:20:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tqd4zL6L
+Received: by mail-vs1-f50.google.com with SMTP id ada2fe7eead31-7d2e14babc8so6940255137.2
+        for <linux-bluetooth@vger.kernel.org>; Tue, 01 Dec 2026 07:20:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796138403; x=1796743203; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=9Sz7oZlVgRbdpFLiwz7qwppy3s6qmoayIRpCqoJoB20=;
-        b=gH0Y/lxQfMFdzwUpZ2v3cXAnhceULTGZRgdk9OOOuGDAWPNbKNI2D0j4+aIIstX0t3
-         up3TomJYriq/enxrvpu1aZ8iBgXUwknEyiTNR/wh+8QRjAL+S7UJM9mr4n38t7iAbdow
-         3xGSkppOhx6vc4eJwQ4VLkIlpj7qVBynu1O0rZJoEsezP11NczijUZrP8fbxYihd+lYH
-         MR5WR3kbGdru/S/3Z/oXbC0SAqlBYLtSufWec9A8nsjJTcHNkBXwM2l/jXft4HryEc+m
-         S2datCb1CIYE920sV26uCnIdbGD8duN+iC74A7zhK94uEMP+x+FmuDdVh+/wp5RhW/9X
-         b+JQ==
+        bh=VSeC5jI85Ky+9MgBvuoGpkGw0022u7OSCesTqD45aNg=;
+        b=Tqd4zL6LE/0d7jd7MDi/cxMFH6altsIGMCxYKyIF8J9PRd92EDL/bh9q4y0bLhnQAp
+         P5xosMDNqLx2xVwtAP+jNP0cE7aBNdl1gMnpFWmPgJur8ThGpe/6ZLb25PzZDF6ZikpR
+         1fYg7c6MrtH2HSd/aa0HmG/x1jFLOzp3ZVOJTQ9zEJ4AmH1OE+Pvve9Se1psMCIvVCj/
+         TwYB0Szg70s4IuqbmZDJ6ZBhithJ1tE1oT4WyP6f5qHAMabLzO09BS7q0SpK9Fzv+SEu
+         kJhBO+PBclFTAis1SdANEVz3A2SoDDNZYE8duYD7VHXLJ2oYV6xk7TYi1SMKowd+TkXG
+         4SAg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796138403; x=1796743203;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=9Sz7oZlVgRbdpFLiwz7qwppy3s6qmoayIRpCqoJoB20=;
-        b=ftZGTbc0MJsm/6ZMpIuMY9myPWxuyO0O6lYPBVMx/MAwh3oTwcd8sPW+2KjMI7A+lo
-         5xgqStw6VQn2Z7ZI/L0n86TAoZpuh0YJoSFBt21Q71i0R4Lene00CK3kdwejHrpKq72o
-         EPB1QFkJaRGzYB4r4U+9hgJy/5Zlb6lFn/hoQBy2zK0agoAkoyaKigqbtKCABLRJeC/s
-         xIwnENarsLzsfGlZ7SEKgRXXnppeserIkftcwPazB38W1mFXh9jJmL3e28pxSdhbyjEe
-         3tSwIz/EFrwTqCXdYYT95En2dR+skpzSmOU9REoJQOaBzEUdLDch3+p/DMgrie2EMfHH
-         QVMA==
-X-Gm-Message-State: APuU4Z+qVupS8aGipQDN944rYF9F1CmXgZdjOw/19BmGUlnicKlptJN2
-	3fn+Zju+zI5SWuQE1cO86eZw7d5RYgn8x8yCb3kQircPy0SA5nfg0xyZJ+z4PPCrNNI=
-X-Gm-Gg: AZFdTZdji1p5bTqpQ1tNVCBLU/8ou1K6Sw2n8MGmDx4k9Pyy3YUV9xJzvkPEeFWSrtU
-	GtW00DurDvQBNLNsC/3qNZW1NKKSDaz2VSYxBT2BBvuGvUVbIM49gVgd5Czk4L9LAUKF4yaTJ8F
-	Icw/YxAOOpUTMTIX+JGYK0rZAotW6LN78yGQIlipRh+8WrslFMSsz/EQFggZE+9CgoF17jbTD3X
-	sXxOU0gWfrif3rp3qkuHCrSdrkQUdTX1f0l3B4gkLxE+yAoCMShaEXFIPB557EFDBGBXla4UJMI
-	+dQ6mAIN5fOARtyAO2fQjkEf8yFi6vdsvYcsx2DUrOeye6Zh+r9lHjcqxWJ9aVd0RV96aDZ9whq
-	TqzIU0Nhdmbx+NeitZN6/5mLqVZiUPPD3DWhAOhL+Z/ZvlFqC4A8JkJGoLpllHIXzk4AVUnCTa4
-	cxomMWeVUfAgIZ9fvtNQjpBOmHeFjdJT3mW2OMxiGmcMRi0vMIxfM9ZEtZdP8GOWxNhLWYrBQV4
-	i48kLa+f/NS+2AKNWTdMbsvEoXJuKeF+uXueBdTu1yF87JLb+bPi41bRHI172DVbCQM3u3Pw/Pk
-	hR5KLH4bHbSj5LuwAVcH+zc3UR7q8jffDp5uUYvlOpt+YCkTUzNbH0Ilj9BKfJvGlhfzKNA5vL8
-	Hgs2gCFKJKXWytrgkWycQUg9W8Sfhab7un3fOgaMKOvGihdxQEc6xYBTa1A6j3Uo98I+8CzkiX6
-	jGh/sq/ElbhS7wCYjj9WOqKg0d
-X-Received: by 2002:a05:6102:442b:b0:7d0:b125:79b2 with SMTP id ada2fe7eead31-7d72b3585aemr26605916137.1.1796138402569;
-        Tue, 01 Dec 2026 07:20:02 -0800 (PST)
+        bh=VSeC5jI85Ky+9MgBvuoGpkGw0022u7OSCesTqD45aNg=;
+        b=bpkHx3Qvt1LenUOrvTIxV8PhgCNUBfYU+w9GCbG3aEeTkXRVBfg+4BJIhf3AerGORN
+         laknBqSdZzxWNxB8L6Qb7v+OnvuMi8OL7WwlKupG3Pg/izAojbKfgO/ta+IEx54ligDF
+         rfjL+EGGhWYRsmfE8ZE6a8u+otJJ7QKhVAOfg2LxYZOmE4BwKKp0kv54DpKDdBszboHX
+         wM8V3CQah1x2M6sU+N+TrtgbQNUK84zk0IdSpk6g3HcikWUd5yj/Af1VTgo5CH1gVoJJ
+         mHgSq+1zQvhGmDIC1iIydWhWtZBSqTErW5exRC60f1+c8GCRJkUJqo0zVcS80gJFVFUv
+         7PlQ==
+X-Gm-Message-State: APuU4Z+gbXwcN0TdIs9b47iLDxHRljAyLzHh99jJIZSy7FgbQ860a1ys
+	hFw/Uyr4QRsVd9vLzVBoFvAKanZ0u7R/gQwx7kYgSMkAyVeSharm/oRi8RzG9668hlI=
+X-Gm-Gg: AZFdTZcLYfhfyy/ClpTTNIvcnBrfPuQMo04g4B4tZtNIn+Ws3NwYmIMupEsvEM9Emtx
+	ipZaQMO+IhuPOm3Ne7OHwa3VGSLDgvanc/BmYTrWDkfJUkZ17xkzG1uTO9rFJKxfkAG3rgolcCs
+	FhHM7QRer3R0B4IFa7jg8rSfQussu9d+aMPZcyx7ptnOhGRK/4TrZwk7UPl5qCSAWb20zOvqViT
+	MC88fGgZ9aGMCmm/rVo57u/RarOACI901gStCEePaCa+IkVmZrG/N25VWvANSAQdmpp+NPgoBvK
+	fteWPSnAjzjEivk3rzFsRbOBux2kdecKTS3x3QySxHY4sKC8ZuJgs9YfSiCow6mwVF+e4eRURfP
+	J5AEPQaFZDxslpqMAP62pYyCoMnzdn82at+cAAUbn3wxIF7ta6wd5RkrME9iVzItThm5xOuk6Bf
+	2lL83GzZKpliI1sU4usxVKWmR+6Drx6AnkYziEpPihhIrxPE5uLAxZt74zd7/R5S6Y/oreM4Dj+
+	mbBoGdrVSbwFn5GvbPG1gmBNlqqJf7VvMxWczxLezLYQqx9YuJQH6sw/4Ft5JVuF8tFJTmA/Ed0
+	F1Snk2my+JnGpwBnKn3HCX3OXSiJaVv5fV4dtTEqwq8e0yMAWYKzPu2Btk3cNvf4kHX7bU0Gksq
+	/zQQ633cGCFT9BsD0dSW+k0nFER9tEIYyPOPwNJHzgT4JXaP1gABdAh/BEBRiUjWc+X+bCttQ4b
+	71jK0=
+X-Received: by 2002:a05:6102:26d3:b0:7cc:26a8:e716 with SMTP id ada2fe7eead31-7d739460f96mr23028373137.18.1796138403404;
+        Tue, 01 Dec 2026 07:20:03 -0800 (PST)
 Received: from lvondent-mobl5.taila91cb8.ts.net ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7d6e7b12eb7sm38796000137.0.2026.12.01.07.20.01
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7d6e7b12eb7sm38796000137.0.2026.12.01.07.20.02
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 07:20:02 -0800 (PST)
+        Tue, 01 Dec 2026 07:20:03 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH v10 2/6] Bluetooth: L2CAP: Fix deferred LE channels being disconnected once accepted
-Date: Tue,  1 Dec 2026 10:19:54 -0500
-Message-ID: <20261201151958.1111284-3-luiz.dentz@gmail.com>
+Subject: [PATCH v10 3/6] Bluetooth: L2CAP: Fix rejecting all Enhanced Credit channels if one is refused
+Date: Tue,  1 Dec 2026 10:19:55 -0500
+Message-ID: <20261201151958.1111284-4-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261201151958.1111284-1-luiz.dentz@gmail.com>
 References: <20261201151958.1111284-1-luiz.dentz@gmail.com>
@@ -101,88 +101,193 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-When userspace authorizes a deferred LE Credit Based or Enhanced Credit
-Based channel, l2cap_sock_defer() moves it to BT_CONNECTED directly
-instead of with l2cap_chan_ready(), so the timer armed when the request
-was received is not stopped and CONF_NOT_COMPLETE is not cleared.
+l2cap_ecred_rsp_defer() responds to a request that has some of its
+channels refused with a rejection for all of them, deleting the channels
+that userspace has already accepted as well, e.g. when the listener
+limits the number of channels, like bluetoothd does for EATT.
 
-The timer then fires on the established channel and disconnects it, and
-since CONF_NOT_COMPLETE is still set l2cap_chan_del() returns before
-purging its tx queue.
+A L2CAP_CREDIT_BASED_CONNECTION_RSP can accept only some of the
+channels of the request: the destination CID of the ones refused is set
+to 0x0000 and the result tells that only some of the connections were
+refused.
 
-Fix this by completing LE Credit Based channels with l2cap_chan_ready()
-once the response is sent, as done for the ones that are not deferred.
-Enhanced Credit Based channels stay in BT_CONNECTED while the response
-of their request is pending, so their timer is stopped when they are
-authorized, as only the channels still pending shall time out, and the
-rest of what l2cap_chan_ready() does is done once the response is sent.
+Fix this by responding with L2CAP_CR_LE_NO_MEM if only some of the
+channels were refused, with the destination CID of the ones accepted and
+none for the refused ones, and by deleting only the refused ones. If all
+of them are refused the response is unchanged. Whether a channel is
+accepted is decided only once, per channel, when building the response
+and the result follows from it, so the response always matches the
+request.
 
-Fixes: 27e2d4c8d28b ("Bluetooth: Add basic LE L2CAP connect request receiving support")
-Fixes: 15f02b910562 ("Bluetooth: L2CAP: Add initial code for Enhanced Credit Based Mode")
+A channel of the request can't be deleted before the response is sent
+since it has to be included in it, nor be disconnected since the peer
+doesn't know about it yet, so closing a channel that is waiting for the
+response refuses it if it was accepted, and leaves it to be deleted by
+the response if it was already refused, e.g. when it is closed again by
+its owner or its timer.
+
+Fixes: 9aa9d9473f15 ("Bluetooth: L2CAP: Fix responding with wrong PDU type")
 Assisted-by: OpenCode:claude-fable-5.2
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 ---
- net/bluetooth/l2cap_core.c | 18 ++++++++++++++++--
- net/bluetooth/l2cap_sock.c |  6 ++++--
- 2 files changed, 20 insertions(+), 4 deletions(-)
+ net/bluetooth/l2cap_core.c | 86 ++++++++++++++++++++++++++++++++++----
+ 1 file changed, 77 insertions(+), 9 deletions(-)
 
 diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index 943effc86740..411b26b3de72 100644
+index 411b26b3de72..b0c0541dc367 100644
 --- a/net/bluetooth/l2cap_core.c
 +++ b/net/bluetooth/l2cap_core.c
-@@ -4042,6 +4042,11 @@ void __l2cap_le_connect_rsp_defer(struct l2cap_chan *chan)
- 	l2cap_send_cmd(conn, chan->ident, L2CAP_LE_CONN_RSP, sizeof(rsp),
- 		       &rsp);
- 	chan->ident = 0;
-+
-+	/* The response establishes the channel, which also stops its timer
-+	 * and completes its configuration like for one that is not deferred.
-+	 */
-+	l2cap_chan_ready(chan);
+@@ -864,12 +864,41 @@ static void l2cap_chan_connect_reject(struct l2cap_chan *chan)
+ 	l2cap_send_cmd(conn, chan->ident, L2CAP_CONN_RSP, sizeof(rsp), &rsp);
  }
  
- static void l2cap_ecred_list_defer(struct l2cap_chan *chan, void *data)
-@@ -4145,10 +4150,19 @@ static void l2cap_ecred_rsp_defer(struct l2cap_chan *chan, void *data)
- 		rsp->pdu.rsp.result = cpu_to_le16(L2CAP_CR_LE_NO_MEM);
- 
- 	/* Include all channels pending with the same ident */
--	if (!rsp->pdu.rsp.result)
-+	if (!rsp->pdu.rsp.result) {
- 		rsp_flex->dcid[rsp->count++] = cpu_to_le16(chan->scid);
--	else
++/* Check if the channel is part of an Enhanced Credit Based request whose
++ * response has not been sent yet, which is only sent once all of its channels
++ * are authorized or refused and has to include all of them.
++ */
++static bool l2cap_chan_ecred_rsp_pending(struct l2cap_chan *chan)
++{
++	return chan->mode == L2CAP_MODE_EXT_FLOWCTL &&
++	       test_bit(FLAG_DEFER_SETUP, &chan->flags) &&
++	       !test_bit(FLAG_ECRED_CONN_REQ_SENT, &chan->flags);
++}
 +
-+		/* The response establishes the channel, which was already
-+		 * moved to BT_CONNECTED when userspace authorized it, so
-+		 * complete what l2cap_chan_ready() does.
-+		 */
-+		chan->conf_state = 0;
-+		if (!chan->tx_credits)
-+			chan->ops->suspend(chan);
-+	} else {
- 		l2cap_chan_del(chan, ECONNRESET);
+ static void __l2cap_chan_close(struct l2cap_chan *chan, int reason)
+ {
+ 	struct l2cap_conn *conn = chan->conn;
+ 
+ 	BT_DBG("chan %p state %s", chan, state_to_string(chan->state));
+ 
++	/* A channel waiting for the response of its request can't be
++	 * disconnected nor deleted since the peer doesn't know about it yet:
++	 * refuse it if it was accepted, and leave it to be deleted by the
++	 * response if it was already refused, e.g. when closed again by its
++	 * owner or its timer.
++	 */
++	if (l2cap_chan_ecred_rsp_pending(chan)) {
++		switch (chan->state) {
++		case BT_CONNECTED:
++			l2cap_chan_ecred_connect_reject(chan);
++			return;
++		case BT_DISCONN:
++			return;
++		default:
++			break;
++		}
++	}
++
+ 	switch (chan->state) {
+ 	case BT_LISTEN:
+ 		chan->ops->teardown(chan, 0);
+@@ -4070,6 +4099,23 @@ static void l2cap_ecred_list_defer(struct l2cap_chan *chan, void *data)
+ 	}
+ }
+ 
++static void l2cap_ecred_list_pending(struct l2cap_chan *chan, void *data)
++{
++	int *pending = data;
++
++	/* The idents are not unique among the channels of the connection, so
++	 * only count the ones l2cap_ecred_rsp_defer() responds to.
++	 */
++	if (chan->mode != L2CAP_MODE_EXT_FLOWCTL ||
++	    test_bit(FLAG_ECRED_CONN_REQ_SENT, &chan->flags) ||
++	    !test_bit(FLAG_DEFER_SETUP, &chan->flags))
++		return;
++
++	/* Still pending accept */
++	if (chan->state == BT_CONNECT2)
++		(*pending)++;
++}
++
+ struct l2cap_ecred_rsp_data {
+ 	struct l2cap_chan *locked_chan;
+ 	struct {
+@@ -4077,6 +4123,8 @@ struct l2cap_ecred_rsp_data {
+ 		__le16 scid[L2CAP_ECRED_MAX_CID];
+ 	} __packed pdu;
+ 	int count;
++	int accepted;
++	int refused;
+ };
+ 
+ /* Lock @chan if it is not @locked_chan, and has same or lower nesting level.
+@@ -4146,12 +4194,21 @@ static void l2cap_ecred_rsp_defer(struct l2cap_chan *chan, void *data)
+ 	chan->ident = 0;
+ 
+ 	/* Unreachable, check in l2cap_ecred_conn_req. If reached, drop rest */
+-	if (WARN_ON_ONCE(rsp->count >= ARRAY_SIZE(rsp->pdu.scid)))
++	if (WARN_ON_ONCE(rsp->count >= ARRAY_SIZE(rsp->pdu.scid))) {
+ 		rsp->pdu.rsp.result = cpu_to_le16(L2CAP_CR_LE_NO_MEM);
++		rsp->refused++;
++		l2cap_chan_del(chan, ECONNRESET);
++		goto done;
 +	}
  
- done:
- 	if (locked)
-diff --git a/net/bluetooth/l2cap_sock.c b/net/bluetooth/l2cap_sock.c
-index d5663a4642a9..c1603495aab3 100644
---- a/net/bluetooth/l2cap_sock.c
-+++ b/net/bluetooth/l2cap_sock.c
-@@ -1288,10 +1288,12 @@ static int l2cap_sock_defer(struct sock *sk)
- 			sk->sk_state = BT_CONNECTED;
- 			chan->state = BT_CONNECTED;
- 			release_sock(sk);
-+			/* The channel is accepted, only the ones still pending
-+			 * shall time out while waiting for the response.
-+			 */
-+			__clear_chan_timer(chan);
- 			__l2cap_ecred_conn_rsp_defer(chan);
- 		} else if (bdaddr_type_is_le(chan->src_type)) {
--			sk->sk_state = BT_CONNECTED;
--			chan->state = BT_CONNECTED;
- 			release_sock(sk);
- 			__l2cap_le_connect_rsp_defer(chan);
- 		} else {
+-	/* Include all channels pending with the same ident */
+-	if (!rsp->pdu.rsp.result) {
++	/* Include all channels pending with the same ident, which is decided
++	 * per channel while building the response so it always matches the
++	 * result: the refused ones are responded with no destination CID,
++	 * which are dropped if all of them were refused.
++	 */
++	if (chan->state == BT_CONNECTED) {
+ 		rsp_flex->dcid[rsp->count++] = cpu_to_le16(chan->scid);
++		rsp->accepted++;
+ 
+ 		/* The response establishes the channel, which was already
+ 		 * moved to BT_CONNECTED when userspace authorized it, so
+@@ -4161,6 +4218,9 @@ static void l2cap_ecred_rsp_defer(struct l2cap_chan *chan, void *data)
+ 		if (!chan->tx_credits)
+ 			chan->ops->suspend(chan);
+ 	} else {
++		rsp_flex->dcid[rsp->count++] = 0;
++		rsp->refused++;
++
+ 		l2cap_chan_del(chan, ECONNRESET);
+ 	}
+ 
+@@ -4175,8 +4235,8 @@ void __l2cap_ecred_conn_rsp_defer(struct l2cap_chan *chan)
+ {
+ 	struct l2cap_conn *conn = chan->conn;
+ 	struct l2cap_ecred_rsp_data data;
++	int pending = 0;
+ 	u16 id = chan->ident;
+-	int result = 0;
+ 
+ 	if (!id)
+ 		return;
+@@ -4195,17 +4255,25 @@ void __l2cap_ecred_conn_rsp_defer(struct l2cap_chan *chan)
+ 	data.pdu.rsp.result  = cpu_to_le16(L2CAP_CR_LE_SUCCESS);
+ 
+ 	/* Verify that all channels are ready */
+-	__l2cap_chan_list_id(conn, id, l2cap_ecred_list_defer, &result);
++	__l2cap_chan_list_id(conn, id, l2cap_ecred_list_pending, &pending);
+ 
+-	if (result > 0)
++	if (pending)
+ 		return;
+ 
+-	if (result < 0)
+-		data.pdu.rsp.result = cpu_to_le16(L2CAP_CR_LE_AUTHORIZATION);
+-
+ 	/* Build response */
+ 	__l2cap_chan_list_id(conn, id, l2cap_ecred_rsp_defer, &data);
+ 
++	/* Only some of the channels may have been refused, e.g. if the
++	 * listener limits the number of channels, in which case the others
++	 * are accepted. If all of them were refused, none is included.
++	 */
++	if (!data.accepted) {
++		data.pdu.rsp.result = cpu_to_le16(L2CAP_CR_LE_AUTHORIZATION);
++		data.count = 0;
++	} else if (data.refused) {
++		data.pdu.rsp.result = cpu_to_le16(L2CAP_CR_LE_NO_MEM);
++	}
++
+ 	l2cap_send_cmd(conn, id, L2CAP_ECRED_CONN_RSP,
+ 		       sizeof(data.pdu.rsp) + (data.count * sizeof(__le16)),
+ 		       &data.pdu);
 -- 
 2.56.0
 
