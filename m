@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224670;
-	b=gpk591WN6Bb/Dq5TIRxARnPWQXzlBDoUlzuAXWL3x9gUbxZYikQpcxJiQrDEDMzo1LLR
-	 xvR0T1BMv2FukrLRpJi0AjMPyJvJbkX3+dx1vSDl2EfrhHKIGcOew9BsLdBwNUzkJEieH
-	 SK3W/WrM0n5khj0zSIqo51dTTyjP+FkQUk+nEGsKM48PN4L77RC+BgFo/J1fWB3aI7DYW
-	 MxziVifZTt0zfh8N4AMH0yMMrgMLXxXLM9dJnLSbKCzOTs7ZMTQEKEeS7MJtYz31eSLA1
-	 rXpwjI1aG6prOJzDPb0qYrdXTkEAE3Nhp2i8hHL5QwuRWvdJuTmXpGsjyC3EPKrJjHQ==
+	t=1796224671;
+	b=s5BdHq+4yZKd9bBqHrXFajiyr09rQ4DYrwGYOhznGN04vv3OVFRDsOpB0uzOAIm5iDbK
+	 h+yO+633w7axMiOiub17Am0rgY9+HCopm4XVeWneC3kaioz9O24fLBC9GM6FmNDpQjSzK
+	 ek0JM83QgNtUyCjJ5o0DTkK4Av/M4atranaRvDnEPjBvp+NOFH9wNVo3O8er/OQCk+CSU
+	 q2U9zs1CKjABW/AbxHDXJi5/s0zLdQSfjcUGLN+vL3FeYbAtBSWGfaxj5Ze+gNLEVe/Rr
+	 K/9WIaa68YGNd0b/k6F9AD4GlDoGBvdMiCryycK4C4wngQdUpuYbFFFTiUv1j+vbVGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224670;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224671;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Ql1lI8vf0aYsVmszpwFgG1QM6zQU2GqGjZtW58GuRgE=;
-	b=eHucP6wz08+7XNamZm/17MF9eCmBpVmSTmy+8xmlIO+Fgm1gF94hYOv1ur5+MsQFGMmm
-	 evIBlevsOsvdvsoU07i5oFQiDdbjh81PxbAcsMg2SSPR8zqvdvNe39sMFze8p5HOy8i0X
-	 mHsAJ4MjubCRDbXDxrZVv7tlkMZ2Knlaw1zTS+BjPGSimrTiwL4brzsSSCHHpNLcQyIxd
-	 jIf0KhIpR5s3aP9Ug/Vm9kvFkaJidsPt9Wu7h1Vtts4d7M29P1fTcUiNq3weY63MWztno
-	 ZvaCKcBUKkUA1qFT8lqEqmreydWHFNTECBavd+yJWZ3tRCmtkBsSxyIJUu0IgrzY7gA==
+	bh=1F9X2TYCoQk5hwTppouPu0c3yDrI28xJbqwTOQokKo8=;
+	b=B74I3ahGM8qbBXpZWbIbPeoN0zH3Q6WMt016fZqeIkDIFd2GKBdPp1B1JtITjF/qHtI4
+	 9UM0Q2X5khE9w2vFgzxDTUGRAsFzRQ00qX56adA5pzudaBdq/30sgySH447VVjYweeXPm
+	 UGUz0XuIWIuerjVZXL+6CuKjkSm9mlcKBmuegfzO1fMoUDnGzdetmagtRaMZByw530pTe
+	 elbnEWWgoc3e+g0PIrJ6hoWXy1qJ08lehoVpUwBRN39vmBsk5AblYZ3Np7jOgJHKP++Sf
+	 DjwE38+88OL0SPwqdjj0bYZmIWPlrwppsZX/aL6COwx55PDX+06sb2rKHt1eh2mqntA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QFoIY4YY;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dk6PfEKd;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35C65606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A27AF606A33F
 	for <linux-bluetooth@vger.kernel.org>; Wed,  2 Dec 2026 15:17:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35C65606A33A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A27AF606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QFoIY4YY
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso5890269f8f.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dk6PfEKd
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso70047095e9.1
         for <linux-bluetooth@vger.kernel.org>; Wed, 02 Dec 2026 07:17:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796224669; x=1796829469; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Ql1lI8vf0aYsVmszpwFgG1QM6zQU2GqGjZtW58GuRgE=;
-        b=QFoIY4YYvPYX3AxqChHwQehplOhdFbXCETfZJxwWr03NvQjkqOTpVcsOPP/VzK5BOQ
-         vaGi83iK+QF/3f4wmku42iSWPGSiIL/lMNXg57wJswB8rOlOnDQM+DdgYdWAIykQsiVz
-         rYsujCPVJOuMqIxwDk0kegFR2Psjbw4QhxbT3FbLhQRtRRPBZDVj92g2/a5VHdkA9HDI
-         DITtJ5T1lnjUzKFNY/hj2jv1UxJwI9Xs+R3HXUdRPXgMFtutur5TV26GiYZC6IwDG1CT
-         PWMNxwy4m8N3kpMg37vmHTO7nO+hZvIegInPMoVuODS77KvlIlj1Dm4INXyG+Fm4UdGb
-         RzEg==
+        bh=1F9X2TYCoQk5hwTppouPu0c3yDrI28xJbqwTOQokKo8=;
+        b=dk6PfEKdEvJjyLRlUnBWnINmoic7zv1Gm7Uqx/yKdP8uEMgYokWYEgBGY39meGJNLy
+         ioNh4Wy+PAcQ2wBjjDXotPlCRAudrq5ZmvT2EZ5rWk5Mhz/G17jUP2em6y5gr9ehy0wm
+         jFxn4T/59Er0KRgjbc9Io9hViYZKvkJpIjuh28FMSHNKsOrepCX2kn7hiCP/3TwL7UCE
+         AZs4UFleiQ28txbYsgMPP31HYX/tC2CRLog5WFFBRzTrd9czT3ZmU1NWewGgBAux9twB
+         6wFiMrNQ9NnKBrqchJHxas1URluGPAKrs1b/zSF0M6lug3dSAZ8kXOxqmTKLxQANcCcq
+         5Jew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796224669; x=1796829469;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ql1lI8vf0aYsVmszpwFgG1QM6zQU2GqGjZtW58GuRgE=;
-        b=xdSS0oqhtpQeUzq4ui0VTk3SCj1NOuAOZuCuVkYBlXttbcnCRvidR4UFSz1gI5UdZY
-         1saothUxWEd3SSS8gCtbHXi+bv4HGd4IogZXJyHr1D6+9MbAwsvUgrj4r3RhrKJ8xJYO
-         SLlJL9F5TAWhy+Bd19GyrSpiNlQPLSgLluVk0o7yJv49aW8UfDm+YLlaM6YYRFUaljjM
-         zd2pDJsnXQvEf+WduARkD3SItvDw7l8iD0NTXoYYVuxL+d3GB2b06siE0xQfmFg2YkTi
-         DUUV46J/SnUHq8a6ArZdG4v9SckLLlfXyAJwDALY7ascz1e5fEY++Jc+i7VDKNHP2hHq
-         fm8A==
-X-Gm-Message-State: APuU4Z/5HvILT+KSJwJwGSJZkyce9XAqLhQRV01ojCDpjKR3jsPSzdP4
-	rfKd0WY7nL54Mk+eeZdlogA3H923ezLOehWqgG35ohbKWz2/8ALKPC+72O0CeYN0T98Qug==
-X-Gm-Gg: AZFdTZfbHcIvOm3NQU5NoJca2VOVw25DxXN0ginPIQY605JlrPlvjZgLoekqztlhoMz
-	lpTEaPzwB/izGk3DgemvkB35gDis8fQytcaGsqQ9Tngqs0IDqahbYPfXyB/8NpegSj+ihW3xxB4
-	mTbTsHxABjO/cKy0VDwjgRa2FZRDI6mqOq6NPTexrjQjNcxVrh6fli6D8EMdUFOK699kD2X+ZW9
-	qJTFPyNjIgKy1DnKJEd+B87KKENrqrwk1wx1Xky0iMYVRuWsvSmvAGQhkIUAoAX7h2uL+4HNJuW
-	vPkz/QzFPbeStRYtCJ7+3EEZwyEEKkTbxLHnxz25ZgVZC75J5KzR4m6DUjuCjsv1/1nbXCd8quG
-	XQQE0ErMf4Lbl7q4EdK42HEMpbMOVsG67k2WkeMPCZAlJFIui3Vs/IteIVPXwD2Tt+/9v4EBO9d
-	A77GfPiazW7f39i1XUx3j4xwQvWC90nRNAAcrhCKKIf0Jj0KfIica1m3HMb0tow0AK36ufjChoE
-	4Hs2hqQBZTW5+gm0arvI1xzj3OLfJsPZOZS1X4dtsshxv1QbFnwtg8SlYmJHcQIeBo3y59d6Be3
-	5JsO7SWkghhEu8YEBN+/mnKGfG3l/JEw2lmV5/4nUq5C9xwHHkKslhfHpk1FSnhPLb0jvHkVjhs
-	UR4IaudnoLwJqGSx8e84MlDT5V645ct8Ac4nJqNvkX7LBWjBF4hiUv60=
-X-Received: by 2002:a05:6000:188a:b0:4a9:4dfa:c150 with SMTP id ffacd0b85a97d-4abb2910440mr75813124f8f.33.1796224668448;
-        Wed, 02 Dec 2026 07:17:48 -0800 (PST)
+        bh=1F9X2TYCoQk5hwTppouPu0c3yDrI28xJbqwTOQokKo8=;
+        b=0SbTY5qoSBgNELL7XAECoZjCMps8BuyqlPmX3g5FqIs8AY3LBsvIHopJhALDJsl1OF
+         x5lD5ehIF137iTOVCtmLUNLdaIxJMhJiVPmjMBK3IA5tx4eerN5Iy+HoEthDwwxAyTZn
+         orctnOUIhhxVPd4rtiQQITyqKO9w7qo/dTmt9QAxf+D33btMHV1/t58XXkBNfIP8HYNl
+         VuDZUYPXImhjb+AOob/kOJH8EV2ZrFe4oJ2G+7NGfqaZqeFDUYJ7pB2S4PvBsIFJtOvE
+         HXq2DPgyy8UdJpw5DIS0Sheu/FgLl13j3u7VL8RPBLiBlwZkvq+TPjkWViiPc8edR/ZH
+         7McA==
+X-Gm-Message-State: APuU4Z8ZVMcSIwqyODUg7iSCs6sLtJgFEsyyiVhmM2d43U7Rs+HyEXE3
+	D55Rr2AH/3Wu+GwImfB0FUImWFfWjIAcMMHzREM2jQ73iXW6I6DOCpWyEtpI3SIzfZ5MOw==
+X-Gm-Gg: AZFdTZf4doy/5M5XuXC/QvlbEm7CL+Ku/9gn5khnU2e7WCocZYjbrp2t+82LeXfrSzy
+	UO/dD7CZLaKKlYsGtMmxxzXQ4bObPUGbd9ArwkBTorDSBqWwUceyNjEeae7Dxnad04/W1VNTcSJ
+	Mir8yHHG0jEeopKMaqkVq/xbWC072/IAAHOcJ60DhDh+K4lnaqdZdtkhubuFMWfB9LYWeNAT4yw
+	i00bLU+G2WHFYvu17/9ikbvKXi2kqNxt84JKU0cn1XD8+39mOja4BlHaNMNzZU1VkZndusMbTxP
+	AtDXGffH1lQlfm/BYN0DeKgrzl75UP1nth6Ru4VMnhCjgEjGVPpwEYhGzuUyNGyp43GPFQk6b/s
+	djK94ZNY/OD1FyxsRTVHNu3TZ94z6WB2RaJ/lRoPndt2Jahe8nQ/ykcsep4Dg/LHDXq8hNCugfU
+	19CVPG8H8NctmqT3RFXIaJ1M6Mq01P+g7VZgrSuyCFa2LrDfY/aO3KKhmVoos4O1pigYtUrPyNo
+	1JpWH1xnsktnfB7ISUVc7/zQkTksKmPwYVaT3vMuz8EePjzZkbCqhaYVDjqBspTibQfZ5b9FsDT
+	qDgjDkwWTWHUOEoxN5z1Q3SnN4DLjJahCsN1aVeWGgvHdA0yUl5dw474H1W5fYozdfskdhylruF
+	fjqFb6LhKG1OkhyARNZQMrTP5OdjLiy55dDBVLzcsq/jR/mm5hXj/POI=
+X-Received: by 2002:a05:600c:a43:b0:4bb:d924:fc00 with SMTP id 5b1f17b1804b1-4bbd924ff78mr37819895e9.33.1796224669150;
+        Wed, 02 Dec 2026 07:17:49 -0800 (PST)
 Received: from MYL150-3871.blob.core.windows.net (57.11.28.93.rev.sfr.net. [93.28.11.57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4bef07f9e0dsm27914093f8f.53.2026.12.02.07.17.47
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4bef07f9e0dsm27914093f8f.53.2026.12.02.07.17.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 02 Dec 2026 07:17:48 -0800 (PST)
 From: Nicolas Thibert <nithibert@gmail.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Subject: [PATCH BlueZ v3 1/2] adapter: Fix key_count endianness in MGMT_OP_SET_BLOCKED_KEYS
-Date: Wed,  2 Dec 2026 16:17:37 +0100
-Message-Id: <20261202151738.1146722-2-nithibert@gmail.com>
+Subject: [PATCH BlueZ v3 2/2] advertising: Fix duration and interval endianness
+Date: Wed,  2 Dec 2026 16:17:38 +0100
+Message-Id: <20261202151738.1146722-3-nithibert@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261202151738.1146722-1-nithibert@gmail.com>
 References: <20261202151738.1146722-1-nithibert@gmail.com>
@@ -98,38 +98,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-set_blocked_keys() writes the native-endian key count directly into
-the __le16 key_count field of struct mgmt_cp_set_blocked_keys, without
-cpu_to_le16(). This is a no-op on little-endian hosts, which is why it
-has gone unnoticed, but corrupts the value on big-endian hosts.
+refresh_legacy_adv() and refresh_extended_adv() write the native-endian
+duration and min/max intervals directly into the __le16/__le32 fields
+of the MGMT_OP_ADD_ADVERTISING and MGMT_OP_ADD_EXT_ADV_PARAMS
+commands, without cpu_to_le16()/cpu_to_le32(). This is a no-op on
+little-endian hosts, but corrupts the values on big-endian hosts.
 
-Confirmed live on MIPS big-endian (OpenWrt/ath79): key_count=2 is read
-by the kernel as 512 (0x0200), and the command fails with "expected
-8706 bytes, got 36 bytes" in dmesg and "Failed to set blocked keys:
-Invalid Parameters" in the bluetoothd logs. With the fix, the command
-succeeds.
+It is inert with the default values (0 stays 0), but A/B tested live on
+MIPS big-endian (OpenWrt/ath79) with bluetoothctl's advertise submenu
+and an explicit "interval 100 100": without the fix, the device stops
+being discoverable by a BLE scanner as soon as a non-default interval
+is requested; with the fix, it is discoverable again.
 ---
- src/adapter.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ src/advertising.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/src/adapter.c b/src/adapter.c
-index 1ec1c70..7bdabf9 100644
---- a/src/adapter.c
-+++ b/src/adapter.c
-@@ -10553,10 +10553,11 @@ static bool set_blocked_keys(struct btd_adapter *adapter)
- 					sizeof(blocked_keys)] = { 0 };
- 	struct mgmt_cp_set_blocked_keys *cp =
- 				(struct mgmt_cp_set_blocked_keys *)buffer;
-+	const uint16_t key_count = ARRAY_SIZE(blocked_keys);
- 	int i;
+diff --git a/src/advertising.c b/src/advertising.c
+index d07068c..ecb730c 100644
+--- a/src/advertising.c
++++ b/src/advertising.c
+@@ -1060,7 +1060,7 @@ static int refresh_legacy_adv(struct btd_adv_client *client,
  
--	cp->key_count = ARRAY_SIZE(blocked_keys);
--	for (i = 0; i < cp->key_count; ++i) {
-+	cp->key_count = cpu_to_le16(key_count);
-+	for (i = 0; i < key_count; ++i) {
- 		cp->keys[i].type = blocked_keys[i].type;
- 		memcpy(cp->keys[i].val, blocked_keys[i].val,
- 						sizeof(cp->keys[i].val));
+ 	cp->flags = htobl(flags);
+ 	cp->instance = client->instance;
+-	cp->duration = client->duration;
++	cp->duration = cpu_to_le16(client->duration);
+ 	cp->adv_data_len = adv_data_len;
+ 	cp->scan_rsp_len = scan_rsp_len;
+ 	memcpy(cp->data, adv_data, adv_data_len);
+@@ -1111,13 +1111,13 @@ static int refresh_extended_adv(struct btd_adv_client *client,
+ 	 */
+ 
+ 	if (client->duration) {
+-		cp.duration = client->duration;
++		cp.duration = cpu_to_le16(client->duration);
+ 		flags |= MGMT_ADV_PARAM_DURATION;
+ 	}
+ 
+ 	if (client->min_interval && client->max_interval) {
+-		cp.min_interval = client->min_interval;
+-		cp.max_interval = client->max_interval;
++		cp.min_interval = cpu_to_le32(client->min_interval);
++		cp.max_interval = cpu_to_le32(client->max_interval);
+ 		flags |= MGMT_ADV_PARAM_INTERVALS;
+ 	}
+ 
 -- 
 2.34.1
 
