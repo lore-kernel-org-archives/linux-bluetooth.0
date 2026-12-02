@@ -1,83 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211077;
-	b=NZ8MV9sD4t/14qku0kK0+GSmkv/BxpB8a9UjLQtTV4gV3uyltcfrv5ZdFIh6Syw6wXXK
-	 xMf7unYWZuQtOB+4pWgrZTvBn0RvXFXVm/l4eb0hNLYLmSymPESswajpEPFibiJ3F79UQ
-	 iCxpyFFYgXoYACNkWIF99ZJ7UYBBKwGu/PT6uFExtaypJiW5dgB81vHaf2dw88EpL09rp
-	 ZS84TmA9wI857eU6CFf5BBYX07TgFxJ4kkRPk6Ve2jDdrj1OXYHQoCtb+nYXBCdBnBrNN
-	 ZArkWnU59DZcCUfWjvRl9f+f53F1kG8WMVLc4MjkUbS7shZwQLh3ADbGhfw/Fox1quQ==
+	t=1796211971;
+	b=ubYkcZQemjbJs49OnrPkA8kCPCTcndMzN84EeRWOyazzhpy4NMo8gH/Br+oy4s5EZC0v
+	 NmylteXYpvPaaMkK7uXVQM6B8OPe/920uGwqZrcq7wz+CApQGMiovNRU9FTpyymDCLQk9
+	 sW+ZYqjIfBKpM68+k1jvBugySAfv0KCZpEYVBagFaiZ/FuOZO0ARNyq8KvjQ4y9ZWmD6i
+	 wkKqwH/2mUxGBQGe4tDeFd7/MEaV0psgVwgsSHkhyY8LjlbJ90E0f4/oX5ao2jBf0jV09
+	 KksxnCndkb1vImEr5RXEm52pGOi/fXZ0adptn1SvtJyKn8uZpHnyLfHA7fFaM8iF5AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211077;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211971;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=SKGi+OjBzsp65Mf4VfSyO5s/p8qIan2Ed53lIYFfqHY=;
-	b=Pjndy67S3S6rbN0xdP3tzqcJVdQgTaA9z20cY1MVzMMjBBY767T9Osb97N475eePKwgT
-	 8W4KbwrLinrMjDpC9awMof9uMM664iCfYm8iMfT5EyXagZhZQg8QimBsnYOTE6mMILXPK
-	 6szM5aSm6oFFmmdgM3GW1ncTLNvHK0TweQVZMOj3ZtC+6aJBvagYlkPPLZBkd6d76Kxv7
-	 hhAKzzBPoMnPwBlG7A5B1J9aB/4sG+2XVgqNhxWh2dgtXz4qgLnCIb76wPZ5Kmv3gBmyN
-	 1bgbDIV/gXbBQvY9uhGQRAmjpaYgbr4oeRBe3MuBwIRL5Rzyb8yFy5H3T7zq4u71vCg==
+	bh=zcGfnzLRU7KOKK3sVnr2NGs/T6oI9S9ZC+7VM9qFwwU=;
+	b=dJBZhInRoETLMdVAs3t5aRe0xYHPayM2guFZKUoC4rsar5x/lkBl8QHHoxyh78ypKZHX
+	 c/WJNe1ONE28gI4AcpxFewnkYILi3A3UFtqB/WbOH2IF4E7BAEP2hL/c3Nm2DbDz1ttX6
+	 g0aHXLuzzToUxRxb0gPB2wxL9io1HQokEptVDRr4piZIsyK96JSQ+CNMTUwR9cJ0SkVGw
+	 B7GMR/DTl2jV9HA2dXegdOUYeDEjQWFINybZhwCK2pg/nuqRP1GCgcRGX7OwuWImjuR3N
+	 9W6wawhAYcapzWU3M/B0RJ/1e69/OFHEJdv7CvS4V+i2Bj9TeJGVAOfKIaWoD3In2HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J1l3oC2i;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bMtOaMy4;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E70B606A32A;
-	Wed,  2 Dec 2026 11:31:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E70B606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBB49606A31A
+	for <linux-bluetooth@vger.kernel.org>; Wed,  2 Dec 2026 11:46:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBB49606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J1l3oC2i
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bMtOaMy4
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb55cda775so78494405e9.0
+        for <linux-bluetooth@vger.kernel.org>; Wed, 02 Dec 2026 03:46:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796211076; x=1827747076;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=SKGi+OjBzsp65Mf4VfSyO5s/p8qIan2Ed53lIYFfqHY=;
-  b=J1l3oC2i2pTf4PLDyGX5bSBIXl956rZlktajqKOUUJ53ESnNSgtcTToP
-   WnmuATBdpdt/0wZldHwcENc2Hgxfu6mJ4AuJnKsTa9HE6we4oJ5R4k4yT
-   k/VOoZwJW/kY2ImoZkPBuaL0ihnYnPN+HVFSz78PE8OWTR3d/uAj3eBsE
-   U4S9ckN2djj06baQSMT3/ZJT00v09CmH9zsB6YHotg9Eqo4Ep7jbs2xBk
-   fWKZE8Ji6MRpv1wrpOPX/8njM8Zr8Fs5IDFI4qpwc5hMR9fFcl5wqBFmk
-   Vq3aONQHfcF9Wzlcitca/LlGZSoaZx7u4JkrJHDnAbdOIhr/NlW6TfoZ2
-   w==;
-X-CSE-ConnectionGUID: HwYFn9CxSA2krIu8J67H9w==
-X-CSE-MsgGUID: OMaOJ/GMTPSpUqv9lQVRhA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5015373"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5015373"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 03:31:15 -0800
-X-CSE-ConnectionGUID: bc0s/kmLS0yJ/3ZRCbKV5Q==
-X-CSE-MsgGUID: oEBOKkgnQdG5kBggnwLtTg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="13359935"
-Received: from unknown (HELO WEBAPTLH032.iind.intel.com) ([10.66.250.231])
-  by orviesa003.jf.intel.com with ESMTP; 02 Dec 2026 03:31:13 -0800
-From: Ajay KV <ajay.k.v@intel.com>
+        d=gmail.com; s=20260707; t=1796211969; x=1796816769; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zcGfnzLRU7KOKK3sVnr2NGs/T6oI9S9ZC+7VM9qFwwU=;
+        b=bMtOaMy4xv70gukTEHHFjXlDexFcMdl4kHzTa4HVaZ6YEqLrVJsKbYS7FNVLVXUrVv
+         72QTkGr8O1JW86b2kuQZQeghgsN6N3/OIOOt9pCqEaMio9uQGlzhuLg1ryHdxqSnwg4W
+         l2IT1LNJT0QTS8PZwU5/itnCtJdy4LKFRxIC7ewOETBwTJpdZ5oCfmWoPImxAJjXeXZU
+         u5kjGKLKvNlYeSsTGom+viLjs/oP6Bk1aggnWGDfbhRrYwdg5wywxWbTItd+jO46VVXG
+         kzsuUjmFp9nEZSVjKBOH/NZ7h/sByryURHUgHxwzaQvZKOZEamAqYNetx2ViXlYYlRMj
+         t2Qw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796211969; x=1796816769;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zcGfnzLRU7KOKK3sVnr2NGs/T6oI9S9ZC+7VM9qFwwU=;
+        b=V7A3uIN/dbJ2cU15sfPiSSu2VvZF2Af0fRt4DaepCsY2XrrR2A8wX0E/TX7+tkeof6
+         apk5Mkhm2DeTDpPQEsKg5tsKRd7nxc2Vh7Aw9SasHD2p27X+6++pHfnPslzxXYUwbdO0
+         Tra8sFxRjJ6Omw1PF/MZX/0AuY9rMUoU1bqae02Haceaqxgqvtz6qmoT9Aocv/CtJe7+
+         ua0OKXAEdR8uLi/FPiZwfPJnWZDsr4pzc/Q5AKqzHVU7Hk8kx5ILjPcMSPGZXCawVSPB
+         +vfb3uezSfqGN4BLZREzO1K19kiYs13yV3SQI1AMvyJ/Oac+3Zqsq/mSlgT8SJNUePzL
+         77CA==
+X-Gm-Message-State: APuU4Z9Teqci8PirHrz+pRGwMPzHMwNllSk2QbPW6CfpusAE9MsbP38I
+	Tj4e4XV4qKlKzDUTFNRZZ9XKp4jz5XiPGqTHkhPTP6VEdGtZg82UUFDd3P8RySUh
+X-Gm-Gg: AZFdTZedtY406q2J5sSGUXkRwOERrl26DOrh5FFjUfZJoNmGYJtULqzF3J0up8tDLGJ
+	S2r46Ih1M5RI4GqyCEoLgAs1/XlHtQFYr36WBwLPa64pZvvy+UR9Yeb/UX4k1fBLk100e5O6Bk9
+	Y4xikf6pc8oaX4ANPD0C5xPQstbq2klnu7YbNQXlvpFOZDvK5JjdCv85EjkVRuiD+rVWPmCgV58
+	zSiyu0uIELIXm4/D+XhAtdhDtM+A/mxUc0C0JGJbirNESpVU/LJm3muI/guASx/qqtfP/8wYDfL
+	9/BlUZCTkp667kNtNsdTev/35IhVLFN2EVa9P6kMzzn+i2jNgBGFZgHueZOmu13zi/f/OaBmZcG
+	KAhg6tCeTLLRpzdJu4QFss/D/RQukIIrIb5QNCRSzIUXeywMU0bY+jFagoiGH0BVYWFWiFw8JiT
+	Ocl5Lijtrye7VgLxUyY4EHm57sAqlNGaYp/UidPVpuD37gJ+inQrjHwbWSN9gmfU29NbZnIfNhF
+	bfu39BuZJN+DY5B3fkvDeTy0zPytOrkB1Iu4Gu9I9+a9rO9CX8m2POb6eHnpQeqRp4CQ6WTYyBB
+	Tk3g2oHQxvNa/RQH+FthI0kq3mq7F7LsuU12HqBWzpgd2eYzD6X2oKpDzliBXanC34E=
+X-Received: by 2002:a05:600c:4e94:b0:4bb:b796:66f5 with SMTP id 5b1f17b1804b1-4bbb79667d8mr337686465e9.6.1796211968803;
+        Wed, 02 Dec 2026 03:46:08 -0800 (PST)
+Received: from fdanis-tpp14s (67.227.121.78.rev.sfr.net. [78.121.227.67])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853a1e8bsm887702635e9.9.2026.12.02.03.46.08
+        for <linux-bluetooth@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 03:46:08 -0800 (PST)
+From: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Danis?= <frederic.danis.oss@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Cc: chandrashekar.devegowda@intel.com,
-	kiran.k@intel.com,
-	linux-kernel@vger.kernel.org,
-	luiz.dentz@gmail.com,
-	marcel@holtmann.org,
-	stable@vger.kernel.org,
-	chethan.tumkur.narayan@intel.com,
-	lakshmipathi.k@intel.com,
-	Ajay KV <ajay.k.v@intel.com>
-Subject: [PATCH v2 3/3] Bluetooth: btintel_pcie: Dispatch yoyo triggers at timepoints
-Date: Wed,  2 Dec 2026 13:31:03 +0200
-Message-ID: <20261202113103.69237-3-ajay.k.v@intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261202113103.69237-1-ajay.k.v@intel.com>
-References: <20261202113103.69237-1-ajay.k.v@intel.com>
+Subject: [PATCH BlueZ v2] audio/hfp-hf: Destroy MediaTransport1 on codec change/disconnect
+Date: Wed,  2 Dec 2026 12:46:07 +0100
+Message-ID: <20261202114607.126342-1-frederic.danis.oss@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -87,962 +93,362 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-Trigger TLVs are parsed and stored but never acted on. Resolve the
-trigger configured for the timepoint a dump is taken at, and use its
-region mask to select which declared regions the dump collects.
+- hfp_hf_clear_configuration() (mirrors a2dp's clear_config()) destroys
+  a codec's MediaTransport1. Call it from hfp_hf_select_codec() on
+  codec change (previous codec) and from device_destroy() (current
+  codec), via new find_server_endpoint() helper. Previously the
+  transport was only left IDLE, so it stayed in e.g. `bluetoothctl
+  transport.list` after a call ended or the device disconnected.
 
-The coredump worker stages the mask and the dump latches it once, so
-no timepoint can leave a mask behind for an unrelated dump. A dump
-without a matching trigger still collects every region. A firmware
-smart trigger with no trigger configured collects only the DBGC
-buffers, and on a firmware assert the fixed regions are collected
-even when the mask leaves them out.
+- Fix use-after-free: transport_hfp_cancel() called g_source_remove()
+  on the id from hfp_hf_sco_start(), but that id is dev->resume_id, an
+  internal counter, not a GLib source id, so it never detached the
+  in-flight SCO connect/codec negotiation from its owner. Clearing a
+  previous codec's transport could then free that owner while the
+  connect was still pending, leaving a dangling pointer for the
+  completion callback to dereference.
 
-Firmware smart trigger dumps now report their own reason code instead
-of the firmware assert one, even without a yoyo configuration, so a
-routine notification is not collected as an assert.
+  Track dev->pending_connect across all hfp_hf_sco_start() paths and
+  add hfp_hf_sco_cancel() to detach the callback from it when the id
+  matches. transport_hfp_cancel() tries this first, then falls back to
+  g_source_remove() for the suspend-path id.
 
-D3 entry sends the D3 start commands and, if a trigger is configured
-for it, flushes the DBGC through the user trigger doorbell while the
-device is still reachable, before the firmware trigger interrupt is
-masked. Only a real power-off does this, since S0ix enters D3 on
-every runtime idle. The doorbell request carries the timepoint it is
-dumped under. D3 end commands are sent on resume and after setup,
-which a power-off resume reaches through FLR.
+- sco_start_cb() now always frees connect_data, not only when its
+  callback is set, fixing a leak the above introduces.
 
-Occurrence limit, ignore consecutive duration, delayed dumping, stop
-dump limit, trigger policy mask and firmware reset mode are not
-supported.
+- dev->resume_id/pending_connect are shared by every codec's transport
+  of a device, so a pending resume's id can collide with an unrelated
+  sibling transport's suspend id. hfp_hf_sco_start()/hfp_hf_sco_cancel()
+  take a resume_token (the transport pointer) to disambiguate; the
+  transport pointer is used instead of transport->owner because
+  media_transport_remove_owner() clears transport->owner before
+  freeing the owner.
 
-Signed-off-by: Ajay KV <ajay.k.v@intel.com>
+- Guard find_server_endpoint() against a NULL server, and make
+  hfp_hf_select_codec() bail out with an error if find_server() finds
+  none.
+
+Assisted-by: Copilot:claude-sonnet-5
 ---
- drivers/bluetooth/btintel_pcie.c       | 362 ++++++++++++++++++++++---
- drivers/bluetooth/btintel_pcie.h       |   7 +
- drivers/bluetooth/btintel_pcie_debug.c | 104 ++++++-
- drivers/bluetooth/btintel_pcie_debug.h |  51 ++--
- 4 files changed, 463 insertions(+), 61 deletions(-)
+v1->v2:
+ - Fix use-after-free on codec change: cancelling a pending SCO Acquire
+   only removed a GLib source for an id that was never one, so the
+   in-flight connect's callback could dereference a freed owner. Track
+   dev->pending_connect and add hfp_hf_sco_cancel() to detach it instead.
+ - Disambiguate cancellation with a resume_token (the transport pointer),
+   since dev->resume_id/pending_connect are shared by every codec
+   transport of a device.
+ - Fix sco_start_cb() to always free connect_data.
+ - Guard find_server_endpoint() and hfp_hf_select_codec() against a NULL
+   server.
 
-diff --git a/drivers/bluetooth/btintel_pcie.c b/drivers/bluetooth/btintel_pcie.c
-index 3d4ce6f1f1ba..828d15b108b8 100644
---- a/drivers/bluetooth/btintel_pcie.c
-+++ b/drivers/bluetooth/btintel_pcie.c
-@@ -92,8 +92,13 @@ struct btintel_pcie_dev_recovery {
- #define BTINTEL_PCIE_MAGIC_NUM	0xA5A5A5A5
- 
- #define BTINTEL_PCIE_TRIGGER_REASON_USER_TRIGGER	0x17A2
-+#define BTINTEL_PCIE_TRIGGER_REASON_D0_EXIT		0x1B94
-+#define BTINTEL_PCIE_TRIGGER_REASON_FW_SOFT_TRIG	0x1B9E
- #define BTINTEL_PCIE_TRIGGER_REASON_FW_ASSERT		0x1E61
- 
-+/* Wait for the firmware to answer the D3 entry (D3_START) dump doorbell */
-+#define BTINTEL_PCIE_D3_COREDUMP_TIMEOUT_MS	2000
-+
- #define BTINTEL_PCIE_RESET_WINDOW_SECS		5
- #define BTINTEL_PCIE_FLR_MAX_RETRY	1
- 
-@@ -919,9 +924,11 @@ static void btintel_pcie_release_mac_access(struct btintel_pcie_data *data)
- 
- /* btintel_pcie_yoyo_send_hcmds - Send all HCI commands configured for a timepoint */
- static void btintel_pcie_yoyo_send_hcmds(struct btintel_pcie_data *data,
--					 enum btintel_pcie_dbg_timepoint tp)
-+					 enum btintel_pcie_dbg_timepoint tp,
-+					 bool req_locked)
- {
- 	struct btintel_pcie_yoyo_hcmd *hcmd;
-+	struct hci_dev *hdev;
- 	struct sk_buff *skb;
- 	u8 plen;
- 	u16 opcode;
-@@ -929,11 +936,51 @@ static void btintel_pcie_yoyo_send_hcmds(struct btintel_pcie_data *data,
- 	if (!data)
- 		return;
- 
-+	hdev = data->hdev;
-+	if (!hdev)
-+		return;
-+
-+	/* __hci_cmd_sync() requires req_lock, taken before yoyo.lock to match
-+	 * the order setup established. Suspend and resume do not hold it, so
-+	 * take it only when the timepoint has commands to send.
-+	 */
-+	if (!req_locked) {
-+		bool found = false;
-+
-+		mutex_lock(&data->yoyo.lock);
-+		if (data->yoyo.enabled) {
-+			list_for_each_entry(hcmd, &data->yoyo.hcmd_list, list) {
-+				if (hcmd->time_point == tp) {
-+					found = true;
-+					break;
-+				}
-+			}
-+		}
-+		mutex_unlock(&data->yoyo.lock);
-+
-+		if (!found)
-+			return;
-+
-+		hci_req_sync_lock(hdev);
-+
-+		/* A closed device rejects the commands and a user channel
-+		 * consumes their completion, so __hci_cmd_sync() would only
-+		 * fail or time out into a controller reset.
-+		 */
-+		if (!test_bit(HCI_UP, &hdev->flags) ||
-+		    hci_dev_test_flag(hdev, HCI_USER_CHANNEL)) {
-+			bt_dev_dbg(hdev, "YoYo: hdev down or user channel, tp %u commands skipped",
-+				   tp);
-+			hci_req_sync_unlock(hdev);
-+			return;
-+		}
-+	}
-+
- 	/* Held across __hci_cmd_sync() so cleanup cannot free entries in use */
- 	mutex_lock(&data->yoyo.lock);
--	if (!data->yoyo.enabled || !data->hdev) {
-+	if (!data->yoyo.enabled) {
- 		mutex_unlock(&data->yoyo.lock);
--		return;
-+		goto unlock;
- 	}
- 
- 	list_for_each_entry(hcmd, &data->yoyo.hcmd_list, list) {
-@@ -996,6 +1043,9 @@ static void btintel_pcie_yoyo_send_hcmds(struct btintel_pcie_data *data,
- 	}
- 
- 	mutex_unlock(&data->yoyo.lock);
-+unlock:
-+	if (!req_locked)
-+		hci_req_sync_unlock(hdev);
- }
- 
- static void
-@@ -1113,23 +1163,77 @@ btintel_pcie_apply_yoyo_config_sets(struct btintel_pcie_data *data,
- 	}
- }
- 
-+/*
-+ * Resolve the trigger configured for @tp and stage its region mask for the
-+ * dump that follows.
-+ */
-+static void btintel_pcie_yoyo_handle_trigger(struct btintel_pcie_data *data,
-+					     enum btintel_pcie_dbg_timepoint tp)
-+{
-+	const struct btintel_pcie_yoyo_trigger *trigger;
-+	u32 mask[BTINTEL_PCIE_REGION_LIST_SIZE];
-+
-+	/* These two collect no dump, so a mask staged here would be latched by
-+	 * an unrelated later dump. Any new non-dumping timepoint belongs here.
-+	 */
-+	if (tp == BTINTEL_PCIE_TP_EARLY || tp == BTINTEL_PCIE_TP_AFTER_ALIVE)
-+		return;
-+
-+	/* Taken under the lock, which is also where cleanup clears it */
-+	mutex_lock(&data->yoyo.lock);
-+	if (!data->yoyo.enabled) {
-+		mutex_unlock(&data->yoyo.lock);
-+		return;
-+	}
-+
-+	trigger = btintel_pcie_yoyo_find_trigger(&data->yoyo, tp);
-+	if (trigger) {
-+		mask[0] = trigger->regions_mask[0];
-+		mask[1] = trigger->regions_mask[1];
-+		BT_DBG("YoYo: trigger fired tp=%u regions=0x%08x%08x",
-+		       tp, mask[1], mask[0]);
-+	} else if (tp == BTINTEL_PCIE_TP_FW_RSP_OR_NOTIF) {
-+		/* An unconfigured smart trigger collects the DBGC buffers and
-+		 * nothing else. Leaving the mask unstaged would instead make
-+		 * btintel_pcie_yoyo_region_active() read it as "no trigger,
-+		 * dump all" and evacuate every fixed region on a routine
-+		 * firmware notification.
-+		 */
-+		btintel_pcie_yoyo_get_dram_regions_mask(&data->yoyo, mask);
-+		BT_DBG("YoYo: no smart trigger configured, dbgc regions=0x%08x%08x",
-+		       mask[1], mask[0]);
-+	} else {
-+		mutex_unlock(&data->yoyo.lock);
-+		BT_DBG("YoYo: No trigger for TP (%u)", tp);
-+		return;
-+	}
-+
-+	data->yoyo.active_regions_mask[0] = mask[0];
-+	data->yoyo.active_regions_mask[1] = mask[1];
-+	data->yoyo.active_regions_valid = true;
-+
-+	mutex_unlock(&data->yoyo.lock);
-+}
-+
- static void btintel_pcie_yoyo_handle_timepoint(struct btintel_pcie_data *data,
- 					       enum btintel_pcie_dbg_timepoint tp)
- {
- 	if (!data || !data->yoyo.enabled)
- 		return;
- 
--	BT_DBG("YoYo: Handling timepoint %u", tp);
--
- 	if (tp <= BTINTEL_PCIE_TP_INVALID || tp >= BTINTEL_PCIE_TP_MAX_NUM) {
- 		BT_WARN("YoYo: invalid timepoint %u", tp);
- 		return;
- 	}
- 
-+	BT_DBG("YoYo: timepoint %s (%u) enter", btintel_pcie_yoyo_tp_str(tp), tp);
-+
- 	/* PRE-DUMP phase: send HCMDs and apply config sets */
--	btintel_pcie_yoyo_send_hcmds(data, tp);
-+	btintel_pcie_yoyo_send_hcmds(data, tp, true);
- 
- 	btintel_pcie_apply_yoyo_config_sets(data, tp);
-+
-+	BT_DBG("YoYo: timepoint %s (%u) done", btintel_pcie_yoyo_tp_str(tp), tp);
- }
- 
- static struct scatterlist *btintel_pcie_alloc_sgtable(ssize_t size)
-@@ -1487,10 +1591,18 @@ static int btintel_pcie_dump_info(struct btintel_pcie_data *data,
- 	    BTINTEL_PCIE_TRIGGER_REASON_FW_ASSERT)
- 		dump->time_point =
- 			cpu_to_le32(BTINTEL_PCIE_TIME_POINT_FW_ASSERT);
-+	else if (data->dmp_hdr.trigger_reason ==
-+		 BTINTEL_PCIE_TRIGGER_REASON_FW_SOFT_TRIG)
-+		dump->time_point =
-+			cpu_to_le32(BTINTEL_PCIE_TIME_POINT_FW_RSP_OR_NOTIF);
- 	else if (data->dmp_hdr.trigger_reason ==
- 		 BTINTEL_PCIE_TRIGGER_REASON_USER_TRIGGER)
- 		dump->time_point =
- 			cpu_to_le32(BTINTEL_PCIE_TIME_POINT_USER_TRIGGER);
-+	else if (data->dmp_hdr.trigger_reason ==
-+		 BTINTEL_PCIE_TRIGGER_REASON_D0_EXIT)
-+		dump->time_point =
-+			cpu_to_le32(BTINTEL_PCIE_TIME_POINT_HOST_D3_START);
- 
- 	dump->hw_type = cpu_to_le32(INTEL_CNVX_TOP_TYPE(data->dmp_hdr.cnvi_top));
- 	dump->hw_step = cpu_to_le32(INTEL_CNVX_TOP_STEP(data->dmp_hdr.cnvi_top));
-@@ -1619,9 +1731,11 @@ static bool btintel_pcie_get_dbgc_buf_set(struct btintel_pcie_data *data,
- static void btintel_pcie_dump_mem_range(struct btintel_pcie_data *data,
- 					struct list_head *list, u32 region_id,
- 					const char *name, u32 addr_start,
--					u32 region_size, u64 *regions_mask)
-+					u32 region_size, const u32 *dump_regions,
-+					u64 *regions_mask)
- {
- 	if (!region_size ||
-+	    !btintel_pcie_yoyo_region_active(dump_regions, region_id) ||
- 	    btintel_pcie_yoyo_region_configured(&data->yoyo, region_id)) {
- 		return;
- 	}
-@@ -1695,9 +1809,13 @@ static int btintel_pcie_read_debug_regions(struct btintel_pcie_data *data)
- {
- 	struct btintel_pcie_dump_mem_info *dump_info = &data->dump_info;
- 	struct hci_dev *hdev = data->hdev;
-+	struct device *dump_dev = &hdev->dev;
- 	struct btintel_pcie_dump_entry *entry;
- 	struct btintel_pcie_dump_file_hdr *file_hdr;
- 	struct btintel_pcie_yoyo_region *region;
-+	u32 mask_buf[BTINTEL_PCIE_REGION_LIST_SIZE];
-+	const u32 *dump_regions = NULL;
-+	const u32 *fixed_regions;
- 	struct scatterlist *sg_dump_data;
- 	u32 status_reg, wrap_reg;
- 	u32 dumped_dram_allocs = 0;
-@@ -1712,6 +1830,33 @@ static int btintel_pcie_read_debug_regions(struct btintel_pcie_data *data)
- 	if (!IS_ENABLED(CONFIG_DEV_COREDUMP))
- 		return -EOPNOTSUPP;
- 
-+	/* Latch the staged mask once so every region decision below sees the
-+	 * same trigger, even if another timepoint fires during this dump. The
-+	 * staging is consumed here, so a later dump that never staged a mask
-+	 * falls back to dump-all instead of inheriting this one.
-+	 */
-+	mutex_lock(&data->yoyo.lock);
-+	if (data->yoyo.active_regions_valid) {
-+		memcpy(mask_buf, data->yoyo.active_regions_mask,
-+		       sizeof(mask_buf));
-+		data->yoyo.active_regions_valid = false;
-+		dump_regions = mask_buf;
-+	}
-+	mutex_unlock(&data->yoyo.lock);
-+
-+	/* On an assert the fixed regions are the primary evidence, so they are
-+	 * collected regardless of the trigger mask, as on Windows.
-+	 */
-+	fixed_regions = dump_regions;
-+	if (data->dmp_hdr.trigger_reason == BTINTEL_PCIE_TRIGGER_REASON_FW_ASSERT)
-+		fixed_regions = NULL;
-+
-+	if (dump_regions)
-+		bt_dev_dbg(hdev, "YoYo: dump start: trigger mask=0x%08x%08x",
-+			   dump_regions[1], dump_regions[0]);
-+	else
-+		bt_dev_dbg(hdev, "YoYo: dump start: no trigger, dump all");
-+
- 	hw_variant = INTEL_HW_VARIANT(data->cnvi);
- 
- 	if (hw_variant == BTINTEL_HWID_BZRI ||
-@@ -1728,12 +1873,22 @@ static int btintel_pcie_read_debug_regions(struct btintel_pcie_data *data)
- 		return -EINVAL;
- 	}
- 
--	/* Collect the debug regions into a devcoredump. With YoYo enabled the
--	 * REGION TLVs declare them, otherwise the built-in DRAM monitors are
--	 * used.
-+	/* Collect the enabled debug regions into a devcoredump.
-+	 *   YoYo off                     -> dump all (legacy)
-+	 *   YoYo on, no trigger for TP   -> dump all
-+	 *   YoYo on, mask non-zero       -> dump only the masked regions
-+	 *   YoYo on, mask all-zero       -> dump nothing
- 	 */
- 	if (data->yoyo.enabled) {
- 		list_for_each_entry(region, &data->yoyo.region_list, list) {
-+			const u32 *mask =
-+				btintel_pcie_yoyo_is_fixed_region(region->region_id) ?
-+				fixed_regions : dump_regions;
-+
-+			if (!btintel_pcie_yoyo_region_active(mask,
-+							     region->region_id))
-+				continue;
-+
- 			alloc_id = 0;
- 			/* Several regions may name the same allocation; copy
- 			 * its buffers once.
-@@ -1795,6 +1950,8 @@ static int btintel_pcie_read_debug_regions(struct btintel_pcie_data *data)
- 	}
- 
- 	if (dump_info->smem_size &&
-+	    btintel_pcie_yoyo_region_active(fixed_regions,
-+					    BTINTEL_PCIE_INI_ID_SMEM) &&
- 	    !btintel_pcie_yoyo_region_configured(&data->yoyo,
- 						 BTINTEL_PCIE_INI_ID_SMEM)) {
- 		if (!btintel_pcie_dump_smem_monitor_region(data, &dump_list,
-@@ -1806,6 +1963,8 @@ static int btintel_pcie_read_debug_regions(struct btintel_pcie_data *data)
- 	}
- 
- 	if (dump_info->exception_dump_addr && dump_info->exception_dump_len &&
-+	    btintel_pcie_yoyo_region_active(fixed_regions,
-+					    BTINTEL_PCIE_INI_ID_EXCEPTION_EVT) &&
- 	    !btintel_pcie_yoyo_region_configured(&data->yoyo,
- 						 BTINTEL_PCIE_INI_ID_EXCEPTION_EVT)) {
- 		ret = btintel_pcie_dump_target_region(data, &dump_list,
-@@ -1821,25 +1980,32 @@ static int btintel_pcie_read_debug_regions(struct btintel_pcie_data *data)
- 				    BTINTEL_PCIE_INI_ID_DCCM, "DCCM",
- 				    dump_info->dccm_addr_start,
- 				    dump_info->dccm_size,
--				    &regions_mask);
-+				    fixed_regions, &regions_mask);
- 
- 	btintel_pcie_dump_mem_range(data, &dump_list,
- 				    BTINTEL_PCIE_INI_ID_SDS, "SDS",
- 				    dump_info->sds_start_addr_start,
- 				    dump_info->sds_start_size,
--				    &regions_mask);
-+				    fixed_regions, &regions_mask);
- 
- 	btintel_pcie_dump_mem_range(data, &dump_list,
- 				    BTINTEL_PCIE_INI_ID_SDS_IOSF, "SDS_IOSF",
- 				    dump_info->sds_iosf_data_addr_start,
- 				    dump_info->sds_iosf_data_size,
--				    &regions_mask);
-+				    fixed_regions, &regions_mask);
- 
- 	btintel_pcie_dump_mem_range(data, &dump_list,
- 				    BTINTEL_PCIE_INI_ID_ECL, "ECL_REGION",
- 				    dump_info->ecl_addr_start,
- 				    dump_info->ecl_size,
--				    &regions_mask);
-+				    fixed_regions, &regions_mask);
-+
-+	/* A trigger that selected no region has nothing to report */
-+	if (dump_regions && !regions_mask) {
-+		bt_dev_dbg(hdev, "YoYo: trigger selected no region, no dump");
-+		btintel_pcie_dump_list_free(&dump_list);
-+		return 0;
-+	}
- 
- 	ret = btintel_pcie_dump_info(data, &dump_list, regions_mask);
- 	if (ret) {
-@@ -1871,8 +2037,15 @@ static int btintel_pcie_read_debug_regions(struct btintel_pcie_data *data)
- 			offs += entry->size;
- 		}
- 
-+		/* A D3 entry dump is read only after resume, when the restore
-+		 * path has re-registered hdev; attach it to the PCI device so
-+		 * it does not pin the old hci index.
-+		 */
-+		if (data->dmp_hdr.yoyo_timepoint == BTINTEL_PCIE_TP_HOST_D3_START)
-+			dump_dev = &data->pdev->dev;
-+
- 		bt_dev_dbg(hdev, "triggering dev_coredumpsg()");
--		dev_coredumpsg(&hdev->dev, sg_dump_data, file_len, GFP_KERNEL);
-+		dev_coredumpsg(dump_dev, sg_dump_data, file_len, GFP_KERNEL);
- 	} else {
- 		bt_dev_err(hdev, "Failed to allocate scatter-gather table for coredump");
- 		ret = -ENOMEM;
-@@ -1893,7 +2066,7 @@ static void btintel_pcie_dump_traces(struct hci_dev *hdev)
- 		bt_dev_err(hdev, "Failed to get mac access: (%d)", ret);
- 		btintel_pcie_release_mac_access(data);
- 		mutex_unlock(&data->mac_access_lock);
--		return;
-+		goto discard_regions;
- 	}
- 
- 	ret = btintel_pcie_read_debug_regions(data);
-@@ -1903,6 +2076,12 @@ static void btintel_pcie_dump_traces(struct hci_dev *hdev)
- 
- 	if (ret)
- 		bt_dev_err(hdev, "Failed to dump traces: (%d)", ret);
-+
-+discard_regions:
-+
-+	mutex_lock(&data->yoyo.lock);
-+	data->yoyo.active_regions_valid = false;
-+	mutex_unlock(&data->yoyo.lock);
- }
- 
- static bool btintel_pcie_is_blazariw(struct pci_dev *pdev)
-@@ -2962,12 +3141,13 @@ static int btintel_pcie_dump_fwtrigger_event(struct btintel_pcie_data *data)
-  * consumes it.
-  */
- static bool btintel_pcie_queue_coredump(struct btintel_pcie_data *data,
--					u16 trigger_reason)
-+					u16 trigger_reason, u32 yoyo_tp)
- {
- 	if (test_and_set_bit(BTINTEL_PCIE_COREDUMP_INPROGRESS, &data->flags))
- 		return false;
- 
- 	data->dmp_hdr.trigger_reason = trigger_reason;
-+	data->dmp_hdr.yoyo_timepoint = yoyo_tp;
- 
- 	if (queue_work(data->dump_workqueue, &data->coredump_work))
- 		return true;
-@@ -2996,9 +3176,24 @@ static bool btintel_pcie_consume_user_dump(struct btintel_pcie_data *data)
- 		return false;
- 
- 	cancel_delayed_work(&data->user_dump_work);
-+	wake_up(&data->user_dump_wait_q);
- 	return true;
- }
- 
-+/* Queue the dump a consumed doorbell request asked for. D3 entry borrows the
-+ * user-trigger doorbell, so its dump carries the D3 reason and timepoint.
-+ */
-+static bool btintel_pcie_queue_user_dump(struct btintel_pcie_data *data)
-+{
-+	u32 tp = READ_ONCE(data->user_dump_tp);
-+	u16 reason = BTINTEL_PCIE_TRIGGER_REASON_USER_TRIGGER;
-+
-+	if (tp == BTINTEL_PCIE_TP_HOST_D3_START)
-+		reason = BTINTEL_PCIE_TRIGGER_REASON_D0_EXIT;
-+
-+	return btintel_pcie_queue_coredump(data, reason, tp);
-+}
-+
- static void btintel_pcie_msix_fw_trigger_handler(struct btintel_pcie_data *data)
- {
- 	bt_dev_dbg(data->hdev, "Received firmware smart trigger cause");
-@@ -3047,8 +3242,7 @@ static void btintel_pcie_msix_fw_trigger_handler(struct btintel_pcie_data *data)
- 	 * fwtrigger_work and release the guard here.
- 	 */
- 	if (btintel_pcie_consume_user_dump(data)) {
--		if (!btintel_pcie_queue_coredump(data,
--						 BTINTEL_PCIE_TRIGGER_REASON_USER_TRIGGER))
-+		if (!btintel_pcie_queue_user_dump(data))
- 			bt_dev_warn(data->hdev,
- 				    "user-triggered dump dropped: coredump not queued");
- 		clear_bit(BTINTEL_PCIE_FWTRIGGER_DUMP_INPROGRESS, &data->flags);
-@@ -3060,7 +3254,8 @@ static void btintel_pcie_msix_fw_trigger_handler(struct btintel_pcie_data *data)
- 		return;
- 	}
- 
--	btintel_pcie_queue_coredump(data, BTINTEL_PCIE_TRIGGER_REASON_FW_ASSERT);
-+	btintel_pcie_queue_coredump(data, BTINTEL_PCIE_TRIGGER_REASON_FW_SOFT_TRIG,
-+				    BTINTEL_PCIE_TP_FW_RSP_OR_NOTIF);
- }
- 
- static void btintel_pcie_msix_hw_exp_handler(struct btintel_pcie_data *data)
-@@ -3082,7 +3277,8 @@ static void btintel_pcie_msix_hw_exp_handler(struct btintel_pcie_data *data)
- 	 * on the ordered @dump_workqueue (preserves the original
- 	 * coredump-then-hwexp ordering).
- 	 */
--	btintel_pcie_queue_coredump(data, BTINTEL_PCIE_TRIGGER_REASON_FW_ASSERT);
-+	btintel_pcie_queue_coredump(data, BTINTEL_PCIE_TRIGGER_REASON_FW_ASSERT,
-+				    BTINTEL_PCIE_TP_FW_ASSERT);
- 
- 	queue_work(data->dump_workqueue, &data->hwexp_work);
- }
-@@ -3108,6 +3304,11 @@ static void btintel_pcie_coredump_worker(struct work_struct *work)
- 		goto out;
- 	}
- 
-+	/* Stage the region mask of the trigger configured for this dump's
-+	 * timepoint. Dump timepoints carry no HCI commands or config sets.
-+	 */
-+	btintel_pcie_yoyo_handle_trigger(data, data->dmp_hdr.yoyo_timepoint);
-+
- 	btintel_pcie_dump_traces(data->hdev);
- 	/* 0 means no dump yet, so never store it */
- 	atomic64_set(&data->last_dump_jiffies64, get_jiffies_64() ?: 1);
-@@ -3174,9 +3375,10 @@ static void btintel_pcie_user_dump_worker(struct work_struct *work)
- 	    !test_and_clear_bit(BTINTEL_PCIE_USER_TRIGGERED_DUMP, &data->flags))
- 		return;
- 
-+	wake_up(&data->user_dump_wait_q);
-+
- 	if (btintel_pcie_dump_rate_limited(data) ||
--	    !btintel_pcie_queue_coredump(data,
--					 BTINTEL_PCIE_TRIGGER_REASON_USER_TRIGGER)) {
-+	    !btintel_pcie_queue_user_dump(data)) {
- 		bt_dev_warn(data->hdev,
- 			    "DBGC flush doorbell timed out, dump dropped: busy or rate-limited");
- 		return;
-@@ -4463,6 +4665,12 @@ static int btintel_pcie_setup(struct hci_dev *hdev)
- 		/* Once per setup, before the HCI init reset, as on Windows */
- 		btintel_pcie_yoyo_handle_timepoint(data,
- 						   BTINTEL_PCIE_TP_AFTER_ALIVE);
-+
-+		/* A power-off resume reaches the device through FLR and setup,
-+		 * so D3_END commands are sent here as well as on resume.
-+		 */
-+		btintel_pcie_yoyo_send_hcmds(data, BTINTEL_PCIE_TP_HOST_D3_END,
-+					     true);
- 	}
- 	return err;
- }
-@@ -5030,6 +5238,8 @@ static int btintel_pcie_probe(struct pci_dev *pdev,
- 	init_waitqueue_head(&data->rfkill_wait_q);
- 	data->rfkill_wait_done = false;
- 
-+	init_waitqueue_head(&data->user_dump_wait_q);
-+
- 	data->workqueue = alloc_ordered_workqueue(KBUILD_MODNAME, WQ_HIGHPRI);
- 	if (!data->workqueue)
- 		return -ENOMEM;
-@@ -5265,7 +5475,8 @@ static void btintel_pcie_user_dump_req_worker(struct work_struct *work)
- 	 */
- 	if (test_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags)) {
- 		btintel_pcie_queue_coredump(data,
--					    BTINTEL_PCIE_TRIGGER_REASON_USER_TRIGGER);
-+					    BTINTEL_PCIE_TRIGGER_REASON_USER_TRIGGER,
-+					    BTINTEL_PCIE_TP_USER_TRIGGER);
- 		return;
- 	}
- 
-@@ -5283,6 +5494,9 @@ static void btintel_pcie_user_dump_req_worker(struct work_struct *work)
- 	 * the user-dump reason. This is rare and does not affect the dump
- 	 * contents.
- 	 */
-+	WRITE_ONCE(data->user_dump_tp, BTINTEL_PCIE_TP_USER_TRIGGER);
-+	/* Order the label before the flag the interrupt handler consumes */
-+	smp_mb__before_atomic();
- 	set_bit(BTINTEL_PCIE_USER_TRIGGERED_DUMP, &data->flags);
- 	if (!queue_delayed_work(data->dump_workqueue, &data->user_dump_work,
- 				secs_to_jiffies(BTINTEL_PCIE_USER_DUMP_TIMEOUT_SEC))) {
-@@ -5399,6 +5613,71 @@ static int btintel_pcie_set_dxstate(struct btintel_pcie_data *data, u32 dxstate)
- 	return -EBUSY;
- }
- 
-+/* Run the D3_START actions while the controller is still in D0: send its HCI
-+ * commands, then flush the DBGC through the user-trigger doorbell if a D3_START
-+ * trigger is configured. The suspend path that follows drains the dump.
-+ */
-+static void btintel_pcie_yoyo_at_d3_entry(struct btintel_pcie_data *data)
-+{
-+	bool have_trigger;
-+
-+	if (!data->yoyo.enabled || !btintel_pcie_fw_operational(data) ||
-+	    test_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags))
-+		return;
-+
-+	bt_dev_dbg(data->hdev, "YoYo: handle D3 entry timepoint");
-+
-+	/* A queued sysfs request or the timeout of an earlier one would
-+	 * compete for the doorbell and the label; suspend drops both anyway.
-+	 */
-+	cancel_work_sync(&data->user_dump_req_work);
-+	cancel_delayed_work_sync(&data->user_dump_work);
-+
-+	btintel_pcie_yoyo_send_hcmds(data, BTINTEL_PCIE_TP_HOST_D3_START, false);
-+
-+	mutex_lock(&data->yoyo.lock);
-+	have_trigger = !!btintel_pcie_yoyo_find_trigger(&data->yoyo,
-+							BTINTEL_PCIE_TP_HOST_D3_START);
-+	mutex_unlock(&data->yoyo.lock);
-+
-+	if (!have_trigger || btintel_pcie_dbg_to_wifi(data))
-+		return;
-+
-+	/* An HCMD timeout above may have halted the core or started recovery */
-+	if (!btintel_pcie_fw_operational(data) ||
-+	    test_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags))
-+		return;
-+
-+	if (btintel_pcie_dump_rate_limited(data)) {
-+		bt_dev_warn(data->hdev, "YoYo: D3 entry dump skipped, rate-limited");
-+		return;
-+	}
-+
-+	if (test_bit(BTINTEL_PCIE_COREDUMP_INPROGRESS, &data->flags) ||
-+	    test_bit(BTINTEL_PCIE_FWTRIGGER_DUMP_INPROGRESS, &data->flags) ||
-+	    test_bit(BTINTEL_PCIE_USER_TRIGGERED_DUMP, &data->flags)) {
-+		bt_dev_warn(data->hdev,
-+			    "YoYo: D3 entry dump skipped, collection already in progress");
-+		return;
-+	}
-+
-+	WRITE_ONCE(data->user_dump_tp, BTINTEL_PCIE_TP_HOST_D3_START);
-+	/* Order the label before the flag the interrupt handler consumes */
-+	smp_mb__before_atomic();
-+	set_bit(BTINTEL_PCIE_USER_TRIGGERED_DUMP, &data->flags);
-+
-+	btintel_pcie_trigger_fw_dump_collect(data);
-+
-+	/* No timeout worker is armed; suspend drops an unanswered request */
-+	if (!wait_event_timeout(data->user_dump_wait_q,
-+				!test_bit(BTINTEL_PCIE_USER_TRIGGERED_DUMP,
-+					  &data->flags),
-+				msecs_to_jiffies(BTINTEL_PCIE_D3_COREDUMP_TIMEOUT_MS)))
-+		bt_dev_warn(data->hdev,
-+			    "YoYo: D3 entry dump not acknowledged within %d ms",
-+			    BTINTEL_PCIE_D3_COREDUMP_TIMEOUT_MS);
-+}
-+
- static int btintel_pcie_suspend_late(struct device *dev, pm_message_t mesg)
- {
- 	struct pci_dev *pdev = to_pci_dev(dev);
-@@ -5409,6 +5688,20 @@ static int btintel_pcie_suspend_late(struct device *dev, pm_message_t mesg)
- 
- 	data = pci_get_drvdata(pdev);
- 
-+	/* S0ix (s2idle) uses D3_HOT; S3, freeze and hibernate use D3_COLD. */
-+	if (mesg.event == PM_EVENT_SUSPEND &&
-+	    pm_suspend_target_state == PM_SUSPEND_TO_IDLE)
-+		dxstate = BTINTEL_PCIE_STATE_D3_HOT;
-+	else
-+		dxstate = BTINTEL_PCIE_STATE_D3_COLD;
-+
-+	/* The D3_START dump is answered through the firmware trigger
-+	 * interrupt, so it runs before that is masked. S0ix enters D3 on every
-+	 * runtime idle, so only a real power-off collects it.
-+	 */
-+	if (dxstate == BTINTEL_PCIE_STATE_D3_COLD)
-+		btintel_pcie_yoyo_at_d3_entry(data);
-+
- 	btintel_pcie_mask_hw_rfkill(data);
- 	btintel_pcie_mask_fwtrig(data);
- 	btintel_pcie_synchronize_irqs(data);
-@@ -5424,13 +5717,6 @@ static int btintel_pcie_suspend_late(struct device *dev, pm_message_t mesg)
- 	flush_work(&data->fwtrigger_work);
- 	flush_work(&data->coredump_work);
- 
--	/* S0ix (s2idle) uses D3_HOT; S3, freeze and hibernate use D3_COLD. */
--	if (mesg.event == PM_EVENT_SUSPEND &&
--	    pm_suspend_target_state == PM_SUSPEND_TO_IDLE)
--		dxstate = BTINTEL_PCIE_STATE_D3_HOT;
--	else
--		dxstate = BTINTEL_PCIE_STATE_D3_COLD;
--
- 	if (data->log_mask & BTINTEL_PCIE_LOG_SX)
- 		bt_dev_info(data->hdev,
- 			    "Sx suspend: event=%s(0x%x) dxstate=%u",
-@@ -5523,6 +5809,17 @@ static int btintel_pcie_resume_event(struct device *dev, pm_message_t mesg)
- 		bt_dev_dbg(data->hdev,
- 			   "device entered into d0 state from d3 in %lld us",
- 			   ktime_to_us(ktime_get() - start));
-+		/* Freeze resumes here without re-running setup(), which is
-+		 * where the other D0-entry paths send this timepoint. S0ix never
-+		 * sent D3_START, so it gets no D3_END either. The event is part
-+		 * of the test because pm_suspend_target_state is stale on thaw.
-+		 */
-+		if (test_bit(BTINTEL_PCIE_SETUP_DONE, &data->flags) &&
-+		    !(mesg.event == PM_EVENT_RESUME &&
-+		      pm_suspend_target_state == PM_SUSPEND_TO_IDLE))
-+			btintel_pcie_yoyo_send_hcmds(data,
-+						     BTINTEL_PCIE_TP_HOST_D3_END,
-+						     false);
- 		return err;
- 	}
- 
-@@ -5537,7 +5834,8 @@ static int btintel_pcie_resume_event(struct device *dev, pm_message_t mesg)
- 			btintel_pcie_in_device_halt(data)) {
- 		bt_dev_err(data->hdev, "Controller in error state for D0 entry");
- 		btintel_pcie_queue_coredump(data,
--					    BTINTEL_PCIE_TRIGGER_REASON_FW_ASSERT);
-+					    BTINTEL_PCIE_TRIGGER_REASON_FW_ASSERT,
-+					    BTINTEL_PCIE_TP_FW_ASSERT);
- 		set_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags);
- 		btintel_pcie_request_reset(data, BTINTEL_PCIE_IOSF_PRR_FLR);
- 	}
-diff --git a/drivers/bluetooth/btintel_pcie.h b/drivers/bluetooth/btintel_pcie.h
-index 1dd32ea64fc4..8a0a2b47b8d8 100644
---- a/drivers/bluetooth/btintel_pcie.h
-+++ b/drivers/bluetooth/btintel_pcie.h
-@@ -575,6 +575,7 @@ struct btintel_pcie_dump_header {
- 	u32		write_ptr;
- 	u32		wrap_ctr;
- 	u16		trigger_reason;
-+	u32		yoyo_timepoint;
- 	int		state;
+ profiles/audio/hfp-hf.c    | 113 +++++++++++++++++++++++++++++++------
+ profiles/audio/hfp-hf.h    |   4 +-
+ profiles/audio/media.c     |  15 +++++
+ profiles/audio/media.h     |   2 +
+ profiles/audio/transport.c |  32 +++++++++--
+ 5 files changed, 143 insertions(+), 23 deletions(-)
+
+diff --git a/profiles/audio/hfp-hf.c b/profiles/audio/hfp-hf.c
+index bc6d7229f..855fc206b 100644
+--- a/profiles/audio/hfp-hf.c
++++ b/profiles/audio/hfp-hf.c
+@@ -76,6 +76,7 @@ struct connect_data {
+ 	struct hfp_device *dev;
+ 	void (*cb)(int status, void *data);
+ 	void *cb_user_data;
++	const void *resume_token;
  };
  
-@@ -674,7 +675,9 @@ struct btintel_pcie_error_dump_data {
- 
- /* Time point values matching iwl_fw_ini_time_point for fwdump parser */
- #define BTINTEL_PCIE_TIME_POINT_FW_ASSERT	4
-+#define BTINTEL_PCIE_TIME_POINT_FW_RSP_OR_NOTIF	8
- #define BTINTEL_PCIE_TIME_POINT_USER_TRIGGER	9
-+#define BTINTEL_PCIE_TIME_POINT_HOST_D3_START	16
- 
- /*
-  * Dump info struct - single TLV containing all metadata.
-@@ -754,6 +757,8 @@ struct btintel_pcie_ini_dump_info {
-  * @txq: TX Queue struct
-  * @rxq: RX Queue struct
-  * @alive_intr_ctxt: Alive interrupt context
-+ * @user_dump_tp: Timepoint the pending doorbell request is dumped under
-+ * @user_dump_wait_q: Woken when the pending doorbell request is consumed
-  */
- struct btintel_pcie_data {
- 	struct pci_dev	*pdev;
-@@ -821,6 +826,8 @@ struct btintel_pcie_data {
- 	struct work_struct	mbox_work;
- 	struct delayed_work	user_dump_work;
- 	struct work_struct	user_dump_req_work;
-+	u32			user_dump_tp;
-+	wait_queue_head_t	user_dump_wait_q;
- 
- 	struct dma_pool	*dma_pool;
- 	dma_addr_t	dma_p_addr;
-diff --git a/drivers/bluetooth/btintel_pcie_debug.c b/drivers/bluetooth/btintel_pcie_debug.c
-index 8a7d884f9a0e..24dbe087a3dd 100644
---- a/drivers/bluetooth/btintel_pcie_debug.c
-+++ b/drivers/bluetooth/btintel_pcie_debug.c
-@@ -670,7 +670,9 @@ static int btintel_pcie_yoyo_parse_hcmd(struct btintel_pcie_yoyo_ctx *ctx,
- 	}
- 
- 	time_point = get_unaligned_le32(&tlv->time_point);
--	if (time_point != BTINTEL_PCIE_TP_AFTER_ALIVE) {
-+	if (time_point != BTINTEL_PCIE_TP_AFTER_ALIVE &&
-+	    time_point != BTINTEL_PCIE_TP_HOST_D3_START &&
-+	    time_point != BTINTEL_PCIE_TP_HOST_D3_END) {
- 		BT_WARN("YoYo: skipping hcmd for timepoint %u", time_point);
- 		return 0;
- 	}
-@@ -919,6 +921,9 @@ void btintel_pcie_yoyo_cleanup(struct btintel_pcie_yoyo_ctx *ctx)
- 		kfree(trigger);
- 	}
- 
-+	ctx->active_regions_valid = false;
-+	memset(ctx->active_regions_mask, 0, sizeof(ctx->active_regions_mask));
-+
- 	mutex_unlock(&ctx->lock);
+ struct hfp_device {
+@@ -138,6 +139,22 @@ static struct hfp_server *find_server(GSList *list, struct btd_adapter *a)
+ 	return NULL;
  }
- EXPORT_SYMBOL_GPL(btintel_pcie_yoyo_cleanup);
-@@ -980,17 +985,7 @@ int btintel_pcie_yoyo_load_and_parse(struct btintel_pcie_yoyo_ctx *ctx,
- }
- EXPORT_SYMBOL_GPL(btintel_pcie_yoyo_load_and_parse);
  
--/**
-- * btintel_pcie_yoyo_find_trigger - Look up the trigger configured for a timepoint
-- * @ctx: YoYo context holding the parsed trigger list
-- * @tp: timepoint to resolve
-- *
-- * Caller must hold @ctx->lock to serialize against btintel_pcie_yoyo_cleanup()
-- * and ensure the returned pointer remains valid during use.
-- *
-- * Return: the first matching trigger, or NULL when none is configured or YoYo
-- * is disabled.
-- */
-+/* Look up the trigger configured for a timepoint */
- const struct btintel_pcie_yoyo_trigger *
- btintel_pcie_yoyo_find_trigger(struct btintel_pcie_yoyo_ctx *ctx,
- 			       enum btintel_pcie_dbg_timepoint tp)
-@@ -1008,6 +1003,30 @@ btintel_pcie_yoyo_find_trigger(struct btintel_pcie_yoyo_ctx *ctx,
- }
- EXPORT_SYMBOL_GPL(btintel_pcie_yoyo_find_trigger);
- 
-+/* select the configured DBGC regions */
-+void btintel_pcie_yoyo_get_dram_regions_mask(struct btintel_pcie_yoyo_ctx *ctx,
-+					     u32 *mask)
++static struct media_endpoint *find_server_endpoint(struct hfp_server *server,
++							uint8_t codec)
 +{
-+	struct btintel_pcie_yoyo_region *region;
++	GSList *l;
 +
-+	mask[0] = 0;
-+	mask[1] = 0;
++	if (!server)
++		return NULL;
 +
-+	if (!ctx || !ctx->enabled)
-+		return;
-+
-+	list_for_each_entry(region, &ctx->region_list, list) {
-+		if (region->type != BTINTEL_PCIE_REGION_DRAM_BUF)
-+			continue;
-+
-+		if (region->region_id >= BTINTEL_PCIE_REGION_LIST_SIZE * 32)
-+			continue;
-+
-+		mask[region->region_id / 32] |= BIT(region->region_id % 32);
++	for (l = server->endpoints; l; l = l->next) {
++		if (media_endpoint_get_codec(l->data) == codec)
++			return l->data;
 +	}
-+}
-+EXPORT_SYMBOL_GPL(btintel_pcie_yoyo_get_dram_regions_mask);
 +
- /* Region types the dump path can emit. The parser accepts every type the
-  * file may carry, so a region of any other type must not claim its ID.
-  */
-@@ -1035,6 +1054,67 @@ bool btintel_pcie_yoyo_region_configured(struct btintel_pcie_yoyo_ctx *ctx,
- }
- EXPORT_SYMBOL_GPL(btintel_pcie_yoyo_region_configured);
++	return NULL;
++}
++
+ static void unregister_endpoint(gpointer data, gpointer user_data)
+ {
+ 	struct media_endpoint *ep = data;
+@@ -248,9 +265,21 @@ static void device_destroy(struct hfp_device *dev)
  
-+/*
-+ * Check if a region should be dumped.
-+ * A NULL dump_regions means no trigger was latched and dump all.
-+ * A non-NULL all-zero mask is a trigger that selected nothing, and collects no region.
-+ * ex: DRAM_MONITOR3 (DBGC3): word 1 and bit 29 : (mask[1] & 0x20000000)
-+ */
-+bool btintel_pcie_yoyo_region_active(const u32 *dump_regions, u32 region_id)
-+{
-+	u32 word = region_id / 32;
-+	u32 bit = region_id % 32;
+ 	server = find_server(servers,
+ 		device_get_adapter(telephony_get_device(dev->telephony)));
+-	if (server)
++	if (server) {
++		struct media_endpoint *ep;
 +
-+	/* If no trigger was latched, consider the region active by default */
-+	if (!dump_regions)
-+		return true;
++		/* Destroy the MediaTransport1 created for this device's SCO
++		 * audio, if any, so it does not linger after the device is
++		 * gone.
++		 */
++		ep = find_server_endpoint(server, dev->codec);
++		if (ep)
++			hfp_hf_clear_configuration(ep,
++					telephony_get_device(dev->telephony));
 +
-+	return !!(dump_regions[word] & BIT(bit));
-+}
-+EXPORT_SYMBOL_GPL(btintel_pcie_yoyo_region_active);
-+
-+/* Regions the firmware reports through the mailbox TLVs. On an assert these
-+ * are the primary evidence, so they are collected regardless of the trigger
-+ * mask, whether the definition comes from a REGION TLV or the mailbox.
-+ */
-+bool btintel_pcie_yoyo_is_fixed_region(u32 region_id)
-+{
-+	switch (region_id) {
-+	case BTINTEL_PCIE_INI_ID_EXCEPTION_EVT:
-+	case BTINTEL_PCIE_INI_ID_SMEM:
-+	case BTINTEL_PCIE_INI_ID_DCCM:
-+	case BTINTEL_PCIE_INI_ID_SDS:
-+	case BTINTEL_PCIE_INI_ID_SDS_IOSF:
-+	case BTINTEL_PCIE_INI_ID_ECL:
-+		return true;
-+	default:
+ 		g_slist_foreach(server->endpoints, unregister_endpoint,
+ 					dev->telephony);
++	}
+ 
+ 	telephony_unregister_interface(dev->telephony);
+ }
+@@ -422,21 +451,38 @@ static bool hfp_hf_select_codec(uint8_t codec, void *user_data)
+ 	struct hfp_device *dev = user_data;
+ 	struct btd_adapter *adapter;
+ 	struct hfp_server *server;
+-	GSList *l;
++	struct media_endpoint *ep;
+ 
+ 	DBG("Selecting codec: %u", codec);
+ 	adapter = device_get_adapter(telephony_get_device(dev->telephony));
+ 	server = find_server(servers, adapter);
++	if (!server) {
++		error("No server found for adapter");
 +		return false;
 +	}
-+}
-+EXPORT_SYMBOL_GPL(btintel_pcie_yoyo_is_fixed_region);
+ 
+-	for (l = server->endpoints; l; l = l->next) {
+-		if (media_endpoint_get_codec(l->data) == codec) {
+-			dev->codec = codec;
+-			return true;
+-		}
++	ep = find_server_endpoint(server, codec);
++	if (!ep) {
++		DBG("Unsupported codec: %u", codec);
++		return false;
+ 	}
+ 
+-	DBG("Unsupported codec: %u", codec);
+-	return false;
++	if (dev->codec != codec) {
++		/* A device only ever has one SCO connection at a time, so
++		 * the previous codec's transport, if any, is no longer
++		 * valid.
++		 */
++		struct media_endpoint *prev;
 +
-+/* convert timepoint enum to string */
-+const char *btintel_pcie_yoyo_tp_str(enum btintel_pcie_dbg_timepoint tp)
-+{
-+	switch (tp) {
-+	case BTINTEL_PCIE_TP_EARLY:			return "EARLY";
-+	case BTINTEL_PCIE_TP_AFTER_ALIVE:		return "AFTER_ALIVE";
-+	case BTINTEL_PCIE_TP_FW_ASSERT:			return "FW_ASSERT";
-+	case BTINTEL_PCIE_TP_FW_HW_ERROR:		return "FW_HW_ERROR";
-+	case BTINTEL_PCIE_TP_FW_RSP_OR_NOTIF:		return "FW_RSP_OR_NOTIF";
-+	case BTINTEL_PCIE_TP_USER_TRIGGER:		return "USER_TRIGGER";
-+	case BTINTEL_PCIE_TP_PERIODIC:			return "PERIODIC";
-+	case BTINTEL_PCIE_TP_HOST_ASSERT:		return "HOST_ASSERT";
-+	case BTINTEL_PCIE_TP_HOST_ALIVE_TIMEOUT:	return "HOST_ALIVE_TIMEOUT";
-+	case BTINTEL_PCIE_TP_HOST_DEVICE_ENABLE:	return "HOST_DEVICE_ENABLE";
-+	case BTINTEL_PCIE_TP_HOST_DEVICE_DISABLE:	return "HOST_DEVICE_DISABLE";
-+	case BTINTEL_PCIE_TP_HOST_D3_START:		return "HOST_D3_START";
-+	case BTINTEL_PCIE_TP_HOST_D3_END:		return "HOST_D3_END";
-+	default:					return "UNKNOWN";
++		prev = find_server_endpoint(server, dev->codec);
++		if (prev)
++			hfp_hf_clear_configuration(prev,
++					telephony_get_device(dev->telephony));
 +	}
-+}
-+EXPORT_SYMBOL_GPL(btintel_pcie_yoyo_tp_str);
 +
- /**
-  * btintel_pcie_yoyo_get_buf_alloc - Query buffer allocation config for a DBGC
-  * @ctx: YoYo context
-diff --git a/drivers/bluetooth/btintel_pcie_debug.h b/drivers/bluetooth/btintel_pcie_debug.h
-index 9fae4f5eb67b..6b34e60f3dac 100644
---- a/drivers/bluetooth/btintel_pcie_debug.h
-+++ b/drivers/bluetooth/btintel_pcie_debug.h
-@@ -129,25 +129,24 @@ enum btintel_pcie_dbg_config_set_type {
- 	BTINTEL_PCIE_CFGSET_MAX,
- };
++	dev->codec = codec;
++
++	return true;
+ }
  
--/* Types of Timepoints */
-+/* Types of Timepoints. Numbering follows FW_TLV_DEBUG_TIME_POINT_API_E, as
-+ * the values are matched against the time_point field of the TLVs.
-+ */
- enum btintel_pcie_dbg_timepoint {
- 	BTINTEL_PCIE_TP_INVALID			= 0,
- 	BTINTEL_PCIE_TP_EARLY			= 1,
- 	BTINTEL_PCIE_TP_AFTER_ALIVE		= 2,
--	BTINTEL_PCIE_TP_POST_INIT		= 3,
--	BTINTEL_PCIE_TP_FW_ASSERT		= 4,
--	BTINTEL_PCIE_TP_FW_HW_ERROR		= 5,
--	BTINTEL_PCIE_TP_FW_TFD_Q_HANG		= 6,
--	BTINTEL_PCIE_TP_FW_DHC_NOTIF		= 7,
--	BTINTEL_PCIE_TP_FW_RSP_OR_NOTIF		= 8,
--	BTINTEL_PCIE_TP_USER_TRIGGER		= 9,
--	BTINTEL_PCIE_TP_PERIODIC		= 10,
--	BTINTEL_PCIE_TP_RESERVED		= 11,
--	BTINTEL_PCIE_TP_HOST_ASSERT		= 12,
--	BTINTEL_PCIE_TP_HOST_ALIVE_TIMEOUT	= 13,
--	BTINTEL_PCIE_TP_HOST_DEVICE_DISABLE	= 15,
--	BTINTEL_PCIE_TP_HOST_D3_START		= 16,
--	BTINTEL_PCIE_TP_HOST_D3_END		= 17,
-+	BTINTEL_PCIE_TP_FW_ASSERT		= 3,
-+	BTINTEL_PCIE_TP_FW_HW_ERROR		= 4,
-+	BTINTEL_PCIE_TP_FW_RSP_OR_NOTIF		= 5,
-+	BTINTEL_PCIE_TP_USER_TRIGGER		= 6,
-+	BTINTEL_PCIE_TP_PERIODIC		= 7,
-+	BTINTEL_PCIE_TP_HOST_ASSERT		= 8,
-+	BTINTEL_PCIE_TP_HOST_ALIVE_TIMEOUT	= 9,
-+	BTINTEL_PCIE_TP_HOST_DEVICE_ENABLE	= 10,
-+	BTINTEL_PCIE_TP_HOST_DEVICE_DISABLE	= 11,
-+	BTINTEL_PCIE_TP_HOST_D3_START		= 12,
-+	BTINTEL_PCIE_TP_HOST_D3_END		= 13,
- 	BTINTEL_PCIE_TP_MAX_NUM,
- };
+ static struct hfp_hf_callbacks hf_session_callbacks = {
+@@ -1359,15 +1405,19 @@ static gboolean sco_start_cb(gpointer data)
+ {
+ 	struct connect_data *connect_data = data;
  
-@@ -466,7 +465,12 @@ struct btintel_pcie_yoyo_trigger {
-  * @buf_alloc: Parsed buffer allocation entries
-  * @num_buf_allocs: Number of parsed buffer allocation entries
-  * @hdev: Associated HCI device; NULL until successful HCI registration
-- * @lock: Serializes HCI command dispatch against YoYo cleanup
-+ * @lock: Serializes parsed-list, staged-mask access
-+ * and other concurrent access to the YoYo context
-+ * @active_regions_mask: Region mask staged by the last fired trigger, consumed
-+ *			 by the next dump
-+ * @active_regions_valid: Whether @active_regions_mask holds a staged mask; a
-+ *			  dump with no staged mask collects all regions
-  *
-  * Stores the validation state and parsed TLV data for the optional YoYo
-  * firmware configuration.
-@@ -481,8 +485,13 @@ struct btintel_pcie_yoyo_ctx {
- 	struct btintel_pcie_buf_alloc buf_alloc[BTINTEL_PCIE_MAX_BUF_ALLOC];
- 	int			 num_buf_allocs;
- 	struct hci_dev		 *hdev;
--	/* Serializes HCI command dispatch against YoYo cleanup */
-+	/* Guards enabled and the staged region mask. The parsed lists are
-+	 * built at probe and freed only on the probe error path or in
-+	 * remove(), after the dump workers are drained.
+-	if (connect_data && connect_data->cb) {
++	if (connect_data->dev->pending_connect == connect_data)
++		connect_data->dev->pending_connect = NULL;
++
++	if (connect_data->cb)
+ 		connect_data->cb(0, connect_data->cb_user_data);
+-		g_free(connect_data);
+-	}
++
++	g_free(connect_data);
+ 
+ 	return FALSE;
+ }
+ 
+-unsigned int hfp_hf_sco_start(struct hfp_device *dev, void *cb, void *user_data)
++unsigned int hfp_hf_sco_start(struct hfp_device *dev, void *cb,
++				void *user_data, const void *resume_token)
+ {
+ 	bdaddr_t src, dst;
+ 	struct connect_data *connect_data;
+@@ -1385,16 +1435,16 @@ unsigned int hfp_hf_sco_start(struct hfp_device *dev, void *cb, void *user_data)
+ 	connect_data->dev = dev;
+ 	connect_data->cb = cb;
+ 	connect_data->cb_user_data = user_data;
++	connect_data->resume_token = resume_token;
++	dev->pending_connect = connect_data;
+ 
+ 	src = telephony_get_src(dev->telephony);
+ 	dst = telephony_get_dst(dev->telephony);
+ 	if (!dev->sco_io) {
+ 		if (hfp_hf_request_codec_connection(dev->hf,
+ 						req_codec_connection_complete,
+-						connect_data)) {
+-			dev->pending_connect = connect_data;
++						connect_data))
+ 			goto done;
+-		}
+ 
+ 		io = bt_io_connect(sco_connect_cb, connect_data, NULL, &err,
+ 			BT_IO_OPT_SOURCE_BDADDR, &src,
+@@ -1404,6 +1454,7 @@ unsigned int hfp_hf_sco_start(struct hfp_device *dev, void *cb, void *user_data)
+ 		if (!io) {
+ 			error("%s", err->message);
+ 			g_error_free(err);
++			dev->pending_connect = NULL;
+ 			g_free(connect_data);
+ 			return 0;
+ 		}
+@@ -1415,6 +1466,36 @@ done:
+ 	return (++dev->resume_id);
+ }
+ 
++bool hfp_hf_sco_cancel(struct hfp_device *dev, unsigned int id,
++						const void *resume_token)
++{
++	if (!dev->pending_connect || dev->resume_id != id)
++		return false;
++
++	/*
++	 * dev->resume_id is a device-wide counter shared by every codec's
++	 * transport, while id may also be an unrelated g_idle_add() source
++	 * id from a sibling transport's pending suspend. Require the caller
++	 * to also present the same resume_token that was passed to
++	 * hfp_hf_sco_start(), so a numeric collision between the two id
++	 * spaces can never cause this resume to be mistaken for that
++	 * suspend (or vice versa).
 +	 */
- 	struct mutex		 lock;
-+	u32			 active_regions_mask[BTINTEL_PCIE_REGION_LIST_SIZE];
-+	bool			 active_regions_valid;
- };
++	if (dev->pending_connect->resume_token != resume_token)
++		return false;
++
++	/*
++	 * The underlying SCO connect/codec negotiation cannot be aborted
++	 * cleanly, so just detach the callback: the operation still runs
++	 * to completion, but will no longer touch the (about to be freed)
++	 * owner once hfp_hf_sco_start() handed out this id.
++	 */
++	dev->pending_connect->cb = NULL;
++	dev->pending_connect->cb_user_data = NULL;
++
++	return true;
++}
++
+ unsigned int hfp_hf_sco_stop(struct hfp_device *dev)
+ {
+ 	if (!dev->sco_io)
+diff --git a/profiles/audio/hfp-hf.h b/profiles/audio/hfp-hf.h
+index 6dfa3b12f..b4daa9b21 100644
+--- a/profiles/audio/hfp-hf.h
++++ b/profiles/audio/hfp-hf.h
+@@ -15,8 +15,10 @@ typedef void (*hfp_hf_sco_closed_cb) (struct hfp_device *dev, void *user_data);
+ bool hfp_hf_sco_listen(struct btd_adapter *adapter, void *endpoint);
+ void hfp_hf_sco_remove(struct btd_adapter *adapter, void *endpoint);
+ unsigned int hfp_hf_sco_start(struct hfp_device *dev, void *cb,
+-							void *user_data);
++				void *user_data, const void *resume_token);
+ unsigned int hfp_hf_sco_stop(struct hfp_device *dev);
++bool hfp_hf_sco_cancel(struct hfp_device *dev, unsigned int id,
++						const void *resume_token);
+ void hfp_hf_set_sco_closed_cb(struct hfp_device *dev,
+ 				hfp_hf_sco_closed_cb cb, void *user_data);
  
- int  btintel_pcie_yoyo_init(struct btintel_pcie_yoyo_ctx *ctx);
-@@ -499,6 +508,14 @@ const struct btintel_pcie_yoyo_trigger *
- btintel_pcie_yoyo_find_trigger(struct btintel_pcie_yoyo_ctx *ctx,
- 			       enum btintel_pcie_dbg_timepoint tp);
+diff --git a/profiles/audio/media.c b/profiles/audio/media.c
+index 13fead886..f1c8906e4 100644
+--- a/profiles/audio/media.c
++++ b/profiles/audio/media.c
+@@ -1501,6 +1501,21 @@ gboolean hfp_hf_set_configuration(struct media_endpoint *endpoint,
+ 						cb, user_data, destroy, -1);
+ }
  
-+void btintel_pcie_yoyo_get_dram_regions_mask(struct btintel_pcie_yoyo_ctx *ctx,
-+					     u32 *mask);
++void hfp_hf_clear_configuration(struct media_endpoint *endpoint,
++					struct btd_device *device)
++{
++	struct media_transport *transport;
 +
-+const char *btintel_pcie_yoyo_tp_str(enum btintel_pcie_dbg_timepoint tp);
++	if (!endpoint)
++		return;
 +
-+bool btintel_pcie_yoyo_region_active(const u32 *dump_regions, u32 region_id);
-+bool btintel_pcie_yoyo_is_fixed_region(u32 region_id);
++	transport = find_device_transport(endpoint, device);
++	if (!transport)
++		return;
 +
- bool btintel_pcie_yoyo_region_configured(struct btintel_pcie_yoyo_ctx *ctx,
- 					 u32 region_id);
++	clear_configuration(endpoint, transport);
++}
++
+ static bool endpoint_init_sco(struct media_endpoint *endpoint,
+ 						int *err)
+ {
+diff --git a/profiles/audio/media.h b/profiles/audio/media.h
+index eb95a8b06..c20238f1a 100644
+--- a/profiles/audio/media.h
++++ b/profiles/audio/media.h
+@@ -89,3 +89,5 @@ gboolean hfp_hf_set_configuration(struct media_endpoint *endpoint,
+ 					media_endpoint_cb_t cb,
+ 					void *user_data,
+ 					GDestroyNotify destroy);
++void hfp_hf_clear_configuration(struct media_endpoint *endpoint,
++					struct btd_device *device);
+diff --git a/profiles/audio/transport.c b/profiles/audio/transport.c
+index ad2fc2c1c..61de14ce0 100644
+--- a/profiles/audio/transport.c
++++ b/profiles/audio/transport.c
+@@ -2887,7 +2887,8 @@ static guint transport_hfp_resume(struct media_transport *transport,
+ {
+ 	struct hfp_device *hfp_dev = transport->data;
+ 
+-	return hfp_hf_sco_start(hfp_dev, hfp_transport_resume_cb, owner);
++	return hfp_hf_sco_start(hfp_dev, hfp_transport_resume_cb, owner,
++								transport);
+ }
+ 
+ static gboolean hfp_transport_suspend_cb(void *user_data)
+@@ -2937,12 +2938,31 @@ static guint transport_hfp_suspend(struct media_transport *transport,
+ 
+ static void transport_hfp_cancel(struct media_transport *transport, guint id)
+ {
+-	/* id is the g_idle_add() source id returned by transport_hfp_suspend()
+-	 * for its still-pending hfp_transport_suspend_cb() callback. Cancel it
+-	 * so it can never fire with a dangling owner pointer if owner is torn
+-	 * down through another path first.
++	struct hfp_device *hfp_dev = transport->data;
++
++	/*
++	 * id can be either a dev->resume_id handed out by hfp_hf_sco_start()
++	 * for a still-pending resume, or the g_idle_add() source id returned
++	 * by transport_hfp_suspend() for its still-pending
++	 * hfp_transport_suspend_cb() callback. Since dev->resume_id is
++	 * shared by every codec transport of this device, it can collide
++	 * numerically with an unrelated sibling transport's suspend id;
++	 * hfp_hf_sco_cancel() also checks that the resume_token matches
++	 * this transport (the token hfp_hf_sco_start() was given when the
++	 * pending resume was started) before treating it as a match. transport
++	 * is always the transport whose owner is being cancelled (passed
++	 * down fresh from media_owner_remove()'s owner->transport), unlike
++	 * transport->owner, which may already have been cleared by the time
++	 * this runs (e.g. via media_transport_remove_owner()). Try the
++	 * resume case first; hfp_hf_sco_cancel() only detaches the callback
++	 * (the id space isn't a GLib source id, and the in-flight SCO
++	 * connect/codec negotiation cannot be aborted), so the owner can be
++	 * freed safely afterwards. Otherwise fall back to cancelling the
++	 * suspend idle source, so it never fires with a dangling owner
++	 * pointer if owner is torn down through another path first.
+ 	 */
+-	g_source_remove(id);
++	if (!hfp_hf_sco_cancel(hfp_dev, id, transport))
++		g_source_remove(id);
+ }
+ #endif /* HAVE_HFP */
  
 -- 
-2.53.0
+2.56.1
 
