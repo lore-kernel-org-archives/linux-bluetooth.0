@@ -1,88 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224669;
-	b=TtRvzR7/D6UDzI2622SoZwm7l6ZxpUeAkSsQE1MxD6AxtXSRF6YvZ5sgpxQSc5kqvTUH
-	 XDPl3ka+jszCwsnWvPMf29YyZDxMLwzTekp8r+MyKcl9IGQPRF2RcveZcK+Rzeccg73G/
-	 fI7OH91r5TONtXetya36+nQW59vXObItPB4k58KYVVqrL3YYehdDAZA+GnGSAUkmOX9eO
-	 mpP9eZeYnqLhJUKEycv1Cs1SZHzzTCDGsWKBpt+TnGYI0zwv5b+e15ShGX45nCWI7SGUm
-	 J+7b34Wln9X7xUV8kvaQCyVzu6RiLermcfRP1VrWNn1IK/slUNQSM0JFN5PXh+q3PYA==
+	t=1796224670;
+	b=gpk591WN6Bb/Dq5TIRxARnPWQXzlBDoUlzuAXWL3x9gUbxZYikQpcxJiQrDEDMzo1LLR
+	 xvR0T1BMv2FukrLRpJi0AjMPyJvJbkX3+dx1vSDl2EfrhHKIGcOew9BsLdBwNUzkJEieH
+	 SK3W/WrM0n5khj0zSIqo51dTTyjP+FkQUk+nEGsKM48PN4L77RC+BgFo/J1fWB3aI7DYW
+	 MxziVifZTt0zfh8N4AMH0yMMrgMLXxXLM9dJnLSbKCzOTs7ZMTQEKEeS7MJtYz31eSLA1
+	 rXpwjI1aG6prOJzDPb0qYrdXTkEAE3Nhp2i8hHL5QwuRWvdJuTmXpGsjyC3EPKrJjHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224669;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224670;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=mdnlMLlwTzfiwGJRzclqLLdWwqGqr2ms5z9rVwZBmMo=;
-	b=QdN4uDreJeG7VikFVTakbyJJ5gA34Q7zQkd17nLwFrdlPiayF+1A8S7Vs+nMKm2xbUTl
-	 yWzwpoRh4EZGi9bV4RyGC+V4JqMzonS0nzm27PyVK+2SbpjtzXAEeSwumUHpfVVfVZps+
-	 mycEIwvjvCLT4FXBp9DcrcZKbxCtJ4PvdHom+axV5ZYQbPOIxMzRXNj9nYU2FFk7CoD7z
-	 1VLl22roC/1lXhs7cOOFJefbsbK/tg3FvdPSTQIXp7iI4S8L1EcLDpDZaIPH6Yc7us1lZ
-	 j6rcvk43IRQETdlkiGOEQo5AwiHmZSW1Dz0oGRH/knpj+bTrbNTYA0DkseAwVRDTuHw==
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Ql1lI8vf0aYsVmszpwFgG1QM6zQU2GqGjZtW58GuRgE=;
+	b=eHucP6wz08+7XNamZm/17MF9eCmBpVmSTmy+8xmlIO+Fgm1gF94hYOv1ur5+MsQFGMmm
+	 evIBlevsOsvdvsoU07i5oFQiDdbjh81PxbAcsMg2SSPR8zqvdvNe39sMFze8p5HOy8i0X
+	 mHsAJ4MjubCRDbXDxrZVv7tlkMZ2Knlaw1zTS+BjPGSimrTiwL4brzsSSCHHpNLcQyIxd
+	 jIf0KhIpR5s3aP9Ug/Vm9kvFkaJidsPt9Wu7h1Vtts4d7M29P1fTcUiNq3weY63MWztno
+	 ZvaCKcBUKkUA1qFT8lqEqmreydWHFNTECBavd+yJWZ3tRCmtkBsSxyIJUu0IgrzY7gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r6dW24NH;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QFoIY4YY;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C01A606A32E
-	for <linux-bluetooth@vger.kernel.org>; Wed,  2 Dec 2026 15:17:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C01A606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35C65606A33A
+	for <linux-bluetooth@vger.kernel.org>; Wed,  2 Dec 2026 15:17:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35C65606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r6dW24NH
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so67724205e9.3
-        for <linux-bluetooth@vger.kernel.org>; Wed, 02 Dec 2026 07:17:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QFoIY4YY
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso5890269f8f.2
+        for <linux-bluetooth@vger.kernel.org>; Wed, 02 Dec 2026 07:17:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796224668; x=1796829468; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mdnlMLlwTzfiwGJRzclqLLdWwqGqr2ms5z9rVwZBmMo=;
-        b=r6dW24NHkCG4wtJUfK6RH/VJ63K/Q1FbrztdWHP/lW1jYFlPKk6sQKns01zPUloRGA
-         NiDGVC8r/JPur0stN3epAYCP19MMDWjKeoCIcL4nTK5avjjKNKeQwaDXL2xTO2MmmLbu
-         5iI2LCXSDPqeP/bmPqAeI5aDt/QShyvHLtAXFJIdazmN5iTTdxcfIX09T6oZWMv2iu5q
-         vNatRYIP1JSkXW/5NLDVCcnl7FU5NtJ4ILCP4jSyo7btJYNs5DPSTmA6QyjcHEs62MOA
-         l2a3Ptkb1ZL21vhU0ypyJJqad902hguNwCPyDD+nDQvMoXTkZPh+tIlfs9yyABpbN+to
-         Gfew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796224668; x=1796829468;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796224669; x=1796829469; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mdnlMLlwTzfiwGJRzclqLLdWwqGqr2ms5z9rVwZBmMo=;
-        b=opH94DiCCxb16aysiGri5eeVQnBIXRN6ozaOZc/9rDD+7by+F/lxU1QBWgxFrGTmCM
-         sp7ttrmeWFu0phT9DVo9dG9qe2kVxDo7+4rIqYdqoeTMi+NUuDNcFJiMJQ24U5i1FmuB
-         1ZiVdhHRnG0LQN9gEMpDJxv9uAKLl+V3ulFtVWH+rYQ1vWR6/skAR3GWrYo4CkqGt5o5
-         fZgzIcLD8jbJ6EPEZDNKudiZn27uxbQm5ELpr/fxvJirDKLFwfdXqH6JBASpyo2OZyyb
-         xtDsXIngtyBG7Mn7o+aZZQmDoNAFm0iEdkRkcxXzi3Ykyey/diejeAyD2HiQ7TIdMBaB
-         xksw==
-X-Gm-Message-State: APuU4Z+HK9c9pZXgHHKZUAMaTcV8j+bJ1rKLyki9Qb1SRY4XILiizaWo
-	L04a4PTYr3sjSVgJhmuGAthKmCxZ7Fvq64IQCM4jX8t1nbR/ZJJVn1ks+lp6wMy4Pdj5xg==
-X-Gm-Gg: AZFdTZc7uNEcV2/Mxx/o/1R1l9bA49O/f10JBXOQVl0C7NC+Vrbr7jxNE8jMcK2Og9J
-	LqwLc7EFWS6IijGXaiBM+tXbHBIcnfENgAEF6XUKFNAlsCHxXc5ABRQfpwOL30+30ak2cMnL533
-	vL1tpG4pqBTZOpBcq3k68/XxS1HUerMaTJabEbv+UkLNx8Nav0F00vcELgKvjCG38hQQ9EmsqMg
-	xJM+djKd6hCMsxcMe3IFQ/wiq903BXnauMSWM9N8Rk5Yqu5Or1PuDn2Ar2m1Af5gQQhnusNme7P
-	fSWRlsSZK26tdHRbAsLSgZyVgE15MfcGz690kE1PyEMozG7E/963zwai2Ni9zxKycjjdqBfD4G0
-	AhVQIgLKVnDV1uDMJ8BXdWYzH8/SO3cL1p7b3/IO8fZodUMRYgLUDtnIyAVdGR1x65ujszUpZys
-	AlkMOqa1HB+yCEmJ3B3Pz2FKrgWXLGb+udkLKoQBlzzfUs9vh4NSSHZ7V8CKMSUS+nupCgNJj4H
-	FuZw3uWrqjKA3bNgyJaHRYs5ylj5cM1iZvl5prEoONUiqMWPWxr+0HwSaoU0hQBiHl2CmY/y7VU
-	fTvtdVQr1o32WrIDeuuYzQGnymCfM1YLju5f8Qyt7vjXrZmjwitd/4PZwIlejzakdC7SrRL/I5P
-	iSDfLA2xd/U9M3iBLWtPpq3wot5jSKkVJhVt8h7u1Gfwx/SPC0mFGPJA=
-X-Received: by 2002:a05:600c:3b8a:b0:4bb:76d9:f81a with SMTP id 5b1f17b1804b1-4bb88824fc8mr835182895e9.34.1796224667812;
-        Wed, 02 Dec 2026 07:17:47 -0800 (PST)
+        bh=Ql1lI8vf0aYsVmszpwFgG1QM6zQU2GqGjZtW58GuRgE=;
+        b=QFoIY4YYvPYX3AxqChHwQehplOhdFbXCETfZJxwWr03NvQjkqOTpVcsOPP/VzK5BOQ
+         vaGi83iK+QF/3f4wmku42iSWPGSiIL/lMNXg57wJswB8rOlOnDQM+DdgYdWAIykQsiVz
+         rYsujCPVJOuMqIxwDk0kegFR2Psjbw4QhxbT3FbLhQRtRRPBZDVj92g2/a5VHdkA9HDI
+         DITtJ5T1lnjUzKFNY/hj2jv1UxJwI9Xs+R3HXUdRPXgMFtutur5TV26GiYZC6IwDG1CT
+         PWMNxwy4m8N3kpMg37vmHTO7nO+hZvIegInPMoVuODS77KvlIlj1Dm4INXyG+Fm4UdGb
+         RzEg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796224669; x=1796829469;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ql1lI8vf0aYsVmszpwFgG1QM6zQU2GqGjZtW58GuRgE=;
+        b=xdSS0oqhtpQeUzq4ui0VTk3SCj1NOuAOZuCuVkYBlXttbcnCRvidR4UFSz1gI5UdZY
+         1saothUxWEd3SSS8gCtbHXi+bv4HGd4IogZXJyHr1D6+9MbAwsvUgrj4r3RhrKJ8xJYO
+         SLlJL9F5TAWhy+Bd19GyrSpiNlQPLSgLluVk0o7yJv49aW8UfDm+YLlaM6YYRFUaljjM
+         zd2pDJsnXQvEf+WduARkD3SItvDw7l8iD0NTXoYYVuxL+d3GB2b06siE0xQfmFg2YkTi
+         DUUV46J/SnUHq8a6ArZdG4v9SckLLlfXyAJwDALY7ascz1e5fEY++Jc+i7VDKNHP2hHq
+         fm8A==
+X-Gm-Message-State: APuU4Z/5HvILT+KSJwJwGSJZkyce9XAqLhQRV01ojCDpjKR3jsPSzdP4
+	rfKd0WY7nL54Mk+eeZdlogA3H923ezLOehWqgG35ohbKWz2/8ALKPC+72O0CeYN0T98Qug==
+X-Gm-Gg: AZFdTZfbHcIvOm3NQU5NoJca2VOVw25DxXN0ginPIQY605JlrPlvjZgLoekqztlhoMz
+	lpTEaPzwB/izGk3DgemvkB35gDis8fQytcaGsqQ9Tngqs0IDqahbYPfXyB/8NpegSj+ihW3xxB4
+	mTbTsHxABjO/cKy0VDwjgRa2FZRDI6mqOq6NPTexrjQjNcxVrh6fli6D8EMdUFOK699kD2X+ZW9
+	qJTFPyNjIgKy1DnKJEd+B87KKENrqrwk1wx1Xky0iMYVRuWsvSmvAGQhkIUAoAX7h2uL+4HNJuW
+	vPkz/QzFPbeStRYtCJ7+3EEZwyEEKkTbxLHnxz25ZgVZC75J5KzR4m6DUjuCjsv1/1nbXCd8quG
+	XQQE0ErMf4Lbl7q4EdK42HEMpbMOVsG67k2WkeMPCZAlJFIui3Vs/IteIVPXwD2Tt+/9v4EBO9d
+	A77GfPiazW7f39i1XUx3j4xwQvWC90nRNAAcrhCKKIf0Jj0KfIica1m3HMb0tow0AK36ufjChoE
+	4Hs2hqQBZTW5+gm0arvI1xzj3OLfJsPZOZS1X4dtsshxv1QbFnwtg8SlYmJHcQIeBo3y59d6Be3
+	5JsO7SWkghhEu8YEBN+/mnKGfG3l/JEw2lmV5/4nUq5C9xwHHkKslhfHpk1FSnhPLb0jvHkVjhs
+	UR4IaudnoLwJqGSx8e84MlDT5V645ct8Ac4nJqNvkX7LBWjBF4hiUv60=
+X-Received: by 2002:a05:6000:188a:b0:4a9:4dfa:c150 with SMTP id ffacd0b85a97d-4abb2910440mr75813124f8f.33.1796224668448;
+        Wed, 02 Dec 2026 07:17:48 -0800 (PST)
 Received: from MYL150-3871.blob.core.windows.net (57.11.28.93.rev.sfr.net. [93.28.11.57])
         by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4bef07f9e0dsm27914093f8f.53.2026.12.02.07.17.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 07:17:47 -0800 (PST)
+        Wed, 02 Dec 2026 07:17:48 -0800 (PST)
 From: Nicolas Thibert <nithibert@gmail.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Subject: [PATCH BlueZ v3 0/2] Fix mgmt endianness on big-endian hosts
-Date: Wed,  2 Dec 2026 16:17:36 +0100
-Message-Id: <20261202151738.1146722-1-nithibert@gmail.com>
+Subject: [PATCH BlueZ v3 1/2] adapter: Fix key_count endianness in MGMT_OP_SET_BLOCKED_KEYS
+Date: Wed,  2 Dec 2026 16:17:37 +0100
+Message-Id: <20261202151738.1146722-2-nithibert@gmail.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261202151738.1146722-1-nithibert@gmail.com>
+References: <20261202151738.1146722-1-nithibert@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -94,27 +98,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Several mgmt command fields are written in host byte order instead of
-little-endian, which breaks them on big-endian hosts (tested on MIPS
-big-endian, OpenWrt/ath79).
+set_blocked_keys() writes the native-endian key count directly into
+the __le16 key_count field of struct mgmt_cp_set_blocked_keys, without
+cpu_to_le16(). This is a no-op on little-endian hosts, which is why it
+has gone unnoticed, but corrupts the value on big-endian hosts.
 
-v3:
-- Split the set_blocked_keys() fix into its own patch, as it is for a
-  different command (requested by Luiz).
-- No code change since v2.
+Confirmed live on MIPS big-endian (OpenWrt/ath79): key_count=2 is read
+by the kernel as 512 (0x0200), and the command fails with "expected
+8706 bytes, got 36 bytes" in dmesg and "Failed to set blocked keys:
+Invalid Parameters" in the bluetoothd logs. With the fix, the command
+succeeds.
+---
+ src/adapter.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-v2:
-- Use cpu_to_le16()/cpu_to_le32() instead of htobs()/htobl(), as
-  requested by Luiz.
-
-Nicolas Thibert (2):
-  adapter: Fix key_count endianness in MGMT_OP_SET_BLOCKED_KEYS
-  advertising: Fix duration and interval endianness
-
- src/adapter.c     | 5 +++--
- src/advertising.c | 8 ++++----
- 2 files changed, 7 insertions(+), 6 deletions(-)
-
+diff --git a/src/adapter.c b/src/adapter.c
+index 1ec1c70..7bdabf9 100644
+--- a/src/adapter.c
++++ b/src/adapter.c
+@@ -10553,10 +10553,11 @@ static bool set_blocked_keys(struct btd_adapter *adapter)
+ 					sizeof(blocked_keys)] = { 0 };
+ 	struct mgmt_cp_set_blocked_keys *cp =
+ 				(struct mgmt_cp_set_blocked_keys *)buffer;
++	const uint16_t key_count = ARRAY_SIZE(blocked_keys);
+ 	int i;
+ 
+-	cp->key_count = ARRAY_SIZE(blocked_keys);
+-	for (i = 0; i < cp->key_count; ++i) {
++	cp->key_count = cpu_to_le16(key_count);
++	for (i = 0; i < key_count; ++i) {
+ 		cp->keys[i].type = blocked_keys[i].type;
+ 		memcpy(cp->keys[i].val, blocked_keys[i].val,
+ 						sizeof(cp->keys[i].val));
 -- 
 2.34.1
 
