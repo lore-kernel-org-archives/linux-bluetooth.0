@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215977;
-	b=iRQu1vYSEXfqVIcUboECJd9mDhvIgCJYA7meEL5kFoVhv1CI+9IHWFi6BWbKly0sSw82
-	 BlYT4N/FEMtSx6z3OGLLL+KWvNLTeruAh8cIQzrTdd+z/Oqe9HRuBjfRjAa3yorSeqmny
-	 zDvlCBrahj/C8BcFDQ5G8+/5HzN92BxJvOUDH8rBqy41Ow9XQlIa6wNJ8WIcFKcT8Dinu
-	 pEiIBQuma+N+M1g2tcmUj1V+iB5K4K5oNE4A0yYL2I4C80yE0qCOxJ2IpuxhXWqNJxunq
-	 UTk0Ybftk/in+mJ7422oG+XlJJUG/RXZmaWo2t+vVsoE+t0L3S+ltRafxfeqWUUYfgw==
+	t=1796215978;
+	b=JulOIhRS1hfcUQzgQiMOnzVtnaqUVL32q4/Ybnglp9fsaPTfSStJtT0oDBC1VRir6+mT
+	 YTba/c9FNiPBsOcgozdQMjs0c6dM2ZWuRqxNu4rmbvCK7AxgakYo2xdXBLa7vj7kK9b+P
+	 VAO+D9G7upRctMch1hUzoC3Nz1K+Jnn45+aY2tKDn3e2P/AKHgGxwKQb4Pv7ufrJPggJ0
+	 GYWGssjGBirfPt1srq4Cp2ipxw9wGmAtmLVpia5233W2b1jtqNEPNnJoWRqS/5R0valxM
+	 uHUSreBbac+a2vemN6eciOV3OotbcLIO6+Xg3QTSOIDIt92I4mlBkRlB0JldS2QIV/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215978;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=tvz2BnGD8YHLW3zsJWxegOExpF0Qyo8mserDZvUdwRY=;
-	b=rrLoDNgzYlBZXTcU6dFsCXUVjimHPcETHTSuOX+kQSiy/129JFKETq1T4RUK4JN4BdDc
-	 PAgLrNM2ELJT38UDENbX8TVyUlE4MkrbRrrOGirXYKt6UiTM2r4YfE4gwiMAm1GF4SBip
-	 JZh20v6tSYPR1tmbBWMiweazexzzgD5XPb5g0ErIc1eBg+xyZkVt/uiZma0QK/fW49Qb3
-	 H9WIwdWRiIzxntVk1TSq+EqLTkb7y6Jv+g4Y/e7yWM/6XKRcBhz108JVAb4NAsUfV/UTt
-	 R4aVv88z4zqpiMTr7PaZyk9po0aRTpqqDhR09z+JXkjxRvtJINqfZ8sXHrm7RuTjXLw==
+	bh=kubRkhm0m/C509e3jFutg79S8V4q3DZ3veA8BC3VikM=;
+	b=JuTyeqKhXozLaNmvkAW1SMY9sCUEwj1iUNPn2ihgZgA6ewmQETE+zaxtUplTubSXRYoz
+	 EFuRq3x+MIWD3mUbs1rGwCqoEBeWxpdlkB/UwQgobExg0tFEgsZfh7ReUW6MgZVWkbmPK
+	 fDC8BVc0f6XhfzP+JIO+24CT++oJHXMcvYbKXwcGzgT073Kc3ejzpqkGpPXf0VoRaETGG
+	 s3yBO8st5xKsihWFHlVzlKFMgsKOm8egSdZ4NuynIWHzJq750pK0FPMj1wYC2WwWM0QXN
+	 2CwJv0opN98S2WE4Z4ClIbYURBnWdv9LTY59ybwNpWVMnBusKW+gKVA5yujW4klQt7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s8ndzPmS;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qk5VJKId;
 	arc=none smtp.remote-ip=209.85.128.41
 Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FF96606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1257606A31A
 	for <linux-bluetooth@vger.kernel.org>; Wed,  2 Dec 2026 12:52:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FF96606A325
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1257606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s8ndzPmS
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a68f888a41so12345845e9.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qk5VJKId
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a56e05568aso29657755e9.1
         for <linux-bluetooth@vger.kernel.org>; Wed, 02 Dec 2026 04:52:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796215976; x=1796820776; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tvz2BnGD8YHLW3zsJWxegOExpF0Qyo8mserDZvUdwRY=;
-        b=s8ndzPmS2mgVrMmej0Goc9IWqYa6uCKi5Nz/LBG8nVw+b/n2R+YE5LSTSCvl4r4coS
-         9hqoQjSnh82dS8gdZNTDIpSY2wV6gyEg+NGcUcQ2GpQlJ5bjOoDoC33V47gJvnB/NAYa
-         CJUmPO6HlLhdybQWtzXVseavKnnikKtf5F+e67eahs7NmbRtmjAMDgqpnri6uMM2LmCC
-         S80yKRL/pZ2q5yNXaAbSmZRScPpUZMqIDPvqr/Hu9133abIU94IMc7BYagcrLgBhA6gK
-         AUcSsdZfnirNC+M1CQb33bGpdnNRKOw1jB524xPMa3HHOTo+IdRrHc9k7e1t/G06imcM
-         9huA==
+        bh=kubRkhm0m/C509e3jFutg79S8V4q3DZ3veA8BC3VikM=;
+        b=qk5VJKId3thKcqpz4wHGqySh7Cwz6zAVq6sXHUHxN6wH9FnW5cP18J6SwBr8BbzXCk
+         294lEUn735UocGg20ZauAKvtGQm1ZxwL1By3ddgPVvtVmrBCnzLc42DYl8DYXK8E7A6n
+         Bax0m7d/OcdTY+XmToWmcyeI8+qQRsODW7kXzS42G2g/3K60fMbj/wlM/t+146IzUX6T
+         torAd80go2N2uu7WpKt69gzyxZq73+2H6r3ubyV/p3dsM3lQ6oZlvRlUnzBZvR+C6ZxD
+         wWtQsdhJl8jpfW+Zfc4cfYpG0SGpGu3BJBK1XHdoNGEFxlQWMQ5rPGvypACcFzCY0Q7J
+         fu5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796215976; x=1796820776;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tvz2BnGD8YHLW3zsJWxegOExpF0Qyo8mserDZvUdwRY=;
-        b=Y8yhnf0gFb6HLUh/N0xzu/oeNhkj22kP+wvZ771avWPh5jJYZAD+oDBDhOI5sQd7ht
-         YMHbMgSGfje8UjWtBEA3fQLcNNzqTOffWZ/+/DvWUM9Dp+srwNjTw3NiJ0grpkKk7XRR
-         GWc2FnqwL6mAR5SmbYiCIoARKOYf5QM2YORmMvkhCeWT/NBkquDFYtDa21wzq9WYhoIQ
-         Ev/hKs2B8FAji+xF0HJd56u0M5klFcyXYgd7D1ZXnkmj70ONnB8ypsiCyVqLVOzoOhIw
-         vNmtL5Z9+l0gqGfC2wIBTJ5PG5h0yZHJ/c8Tqqz4Ou7Ez6OZfFcahPRuW2GEQtv9D2Hs
-         vWQA==
-X-Gm-Message-State: APuU4Z+MgpUECHERjXxtdWMA+M7qiE5A5it/maXKQuD0Gz9kJC/ajJC2
-	Qo+u5dvcru3Je9qZBEzxaFbbBbWftu8MbB/7tuTuelqvLGGGLfEqxDUWIwUDJXvc
-X-Gm-Gg: AZFdTZd1dtHNgiHUcK6ZQD3jcv2oHCVBOM2vPzHFTL9lL0j6XapkU0ATeVERmTyk5xc
-	1bkafTObn94PGLdVEJkmPeKdVlcSbqMB83daV+eENrazquwFIeqvGUvMxHOPBJI3JpX9MvvNEjy
-	zDZYhsKZQbvtNxsoXx7px2XT3mTVKVvi1ICSXjZiOmh7y3QVbU9sYNeBrxPywOzDVw/5Dr8QDAI
-	ydr2wMqdsrClSmczx8bieqlNvnBvFBYl0wdQe0h7s/jyOnX8QrvegB5BcvYebPxPr4J1okV4Q2j
-	JiGWwZ3N3px6SilRGDQvywERz0vcNnGH3tu7vOQZIDj3lL0wbcdsVeC4YeqMZK0QwX4EQmxJiGN
-	7wOqL4RjxliU60Dz34xqMWpaiudlLziyO5rWlRKQOUOsQSjxCNY/6+HxrAVsp/ft6O0ibKzIihs
-	eUHClVHyMRCCx7nyvSwo9j/sbi3q7HDCerg96+WibpifM8osOk8oFNF84IrrOJZVwIO+Es7GnXg
-	gmGV7sgbAfviOAjANIrj3Cw6U0Om/WaEV+rh4RBgOxIhCYytxjQXlQvxpB5NNKS0yqhmfi2TE8g
-	vvIWZOBOmHTOyDhkg2P8BgYRP7CzPA0jwwY=
-X-Received: by 2002:a05:600c:2909:b0:4bb:b39d:d447 with SMTP id 5b1f17b1804b1-4bbb39dd4famr275666855e9.1.1796215975643;
-        Wed, 02 Dec 2026 04:52:55 -0800 (PST)
+        bh=kubRkhm0m/C509e3jFutg79S8V4q3DZ3veA8BC3VikM=;
+        b=jcLmn5nh2+v1XNYrUwDb0daBYMd/r/VjiWuDjg+2WhJTAxZ7FFwL+8qP9lbBroLrM9
+         5xpzMy0X4YiGky1NQ7xdh/4RfVfsbccj+VlZkeR2QUqQyt79v9wnfkj2/9mC3nO8bYbT
+         ORbTu8kZQzYiq4HUXjlimzUTZFklemWopNbZFz+ZKzpDyhnXO7TPVLHC6ak146fHQErE
+         IlnIpcB7JNXSf/tHghFthDFnjQRlv6fyj1n7sd9OORVxNP8I7F9dzUKB1uIdQpXd/GhN
+         /kYpRZyQ6MVMOP+SBQdpt6q6X5C0c7QUcVYqXM8kR5ziqjONwvE+E90A173DdtuKMiDg
+         0L+w==
+X-Gm-Message-State: APuU4Z9Hx4zDXfaZdAlFQQ1NiFeob3Nr/DLKLaKuXtfTkbIULewqCJ3l
+	/p6URK9vd7rvU1au100Lb1eSwH62vL/kHntmyZoUW+pex/921hmaaiWLgdfitTlc
+X-Gm-Gg: AZFdTZeT3LJOrHllrgb56dhGl7nrZ4MrMxMM7m2ZOps27HiDS77zdcPGr0hxVj5FRj4
+	/POKFPd9d5kRNwRUu8OkOneGWtXgR29uoiWh5v3uqXdQzZQFpxAQGeIkJi/V3zyCpaS0nuOFclS
+	ndxVF0r7Rcr1BlZ3zzZsYbg82pwFxrbfoXYijFumxX/4MFhCUi/7xXi/BSzGZ6re5eKpGu4t0x0
+	14dOIXwUJNQMl3xHeXM2I7JRUSTcrk/IXdEETKXuLjpbf4YEJLxrzBpiL7sQV1/UxYssEi+JMq2
+	rpCDP94Gv3atGolLFzLVP8ZKd00fSFOHkkV7Y0ZXq/pQ7EcS/lKmoljCdf+aAGI2o7Sy0vJoESM
+	bTovCUPxYmjq7OD888yxwrmRb3LcLZB/B2YJ4HnJS3K4B98/OpuUjaLrghDuvhr3MxnZiiorVMa
+	cG6bX4TpPmXW/iwffIarLifQdd2KzkDHovjETpLL89hDgb4y1wd7PLzdUB8gFw/C0xfj9Liqn3X
+	TjiVJLde3ji0lLGPccFm+4PA+dlf0kPwtDTFjWW8tQYajC4BPkH1JTQo9pZD+Xaycg6lkWSS+8n
+	6F8+kjaLnoCsxD9w83zAE5LG3y2cYaOP0UQ=
+X-Received: by 2002:a05:600c:34c5:b0:4bb:bf7e:e264 with SMTP id 5b1f17b1804b1-4bbbf7ee3c5mr252673825e9.2.1796215976111;
+        Wed, 02 Dec 2026 04:52:56 -0800 (PST)
 Received: from schinder.corp.hoffmann-group.com ([2003:8:2:4::5])
         by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbb97e5356sm441538475e9.4.2026.12.02.04.52.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -81,9 +81,9 @@ From: Roland Schober <rolandschober1968@gmail.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: luiz.dentz@gmail.com,
 	Roland Schober <rolandschober1968@gmail.com>
-Subject: [RFC PATCH BlueZ v2 1/9] doc/mgmt: Add PA and PAwR commands and events
-Date: Wed,  2 Dec 2026 13:52:33 +0100
-Message-ID: <20261202125241.348452-2-rolandschober1968@gmail.com>
+Subject: [RFC PATCH BlueZ v2 2/9] lib/mgmt: Add periodic advertising and PAwR definitions
+Date: Wed,  2 Dec 2026 13:52:34 +0100
+Message-ID: <20261202125241.348452-3-rolandschober1968@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261202125241.348452-1-rolandschober1968@gmail.com>
 References: <20261202125241.348452-1-rolandschober1968@gmail.com>
@@ -98,241 +98,126 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add Periodic Advertising Parameters makes an advertising instance
-periodic and, with subevents, Periodic Advertising with Responses.
-Add Periodic Advertising Data sets the data of a periodic advertising
-train. Set Periodic Advertising Subevent Data and the events Periodic
-Advertising Subevent Data Request and Periodic Advertising Response
-Report carry the data of the subevents and the responses to them.
+Add the MGMT commands and events for periodic advertising and Periodic
+Advertising with Responses (PAwR):
+
+ - Add Periodic Advertising Parameters (0x005d)
+ - Add Periodic Advertising Data (0x005e)
+ - Set Periodic Advertising Subevent Data (0x005f)
+ - Periodic Advertising Subevent Data Request event (0x0035)
+ - Periodic Advertising Response Report event (0x0036)
 
 Assisted-by: Claude:claude-fable-5-2
 ---
- doc/mgmt-protocol.rst | 208 ++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 208 insertions(+)
+ lib/bluetooth/mgmt.h | 74 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
 
-diff --git a/doc/mgmt-protocol.rst b/doc/mgmt-protocol.rst
-index c4e1421e3..1bab75858 100644
---- a/doc/mgmt-protocol.rst
-+++ b/doc/mgmt-protocol.rst
-@@ -4278,6 +4278,153 @@ Possible errors:
- :Invalid Index:
- :Not Supported:
+diff --git a/lib/bluetooth/mgmt.h b/lib/bluetooth/mgmt.h
+index af71be828..450d20afb 100644
+--- a/lib/bluetooth/mgmt.h
++++ b/lib/bluetooth/mgmt.h
+@@ -838,6 +838,49 @@ struct mgmt_cp_load_conn_subrate {
+ 	struct mgmt_conn_subrate params[];
+ } __packed;
  
-+Add Periodic Advertising Parameters
-+```````````````````````````````````
++#define MGMT_OP_ADD_PERIODIC_ADV_PARAMS	0x005D
++struct mgmt_cp_add_periodic_adv_params {
++	uint8_t  instance;
++	uint16_t min_interval;
++	uint16_t max_interval;
++	uint8_t  num_subevents;
++	uint8_t  subevent_interval;
++	uint8_t  response_slot_delay;
++	uint8_t  response_slot_spacing;
++	uint8_t  num_response_slots;
++} __packed;
++struct mgmt_rp_add_periodic_adv_params {
++	uint8_t  instance;
++} __packed;
 +
-+:Command Code:		0x005D
-+:Controller Index:	<controller id>
-+:Command Parameters:	Instance (1 Octet)
-+:...:			Min_Interval (2 Octets)
-+:...:			Max_Interval (2 Octets)
-+:...:			Num_Subevents (1 Octet)
-+:...:			Subevent_Interval (1 Octet)
-+:...:			Response_Slot_Delay (1 Octet)
-+:...:			Response_Slot_Spacing (1 Octet)
-+:...:			Num_Response_Slots (1 Octet)
-+:Return Parameters:	Instance (1 Octet)
++#define MGMT_OP_ADD_PERIODIC_ADV_DATA	0x005E
++struct mgmt_cp_add_periodic_adv_data {
++	uint8_t  instance;
++	uint8_t  data_len;
++	uint8_t  data[];
++} __packed;
++struct mgmt_rp_add_periodic_adv_data {
++	uint8_t  instance;
++} __packed;
 +
-+This command is used to make an advertising instance a periodic advertising
-+instance. The instance has to exist: the command is sent between Add Extended
-+Advertising Parameters, which creates the instance, and Add Extended
-+Advertising Data, which enables it:
++struct mgmt_pa_subevent_data {
++	uint8_t  subevent;
++	uint8_t  response_slot_start;
++	uint8_t  response_slot_count;
++	uint8_t  data_len;
++	uint8_t  data[];
++} __packed;
 +
-+.. csv-table::
-+	:header: "Step", "Command"
-+	:widths: auto
++#define MGMT_OP_SET_PA_SUBEVENT_DATA	0x005F
++struct mgmt_cp_set_pa_subevent_data {
++	uint8_t  instance;
++	uint8_t  num_subevents;
++	uint8_t  subevents[];
++} __packed;
++struct mgmt_rp_set_pa_subevent_data {
++	uint8_t  instance;
++} __packed;
 +
-+	1, Add Extended Advertising Parameters
-+	2, Add Periodic Advertising Parameters
-+	3, Add Periodic Advertising Data (optional)
-+	4, Add Extended Advertising Data
-+
-+The instance must use one of the secondary channel flags (Secondary Channel
-+with LE 1M, LE 2M or LE Coded) and must not be connectable.
-+
-+The Min_Interval and Max_Interval parameters specify the range of the periodic
-+advertising interval in units of 1.25 ms (range: 0x0006 to 0xFFFF).
-+
-+A Num_Subevents of 0 makes the instance plain periodic advertising, and the
-+remaining parameters are ignored. Any other value (range: 0x01 to 0x80) makes
-+it Periodic Advertising with Responses, which requires the controller to
-+support the Periodic Advertising with Responses - Advertiser feature. The
-+remaining parameters are then those of the HCI command LE Set Periodic
-+Advertising Parameters [v2]:
-+
-+.. csv-table::
-+	:header: "Parameter", "Unit", "Description"
-+	:widths: auto
-+
-+	Subevent_Interval, 1.25 ms, Time between the subevents of one periodic advertising event
-+	Response_Slot_Delay, 1.25 ms, Time from the start of a subevent to its first response slot
-+	Response_Slot_Spacing, 0.125 ms, Time between the starts of two response slots
-+	Num_Response_Slots, , Number of response slots of a subevent
-+
-+The controller checks these values against each other and against the
-+interval. The data of the subevents is requested with the Periodic Advertising
-+Subevent Data Request event.
-+
-+Remove Advertising stops the periodic advertising and removes the instance.
-+
-+This command can only be used when the controller is powered.
-+
-+This command generates a Command Complete event on success or a Command Status
-+event on failure.
-+
-+Possible errors:
-+
-+:Failed:
-+:Busy:
-+:Rejected:
-+:Not Supported:
-+:Invalid Parameters:
-+:Invalid Index:
-+
-+Add Periodic Advertising Data
-+`````````````````````````````
-+
-+:Command Code:		0x005E
-+:Controller Index:	<controller id>
-+:Command Parameters:	Instance (1 Octet)
-+:...:			Data_Length (1 Octet)
-+:...:			Data (0-252 Octets)
-+:Return Parameters:	Instance (1 Octet)
-+
-+This command is used to set the data of the periodic advertising train of an
-+instance which was made periodic with Add Periodic Advertising Parameters. It
-+may be sent again to change the data while the train is running.
-+
-+The Data parameter holds advertising data structures, each with its length
-+and type. The kernel does not add anything to it.
-+
-+An instance with Periodic Advertising with Responses has no such data: the
-+data of its subevents is set with Set Periodic Advertising Subevent Data.
-+
-+This command can only be used when the controller is powered.
-+
-+This command generates a Command Complete event on success or a Command Status
-+event on failure.
-+
-+Possible errors:
-+
-+:Failed:
-+:Rejected:
-+:Invalid Parameters:
-+:Invalid Index:
-+
-+Set Periodic Advertising Subevent Data
-+``````````````````````````````````````
-+
-+:Command Code:		0x005F
-+:Controller Index:	<controller id>
-+:Command Parameters:	Instance (1 Octet)
-+:...:			Num_Subevents (1 Octet)
-+:...:			Subevent[] (1 Octet)
-+:...:			Response_Slot_Start[] (1 Octet)
-+:...:			Response_Slot_Count[] (1 Octet)
-+:...:			Data_Length[] (1 Octet)
-+:...:			Data[] (variable)
-+:...:			...[]
-+:Return Parameters:	Instance (1 Octet)
-+
-+This command is used to set the data of subevents of an instance with
-+Periodic Advertising with Responses. It is the answer to the Periodic
-+Advertising Subevent Data Request event and may hold the data of any number of
-+the requested subevents.
-+
-+The Response_Slot_Start and Response_Slot_Count parameters specify the
-+response slots of the subevent the controller listens to. A count of 0 means
-+that no response is expected.
-+
-+All entries of one command are sent to the controller in a single HCI command,
-+which takes the data of up to 15 subevents: the entries, each with its four
-+octets of header, are limited to 253 octets in total.
-+
-+The controller accepts the data of a subevent only for a limited time before
-+the subevent. Data which arrives too late, or for a subevent which was not
-+requested, fails the command, and nothing is transmitted in that subevent.
-+
-+This command can only be used when the controller is powered.
-+
-+This command generates a Command Complete event on success or a Command Status
-+event on failure.
-+
-+Possible errors:
-+
-+:Failed:
-+:Rejected:
-+:Invalid Parameters:
-+:Invalid Index:
-+
- Events
- ------
+ #define MGMT_EV_CMD_COMPLETE		0x0001
+ struct mgmt_ev_cmd_complete {
+ 	uint16_t opcode;
+@@ -1156,6 +1199,32 @@ struct mgmt_ev_security_level_changed {
+ 	uint8_t	tlv_data[];
+ } __packed;
  
-@@ -5599,3 +5746,64 @@ Possible values for the Encryption type:
- 	0x02, AES-CCM encryption
++#define MGMT_EV_PA_SUBEVENT_DATA_REQUEST	0x0035
++struct mgmt_ev_pa_subevent_data_request {
++	uint8_t  instance;
++	uint8_t  subevent_start;
++	uint8_t  subevent_data_count;
++} __packed;
++
++struct mgmt_pa_response {
++	int8_t   tx_power;
++	int8_t   rssi;
++	uint8_t  cte_type;
++	uint8_t  response_slot;
++	uint8_t  data_status;
++	uint8_t  data_len;
++	uint8_t  data[];
++} __packed;
++
++#define MGMT_EV_PA_RESPONSE_REPORT		0x0036
++struct mgmt_ev_pa_response_report {
++	uint8_t  instance;
++	uint8_t  subevent;
++	uint8_t  tx_status;
++	uint8_t  num_responses;
++	uint8_t  responses[];
++} __packed;
++
+ static const char *mgmt_op[] = {
+ 	"<0x0000>",
+ 	"Read Version",
+@@ -1250,6 +1319,9 @@ static const char *mgmt_op[] = {
+ 	"Mesh Send Cancel",
+ 	"HCI Cmd Sync",
+ 	"Load Connection Subrate",
++	"Add Periodic Advertising Parameters",
++	"Add Periodic Advertising Data",
++	"Set Periodic Advertising Subevent Data",
+ };
  
- This event will be sent to all management sockets.
-+
-+Periodic Advertising Subevent Data Request
-+``````````````````````````````````````````
-+
-+:Event Code:		0x0035
-+:Controller Index:	<controller id>
-+:Event Parameters:	Instance (1 Octet)
-+:...:			Subevent_Start (1 Octet)
-+:...:			Subevent_Data_Count (1 Octet)
-+
-+This event indicates that the controller is ready to accept the data of
-+Subevent_Data_Count subevents of an instance with Periodic Advertising with
-+Responses, starting with the subevent Subevent_Start and wrapping to subevent
-+0 after the last one. The data is set with the Set
-+Periodic Advertising Subevent Data command.
-+
-+This event will be sent to all management sockets.
-+
-+Periodic Advertising Response Report
-+````````````````````````````````````
-+
-+:Event Code:		0x0036
-+:Controller Index:	<controller id>
-+:Event Parameters:	Instance (1 Octet)
-+:...:			Subevent (1 Octet)
-+:...:			TX_Status (1 Octet)
-+:...:			Num_Responses (1 Octet)
-+:...:			TX_Power[] (1 Octet)
-+:...:			RSSI[] (1 Octet)
-+:...:			CTE_Type[] (1 Octet)
-+:...:			Response_Slot[] (1 Octet)
-+:...:			Data_Status[] (1 Octet)
-+:...:			Data_Length[] (1 Octet)
-+:...:			Data[] (variable)
-+:...:			...[]
-+
-+This event reports the responses received in the response slots of a subevent
-+of an instance with Periodic Advertising with Responses.
-+
-+Possible values for the TX_Status parameter:
-+
-+.. csv-table::
-+	:header: "Value", "Description"
-+	:widths: auto
-+
-+	0x00, The subevent was transmitted
-+	0x01, The subevent was not transmitted
-+
-+The parameters of a response are those of the HCI event LE Periodic
-+Advertising Response Report. TX_Power and RSSI are in dBm, with 0x7F for a
-+value which is not available. Possible values for the Data_Status parameter:
-+
-+.. csv-table::
-+	:header: "Value", "Description"
-+	:widths: auto
-+
-+	0x00, Data complete
-+	0x01, "Data incomplete, more data to come"
-+	0xFF, Failed to receive the response
-+
-+This event will be sent to all management sockets.
+ static const char *mgmt_ev[] = {
+@@ -1306,6 +1378,8 @@ static const char *mgmt_ev[] = {
+ 	"Mesh Packet Complete",
+ 	"Connection Subrate",
+ 	"Security Level Changed",
++	"Periodic Advertising Subevent Data Request",
++	"Periodic Advertising Response Report",
+ };
+ 
+ static const char *mgmt_status[] = {
 -- 
 2.47.3
 
