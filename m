@@ -1,111 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209897;
-	b=gnD/6VfRQR01SdBm47lQ4c1OLSIVNB7gIRR5T5YRu/Y3vcmBd5Sj8NE+EihlO3ZQFs8Z
-	 kEPrZqA5H6QI035b3RD2LJOo+AH/X6Ut7pORQtHYjqyKXEYiX214Rf2pFflPse5PS1NRU
-	 JB7aBTAwROqPerHXI61OIfGqbKMy5TPN+KFBr15VmrbgVD0f5jvOw9TvksiAJJRkSvqbD
-	 evESiQfqBX4oylc4fmPM55Tkv427dElw8JlgSnXrHfV98aG75n41F/3pgh8zbfsWpGkxe
-	 lvnkBQBjt6Sc68HEwPHGBdgPsVNJrR4njW+I1ItDVH+rXmHVH1yTNBjIzll01sbJo6g==
+	t=1796211071;
+	b=IyWzJVkNQ4NluVzyYRcc+OtnsNAyWMiAfx1oWMxpkfksfK2rdJnAeISYJAy1XnkTVWfW
+	 uVh8PWks5B20UDQW71npZnKv8BAfnHAs06lsMPQMFCBApreMNkkZHZ/URlY3F+Ej6LhMS
+	 bI+DSNjh7AiWCbsq4/mV20B2Gcqrnk/pUS8WdXpCIhpulkKNUivndUnNKjqgagl0IrKyJ
+	 sXRinluAyKqRs2P5aoihGMvPmnmrceKoS6nRQWCO5hbn1DebWryq/ykmH5ZrP8APM8v6a
+	 tl2Tw+Y++Bb2vqBrsdDlGcQzgW6oxbe+4lmHu6qRJlcK0Hvc2Z8v1ZhOOLbn+bzPd6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209897;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=lhTmZz/UH2ud3Bqh+Yi31vE69bpeVF/vEFxWzINKm7k=;
-	b=UpXMtjkpK4f8010JtUdj7FrVpDj7helV/T+bU/sjS4mwNni+YjvqG05r45JSSzQXbUTx
-	 TkH/66MSNYp49DDyEX1qqK8UP0sEmirLU1cL3wQNX4v7uGjA4Fu76VSbnscoIohPQ819g
-	 W/SdHXqicoVlpVhj6fXIQ3/AivA4mduedgqnYfZf+I1jhFuBLK3BSZ/LVoc7p7eymKYN5
-	 Ad55eZq/VLsB/M2hM/C+aZKO8duW3QJcbwxUQmfzHXvDaovlW60w2b/Z5QIfsl7SZC1cT
-	 toq9pyVwM+xJiY0W7Heu4PLEPkRe9UMYNvmTPgQqP7TkJURElOXKdsk0gG3bJ4zF5Zw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211071;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=mJCds1Z6JFupUYH7XIhNSimGdGTQePsZSeTmwVl7YSY=;
+	b=kM60Pgor5JsdQATzc7C2zVFWervKidCvVE0sis90QG8cqSwsaZuEBaHCyixbYHyhFYhB
+	 zhlzTDa1t31WJx1Dm6RTcmObOi0oCaXQI09P8nvMTnv1IF9kMmRc7kK9LXrPQrwiAYhUa
+	 Fopz2idogFq0EPBo7fovBeIo6mpf7w4W4qRkrZQ0j9sWzwHY7GBUH9gLK5at/FyR7F1Wi
+	 PSEQbj4uJZFQXc9biOTzs/APcIlh7z+9f1uv/FqI2mcIbiKv9PH72/rajm9tjDzwj/xk+
+	 E4qcHtfl+thDciOvuXY13H61l9ykJ/5nUY1UGlph3i55bRoK983XEQhIeyfRzWsMvZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HRjBktWs;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=e26lHr36;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kwmEwW9S;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A7FA606A322
-	for <linux-bluetooth@vger.kernel.org>; Wed,  2 Dec 2026 11:11:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A7FA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E55606A31A;
+	Wed,  2 Dec 2026 11:31:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72E55606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HRjBktWs;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=e26lHr36
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2B2dSB848593
-	for <linux-bluetooth@vger.kernel.org>; Wed, 2 Dec 2026 11:11:35 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	lhTmZz/UH2ud3Bqh+Yi31vE69bpeVF/vEFxWzINKm7k=; b=HRjBktWsvpsfG0YC
-	uOVeDIhAcH8gTP4S+2Ia01k2S39/MjMX6Jhlki3n/jumE7VyFePx6/7U3wWCisGN
-	74pR1foroUwdOeHX+NrM6LPFsswzFObXPDKodpx4uN0L/Q0Uj9UqZT0kojE/KpNW
-	8wF6N6taOQvZw/X0qV9oZXbhIOEEBeMggcUuWtd1jj4v+tGDin+yqhn8M6Z0Qqgb
-	bV7wZ3czO0S+roAr6qEiLYru7y6nMV7DFWwKoxFXD8qVoqKOz185ygLE+E96sb4c
-	9OUoKaV7ql8nIttgbhonvmruj2H9601SbI3OlYHrrPED8b5eoeGk7Rosm5kOkqeA
-	V5ZZeQ==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaj4301ct-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-bluetooth@vger.kernel.org>; Wed, 02 Dec 2026 11:11:35 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-53630cded29so37691441cf.2
-        for <linux-bluetooth@vger.kernel.org>; Wed, 02 Dec 2026 03:11:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kwmEwW9S
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796209894; x=1796814694; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lhTmZz/UH2ud3Bqh+Yi31vE69bpeVF/vEFxWzINKm7k=;
-        b=e26lHr36Rr2rG63VhNUjXc1Zd7ChBNx0F2KYoQ7sIclPUX6Kv94II8OgP0mEoYWODo
-         7+ormYnIXp4XYLSpfaMmYNIMpnsWEC49YSfuh+L35e4XTZpXlpcfuZkplJ/9qGcovKUI
-         f4q4422ZgfyfpOj5Bf5ZWIbn2nItTQaCZt93W9SRc/A8usicZqxV9vB/kCD9jWke1DLl
-         uo8aao1J4YgboMGGaahWD1mvMwRA/fiM3w9krmv/QNS9shhE/OsXwO+AbmeUZY/TeWbZ
-         elTXKkfSHKlzGOrTFjbVH70X6NZi4nHmfwRdKUCrQ5ef590c9s7XdIF9j2PNFaixK6iu
-         RpZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796209894; x=1796814694;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lhTmZz/UH2ud3Bqh+Yi31vE69bpeVF/vEFxWzINKm7k=;
-        b=kqjIRn8Kx/Mly1fGp/xFy65t40xk/Csqi1Bn3usGi/ujXILAbc3ZKBYy4fFJrnviN6
-         Km9LuQMM/RDwyc8bRuxVFci3K98GohW5A+09PnDfqyxVV5IXqrFxlSzbv75wkkB8V+C/
-         vrfgNdz7u3Vc3TdAfe2/evYCCdSQtH9gI0B7GjCtEXnWIqRc1AM+ZbfX3aMcyDmw4zGY
-         BfciNcFvN0yrOgqTD5nn2U9rD38rz6ACDRmFvvNzfyBwQ4t44vxKeOM/GXpwpccyBIoT
-         5neTN6FEj42ck+sNmt9F8g9eXhFw/RFFfZyOKud4qXuuL5rv+XPQ0fqYS1p2luAG7V7+
-         YLBw==
-X-Forwarded-Encrypted: i=1; AL+hErHHGEf11Hg3MzY583k16VGF5POotyvO/KEJqmLMgL27MrycwBWC0O+lR9FgyRzTEQzcOksiArtrYKA2miUMUPE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8hM7nmLC5BBN2Z6eZZZdjeN4Ffs6QtPRj6TDd1AhODuzxn3ZBY
-	U1cCphPbW/SfjddQ1QyrL3FmznQUZSsvYulZeum+cUQKbghQtrVOtzUvRMVrXk0urVxwJqAUPIu
-	LLsYHthuPB8K/dJOxKzlY4p8ka0bSN7ktFMpZAa7q8M/hpwSF/E8QYk7NcV2gTviEqHU9W9Q=
-X-Gm-Gg: AZFdTZemu9l7eSXhzGDf9OJFHGF3/QkbiDLPalvOKPWpleBiGaTbCswM7eID5oiy0US
-	pDcPDTi4pS5HXMEWZToQHiED/KMaVc9+KyfHbWsFdEzpYCj7n6wbIF2Q6Yo1e+OoNGuLapnYq3L
-	jeEmPFFJikMACP6PTW6AxxEwNRhwXatp6FazZUPZkVp3I0/P3H4urPmcAeMn6y6e27uumj5nWLQ
-	ABKugA5Rl7AJOcvA9nB7a99103o2FIkocTc+ZylC9vHPXCVOzDdDYmOZAyu68JLH8bj91iEkffe
-	IgjODsUATdgk/LhYG0YZbOSJdh66n8hjMrbM0RTFDMzmc6GhI60JTj5Dj+/rR6v5UYHv9ILMsen
-	x/obhnyVhX4TDaMony5c/gnAoPk7iDX+L9VDrPiqjL3kpFGvAO8y2jgIZX+Puv1Kh8KNFQQ==
-X-Received: by 2002:ac8:409a:0:b0:55d:bbaa:fd0b with SMTP id d75a77b69052e-55dbbaaff03mr466333121cf.1.1796209894221;
-        Wed, 02 Dec 2026 03:11:34 -0800 (PST)
-X-Received: by 2002:ac8:409a:0:b0:55d:bbaa:fd0b with SMTP id d75a77b69052e-55dbbaaff03mr466332311cf.1.1796209893526;
-        Wed, 02 Dec 2026 03:11:33 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b030ed9sm1353930366b.86.2026.12.02.03.11.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 03:11:32 -0800 (PST)
-Message-ID: <a559fcb8-481c-40e9-aad1-c99034a88a5b@oss.qualcomm.com>
-Date: Wed, 2 Dec 2026 12:11:30 +0100
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796211070; x=1827747070;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=mJCds1Z6JFupUYH7XIhNSimGdGTQePsZSeTmwVl7YSY=;
+  b=kwmEwW9SIm+ZxBQjGz37rndwOPO9PlQUK4jRujWjAzKh2+e0MRe/vP3u
+   e5fA6b7ftc1Av6iVz3p1SsFlFewK/KcQ0dTOfQ+OGpOax9Mt9n1AQRcD8
+   W1aCyDfEdzyXy4BuOMNmAoyJUgJMjbNvPufAHOKK2c803y/uf01VE0OKh
+   21EMmRXaZX2rk0ZwKNOqFyHxQq+LYxo201K6pQOaYugC0BoXe+RE4onD3
+   Eg3NhMGM1iJmCBN1QeyvyxUla0qRp0VPunfn/SCeMlgkod5EoAIaDgCxb
+   5GP1GUmi/JaR0wm7dx+lV+yyYL9u2Pb+Anu3COGLcYLdiqu48N/mPtNb+
+   A==;
+X-CSE-ConnectionGUID: fWo370fzQi6mG7x0m4bWWg==
+X-CSE-MsgGUID: sI1XTCYnR7uXBuKO1GNbrQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5015356"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5015356"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 03:31:09 -0800
+X-CSE-ConnectionGUID: mlYM9mgBR060HTYMMLywew==
+X-CSE-MsgGUID: MWgUlyatS9iQeGJaNArT2A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="13359912"
+Received: from unknown (HELO WEBAPTLH032.iind.intel.com) ([10.66.250.231])
+  by orviesa003.jf.intel.com with ESMTP; 02 Dec 2026 03:31:07 -0800
+From: Ajay KV <ajay.k.v@intel.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: chandrashekar.devegowda@intel.com,
+	kiran.k@intel.com,
+	linux-kernel@vger.kernel.org,
+	luiz.dentz@gmail.com,
+	marcel@holtmann.org,
+	stable@vger.kernel.org,
+	chethan.tumkur.narayan@intel.com,
+	lakshmipathi.k@intel.com,
+	Ajay KV <ajay.k.v@intel.com>
+Subject: [PATCH v2 1/3] Bluetooth: btintel_pcie: Add yoyo configuration for trigger tlv
+Date: Wed,  2 Dec 2026 13:31:01 +0200
+Message-ID: <20261202113103.69237-1-ajay.k.v@intel.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -115,74 +84,264 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1] Bluetooth: hci_qca: Wait for baudrate change event on
- WCN6750/6855/7850/QCC2072
-To: Shuai Zhang <shuai.zhang@oss.qualcomm.com>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Marcel Holtmann
- <marcel@holtmann.org>,
-        Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org,
-        linux-kernel@vger.kernel.org, chejiang@qti.qualcomm.com,
-        quic_chezhou@quicinc.com, wei.deng@oss.qualcomm.com,
-        jinwang.li@oss.qualcomm.com, mengshi.wu@oss.qualcomm.com,
-        Cheng Jiang <cheng.jiang@oss.qualcomm.com>
-References: <20261202110933.2986272-1-shuai.zhang@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261202110933.2986272-1-shuai.zhang@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0NCBTYWx0ZWRfX3vzgC1UdEmCK
- wSZyNe0WJgueMd9ddimJ7G4Uhq+O0212djtpGUU+1Btw6L6u95oOPYtIy0BPbDOLngyQdNstgg0
- z/6LLT2Woh4NzL/cZ0iwJLgFOfmOYvTMv7V1IBZ9hoF7hp4cUC/7e0XsvWc8rAO58dnOEXfc2KC
- 3Wk32F4hWSuiuYFYR/vg19quhSpJZMFpjosAyvSRhlosF51YXoL8arUTYRSNBsTzhMR2+2haUiC
- Q0TJnHRcejDe0EMK/fOziNgGskcAITTgU8ri8kk7UDngLEzxhNDcP/XO/gC31VCBPvi6quWELCB
- XwKce0fQYZ6dP3HsL2DSMF6/9WIecoSrzZb20jJgtYqjkyerB3rRn/NTNBji4Z2WcVTqK0t5Dk6
- HAkLmQPCexp/Rz29wteJYwMHBNMmg+Ysu8C4xGSHTKudCV7SgZAkHv2BERg/oedbRHiBqwk4XL4
- GWlYZ1s6x6BARl8VdxQ==
-X-Authority-Analysis: v=2.4 cv=X7nHu2Te c=1 sm=1 tr=0 ts=6b0ffce7 cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=kCpr30iF9jLdavwIBpMA:9 a=QEXdDO2ut3YA:10
- a=dawVfQjAaf238kedN5IG:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0NCBTYWx0ZWRfX7L/jXj1ekfxF
- e2VRwFvxR0YdoNeukYhoyaXNIpMhFaJyuRE3V9q9iiPsy/09O/WH+nV0iVGj8zPsZSYxY1QUMIo
- ZkWVo/cXRISxK+Nhp7vLATXudSMuPac=
-X-Proofpoint-GUID: zBFT_vt0761c5VcZjffHRR0u61pLvz10
-X-Proofpoint-ORIG-GUID: zBFT_vt0761c5VcZjffHRR0u61pLvz10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 adultscore=0 bulkscore=0 clxscore=1015
- priorityscore=1501 spamscore=0 malwarescore=0 lowpriorityscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612020044
+Content-Transfer-Encoding: 8bit
 
-On 12/2/26 12:09 PM, Shuai Zhang wrote:
-> The baudrate change command (0xfc48) is written straight to the UART, so
-> the HCI core does not track it. WCN6750, WCN6855, WCN7850 and QCC2072
-> answer it with a Command Complete event. The event arrives while the
-> first firmware download command is pending and ends up as:
-> 
->   Bluetooth: hci0: unexpected event for opcode 0xfc48
-> 
-> Handle these SoCs like WCN3988/WCN3990: drop the event in
-> qca_recv_event() and wait for it in qca_set_speed().
-> 
-> Getting the event also confirms that the controller really switched to
-> the new baudrate. Without the wait, a mismatch between host and
-> controller only shows up later as a firmware download timeout.
-> 
-> Signed-off-by: Cheng Jiang <cheng.jiang@oss.qualcomm.com>
-> Signed-off-by: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+This patch enables TLV-based debug configuration for Trigger TLV
+Type.
 
-The tags are suspicious - is Cheng the owner? Or is a
-co-developed-by missing?
+A Trigger TLV binds a timepoint to a 64-bit bitmask of debug region
+IDs. It collects nothing by itself: it records which regions a dump
+should contain when the matching timepoint is reached. Looking the
+trigger up and acting on its region mask is done by a later patch.
 
-Konrad
+Only the timepoint, trigger reason, and region mask are kept at
+runtime. The on-disk structure still declares every field, because
+it defines the wire layout and drives the fixed-size length check.
+Occurrence limit, ignore consecutive duration, delayed dumping,
+stop dump limit, trigger policy mask and firmware reset mode are
+not supported in phase 1.
+
+A duplicate timepoint replaces the earlier entry, since lookup returns
+the first match and a later entry would otherwise sit unreachable
+behind it. A domain or version mismatch skips the record and keeps
+parsing the rest of the file.
+
+This patch contains :
+ - Handling of TLV parser/validation for Trigger TLV.
+ - Add configuration into trigger list in yoyo context
+ - Look up the trigger configured for a timepoint
+
+Signed-off-by: Ajay KV <ajay.k.v@intel.com>
+---
+ drivers/bluetooth/btintel_pcie_debug.c | 98 ++++++++++++++++++++++++++
+ drivers/bluetooth/btintel_pcie_debug.h | 51 +++++++++++++-
+ 2 files changed, 148 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/bluetooth/btintel_pcie_debug.c b/drivers/bluetooth/btintel_pcie_debug.c
+index fb18e18c0b76..9dc380ec9c6b 100644
+--- a/drivers/bluetooth/btintel_pcie_debug.c
++++ b/drivers/bluetooth/btintel_pcie_debug.c
+@@ -702,6 +702,67 @@ static int btintel_pcie_yoyo_parse_hcmd(struct btintel_pcie_yoyo_ctx *ctx,
+ 	return 0;
+ }
+ 
++static int btintel_pcie_yoyo_parse_trigger(struct btintel_pcie_yoyo_ctx *ctx,
++					   const struct btintel_pcie_tlv_trigger *tlv,
++					   u32 len)
++{
++	u32 fixed_size = sizeof(*tlv) - sizeof(struct btintel_pcie_tlv_hdr);
++	struct btintel_pcie_yoyo_trigger *old_trigger, *trigger;
++	u32 domain, time_point, version;
++
++	if (len < fixed_size) {
++		BT_WARN("YoYo: trigger tlv is too short or Invalid");
++		return -EBADMSG;
++	}
++
++	domain = get_unaligned_le32(&tlv->dbg_hdr.domain);
++	version = get_unaligned_le32(&tlv->dbg_hdr.tlv_data_version);
++	if (domain != BTINTEL_PCIE_DOMAIN_BT ||
++	    version != BTINTEL_PCIE_TRIGGER_TLV_VERSION) {
++		BT_WARN("YoYo: unsupported trigger domain/version (%u/%u), skipping",
++			domain, version);
++		return 0;
++	}
++
++	time_point = get_unaligned_le32(&tlv->time_point);
++	if (time_point <= BTINTEL_PCIE_TP_INVALID ||
++	    time_point >= BTINTEL_PCIE_TP_MAX_NUM) {
++		BT_WARN("YoYo: invalid trigger timepoint %u, skipping",
++			time_point);
++		return 0;
++	}
++
++	trigger = kzalloc_obj(*trigger, GFP_KERNEL);
++	if (!trigger)
++		return -ENOMEM;
++
++	/* Phase 1 consumes only the timepoint, trigger_reason, and the region
++	 * mask. Remaining TLV fields stay unparsed.
++	 */
++	trigger->time_point = time_point;
++	trigger->trigger_reason = get_unaligned_le32(&tlv->trigger_reason);
++	trigger->regions_mask[0] = get_unaligned_le32(&tlv->regions_list_mask[0]);
++	trigger->regions_mask[1] = get_unaligned_le32(&tlv->regions_list_mask[1]);
++
++	BT_DBG("YoYo: trigger tp=%u reason=%u regions=0x%08x%08x",
++	       trigger->time_point, trigger->trigger_reason,
++	       trigger->regions_mask[1], trigger->regions_mask[0]);
++
++	/* Lookup returns the first match, so a later duplicate must replace
++	 * the earlier entry rather than sit unreachable behind it.
++	 */
++	list_for_each_entry(old_trigger, &ctx->trigger_list, list) {
++		if (old_trigger->time_point == time_point) {
++			list_replace(&old_trigger->list, &trigger->list);
++			kfree(old_trigger);
++			return 0;
++		}
++	}
++
++	list_add_tail(&trigger->list, &ctx->trigger_list);
++	return 0;
++}
++
+ /*
+  * Parse the optional YoYo firmware TLV stream and validate each record.
+  * This is the entry point for the runtime debug configuration payload.
+@@ -752,6 +813,8 @@ static int btintel_pcie_yoyo_parse_tlv_buffer(struct btintel_pcie_yoyo_ctx *ctx,
+ 			ret = btintel_pcie_yoyo_parse_hcmd(ctx, (const void *)tlv, len);
+ 			break;
+ 		case BTINTEL_PCIE_TLV_TYPE_DBG_TRIGGER:
++			ret = btintel_pcie_yoyo_parse_trigger(ctx, (const void *)tlv, len);
++			break;
+ 		case BTINTEL_PCIE_TLV_TYPE_DBG_PRESET_OVERRIDE:
+ 			BT_DBG("YoYo: valid tlv type 0x%x len=%u", type, len);
+ 			break;
+@@ -811,6 +874,7 @@ EXPORT_SYMBOL_GPL(btintel_pcie_yoyo_init);
+ void btintel_pcie_yoyo_cleanup(struct btintel_pcie_yoyo_ctx *ctx)
+ {
+ 	struct btintel_pcie_yoyo_config_set *config_set, *config_tmp;
++	struct btintel_pcie_yoyo_trigger *trigger, *trigger_tmp;
+ 	struct btintel_pcie_yoyo_region *region, *region_tmp;
+ 	struct btintel_pcie_yoyo_hcmd *hcmd, *hcmd_tmp;
+ 
+@@ -842,6 +906,12 @@ void btintel_pcie_yoyo_cleanup(struct btintel_pcie_yoyo_ctx *ctx)
+ 		kfree(hcmd->cmd_data);
+ 		kfree(hcmd);
+ 	}
++
++	list_for_each_entry_safe(trigger, trigger_tmp, &ctx->trigger_list, list) {
++		list_del(&trigger->list);
++		kfree(trigger);
++	}
++
+ 	mutex_unlock(&ctx->lock);
+ }
+ EXPORT_SYMBOL_GPL(btintel_pcie_yoyo_cleanup);
+@@ -903,6 +973,34 @@ int btintel_pcie_yoyo_load_and_parse(struct btintel_pcie_yoyo_ctx *ctx,
+ }
+ EXPORT_SYMBOL_GPL(btintel_pcie_yoyo_load_and_parse);
+ 
++/**
++ * btintel_pcie_yoyo_find_trigger - Look up the trigger configured for a timepoint
++ * @ctx: YoYo context holding the parsed trigger list
++ * @tp: timepoint to resolve
++ *
++ * Caller must hold @ctx->lock to serialize against btintel_pcie_yoyo_cleanup()
++ * and ensure the returned pointer remains valid during use.
++ *
++ * Return: the first matching trigger, or NULL when none is configured or YoYo
++ * is disabled.
++ */
++const struct btintel_pcie_yoyo_trigger *
++btintel_pcie_yoyo_find_trigger(struct btintel_pcie_yoyo_ctx *ctx,
++			       enum btintel_pcie_dbg_timepoint tp)
++{
++	struct btintel_pcie_yoyo_trigger *t;
++
++	if (!ctx || !ctx->enabled)
++		return NULL;
++
++	list_for_each_entry(t, &ctx->trigger_list, list) {
++		if (t->time_point == tp)
++			return t;
++	}
++	return NULL;
++}
++EXPORT_SYMBOL_GPL(btintel_pcie_yoyo_find_trigger);
++
+ /**
+  * btintel_pcie_yoyo_get_buf_alloc - Query buffer allocation config for a DBGC
+  * @ctx: YoYo context
+diff --git a/drivers/bluetooth/btintel_pcie_debug.h b/drivers/bluetooth/btintel_pcie_debug.h
+index 6882895de18d..9d5ed7729fe8 100644
+--- a/drivers/bluetooth/btintel_pcie_debug.h
++++ b/drivers/bluetooth/btintel_pcie_debug.h
+@@ -63,6 +63,7 @@ bool btintel_pcie_fatal_err_testmode_active(struct btintel_pcie_data *data);
+ #define BTINTEL_PCIE_CONFIG_SET_TLV_VERSION	1
+ #define BTINTEL_PCIE_REGION_TLV_VERSION		3
+ #define BTINTEL_PCIE_HCMD_TLV_VERSION		1
++#define BTINTEL_PCIE_TRIGGER_TLV_VERSION	1
+ 
+ /* Debug Info TLV */
+ #define BTINTEL_PCIE_CONFIG_NAME_LEN		64
+@@ -76,6 +77,7 @@ bool btintel_pcie_fatal_err_testmode_active(struct btintel_pcie_data *data);
+ /* Region Tlv */
+ #define BTINTEL_PCIE_REGION_ID_MAX		63
+ #define BTINTEL_PCIE_REGION_NAME_LEN		32
++#define BTINTEL_PCIE_REGION_LIST_SIZE		2
+ 
+ enum btintel_pcie_image_tlv_type {
+ 	BTINTEL_PCIE_IMAGE_TLV_TYPE_EXTERNAL	= 0x1,
+@@ -354,7 +356,42 @@ struct btintel_pcie_tlv_hcmd {
+ 	u8     cmd_data[];
+ } __packed;
+ 
+-/* Parsed buffer allocation entry in the YoYo context */
++/*
++ * struct btintel_pcie_tlv_trigger - YoYo debug trigger TLV
++ * @hdr: Common TLV type and payload length
++ * @dbg_hdr: Debug TLV version and domain
++ * @time_point: Timepoint at which to evaluate this trigger
++ * @trigger_reason: Reason code for the trigger
++ * @trigger_policy_mask: Policy flags controlling trigger matching and overrides
++ * @dump_delay_usec: Delay in microseconds before dump collection
++ * @occurrences_limit: Maximum number of times this trigger may fire
++ * @stop_dump_limit: Limit of dump collections before stopping
++ * @ignore_consec_usec: Minimum elapsed time in microseconds between firings
++ * @reset_fw_mode: Firmware reset mode after trigger
++ * @multi_dut_trigger: Multi-DUT trigger flag
++ * @regions_list_mask: Bitmask of debug region IDs to collect
++ * @data: Optional variable-length timepoint-specific trigger data
++ *
++ * Describes a debug trigger in the packed firmware TLV. Multi-byte fields
++ * are stored in little-endian format.
++ */
++struct btintel_pcie_tlv_trigger {
++	struct btintel_pcie_tlv_hdr hdr;
++	struct btintel_pcie_dbg_hdr dbg_hdr;
++	__le32 time_point;
++	__le32 trigger_reason;
++	__le32 trigger_policy_mask;
++	__le32 dump_delay_usec;
++	__le32 occurrences_limit;
++	__le32 stop_dump_limit;
++	__le32 ignore_consec_usec;
++	__le32 reset_fw_mode;
++	__le32 multi_dut_trigger;
++	__le32 regions_list_mask[BTINTEL_PCIE_REGION_LIST_SIZE];
++	__le32 data[];
++} __packed;
++
++/* Parsed buffer allocation entry in yoyo ctx */
+ struct btintel_pcie_buf_alloc {
+ 	u32	alloc_id;
+ 	u32	buf_location;
+@@ -397,6 +434,14 @@ struct btintel_pcie_yoyo_hcmd {
+ 	u8			*cmd_data;
+ };
+ 
++/* Parsed trigger entry */
++struct btintel_pcie_yoyo_trigger {
++	struct list_head	list;
++	u32			time_point;
++	u32			trigger_reason;
++	u32			regions_mask[BTINTEL_PCIE_REGION_LIST_SIZE];
++};
++
+ /*
+  * struct btintel_pcie_yoyo_ctx - Runtime state for YoYo debug configuration
+  * @enabled: Whether the loaded YoYo configuration passed validation
+@@ -437,4 +482,8 @@ int  btintel_pcie_yoyo_load_and_parse(struct btintel_pcie_yoyo_ctx *ctx,
+ const struct btintel_pcie_buf_alloc *
+ btintel_pcie_yoyo_get_buf_alloc(struct btintel_pcie_yoyo_ctx *ctx, u32 alloc_id);
+ 
++const struct btintel_pcie_yoyo_trigger *
++btintel_pcie_yoyo_find_trigger(struct btintel_pcie_yoyo_ctx *ctx,
++			       enum btintel_pcie_dbg_timepoint tp);
++
+ #endif /* __BTINTEL_PCIE_DEBUG_H__ */
+-- 
+2.53.0
 
