@@ -1,49 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796233807;
-	b=AaiKAHrDGfjRK8XZ/+d0gnF/Xg/cwZCqANlYkgciqjVjvebwwvK+PCtpjnIvb3x0xCYk
-	 9hu+J0be6cqUvOegby3KYaasHu9wrFWPLvXiT0PhT5iyGRoAiPINvoEQaSh5Mdg7zKi8q
-	 PF2KC9aZjv7N77pSTfvcHj+3jMV5VeH2gLOOcpWVDZWBpNyhTvdHicpo59e9wsc0c4deN
-	 2AVqSg2auB8ozsSBkkKDiAKNQFTCgJbfapaFxs4PsPlj7N3qsbzwO4JK2+4FMnsuDfpk5
-	 dXRNvb9TSLR+HRoMTwjbtd+8W2Zq15SC0s09wTHDB1ONN74FSoBmfFhJjGTyz4sC12Q==
+	t=1796234510;
+	b=1n1ivqkaprbZEEikm00SdYp9QWUhG2UgW3xYDiZOBkBzzVn62KSversbnjc6qxie68WE
+	 aFBR0IqGHtlYXhkA/xhglKM2a4vAzJxLn/KzK87nHGRyXcEPhPf9DGWvJ+SFveNLvR5W8
+	 MeBgIFUrHoJKhInAcRjN5YE1vE6SPzGQ1pWQoaF9f5OJGtvCvq9BsONWbYu+bVo4hTh1F
+	 Lp7TJORmgDHmowR1dk7bO5vK1apL20VKztS6tMHJfMs5C1EIyC4QAbfODEEXyCoBNwRVA
+	 xYDO59LN9SHtILDGOi09zyKgEzdps9qJe1m+HMQ61KGoOAfwwniwKmi2o53d41rWGnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233807;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=pXMEptBKrfC+vfLwXocXt734WQ/51jDjWfNRalC7pQU=;
-	b=hzGR1OSMGPf3rhp7l97dlu0wFyYrztIwLl95G6zuhAG3YKkjr3qQMtEYPaxi246VXgWP
-	 HUHKWmT27WdXEL+LdDnl9fOB9mSvmw7ZMR6F2qpXBnBQwKtJApswXqe9/anvOe4ECcYPZ
-	 M51AMDq4SfqQccUFyH3CncPrd9ARjn8uNWKWKa8Vx6qA5BONioG4CzS9Drl5gYrxdCwkp
-	 qvTSfTqsS8kkNQL3a/wqC0HgMiT6dQ7lSDjnQx+ADENqB5C1EqGxCR/eHNh48xQ/siuU6
-	 rQ847/2jLeksCPI5lOlTuL8mxtPeP+c+6IWCLCakI9ZZES+qSh66ElAOzR5XIYE4uQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234510;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=YkrvpSFDNSeZ1X4ox27SHQXgaSDqcOCzhyDpRLjM76w=;
+	b=4cGnetBtLhylIcAgh6HRYlNheygKHApcvT7OJfSVmdPXYYHnwBqaRDeqrFCWx1IAdriY
+	 tENQb4mPwsJRMeoMxmT+jqLq+aPjRroK4MN1uwxQeyCbellBS4xUiCGDVgkfnMLS2nZ/Y
+	 i1RSkFZQ5ZXsv6jzXqZwZlUhyrMI/1dUE4vjMIieECjyjBxVX/5D6B8qHxzBjp3XgUdOI
+	 Fu+LxCbYHjnQesZflGhq3H4ayeAKCznYRxyzJxWmlzYUAAFTKQ3UuVA2QrbVZx5syurI/
+	 Us2bitMnYIlgk22Pjgbvxuu505R65gIA++PjWkoOv6RdSTn6S6Tiv7dhhxKpv+MxT1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HltYlvkU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--nauta.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CQ+dFIjX;
+	arc=none smtp.remote-ip=209.85.218.69
+Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com [209.85.218.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74FEF606A322;
-	Wed,  2 Dec 2026 17:50:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FB46606A322
+	for <linux-bluetooth@vger.kernel.org>; Wed,  2 Dec 2026 18:01:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FB46606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--nauta.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HltYlvkU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00E1D1F00893;
-	Wed,  2 Dec 2026 17:50:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796233807;
-	bh=pXMEptBKrfC+vfLwXocXt734WQ/51jDjWfNRalC7pQU=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=HltYlvkUp1rayqCdJ9tl8EsdDTP5E/Pwy87OQda1+IFd1ycJmiy2XqvR/2EHS5WYy
-	 cuk9kWbB8MLRlvVy/RNzviwQ1a97/bxi16LhhGY5mmg/OwNOm6IgiQunNj4jrz9Ma5
-	 EfK018rtXlf5eK9hciF5X3VPrC4uWd/tyyAe3Km/YUe81+fz8kw6c02CCAIGz8aDIw
-	 BxBH+YBwqZJUfpbvxZ20j0xKvcHnd8wpajdLVktG5GyTFEV9DIcelP2OPTp3w1Oom9
-	 xjObEJOI5snWRqX1xcWnPBbihZ5j6PDq0iNBZx8tn+ZkgDtzhrxMkQ3c+iqwcc0OpH
-	 Wvp3PgAXuAJ8Q==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB9A43808236;
-	Wed,  2 Dec 2026 17:50:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CQ+dFIjX
+Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c50b0de2139so929044666b.3
+        for <linux-bluetooth@vger.kernel.org>; Wed, 02 Dec 2026 10:01:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796234508; x=1796839308; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=YkrvpSFDNSeZ1X4ox27SHQXgaSDqcOCzhyDpRLjM76w=;
+        b=CQ+dFIjXY7cuWkRKUnfWoTUP3IgKEcGG9y38MMD9DZoNro1/oGXnWNaVaS7K6Py2+t
+         /s5S/08HpMfTAR2kGB9T6Kxq+9l0z6Epnt8fZRuislUbecAZQnv4kSx5bsAUifAmZ480
+         3bMuT4TUrQRCOb1AaoeLpxuXG2jGvthVn7Y1Mx2OaWyrxjrmH8R02qSOm+Koe4NPBROc
+         Cy2yz++JCMmafEH9CjP8rIIT2ez3ssBgp0FWMpJyMXTn8O+o2KVnaHkSK60ZI8YSGf+y
+         RLvFIeYtfcT3z2syQUIVJ8MWNavPIqG0S0f93qhwWAhP5z0j5RnBM1Jn7kwf5NORwSDV
+         rlgw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796234508; x=1796839308;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YkrvpSFDNSeZ1X4ox27SHQXgaSDqcOCzhyDpRLjM76w=;
+        b=V8YUtxWQQdFLJoQ8d9JbPHhtVDocplHc7Qm//Y+gEBDQwhcidLXd3OvubMlVG2XulX
+         qzfsZH59HGzrn245gpXEYJjU2bfD8l5rEYGB7mKSX/47EsowCgFqyHwTXTKZ/8nXFWKM
+         tCsTzMemBEyFcZQ7zhT9aPg2SWfzVW52MMna7Sn9ussn3zorfaAxQcpUVpj7IsCwH2CR
+         ghXvp8zOqXgD7vbDHinePTypTTwcKWoeoBGf2uSl3p8VlVM866WQMn4hhqYplfiR+Bu1
+         5ozxALysKiPC79JpDGowRDhSVr/MybJi+BrrE4KSxfcp+JKKkAFXMl/LobAITY7O9VAS
+         ctCA==
+X-Gm-Message-State: APuU4Z/KcecC4ZzsLtZe0Ep2jRC3qLFLnOVrU1HwYLAzWJktoT1NlONo
+	sUgCecwl7DyJU6Wdmsejvgh7cJBx9gwKvEa4Ptgl3GNKWRxTvdLTr5QShB9circjMDLLmAfLMqz
+	LKBLDnEKI0Gj8wxB+lXzMJkzFOyUnpTLdmyXKVJYYx7N+9MXNkNPbsy89fHNnmXQ69KAS/9p/ve
+	uE7y6y9ji9O5gYAowBv6E8I1gJcZj7SXXdPUBbYyDdG1I=
+X-Received: from ejqv22.prod.google.com ([2002:a17:906:4896:b0:c46:7c51:47a0])
+ (user=nauta job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:7b92:b0:c51:df9b:8836
+ with SMTP id a640c23a62f3a-c51df9b8986mr1368300466b.8.1796234507610; Wed, 02
+ Dec 2026 10:01:47 -0800 (PST)
+Date: Wed,  2 Dec 2026 18:01:40 +0000
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -52,50 +76,73 @@ List-Subscribe: <mailto:linux-bluetooth+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v2 1/3] Bluetooth: btintel_pcie: Add yoyo configuration
- for
- trigger tlv
-From: patchwork-bot+bluetooth@kernel.org
-Message-Id: 
- <179623380575.2098082.7121855335681830045.git-patchwork-notify@kernel.org>
-Date: Wed, 02 Dec 2026 17:50:05 +0000
-References: <20261202113103.69237-1-ajay.k.v@intel.com>
-In-Reply-To: <20261202113103.69237-1-ajay.k.v@intel.com>
-To: Ajay KV <ajay.k.v@intel.com>
-Cc: linux-bluetooth@vger.kernel.org, chandrashekar.devegowda@intel.com,
- kiran.k@intel.com, linux-kernel@vger.kernel.org, luiz.dentz@gmail.com,
- marcel@holtmann.org, stable@vger.kernel.org,
- chethan.tumkur.narayan@intel.com, lakshmipathi.k@intel.com
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202180142.3189154-1-nauta@google.com>
+Subject: [PATCH BlueZ] midi: Fix stall when timestampHigh is zero
+From: aparilli <nauta@google.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: Alessandro Parilli <nauta@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hello:
+From: Alessandro Parilli <nauta@google.com>
 
-This series was applied to bluetooth/bluetooth-next.git (master)
-by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
+append_timestamp_high_maybe() busy-waits until the high 6 bits of the
+13-bit millisecond timestamp become non-zero, treating a header byte of
+0x80 as invalid. The BLE MIDI specification allows a timestampHigh of 0
+(the header is 0b10hhhhhh), and the high bits are 0 for the first 128 ms
+of every 8.192 s timestamp period. Any packet started in that window
+makes bluetoothd spin in its main loop for up to 128 ms, sending and
+reading nothing.
 
-On Wed,  2 Dec 2026 13:31:01 +0200 you wrote:
-> This patch enables TLV-based debug configuration for Trigger TLV
-> Type.
-> 
-> A Trigger TLV binds a timepoint to a 64-bit bitmask of debug region
-> IDs. It collects nothing by itself: it records which regions a dump
-> should contain when the matching timepoint is reached. Looking the
-> trigger up and acting on its region mask is done by a later patch.
-> 
-> [...]
+With MIDI clock (24 ppqn) sent to a synth over BLE this shows up every
+8.192 s: a btmon capture at 100 BPM (one clock message every 25 ms)
+shows the outgoing ATT writes stopping for 135-152 ms each period,
+followed by a single packet carrying the 3 clock messages that queued
+up. Clock-following devices drift behind each time.
 
-Here is the summary with links:
-  - [v2,1/3] Bluetooth: btintel_pcie: Add yoyo configuration for trigger tlv
-    https://git.kernel.org/bluetooth/bluetooth-next/c/2380d118c38e
-  - [v2,2/3] Bluetooth: btintel_pcie: Collect dump regions from yoyo region TLVs
-    https://git.kernel.org/bluetooth/bluetooth-next/c/b7e5315f30f0
-  - [v2,3/3] Bluetooth: btintel_pcie: Dispatch yoyo triggers at timepoints
-    https://git.kernel.org/bluetooth/bluetooth-next/c/738af1958d2e
+Write the header from the current time once instead. The read side
+already handles a timestampHigh of 0.
+---
+ profiles/midi/libmidi.c | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+diff --git a/profiles/midi/libmidi.c b/profiles/midi/libmidi.c
+index 349f5f7..d90f522 100644
+--- a/profiles/midi/libmidi.c
++++ b/profiles/midi/libmidi.c
+@@ -58,20 +58,18 @@ inline static uint8_t sysex_get(const snd_seq_event_t *=
+ev, size_t i)
+=20
+ inline static void append_timestamp_high_maybe(struct midi_write_parser *p=
+arser)
+ {
+-	uint8_t timestamp_high =3D 0x80;
+-
+ 	if (midi_write_has_data(parser))
+ 		return;
+=20
+-	/* Make sure timesampt_high is assigned a non-zero value */
+-	do {
+-		/* convert =C2=B5s to ms */
+-		parser->rtime =3D g_get_monotonic_time() / 1000;
+-		timestamp_high |=3D (parser->rtime & 0x1F80) >> 7;
+-	} while (timestamp_high =3D=3D 0x80);
++	/* convert =C2=B5s to ms */
++	parser->rtime =3D g_get_monotonic_time() / 1000;
+=20
+-	/* set timestampHigh */
+-	buffer_append_byte(&parser->midi_stream, timestamp_high);
++	/*
++	 * set timestampHigh: the header byte is 10hhhhhh and a timestampHigh
++	 * of 0 (header 0x80) is valid.
++	 */
++	buffer_append_byte(&parser->midi_stream,
++				0x80 | ((parser->rtime & 0x1F80) >> 7));
+ }
+=20
+ inline static void append_timestamp_low(struct midi_write_parser *parser)
+--=20
+2.56.1.911.g883d8bcb20-goog
 
