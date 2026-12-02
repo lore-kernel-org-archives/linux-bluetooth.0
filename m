@@ -1,80 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209791;
-	b=iRMsAatbzsyVWVuX157YBSyjCKzryA/klrnMGVxRpXp7hfgWplMu2eVdlP0cmKfE08+e
-	 I/KRQ0IKBXSZU/+nPKaotUAAcLG1PzcJuaEyRtzZlFwsajXhoZECjx+CwwRqyOY5/Hnr9
-	 V7wOoz9+iP60zobTYGgI3Zq8BnQ4yf3JUEu1Ucdj2epvAb+3qditZ3vpy86q/F8RbZ5Wj
-	 MSR3Pwiz0ciJ77SdrfLPFJIL1DMgjSrrnARKm2f9HtlPXxS2xNSmael6AkCqf/BIRAyX9
-	 ex2lrxAlIHdqrIvgu2/1myZWMLJKRwABnzM0VKH76oQdZnxBp2wziLN5oNlcBM2vBSQ==
+	t=1796209897;
+	b=gnD/6VfRQR01SdBm47lQ4c1OLSIVNB7gIRR5T5YRu/Y3vcmBd5Sj8NE+EihlO3ZQFs8Z
+	 kEPrZqA5H6QI035b3RD2LJOo+AH/X6Ut7pORQtHYjqyKXEYiX214Rf2pFflPse5PS1NRU
+	 JB7aBTAwROqPerHXI61OIfGqbKMy5TPN+KFBr15VmrbgVD0f5jvOw9TvksiAJJRkSvqbD
+	 evESiQfqBX4oylc4fmPM55Tkv427dElw8JlgSnXrHfV98aG75n41F/3pgh8zbfsWpGkxe
+	 lvnkBQBjt6Sc68HEwPHGBdgPsVNJrR4njW+I1ItDVH+rXmHVH1yTNBjIzll01sbJo6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209791;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
-	 X-QCInternal:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Jh0LuaLlpMi9kakmrwVcy05K5ksRhDdeEJgimkFy71A=;
-	b=p4iT0wi5OJ/JaKsbBHQGznVezdCqc7/zzGyMmsl8kH+FVGusKfJdBmYW2ayuFjWALXtw
-	 btHV5K3i0+UsRJkaYucknzYjRrh5q8brjUKFuyXb8A4MuVlrJO1oAs7b+VUqC4xvW+uEf
-	 DeOafVpmkbMe/7oSeIULHPLU8sTEtMZwRw/gIQfr0uLcdWZsFPuGy3718Eahj+QY7F/vl
-	 WUh0yWHfcxK580VEQaapu/w48QP+TyyZJIJysQWeUCRu4fuusdQvMuirgeN0QuMDRxo4B
-	 EYkI3XrhBs708OWWANYY+Ycnb74TfBWV+njiO4zrjqBLFvrUZwtEA/7avKAcMAzxGeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209897;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=lhTmZz/UH2ud3Bqh+Yi31vE69bpeVF/vEFxWzINKm7k=;
+	b=UpXMtjkpK4f8010JtUdj7FrVpDj7helV/T+bU/sjS4mwNni+YjvqG05r45JSSzQXbUTx
+	 TkH/66MSNYp49DDyEX1qqK8UP0sEmirLU1cL3wQNX4v7uGjA4Fu76VSbnscoIohPQ819g
+	 W/SdHXqicoVlpVhj6fXIQ3/AivA4mduedgqnYfZf+I1jhFuBLK3BSZ/LVoc7p7eymKYN5
+	 Ad55eZq/VLsB/M2hM/C+aZKO8duW3QJcbwxUQmfzHXvDaovlW60w2b/Z5QIfsl7SZC1cT
+	 toq9pyVwM+xJiY0W7Heu4PLEPkRe9UMYNvmTPgQqP7TkJURElOXKdsk0gG3bJ4zF5Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WetlRyry;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HRjBktWs;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=e26lHr36;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A5CD606A322;
-	Wed,  2 Dec 2026 11:09:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A5CD606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A7FA606A322
+	for <linux-bluetooth@vger.kernel.org>; Wed,  2 Dec 2026 11:11:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A7FA606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WetlRyry
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HRjBktWs;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=e26lHr36
 Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2B2dQD848594;
-	Wed, 2 Dec 2026 11:09:38 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2B2dSB848593
+	for <linux-bluetooth@vger.kernel.org>; Wed, 2 Dec 2026 11:11:35 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=Jh0LuaLlpMi9kakmrwVcy05K5ksRhDdeEJg
-	imkFy71A=; b=WetlRyryPw0z4IsEYSh7En4yDPXHwrkZMkQYozWRWBksu06Rr0T
-	xALxTY2UOtm1iJYrgdb/I0hSr9Zfi5nlFREXdIkWC8Nj6oD8z4nHC7vSD63rApGI
-	oGVyzId5KlpBYspLpYDn8LYsZE/NDpBgOURjKwSA6r7baJJYGXqFBi1pRdhLtCYX
-	ozuv/O75rKIxbYrM9QaexK6dhay1cxRWhb0oaeFfXVs9rg3VvyURsUTn57YnyC4P
-	vrGDQLEAb5gDBLTy3aCe7D8j/Rae8sTnB61urFvWpRsJhiKjJpskNYZAF+R2kbMK
-	qbIdoYl/s4aXFYuw0P5ntanqAy8Px4wgXzQ==
-Received: from aptaippmta02.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaj430140-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 11:09:37 +0000 (GMT)
-Received: from pps.filterd (aptaippmta02.qualcomm.com [127.0.0.1])
-	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2B9Z541736993;
-	Wed, 2 Dec 2026 11:09:35 GMT
-Received: from shuaz-gv.ap.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
-	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6B2B9Y4X1736984
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 11:09:35 +0000 (GMT)
-Received: by shuaz-gv.ap.qualcomm.com (Postfix, from userid 4467449)
-	id F123668D; Wed,  2 Dec 2026 19:09:33 +0800 (CST)
-From: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
-To: Bartosz Golaszewski <brgl@kernel.org>,
-        Marcel Holtmann <marcel@holtmann.org>,
-        Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org,
-        linux-kernel@vger.kernel.org, chejiang@qti.qualcomm.com,
-        quic_chezhou@quicinc.com, wei.deng@oss.qualcomm.com,
-        jinwang.li@oss.qualcomm.com, mengshi.wu@oss.qualcomm.com,
-        Shuai Zhang <shuai.zhang@oss.qualcomm.com>,
-        Cheng Jiang <cheng.jiang@oss.qualcomm.com>
-Subject: [PATCH v1] Bluetooth: hci_qca: Wait for baudrate change event on WCN6750/6855/7850/QCC2072
-Date: Wed,  2 Dec 2026 19:09:33 +0800
-Message-Id: <20261202110933.2986272-1-shuai.zhang@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	lhTmZz/UH2ud3Bqh+Yi31vE69bpeVF/vEFxWzINKm7k=; b=HRjBktWsvpsfG0YC
+	uOVeDIhAcH8gTP4S+2Ia01k2S39/MjMX6Jhlki3n/jumE7VyFePx6/7U3wWCisGN
+	74pR1foroUwdOeHX+NrM6LPFsswzFObXPDKodpx4uN0L/Q0Uj9UqZT0kojE/KpNW
+	8wF6N6taOQvZw/X0qV9oZXbhIOEEBeMggcUuWtd1jj4v+tGDin+yqhn8M6Z0Qqgb
+	bV7wZ3czO0S+roAr6qEiLYru7y6nMV7DFWwKoxFXD8qVoqKOz185ygLE+E96sb4c
+	9OUoKaV7ql8nIttgbhonvmruj2H9601SbI3OlYHrrPED8b5eoeGk7Rosm5kOkqeA
+	V5ZZeQ==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaj4301ct-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-bluetooth@vger.kernel.org>; Wed, 02 Dec 2026 11:11:35 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-53630cded29so37691441cf.2
+        for <linux-bluetooth@vger.kernel.org>; Wed, 02 Dec 2026 03:11:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796209894; x=1796814694; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lhTmZz/UH2ud3Bqh+Yi31vE69bpeVF/vEFxWzINKm7k=;
+        b=e26lHr36Rr2rG63VhNUjXc1Zd7ChBNx0F2KYoQ7sIclPUX6Kv94II8OgP0mEoYWODo
+         7+ormYnIXp4XYLSpfaMmYNIMpnsWEC49YSfuh+L35e4XTZpXlpcfuZkplJ/9qGcovKUI
+         f4q4422ZgfyfpOj5Bf5ZWIbn2nItTQaCZt93W9SRc/A8usicZqxV9vB/kCD9jWke1DLl
+         uo8aao1J4YgboMGGaahWD1mvMwRA/fiM3w9krmv/QNS9shhE/OsXwO+AbmeUZY/TeWbZ
+         elTXKkfSHKlzGOrTFjbVH70X6NZi4nHmfwRdKUCrQ5ef590c9s7XdIF9j2PNFaixK6iu
+         RpZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796209894; x=1796814694;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lhTmZz/UH2ud3Bqh+Yi31vE69bpeVF/vEFxWzINKm7k=;
+        b=kqjIRn8Kx/Mly1fGp/xFy65t40xk/Csqi1Bn3usGi/ujXILAbc3ZKBYy4fFJrnviN6
+         Km9LuQMM/RDwyc8bRuxVFci3K98GohW5A+09PnDfqyxVV5IXqrFxlSzbv75wkkB8V+C/
+         vrfgNdz7u3Vc3TdAfe2/evYCCdSQtH9gI0B7GjCtEXnWIqRc1AM+ZbfX3aMcyDmw4zGY
+         BfciNcFvN0yrOgqTD5nn2U9rD38rz6ACDRmFvvNzfyBwQ4t44vxKeOM/GXpwpccyBIoT
+         5neTN6FEj42ck+sNmt9F8g9eXhFw/RFFfZyOKud4qXuuL5rv+XPQ0fqYS1p2luAG7V7+
+         YLBw==
+X-Forwarded-Encrypted: i=1; AL+hErHHGEf11Hg3MzY583k16VGF5POotyvO/KEJqmLMgL27MrycwBWC0O+lR9FgyRzTEQzcOksiArtrYKA2miUMUPE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8hM7nmLC5BBN2Z6eZZZdjeN4Ffs6QtPRj6TDd1AhODuzxn3ZBY
+	U1cCphPbW/SfjddQ1QyrL3FmznQUZSsvYulZeum+cUQKbghQtrVOtzUvRMVrXk0urVxwJqAUPIu
+	LLsYHthuPB8K/dJOxKzlY4p8ka0bSN7ktFMpZAa7q8M/hpwSF/E8QYk7NcV2gTviEqHU9W9Q=
+X-Gm-Gg: AZFdTZemu9l7eSXhzGDf9OJFHGF3/QkbiDLPalvOKPWpleBiGaTbCswM7eID5oiy0US
+	pDcPDTi4pS5HXMEWZToQHiED/KMaVc9+KyfHbWsFdEzpYCj7n6wbIF2Q6Yo1e+OoNGuLapnYq3L
+	jeEmPFFJikMACP6PTW6AxxEwNRhwXatp6FazZUPZkVp3I0/P3H4urPmcAeMn6y6e27uumj5nWLQ
+	ABKugA5Rl7AJOcvA9nB7a99103o2FIkocTc+ZylC9vHPXCVOzDdDYmOZAyu68JLH8bj91iEkffe
+	IgjODsUATdgk/LhYG0YZbOSJdh66n8hjMrbM0RTFDMzmc6GhI60JTj5Dj+/rR6v5UYHv9ILMsen
+	x/obhnyVhX4TDaMony5c/gnAoPk7iDX+L9VDrPiqjL3kpFGvAO8y2jgIZX+Puv1Kh8KNFQQ==
+X-Received: by 2002:ac8:409a:0:b0:55d:bbaa:fd0b with SMTP id d75a77b69052e-55dbbaaff03mr466333121cf.1.1796209894221;
+        Wed, 02 Dec 2026 03:11:34 -0800 (PST)
+X-Received: by 2002:ac8:409a:0:b0:55d:bbaa:fd0b with SMTP id d75a77b69052e-55dbbaaff03mr466332311cf.1.1796209893526;
+        Wed, 02 Dec 2026 03:11:33 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b030ed9sm1353930366b.86.2026.12.02.03.11.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 03:11:32 -0800 (PST)
+Message-ID: <a559fcb8-481c-40e9-aad1-c99034a88a5b@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 12:11:30 +0100
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -84,27 +115,44 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0NCBTYWx0ZWRfX2ixRjGAzlhis
- t7fo1ARDoz9CmTkbZv3f6SHm44m20vQPwAlZcBmZ6SfAebU8IJU6h6Id89P0h97qgHfJ6H5whOR
- 74JlGFG+K75teBTYbf53PoGZ3e2czEpE7sX8OPkmRjMa23rhgA5TTkJdvUISlb4d1Dfo5gU+XHd
- TfndsHn5GLNZzbx/czaXZY1XVGP5Nn3MeYK89xtOukPCzanXRTv7jJcNDxQpYbc1PXBWHkskuTp
- A4RujnjMKn/LYn2Ue3DctnJZyONHQJN8zQotqhgQWKI0zmJhJJTRM3FvRCMawvD4L56ArxIMeg1
- HehFtbWIh/uUuouySs5YDDzP7y5uDF3kyfQomDygzNNpN5war0twaIcM/L9PAAir7FxdtzuFZvk
- ZUJl1sweAKq3EqNwYgKw0zmfqhm6vnp0VaVB6BHJzWhF42EEgiw+73J4cR8KJhsbQ3TzEZ0nXdz
- wrfuVPHbMTgxY38Ukpg==
-X-Authority-Analysis: v=2.4 cv=X7nHu2Te c=1 sm=1 tr=0 ts=6b0ffc71 cx=c_pps
- a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8 a=HMeSDyb2hytlkPiQSC0A:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0NCBTYWx0ZWRfX82rsdsWiTm+z
- hFsh7+vCK74qMbJpC+a3pVO8gD52UWyCGoxNF0ikJZQ9Do24e11v5iMLKJndmuhO+qtbOyEvJqf
- VsRSjdmm8N77km81zLYmix3BBhOhoeQ=
-X-Proofpoint-GUID: NOZ03-OccWYaEIRZYcZ_qW0VU37HThy4
-X-Proofpoint-ORIG-GUID: NOZ03-OccWYaEIRZYcZ_qW0VU37HThy4
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1] Bluetooth: hci_qca: Wait for baudrate change event on
+ WCN6750/6855/7850/QCC2072
+To: Shuai Zhang <shuai.zhang@oss.qualcomm.com>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Marcel Holtmann
+ <marcel@holtmann.org>,
+        Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+        linux-kernel@vger.kernel.org, chejiang@qti.qualcomm.com,
+        quic_chezhou@quicinc.com, wei.deng@oss.qualcomm.com,
+        jinwang.li@oss.qualcomm.com, mengshi.wu@oss.qualcomm.com,
+        Cheng Jiang <cheng.jiang@oss.qualcomm.com>
+References: <20261202110933.2986272-1-shuai.zhang@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261202110933.2986272-1-shuai.zhang@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0NCBTYWx0ZWRfX3vzgC1UdEmCK
+ wSZyNe0WJgueMd9ddimJ7G4Uhq+O0212djtpGUU+1Btw6L6u95oOPYtIy0BPbDOLngyQdNstgg0
+ z/6LLT2Woh4NzL/cZ0iwJLgFOfmOYvTMv7V1IBZ9hoF7hp4cUC/7e0XsvWc8rAO58dnOEXfc2KC
+ 3Wk32F4hWSuiuYFYR/vg19quhSpJZMFpjosAyvSRhlosF51YXoL8arUTYRSNBsTzhMR2+2haUiC
+ Q0TJnHRcejDe0EMK/fOziNgGskcAITTgU8ri8kk7UDngLEzxhNDcP/XO/gC31VCBPvi6quWELCB
+ XwKce0fQYZ6dP3HsL2DSMF6/9WIecoSrzZb20jJgtYqjkyerB3rRn/NTNBji4Z2WcVTqK0t5Dk6
+ HAkLmQPCexp/Rz29wteJYwMHBNMmg+Ysu8C4xGSHTKudCV7SgZAkHv2BERg/oedbRHiBqwk4XL4
+ GWlYZ1s6x6BARl8VdxQ==
+X-Authority-Analysis: v=2.4 cv=X7nHu2Te c=1 sm=1 tr=0 ts=6b0ffce7 cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=kCpr30iF9jLdavwIBpMA:9 a=QEXdDO2ut3YA:10
+ a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0NCBTYWx0ZWRfX7L/jXj1ekfxF
+ e2VRwFvxR0YdoNeukYhoyaXNIpMhFaJyuRE3V9q9iiPsy/09O/WH+nV0iVGj8zPsZSYxY1QUMIo
+ ZkWVo/cXRISxK+Nhp7vLATXudSMuPac=
+X-Proofpoint-GUID: zBFT_vt0761c5VcZjffHRR0u61pLvz10
+X-Proofpoint-ORIG-GUID: zBFT_vt0761c5VcZjffHRR0u61pLvz10
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
@@ -115,64 +163,26 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
  definitions=main-2612020044
 
-The baudrate change command (0xfc48) is written straight to the UART, so
-the HCI core does not track it. WCN6750, WCN6855, WCN7850 and QCC2072
-answer it with a Command Complete event. The event arrives while the
-first firmware download command is pending and ends up as:
+On 12/2/26 12:09 PM, Shuai Zhang wrote:
+> The baudrate change command (0xfc48) is written straight to the UART, so
+> the HCI core does not track it. WCN6750, WCN6855, WCN7850 and QCC2072
+> answer it with a Command Complete event. The event arrives while the
+> first firmware download command is pending and ends up as:
+> 
+>   Bluetooth: hci0: unexpected event for opcode 0xfc48
+> 
+> Handle these SoCs like WCN3988/WCN3990: drop the event in
+> qca_recv_event() and wait for it in qca_set_speed().
+> 
+> Getting the event also confirms that the controller really switched to
+> the new baudrate. Without the wait, a mismatch between host and
+> controller only shows up later as a firmware download timeout.
+> 
+> Signed-off-by: Cheng Jiang <cheng.jiang@oss.qualcomm.com>
+> Signed-off-by: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
 
-  Bluetooth: hci0: unexpected event for opcode 0xfc48
+The tags are suspicious - is Cheng the owner? Or is a
+co-developed-by missing?
 
-Handle these SoCs like WCN3988/WCN3990: drop the event in
-qca_recv_event() and wait for it in qca_set_speed().
-
-Getting the event also confirms that the controller really switched to
-the new baudrate. Without the wait, a mismatch between host and
-controller only shows up later as a firmware download timeout.
-
-Signed-off-by: Cheng Jiang <cheng.jiang@oss.qualcomm.com>
-Signed-off-by: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
----
- drivers/bluetooth/hci_qca.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-index b6d7d0120..73722bbf1 100644
---- a/drivers/bluetooth/hci_qca.c
-+++ b/drivers/bluetooth/hci_qca.c
-@@ -1229,7 +1229,10 @@ static int qca_recv_event(struct hci_dev *hdev, struct sk_buff *skb)
- 		 * vendor command).
- 		 */
- 
--		if (hdr->evt == HCI_EV_VENDOR)
-+		/* Newer SoCs answer the baudrate change with a Command Complete
-+		 * instead of a vendor event. Drop it too.
-+		 */
-+		if (hdr->evt == HCI_EV_VENDOR || hdr->evt == HCI_EV_CMD_COMPLETE)
- 			complete(&qca->drop_ev_comp);
- 
- 		kfree_skb(skb);
-@@ -1527,6 +1530,10 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
- 
- 		switch (soc_type) {
- 		case QCA_WCN3990:
-+		case QCA_WCN6750:
-+		case QCA_WCN6855:
-+		case QCA_WCN7850:
-+		case QCA_QCC2072:
- 			reinit_completion(&qca->drop_ev_comp);
- 			set_bit(QCA_DROP_VENDOR_EVENT, &qca->flags);
- 			break;
-@@ -1563,6 +1570,10 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
- 
- 		switch (soc_type) {
- 		case QCA_WCN3990:
-+		case QCA_WCN6750:
-+		case QCA_WCN6855:
-+		case QCA_WCN7850:
-+		case QCA_QCC2072:
- 			/* Wait for the controller to send the vendor event
- 			 * for the baudrate change command.
- 			 */
--- 
-2.34.1
+Konrad
 
