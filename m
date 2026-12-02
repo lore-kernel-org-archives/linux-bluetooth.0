@@ -1,75 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203830;
-	b=ZzqTMxcFiS3DgxBt0xH1RmkdlOH7r4PJJY3dLX969NjM/xtcVKblTceqvF62NqdUxdza
-	 zrReokLCwy7HSrttBxpGDrzlHScJUoK9ERUhpi3tVfXgvMJnp2rL9qw/m7Rm0Bo+nrubi
-	 DKCmeKw3R5YaTDNgnWgO9xMKM6//GrDe+OguRU+N11cs5ayBswy3DQECdsnqMNHuDctE+
-	 pvQF2FQ+5M/Gd5AbpsxCT8SaGHhUDxeMwecZ/JjTnCOgphrdrAUs/LOST0tlRnIVb3SiM
-	 TXoT0JdG3E737llz6MyaWgMwar/8dwtMmLETXVyQMMN2iymM4Z+KbiqkfUFGJwJk9gQ==
+	t=1796205885;
+	b=mObxePLEtc8djI3K0AkqDYom7x9LKfRrUeCIH9HfAIsuoEyse35EW+8BPj3by8RXGp6Q
+	 c2h6El4nPkybr7mFwmOAYvnWQORr1GzKA/yDn3EOr1dnGrRr7uu8dGcun2BaWyw0Dq2we
+	 J1y1Zh6okshkzZkYsbXWHi7R9CpA5uoFiE8/DdTC6ouuxuRBGx5BTeDZfeMAEfXgCfKWV
+	 d/0wUTej95ZB9E2wGNpY8SVdsMTdE3ISkxAFs75d0ExYTTlNHwwJWDaB3qN0AuEbxSnL+
+	 Oz313B5QaxYM5mrFLabxo7TzZRKUzNZ15mCooLG09rXetaVJeJxTDxTeFg9H7LUpLLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205885;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=TGty314hQN09bLYklRHWpvagMtdhRoT4ykMPhJfknaQ=;
-	b=jmKCuPQ5NBHKwcWa6RFDqjoI+ZZn8tJWoHh26zANShUHc34+OwEurVnTFeLVJTvkkdIN
-	 O4sv6gjPriI/6Qpzcy/m+eySxMJLSQl1gBRx2ZKuV9BzRPtXiXD9KBtnvg0V2MQrWOTeK
-	 ThXYDXiJtjGM6blCm7YfoYDYwRWJ9xeNdykL1HhJtCSM9KzRi5KkAj8WE/Xf5UyJ6pt0I
-	 FngxeSXKrZE0ke5ZjlpCVeJy5ODiu//Jj495jWv9UzLkEetrUypWMvmPur30RJybav3he
-	 BLbY2OGJXXhAR6GyMwvtOR2D3NoFI9womM7q/Rwt//Blu9FEmQiqNr1wcho4dZq5SVA==
+	bh=mJCds1Z6JFupUYH7XIhNSimGdGTQePsZSeTmwVl7YSY=;
+	b=S5EwEYRYDt7TEklY7UACewWnPoViA5xhgToZBvpncJWEP2omJ3SYzhItZS8cHPrr9HI4
+	 0nEaIL41crpBg4tY5Qk2h9QCXcO95K4aC9wlWaqWY0LZtIVHr2ghhDNhU0Vfys254eZA/
+	 7OBmz+PDjFHJ1vHg1eimCfC2X0eeVK7VGQuso/ITd6KBxDG+kaxnHxo5fNOnXDTd9KGUB
+	 CtJNa89hBK4Qklk1kVH/1FZ6AH2PYiKlr/BzV4BZlJgADXtob53ntOf8inb+ITGkwGD0s
+	 IsKKqothDu7H2t0Qa7XleT9iIo5EdfP/Qp05ehy69tCn815tZA8cr+J+Ip4CIeBq7VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d2Ez3YzL;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FIe7l4h2;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97B77606A322
-	for <linux-bluetooth@vger.kernel.org>; Wed,  2 Dec 2026 09:30:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97B77606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E512B606A31A;
+	Wed,  2 Dec 2026 10:04:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E512B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d2Ez3YzL
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FIe7l4h2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796203830; x=1827739830;
+  t=1796205885; x=1827741885;
   h=from:to:cc:subject:date:message-id:mime-version:
    content-transfer-encoding;
-  bh=TGty314hQN09bLYklRHWpvagMtdhRoT4ykMPhJfknaQ=;
-  b=d2Ez3YzLotMcp3zuF4BAZw9GzGKu8Tb3Qbv3qqvQ56a4tywNcTRCCX9b
-   NCAwx+Pl+gAiMuLgbKuiKwtU38yQS9dUePG676OEgzjr9u517N+jTN7kU
-   VBU9XdXAR0B2wL480qKTgfMc/FjD/4sme5acbCQTlc9yN7EzNhNdyn9s4
-   SqI+7FdkvQCdYPz2B6yTwbHcZHHdkxddoLBiwteqie+CB4ok8dlVrgBNs
-   Mg0L16LC8Ovw0KQcbZzPh9vwofqd0YXdAcXKIp8xCNZLCTi7ClGHTsiE5
-   zCW6OdabQ/dZtm65fwyFlp/KjCrVZCswL1AhxQIkYXoxDdoxmQKgyw3SY
-   w==;
-X-CSE-ConnectionGUID: pBwhQozZTKOiXzLyyYZW/g==
-X-CSE-MsgGUID: suxGUm4ES9KCFfNarY7IHg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5032391"
+  bh=mJCds1Z6JFupUYH7XIhNSimGdGTQePsZSeTmwVl7YSY=;
+  b=FIe7l4h2gbWxY8/HQM82f8PdWtN3bx67NfmfCWTXX4Uxtsn2OOKYiTVD
+   GxUnFkEC9L4RmbzJqVhaLKfL9yNoFp0cOm41vyhpFBsSEMXK4PxK/NgpL
+   ENQrNoT67QhDqGILUzynYHYYxg099MyrTwA9T3KZ1OUBbIX9/wRm0uELD
+   82/dDQyNnrWxxf30SplQN/z1Vr68QvSuo8nxACJZkhhLmxU//8SG08ATj
+   zKVC6m5xbE4Ikl9lfdRXXia5117hYD4uZNboEt9vQ4nkjm491eBsQpPc4
+   wgL+s7PWRocRFHyzLi9po+anK47gM4AwAIWic4IGw57a6eHuKGfGGeBlu
+   Q==;
+X-CSE-ConnectionGUID: G9V1+scTTJa25z4cPnqjiQ==
+X-CSE-MsgGUID: BOo0pBOES6WKkU7lkReyiw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5030598"
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5032391"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 01:30:29 -0800
-X-CSE-ConnectionGUID: XCZOmXzQQoeYu6iFN8jigg==
-X-CSE-MsgGUID: S/GpzKL6QXqw4v3T++U9ng==
+   d="scan'208";a="5030598"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 02:04:44 -0800
+X-CSE-ConnectionGUID: Lqd+dq6lT1uE30ppWTFzYQ==
+X-CSE-MsgGUID: ejohxmmWQvanr1kXC09ceA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="14037689"
-Received: from unknown (HELO WEBA2062.iind.intel.com) ([10.66.228.2])
-  by fmviesa010.fm.intel.com with ESMTP; 02 Dec 2026 01:30:27 -0800
-From: Ravindra <ravindra@intel.com>
+   d="scan'208";a="13297100"
+Received: from unknown (HELO WEBAPTLH032.iind.intel.com) ([10.66.250.231])
+  by orviesa005.jf.intel.com with ESMTP; 02 Dec 2026 02:04:40 -0800
+From: Ajay KV <ajay.k.v@intel.com>
 To: linux-bluetooth@vger.kernel.org
-Cc: chethan.tumkur.narayan@intel.com,
+Cc: chandrashekar.devegowda@intel.com,
 	kiran.k@intel.com,
+	linux-kernel@vger.kernel.org,
 	luiz.dentz@gmail.com,
-	Ravindra <ravindra@intel.com>
-Subject: [PATCH v1] Bluetooth: btintel: Gate UEFI configuration on GUID lock status
-Date: Wed,  2 Dec 2026 15:03:38 +0530
-Message-ID: <20261202093338.1146511-1-ravindra@intel.com>
-X-Mailer: git-send-email 2.43.0
+	marcel@holtmann.org,
+	stable@vger.kernel.org,
+	chethan.tumkur.narayan@intel.com,
+	lakshmipathi.k@intel.com,
+	Ajay KV <ajay.k.v@intel.com>
+Subject: [PATCH v1 1/3] Bluetooth: btintel_pcie: Add yoyo configuration for trigger tlv
+Date: Wed,  2 Dec 2026 12:04:34 +0200
+Message-ID: <20261202100436.56353-1-ajay.k.v@intel.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -81,539 +86,262 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The driver reads DSBR and SAR settings (BRDS, BSSS, BPMO) from UEFI
-variables and programs them into the controller. Currently only the
-BRDS and BSSS readers check the platform lock indicators or verify
-that a variable is read-only, while BPMO only accepts a known locked
-or test-mode indicator and DSBR reads its variable unconditionally.
+This patch enables TLV-based debug configuration for Trigger TLV
+Type.
 
-Resolve the connectivity UEFI lock status once per TLV bootloader
-setup, matching iwlwifi: prefer the UEFI GUID Lock Indicator (GLUI)
-when it reports locked or test mode, and otherwise fall back to the
-Bluetooth domain entry of the ACPI GLAI method. Route all Bluetooth
-UEFI variable reads (DSBR, BRDS, BSSS, BPMO) through a single
-verified reader that rejects variables when unlocked or when no valid
-indicator is present on x86, and on non-x86 platforms with an unknown
-lock status accepts a variable only when the firmware refuses a
-rewrite of the same data and attributes.
+A Trigger TLV binds a timepoint to a 64-bit bitmask of debug region
+IDs. It collects nothing by itself: it records which regions a dump
+should contain when the matching timepoint is reached. Looking the
+trigger up and acting on its region mask is done by a later patch.
 
-When DSBR is untrusted or missing, send 0xfc0a with the default
-disabled parameters. On Scorpius Peak2 and later platforms, run the
-ACPI SAR fallback only when UEFI BRDS is untrusted or missing, and
-send the SAR initialization complete command (0xfe25) once if the
-ACPI path did not already send it.
+Only the timepoint, trigger reason, and region mask are kept at
+runtime. The on-disk structure still declares every field, because
+it defines the wire layout and drives the fixed-size length check.
+Occurrence limit, ignore consecutive duration, delayed dumping,
+stop dump limit, trigger policy mask and firmware reset mode are
+not supported in phase 1.
 
-Assisted-by: Copilot:claude-opus-5.5
-Signed-off-by: Ravindra <ravindra@intel.com>
+A duplicate timepoint replaces the earlier entry, since lookup returns
+the first match and a later entry would otherwise sit unreachable
+behind it. A domain or version mismatch skips the record and keeps
+parsing the rest of the file.
+
+This patch contains :
+ - Handling of TLV parser/validation for Trigger TLV.
+ - Add configuration into trigger list in yoyo context
+ - Look up the trigger configured for a timepoint
+
+Signed-off-by: Ajay KV <ajay.k.v@intel.com>
 ---
- drivers/bluetooth/btintel.c | 345 +++++++++++++++++-------------------
- drivers/bluetooth/btintel.h |   1 +
- 2 files changed, 160 insertions(+), 186 deletions(-)
+ drivers/bluetooth/btintel_pcie_debug.c | 98 ++++++++++++++++++++++++++
+ drivers/bluetooth/btintel_pcie_debug.h | 51 +++++++++++++-
+ 2 files changed, 148 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/bluetooth/btintel.c b/drivers/bluetooth/btintel.c
-index 37fd2e31fd79..ca98bd106b86 100644
---- a/drivers/bluetooth/btintel.c
-+++ b/drivers/bluetooth/btintel.c
-@@ -38,6 +38,10 @@ static efi_guid_t btintel_efi_sar_guid =
- 	EFI_GUID(0x42780dd5, 0x9a7d, 0x404c,
- 		 0x80, 0xe4, 0x7f, 0x70, 0x94, 0x36, 0x03, 0x94);
- 
-+static efi_guid_t btintel_efi_common_guid =
-+	EFI_GUID(0xe65d8884, 0xd4af, 0x4b20,
-+		 0x8d, 0x03, 0x77, 0x2e, 0xcc, 0x3d, 0xa5, 0x31);
-+
- static efi_guid_t btintel_efi_glui_guid =
- 	EFI_GUID(0x6c5bed75, 0x0ee8, 0x4d45,
- 		 0x98, 0x0b, 0x4d, 0x81, 0x31, 0xba, 0x84, 0xb5);
-@@ -2949,6 +2953,68 @@ static u8 btintel_classify_pkt_type(struct hci_dev *hdev, struct sk_buff *skb)
- 	return hci_skb_pkt_type(skb);
+diff --git a/drivers/bluetooth/btintel_pcie_debug.c b/drivers/bluetooth/btintel_pcie_debug.c
+index fb18e18c0b76..9dc380ec9c6b 100644
+--- a/drivers/bluetooth/btintel_pcie_debug.c
++++ b/drivers/bluetooth/btintel_pcie_debug.c
+@@ -702,6 +702,67 @@ static int btintel_pcie_yoyo_parse_hcmd(struct btintel_pcie_yoyo_ctx *ctx,
+ 	return 0;
  }
  
-+/* Read a connectivity UEFI variable only if its lock state makes it trusted.
-+ *
-+ * Returns 0 on success, -EPERM if the variable is not trusted, -ENOENT if it
-+ * does not exist, -ENODEV if EFI runtime is unavailable, -EOPNOTSUPP if the
-+ * variable is larger than @data_size, or -EIO on other read errors.
-+ */
-+static int btintel_uefi_get_verified_var(struct hci_dev *hdev,
-+					 efi_char16_t *uefi_var_name,
-+					 const char *var_name, efi_guid_t *guid,
-+					 unsigned long *data_size, void *data)
++static int btintel_pcie_yoyo_parse_trigger(struct btintel_pcie_yoyo_ctx *ctx,
++					   const struct btintel_pcie_tlv_trigger *tlv,
++					   u32 len)
 +{
-+	struct btintel_data *intel = hci_get_priv(hdev);
-+	u8 lock_status = intel->guid_lock_status;
-+	efi_status_t status;
-+	u32 attr = 0;
++	u32 fixed_size = sizeof(*tlv) - sizeof(struct btintel_pcie_tlv_hdr);
++	struct btintel_pcie_yoyo_trigger *old_trigger, *trigger;
++	u32 domain, time_point, version;
 +
-+	if (!IS_ENABLED(CONFIG_EFI))
-+		return -ENODEV;
-+
-+	if (!efi_rt_services_supported(EFI_RT_SUPPORTED_GET_VARIABLE))
-+		return -ENODEV;
-+
-+	/* On x86 either GLUI or GLAI is expected to exist */
-+	if (lock_status == BTINTEL_UEFI_LOCK_UNLOCKED ||
-+	    (IS_ENABLED(CONFIG_X86) && lock_status == BTINTEL_UEFI_LOCK_UNKNOWN)) {
-+		bt_dev_dbg(hdev, "UEFI %s not trusted (lock status %u)",
-+			   var_name, lock_status);
-+		return -EPERM;
++	if (len < fixed_size) {
++		BT_WARN("YoYo: trigger tlv is too short or Invalid");
++		return -EBADMSG;
 +	}
 +
-+	status = efi.get_variable(uefi_var_name, guid, &attr, data_size, data);
-+	if (status == EFI_NOT_FOUND)
-+		return -ENOENT;
-+	/* larger variable = future revision; treat as unsupported rather than error */
-+	if (status == EFI_BUFFER_TOO_SMALL)
-+		return -EOPNOTSUPP;
-+	if (status != EFI_SUCCESS) {
-+		bt_dev_warn(hdev, "UEFI %s read error (0x%lx)", var_name,
-+			    status);
-+		return -EIO;
-+	}
-+
-+	if (lock_status != BTINTEL_UEFI_LOCK_UNKNOWN)
++	domain = get_unaligned_le32(&tlv->dbg_hdr.domain);
++	version = get_unaligned_le32(&tlv->dbg_hdr.tlv_data_version);
++	if (domain != BTINTEL_PCIE_DOMAIN_BT ||
++	    version != BTINTEL_PCIE_TRIGGER_TLV_VERSION) {
++		BT_WARN("YoYo: unsupported trigger domain/version (%u/%u), skipping",
++			domain, version);
 +		return 0;
-+
-+	/* Lock status unknown: trust the variable only if the firmware refuses
-+	 * a rewrite of the same data. Zero attributes would delete it, so skip.
-+	 */
-+	if (attr && efi_rt_services_supported(EFI_RT_SUPPORTED_SET_VARIABLE)) {
-+		status = efi.set_variable(uefi_var_name, guid, attr, *data_size,
-+					  data);
-+		if (status == EFI_WRITE_PROTECTED ||
-+		    status == EFI_SECURITY_VIOLATION ||
-+		    status == EFI_ACCESS_DENIED)
-+			return 0;
 +	}
 +
-+	bt_dev_dbg(hdev, "UEFI %s not trusted (writable or unprobeable)",
-+		   var_name);
-+	return -EPERM;
++	time_point = get_unaligned_le32(&tlv->time_point);
++	if (time_point <= BTINTEL_PCIE_TP_INVALID ||
++	    time_point >= BTINTEL_PCIE_TP_MAX_NUM) {
++		BT_WARN("YoYo: invalid trigger timepoint %u, skipping",
++			time_point);
++		return 0;
++	}
++
++	trigger = kzalloc_obj(*trigger, GFP_KERNEL);
++	if (!trigger)
++		return -ENOMEM;
++
++	/* Phase 1 consumes only the timepoint, trigger_reason, and the region
++	 * mask. Remaining TLV fields stay unparsed.
++	 */
++	trigger->time_point = time_point;
++	trigger->trigger_reason = get_unaligned_le32(&tlv->trigger_reason);
++	trigger->regions_mask[0] = get_unaligned_le32(&tlv->regions_list_mask[0]);
++	trigger->regions_mask[1] = get_unaligned_le32(&tlv->regions_list_mask[1]);
++
++	BT_DBG("YoYo: trigger tp=%u reason=%u regions=0x%08x%08x",
++	       trigger->time_point, trigger->trigger_reason,
++	       trigger->regions_mask[1], trigger->regions_mask[0]);
++
++	/* Lookup returns the first match, so a later duplicate must replace
++	 * the earlier entry rather than sit unreachable behind it.
++	 */
++	list_for_each_entry(old_trigger, &ctx->trigger_list, list) {
++		if (old_trigger->time_point == time_point) {
++			list_replace(&old_trigger->list, &trigger->list);
++			kfree(old_trigger);
++			return 0;
++		}
++	}
++
++	list_add_tail(&trigger->list, &ctx->trigger_list);
++	return 0;
 +}
 +
  /*
-  * UefiCnvCommonDSBR UEFI variable provides information from the OEM platforms
-  * if they have replaced the BRI (Bluetooth Radio Interface) resistor to
-@@ -2980,28 +3046,23 @@ static u8 btintel_classify_pkt_type(struct hci_dev *hdev, struct sk_buff *skb)
-  * firmware to use default values.
-  *
-  */
--static int btintel_uefi_get_dsbr(u32 *dsbr_var)
-+static int btintel_uefi_get_dsbr(struct hci_dev *hdev, u32 *dsbr_var)
+  * Parse the optional YoYo firmware TLV stream and validate each record.
+  * This is the entry point for the runtime debug configuration payload.
+@@ -752,6 +813,8 @@ static int btintel_pcie_yoyo_parse_tlv_buffer(struct btintel_pcie_yoyo_ctx *ctx,
+ 			ret = btintel_pcie_yoyo_parse_hcmd(ctx, (const void *)tlv, len);
+ 			break;
+ 		case BTINTEL_PCIE_TLV_TYPE_DBG_TRIGGER:
++			ret = btintel_pcie_yoyo_parse_trigger(ctx, (const void *)tlv, len);
++			break;
+ 		case BTINTEL_PCIE_TLV_TYPE_DBG_PRESET_OVERRIDE:
+ 			BT_DBG("YoYo: valid tlv type 0x%x len=%u", type, len);
+ 			break;
+@@ -811,6 +874,7 @@ EXPORT_SYMBOL_GPL(btintel_pcie_yoyo_init);
+ void btintel_pcie_yoyo_cleanup(struct btintel_pcie_yoyo_ctx *ctx)
  {
- 	struct btintel_dsbr {
- 		u8 header;
- 		u32 dsbr;
- 	} __packed data;
+ 	struct btintel_pcie_yoyo_config_set *config_set, *config_tmp;
++	struct btintel_pcie_yoyo_trigger *trigger, *trigger_tmp;
+ 	struct btintel_pcie_yoyo_region *region, *region_tmp;
+ 	struct btintel_pcie_yoyo_hcmd *hcmd, *hcmd_tmp;
  
--	efi_status_t status;
- 	unsigned long data_size = sizeof(data);
--	efi_guid_t guid = EFI_GUID(0xe65d8884, 0xd4af, 0x4b20, 0x8d, 0x03,
--				   0x77, 0x2e, 0xcc, 0x3d, 0xa5, 0x31);
--
--	if (!IS_ENABLED(CONFIG_EFI))
--		return -EOPNOTSUPP;
--
--	if (!efi_rt_services_supported(EFI_RT_SUPPORTED_GET_VARIABLE))
--		return -EOPNOTSUPP;
-+	int err;
- 
--	status = efi.get_variable(BTINTEL_EFI_DSBR, &guid, NULL, &data_size,
--				  &data);
-+	err = btintel_uefi_get_verified_var(hdev, BTINTEL_EFI_DSBR, "DSBR",
-+					    &btintel_efi_common_guid,
-+					    &data_size, &data);
-+	if (err)
-+		return err;
- 
--	if (status != EFI_SUCCESS || data_size != sizeof(data))
-+	if (data_size != sizeof(data))
- 		return -ENXIO;
- 
- 	*dsbr_var = data.dsbr;
-@@ -3055,10 +3116,9 @@ static int btintel_set_dsbr(struct hci_dev *hdev, struct intel_version_tlv *ver)
+@@ -842,6 +906,12 @@ void btintel_pcie_yoyo_cleanup(struct btintel_pcie_yoyo_ctx *ctx)
+ 		kfree(hcmd->cmd_data);
+ 		kfree(hcmd);
  	}
++
++	list_for_each_entry_safe(trigger, trigger_tmp, &ctx->trigger_list, list) {
++		list_del(&trigger->list);
++		kfree(trigger);
++	}
++
+ 	mutex_unlock(&ctx->lock);
+ }
+ EXPORT_SYMBOL_GPL(btintel_pcie_yoyo_cleanup);
+@@ -903,6 +973,34 @@ int btintel_pcie_yoyo_load_and_parse(struct btintel_pcie_yoyo_ctx *ctx,
+ }
+ EXPORT_SYMBOL_GPL(btintel_pcie_yoyo_load_and_parse);
  
- 	dsbr = 0;
--	err = btintel_uefi_get_dsbr(&dsbr);
-+	err = btintel_uefi_get_dsbr(hdev, &dsbr);
- 	if (err < 0)
--		bt_dev_dbg(hdev, "Error reading efi: %ls  (%d)",
--			   BTINTEL_EFI_DSBR, err);
-+		bt_dev_dbg(hdev, "Error reading efi: DSBR (%d)", err);
- 
- 	cmd.enable = dsbr & BIT(0);
- 	cmd.dsbr = dsbr >> 4 & 0xF;
-@@ -3179,12 +3239,16 @@ static int btintel_acpi_get_sar_lock_status(struct hci_dev *hdev, u8 *lock_statu
- 
- #endif /* CONFIG_ACPI */
- 
--static u8 btintel_uefi_get_sar_lock_status(struct hci_dev *hdev)
-+/* GLUI is authoritative when it reports locked or test mode; otherwise a valid
-+ * GLAI overrides it. Matches iwl_bios_get_guid_lock_status() in iwlwifi.
++/**
++ * btintel_pcie_yoyo_find_trigger - Look up the trigger configured for a timepoint
++ * @ctx: YoYo context holding the parsed trigger list
++ * @tp: timepoint to resolve
++ *
++ * Caller must hold @ctx->lock to serialize against btintel_pcie_yoyo_cleanup()
++ * and ensure the returned pointer remains valid during use.
++ *
++ * Return: the first matching trigger, or NULL when none is configured or YoYo
++ * is disabled.
 + */
-+static void btintel_get_guid_lock_status(struct hci_dev *hdev)
- {
-+	struct btintel_data *data = hci_get_priv(hdev);
-+	u8 lock_status = BTINTEL_UEFI_LOCK_UNKNOWN;
- 	struct btintel_uefi_glui glui;
- 	unsigned long size = sizeof(glui);
- 	efi_status_t status;
--	u8 lock_status = BTINTEL_UEFI_LOCK_UNKNOWN;
- 
- 	if (IS_ENABLED(CONFIG_EFI) &&
- 	    efi_rt_services_supported(EFI_RT_SUPPORTED_GET_VARIABLE)) {
-@@ -3198,55 +3262,15 @@ static u8 btintel_uefi_get_sar_lock_status(struct hci_dev *hdev)
- 			lock_status = glui.guid_lock_status;
- 	}
- 
--	if (lock_status == BTINTEL_UEFI_LOCK_LOCKED ||
--	    lock_status == BTINTEL_UEFI_LOCK_TEST_MODE)
--		return lock_status;
--
- #ifdef CONFIG_ACPI
--	if (btintel_acpi_get_sar_lock_status(hdev, &lock_status))
--		bt_dev_dbg(hdev, "Unable to determine UEFI SAR table lock status");
-+	if (lock_status != BTINTEL_UEFI_LOCK_LOCKED &&
-+	    lock_status != BTINTEL_UEFI_LOCK_TEST_MODE &&
-+	    btintel_acpi_get_sar_lock_status(hdev, &lock_status))
-+		bt_dev_dbg(hdev, "GLAI lock status unavailable");
- #endif
- 
--	return lock_status;
--}
--
--static int btintel_uefi_check_sar_variable(struct hci_dev *hdev,
--					   efi_char16_t *name,
--					   struct btintel_uefi_sar *sar,
--					   u32 attributes, u8 lock_status)
--{
--	efi_status_t status;
--
--	if (lock_status == BTINTEL_UEFI_LOCK_LOCKED ||
--	    lock_status == BTINTEL_UEFI_LOCK_TEST_MODE)
--		return 0;
--
--	if (lock_status == BTINTEL_UEFI_LOCK_UNLOCKED) {
--		bt_dev_dbg(hdev, "UEFI SAR variable is not locked");
--		return -EOPNOTSUPP;
--	}
--
--	if (IS_ENABLED(CONFIG_X86) || IS_ENABLED(CONFIG_X86_64) ||
--	    IS_ENABLED(CONFIG_X86_32)) {
--		bt_dev_dbg(hdev, "UEFI SAR variable lock status is unknown");
--		return -EOPNOTSUPP;
--	}
--
--	if (!attributes || !IS_ENABLED(CONFIG_EFI) ||
--	    !efi_rt_services_supported(EFI_RT_SUPPORTED_SET_VARIABLE)) {
--		bt_dev_dbg(hdev, "Unable to verify UEFI SAR variable lock");
--		return -EOPNOTSUPP;
--	}
--
--	status = efi.set_variable(name, &btintel_efi_sar_guid, attributes,
--				  sizeof(*sar), sar);
--	if (status == EFI_WRITE_PROTECTED ||
--	    status == EFI_SECURITY_VIOLATION ||
--	    status == EFI_ACCESS_DENIED)
--		return 0;
--
--	bt_dev_dbg(hdev, "UEFI SAR variable is writable or its lock is unknown");
--	return -EOPNOTSUPP;
-+	data->guid_lock_status = lock_status;
-+	bt_dev_dbg(hdev, "UEFI variables lock status: %u", lock_status);
- }
- 
- static int btintel_send_sar_ddc(struct hci_dev *hdev, struct btintel_cp_ddc_write *data, u8 len)
-@@ -3702,78 +3726,50 @@ static int btintel_acpi_set_sar(struct hci_dev *hdev, struct intel_version_tlv *
- }
- #endif /* CONFIG_ACPI */
- 
--static int btintel_uefi_read_sar(struct hci_dev *hdev, efi_char16_t *name,
--				 struct btintel_uefi_sar *sar, u32 *attributes)
-+static int btintel_uefi_read_sar(struct hci_dev *hdev,
-+				 efi_char16_t *uefi_var_name,
-+				 const char *var_name,
-+				 struct btintel_uefi_sar *sar)
- {
- 	unsigned long size = sizeof(*sar);
--	efi_status_t status;
--
--	if (!IS_ENABLED(CONFIG_EFI) ||
--	    !efi_rt_services_supported(EFI_RT_SUPPORTED_GET_VARIABLE)) {
--		bt_dev_dbg(hdev, "UEFI runtime services unavailable for SAR");
--		return -EOPNOTSUPP;
--	}
-+	int ret;
- 
--	status = efi.get_variable(name, &btintel_efi_sar_guid, attributes,
--				  &size, sar);
--	if (status == EFI_NOT_FOUND) {
--		bt_dev_dbg(hdev, "UEFI SAR variable not found");
--		return -ENOENT;
--	}
--	if (status == EFI_BUFFER_TOO_SMALL) {
--		bt_dev_dbg(hdev, "UEFI SAR variable has unsupported size");
--		return -EOPNOTSUPP;
--	}
--	if (status != EFI_SUCCESS) {
--		bt_dev_warn(hdev, "Failed to read UEFI SAR variable: 0x%lx",
--			    status);
--		return -EIO;
--	}
-+	ret = btintel_uefi_get_verified_var(hdev, uefi_var_name, var_name,
-+					    &btintel_efi_sar_guid, &size, sar);
-+	if (ret)
-+		return ret;
- 
- 	if (size != sizeof(*sar)) {
--		bt_dev_dbg(hdev, "Invalid UEFI SAR variable size: %lu", size);
-+		bt_dev_dbg(hdev, "Invalid UEFI %s variable size: %lu",
-+			   var_name, size);
- 		return -EINVAL;
- 	}
- 	if (sar->revision != BTINTEL_SAR_REV2) {
--		bt_dev_dbg(hdev, "Unsupported UEFI SAR revision: %u",
--			   sar->revision);
-+		bt_dev_dbg(hdev, "Unsupported UEFI %s revision: %u",
-+			   var_name, sar->revision);
- 		return -EOPNOTSUPP;
- 	}
- 	if (!(le32_to_cpu(sar->mode) & BIT(0))) {
--		bt_dev_dbg(hdev, "UEFI SAR is disabled");
-+		bt_dev_dbg(hdev, "UEFI %s is disabled", var_name);
- 		return -EOPNOTSUPP;
- 	}
- 
- 	return 0;
- }
- 
--static int btintel_uefi_set_bpmo(struct hci_dev *hdev, u8 lock_status)
-+static int btintel_uefi_set_bpmo(struct hci_dev *hdev)
- {
- 	u8 buffer[sizeof(struct btintel_cp_ddc_write) +
- 		  BTINTEL_BPMO_NUM_MODULATIONS];
- 	struct btintel_cp_ddc_write *cmd = (void *)buffer;
- 	unsigned long size = sizeof(struct btintel_bpmo);
- 	struct btintel_bpmo bpmo;
--	efi_status_t status;
- 	int ret;
- 
--	if (lock_status != BTINTEL_UEFI_LOCK_LOCKED &&
--	    lock_status != BTINTEL_UEFI_LOCK_TEST_MODE)
--		return -EOPNOTSUPP;
--
--	if (!IS_ENABLED(CONFIG_EFI) ||
--	    !efi_rt_services_supported(EFI_RT_SUPPORTED_GET_VARIABLE))
--		return -EOPNOTSUPP;
--
--	status = efi.get_variable(BTINTEL_EFI_BPMO, &btintel_efi_sar_guid, NULL,
--				  &size, &bpmo);
--	if (status == EFI_NOT_FOUND)
--		return -ENOENT;
--	if (status != EFI_SUCCESS) {
--		bt_dev_dbg(hdev, "Failed to read UEFI BPMO variable: 0x%lx",
--			   status);
--		return -EOPNOTSUPP;
--	}
-+	ret = btintel_uefi_get_verified_var(hdev, BTINTEL_EFI_BPMO, "BPMO",
-+					    &btintel_efi_sar_guid, &size, &bpmo);
-+	if (ret)
-+		return ret;
- 
- 	if (size != sizeof(bpmo) || bpmo.header != 0) {
- 		bt_dev_dbg(hdev, "Unsupported UEFI BPMO variable");
-@@ -3821,119 +3817,93 @@ static int btintel_set_uefi_sar(struct hci_dev *hdev,
- 	u8 buffer[sizeof(struct btintel_cp_ddc_write) + 2];
- 	struct btintel_cp_ddc_write *cmd = (void *)buffer;
- 	struct btintel_uefi_sar sar;
--	struct sk_buff *skb;
--	u32 attributes;
--	u8 lock_status;
--	u8 enable = 1;
- 	int ret, i;
- 
--	lock_status = btintel_uefi_get_sar_lock_status(hdev);
--	if (lock_status == BTINTEL_UEFI_LOCK_UNLOCKED ||
--	    ((IS_ENABLED(CONFIG_X86) || IS_ENABLED(CONFIG_X86_64) ||
--	      IS_ENABLED(CONFIG_X86_32)) &&
--	     lock_status == BTINTEL_UEFI_LOCK_UNKNOWN)) {
--		bt_dev_dbg(hdev, "UEFI SAR tables are not trusted");
--		return -EOPNOTSUPP;
--	}
--
--	ret = btintel_uefi_read_sar(hdev, BTINTEL_EFI_BRDS, &sar,
--				    &attributes);
--	if (ret)
--		return ret;
--
--	ret = btintel_uefi_check_sar_variable(hdev, BTINTEL_EFI_BRDS, &sar,
--					      attributes, lock_status);
-+	ret = btintel_uefi_read_sar(hdev, BTINTEL_EFI_BRDS, "BRDS", &sar);
- 	if (ret)
- 		return ret;
- 
- 	/*
--	 * UEFI BRDS uses only the 2.4 GHz limits; BSSS supplies sub-band limits.
--	 * Firmware accepts this BRDS write regardless of the existing 0x019e
--	 * value, including a value previously set by the DDC configuration.
-+	 * UEFI BRDS uses only the 2.4 GHz limits; BSSS supplies sub-band
-+	 * limits. Firmware accepts this BRDS write regardless of the
-+	 * existing 0x019e value, including one set by the DDC config.
- 	 */
- 	ret = btintel_send_sar_rev2_band(hdev, cmd, 0x0311,
- 					 sar.chain_a[0], sar.chain_b[0]);
- 	if (ret)
--		goto complete;
-+		return ret;
- 
- 	/* Standalone limits require both BRDS and BSSS to be enabled. */
--	ret = btintel_uefi_read_sar(hdev, BTINTEL_EFI_BSSS, &sar,
--				    &attributes);
-+	ret = btintel_uefi_read_sar(hdev, BTINTEL_EFI_BSSS, "BSSS", &sar);
- 	if (!ret) {
--		ret = btintel_uefi_check_sar_variable(hdev, BTINTEL_EFI_BSSS,
--						      &sar, attributes,
--						      lock_status);
--		if (ret)
--			goto complete;
--
- 		cmd->len = 3;
--		/* UEFI BSSS requires 0x019e = 1; inc_power_mode is not used here. */
-+		/* UEFI BSSS requires 0x019e = 1; inc_power_mode is unused. */
- 		cmd->id = cpu_to_le16(0x019e);
--		cmd->data[0] = enable;
-+		cmd->data[0] = 0x01;
- 		ret = btintel_send_sar_ddc(hdev, cmd, sizeof(*cmd) + 1);
--		if (ret)
--			goto complete;
- 
- 		/*
--		 * After writing 0x019e = 1, firmware interprets DDC 0x0311-0x0316
--		 * as BSSS limits.
-+		 * After writing 0x019e = 1, firmware interprets DDC
-+		 * 0x0311-0x0316 as BSSS limits.
- 		 */
--		for (i = 0; i < ARRAY_SIZE(bands); i++) {
-+		for (i = 0; !ret && i < ARRAY_SIZE(bands); i++)
- 			ret = btintel_send_sar_rev2_band(hdev, cmd, bands[i].id,
- 							 sar.chain_a[bands[i].band],
- 							 sar.chain_b[bands[i].band]);
--			if (ret)
--				goto complete;
--		}
--	} else if (ret != -ENOENT && ret != -EOPNOTSUPP) {
--		goto complete;
--	} else {
--		ret = 0;
- 	}
-+	if (ret && ret != -ENOENT && ret != -ENODEV && ret != -EOPNOTSUPP &&
-+	    ret != -EPERM)
-+		bt_dev_warn(hdev, "UEFI BSSS setup failed (%d)", ret);
- 
- 	if (INTEL_CNVX_TOP_TYPE(ver->cnvr_top) >= BTINTEL_CNVR_PEP) {
--		ret = btintel_uefi_set_bpmo(hdev, lock_status);
--		if (ret == -ENOENT || ret == -EOPNOTSUPP)
--			ret = 0;
--	}
--
--complete:
--	skb = __hci_cmd_sync(hdev, 0xfe25, sizeof(enable), &enable,
--			     HCI_CMD_TIMEOUT);
--	if (IS_ERR(skb)) {
--		if (ret)
--			bt_dev_warn(hdev,
--				    "UEFI SAR setup failed (%d), completion failed (%ld)",
--				    ret, PTR_ERR(skb));
--		else
--			bt_dev_warn(hdev, "Failed to complete UEFI SAR setup (%ld)",
--				    PTR_ERR(skb));
--
--		return ret ? ret : PTR_ERR(skb);
-+		ret = btintel_uefi_set_bpmo(hdev);
-+		if (ret && ret != -ENOENT && ret != -ENODEV &&
-+		    ret != -EOPNOTSUPP && ret != -EPERM)
-+			bt_dev_warn(hdev, "UEFI BPMO setup failed (%d)", ret);
- 	}
- 
--	kfree_skb(skb);
--	return ret;
-+	return 0;
- }
- 
- static int btintel_set_specific_absorption_rate(struct hci_dev *hdev,
- 						struct intel_version_tlv *ver)
- {
- 	u8 hw_variant = INTEL_HW_VARIANT(ver->cnvi_bt);
-+	bool sar_complete_sent = false;
-+	struct sk_buff *skb;
-+	u8 enable = 1;
-+	int ret;
- 
- 	/* Supported SCP2+ platforms use this UEFI DDC map regardless of CNVr. */
--	if (hw_variant >= BTINTEL_HWID_SCP2 &&
--	    hw_variant != BTINTEL_HWID_BZRIW)
--		btintel_set_uefi_sar(hdev, ver);
-+	if (hw_variant < BTINTEL_HWID_SCP2 || hw_variant == BTINTEL_HWID_BZRIW) {
-+#ifdef CONFIG_ACPI
-+		return btintel_acpi_set_sar(hdev, ver);
-+#endif
-+		return 0;
++const struct btintel_pcie_yoyo_trigger *
++btintel_pcie_yoyo_find_trigger(struct btintel_pcie_yoyo_ctx *ctx,
++			       enum btintel_pcie_dbg_timepoint tp)
++{
++	struct btintel_pcie_yoyo_trigger *t;
++
++	if (!ctx || !ctx->enabled)
++		return NULL;
++
++	list_for_each_entry(t, &ctx->trigger_list, list) {
++		if (t->time_point == tp)
++			return t;
 +	}
- 
--	/*
--	 * Platforms with UEFI BSSS do not provide ACPI BRDS. If UEFI BRDS is
--	 * available without BSSS, let the existing ACPI BRDS path run after
--	 * this path so its later write retains the existing precedence.
--	 */
-+	ret = btintel_set_uefi_sar(hdev, ver);
-+	if (ret == -EPERM || ret == -ENOENT || ret == -ENODEV) {
- #ifdef CONFIG_ACPI
--	return btintel_acpi_set_sar(hdev, ver);
-+		/* On SCP2+ every ACPI SAR path that succeeds sends 0xfe25 */
-+		sar_complete_sent = !btintel_acpi_set_sar(hdev, ver);
- #endif
-+	} else if (ret && ret != -EOPNOTSUPP) {
-+		bt_dev_warn(hdev, "UEFI BRDS setup failed (%d)", ret);
-+	}
++	return NULL;
++}
++EXPORT_SYMBOL_GPL(btintel_pcie_yoyo_find_trigger);
 +
-+	if (sar_complete_sent)
-+		return 0;
-+
-+	skb = __hci_cmd_sync(hdev, 0xfe25, sizeof(enable), &enable,
-+			     HCI_CMD_TIMEOUT);
-+	if (IS_ERR(skb)) {
-+		bt_dev_warn(hdev, "Failed to complete UEFI SAR setup (%ld)",
-+			    PTR_ERR(skb));
-+		return PTR_ERR(skb);
-+	}
-+
-+	kfree_skb(skb);
- 	return 0;
- }
+ /**
+  * btintel_pcie_yoyo_get_buf_alloc - Query buffer allocation config for a DBGC
+  * @ctx: YoYo context
+diff --git a/drivers/bluetooth/btintel_pcie_debug.h b/drivers/bluetooth/btintel_pcie_debug.h
+index 6882895de18d..9d5ed7729fe8 100644
+--- a/drivers/bluetooth/btintel_pcie_debug.h
++++ b/drivers/bluetooth/btintel_pcie_debug.h
+@@ -63,6 +63,7 @@ bool btintel_pcie_fatal_err_testmode_active(struct btintel_pcie_data *data);
+ #define BTINTEL_PCIE_CONFIG_SET_TLV_VERSION	1
+ #define BTINTEL_PCIE_REGION_TLV_VERSION		3
+ #define BTINTEL_PCIE_HCMD_TLV_VERSION		1
++#define BTINTEL_PCIE_TRIGGER_TLV_VERSION	1
  
-@@ -3999,6 +3969,9 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
+ /* Debug Info TLV */
+ #define BTINTEL_PCIE_CONFIG_NAME_LEN		64
+@@ -76,6 +77,7 @@ bool btintel_pcie_fatal_err_testmode_active(struct btintel_pcie_data *data);
+ /* Region Tlv */
+ #define BTINTEL_PCIE_REGION_ID_MAX		63
+ #define BTINTEL_PCIE_REGION_NAME_LEN		32
++#define BTINTEL_PCIE_REGION_LIST_SIZE		2
  
- 	data->unlocker = false;
+ enum btintel_pcie_image_tlv_type {
+ 	BTINTEL_PCIE_IMAGE_TLV_TYPE_EXTERNAL	= 0x1,
+@@ -354,7 +356,42 @@ struct btintel_pcie_tlv_hcmd {
+ 	u8     cmd_data[];
+ } __packed;
  
-+	/* Resolve UEFI variable trust before DSBR and SAR consume them */
-+	btintel_get_guid_lock_status(hdev);
+-/* Parsed buffer allocation entry in the YoYo context */
++/*
++ * struct btintel_pcie_tlv_trigger - YoYo debug trigger TLV
++ * @hdr: Common TLV type and payload length
++ * @dbg_hdr: Debug TLV version and domain
++ * @time_point: Timepoint at which to evaluate this trigger
++ * @trigger_reason: Reason code for the trigger
++ * @trigger_policy_mask: Policy flags controlling trigger matching and overrides
++ * @dump_delay_usec: Delay in microseconds before dump collection
++ * @occurrences_limit: Maximum number of times this trigger may fire
++ * @stop_dump_limit: Limit of dump collections before stopping
++ * @ignore_consec_usec: Minimum elapsed time in microseconds between firings
++ * @reset_fw_mode: Firmware reset mode after trigger
++ * @multi_dut_trigger: Multi-DUT trigger flag
++ * @regions_list_mask: Bitmask of debug region IDs to collect
++ * @data: Optional variable-length timepoint-specific trigger data
++ *
++ * Describes a debug trigger in the packed firmware TLV. Multi-byte fields
++ * are stored in little-endian format.
++ */
++struct btintel_pcie_tlv_trigger {
++	struct btintel_pcie_tlv_hdr hdr;
++	struct btintel_pcie_dbg_hdr dbg_hdr;
++	__le32 time_point;
++	__le32 trigger_reason;
++	__le32 trigger_policy_mask;
++	__le32 dump_delay_usec;
++	__le32 occurrences_limit;
++	__le32 stop_dump_limit;
++	__le32 ignore_consec_usec;
++	__le32 reset_fw_mode;
++	__le32 multi_dut_trigger;
++	__le32 regions_list_mask[BTINTEL_PCIE_REGION_LIST_SIZE];
++	__le32 data[];
++} __packed;
 +
- 	/* Legacy unlocker flow (BlazarI / BlazarIW / BlazarU / Gale Peak):
- 	 * Boot ROM -> unlocker.sfi -> IML -> OPFW
- 	 *
-diff --git a/drivers/bluetooth/btintel.h b/drivers/bluetooth/btintel.h
-index 766cd69503f6..71d91e2e3dcc 100644
---- a/drivers/bluetooth/btintel.h
-+++ b/drivers/bluetooth/btintel.h
-@@ -275,6 +275,7 @@ struct btintel_data {
- 	DECLARE_BITMAP(flags, __INTEL_NUM_FLAGS);
- 	int (*acpi_reset_method)(struct hci_dev *hdev);
- 	u32 cnvi_bt;
-+	u8	guid_lock_status;
- 	bool	unlocker;
++/* Parsed buffer allocation entry in yoyo ctx */
+ struct btintel_pcie_buf_alloc {
+ 	u32	alloc_id;
+ 	u32	buf_location;
+@@ -397,6 +434,14 @@ struct btintel_pcie_yoyo_hcmd {
+ 	u8			*cmd_data;
  };
  
++/* Parsed trigger entry */
++struct btintel_pcie_yoyo_trigger {
++	struct list_head	list;
++	u32			time_point;
++	u32			trigger_reason;
++	u32			regions_mask[BTINTEL_PCIE_REGION_LIST_SIZE];
++};
++
+ /*
+  * struct btintel_pcie_yoyo_ctx - Runtime state for YoYo debug configuration
+  * @enabled: Whether the loaded YoYo configuration passed validation
+@@ -437,4 +482,8 @@ int  btintel_pcie_yoyo_load_and_parse(struct btintel_pcie_yoyo_ctx *ctx,
+ const struct btintel_pcie_buf_alloc *
+ btintel_pcie_yoyo_get_buf_alloc(struct btintel_pcie_yoyo_ctx *ctx, u32 alloc_id);
+ 
++const struct btintel_pcie_yoyo_trigger *
++btintel_pcie_yoyo_find_trigger(struct btintel_pcie_yoyo_ctx *ctx,
++			       enum btintel_pcie_dbg_timepoint tp);
++
+ #endif /* __BTINTEL_PCIE_DEBUG_H__ */
 -- 
-2.43.0
+2.53.0
 
