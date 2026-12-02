@@ -1,80 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796217294;
-	b=FsMUWEdNgaUrmM0CRzh+5mdwqSi2z1kbs4Xo3qki8UBkaRUDraGNz61eQUK+M2SBl2hv
-	 6ZQU03K/gkQl3LIMOdpcbKBN1PDT/TjasU5cSvgr9hbQCP7q9Sf9PV3PgC8ZiH6GCBvrJ
-	 AAqW2zfmfszaGp6WcepbHECPnrUsOQK0ohJoJgL01rJ1v76vmCHCh7KIM/GoKcrBef/al
-	 RmvNq6PN7RZ84/vaozxXaUgBP8s+WFhrqcS4Aou1eQAtrwxjzeAeAvnARjGtLOhJnXdv8
-	 4tV13/qhAYUKo9wiT1yk9avp1qQh3hqbBu3VCMClSxYC2l4yk9zrP5OSN87kymIS/mw==
+	t=1796223147;
+	b=YDQE5TDqWqHj8G27pM+gqmQp35SiYd9DhAMH1P2fA4IY6KYLWVntX1rfcuM6uNYmfcW2
+	 TN9Ww5eOKcLwJrnYt8ENkheEW1Py/hSdj/NYqM5ekMo/R0eeiiCEHBSBC0foK6CQIvhsq
+	 0sfMmoAVA4iQWd7YXptT6MK0gWcIofDSFoYUHRbyq2EJdZ0k8OyBVAbIhgu/+kPS4khVa
+	 NkpFAKl0LhcHXasV2JbzM1oODSwHhgtFsNeW369xcMMhxJIFBLuQLdHyA/4vWDMmykoK5
+	 OCPdDZDutDHwAL9PciGHzXSVETbmkmmgz2sFNfY/i5myH1u/iO0tmnUyL8JdNt0hmzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217294;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
-	 X-QCInternal:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=iHNozJnUidQRsDa6eLocZxpJ50PsB4cJV5PbjDTjkV8=;
-	b=MGVi4kun3SkgL2PU3hetUKVyKMzBGnDyP7yenUuzh17VPOdOi4Axe9snEMsgE+YS6h/u
-	 Uxai/bJHdT1W6Qa1OIi/0TpscjvDPEJcPVljSEKyEpYpnW2XtkJ81x9FZ9IspajRnwV+3
-	 IaMYZnPW5C85EB0B+TPgoB+U0+Pnic/mr46Vxsxbc/2GmPM1DR5n0x55ToToSMxToIUSq
-	 0F81qSQjJ16nQUzgiBBfhcWe6+oD8iROhGkxskCgUNPTbyITo8tWOPG8OTVQVaL59ilJ3
-	 IzO+ywaw342BcyL0otSQxmzUTGmCN7uUdMTpgUk1lq/fMd7UlyWK5B/foOGWv4t6YbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223147;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=INIOqBAgtYLojykbpYCUVjkAtaaAZwuM/ToadPIMAgk=;
+	b=TWcs8ZJlvga9UZP/Rqd+3y1HyFVFNAADVpkeKX3WUaG8iljECK+Rj7yogouddwT1B2P6
+	 XUsdpWnNo3sRP9uF1PT4famQ+pXhEClQb186eqsoZKGZRoSiO24YDhTfXRvRtNvLoOgCo
+	 bUBknXfhT+xH3xLPKFVaUSIrOQkye7pa4mSYMat7/wtK0b5vExxO9fjfVieS3OUzMixbL
+	 iZENht4HW/sr+d23Sgodr0hIeiDyqCb3McZfokeOnAMdPrQ943lyEoBnB6wC3vHFRD998
+	 98/ExbqpwYXFl6Ue/lp0bI3hQRhmamOTJNk8LRhKJcFEYOvpM77cbR3FTtDkIpgZDaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CpMYTQRG;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ho92cRwD;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D630606A31A;
-	Wed,  2 Dec 2026 13:14:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D630606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B344606A322
+	for <linux-bluetooth@vger.kernel.org>; Wed,  2 Dec 2026 14:52:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B344606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CpMYTQRG
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BkSac672453;
-	Wed, 2 Dec 2026 13:14:45 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=iHNozJnUidQRsDa6eLocZxpJ50PsB4cJV5P
-	bjDTjkV8=; b=CpMYTQRGWSrEDsjvDeXROj0zO1OgMsc0BmptLR0tIKniE/YtcSD
-	9L+vPK+MO51udIlFuXBUsx0fwz0/MP65eLMaSn6kftFb+H8yThgTPmRbLAC5Kwz+
-	XoZOZl4tORufaq4tnAzY0Tul5Qv5vZRHeL+NZWr/s92WaV1akXzfN2qZSh+I0pA2
-	BRZByxxw3+yq+fYyU6FYGNMn6Cfn4wMhOezqXXyYQi/ploI8mUq4+W+mBVktosyy
-	rwJiiS5GKtQ/qetsDQfsDBJD5xrBozbXKJJlBqoZOr6cBw5t3rL6IWNYUx/i3q7Z
-	b/glYxl+sRCmyIVG5+Ugjy7cAehZJBP/cYA==
-Received: from aptaippmta02.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4jm3pqf-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 13:14:44 +0000 (GMT)
-Received: from pps.filterd (aptaippmta02.qualcomm.com [127.0.0.1])
-	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2DECwb1886016;
-	Wed, 2 Dec 2026 13:14:42 GMT
-Received: from shuaz-gv.ap.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
-	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6B2DEfgh1886529
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 13:14:42 +0000 (GMT)
-Received: by shuaz-gv.ap.qualcomm.com (Postfix, from userid 4467449)
-	id EA4965F1; Wed,  2 Dec 2026 21:14:40 +0800 (CST)
-From: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
-To: Bartosz Golaszewski <brgl@kernel.org>,
-        Marcel Holtmann <marcel@holtmann.org>,
-        Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org,
-        linux-kernel@vger.kernel.org, chejiang@qti.qualcomm.com,
-        quic_chezhou@quicinc.com, wei.deng@oss.qualcomm.com,
-        jinwang.li@oss.qualcomm.com, mengshi.wu@oss.qualcomm.com,
-        Cheng Jiang <cheng.jiang@oss.qualcomm.com>,
-        Shuai Zhang <shuai.zhang@oss.qualcomm.com>
-Subject: [PATCH v2] Bluetooth: hci_qca: Wait for baudrate change event on WCN6750/6855/7850/QCC2072
-Date: Wed,  2 Dec 2026 21:14:36 +0800
-Message-Id: <20261202131436.3448000-1-shuai.zhang@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ho92cRwD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796223144;
+	bh=BY/S7tMnQB8ptMYpeCshOzm2TTGqjoxD+7997p4FOvg=;
+	h=From:To:Subject:Date:From;
+	b=ho92cRwDAmix9fCgGoC/W/nVDdQWD3LZF/206RIZuk8mNTFGy7eGUPzGM9pJvEA24
+	 3ZuHVAsks+B2bN33lzytnPOxWs3fchuHEABG+wv1f0AMTgptjcWl//qQRna3LIE2Pk
+	 PC0NAbwemdDhVKqKejkORDBjOekpeaGTRqSRBk4SHVx1Fg2jOh5rzq3tyd4kOyCUrm
+	 U6V42OGy7ZXGzcFTxqZP0Ou/4Opyi2yWCj1CZ/C88lBOLSwB6rFhQNHk198F68ihJW
+	 w+kqTokFCKuWA1t/vmL/qXkO6U+6cq0Errb2GdQimj6S2BCm2SDOJy8H99gNRAYpLy
+	 to5u8yc2bPL7w==
+Received: from fdanis-ThinkPad-X1.. (unknown [100.64.1.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: fdanis)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id C196817E0657
+	for <linux-bluetooth@vger.kernel.org>; Wed, 02 Dec 2026 15:52:24 +0100 (CET)
+From: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Danis?= <frederic.danis@collabora.com>
+To: linux-bluetooth@vger.kernel.org
+Subject: [PATCH BlueZ v7 0/6] monitor: Add an OBEX protocol decoder to btmon
+Date: Wed,  2 Dec 2026 15:52:13 +0100
+Message-ID: <20261202145219.834372-1-frederic.danis@collabora.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -84,102 +65,184 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1MiBTYWx0ZWRfX0+PH/xvRluhD
- 97R2cTaAgB9bLQl3Dgv78OlQ4YvGNbnl7KXsKigf9oSvdAllQo1Oyc/fMxW2mXeIRbFAO3gHztZ
- 2IlPnRBnHoDYZuWRRB8XgCbtEqBY8SY=
-X-Proofpoint-ORIG-GUID: WUNZP-bTJDdCjgvrzyOI6Qj9U-0raYax
-X-Proofpoint-GUID: WUNZP-bTJDdCjgvrzyOI6Qj9U-0raYax
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1MiBTYWx0ZWRfXwfH8dtEQoygE
- YiPsjemM3lUa+M4sGVTfS5XEbLaqFP08W1kqA/FdDjHTPAI48i19k3DbzCugHP901YQP6ZmjYGs
- dKmmwSCa5pYPENoaOh5DYPL94zoIcc38LC/Vx+PtrBrkV7iG8XEeR8FZeHRo5i2y9ooMzbBLIij
- uOSe3JDBSvukQNhvyMwHfZdj1J6hNaA/tbHRTaoQ2HtqxQJUJO0Kae09ovK7cVN5ZBUNy9qH9XJ
- 3M5nmOi03QrwJ+SteS/jA4T910NVi1H14oWqi7dYJSDQeV7dtVZgpSXUMtDLt3/iaimM0ctDX6B
- /munq6fzrnbda8N/3AVp9v4q+q0ULJ/Mum8wGFnWoz/LXO9LuBhZ5mE1dZWD5NwvDtW/2PpFwW7
- FP/M40ubddlvswC0hS1lircNHOVRKkH9/yh0qkin8YTtCh9rVF7986Jol4Bc+H+pue2jlifhRgn
- cugWnJFP+tIUQBQR5fQ==
-X-Authority-Analysis: v=2.4 cv=KYBHIgYD c=1 sm=1 tr=0 ts=6b1019c5 cx=c_pps
- a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=_glEPmIy2e8OvE2BGh3C:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
- a=HMeSDyb2hytlkPiQSC0A:9
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 malwarescore=0 spamscore=0 lowpriorityscore=0
- priorityscore=1501 adultscore=0 clxscore=1015 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020052
 
-From: Cheng Jiang <cheng.jiang@oss.qualcomm.com>
+btmon currently hexdumps all OBEX traffic (RFCOMM and L2CAP GOEP), making
+PBAP/MAP/BIP/OPP sessions hard to follow in a trace. This series adds a
+dedicated OBEX dissector (monitor/obex.c) and wires it into the RFCOMM,
+L2CAP and SDP monitors.
 
-The baudrate change command (0xfc48) is written straight to the UART, so
-the HCI core does not track it. WCN6750, WCN6855, WCN7850 and QCC2072
-answer it with a Command Complete event. The event arrives while the
-first firmware download command is pending and ends up as:
+Patch 1 adds the core decoder: opcodes, response codes, CONNECT/SETPATH
+fixed fields, all generic header IDs, BIP's IMG-Handle/IMG-Descriptor
+extension headers, and Target/Who UUID recognition for the well known
+OBEX profiles.
+It tracks sessions on both RFCOMM (learned from SDP
+ProtocolDescriptorList) and L2CAP (a dynamically negotiated PSM
+learned from the GoepL2capPsm SDP attribute), keyed
+direction-independently so CONNECT requests and responses are correctly
+matched to the same session.
 
-  Bluetooth: hci0: unexpected event for opcode 0xfc48
+Patch 2 adds per-profile Application Parameters (Tag/Len/Value) decoding
+for PBAP, MAP and BIP, replacing the generic 'Tag 0xNN len N' hexdump with
+named, typed values, using the profile learned from each session's
+Target/Who header.
 
-Handle these SoCs like WCN3988/WCN3990: drop the event in
-qca_recv_event() and wait for it in qca_set_speed().
+Patch 3 adds SDU reassembly for L2CAP ERTM/Streaming mode, since OBEX PDUs
+routinely span multiple SAR fragments; without it, any segmented PDU
+failed to parse ('frame too short'). Reassembled PDUs are decoded once, on
+the End fragment, while raw per-fragment hexdumps are kept for
+Start/Continuation fragments so no bytes are lost from the trace.
 
-Getting the event also confirms that the controller really switched to
-the new baudrate. Without the wait, a mismatch between host and
-controller only shows up later as a firmware download timeout.
+Sample decode, a PBAP CONNECT followed by a GET with Application
+Parameters:
 
-Signed-off-by: Cheng Jiang <cheng.jiang@oss.qualcomm.com>
-Signed-off-by: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
----
-changes for v2
- -- Change the commit author
- -- Link v1
-    https://lore.kernel.org/all/20261202110933.2986272-1-shuai.zhang@oss.qualcomm.com/
----
- drivers/bluetooth/hci_qca.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+OBEX: Connect (0x00) final 1 len 35
+   Version: 1.0
+   Flags: 0x00
+   Max Packet Length: 8087
+   Target: Phonebook Access (PBAP)
+   Application Parameters: [len 6]
+     Supported Features: 1023 (0x000003ff)
+...
+OBEX: Get (0x03) final 1 len 87
+   Connection ID: 1 (0x00000001)
+   Single Response Mode: 1 (0x01)
+   Name: telecom/fav.vcf
+   Type: x-bt/phonebook
+   Application Parameters: [len 21]
+     Format: 1 (0x01)
+     Max List Count: 65535 (0xffff)
+     Filter: 0x0000000018b111af
+     List Start Offset: 0 (0x0000)
 
-diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-index b6d7d0120..73722bbf1 100644
---- a/drivers/bluetooth/hci_qca.c
-+++ b/drivers/bluetooth/hci_qca.c
-@@ -1229,7 +1229,10 @@ static int qca_recv_event(struct hci_dev *hdev, struct sk_buff *skb)
- 		 * vendor command).
- 		 */
- 
--		if (hdr->evt == HCI_EV_VENDOR)
-+		/* Newer SoCs answer the baudrate change with a Command Complete
-+		 * instead of a vendor event. Drop it too.
-+		 */
-+		if (hdr->evt == HCI_EV_VENDOR || hdr->evt == HCI_EV_CMD_COMPLETE)
- 			complete(&qca->drop_ev_comp);
- 
- 		kfree_skb(skb);
-@@ -1527,6 +1530,10 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
- 
- 		switch (soc_type) {
- 		case QCA_WCN3990:
-+		case QCA_WCN6750:
-+		case QCA_WCN6855:
-+		case QCA_WCN7850:
-+		case QCA_QCC2072:
- 			reinit_completion(&qca->drop_ev_comp);
- 			set_bit(QCA_DROP_VENDOR_EVENT, &qca->flags);
- 			break;
-@@ -1563,6 +1570,10 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
- 
- 		switch (soc_type) {
- 		case QCA_WCN3990:
-+		case QCA_WCN6750:
-+		case QCA_WCN6855:
-+		case QCA_WCN7850:
-+		case QCA_QCC2072:
- 			/* Wait for the controller to send the vendor event
- 			 * for the baudrate change command.
- 			 */
+v1->v2: Fix commit title issue
+v2->v3: Address review feedback:
+  - Patch 2 (OBEX protocol decoder): fix a possible uint32_t overflow in
+    the SDP element-length parsing, fix obex_de_uuid16() extracting the
+    short value from the wrong half of a 32-bit UUID, and stop treating
+    L2CAP PSM 0x1001 as always running OBEX.
+  - Patch 3 (PBAP/MAP/BIP Application Parameters): clear the learned
+    profile classification on session/channel/handle teardown and on a
+    new CONNECT, so a later session can't inherit a stale profile.
+  - Patch 4 (L2CAP SDU reassembly, retitled): track the expected TxSeq
+    per direction to discard retransmitted/duplicate fragments and stop
+    reassembling past a lost fragment, and fix l2cap_sdu_reassemble()
+    reporting success on an End fragment with no buffered Start, which
+    could free a borrowed packet buffer.
+  - New patch 5: trim the trailing RFCOMM FCS byte from the payload
+    handed to upper layer dissectors, and skip credit-only UIH frames.
+  - New patch 6: reassemble OBEX PDUs split across several RFCOMM UIH
+    frames, since the RFCOMM MTU is typically smaller than the maximum
+    OBEX PDU length.
+v3->v4: Address review feedback:
+  - Patch 1 (L2CAP FCS): apply an FCS value requested by a Config
+    Request on a successful, option-free Config Response too.
+  - Patch 2 (OBEX protocol decoder): fix the disconnect handler's
+    swapped SCID/DCID session resolution, stop obex_remove_channel()
+    from dropping the SDP-learned channel mapping so a reconnect on
+    the same ACL link doesn't need SDP repeated, validate 128-bit
+    UUIDs against the Bluetooth Base UUID before treating them as
+    16-bit assigned numbers, recognize OBEX running directly over a
+    dedicated L2CAP PSM (e.g. BIP's AVRCP Cover Art), only trust a
+    GOEP L2CAP PSM attribute once the record is confirmed to speak
+    OBEX, and decode UTF-16 surrogate pairs correctly.
+  - Patch 3 (PBAP/MAP/BIP Application Parameters): document why
+    obex_remove_channel() keeps the channel mapping, and use a
+    channel-zero check consistently to detect free profile slots.
+  - Patch 6 (OBEX PDU reassembly over RFCOMM): free a handle's
+    reassembly buffers when the ACL link itself is disconnected
+    without a per-channel RFCOMM DISC/DM, and widen the reassembly
+    length/position tracking to avoid truncating a malformed
+    declared length's remaining byte count.
+v4->v5: Address review feedback:
+  - Patch 1 (L2CAP FCS): discard a pending requested FCS value when
+    its Config Request is rejected with Unknown Options, so a later
+    unrelated successful Config Response doesn't apply it.
+  - Patch 2 (OBEX protocol decoder): use the processed frame's
+    data/size, not the original pre-FCS-strip/pre-reassembly packet
+    parameters, in the default-PSM hexdump fallback.
+  - Patch 4 (L2CAP SDU reassembly): track the TxSeq of the Start
+    fragment that began the in-progress SDU and compare a new Start
+    fragment against it, so a retransmitted duplicate of that Start
+    fragment doesn't needlessly discard the already-buffered
+    Continuation fragments.
+  - Patch 5 (RFCOMM UIH length/credit handling): bound the payload
+    handed to uih_frame()/mcc_frame() by the UIH frame's own declared
+    hdr.length, so an L2CAP PDU carrying more than one multiplexed
+    RFCOMM frame doesn't leak the next frame's bytes into this
+    frame's payload.
+  - Patch 6 (OBEX PDU reassembly over RFCOMM): hexdump an
+    incomplete, still-buffered PDU's own payload instead of showing
+    nothing, key the reassembly buffer and OBEX session state on the
+    full DLCI instead of just the server channel number, clear every
+    data channel's OBEX state on a DLCI 0 (multiplexer) or RFCOMM
+    L2CAP transport teardown, and bounds-check a chan_list[] index
+    derived from an unresolved CID before dereferencing it.
+v5->v6: Address review feedback:
+  - Patch 1 (L2CAP FCS): only apply a Config Response's FCS option on
+    a definitively successful result instead of on any response, and
+    extend discarding a pending requested FCS value to any final
+    failure result (not just Unknown Options), leaving it alone while
+    the result is Pending or the response is a non-final fragment.
+  - Patch 2 (OBEX protocol decoder): special-case the SDP Nil type to
+    a zero data length in obex_de_next(), instead of the 1 byte it
+    shares with 8-bit Int/UInt, so scanning a Nil-valued attribute
+    doesn't desync.
+  - Patch 4 (L2CAP SDU reassembly): replace the "only check the
+    immediately preceding TxSeq" duplicate check with a
+    wraparound-aware range check covering every already-received
+    fragment, so a retransmission of an earlier (not just the most
+    recent) fragment doesn't wrongly discard the buffered SDU.
+  - Patch 6 (OBEX PDU reassembly over RFCOMM): track which device
+    sent the DLCI 0 SABM establishing each ACL's RFCOMM multiplexer
+    session, and have obex_channel()/obex_add_channel() skip a
+    channel-number match whose stored role disagrees with the live
+    session's, so a server channel number reused independently by
+    each peer isn't confused between them; add l2cap_remove_handle()
+    to release a handle's chan_list[] entries (and SAR reassembly
+    buffers) on HCI Disconnection Complete without a per-channel
+    L2CAP Disconnection Response.
+v6->v7: Address review feedback:
+  - Patch 1 (L2CAP FCS): compare the Config Response result against
+    le16_to_cpu(pdu->result) instead of the raw wire value, so a
+    big-endian host no longer misreads e.g. a Pending response as a
+    final failure, and stage a Config Response's own FCS option
+    instead of applying it as soon as a fragment's result reads
+    Success, committing it only once the final fragment's result is
+    known.
+  - Patch 4 (L2CAP SDU reassembly): track the uncapped fragment count
+    received since the Start segment and measure the duplicate/gap
+    check as a window of that size ending at the last received
+    sequence number, instead of a span reduced mod seq_mod, so the
+    check no longer wraps to an ambiguous zero once a full window's
+    worth of fragments has been received.
+  - Patch 6 (OBEX PDU reassembly over RFCOMM): pass the DLCI into
+    rfcomm_local_is_server() and derive the server role from both the
+    mux initiator/responder tracking and the DLCI's direction bit,
+    instead of always treating the mux responder as server.
+
+Frédéric Danis (6):
+  monitor: Strip trailing L2CAP FCS before upper layer dissectors
+  monitor: Add OBEX protocol decoder
+  monitor: Decode PBAP/MAP/BIP Application Parameters tags
+  monitor: Reassemble L2CAP ERTM/Streaming SDUs
+  monitor: Fix RFCOMM UIH frame length and credit-only handling
+  monitor: Reassemble OBEX PDUs split across RFCOMM UIH frames
+
+ Makefile.tools   |    1 +
+ monitor/l2cap.c  |  631 +++++++++++++++++-
+ monitor/l2cap.h  |    4 +
+ monitor/obex.c   | 1602 ++++++++++++++++++++++++++++++++++++++++++++++
+ monitor/obex.h   |  121 ++++
+ monitor/packet.c |    7 +-
+ monitor/rfcomm.c |  345 +++++++++-
+ monitor/sdp.c    |   12 +-
+ 8 files changed, 2688 insertions(+), 35 deletions(-)
+ create mode 100644 monitor/obex.c
+ create mode 100644 monitor/obex.h
+
 -- 
-2.34.1
+2.43.0
 
