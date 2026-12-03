@@ -1,111 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299813;
-	b=NjkN+yisO4cgg17j8PEh7Zuz4ZfKqWY7u/JVmLpvnMdLL32qavFGL85gxCfxU6rExsDJ
-	 xCAuFtlZuYZg1KJJoIKw+gcxJ11V5Ozu9Cqs/irVnHhKM5fRjsb+N8Ud8liCSB/Q7FKIR
-	 9cuLkDJYbiE15D0mltYynrW6jc1R+V3L2vD3DKLfxnomLCcR4Q/9VZs3XbaXLQxTxCx9X
-	 alpTeonYjq4gu/TO83XLXMCZ44VmTLjV4Ztd4QKpAgbdZqDXGnpiPZP3sKq50bctskIOO
-	 ePWs4g90xv/tUQ6BBQYj66n99t6Zi6b70f6TmAxebi3/47SJfld/duwq91eGPvdJeow==
+	t=1796302319;
+	b=xzFlNWkY3SqoOY2EZZ9dSdRLSGYdyUa9L1BueHKGA/P2DOYv0fpw3RM6BfI4l5gcOKSb
+	 XGQ74dbDIAdqiVZHinH6Yt3MBPN28LkL6gPmjAN6BmX5IymV1q6cESZg6EXPa+qL9OlCd
+	 4Dwi83eT46Wvz52y4EETF8E+hR/C+7GQkbddLljwJhh0YNh0NovjrnvXS7uQVn14voy/e
+	 jIXTelURQ4a7glRzNuGbCy/1qrL/+x3Of4PR+7+2u36PNk+JrCNW8fLLKKOHZPr7+txA0
+	 iOxOjEmZfQKTCtij9Mq87zkKaN8xq2ikr2TbhKffyv5RANIgFAciMRu/vKqN7mUE/Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299813;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=j0jVE1if2I+hKeGi0/CeMLQ2rDw/O0yPVwTorgxrrZM=;
-	b=GBbh4uD7HoPZeWBuJZ5hk2VXOn5MVWsOGAa++/YvtsfR1NAPzmjIUrp4qvTt9Pf1w+XO
-	 cy9VTVRXg8zRjW0/nI9sEnE+ByoR0pmuA++2hW6UT+iXrWHJJmPDAU0DPnaw7hSP5ptAD
-	 zGccarfcuL+MyM092HLQhiseva1KX4W1OmaetbzagLxlzxRDhYDjxeoS26HXmze0kotZe
-	 bwUpuhUFaN5e0WoOFQYGV6UJZm6Ibkt8tp1zdoiehO4cY17tW7hx8o6POdPMfuspIX37K
-	 IfA4D5tzSKjaAelkWJJitZpREQM5Z4jX/Gp7UxrFNlTuVcnJMeflA3WMEoWAJcwoWgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796302319;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=HqObu8qj7Dth/e7HAeISQ4RtWNL33FUh+TP1RnQ6atQ=;
+	b=dStnUjwrWNayPcnDRlyaC/WYe6QkU1gsnZFeriA+/rR9+k7cYAivDwOW+Ot4NuODX86y
+	 HU59L9n52JPOPHcjLrM7nGr1xt5qbgTvxbEnPvSKiAxLYDeMYmZ9ju0LNWxzsgf5b5PN0
+	 yjK75IucASD6uHsg0NmNEX3GjAYGgvnUDYoyJSQVD85zK0NNb0gcsFvVcpef/KTbHvAGf
+	 hoYWvAvrFUZFinMZkTJUqPMzTvlaralK6mEc9nIAvxnRhybkf2jEpUdXJ3Vpgy70zp7xJ
+	 +7FD4cz5pfVC0Sa+fr/mDQ6ULeVH0Q6i7I9eKjX6bYnzFGuzi++RuDRD0FOiM/h106Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eEZn0S3m;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eRvQrtk7;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="kI7yRk/Z";
+	arc=none smtp.remote-ip=209.85.160.44
+Received: from mail-oa1-f44.google.com (mail-oa1-f44.google.com [209.85.160.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86EAE606D17A
-	for <linux-bluetooth@vger.kernel.org>; Thu,  3 Dec 2026 12:10:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86EAE606D17A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09B05606A32D
+	for <linux-bluetooth@vger.kernel.org>; Thu,  3 Dec 2026 12:51:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09B05606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eEZn0S3m;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eRvQrtk7
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AHC4B1091142
-	for <linux-bluetooth@vger.kernel.org>; Thu, 3 Dec 2026 12:10:11 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	j0jVE1if2I+hKeGi0/CeMLQ2rDw/O0yPVwTorgxrrZM=; b=eEZn0S3mbO/Q2O6H
-	WL7nT0HftEKE7j5P7SEv/LBU2yyi6bqW+64Cl2no+CRjMGvAyHmyS2V0YA0N2NWq
-	lRUosJrC5gOVnSptEVpekZgVzRbufKkwmB//KgCuHcepIMWDKfdThL8a1Th2BiZt
-	gPS1/NG78mr0iqOfuPNXvcsrJydhT6U5Z6DPJ5xP3MbBblMoQ0bBks7A7DTnxF46
-	/fD9CnpRTfsm2E/dOt2sQ9VP24rYf5Z1JNpSAbf9rLbwFYS/xj8zc8n8EhDs1vXV
-	qdX02VcfjUBZNt9bIvQxu+fLtw0uMnlYxGWzhM8TDtcOWonL3K5kYLMWuUbfXYAf
-	lXUPaw==
-Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jayjdte34-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-bluetooth@vger.kernel.org>; Thu, 03 Dec 2026 12:10:11 +0000 (GMT)
-Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-4ad62d600beso2129870fac.2
-        for <linux-bluetooth@vger.kernel.org>; Thu, 03 Dec 2026 04:10:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kI7yRk/Z
+Received: by mail-oa1-f44.google.com with SMTP id 586e51a60fabf-48ed188ee81so7458368fac.1
+        for <linux-bluetooth@vger.kernel.org>; Thu, 03 Dec 2026 04:51:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796299811; x=1796904611; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=j0jVE1if2I+hKeGi0/CeMLQ2rDw/O0yPVwTorgxrrZM=;
-        b=eRvQrtk7jIkoH90olokcGFlxfAtyShGoLVRYLSYr7Y7uTvplCaIPyFcBz8TAgTMNgy
-         mXqNx/YDZwQJILjfruudWe4SmUX03AdGtioMim9qzTvJyDHtSY82nJCBqueLxVikY4/g
-         4ZM/FKTEoYQ7H1NPJ0DHBT0v3erBhK+LS0HOmDD2fGVW9Nm5xgJ4iNibMkjnkKzyO3xK
-         oAhkMXRdJE13hxlByVAGfnsAwLR6UW4jYX9wY2b4aj40xkxoLTbMCZJyUzzGmWwrL94t
-         W6w+U5MgjrUtLMPT1Pq5ZYzbisPUW1R4nvjX6r6Nn1aNnyygA2mrHD5MqiOhBS6BmH7s
-         hADg==
+        d=gmail.com; s=20260707; t=1796302318; x=1796907118; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=HqObu8qj7Dth/e7HAeISQ4RtWNL33FUh+TP1RnQ6atQ=;
+        b=kI7yRk/ZBwwcu1WV3+5af1d01dhc4oADT5nd74nCcaGf5Wo92U62gR5PaYp7oBeqBf
+         TB13kVg5WOpsQZR3SUZLKxeXC/zZdcnFrjGVaNDgsITPUvIpNpZS312y7LuHjecwmexd
+         FnTjK8HLczPeQ9meMoB00qlnYobIw1veyatNGcPsskbx9pMQNOtE0L0irLTihRGG9tVy
+         QAqk93SV3kcAEDC1GNUi/WsWT1GeLXPUNTAUzwdtn7QB5IXceWPvSJTbuAeindMMnfnL
+         zW1VZfg6rCtAOMdsWnjI245fe9t3hIZOYcSjkUVbC6okcacldk/iz2XPUHQtl0BVIi/c
+         ATOQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796299811; x=1796904611;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=j0jVE1if2I+hKeGi0/CeMLQ2rDw/O0yPVwTorgxrrZM=;
-        b=1d4Y+GGDz/8ZtVwPIGuzdbTQi04sq+jIiTzY7AaAZMTjeLkfpJwT1wmxZCc6z3MKKY
-         BjwjnNWaIvknZLLXR1xrJBDKXdM/t0CjG/rEoSdiqNW+r1T/zxg4iQd081AQM4kTu1n5
-         0zCRQ+T/zFUGWRxQyy9MGeTrMNDVpS06GmCwthkreVekb7IQt4oJVagK8U+Wa5wJdqDt
-         iGbOipCHw+ZDZRiRbz++xeGHMeM56l471Rh93+T4nMkI7o4vGBNk89jWxJTOpazMAHyr
-         rMr+1K2eTG6Xoy/siMPYEUISm5WJUDV9mYSLK5ShjqyoMXbt/C9iIfz9NOz2U1tXwOsj
-         wSsQ==
-X-Gm-Message-State: APuU4Z8vG1McIG+2CADxmZgZKp9udgRRlPzj+t2gm0Jb+Orh7fNlXdsH
-	OaDfJfDKVXrFX3/w8E9AMDRRDUeNn7r3L9UvMxYUlDWeRheBiy53RGgxjHyV+z5Cw8jUh+sjm+I
-	ILwZqY48gbh9GEM4jddhOvGulR/crhjSRHXtFCxw5SCA6geqca05vB0JuBDyFack5MIXXiAo=
-X-Gm-Gg: AZFdTZfsb5m76+1zt1S2xl3R6cUMRNoBBWCElWfueSjnddcsz0FrP6gE4KlpUTxeeKM
-	ixFqI6UuB2pDILP/jqHF88HEpTg1FG1rxAsdpcUI1rsC4k8vY4e8I1fc4deevpecvWBLFrgVU0Z
-	XJXPWKDRtm9XXkVkHE9cJh4f5/UoisdAHUCnocu8Ef6l394yZ29UvuIiq/3SSqcTQNNBd2dDIJa
-	TxUlPZ0WHc57mOXG97vkpHndtT6QzKfyZChCOyBKdUUyiVkWmXLQyiHNUcGpedW0wpNIukgmK11
-	/suUUONlLTnyGg4r4+cPLGZ/gyBxEmbNIHfhdgsSjdRiQIenlnHRpkzrVcdPSvPY05talCW9WNv
-	MdqPrCaEZ6CQGKGsi6lcFMOkLkcdOl+MZG9Zb5+dt2qQzAvIaIi9uSY+qHFDszwZLDSylWs6D+a
-	femhpbyCrvHqp6XKb7MJs=
-X-Received: by 2002:a05:687c:4298:10b0:46f:5b3c:90f1 with SMTP id 586e51a60fabf-4e14de5bd06mr1186133fac.3.1796299810680;
-        Thu, 03 Dec 2026 04:10:10 -0800 (PST)
-X-Received: by 2002:a05:687c:4298:10b0:46f:5b3c:90f1 with SMTP id 586e51a60fabf-4e14de5bd06mr1186106fac.3.1796299810232;
-        Thu, 03 Dec 2026 04:10:10 -0800 (PST)
-Received: from hu-zijuhu-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc61659cb8sm40280535fac.17.2026.12.03.04.10.08
+        d=1e100.net; s=20260707; t=1796302318; x=1796907118;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=HqObu8qj7Dth/e7HAeISQ4RtWNL33FUh+TP1RnQ6atQ=;
+        b=V8jo57KXq0fpMXrbM5kjfFdFRvl126rrrsYER7W9a4uq4XDr/IyWx9TXUIaNu5Vzi2
+         n2usKAFN/AmR6pZlA59ACJwZTgGTKTIUXljwJXGkdcofkKSfbxvw9BaOKFnGUuvxT37R
+         aoImebCLu3h6Zw2IFBqjLgbWANCg5dSxsbO6bngTsO86vgn/Ue66Q3ULv3ppiBuVNwSi
+         5OAUjIWxKhzUzEIL8DE11JXh6h3H8Tlq35IolxyNf6XN94dKDaevjw1NsH+jDOI/svgL
+         XUATmHIotx/NQgj6au4dRaFeF7Gynjdk/TqrH3XXOyZR132C58TVvolP9ZYSjOnzASHW
+         SnRQ==
+X-Gm-Message-State: APuU4Z+RJjWQJAj8eW4bBUXRlgtIIeJdPtnhnrCw3lmtuV4gC9feuWiE
+	j0NQ66KfzTodLh0JJg8spaZY2LMu5x6tX1I5eNmaOJnNtBRWMvl7BDW9ifrwFA==
+X-Gm-Gg: AZFdTZd1nyeIkpuKcMeLt7BZxsMbZYP0hVt2YU5H4f4o/SEvATy9q95phYCxro6Z2CE
+	cLxzrkPz2QhBCAL5usX8AjayiEAR/S9YWx54wAD3PZp3ka1AltJn4lhpr1tS/dEAr/SnCMmOykr
+	HR0zwzh6dp5HdjI4xfF78x0IIzCIKq0tjwEbZR2OPO7drOWxZoKiWpZETb9LI+BY1Iyp0VSoHfT
+	VSDJb+Oys9t/ZSrmQhGR1yAy9QFklQXDYD3Zu1CXUFR1O5kW47M5JSrFAQyQ7mmS44IqDBzCrc9
+	w4Oz5FRyRNROYcPmwNncArEBcIj9Y8UWZBrzBeRxoIHa49UM0Mhu/hp5zKnCQkgLP7mUcMVpDVC
+	5E80MBaoDREYZL0myJU+y3hATn0H3awtUNTspSJilc9CfbqR/43JbQH0dq0whczT80MzKSW+RBr
+	TNQ1xzDyZ925JDhgVvGtiREH2Xqya/UN0UIFKaJ+mtT8TeCwa8LDS+IjRwjKMlkuh3mtyhuXMBP
+	f8sEdQugNtcvnjHvRf5Z0hy6uEmxt45R6Giyp3zboNBiirtB4RQ61UJsTSy61Ip
+X-Received: by 2002:a05:6808:1387:b0:4f4:b62c:a3d8 with SMTP id 5614622812f47-57a0a937f43mr49498519b6e.33.1796302318040;
+        Thu, 03 Dec 2026 04:51:58 -0800 (PST)
+Received: from [172.17.0.2] ([52.176.125.122])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a350548ffsm30838537b6e.11.2026.12.03.04.51.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 04:10:09 -0800 (PST)
-From: Zijun Hu <zijun.hu@oss.qualcomm.com>
-Date: Thu, 03 Dec 2026 04:09:45 -0800
-Subject: [PATCH bluez v3 6/6] tools/test-runner: Fix spurious 9p root mount
- error
+        Thu, 03 Dec 2026 04:51:57 -0800 (PST)
+Message-ID: <6b1165ed.fa8e1b74.325e02.a854@mx.google.com>
+Date: Thu, 03 Dec 2026 04:51:57 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============4728262550627857576=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -115,109 +88,55 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, nauta@google.com
+Subject: RE: [BlueZ] midi: Fix stall when timestampHigh is zero
+In-Reply-To: <20261202180142.3189154-1-nauta@google.com>
+References: <20261202180142.3189154-1-nauta@google.com>
+Reply-To: linux-bluetooth@vger.kernel.org
+
+--===============4728262550627857576==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-tr_arm64-v3-6-8677b013899a@oss.qualcomm.com>
-References: <20261203-tr_arm64-v3-0-8677b013899a@oss.qualcomm.com>
-In-Reply-To: <20261203-tr_arm64-v3-0-8677b013899a@oss.qualcomm.com>
-To: Linux Bluetooth <linux-bluetooth@vger.kernel.org>
-Cc: Marcel Holtmann <marcel@holtmann.org>,
-        Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-        Pauli Virtanen <pav@iki.fi>, Bastien Nocera <hadess@hadess.net>,
-        Zijun Hu <zijun_hu@icloud.com>
-X-Mailer: b4 0.15.2
-X-Proofpoint-ORIG-GUID: _B41QnlMJ4Cb9PYcWOgmQDOacMstFZFc
-X-Proofpoint-GUID: _B41QnlMJ4Cb9PYcWOgmQDOacMstFZFc
-X-Authority-Analysis: v=2.4 cv=QpLLTlyd c=1 sm=1 tr=0 ts=6b115c23 cx=c_pps
- a=Z3eh007fzM5o9awBa1HkYQ==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=UY4DqTd7ld3HWO6ePAIA:9 a=QEXdDO2ut3YA:10 a=eBU8X_Hb5SQ8N-bgNfv4:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0OCBTYWx0ZWRfX8S8vNdZHAKpv
- CMdVy2wUlwLHn5o+LZt0vqDIWfbW75vu9TUcdVxYGKs4vbziHOcVdZGSmOFaXqjAItEW60RMb0G
- UFuYPpyPPxYS5rVbi5g4esJU2VGTKh8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0OCBTYWx0ZWRfX9pkvuZLaw1XP
- SvbcsoBuCPL3ZYwmcC+dkJiJqfl2djcFodh/AQjpS163hFgIUPqldpww3g0FYO/HZGVvLh0y48O
- 9foUWSGCpfNz0QMOdCQ7J0tnogm7PUfzuy0N1jTkdiWzOCpETpBdMduC8kCWv6cwV2z6trBkogt
- oCDjFp8TGYRrT4qLNFMXcEp6pBpn7OLm+AdJB7b9ng7Bhg/myvqDqLq0f7nfw/qBBMyVUkgIaMq
- wGpqBuHf0iRHkzFZm0vRRe5JRmu2wNhcCb5jqOvd2qZ9VfA5864SAnLv6w8nHssuRg3Y9JVCH0Y
- J5gKiWwnq/CPbVcsRpijc4XBPfspRrfEj12CEcpoMY2+s8yzf5IX+s1PHCphMkl3fbRTqx57mO1
- v2Jkir5DtxMDB7II6u9Pn5nsPYoRQgXdeL3WqDCt5nuD1jEFQXHYViah+v9l/cuu5JjxtoNLDM1
- BIylDwQuC0yeEpPeF+A==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 spamscore=0 bulkscore=0 adultscore=0
- phishscore=0 impostorscore=0 priorityscore=1501 lowpriorityscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030048
 
-Booting with the 9p root logs a spurious error:
+This is automated email and please do not reply to this email!
 
-  9p: Bad value for 'source'
-  VFS: Mounted root (9p filesystem) readonly on device 0:25.
+Dear submitter,
 
-Without root=, the kernel first mounts the 9p root with an empty source,
-which is rejected, then retries with "/dev/root", which happens to match
-the mount_tag.
+Thank you for submitting the patches to the linux bluetooth mailing list.
+This is a CI test results with your patch series:
+PW Link:https://patchwork.kernel.org/series/1229807/
 
-Fix by passing root=/dev/root, as already done for virtio-fs and UML.
+---Test result---
 
-Assisted-by: Claude:claude-opus-5-5
+Test Summary:
+CheckPatch                    PASS      0.40 seconds
+GitLint                       PASS      0.28 seconds
+BuildEll                      PASS      19.98 seconds
+BluezMake                     PASS      308.57 seconds
+MakeCheck                     PASS      0.99 seconds
+MakeDistcheck                 PASS      146.36 seconds
+CheckValgrind                 PASS      154.13 seconds
+CheckSmatch                   PASS      313.42 seconds
+bluezmakeextell               PASS      99.72 seconds
+TestFunctional                FAIL      1260.53 seconds
+IncrementalBuild              PASS      310.66 seconds
+ScanBuild                     PASS      1185.49 seconds
+
+Details
+##############################
+Test: TestFunctional - FAIL
+Desc: Run test-functional
+Output:
+FAIL functional.test_bap::test_bass_past_earbuds_transport_acquire[hosts11-vm3]: AssertionError: Failed to acquire: org.bluez.Error.Failed
+
+
+https://github.com/bluez/bluez/pull/2969
+
 ---
- doc/test-runner.rst | 2 +-
- tools/test-runner.c | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+Regards,
+Linux Bluetooth
 
-diff --git a/doc/test-runner.rst b/doc/test-runner.rst
-index 35dee021d8a0..7ffcff72a2a5 100644
---- a/doc/test-runner.rst
-+++ b/doc/test-runner.rst
-@@ -79,17 +79,17 @@ available, a ``virtiofsd`` process is started alongside QEMU and exports
-     -numa    node,memdev=mem0
-     -append  "... rootfstype=virtiofs root=/dev/root ..."
- 
- Since vhost-user requires the guest memory to be shareable, the machine
- memory is backed by a memfd object.  Otherwise, the fallback is 9p::
- 
-     -fsdev local,id=fsdev-root,path=/,readonly=on,security_model=none
-     -device virtio-9p-pci,fsdev=fsdev-root,mount_tag=/dev/root
--    -append "... rootfstype=9p rootflags=trans=virtio,version=9p2000.u ..."
-+    -append "... rootfstype=9p root=/dev/root rootflags=trans=virtio,version=9p2000.u ..."
- 
- 9p passthrough is noticeably more CPU intensive, so virtio-fs is used by
- default whenever possible.
- 
- Either way the kernel command line also carries the launcher settings::
- 
-     -append "... init=<test-runner> TESTHOME=<cwd> TESTARGS='<command>' ..."
- 
-diff --git a/tools/test-runner.c b/tools/test-runner.c
-index 2b84e36300d4..1af9fa700d81 100644
---- a/tools/test-runner.c
-+++ b/tools/test-runner.c
-@@ -943,17 +943,17 @@ static int start_qemu(void)
- 					"testargs\n");
- 			return EXIT_FAILURE;
- 		}
- 
- 		pos += n;
- 	}
- 
- 	if (!virtiofsd)
--		fscmdline = "rootfstype=9p "
-+		fscmdline = "rootfstype=9p root=/dev/root "
- 				"rootflags=trans=virtio,version=9p2000.u";
- 	else
- 		fscmdline = "rootfstype=virtiofs root=/dev/root";
- 
- #if defined(__aarch64__)
- 	earlycon = "earlycon";
- 	noacpi = "";
- #else
 
--- 
-2.34.1
-
+--===============4728262550627857576==--
