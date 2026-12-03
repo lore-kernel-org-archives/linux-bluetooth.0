@@ -1,79 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290883;
-	b=ywpUxnJJmb8GjJD+8ZjiAVC9CufkeNTtvUdyK0hq0eX9t+LhRpoKymMSLfFD6kqZYjfw
-	 FEzmkU/s83OOcvCrPJYuvMOzo0jtWDXs8NP1nTjW/LZ7JewMNGoh7RLhEj9E0fMVAR8Hn
-	 l2PhbE9Oljs0RLfdkScOZbxlTIbQKr/tKvN0aUWW6j60c5cAr9uizsZKQd/U1/M3sNywK
-	 GIcj0etJcRL81pMifPNhin8hTLX7sS3yCRskHVEzNoIBqA2bLXz3wFqLnX8PjANZhbFdm
-	 y2KbGj4NYaiPoMFQnMD7CUcvDXb9dzTYqumk1ABNRQZBsPxdNiakiL0hzqxQjkoL0uw==
+	t=1796295596;
+	b=LV7Pc0QPVTa2z5FoR5WWT32Yfudos5DuuuX7RltZRbNDUOj2dkFMFmbI1G7TGQ7IqiFE
+	 Zn41Zp4YnOD4XK9v9+kaf6J04ZTJINat/Ept5xIqjGeoJ6NCBRALIAjB0oUzT6UcXWeJi
+	 1ElekORpxK1BMwHOdHrrYtcMKn+mzzjcoWWH3EnQhZ7zx16uP/bXMYZYB5C+1bdu1RSK5
+	 IjofxWeJnuE+LjEYbZJPtE+SDyY7dsp9ztecpHv6LY83qmSjhkzzb55uPmUueYnr8dRZg
+	 wM7mxNAaBTj1fEqnL4dB0UI3zC5tIQOemiJEmY4J4Ok59TQjcCF7q58H/+Xnq5LcM7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290883;
-	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
-	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
-	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
-	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
-	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
-	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-Bugzilla-URL:Auto-Submitted:MIME-Version;
-	bh=Y3BS0WdFsFvnspjWDVfZdHoGIkJd2xSIP7zNdNnQ4h8=;
-	b=4gzMlDpvvPd8aY7eodwpx//2ECbjFFVJp1WZUrcpoaoJK/urtavKe8DsKxy9ghHSUos7
-	 YWOtxWe37WPrYENDi+VPVybsUSV7v0dYPLZgpRzlNMdS02OSuyERzAC1KV5VsCesxbiMe
-	 hItx3l0VLWwFyHrZS/UWhCmR/yxhhHQRNVSFKwDZUY8+fTSXL4O/oWR9Hpnlz4I053PG+
-	 H8IzveC+oD5DMJrcGL6t7gnOPKE190jY0Tqdc/7tGD+gFGRM16H/Bz42JtByLKUnSMuki
-	 2OVchDIOYioJL0RYw7d3UvD/ieyo7090aV/8fWJnAIIvxuaZkOEEQYVYKKrg1/Pyfgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295596;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=R5I8ZkRLOlgFWs2eN1qF4b7E6/x4lAPJgl0DkB9LBgo=;
+	b=glL1VUP0mP0VG2B8/8bzNDFdi3K9GGdX3JQt6c9uXxJ/MGhePGgzZGdfsdMXWdVWN75J
+	 QYaqdUaBL3OEL6igc0I9hehGaZ+o9jWRdCO1YaUwbgaT0B9SE5hsRTiG5KuGEh3sQ7/yN
+	 BicVnsLsctMbDkGB7ouC57mbG2gXYjxBUcxO3sf3IAYMK8nt/XekBsF3M3+nMl6ozrA3y
+	 0mnNn2FDsu8CnWxyRe/xHzDhlHAgaOO56jSFHFAXj3SDy/wFVKCy4mGmaldVBxGa2KcmJ
+	 VkvKHU6U7GFc1mYlk4sNe+J6H8QJYfw8WTSlmOwOKImfbIW8WnqyaqG8pHoBCHXjiWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HKYcQGJh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OCZuRtuT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 685F4606A322
-	for <linux-bluetooth@vger.kernel.org>; Thu,  3 Dec 2026 09:41:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00154606A322;
+	Thu,  3 Dec 2026 10:59:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HKYcQGJh
-Received: by smtp.kernel.org (Postfix) with ESMTPS id 3F85D1F00896
-	for <linux-bluetooth@vger.kernel.org>; Thu,  3 Dec 2026 09:41:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OCZuRtuT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BA621F000C1;
+	Thu,  3 Dec 2026 10:59:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796290883;
-	bh=Y3BS0WdFsFvnspjWDVfZdHoGIkJd2xSIP7zNdNnQ4h8=;
-	h=From:To:Subject:Date:In-Reply-To:References;
-	b=HKYcQGJhVW5cmifaphHvJFn5fBXrd4iCP9nU87z7U6r+gy30pEXxh8SaGoRYGTlCJ
-	 WABkjQVfJ4KmgjxTaHT6+h4nqwgYapyopVoQbW8GQbALYHQWRFh0nPNDx+0pBxyxCG
-	 QkcE+zFSBB+aWCwCsi+IBFleWK1hIVXiL08McCKOFrjQEUtZf9vlR6d5PzpL8H1Jao
-	 RABBvzkKfsz6OcoVXupVviFfBzWfwDWZrTXzjXydn1o6jf2v67cAq/0CK34mT/A+8b
-	 P1eisRPOxNcqal4PDTvxvgTur5FVtJM4HGoOVIoLywJprWOtTSMucHqUEECvy2rlA0
-	 0DZ2ARxPBh9ig==
-Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
-	id 3B226240040E; Thu,  3 Dec 2026 09:41:23 +0000 (UTC)
-From: bugzilla-daemon@kernel.org
-To: linux-bluetooth@vger.kernel.org
-Subject: [Bug 221722] Blanket HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN for
- all MediaTek chips breaks HFP mSBC microphone on MT7925 (0489:e111)
-Date: Thu, 03 Dec 2026 09:41:23 +0000
-X-Bugzilla-Reason: AssignedTo
-X-Bugzilla-Type: changed
-X-Bugzilla-Watch-Reason: None
-X-Bugzilla-Product: Drivers
-X-Bugzilla-Component: Bluetooth
-X-Bugzilla-Version: 2.5
-X-Bugzilla-Keywords: 
-X-Bugzilla-Severity: normal
-X-Bugzilla-Who: jochen.schuettler@neuland-bfi.de
-X-Bugzilla-Status: NEW
-X-Bugzilla-Resolution: 
-X-Bugzilla-Priority: P3
-X-Bugzilla-Assigned-To: linux-bluetooth@vger.kernel.org
-X-Bugzilla-Flags: 
-X-Bugzilla-Changed-Fields: cc
-Message-ID: <bug-221722-62941-Z7DhE4ybCP@https.bugzilla.kernel.org/>
-In-Reply-To: <bug-221722-62941@https.bugzilla.kernel.org/>
-References: <bug-221722-62941@https.bugzilla.kernel.org/>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Bugzilla-URL: https://bugzilla.kernel.org/
-Auto-Submitted: auto-generated
+	s=k20260515; t=1796295595;
+	bh=R5I8ZkRLOlgFWs2eN1qF4b7E6/x4lAPJgl0DkB9LBgo=;
+	h=From:To:Cc:Subject:Date;
+	b=OCZuRtuT6pc+KvRImbOEyBXzExkWfytZEqbilrb3YEwuz1o+4rsjnb9baeVjReCHl
+	 XlWi7PnkhVt2XuXOgugDfVDQlzZ+6zSNcHwT9/p7gIJmakWFzMBozieA4QQCL+IOPL
+	 c2MSo0PCzpVpO9c6ebBAV3AsjUme+JiVwYAb8F2jRYh17SLJ8CIEM7xO9qRwn5cGBv
+	 kHF+0xeB/VjF0CcicpdEUoML06ngH1Y4LUmZYlYCDawm2XLfhxthljX26PLrpVqTNn
+	 AEeyhquYsuxt+AKuIoSHa4kTPLGpwJCe4s/aNPLqYWY7sb72IKgdo/fXUiCBtadHSO
+	 LKibyUMJ96eRw==
+From: Sasha Levin <sashal@kernel.org>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Marcel Holtmann <marcel@holtmann.org>
+Cc: Ajay KV <ajay.k.v@intel.com>,
+	Kiran K <kiran.k@intel.com>,
+	Rosen Penev <rosenp@gmail.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	linux-bluetooth@vger.kernel.org,
+	llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] Bluetooth: btintel_pcie: Fix context analysis errors on req_lock
+Date: Thu,  3 Dec 2026 05:59:52 -0500
+Message-ID: <20261203105952.3324247-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -83,56 +65,187 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-https://bugzilla.kernel.org/show_bug.cgi?id=3D221722
+With clang 23 and CONFIG_WARN_CONTEXT_ANALYSIS, which drivers/bluetooth
+is opted into, btintel_pcie_yoyo_send_hcmds() triggers two warnings, and
+with CONFIG_WERROR the build fails:
 
-Jochen (jochen.schuettler@neuland-bfi.de) changed:
+  btintel_pcie.c:981:2: error: mutex 'data->hdev->req_lock' is not
+    held on every path through here [-Werror,-Wthread-safety-analysis]
+  btintel_pcie.c:1049:3: error: releasing mutex 'data->hdev->req_lock'
+    that was not held [-Werror,-Wthread-safety-analysis]
 
-           What    |Removed                     |Added
-----------------------------------------------------------------------------
-                 CC|                            |jochen.schuettler@neuland-b
-                   |                            |fi.de
+The function takes hdev->req_lock only when its caller does not hold it,
+and releases it at the end under the same condition. The analysis cannot
+match a conditional lock with a later conditional unlock in the same
+function.
 
---- Comment #3 from Jochen (jochen.schuettler@neuland-bfi.de) ---
-Another MT7925 USB ID with the quirk active: 0e8d:0717 (Framework Laptop 13,
-AMD Ryzen AI 300 Series).
+Move the part that runs under req_lock into
+btintel_pcie_yoyo_send_hcmds_locked(). Callers that hold the lock go
+straight to it, and the path that takes the lock releases it
+unconditionally. No functional change.
 
-Versions: kernel 7.3.6-300.fc45 (Fedora 45), linux-firmware 20261124, BT
-firmware build 20261016233221, BlueZ 5.88, PipeWire 1.6.12, WirePlumber 0.5=
-.19.
-Headset: Fairphone Fairbuds (BR/EDR, HFP CVSD + mSBC).
+Fixes: 738af1958d2e ("Bluetooth: btintel_pcie: Dispatch yoyo triggers at timepoints")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+Based on bluetooth-next (738af1958d2e).
 
-dmesg at boot:
-  hci0: HCI Enhanced Setup Synchronous Connection command is advertised, but
-not supported.
+The two mac_access_lock errors of the same kind, in
+btintel_pcie_apply_yoyo_config_sets(), are still there after this
+patch. Rosen Penev's patch fixes those:
 
-Like comment 2, I can't confirm that the quirk alone breaks mSBC on this
-firmware. In a btmon-captured session after a fresh reconnect, the legacy S=
-etup
-Synchronous Connection (0x0428) gives "Synchronous Connect Complete: Succes=
-s,
-Handle 3584, eSCO, Air mode Transparent". 99.4% of the 7989 RX packets are
-valid H2-framed mSBC, and the speech is intelligible. About 0.5% of RX pack=
-ets
-are all-zero payloads (33 runs, the longest 75 ms). CVSD on the same link l=
-oses
-almost nothing (2 of 59968 packets over 180 s).
+  https://lore.kernel.org/all/20261126000439.318058-1-rosenp@gmail.com/
 
-mSBC does fail intermittently, though: in other sessions (real calls) the
-kernel logs "SCO packet for unknown connection handle 3584" and WirePlumber
-reports a transport failure. This is the same failure as the linux-bluetooth
-report "MT7925 (0e8d:0717): HFP microphone unusable =E2=80=94 firmware deli=
-vers
-zero-filled (e)SCO frames on sentinel handle 0x0E00" (patchwork series
-1151119), where I posted the details. Since 3584 is the handle the controll=
-er
-itself assigns in Synchronous Connect Complete, this looks more like a
-host/controller handle-tracking problem than a codec configuration problem.
+It needs "git am -3" on today's bluetooth-next, and can go in before or
+after this one. With both applied drivers/bluetooth builds on x86_64
+allmodconfig with clang 23.1.6.
 
-Workaround: WirePlumber bluez5.enable-msbc =3D false (forces CVSD).
+ drivers/bluetooth/btintel_pcie.c | 111 +++++++++++++++++--------------
+ 1 file changed, 60 insertions(+), 51 deletions(-)
 
-btmon captures available; happy to test patches.
+diff --git a/drivers/bluetooth/btintel_pcie.c b/drivers/bluetooth/btintel_pcie.c
+index ab24c3c75f1b0..a5bef0b24773f 100644
+--- a/drivers/bluetooth/btintel_pcie.c
++++ b/drivers/bluetooth/btintel_pcie.c
+@@ -923,65 +923,20 @@ static void btintel_pcie_release_mac_access(struct btintel_pcie_data *data)
+ 	}
+ }
+ 
+-/* btintel_pcie_yoyo_send_hcmds - Send all HCI commands configured for a timepoint */
+-static void btintel_pcie_yoyo_send_hcmds(struct btintel_pcie_data *data,
+-					 enum btintel_pcie_dbg_timepoint tp,
+-					 bool req_locked)
++/* Send the HCI commands configured for @tp. The caller holds hdev->req_lock. */
++static void btintel_pcie_yoyo_send_hcmds_locked(struct btintel_pcie_data *data,
++						enum btintel_pcie_dbg_timepoint tp)
+ {
+ 	struct btintel_pcie_yoyo_hcmd *hcmd;
+-	struct hci_dev *hdev;
+ 	struct sk_buff *skb;
+ 	u8 plen;
+ 	u16 opcode;
+ 
+-	if (!data)
+-		return;
+-
+-	hdev = data->hdev;
+-	if (!hdev)
+-		return;
+-
+-	/* __hci_cmd_sync() requires req_lock, taken before yoyo.lock to match
+-	 * the order setup established. Suspend and resume do not hold it, so
+-	 * take it only when the timepoint has commands to send.
+-	 */
+-	if (!req_locked) {
+-		bool found = false;
+-
+-		mutex_lock(&data->yoyo.lock);
+-		if (data->yoyo.enabled) {
+-			list_for_each_entry(hcmd, &data->yoyo.hcmd_list, list) {
+-				if (hcmd->time_point == tp) {
+-					found = true;
+-					break;
+-				}
+-			}
+-		}
+-		mutex_unlock(&data->yoyo.lock);
+-
+-		if (!found)
+-			return;
+-
+-		hci_req_sync_lock(hdev);
+-
+-		/* A closed device rejects the commands and a user channel
+-		 * consumes their completion, so __hci_cmd_sync() would only
+-		 * fail or time out into a controller reset.
+-		 */
+-		if (!test_bit(HCI_UP, &hdev->flags) ||
+-		    hci_dev_test_flag(hdev, HCI_USER_CHANNEL)) {
+-			bt_dev_dbg(hdev, "YoYo: hdev down or user channel, tp %u commands skipped",
+-				   tp);
+-			hci_req_sync_unlock(hdev);
+-			return;
+-		}
+-	}
+-
+ 	/* Held across __hci_cmd_sync() so cleanup cannot free entries in use */
+ 	mutex_lock(&data->yoyo.lock);
+ 	if (!data->yoyo.enabled) {
+ 		mutex_unlock(&data->yoyo.lock);
+-		goto unlock;
++		return;
+ 	}
+ 
+ 	list_for_each_entry(hcmd, &data->yoyo.hcmd_list, list) {
+@@ -1044,9 +999,63 @@ static void btintel_pcie_yoyo_send_hcmds(struct btintel_pcie_data *data,
+ 	}
+ 
+ 	mutex_unlock(&data->yoyo.lock);
+-unlock:
+-	if (!req_locked)
++}
++
++/* btintel_pcie_yoyo_send_hcmds - Send all HCI commands configured for a timepoint */
++static void btintel_pcie_yoyo_send_hcmds(struct btintel_pcie_data *data,
++					 enum btintel_pcie_dbg_timepoint tp,
++					 bool req_locked)
++{
++	struct btintel_pcie_yoyo_hcmd *hcmd;
++	struct hci_dev *hdev;
++	bool found = false;
++
++	if (!data)
++		return;
++
++	hdev = data->hdev;
++	if (!hdev)
++		return;
++
++	if (req_locked) {
++		btintel_pcie_yoyo_send_hcmds_locked(data, tp);
++		return;
++	}
++
++	/* __hci_cmd_sync() requires req_lock, taken before yoyo.lock to match
++	 * the order setup established. Suspend and resume do not hold it, so
++	 * take it only when the timepoint has commands to send.
++	 */
++	mutex_lock(&data->yoyo.lock);
++	if (data->yoyo.enabled) {
++		list_for_each_entry(hcmd, &data->yoyo.hcmd_list, list) {
++			if (hcmd->time_point == tp) {
++				found = true;
++				break;
++			}
++		}
++	}
++	mutex_unlock(&data->yoyo.lock);
++
++	if (!found)
++		return;
++
++	hci_req_sync_lock(hdev);
++
++	/* A closed device rejects the commands and a user channel
++	 * consumes their completion, so __hci_cmd_sync() would only
++	 * fail or time out into a controller reset.
++	 */
++	if (!test_bit(HCI_UP, &hdev->flags) ||
++	    hci_dev_test_flag(hdev, HCI_USER_CHANNEL)) {
++		bt_dev_dbg(hdev, "YoYo: hdev down or user channel, tp %u commands skipped",
++			   tp);
+ 		hci_req_sync_unlock(hdev);
++		return;
++	}
++
++	btintel_pcie_yoyo_send_hcmds_locked(data, tp);
++	hci_req_sync_unlock(hdev);
+ }
+ 
+ static void
 
---=20
-You are receiving this mail because:
-You are the assignee for the bug.=
+base-commit: 738af1958d2e7205008ca818352199ae8e454509
+-- 
+2.53.0
+
