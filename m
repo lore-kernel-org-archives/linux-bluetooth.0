@@ -1,91 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796296833;
-	b=0n7FthyVUpyo1A8VVj4qg5CnRdK00EvLQTP0SJ6b4nBTArGOuyFUSosJhjy5bQ7bFNrx
-	 2RkFt1f7CJv3MM3oKI0EGcsbh7P8uf1RcALkKg/SS5LTSBuOZsOv3EsjWqrS9g/wJLhVA
-	 w8I/A3jjlOIMp1AKg/GYNUoz+WVbB3jxq/ZrlNg4h/OoIO1mNQ+2ELVLLcw98uD4H3jg7
-	 NRrxraFILSEfajNqD6QpdZ3Xuo/5zwUBdh4UElGbCf6n8ykiILi8Q0f1kPXWN8N229Kst
-	 6RWC3hKyuNsvhuUO45oqSGTWE7YkBaBuBvTNTI5ZfeOsHJ3moLXroSGOAfFh3+U/45Q==
+	t=1796299443;
+	b=azDEb6Jfh2RDGyYjWmb4kuWDmqzEVlQOiRin1ytOrgWdBXJHVpjxgU1osHdKXi+aNYwN
+	 xfrMHqJbLPI+mLRfPT+d5m9bBGtpejicLRelHoWrUqy/7jkqusVpng1yWLDe9xQvr9nyr
+	 M4aIEu5z3ukZpC9D+RbY+rgNS/87IvZQ7WxwnQ8fOi4/h9klMEVzDA51xTJvq1EXow+4g
+	 6sbkCWT9gDN7FDiQZLmPtLK+BGx9Q4dYmfmL6FgACcfpSr7Wb9A07V0O4n6o0ubDPcr4U
+	 DdsxD7C7xVBvwaqp0yH20W7SWKquoXHZef5ZjkOUwat3QtpnscNE1qm1vXMgncw9V5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796296833;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=9MWsHKfpj/tVrCt7O70ENJ15n0MUI2rN4l11VhZ/j4c=;
-	b=kkWMnvL8O6oqnRPwPFvwYdC02nR+rLhZd/AT4MnndKPCXX++hpFQcT4jjPB0U7LQCRiH
-	 oBsvsOddouBwEDMZlJk8yF5tdgdbl0c6IA9due5P1q2DH3rVHiG96lBy8LXNgDrXHj7zB
-	 G8xu8dV3zLRCIqPsllzzB5Q/cle4slIUSOA8Qu2eK20p1Vm6h79FU9WVBVK5f6Rgh6MX4
-	 AjmGUvh3KKOJ2d7vWsIhzDH/GGLQveWWv7pXlI2AQ+bqBIUe5NdnFlhv9SnXupO+xXNgu
-	 d9jmxEuP4v9aEGuR2NN0Gip52PZbFYLjZ3nyglg/vsQhKcTOtk/HjfSPgnGJc4INs/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299443;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:X-Change-ID:X-Mailer:
+	 Content-Transfer-Encoding;
+	bh=a8wxBkN+GKk2oxd2MbCWgSqzbifnHKSl7XPZb4tM8g0=;
+	b=KrVtC/BnJjFPwAlfiTlqVvP2E9LOAS0PuuHIXuJ/PU6aEsgNDd4q3OEqD3XVyZy+zYV8
+	 EUn+HIH19Vz5aHNw5yyXefr//oC8AWPkTrJuPfuwyebsEENiC9HS+3T7nvhaqFWfg96Ef
+	 VEvzblExfZrWL3ywoohAOe19p0pgQPTiqGkqjtu+L4UWpQBtdcw2+NosugRdjUWtmzxeF
+	 JIG1IA9fAhgfAX97bOmn+VuDi3fRc+YlrCj+TlPOOdgcW28WLhfEeGKJVXD2sBgzssgvN
+	 Y27QjUfCKtwPjEb5Zqb1rYpdbO/Wh/Y/8vDpoGmtRTQkV+E6c7iaZUcny9RpeTSq4Yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TVq7A9o6;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZBSsx8D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08FE4606A322
-	for <linux-bluetooth@vger.kernel.org>; Thu,  3 Dec 2026 11:20:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08FE4606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B521F606A337;
+	Thu,  3 Dec 2026 12:04:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TVq7A9o6
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a9be758734so9098654f8f.1
-        for <linux-bluetooth@vger.kernel.org>; Thu, 03 Dec 2026 03:20:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796296831; x=1796901631; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9MWsHKfpj/tVrCt7O70ENJ15n0MUI2rN4l11VhZ/j4c=;
-        b=TVq7A9o6+PiDWaYcdPUasoPbYbUUxVq5qG3djmZGySotgplcFTtU9MjSFf58J7dI3A
-         9Z52Y6rZ64z5M+IOCbrQM+WJV6x7puyYydIhNnfHz+R7k+DQ8z3lrOFFPyizy51yxTts
-         saLxCqfLj++EEsPJt6Jc/Er6qlIl+uiE1U0bpsEGRTiNWtuMZ+WmTWfAxAhninr+UbAN
-         Nd/J/RCVI7CzNqye6WqPgbGACmDIgcvdJBY3f+0wabBXgRbKSOR3ezd1EkyHQwPj6YtX
-         R1RlT6UuTrR5dz5lQ8UXcx7etDBREL/IW7rjMzf+x7mrnfCQn8afOMyzacUPzWhKYJvr
-         AzsQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796296831; x=1796901631;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9MWsHKfpj/tVrCt7O70ENJ15n0MUI2rN4l11VhZ/j4c=;
-        b=cKV9Hk9oSvc3wbZFzyJsLJ2Hj6MbqcCxJD1184P2/shHJbkGuMtwqKUEk95dMZ4cGl
-         TiYvHnoy+42+yWXmLJw6VEI0FMeArFYRv5YG28Yj0QPGM+w60TxqRU4c+WQ5LuyksJGK
-         oWE4DcigOd/IeSXvHsI6q0MiTeT//qIFIU1fV+9FTwEX2l53fpquuG6uP+zdCe7TcDC5
-         Bj/TMi9qalHfuFxUrlqoZ6hyr22zFLxcFg13EVqJfulSl/1/Qxy58GR3Amg8LPmaVppJ
-         SwrzfJWrLoQ8UpJSorhmwhuWyQ7d6NupqU/LGV+DqW/jly0mvwVASz5XapU+HG3zfEBf
-         Nhsw==
-X-Gm-Message-State: APuU4Z8F3dG0yTLkER20cFULsIyfwinbU1hsuR2fYTQjO7LrLnSAQIAd
-	1UN5n0JrvCiF/FY+p1eoTOnd47sscTgoVGDEUvdZ3oGiSfyDtkjG0sak794KacLw
-X-Gm-Gg: AZFdTZcUVyW2U5zDdnHbOqirnkBzPMovt5YVcESa4wKMG1X/GcYlodTgy48uD72wnda
-	UbhBD3f5H5sCx9r7acjqigV6wbPs7UZn1KaZKbqTKmN2GVkNvxUvniYwmG6KFWsd0459JAozCh8
-	flfT/L5AntgTRGVWOOV9oR/Xl1x+L7E/A8rxSflUcR/Z03NU3a6cRDb3q2G3l/KcLCTF3gDF4Bp
-	JxTtbTk3YfPnoapbEcZHcW8JW3JNQCkxxfiujSD7XDqgnZbPpxiw3thNcIBpDFu2cYRuXl/F5n1
-	kIqVxLS6KkrAlPnXVmxjEAOHzclxHwDF+HB5Ou/1MLNhr8WNt3Zm9Qldc84LfT0d0pjHVzdisbI
-	0I3iTL2FxPKzuSuTIrzZiT7DMOPte1VQWjh+BEQyL5aQ+mCnF4BQ6IyZ1qkztlx9srCZCnlgA4t
-	pPMNdBctIzy9Fcfs4rHRFg/QSe3FpfUS2umG0ZjZ3RiNumeaNmyWVwgmIh6YfbK/Nba5Q+R3Xzd
-	z23EJTygD/WdOLAMRp8gKXc/4bLlRJtSLp78WPl7FzyEFq/w2XoeSzEJgyJPDvyU72aQKmS+uH0
-	4OagUrfmP5HUreJLe3RLTiv/cWN4DCLN/RBv66vM7/joUT2cmNjRYZlN70L9PnjBO/DwNWJfcgf
-	NEMG+UYFuoEiDdGTp962FGvRNaP2WYIu/7PcBHPI7IvmCJIud8BdBofg93KuA9x+THWFS37s7Ym
-	kvhlrLvQAuW/y/2A5hgFaooiGdMTviF1a6h9fIFqLR1vodnVcN4y05yw==
-X-Received: by 2002:a05:600c:6296:b0:4bb:c0b7:6caa with SMTP id 5b1f17b1804b1-4bbc0b76d2emr263008165e9.7.1796296831303;
-        Thu, 03 Dec 2026 03:20:31 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-44ee-992b-710c-ec8e.ipv6.o2.cz. [2a00:1028:8388:a84e:44ee:992b:710c:ec8e])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb90660cb4sm1180869745e9.2.2026.12.03.03.20.30
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 03:20:30 -0800 (PST)
-From: Josef Schlehofer <pepe.schlehofer@gmail.com>
-To: Max Chou <max.chou@realtek.com>,
-	Hilda Wu <hildawu@realtek.com>
-Cc: linux-bluetooth@vger.kernel.org,
-	linux-firmware@kernel.org
-Subject: rtl_bt: newer RTL8851B BT USB firmware for linux-firmware?
-Date: Thu,  3 Dec 2026 12:20:29 +0100
-Message-ID: <20261203112029.67332-1-pepe.schlehofer@gmail.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZBSsx8D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 865EB1F000C1;
+	Thu,  3 Dec 2026 12:04:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796299443;
+	bh=a8wxBkN+GKk2oxd2MbCWgSqzbifnHKSl7XPZb4tM8g0=;
+	h=From:To:Cc:Subject:Date;
+	b=KZBSsx8D9na6AJsD6egPJCqiQnvyBlvYAc9F3yzcsC6uqSsfk3yUB1ZzaBAGSO2E3
+	 J63ZwjwKmFQRxAYT3dydguJRaBJV5V9ywSk07FIF4UbzoigRfMIetz42tkr5HzCPLI
+	 /346wzHz1MaqUm4uNWpf+xP4cgRMA99KmCSYkboSG76+apk5d6GL9CmS4Hzef/BKoH
+	 //kei37eVQ/wvpVtjtXmiJjncYumrlWqGRHjzkmX13gY0M56WIzrMwBsTFOSWI33iT
+	 fcj12oic7JdQbedFwCnmjYnvWbuyuT5ZuQBfv/eRy2N3+tka0KlH5phkJVMDnyUjyH
+	 YXPfKD3ScZ31A==
+From: Leon Romanovsky <leon@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>,
+	Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>,
+	Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>,
+	Lukas Wunner <lukas@wunner.de>
+Cc: linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev,
+	linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>,
+	linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH v5 00/33] driver core: Authorize device trust before driver binding
+Date: Thu,  3 Dec 2026 14:03:22 +0200
+Message-ID: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -95,30 +115,197 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20260915-device-trust-core-12934e618489
+X-Mailer: b4 0.17-dev-d2b70
 Content-Transfer-Encoding: 8bit
 
-Hi Max, hi Hilda,
+Device trust policies need to precede driver setup, including manual
+attachment, so userspace can authorize devices before they operate.
 
-I have a BrosTrend AX900 Mini USB adapter with an RTL8851BU
-(0bda:b851). It is sold as a Bluetooth 5.4 adapter.
+This series introduces device trust policy, authorization, and lifetime
+commitment. Authorization does not reconfigure ATS capabilities or replace
+IOMMU domains selected during discovery and further ATS and IOMMU integration
+will follow in a separate series.
 
-With rtl_bt/rtl8851bu_fw.bin from linux-firmware, last updated in
-September 2023, the controller reports version 5.3:
+The table below tries to summarize the possible kernel command line
+options and system behavior after that:
 
-  Bluetooth: hci0: RTL: fw version 0x048ad230
-  Bluetooth: hci0: RTL: examining hci_ver=0c hci_rev=048a lmp_ver=0c lmp_subver=d230
+Command line                        Initial behavior
+----------------------------------  ---------------------------------------
+No device_trust options             General: existing driver binding.
+                                    PCI: existing ACPI/topology
+                                      restrictions.
+                                    USB: existing authorized sysfs flow.
 
-The Windows driver on the adapter's driver disk is from February 2025
-and has a different firmware for this chip. With that one the same
-controller reports 5.4:
+device_trust.default=bus            General: use each bus's initial policy.
+                                    PCI: keep the platform classification
+                                      and its restrictions; device rules
+                                      can replace it.
+                                    USB: devices and interfaces denied by
+                                      USB defaults wait for authorization
+                                      before binding.
 
-  Bluetooth: hci0: RTL: fw version 0x01e72405
-  Bluetooth: hci0: RTL: examining hci_ver=0d hci_rev=01e7 lmp_ver=0d lmp_subver=2405
+device_trust.default=blocked        General: block driver binding until
+                                      authorization.
+                                    PCI: restrict every device from
+                                      discovery; authorization does not
+                                      revisit domain and ATS decisions.
+                                    USB: leave devices and interfaces
+                                      unbound until authorized.
 
-I only compared the reported versions on Linux 6.18 with btusb. I did
-not test any Bluetooth 5.4 feature.
+device_trust.default=adversarial    General: allow adversarial binding.
+                                    PCI: restrict every device as
+                                      adversarial.
+                                    USB: allow adversarial binding,
+                                      overriding USB authorization
+                                      defaults.
 
-Could you update the RTL8851B BT USB firmware in linux-firmware?
+device_trust.default=unrestricted   General: allow unrestricted binding;
+                                      freeze trust policy changes.
+                                    PCI: replace the platform
+                                      classification; removable devices
+                                      lose their DMA restrictions.
+                                    USB: authorize devices and interfaces
+                                      regardless of USB defaults.
 
-Thanks,
-Josef
+device_trust=...                    General: matching rules select policy;
+or device_trust.driver=...            unmatched devices stay blocked.
+without an explicit default         PCI: rules replace the platform
+                                      classification; a device rule of
+                                      bus resolves to unrestricted.
+                                    USB: matching rules select device or
+                                      interface policy.
+
+Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+---
+Changes in v5:
+- When several drivers match a device, reject a later candidate whose
+  device_trust.driver= rule conflicts with the policy fixed by the first
+  candidate's rule or commitment, instead of binding it against its rule.
+- Add KUnit cases and documentation for multiple candidate drivers.
+- Shorten device-trust.rst.
+- Rename the device trust policy default to bus everywhere.
+- Link to v4: https://patch.msgid.link/20261124-device-trust-core-v4-0-037eb0d17b1f@nvidia.com
+
+Changes in v4:
+- Documentation, commit messages e.t.c
+- Don't fail BT device initialization if WiFI USB claim fails/
+- Rename "adversary" to "adversarial" as was agreed at the beginning.
+- Added new patch to drain usbfs during disconnect.
+- Added another new patch to reject usbfs connect requests for
+  unregistered interfaces.
+- Link to v3: https://patch.msgid.link/20261118-device-trust-core-v3-0-d655875c4bfb@nvidia.com
+
+Changes in v3:
+- Rewrote all commit messages
+- Split USB patches to smaller chunks
+- Introduced special device attach function which works only in
+  untrusted mode
+- Remove the special PHY -EBUSY IRQ handling.
+- Clarify that further ATS and IOMMU integration follows separately.
+- Link to v2: https://patch.msgid.link/20261109-device-trust-core-v2-0-3b12d9a9f861@nvidia.com
+
+Changes in v2:
+- Replace the serio and PHY attachment conversions with
+  device_driver_attach_unrestricted(), restricted to device_trust.default=unrestricted.
+- Add USB authorization on top of device trust: export
+  device_trust_set_policy() and convert the USB authorized attributes.
+- Documentation and commit messages fixes
+- Small USB patches rewrote and split
+- Link to v1: https://patch.msgid.link/20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com
+
+---
+Leon Romanovsky (33):
+      wifi: mac80211_hwsim: lock device for manual driver binding
+      Bluetooth: btusb: Fix MediaTek ISO claim locking
+      USB: Lock interfaces during manual driver binding
+      USB: serial: Register USB drivers with their owning module
+      USB: Reject claims of DT-disabled interfaces
+      USB: Reject usbfs connect requests for unregistered interfaces
+      USB: Release interface claims according to binding state
+      USB: Reject claims after interface registration failure
+      ALSA: usb-audio: Release interface claims when probe fails
+      USB: Pin modules for unregistered interface claims
+      USB: Add helpers to release unpublished interface claims
+      USB: Unwind interface claims after registration or binding failure
+      PNP: Attach card devices through the driver core
+      cdx: Propagate DMA configuration errors
+      driver core: Report deferred probes through sysfs drivers_probe
+      driver core: Add a compatibility API for manual driver attachment
+      Input: gameport - use the compatibility driver attachment API
+      Input: serio - use the compatibility driver attachment API
+      net: phy: Use the compatibility driver attachment API
+      USB: Drain usbfs when a device is unregistered
+      driver core: Introduce a generic device trust level
+      driver core: Expose device trust authorization interfaces
+      driver core: Accept device trust policy on the kernel command line
+      driver core: Accept device trust policy by driver name
+      driver core: Expose committed device trust level
+      driver core: Cover trust authorization and binding with KUnit
+      driver core: Document trust admission and initrd authorization
+      PCI: Use device trust for platform restrictions
+      iommu: Use device trust for DMA restrictions
+      driver core: Allow driver attachment with the device lock held
+      USB: Retain the result of configuration requests
+      USB: Authorize interfaces through device trust
+      USB: Authorize devices through device trust
+
+ Documentation/ABI/testing/sysfs-bus-drivers-probe  |   14 +
+ Documentation/ABI/testing/sysfs-bus-usb            |   18 +
+ Documentation/ABI/testing/sysfs-devices-trust      |   37 +
+ Documentation/admin-guide/kernel-parameters.txt    |   37 +
+ .../driver-api/driver-model/device-trust.rst       |  266 ++
+ Documentation/driver-api/driver-model/index.rst    |    1 +
+ Documentation/usb/authorization.rst                |   37 +
+ MAINTAINERS                                        |    2 +
+ drivers/base/Makefile                              |    2 +-
+ drivers/base/base.h                                |   58 +
+ drivers/base/bus.c                                 |    9 +-
+ drivers/base/core.c                                |   52 +-
+ drivers/base/dd.c                                  |  192 +-
+ drivers/base/test/Makefile                         |    1 +
+ drivers/base/test/device-trust-test.c              | 2609 ++++++++++++++++++++
+ drivers/base/trust.c                               |  543 ++++
+ drivers/bluetooth/btusb_main.c                     |   55 +-
+ drivers/cdx/cdx.c                                  |    2 +-
+ drivers/input/gameport/gameport.c                  |   22 +-
+ drivers/input/serio/serio.c                        |   29 +-
+ drivers/iommu/amd/iommu.c                          |    3 +-
+ drivers/iommu/dma-iommu.c                          |   14 +-
+ drivers/iommu/intel/iommu.c                        |   14 +-
+ drivers/iommu/iommu.c                              |    9 +-
+ drivers/net/phy/phy_device.c                       |   28 +-
+ drivers/net/wireless/virtual/mac80211_hwsim_main.c |    2 +
+ drivers/pci/ats.c                                  |    4 +-
+ drivers/pci/pci.c                                  |    5 +-
+ drivers/pci/probe.c                                |   18 +-
+ drivers/pci/quirks.c                               |    7 +-
+ drivers/pnp/card.c                                 |   12 +-
+ drivers/usb/core/devio.c                           |   12 +-
+ drivers/usb/core/driver.c                          |  118 +-
+ drivers/usb/core/generic.c                         |    2 +-
+ drivers/usb/core/hub.c                             |   42 +-
+ drivers/usb/core/message.c                         |  104 +-
+ drivers/usb/core/sysfs.c                           |    9 +-
+ drivers/usb/core/trace.h                           |    2 +-
+ drivers/usb/core/usb.c                             |    6 +
+ drivers/usb/core/usb.h                             |    7 +-
+ drivers/usb/serial/usb-serial.c                    |    4 +-
+ include/linux/device.h                             |   21 +
+ include/linux/device/bus.h                         |   10 +
+ include/linux/device/trust.h                       |   54 +
+ include/linux/pci.h                                |   18 +-
+ include/linux/usb.h                                |   25 +-
+ include/linux/usb/serial.h                         |    4 +-
+ sound/usb/card.c                                   |    7 +
+ 48 files changed, 4331 insertions(+), 216 deletions(-)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma.git for-next
+change-id: 20260915-device-trust-core-12934e618489
+
+Best regards,
+--  
+Leon Romanovsky <leonro@nvidia.com>
+
