@@ -1,102 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.185.170.37
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796326324;
-	b=p72C466BcUT4vPMUw6Pfrb0JYxxVIOSSOr4tfJB+vZ/EmM/3dkQ1en3cbbrkPBQNvudv
-	 wM5U/n/YUp7ZzkFUW8zfbNJuSS9X+mcnJofIof1b9ClTH4a9BzsvRmaCyu8dAKh/agJSf
-	 iQMA0W8EfMucvvuCoEDIk+kZOu/ja+gL7hV34/fT6akR3vv+i/AglCjtMoJp8L+aUI2pJ
-	 /+fbPTFrVwYthieJTsw6HYoZTU94kmKDSvRJjIMlr/cOGjXqmXODYofWh/3OL+VJp1ImA
-	 FeVh2FANV4QuEPZp+uHLNxpc9qvAYL1dzD9mRfw/nbmHDyaBNK2Jjzoz2MLWwRnH6yQ==
+	t=1796326338;
+	b=xWJ0cz73lwC2Wl2LDHl5YDcdSI/3aOh9E2w/bHzHmZQqyLW82Ru1lrR7MVY4Rw2Kn83+
+	 iHVaeQs4EHMkWyPS1wUl52fmIcaUsRoKxaNfEoUzl+6zhkxK/dr9GMgTz8ULwgf5LzXC3
+	 n20v491IF12viq/5oBIWalaPJoDsdzEJdVO5n5rYgYEWjfx4uK8zgcVrbecXGEm0LRpVP
+	 MfQr5OQn+AnWVmy21PQCvJ6wHKrWAl1o9mRa1wwwyp+7zlryvQ/jNLILeVTP1q734Kwyn
+	 6EfkrPPNdIIoonQEj/Jph43Ri1LUHbVygmqjO7mQy4RML9++pPd/2QKPCIZNF9U9F5g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326324;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=3ktZY1ExqNVFmr13auIu5KsQSldtkcf+vWoi1TR+zpY=;
-	b=QTGRT1uGalT9uQvAEz+asNqKBn8y0Fffms1e5p0U8wx+hrBZf1SuPuYP8d82id3VlKy8
-	 BwALQ4fw7RojjZtBeK590AIEqe9PKdp2Gu7v6Xziflmq22sPlgffplu+PVVv1LH61t0aA
-	 7/jlpJb6+AVBzGxQmJfU2DssielP4HB+Ug5hsXdN+VgW7IVEQum+IEh7Sliv4P+399fjM
-	 Eo8lwGAAuvLgZtSLKDZJdNtWMiXsg0WWYCRYeXXwttYKyLkrVhKHFynk/uGeh8P7h1AuZ
-	 Q4LwHzZmc9/+4CO/2TAQoHq1E3LduR+1qYj5N9OAr+68LQaGnz3xLKXI1urAs7P2dbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326338;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=yv4XTeim6HOidea7Rl+MmfxsUDoM/WYQTDaj/AzwNbw=;
+	b=3MesNYIYgGO52r3vbKGsWDS5znMCsApZJOZ+sOQAYjW/5r7TRP0rTss83AeQ3nNz0Ghe
+	 u+l9/aAN0MEDqVftkt9xcR05rfh5CXOJdRmSRFwhaP+VA4JbomuS5ak4jnT3Prm7GBkym
+	 pUlOixqV5nPXTZ37Ra3ghwDKVeQd3qfnmZNXkTdRMBvH54CYSDgGm/N11v2G81VPT2mcn
+	 KcJOAfSVNSE+rcTIBSa5J1HkimTtB52PlBZq9lWh6BtaseSEuR20omUYF5eI0wOagEw6j
+	 Q/zGLpR2IyIr6VGwnd77sF/0kT7NCJDefOoiAnS76xhgmWpgHrIzNPSnDTHnKysRZZg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=acyt0Skv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=iki.fi;
+	spf=pass smtp.mailfrom=iki.fi;
+	dkim=pass header.d=iki.fi header.i=@iki.fi header.a=rsa-sha256 header.s=lahtoruutu header.b=uDjxTE+S;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.185.170.37
+Received: from lahtoruutu.iki.fi (lahtoruutu.iki.fi [185.185.170.37])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08365606A32C
-	for <linux-bluetooth@vger.kernel.org>; Thu,  3 Dec 2026 19:32:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08365606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 799FD606A32C;
+	Thu,  3 Dec 2026 19:32:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 799FD606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=iki.fi
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iki.fi
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=acyt0Skv
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d5f9938cso188752c88.1
-        for <linux-bluetooth@vger.kernel.org>; Thu, 03 Dec 2026 11:32:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796326323; cv=none;
-        d=google.com; s=arc-20260327;
-        b=q9SM2FzGTgsQLXhZiayspJYDeeQm09krPBR29xbx+RF4MPSuZapYGOabMDgtQCPvQr
-         xLYwvbUe3JT1HTOXhx4hNA6vHa8b3NvyBjMXyQ8dPfk8DNYV7Rf7GUIaIJ6eBWVQ/qt0
-         7HG2qyE8fC7DbsO9V100ymynWuYNPsm11jLWnLdKAEQDYlEj50s5PeA6jsNBynDAShEn
-         mFHf3OX1tWLhBmCCgH2tkfUpUsud617+x4MaIqiyYRCsKtvbxD2y49OBYp6jHVvz4U7P
-         jK4CZqfm6PJupfMM54XvCnACuCzNWuJ5IldSoLcx0I5YN8wxPNnbbNWpqxpI2aoXlomj
-         iwoA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=3ktZY1ExqNVFmr13auIu5KsQSldtkcf+vWoi1TR+zpY=;
-        fh=qro3a2WgBvl1Qx9SbpXfQMyo0CR4TgxrfCndHii1LQ4=;
-        b=MZoU4Lf2hJ8kBnROYDvPG9PnJMLRRagU8Fxad0f+qIbB2pkwQTpaoaB2BFUXcsOdUt
-         G6luTRLcBlV/N4pp3/IK6g2FE/VJFC6cCNQ/Vd3AcIp1EWA6YJmN4GCMrgG85UOgJJLt
-         xr+uCVN9WWZZTQ3RbbbJsEhlSG+3RE7KDbaLOg18rxAjJdtbXRmzpOUffiSwX5xST3+U
-         M+rlj0UdsP2BKc81u4E550akTLVCHV35Fk2HWQBB+PZrJp3cSpyfbw9KTYotTHx5ihqn
-         V9DmUjHxWKKDvARGl69O+KB5EnS8aZ4aEeQCrd5ogrj69JyXEdoHVUSKaPh2vRGLcXxf
-         YfBg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796326323; x=1796931123; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3ktZY1ExqNVFmr13auIu5KsQSldtkcf+vWoi1TR+zpY=;
-        b=acyt0SkvwZTTZBMsJ9liBPG6YrgpgNSMsaZ77Yzzvbkt5i8mD+8H6KmIGIFPPI1iOY
-         g3ZKhM1WSJMnVJkTDMNvnDTcLqkW3n9tGxrYL8lcVqKGlvKv82lZrc1Jmpo8zJDDz/1Z
-         VfckL9QEy09cr52lso35p9kn/n0ui1h3jZPmo3zi63SuHLmffMhoWyibC7TitQrgZq/D
-         7jxO30oY7U56Ulelc31D7vJ8rFKrlHNZJ45sT+HyRdM3O21WxfXzEXoIaKEeFncv5NK8
-         S4DxCgjuarhWQvKnNki3zEtsX0l1P28W89YoTKc4uJblahk3T1L5yV5PjH+DIyyCgmGW
-         1A0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796326323; x=1796931123;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3ktZY1ExqNVFmr13auIu5KsQSldtkcf+vWoi1TR+zpY=;
-        b=LKDt9udp1tCSft0RpfjGyAL7NkEPkhX5fJ5DZDBIrcevaYu7quK9VDGrPPdpgvb5bO
-         RWMBtO5BG/1DcgVHV9HSsbhwIwc6ugalnHbKlL0wcWllCx9oohhRHiwXCThHaPcFiK3m
-         1TmVj6NJGVtd88i0tETJz40JN5gNjsC7e/Wqob8oG9LPd7av9eyspl8XXhLucs106+x0
-         yCcWQhzABNjDLt8wqrz6R1zS3sj1TYbj3fBT8+7+9NFH3DWWV/oOmcAbzkGKvZPHaAwG
-         4HXa+CwAxClZr3KxVaowsxJQxcVrAvWZUGuMlaHAGchX1PMZHq1Zm7MDxyCxyG/fTgTq
-         ysuA==
-X-Forwarded-Encrypted: i=1; AL+hErEZUQguf/Hv4NYdsqIkV6Byp3vskct9C/+WkMXzYOdwhNfEDuNKljnYBJjeOBeZsm+ZWFngd2nN3/uuxQVCNJo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ikFHODipDhvR0tPW5HHtYCkpYMzhav29vahd9xYT/eDuSjCSv
-	wH9yXvWPJBGuGk0AdYjDt9uUcdrOmLnFlKMQlyxyAHm7DZ3/Fo2NgcN4io4wBPQcc1+Vz5Ksq6N
-	kHgsk4i8oYgY6TXxRzv0xCDHSk1QvrjJLFLWhT/p+
-X-Gm-Gg: AZFdTZeqQUa7O2T1H4PYUnhty5OX63NHtDbskT9TLs03Sb72s2wjv6qb5efcjW7yPc4
-	9UAxa4JtFPfvnbVnVf9AJyh0fwuOqB2s7mPtlcmeNtpI7Lcv6ct34LUHpYcFJBMXKcPwLduopUD
-	WUdCdjtbGedsJYkGpvyoeRb93UTgBpN634sNh50WEeBMqZBqJJeWEXUEhDpwlu5ylYv9gMTJ5xP
-	C97i4c9SkZNu2D2xz9alpnVDMqoBpL2WsuI/fmYmR9+cLpiEK8L2vEw+CF5PqST0C2ReH91NPyZ
-	3yDaprZRcGbZ0wY9xLLlQFiSurtpt4LQyWGfYQuqvnn2m1YXW4CeyIvx3rYADBvDfezkTV8lIjb
-	Z7L8yZu/S48WnM4BTShzX2I4qCZb0R8HM8sg7PlUdKrfgL4chc6ouls4/oh84CM22ETqy68s2aF
-	dHN7SEEBVlY/uLIVb38wq2SsMIMisFfl7llOoIrMLvum71iMWbRwHym24wuG5QvebC5RdaeTyu2
-	jMFoEyt7Sd3edev6dguDVGDhQggGfpQQKqdNg==
-X-Received: by 2002:a05:701b:2403:b0:1b5:bcec:8fa8 with SMTP id
- a92af1059eb24-1b5bcec9204mr7829960c88.23.1796326321850; Thu, 03 Dec 2026
- 11:32:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=iki.fi header.i=@iki.fi header.a=rsa-sha256 header.s=lahtoruutu header.b=uDjxTE+S
+Received: from [192.168.1.195] (unknown [IPv6:2a03:1b20:1:e011::d301])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pav@iki.fi)
+	by lahtoruutu.iki.fi (Postfix) with ESMTPSA id 4jgPs639VXz49Pwg;
+	Thu, 03 Dec 2026 21:32:10 +0200 (EET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=iki.fi; s=lahtoruutu;
+	t=1796326331;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yv4XTeim6HOidea7Rl+MmfxsUDoM/WYQTDaj/AzwNbw=;
+	b=uDjxTE+SqJFPiLAk0XY1OjEn43hTq7OubFCdmOs4s5pWD1hrloiau72atnXvxCPTuzh4vs
+	lQoeGFQQ4NRQPv1bOEhQFba6NFmdNM1Xp6P7LEDZ1+rp0pMlDKwQDbZpSAA8GDQ9MiW3BP
+	pg/fNX4B77uzk+Y8nolUsq3o9LLO6HQmMbXX2qRudxwpexDHCqck5XzHXHyKXV+X+AF/CW
+	5biBfGvB4as9X3gDKodgnR7wXP94AybX3LOg+p5Sx8WX2fuU7uwx9yNy+GjmlZqfpN393d
+	no6x6gq5m6aPuSxK7DKN5KwnV7bZGdfVB2RT+4i71yWHq/s0vs7mLMap09XBgg==
+ARC-Seal: i=1; a=rsa-sha256; d=iki.fi; s=lahtoruutu; cv=none; t=1796326331;
+	b=RP9KF5dOA0T0EbsDtRD6rDw3C1KYr8QtHx1aBZxa2MJ95Xq6qGys1CnO2nPK65wyEpLLkM
+	eGLyJ5DTRavemi0pO0HKhaSFarY6ha7bi2Z3Wbkd+pbd1SehdJtLfk6e3gquMQuxb2sidI
+	SJCyrJSprZ3au4rlLuz2NwTcEPz0c2tcOcl7NyETCBXcC1CwjilPR7yCogVOL0ZLdPXhXN
+	EXxF5yHBldWe4RTFz50xU1ZD/TKDWxlPyYgu99JiMOzlBKvnNq/+z141NnL9Lv1fcKAqeY
+	U73cmO9q70CW9G2m23+5MjUQtFYnOxb73eVberlegqWqMKCMACJi3sVcR/nQ8A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=iki.fi;
+	s=lahtoruutu; t=1796326331;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yv4XTeim6HOidea7Rl+MmfxsUDoM/WYQTDaj/AzwNbw=;
+	b=iKikLgeNpGiPM7G7sADr+4RMF4Wixbk8OjjphWf+weX3lCzhwQS5Q04tj2pEGMhf3vUGPt
+	mPFaxkElzSzPSMhtZ11GjzXQ/U9zdDgARZ1m7ir9w1I+Uj45zLcJeF4CVHk/m9DIhDtILV
+	6ZnCyq6HDIRoXArZcwOudgWjcKPCdzbV2GFFhJlEuRC6NwGBTxTJ/53Ll+PE7l+0WollNF
+	6xaM+hOtQhjjUcmxMm/rpt9fRS6hawdL6RG+G2oXwpdGOugtwxwU6RgdmD2o24lUmsk47I
+	3JlpYPF8HP7WYBFGguPsy6J0Z3ok37iTCT8DBAUiQSbw8EpE4vk14UFPIdTJmg==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pav@iki.fi smtp.mailfrom=pav@iki.fi
+Message-ID: <cc8d1d444412d72d72808b05cb6555f40d9ac857.camel@iki.fi>
+Subject: Re: [PATCH] Bluetooth: btintel_pcie: Fix context analysis errors on
+ req_lock
+From: Pauli Virtanen <pav@iki.fi>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Sasha Levin <sashal@kernel.org>, linux-bluetooth@vger.kernel.org, 
+	llvm@lists.linux.dev, linux-kernel@vger.kernel.org
+Date: Thu, 03 Dec 2026 21:32:09 +0200
+In-Reply-To: <CABBYNZ+LeyRQSiVR4EbLvqtMbH6OMPp-ZCaMPY5w8ygWP0gFtg@mail.gmail.com>
+References: <20261203105952.3324247-1-sashal@kernel.org>
+	 <CABBYNZKQc-YzY+q+dhT4+PuN-bbFtCKObwnB=SHD0SD0dy3KhA@mail.gmail.com>
+	 <20261203175322.4123696-1-sashal@kernel.org>
+	 <CABBYNZJmLOs-kt8AfjwXisxGGnD89b0=p-DLNkKg=_eiuiGLjA@mail.gmail.com>
+	 <acb768544cbba05a6e97134d3b70756e1a7f1719.camel@iki.fi>
+	 <CABBYNZ+LeyRQSiVR4EbLvqtMbH6OMPp-ZCaMPY5w8ygWP0gFtg@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -106,50 +100,56 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203105952.3324247-1-sashal@kernel.org> <CABBYNZKQc-YzY+q+dhT4+PuN-bbFtCKObwnB=SHD0SD0dy3KhA@mail.gmail.com>
- <20261203175322.4123696-1-sashal@kernel.org> <CABBYNZJmLOs-kt8AfjwXisxGGnD89b0=p-DLNkKg=_eiuiGLjA@mail.gmail.com>
- <20261203181504.46492-1-sashal@kernel.org>
-In-Reply-To: <20261203181504.46492-1-sashal@kernel.org>
-From: Nick Desaulniers <ndesaulniers@google.com>
-Date: Thu, 3 Dec 2026 11:31:46 -0800
-X-Gm-Features: Aa3M54pfnhTTWHucWKFV1q3v7vP6Lb7MwHIRkUlFwia3EwttRzqdUBbwdrO1HZ8
-Message-ID: <CAKwvOd=gucwxJKenHmmkJBjbYcLwvJhont-hkfrFVYMDRdRNgA@mail.gmail.com>
-Subject: Re: [PATCH] Bluetooth: btintel_pcie: Fix context analysis errors on req_lock
-To: Sasha Levin <sashal@kernel.org>
-Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, 
-	Ajay KV <ajay.k.v@intel.com>, Kiran K <kiran.k@intel.com>, Rosen Penev <rosenp@gmail.com>, 
-	Nathan Chancellor <nathan@kernel.org>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, linux-bluetooth@vger.kernel.org, 
-	llvm@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 3, 2026 at 10:15=E2=80=AFAM Sasha Levin <sashal@kernel.org> wro=
-te:
->
-> On Thu, Dec 03, 2026 at 01:01:48PM -0500, Luiz Augusto von Dentz wrote:
-> >By clang 23 you mean LLVM=3D1 as well? There is a ton of other errors if
-> >I enable CONFIG_WERROR so I assume this is just checking for new
-> >errors in which case we need some sort of history to compare to.
->
-> LLVM=3D1 is the usual way, but CC=3Dclang is enough since the option only
-> depends on CC_IS_CLANG.
->
-> You don't need CONFIG_WERROR for this. All of these warnings are tagged
-> -Wthread-safety-something, so your CI can just fail if any line in the
-> build output contains "-Wthread-safety".
->
-> Could you send me the build log with the other errors? I've been
-> fixing the new clang 23 warnings around the tree, so I'd like to see
-> what's still there.
+Hi,
 
-We've been having a few maintainers dragging @$$ on merging fixes for
-nascent compiler diagnostics, such as -Wunsequenced-volatile. See also
-https://github.com/ClangBuiltLinux/continuous-integration2/pull/943.
+to, 2026-12-03 kello 13:55 -0500, Luiz Augusto von Dentz kirjoitti:
+> On Thu, Dec 3, 2026 at 1:52=E2=80=AFPM Pauli Virtanen <pav@iki.fi> wrote:
+> > to, 2026-12-03 kello 13:01 -0500, Luiz Augusto von Dentz kirjoitti:
+> > > On Thu, Dec 3, 2026 at 12:53=E2=80=AFPM Sasha Levin <sashal@kernel.or=
+g> wrote:
+> > > >=20
+> > > > On Thu, Dec 03, 2026 at 11:16:40AM -0500, Luiz Augusto von Dentz wr=
+ote:
+> > > > > Can you give some more context so I can try enabling it in our CI=
+ to
+> > > > > avoid committing new code with this problem. (No need to respin j=
+ust
+> > > > > want a lead to enable this sort of errors in our CI).
+> > > >=20
+> > > > It just needs clang 23 or newer. CONFIG_WARN_CONTEXT_ANALYSIS depen=
+ds on
+> > > > that and defaults to y, and drivers/bluetooth and net/bluetooth alr=
+eady
+> > > > have CONTEXT_ANALYSIS :=3D y in their Makefiles. They're warnings u=
+nless
+> > > > CONFIG_WERROR is set.
+> > >=20
+> > > By clang 23 you mean LLVM=3D1 as well? There is a ton of other errors=
+ if
+> > > I enable CONFIG_WERROR so I assume this is just checking for new
+> > > errors in which case we need some sort of history to compare to.
+> >=20
+> > There is LLVM build test (CheckKernelLLVM) with context analysis +
+> > Werror enabled in the bluez CI.
+>=20
+> Is that using clang 23? Or do we need to update the container to use
+> that version?
 
-We could use help from other kernel devs that also observe these
-warnings help provide reviewed-by and tested-by tags on the
-outstanding patches. :pray:
+Yes, it is working:
+
+https://lore.kernel.org/linux-bluetooth/6b0da550.18b9987f.3871c4.950b@mx.go=
+ogle.com/
+
+The only problem looks like the intel pcie driver (and possibly others)
+is not enabled in the kernel config.
+
+> > CONFIG_BT_INTEL_PCIE=3Dy seems missing from bluez/doc/ci.config that th=
+e
+> > kernel CI build tests use, so the build tests are probably not running
+> > for this driver.
+>=20
+> I guess action-ci needs to be updated then.
+
 --=20
-Thanks,
-~Nick Desaulniers
+Pauli Virtanen
