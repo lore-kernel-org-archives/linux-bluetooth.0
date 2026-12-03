@@ -1,89 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796321694;
-	b=hDN1PtKmDe4PgAcXMtDFOXsQC5R8reK9z9NIIyS3ZKiL7vu0op7ozEFDexjHQeNZwJjr
-	 JdlK8FTUfdb9rVnOr7AoWBlRaUxEvfc3Sm4JZvKWgWX0rqtspdMTg/tGPc/ox58AfrXOk
-	 WdBJ31bWb73/bVQ0iEFfPUma1b0SExIklG5+hWwNH61cMROmCN0252BMnpZwm2OIEjwqh
-	 mzDIPIKsoT7SiBXP3q4H/XGF6RmSrfI5Ppu2O32dW2Ut9Jcp1wyKy/AG0bZ1R4zBE0Rua
-	 tcOuB9M+vlb4PKqqPb0Q1hGRW5jK9T0t4w9y5EYgXQE5sFoAb9R8hmf1IJLCyI1O5Aw==
+	b=AyxGU6Za96JtaJJtsL5/EIS+ROyrGaJwbq7Uq8YE13VVK+OTFYdnsY3QlngvJh80ADNk
+	 Q5+mTTKEmOwYXdpYkSTCpFul3KJKe0KecA3KG05F7ZQij+8BxOlU/TWGUxGMvGgGlqGa/
+	 ItRNJgaaz8rIKHyGWVlmLir2dILXFYi+jEhy77WhgQQ7cZZaISGi9Ce1fRR5jDIj6oTZg
+	 LibrlIk8OYQLO6RswuoRYj2PB9gRftwTV+SSyhs8Og/mE+6VTuymupwXvOYXel9ytnc2L
+	 jL9Y7gHqHNeyAoIn2R5yTGE+sL5xCkiCQLNgyjliUQU6iGcMIFm6Yw0g6Iqchvme+dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796321694;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Uh/4/2oC+vxnJhXIQ1EIjCDmxUVYk1L3O6WwoxzNBmU=;
-	b=dH+1LI1wAtJPTHXEHkYzG0S6NpvECKd/Ro7buhLkSIYNCxCWIDlODIpMY84sh7lms9AT
-	 x2CZ5LD66HPM4vmi4oDhwtZP7rcX9+gVk1SqM/NvHnvLgdVxCQbg1E0z/rSkLvwQEAKI1
-	 82i+fw2LoXbRHjQV17lmjqIEsKctHSWTRVD6/xHaiVwXDM4h9r1GyiVE2kK++Hh8wHgGC
-	 T1DPlcOJYI67Sk012GMi0EiDJw6Bua+aMWaSFPgBm1e03O3erVQfkT5K8rJoA8VZsGEi1
-	 MUIfZzn46x04BQdmD+WqjL8/aeiteRg3Lx+PrvWIqOFN9f9sZiPLlfqAQ5fPDGLXAwQ==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=lq2EGq9ii4JsCF8crlkBRrC1thZkQlkB0oovAM4LYv0=;
+	b=w+esAiHZ/lC+/ESVTCl+u5J27zMOSq6Q7SbD8Sw+j0wUj73JCmceSroe1X8hZbYSE682
+	 vPMQrZ0utOwLyJdnSd1wa89j3dMA7n81cBaBlGL6ho3UP5252lSmHidUbQnSGafPp1IKm
+	 a0C3b5vgjz7NwTJQg1kMuW706VEdgcHIZAUf6R70Tooy0GY+UVm/NyQHIwyACGw0LfAo5
+	 Oyli3FKnd54or4U0AfM5j618my8yqKOekD+jUVGNNg1gAwSGbKL64DMiUwKMXmZXSoyGY
+	 EvZQnOxrUgnX8GCbvC4pbAkZDbcOrjWqgMGFz226K+Jx2B05xUzy7fqnraQbYyttlTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OBndfYhd;
-	arc=none smtp.remote-ip=209.85.221.178
-Received: from mail-vk1-f178.google.com (mail-vk1-f178.google.com [209.85.221.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M1qnzk7B;
+	arc=none smtp.remote-ip=209.85.221.175
+Received: from mail-vk1-f175.google.com (mail-vk1-f175.google.com [209.85.221.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6997F606A681
-	for <linux-bluetooth@vger.kernel.org>; Thu,  3 Dec 2026 18:14:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6997F606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71BC9606A33D
+	for <linux-bluetooth@vger.kernel.org>; Thu,  3 Dec 2026 18:14:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71BC9606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OBndfYhd
-Received: by mail-vk1-f178.google.com with SMTP id 71dfb90a1353d-5eac6c5f927so11605e0c.0
-        for <linux-bluetooth@vger.kernel.org>; Thu, 03 Dec 2026 10:14:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M1qnzk7B
+Received: by mail-vk1-f175.google.com with SMTP id 71dfb90a1353d-5ee1e4e3abcso6753e0c.1
+        for <linux-bluetooth@vger.kernel.org>; Thu, 03 Dec 2026 10:14:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796321692; x=1796926492; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Uh/4/2oC+vxnJhXIQ1EIjCDmxUVYk1L3O6WwoxzNBmU=;
-        b=OBndfYhdG94x76EfigS43posxHZEY78kb3TiDeVuO8ZlJCoaN77BcH6b/Vn5eWPW6R
-         +iU9CRwANeT+DPyswx000MhhZJm4DLo3ZX/VFOh5q3Zr6HXJxt5hvMekjqcMT9syCKjl
-         +J/4PQ0IgrUqhkKplb0O9LGSpuQYu0UMiKNQwul2kJn+ETYEHcyZH1SlW41BlovMH51y
-         IVqLRsGvpv4RsRnE1mV6fR5ig7Ky9c7IdwYHZq+gZc/AkCj497koQg73sBbeDMZseNGO
-         Q82DQSL+15f9dVlCpkAU7xbuH8GjllpAlzO0ISRwTAOGuKU6AZ9CgKnscXgbTppqHePg
-         bBvQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796321692; x=1796926492;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=gmail.com; s=20260707; t=1796321693; x=1796926493; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=Uh/4/2oC+vxnJhXIQ1EIjCDmxUVYk1L3O6WwoxzNBmU=;
-        b=J4dSsj4eYgOdPTDwCYk76E0GkxyJTUuNHed9dLLyCXzwXA5KRTLRjbSoOGiC5W5oKa
-         thJ5PHsjefccoVFa4BpUWNwTADCuxO+pziDr5wgTzcZdwk5a8SXI4DtWaB3GP0qG6Ha7
-         QfMBltQHWms1RTn71fRW7yuv/B1ij479SfaG3PdokjgHBnra6BLHy1J34nVey9MJOOP+
-         iA7MSM081mPR/88ICCrYc+Di4IQ59MdGdsPgyqQFF6tcJijEj8YWt27lPqxIEWGM4Pba
-         9dQjZymx7/M//a0wgp61IgPoh3HLyqQ7PiiNiPWDbfZS6kLb6AlfvXALpODnS4g/OrPT
-         j4PQ==
-X-Gm-Message-State: APuU4Z8RyMQoNyEE55+vow3H+DAvIKjeh4DtB7Td5TXWsKofGfYNOLyI
-	HxYPaFVihS8do05GNH5T1RMtQYr1gCSjs6Kml8ec01Jq5XhJxHbTAtkRBshKqn+d
-X-Gm-Gg: AZFdTZepYTVU71Kl77AIxnJEyhNJ6muWEHdts1a4h1gmj67AEN4kq6SissHLoYc5ja3
-	xyL31PVhuGvX6qPLDsdUL9dTh7RrTzYe8/NIeggMz64m6s+IFhtVWNZVEDLuQjNX4qM3DAPPaga
-	cE5pIclbuKr7muY79ezzdbP/n1WCSd2CN0eLBrPtJx3eWBcc4GMG0j029+9UlvnFxBS5aSXMKig
-	C6EDZlr+dCv5VzCXe+2jlDu4RkE/5vv6bDXl57E0ll7nHTk0TEXoVrt4a+9pft8deuxSPl2bS4K
-	aHMfL1OiiwP5aKx0DTAZj5U3FkwT7268fmapWlVsiwBT2ToxtKiLy9prM54SUt7QbldZojuvk69
-	dTAaGtPqddunOojBJLSer/513nMfttJ0vDZ6JI+CJdPFtpU2EVqwqPdtSf0+ygQsB3tp/Txwh0s
-	MT/E9RhnE/SFoMmG6+Xy/XJ1eEhxdI2fva4rAtEPkIAvLqM/1J2q7a8Of/CLAt/XD32u2oTcHWm
-	Fx+7Q1EAolulIrUwd4yI8lUczTgiLCsIkp3pMKS+Aqlq4YaHKi1Dq9NBFrgrl1t+Hxq0sS7y419
-	dj7yebck4NTaeGDzrkCOu1FpfPpoZGyhCVYA+p8LjmHHW4STQzIOcYqY+duuVPMN7aj1QI6hYLo
-	gJPlnyisJM+PxkNGsUdYHBb2lpsBz3eQsDkb3x6nFRxNs1gMHb1bRTVrwg/iMoSibtNQYj97x8J
-	fo
-X-Received: by 2002:a05:6122:9003:b0:5ee:b4a:681f with SMTP id 71dfb90a1353d-5ee8af6c710mr29393314e0c.20.1796321692237;
-        Thu, 03 Dec 2026 10:14:52 -0800 (PST)
+        bh=lq2EGq9ii4JsCF8crlkBRrC1thZkQlkB0oovAM4LYv0=;
+        b=M1qnzk7BJr0oMNB6IgkWD3Y0NC8RrRa2ayYailt4IJJ14LJt+DUUZNdKk8XjdmbNCv
+         fP1pICaIOL9CrCZwepY2MbVUlH4Mef/NZb3pbr3o6hG7rmI/JzIY+1os/RUcA//ot039
+         4xYcaVii/plBMS0vE6Pmg33PIElVZqdLZ7g7VJdPkNUwiUifjUjukO553kI/ReSkugJH
+         fqLBrZkbWSc0NP0EtOwzj6jwir6RZjL/0jFdw4K5yEZrUjozyY/eVHh+zg4PBKS4AnOl
+         MOK9/c/cEROsI+TmT9/j9LgO+bR1vC/OMP+OFR7LvhPC1/0S1rMj6NfzdDD4vZKE618g
+         0AFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796321693; x=1796926493;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=lq2EGq9ii4JsCF8crlkBRrC1thZkQlkB0oovAM4LYv0=;
+        b=PBAXMdLR1Hdzad56EKzEJUlEeQcFxdAu4xmmZ1W4p4y2P8paVafD2EPc7b91MJpQ9i
+         evT0/WPxy/HITwwJA1vE9jxFENoURsguvhqyeJzpgaoT/7bvsqXFAV4FcHh+Gz5BM2KU
+         VX6RDgmA9ro6ABpVYI9v7QjC4Sgj5I02iigv/dfwJkWR6y5fL8TFu06Ub3VQk9+81xZY
+         N+Nj/DTWskSmbdIwVb9sMvkrp1KXOrSJCvylDWW73E3K1b02X7C7BazmsWBzCKn2maaX
+         Gx2KeVk5Vt5sYQPbZah1CLea0ulSZk145SXajE1WqShzYK7016b5kJvLjaCrQ4kTkwSW
+         wenQ==
+X-Gm-Message-State: APuU4Z9+96Hbpn1NF0IJT91tXjzntmpatDS2aHa7g7U9mpaTHotEHZFz
+	xFySVG4n9agqkoA5Nyu2K/Kr9KDrtt4DllF1qlqTFTEF3FrLcEGe4/ojRPG+z355
+X-Gm-Gg: AZFdTZd5NJQ7x27JMTA2FouKDL7WIl04uWNPvIrLMCH5RM7tJtjLhekZqS+Lf91u9Iw
+	5TzD6LMyLaOPgbbCwrExl21RFShMl9tnjwKUZlr5/VSaz3I0V5mWRJAGOKX1tvcJ0ac8vgeacDU
+	fCHCvwzPRGYkD4+mcT2jHka3bfYNdu68BhRVVlxhEoTp5K9dNDxI6uiq35ayQ8e/d5dThonQ/yr
+	yF++QOHU7/ABXrJQg3/D7ik9duW78C2GW7ZBuS1hvv+gNI9kDihO3kmZnP69F4RFmmMRxoGeYqy
+	Ngm2Jk5qiIhQTCGpW9lezMIjmR68LrGU0Dms9aqSX9w1q3XVulc/83DAWthUKjP1Yfj2cqXGREz
+	FJMIyXGhC9rxCX/PjO9LRgjVwjhPT1eKA/PhUox73nK873OW8nnUt2EswFa51/jm/M9kj0Jy1/z
+	Tro0VTWdu/AXylWcDoWvebkLecJit1kna8/NM7Ki1svKGWNvEx43uvmTXw/0I5Sro8T4LYe1uKW
+	Fcv5BO2Rj2tlcvGhtS2/QaiO92S6WvDz+2gkwyMYiuT+0JbwJ9uSWGsR4SmuaBHsueERU8PM5qr
+	9kQomc7e8Q/+YoRSEMEtmJwb07AMUMHMatWWP2bgspdm3NDPncE4DSa8Kjyez5C2DZmWaMqhrzF
+	ye3M2Q2hePfinGrIZ7n1ybcDtAqW6gSsmcoxSPiDxNHqmqhmaNDNs4CI=
+X-Received: by 2002:a05:6122:218e:b0:5ec:d5e1:ee27 with SMTP id 71dfb90a1353d-5ee8af60a30mr30387221e0c.20.1796321693494;
+        Thu, 03 Dec 2026 10:14:53 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5ee8b653081sm42438243e0c.16.2026.12.03.10.14.51
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5ee8b653081sm42438243e0c.16.2026.12.03.10.14.52
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 10:14:51 -0800 (PST)
+        Thu, 03 Dec 2026 10:14:53 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v1 0/2] l2cap-tester: Add tests for changing LE security with SMP pending
-Date: Thu,  3 Dec 2026 13:14:40 -0500
-Message-ID: <20261203181442.774979-1-luiz.dentz@gmail.com>
+Subject: [PATCH BlueZ v1 1/2] emulator: Add helpers to hold SMP and send LE credits
+Date: Thu,  3 Dec 2026 13:14:41 -0500
+Message-ID: <20261203181442.774979-2-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261203181442.774979-1-luiz.dentz@gmail.com>
+References: <20261203181442.774979-1-luiz.dentz@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -97,28 +100,129 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-This adds emulator helpers to hold SMP while a security upgrade is
-pending and to send LE credits from the peer, and l2cap-tester cases
-using them to check that credits don't resume an LE CoC before the
-upgrade completes and that data received meanwhile is not dropped.
+Add bthost_hold_smp() and bthost_release_smp() to hold the first SMP
+PDU received and only process it when released, so tests can act while
+a security procedure is pending, and bthost_send_le_credits() to send
+an LE Flow Control Credit packet for a given channel.
 
-This is the companion userspace set of the kernel set:
+Assisted-by: OpenCode:claude-opus-5.5
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+---
+ emulator/bthost.c | 57 +++++++++++++++++++++++++++++++++++++++++++++++
+ emulator/bthost.h |  4 ++++
+ 2 files changed, 61 insertions(+)
 
-  [PATCH v17 0/2] Bluetooth: L2CAP: Fix LE credits resuming channels
-  pending security
-
-Without the kernel set, L2CAP LE Client Change Sec - Credits fails with
-"Channel resumed with security pending".
-
-Luiz Augusto von Dentz (2):
-  emulator: Add helpers to hold SMP and send LE credits
-  l2cap-tester: Add tests for changing LE security with SMP pending
-
- emulator/bthost.c    |  57 ++++++++++++++
- emulator/bthost.h    |   4 +
- tools/l2cap-tester.c | 179 +++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 240 insertions(+)
-
+diff --git a/emulator/bthost.c b/emulator/bthost.c
+index afc83891778e..e0c70a3babc8 100644
+--- a/emulator/bthost.c
++++ b/emulator/bthost.c
+@@ -170,6 +170,8 @@ struct btconn {
+ 	struct iso_hook *iso_hook;
+ 	struct btconn *next;
+ 	void *smp_data;
++	void *smp_held;
++	uint16_t smp_held_len;
+ 	uint16_t recv_len;
+ 	uint16_t data_len;
+ 	void *recv_data;
+@@ -276,6 +278,7 @@ struct bthost {
+ 	bool reject_user_confirm;
+ 	bool hold_auth_request;
+ 	bool auth_request_held;
++	bool hold_smp;
+ 	bool auth_request_pin;
+ 	bool l2cap_rsp_pending;
+ 	uint8_t auth_request_bdaddr[6];
+@@ -330,6 +333,8 @@ static void btconn_free(struct btconn *conn)
+ 	if (conn->smp_data)
+ 		smp_conn_del(conn->smp_data);
+ 
++	free(conn->smp_held);
++
+ 	while (conn->l2conns) {
+ 		struct l2conn *l2conn = conn->l2conns;
+ 
+@@ -3339,6 +3344,14 @@ static void process_l2cap(struct bthost *bthost, struct btconn *conn,
+ 		l2cap_le_sig(bthost, conn, data.iov_base, data.iov_len);
+ 		break;
+ 	case 0x0006:
++		/* Hold the first SMP PDU until bthost_release_smp() */
++		if (bthost->hold_smp && !conn->smp_held) {
++			conn->smp_held = util_memdup(data.iov_base,
++							data.iov_len);
++			conn->smp_held_len = data.iov_len;
++			break;
++		}
++
+ 		smp_data(conn->smp_data, data.iov_base, data.iov_len);
+ 		break;
+ 	case 0x0007:
+@@ -4346,6 +4359,50 @@ void bthost_release_auth_request(struct bthost *bthost)
+ 	}
+ }
+ 
++void bthost_send_le_credits(struct bthost *bthost, uint16_t handle,
++						uint16_t cid, uint16_t credits)
++{
++	struct bt_l2cap_pdu_le_flowctl_creds creds;
++	struct btconn *conn;
++	struct l2conn *l2conn;
++
++	conn = bthost_find_conn(bthost, handle);
++	if (!conn)
++		return;
++
++	l2conn = btconn_find_l2cap_conn_by_dcid(conn, cid);
++	if (!l2conn)
++		return;
++
++	creds.cid = cpu_to_le16(l2conn->scid);
++	creds.credits = cpu_to_le16(credits);
++	l2cap_sig_send(bthost, conn, BT_L2CAP_PDU_LE_FLOWCTL_CREDS, 0,
++							&creds, sizeof(creds));
++}
++
++void bthost_hold_smp(struct bthost *bthost, bool hold)
++{
++	bthost->hold_smp = hold;
++}
++
++void bthost_release_smp(struct bthost *bthost, uint16_t handle)
++{
++	struct btconn *conn;
++	void *pdu;
++
++	bthost->hold_smp = false;
++
++	conn = bthost_find_conn(bthost, handle);
++	if (!conn || !conn->smp_held)
++		return;
++
++	pdu = conn->smp_held;
++	conn->smp_held = NULL;
++
++	smp_data(conn->smp_data, pdu, conn->smp_held_len);
++	free(pdu);
++}
++
+ void bthost_set_l2cap_rsp_pending(struct bthost *bthost, bool enable)
+ {
+ 	bthost->l2cap_rsp_pending = enable;
+diff --git a/emulator/bthost.h b/emulator/bthost.h
+index 92aaf42305da..1253a24a367e 100644
+--- a/emulator/bthost.h
++++ b/emulator/bthost.h
+@@ -208,6 +208,10 @@ void bthost_set_auth_req(struct bthost *bthost, uint8_t auth_req);
+ uint8_t bthost_get_auth_req(struct bthost *bthost);
+ void bthost_hold_auth_request(struct bthost *bthost, bool hold);
+ void bthost_release_auth_request(struct bthost *bthost);
++void bthost_hold_smp(struct bthost *bthost, bool hold);
++void bthost_release_smp(struct bthost *bthost, uint16_t handle);
++void bthost_send_le_credits(struct bthost *bthost, uint16_t handle,
++						uint16_t cid, uint16_t credits);
+ void bthost_set_l2cap_rsp_pending(struct bthost *bthost, bool enable);
+ void bthost_set_conn_encrypt(struct bthost *bthost, uint16_t handle,
+ 							uint8_t encr_mode);
 -- 
 2.56.1
 
