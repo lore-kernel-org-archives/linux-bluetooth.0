@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.122
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.103
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323293;
-	b=5XriL4o7bDtoUCluDb99MEh+YavPnGUnEIm93RgalRZH8p8nArnYhRo+SbZcw49NxPfK
-	 qPFPwNOzbRUJ14k83qwGeOIbya2tgKkPXxbvqn+EvJcaocMEkHxai0DtkFKUQKS714Ed4
-	 uCOiXoKmqBtto5VT6F9u2z17JIOEP2QY7dp071JopyOUU7IUgciKRR5UxybBtuOJSQChN
-	 yqRfD8Eqje7EyirueUodPF7764Q2BdgH4O2aQ/miDVdFuWwagDSxh0X6ISMUBEFyi+K9M
-	 mEICxSDwlp6TEqVj8hYBjYsrwUz9v5szceWvyo5IF2bievX4VZQMN7uuT/um1WMRcAw==
+	t=1796323307;
+	b=DbC3kB2DBPyqkF3zH9TUnolefbkGE+mGHZfTbF/XbkxC4/Vz3VE+0V1hDRtw4SYb9kUF
+	 1eFf/flW0kQG8uVgpMgCxTSYo5za/YwUFi9fekRHbpok9I/UnsuZY1bNCDCBKrORbLIQA
+	 rAaUTvyreMmQyh1FrnNBzGKwnf8+VbJdP7a7C1NlUZpVAGa/iwiUq8yMlrh1+IvK847jF
+	 jAhe7HIEz3EsFKyw99y5cn70C4yFyEGsZU8RN1qVlYoKqQBCn9Ru9sykCSP1brDKPF6oi
+	 xgJ4ukHMF9QWedIn5iQo8JOqqBpWPXKXXHTNYji/4PP+EbEfCHH/QWMFrE8F6AUsnPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323293;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323307;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=K+cHwVPmXdiEaGVwy8K/5Vwl7ddriVZcw6G4CkL5vYU=;
-	b=MotEzPuf8GkeqYIZDrNcwJTuW5V0sp3n0v7kcgaEpT4bfG3HQIoD3NBkk4axU+PduC7C
-	 o+iuuZuSSiTwbkYK7br4MnLTcuJgg2FKHREyP8yAtBLcZ36nK33bliALYa08dRedy9COk
-	 Dmr4uYhMKThFA0nt9CdcdSY6qVMDNAWiwMix8CiR9VzB5Q7VvAHYA677FmqeqK5LeH+ez
-	 NC+2sqaBuSJQKcQncI0y8zAldtmD8Qul1NqeuT9GA7dkqwmcSF8XsFwsybOG7igf4fnPV
-	 4Guz9zC+MLgEamJt1MxQODnT7BD5tYWwuzzasL+RT51Vhzw65Uoa4NJgLURTtIL7Pyg==
+	bh=21fVaXDIRz0BtKv0yQmk0sbIn+akDTQHMqyHhImrto8=;
+	b=H71B2HSFcZgLNZmUA3Lhfd2bFmw8BjxSsa1psgxD7WPOu2/YOdCi6plkxW1jev/weeUs
+	 wF98ViO6J1ZdEZp5IaYyrZ32imIeOe3us+dKOfY4+1bLoCxHuVCYkbsqC9jSBWjcVwYXr
+	 uIvVxOSoQ06gzWCFrPzDl44bgKeCjOlgOGYCLbfYvdoZydKpY1R+/C2MNjDGgu7L5GfM3
+	 PbquM1u/bjrkgHB3Yv/TdO/QE+Qjha6fOAWdOKtaonPfVvs1z3d10+fTVsIKQa8xTTfle
+	 DENS9gXmxt3QstSUyh4kK0IVTYCJBhJQvfBgtEgJB7+f5viCFXq9Suef0xHMkBc8Mhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=proton.me;
 	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=ffjxtajxsrarzokgpqrdhmkyru.protonmail2 header.b=mKgf5LsM;
-	arc=none smtp.remote-ip=109.224.244.122
-Received: from mail-244122.protonmail.ch (mail-244122.protonmail.ch [109.224.244.122])
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=enyrcxm2fvbkroefqsca6q5i7m.protonmail2 header.b=JHaEqwog;
+	arc=none smtp.remote-ip=185.70.43.103
+Received: from mail-43103.protonmail.ch (mail-43103.protonmail.ch [185.70.43.103])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82C48606A32F
-	for <linux-bluetooth@vger.kernel.org>; Thu,  3 Dec 2026 18:41:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82C48606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCCE9606A322
+	for <linux-bluetooth@vger.kernel.org>; Thu,  3 Dec 2026 18:41:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCCE9606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=ffjxtajxsrarzokgpqrdhmkyru.protonmail2 header.b=mKgf5LsM
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=enyrcxm2fvbkroefqsca6q5i7m.protonmail2 header.b=JHaEqwog
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=ffjxtajxsrarzokgpqrdhmkyru.protonmail2; t=1796323290;
-	x=1796582490; bh=K+cHwVPmXdiEaGVwy8K/5Vwl7ddriVZcw6G4CkL5vYU=;
+	s=enyrcxm2fvbkroefqsca6q5i7m.protonmail2; t=1796323301;
+	x=1796582501; bh=21fVaXDIRz0BtKv0yQmk0sbIn+akDTQHMqyHhImrto8=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=mKgf5LsMd18K3s1Pk+BWrOv4zTyuze/as8HG+n2lW4BshaKTUMjdNzPVqg0e34ODN
-	 8v3hikHCzJosyPwYiALj14GlLDZPd29a9wGi6nqCexwe4GRlefOd2EMT5A8Wb0Iq1+
-	 8em70CTFMEZqATdlye3O6I/zp40Xp7hn1M/L9Fso6GY5YOsjFSvB/oWR5aikc997Rr
-	 D7UtxGkv92HeZw05FUEmfu/gi5OMRjvtMz0xg5Lk+Ndw0pAOX2TOr4CsBy5BsxRwsT
-	 uGDg3Y3VCUf8KGx3I1hAIIjjYb+F/MIOAvtGwWAchuyK+6d/oQJemAer4RKahL/okQ
-	 6kO5JxjmDLoiA==
-Date: Thu, 03 Dec 2026 18:41:27 +0000
+	b=JHaEqwogOie/2AFBlZRHXZd2tZTWlK1mM7qkMP/aKTnTIxx2yxG7yvCFXABpgu0bS
+	 gFpS8AsC3wEZe6ooigQOibExEthXdcFsakoKp+5AAZc0WhRxKlaU2At2PWpJ268Jn3
+	 /6x6J46AVBeFSFXm0bNgK1q5lUZ2ZNG5L/p87jjfVF7RTkfiWzaxgauhIhcUBK2bK+
+	 BdN3vyhHTt3Csi1yFSa9idLqP/iKMmxFb3dqerrj15/mvGfhl4rPnBHCizLzEscVbz
+	 l61ONH26Uf1+oq91whSWqgvLFqst/XgPnAV7CdS8GXDEn8CmULNuQcqXaLyAW+sxxx
+	 lqZhpiQMBvR7w==
+Date: Thu, 03 Dec 2026 18:41:37 +0000
 To: linux-bluetooth@vger.kernel.org
 From: Kyle Pepper <cochcoder@proton.me>
 Cc: luiz.dentz@gmail.com, marcel@holtmann.org
-Subject: [RFC PATCH v3 1/2] Bluetooth: Allow custom matching of synchronous LE events
-Message-ID: <20261203184044.134357-2-cochcoder@proton.me>
+Subject: [RFC PATCH v3 2/2] Bluetooth: Load LE connection event length hints through MGMT
+Message-ID: <20261203184044.134357-3-cochcoder@proton.me>
 In-Reply-To: <20261203184044.134357-1-cochcoder@proton.me>
 References: <20261203184044.134357-1-cochcoder@proton.me>
 Feedback-ID: 97716137:user:proton
-X-Pm-Message-ID: ccc04b100d9f03e1e45ab18c01d4179af31d440f
+X-Pm-Message-ID: 2a9d92a0ab9eccc313cc4833d126a7b7979c3351
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -67,242 +67,312 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-LE Connection Update Complete includes a connection handle, but the
-synchronous HCI request can complete on the event code alone. An update
-for a different connection can therefore complete the wrong request.
+LE connection event length hints are connection parameters. Expose
+them through a privileged per-peer MGMT command instead of the socket
+option proposed in v2. Keep the existing Load Connection Parameters
+wire format unchanged.
 
-Allow a synchronous LE event request to install an optional matcher.
-Use it for LE Connection Update Complete to check the command and event
-payload lengths, match the connection handle, and return the controller
-status. Events that do not match still go through normal dispatch.
-Callers without a matcher keep event-only completion.
+Store the desired hints for future central connections. For an already
+connected central, queue an LE Connection Update using the current
+connection parameters and report the result after the matching HCI
+completion or an error. Zero for both values clears the stored hints.
+The controller can choose whether to honor the hints.
 
 AI assistance: OpenAI GPT-6 (via Codex).
 
 Signed-off-by: Kyle Pepper <cochcoder@proton.me>
 
 ---
-diff --git a/include/net/bluetooth/bluetooth.h b/include/net/bluetooth/blue=
-tooth.h
-index 777bc1a..cc0a931 100644
---- a/include/net/bluetooth/bluetooth.h
-+++ b/include/net/bluetooth/bluetooth.h
-@@ -572,8 +572,12 @@ int hci_ethtool_ts_info(unsigned int index, int sk_pro=
-to,
- #define HCI_REQ_START=09BIT(0)
- #define HCI_REQ_SKB=09BIT(1)
+diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_c=
+ore.h
+index 4aa0b49..ce6ca4e 100644
+--- a/include/net/bluetooth/hci_core.h
++++ b/include/net/bluetooth/hci_core.h
+@@ -784,6 +784,8 @@ struct hci_conn {
+ =09__u16=09=09le_conn_min_interval;
+ =09__u16=09=09le_conn_max_interval;
+ =09__u16=09=09le_conn_interval;
++=09__le16=09=09le_min_ce_len;
++=09__le16=09=09le_max_ce_len;
+ =09__u16=09=09le_conn_latency;
+ =09__u16=09=09le_supv_timeout;
+ =09__u16=09=09le_rate_interval;
+@@ -883,6 +885,8 @@ struct hci_conn_params {
+ =09u16 conn_max_interval;
+ =09u16 conn_latency;
+ =09u16 supervision_timeout;
++=09__le16 min_ce_len;
++=09__le16 max_ce_len;
 =20
-+typedef bool (*hci_req_match_t)(const struct sk_buff *cmd,
-+=09=09=09       const struct sk_buff *event, u8 *status);
+ =09u16 rate_min_interval;
+ =09u16 rate_max_interval;
+diff --git a/include/net/bluetooth/mgmt.h b/include/net/bluetooth/mgmt.h
+index 17bdd63..7860393 100644
+--- a/include/net/bluetooth/mgmt.h
++++ b/include/net/bluetooth/mgmt.h
+@@ -912,6 +912,14 @@ struct mgmt_cp_load_conn_subrate {
+ } __packed;
+ #define MGMT_LOAD_CONN_SUBRATE_SIZE=092
+=20
++#define MGMT_OP_LOAD_CONN_EVENT_LEN=090x005D
++struct mgmt_cp_load_conn_event_len {
++=09struct mgmt_addr_info addr;
++=09__le16 min_ce_len;
++=09__le16 max_ce_len;
++} __packed;
++#define MGMT_LOAD_CONN_EVENT_LEN_SIZE=0911
 +
- struct hci_ctrl {
- =09struct sock *sk;
-+=09hci_req_match_t req_match;
- =09u16 opcode;
- =09u8 req_flags;
- =09u8 req_event;
-diff --git a/include/net/bluetooth/hci_sync.h b/include/net/bluetooth/hci_s=
-ync.h
-index eab827d..24cd69d 100644
---- a/include/net/bluetooth/hci_sync.h
-+++ b/include/net/bluetooth/hci_sync.h
-@@ -37,6 +37,14 @@ struct hci_cmd_sync_work_entry {
- };
-=20
- struct adv_info;
-+struct hci_cp_le_conn_update;
-+
-+int __hci_cmd_sync_le_match(struct hci_dev *hdev, u16 opcode, u32 plen,
-+=09=09=09    const void *param, u8 event, u32 timeout,
-+=09=09=09    hci_req_match_t match);
-+int hci_le_conn_update_cmd_sync(struct hci_dev *hdev,
-+=09=09=09=09const struct hci_cp_le_conn_update *cp,
-+=09=09=09=09u32 timeout);
-=20
- struct sk_buff *hci_cmd_sync_alloc(struct hci_dev *hdev, u16 opcode, u32 p=
-len,
- =09=09=09=09   const void *param, struct sock *sk);
+ #define MGMT_EV_CMD_COMPLETE=09=090x0001
+ struct mgmt_ev_cmd_complete {
+ =09__le16=09opcode;
 diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
-index 5b7526a..cbad116 100644
+index cbad116..3992ac2 100644
 --- a/net/bluetooth/hci_conn.c
 +++ b/net/bluetooth/hci_conn.c
-@@ -542,10 +542,7 @@ static int le_conn_update_sync(struct hci_dev *hdev, v=
-oid *data)
+@@ -536,8 +536,8 @@ static int le_conn_update_sync(struct hci_dev *hdev, vo=
+id *data)
+ =09cp.conn_interval_max=09=3D cpu_to_le16(d->max);
+ =09cp.conn_latency=09=09=3D cpu_to_le16(d->latency);
+ =09cp.supervision_timeout=09=3D cpu_to_le16(d->to_multiplier);
+-=09cp.min_ce_len=09=09=3D cpu_to_le16(0x0000);
+-=09cp.max_ce_len=09=09=3D cpu_to_le16(0x0000);
++=09cp.min_ce_len=09=09=3D conn->le_min_ce_len;
++=09cp.max_ce_len=09=09=3D conn->le_max_ce_len;
+ =09timeout=09=09=09=3D conn->conn_timeout;
 =20
  =09hci_dev_unlock(hdev);
-=20
--=09err =3D __hci_cmd_sync_status_sk(hdev, HCI_OP_LE_CONN_UPDATE,
--=09=09=09=09       sizeof(cp), &cp,
--=09=09=09=09       HCI_EV_LE_CONN_UPDATE_COMPLETE,
--=09=09=09=09       timeout, NULL);
-+=09err =3D hci_le_conn_update_cmd_sync(hdev, &cp, timeout);
- =09if (err)
- =09=09return err;
-=20
 diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index 749963d..67405de 100644
+index 67405de..a3e624a 100644
 --- a/net/bluetooth/hci_event.c
 +++ b/net/bluetooth/hci_event.c
-@@ -8486,18 +8486,28 @@ static void hci_le_meta_evt(struct hci_dev *hdev, v=
-oid *data,
- {
- =09struct hci_ev_le_meta *ev =3D data;
- =09const struct hci_le_ev *subev;
-+=09struct sk_buff *cmd;
-+=09hci_req_match_t match;
-+=09u8 result =3D 0;
+@@ -7640,8 +7640,8 @@ static void hci_le_remote_conn_param_req_evt(struct h=
+ci_dev *hdev, void *data,
+ =09cp.interval_max =3D ev->interval_max;
+ =09cp.latency =3D ev->latency;
+ =09cp.timeout =3D ev->timeout;
+-=09cp.min_ce_len =3D 0;
+-=09cp.max_ce_len =3D 0;
++=09cp.min_ce_len =3D hcon->le_min_ce_len;
++=09cp.max_ce_len =3D hcon->le_max_ce_len;
 =20
- =09bt_dev_dbg(hdev, "subevent 0x%2.2x", ev->subevent);
+ =09hci_send_cmd(hdev, HCI_OP_LE_CONN_PARAM_REQ_REPLY, sizeof(cp), &cp);
 =20
- =09/* Only match event if command OGF is for LE */
--=09if (hdev->req_skb &&
--=09   (hci_opcode_ogf(hci_skb_opcode(hdev->req_skb)) =3D=3D 0x08 ||
--=09    hci_skb_opcode(hdev->req_skb) =3D=3D HCI_OP_NOP) &&
--=09    hci_skb_event(hdev->req_skb) =3D=3D ev->subevent) {
--=09=09*opcode =3D hci_skb_opcode(hdev->req_skb);
--=09=09hci_req_cmd_complete(hdev, *opcode, 0x00, req_complete,
--=09=09=09=09     req_complete_skb);
-+=09hci_dev_lock(hdev);
-+=09cmd =3D hdev->req_skb;
-+=09if (cmd && (hci_opcode_ogf(hci_skb_opcode(cmd)) =3D=3D 0x08 ||
-+=09=09    hci_skb_opcode(cmd) =3D=3D HCI_OP_NOP) &&
-+=09    hci_skb_event(cmd) =3D=3D ev->subevent) {
-+=09=09match =3D bt_cb(cmd)->hci.req_match;
-+=09=09if (!match || (READ_ONCE(hdev->req_status) =3D=3D HCI_REQ_PEND &&
-+=09=09=09       match(cmd, skb, &result))) {
-+=09=09=09*opcode =3D hci_skb_opcode(cmd);
-+=09=09=09*status =3D result;
-+=09=09=09hci_req_cmd_complete(hdev, *opcode, result, req_complete,
-+=09=09=09=09=09     req_complete_skb);
-+=09=09}
- =09}
-+=09hci_dev_unlock(hdev);
-=20
- =09subev =3D &hci_le_ev_table[ev->subevent];
- =09if (!subev->func)
 diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index ee426ff..26d438f 100644
+index 26d438f..a4c4dae 100644
 --- a/net/bluetooth/hci_sync.c
 +++ b/net/bluetooth/hci_sync.c
-@@ -74,6 +74,7 @@ struct sk_buff *hci_cmd_sync_alloc(struct hci_dev *hdev, =
-u16 opcode, u32 plen,
-=20
- =09hci_skb_pkt_type(skb) =3D HCI_COMMAND_PKT;
- =09hci_skb_opcode(skb) =3D opcode;
-+=09bt_cb(skb)->hci.req_match =3D NULL;
-=20
- =09/* Grab a reference if command needs to be associated with a sock (e.g.
- =09 * likely mgmt socket that initiated the command).
-@@ -87,7 +88,8 @@ struct sk_buff *hci_cmd_sync_alloc(struct hci_dev *hdev, =
-u16 opcode, u32 plen,
+@@ -7599,8 +7599,8 @@ static void set_ext_conn_params(struct hci_conn *conn=
+,
+ =09p->conn_interval_max =3D cpu_to_le16(conn->le_conn_max_interval);
+ =09p->conn_latency =3D cpu_to_le16(conn->le_conn_latency);
+ =09p->supervision_timeout =3D cpu_to_le16(conn->le_supv_timeout);
+-=09p->min_ce_len =3D cpu_to_le16(0x0000);
+-=09p->max_ce_len =3D cpu_to_le16(0x0000);
++=09p->min_ce_len =3D conn->le_min_ce_len;
++=09p->max_ce_len =3D conn->le_max_ce_len;
  }
 =20
- static void hci_cmd_sync_add(struct hci_request *req, u16 opcode, u32 plen=
-,
--=09=09=09     const void *param, u8 event, struct sock *sk)
-+=09=09=09     const void *param, u8 event, struct sock *sk,
-+=09=09=09     hci_req_match_t match)
+ static int hci_le_ext_create_conn_sync(struct hci_dev *hdev,
+@@ -7703,11 +7703,15 @@ static int hci_le_create_conn_sync(struct hci_dev *=
+hdev, void *data)
+ =09=09conn->le_conn_max_interval =3D params->conn_max_interval;
+ =09=09conn->le_conn_latency =3D params->conn_latency;
+ =09=09conn->le_supv_timeout =3D params->supervision_timeout;
++=09=09conn->le_min_ce_len =3D params->min_ce_len;
++=09=09conn->le_max_ce_len =3D params->max_ce_len;
+ =09} else {
+ =09=09conn->le_conn_min_interval =3D hdev->le_conn_min_interval;
+ =09=09conn->le_conn_max_interval =3D hdev->le_conn_max_interval;
+ =09=09conn->le_conn_latency =3D hdev->le_conn_latency;
+ =09=09conn->le_supv_timeout =3D hdev->le_supv_timeout;
++=09=09conn->le_min_ce_len =3D 0;
++=09=09conn->le_max_ce_len =3D 0;
+ =09}
+=20
+ =09hci_dev_unlock(hdev);
+@@ -7754,8 +7758,8 @@ static int hci_le_create_conn_sync(struct hci_dev *hd=
+ev, void *data)
+ =09cp.conn_interval_max =3D cpu_to_le16(conn->le_conn_max_interval);
+ =09cp.conn_latency =3D cpu_to_le16(conn->le_conn_latency);
+ =09cp.supervision_timeout =3D cpu_to_le16(conn->le_supv_timeout);
+-=09cp.min_ce_len =3D cpu_to_le16(0x0000);
+-=09cp.max_ce_len =3D cpu_to_le16(0x0000);
++=09cp.min_ce_len =3D conn->le_min_ce_len;
++=09cp.max_ce_len =3D conn->le_max_ce_len;
+=20
+ =09/* BLUETOOTH CORE SPECIFICATION Version 5.3 | Vol 4, Part E page 2261:
+ =09 *
+@@ -8242,14 +8246,21 @@ int hci_le_conn_update_sync(struct hci_dev *hdev, s=
+truct hci_conn *conn,
  {
- =09struct hci_dev *hdev =3D req->hdev;
- =09struct sk_buff *skb;
-@@ -112,6 +114,7 @@ static void hci_cmd_sync_add(struct hci_request *req, u=
-16 opcode, u32 plen,
- =09=09bt_cb(skb)->hci.req_flags |=3D HCI_REQ_START;
+ =09struct hci_cp_le_conn_update cp;
 =20
- =09hci_skb_event(skb) =3D event;
-+=09bt_cb(skb)->hci.req_match =3D match;
++=09hci_dev_lock(hdev);
++=09if (!hci_conn_valid(hdev, conn) || conn->state !=3D BT_CONNECTED) {
++=09=09hci_dev_unlock(hdev);
++=09=09return -ENOTCONN;
++=09}
++
+ =09memset(&cp, 0, sizeof(cp));
+ =09cp.handle=09=09=3D cpu_to_le16(conn->handle);
+ =09cp.conn_interval_min=09=3D cpu_to_le16(params->conn_min_interval);
+ =09cp.conn_interval_max=09=3D cpu_to_le16(params->conn_max_interval);
+ =09cp.conn_latency=09=09=3D cpu_to_le16(params->conn_latency);
+ =09cp.supervision_timeout=09=3D cpu_to_le16(params->supervision_timeout);
+-=09cp.min_ce_len=09=09=3D cpu_to_le16(0x0000);
+-=09cp.max_ce_len=09=09=3D cpu_to_le16(0x0000);
++=09cp.min_ce_len=09=09=3D conn->le_min_ce_len;
++=09cp.max_ce_len=09=09=3D conn->le_max_ce_len;
++=09hci_dev_unlock(hdev);
 =20
- =09skb_queue_tail(&req->cmd_q, skb);
+ =09return __hci_cmd_sync_status(hdev, HCI_OP_LE_CONN_UPDATE,
+ =09=09=09=09     sizeof(cp), &cp, HCI_CMD_TIMEOUT);
+diff --git a/net/bluetooth/mgmt.c b/net/bluetooth/mgmt.c
+index 01969ab..bfbd4f5 100644
+--- a/net/bluetooth/mgmt.c
++++ b/net/bluetooth/mgmt.c
+@@ -130,6 +130,7 @@ static const u16 mgmt_commands[] =3D {
+ =09MGMT_OP_MESH_SEND,
+ =09MGMT_OP_MESH_SEND_CANCEL,
+ =09MGMT_OP_HCI_CMD_SYNC,
++=09MGMT_OP_LOAD_CONN_EVENT_LEN,
+ };
+=20
+ static const u16 mgmt_events[] =3D {
+@@ -8590,6 +8591,124 @@ static int load_conn_subrate(struct sock *sk, struc=
+t hci_dev *hdev, void *data,
+ =09=09=09=09 NULL, 0);
  }
-@@ -157,9 +160,10 @@ static void hci_request_init(struct hci_request *req, =
-struct hci_dev *hdev)
- }
 =20
- /* This function requires the caller holds hdev->req_lock. */
--struct sk_buff *__hci_cmd_sync_sk(struct hci_dev *hdev, u16 opcode, u32 pl=
-en,
--=09=09=09=09  const void *param, u8 event, u32 timeout,
--=09=09=09=09  struct sock *sk)
-+static struct sk_buff *hci_cmd_sync_match(struct hci_dev *hdev, u16 opcode=
-,
-+=09=09=09=09=09  u32 plen, const void *param,
-+=09=09=09=09=09  u8 event, u32 timeout, struct sock *sk,
-+=09=09=09=09=09  hci_req_match_t match)
++static int conn_event_len_sync(struct hci_dev *hdev, void *data)
++{
++=09struct mgmt_pending_cmd *cmd =3D data;
++=09struct mgmt_cp_load_conn_event_len *param =3D cmd->param;
++=09struct hci_conn *conn =3D cmd->user_data;
++=09struct hci_cp_le_conn_update cp =3D {};
++=09u16 timeout;
++
++=09hci_dev_lock(hdev);
++=09if (!hci_conn_valid(hdev, conn) || conn->state !=3D BT_CONNECTED) {
++=09=09hci_dev_unlock(hdev);
++=09=09return -ENOTCONN;
++=09}
++
++=09cp.handle =3D cpu_to_le16(conn->handle);
++=09cp.conn_interval_min =3D cpu_to_le16(conn->le_conn_interval);
++=09cp.conn_interval_max =3D cp.conn_interval_min;
++=09cp.conn_latency =3D cpu_to_le16(conn->le_conn_latency);
++=09cp.supervision_timeout =3D cpu_to_le16(conn->le_supv_timeout);
++=09cp.min_ce_len =3D param->min_ce_len;
++=09cp.max_ce_len =3D param->max_ce_len;
++=09timeout =3D conn->conn_timeout;
++=09hci_dev_unlock(hdev);
++
++=09return hci_le_conn_update_cmd_sync(hdev, &cp, timeout);
++}
++
++static void conn_event_len_complete(struct hci_dev *hdev, void *data, int =
+err)
++{
++=09struct mgmt_pending_cmd *cmd =3D data;
++
++=09mgmt_cmd_complete(cmd->sk, hdev->id, cmd->opcode, mgmt_status(err),
++=09=09=09  NULL, 0);
++=09hci_conn_put(cmd->user_data);
++=09mgmt_pending_free(cmd);
++}
++
++static int load_conn_event_len(struct sock *sk, struct hci_dev *hdev,
++=09=09=09       void *data, u16 len)
++{
++=09struct mgmt_cp_load_conn_event_len *cp =3D data;
++=09struct hci_conn_params *params;
++=09struct hci_conn *conn;
++=09u8 status =3D MGMT_STATUS_SUCCESS;
++=09bool new_params;
++=09u8 type;
++
++=09if (!lmp_le_capable(hdev))
++=09=09return mgmt_cmd_status(sk, hdev->id, MGMT_OP_LOAD_CONN_EVENT_LEN,
++=09=09=09=09       MGMT_STATUS_NOT_SUPPORTED);
++
++=09if (cp->addr.type =3D=3D BDADDR_LE_PUBLIC)
++=09=09type =3D ADDR_LE_DEV_PUBLIC;
++=09else if (cp->addr.type =3D=3D BDADDR_LE_RANDOM)
++=09=09type =3D ADDR_LE_DEV_RANDOM;
++=09else
++=09=09goto invalid;
++
++=09if (!bacmp(&cp->addr.bdaddr, BDADDR_ANY) ||
++=09    le16_to_cpu(cp->min_ce_len) > le16_to_cpu(cp->max_ce_len))
++=09=09goto invalid;
++
++=09hci_dev_lock(hdev);
++=09new_params =3D !hci_conn_params_lookup(hdev, &cp->addr.bdaddr, type);
++=09params =3D hci_conn_params_add(hdev, &cp->addr.bdaddr, type);
++=09if (!params) {
++=09=09status =3D MGMT_STATUS_NO_RESOURCES;
++=09=09goto done;
++=09}
++
++=09conn =3D hci_conn_hash_lookup_le(hdev, &cp->addr.bdaddr, type);
++=09if (conn && conn->state =3D=3D BT_CONNECTED &&
++=09    conn->role =3D=3D HCI_ROLE_MASTER) {
++=09=09struct mgmt_pending_cmd *cmd;
++=09=09int err;
++
++=09=09cmd =3D mgmt_pending_new(sk, MGMT_OP_LOAD_CONN_EVENT_LEN, hdev,
++=09=09=09=09       data, len);
++=09=09if (!cmd) {
++=09=09=09status =3D MGMT_STATUS_NO_RESOURCES;
++=09=09=09goto rollback;
++=09=09}
++
++=09=09cmd->user_data =3D hci_conn_get(conn);
++=09=09err =3D hci_cmd_sync_queue(hdev, conn_event_len_sync, cmd,
++=09=09=09=09=09 conn_event_len_complete);
++=09=09if (err) {
++=09=09=09hci_conn_put(conn);
++=09=09=09mgmt_pending_free(cmd);
++=09=09=09status =3D mgmt_status(err);
++=09=09=09goto rollback;
++=09=09}
++
++=09=09conn->le_min_ce_len =3D cp->min_ce_len;
++=09=09conn->le_max_ce_len =3D cp->max_ce_len;
++=09=09params->min_ce_len =3D cp->min_ce_len;
++=09=09params->max_ce_len =3D cp->max_ce_len;
++=09=09hci_dev_unlock(hdev);
++=09=09return 0;
++=09}
++
++=09params->min_ce_len =3D cp->min_ce_len;
++=09params->max_ce_len =3D cp->max_ce_len;
++=09goto done;
++
++rollback:
++=09if (new_params)
++=09=09hci_conn_params_free(params);
++done:
++=09hci_dev_unlock(hdev);
++=09return mgmt_cmd_complete(sk, hdev->id, MGMT_OP_LOAD_CONN_EVENT_LEN,
++=09=09=09=09 status, NULL, 0);
++
++invalid:
++=09return mgmt_cmd_status(sk, hdev->id, MGMT_OP_LOAD_CONN_EVENT_LEN,
++=09=09=09       MGMT_STATUS_INVALID_PARAMS);
++}
++
+ static int set_external_config(struct sock *sk, struct hci_dev *hdev,
+ =09=09=09       void *data, u16 len)
  {
- =09struct hci_request req;
- =09struct sk_buff *skb;
-@@ -169,7 +173,7 @@ struct sk_buff *__hci_cmd_sync_sk(struct hci_dev *hdev,=
- u16 opcode, u32 plen,
+@@ -10058,6 +10177,7 @@ static const struct hci_mgmt_handler mgmt_handlers[=
+] =3D {
+ =09{ mgmt_hci_cmd_sync,       MGMT_HCI_CMD_SYNC_SIZE, HCI_MGMT_VAR_LEN },
+ =09{ load_conn_subrate,       MGMT_LOAD_CONN_SUBRATE_SIZE,
+ =09=09=09=09=09=09HCI_MGMT_VAR_LEN },
++=09{ load_conn_event_len,      MGMT_LOAD_CONN_EVENT_LEN_SIZE },
+ };
 =20
- =09hci_request_init(&req, hdev);
-=20
--=09hci_cmd_sync_add(&req, opcode, plen, param, event, sk);
-+=09hci_cmd_sync_add(&req, opcode, plen, param, event, sk, match);
-=20
- =09WRITE_ONCE(hdev->req_status, HCI_REQ_PEND);
-=20
-@@ -218,8 +222,58 @@ struct sk_buff *__hci_cmd_sync_sk(struct hci_dev *hdev=
-, u16 opcode, u32 plen,
-=20
- =09return skb;
- }
-+
-+struct sk_buff *__hci_cmd_sync_sk(struct hci_dev *hdev, u16 opcode, u32 pl=
-en,
-+=09=09=09=09  const void *param, u8 event, u32 timeout,
-+=09=09=09=09  struct sock *sk)
-+{
-+=09return hci_cmd_sync_match(hdev, opcode, plen, param, event, timeout, sk=
-,
-+=09=09=09=09  NULL);
-+}
- EXPORT_SYMBOL(__hci_cmd_sync_sk);
-=20
-+int __hci_cmd_sync_le_match(struct hci_dev *hdev, u16 opcode, u32 plen,
-+=09=09=09    const void *param, u8 event, u32 timeout,
-+=09=09=09    hci_req_match_t match)
-+{
-+=09struct sk_buff *skb;
-+
-+=09skb =3D hci_cmd_sync_match(hdev, opcode, plen, param, event, timeout, N=
-ULL,
-+=09=09=09=09 match);
-+=09if (IS_ERR(skb))
-+=09=09return PTR_ERR(skb) =3D=3D -ENODATA ? 0 : PTR_ERR(skb);
-+
-+=09kfree_skb(skb);
-+=09return 0;
-+}
-+
-+static bool le_conn_update_match(const struct sk_buff *cmd,
-+=09=09=09=09 const struct sk_buff *event, u8 *status)
-+{
-+=09struct hci_ev_le_conn_update_complete ev_buf;
-+=09struct hci_cp_le_conn_update cp_buf;
-+=09const struct hci_ev_le_conn_update_complete *ev;
-+=09const struct hci_cp_le_conn_update *cp;
-+
-+=09cp =3D skb_header_pointer(cmd, HCI_COMMAND_HDR_SIZE, sizeof(cp_buf),
-+=09=09=09=09&cp_buf);
-+=09ev =3D skb_header_pointer(event, 0, sizeof(ev_buf), &ev_buf);
-+=09if (!cp || !ev || cp->handle !=3D ev->handle)
-+=09=09return false;
-+
-+=09*status =3D ev->status;
-+=09return true;
-+}
-+
-+int hci_le_conn_update_cmd_sync(struct hci_dev *hdev,
-+=09=09=09=09const struct hci_cp_le_conn_update *cp,
-+=09=09=09=09u32 timeout)
-+{
-+=09return __hci_cmd_sync_le_match(hdev, HCI_OP_LE_CONN_UPDATE, sizeof(*cp)=
-,
-+=09=09=09=09       cp, HCI_EV_LE_CONN_UPDATE_COMPLETE,
-+=09=09=09=09       timeout, le_conn_update_match);
-+}
-+
- /* This function requires the caller holds hdev->req_lock. */
- struct sk_buff *__hci_cmd_sync(struct hci_dev *hdev, u16 opcode, u32 plen,
- =09=09=09       const void *param, u32 timeout)
+ void mgmt_index_added(struct hci_dev *hdev)
 
