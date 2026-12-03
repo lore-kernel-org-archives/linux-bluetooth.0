@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796329807;
-	b=GtpgFmhloXivs+IBM8vmoG+d9Bf6xmOUIfRmwUoEETaEVlT92IpmGMg8E3qIjEvhWfQs
-	 g8WbjVT5zJeLkCWreeJR5eUUY8zzbFv9xKIfDEFQwGy9lYrfkifRtcj5P6ukXTNSrZSTN
-	 kGhvBm1jlSWxPoLui8/HrTQzZualbXljLF0qIUhwTw2XlMzUMPgSArCdYmt9c2K2mxQ6f
-	 0Dlm/0DSq80xhqwltoNuSS5yG982X/gMozw17ewwx6FnnBdMZ/1Mt4d8/RID+KaA2bWne
-	 rRfvxWXs+J6B+nFrXTWEsahyKMND0ULRsTzx6iIY6nFqNu4QB+2bJmBgEBVC1xDWqPg==
+	t=1796329808;
+	b=sISLALp6eeLOa+alMvNcRTm+DhzmtVmyQxiefJ0WmDCVJYBZwkvZ54imm7wx3PwqvVge
+	 pzgsYQtBDM41nDZOfrJR4otgp2GgP4w0oomsYMKHoZ8L29YvERZ6Vt9ORlxyZPkFNI/17
+	 GsI6Be/wGtoccsvd+B5wMbWIx3ueCS/6KuC+EGZCYzJ3/t/oMhuhWd/BNuNRzYA/yqDiF
+	 PE0Wt2v/uLIW5hUzJhSyLYMgbfjRpF3Y5ftLxHQIPsDAjkwr2lhfeI28JlPMdc11NNT0X
+	 iNey5m/c9KjfvvmMLeYaGDtiE6OSBFoFhvh1NyafbQcDPYNgEE62uz8Sd9wuSEqAWKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796329807;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796329808;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=egRGC3dDn1RXcQ4ybW7yRy/jaDgDTWWBEGoqN4pyqIo=;
-	b=kthbGAOem6Fwu5bu88IZSS/rFmuG5YOcJ8dDXEZRV0n3Jf7t60eoxMw3zIIOpwgwG3/q
-	 XiWwwqvWQGDEC4qtHt2gdrL041UTfl0FZmWZ25TONgyFSdxeBiKivuMpmQeL44UYPW6Hl
-	 oVRehnpzcLrNdlzsQ2tiPb/64bPx0GpK5D74uwzjisFySIAWN6bTMQ1AT+idfWgWP5npQ
-	 8YxM1hx/SsQ0bzfQDNWi00yI6d071r8sI0DkYVhmigspAtDKMOU6WxPF0PRSn+rwuKrSr
-	 OeJrIz/fWvCB1iY/B2uV3tteFzCbmsVDnLwNt9vUQLkpLJwR+pyXn3s1fzOSTMGg+2w==
+	bh=NG21SCU4XShuCbT6o+oWeIYsBHXSxNQNYN5PuHoVBbM=;
+	b=jQA4mCQvDdxEYAKjAXmWjDPOF5sbObziShJJPqOVoGIiKrPYB2J31FcPvUsgb5EMXXei
+	 +VHEWSbc8uzefF6q24VQKfNNEItnsTKdcVkGbx0fjCaV9CpzL9Pu0T82o27lTvu7GLk+o
+	 7Smnj08ZtBxecqAxbbiswxKgE5uSI/T66oAHKcd1EHOLfZkIh4jM4YQD8YMz+1jvCxy4/
+	 WGCtOIc9zRKATYaR+8ISnRsAQPv2A1QEyQpbEQoyGoFdyKS0nH0ExqVSTgCZq+7tH0cgO
+	 NCaNypbg75PP0q+MhkZ2HNS4VROIaJxs4QU63cCZoJTQWxhSBtXMhd7MoPtYwlp5K6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kXlUEdBr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oiyfvSSS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4154E606A322
-	for <linux-bluetooth@vger.kernel.org>; Thu,  3 Dec 2026 20:30:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2C45606A33B
+	for <linux-bluetooth@vger.kernel.org>; Thu,  3 Dec 2026 20:30:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kXlUEdBr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCF1E1F000C2;
-	Thu,  3 Dec 2026 20:30:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oiyfvSSS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64C381F000C2;
+	Thu,  3 Dec 2026 20:30:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796329806;
-	bh=egRGC3dDn1RXcQ4ybW7yRy/jaDgDTWWBEGoqN4pyqIo=;
+	s=k20260515; t=1796329808;
+	bh=NG21SCU4XShuCbT6o+oWeIYsBHXSxNQNYN5PuHoVBbM=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=kXlUEdBr1oZbg6PXJfEdjTPZB7gMrdRnTXttzpwKJZhXKSTn+lRshtgs2FUu+ps4i
-	 eA1Wlq7yyC+kFDKZhdnVlbYYZSzgkNnihXzjYChUxs6dei7THDP1Yf7EzXG56klj+x
-	 ycVBOvlMxIyPXTYC+kZLtqofv1nbSC16vc/9J595gOc1ktOTw37gzrg5Cgldr/UiNU
-	 T/YrXe8771WsGg/C9QUqhYSU+i+qE106W4CeFccJ/BzhUnAjyh9tSojdm+OrihOPTi
-	 LIsB/3CRx2ECXYTBmUI38tLgTNNBxNKIXi5OAzofI6ntpVRbHLHDuTdrStnnFrHLTP
-	 0gkBfhls3arDg==
+	b=oiyfvSSSOFliq4X40S47vX0GkrdS1MHf7OjdklfuJrF2N6KkD8ODNrw8tEr5j8PN6
+	 zGuYtmVELNla00Cr2iStgE7fusPzgLYiY3V5spuQNzNt5ZIwZrUW5IjNYheIJ36Eop
+	 QNEdVr2Lq6IZjJbtL6Brr4fOf5RDWWQ/qcv2TuDx2cz7wbHhCkY69na4LD6mjvbCGv
+	 G4oln2cdeU0QpqOXAXiL1jPrl96jX/JJyc2GAfGJnThm2xsiIcVIi1gUBf7GkiRrMC
+	 RVuqCkUUhsGPi52/pewkVb6jGJPcig8Xji7v3hI6ifcsqRWUcPj640hV4T26dfRTOS
+	 hzScm6g7K0xdA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BAC3823014;
-	Thu,  3 Dec 2026 20:30:06 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B253823014;
+	Thu,  3 Dec 2026 20:30:08 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
@@ -54,49 +54,36 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v3 0/6] Accept HoG Report Map longer than 512 octets
+Subject: Re: [PATCH BlueZ v2] midi: Fix stall when timestampHigh is zero
 From: patchwork-bot+bluetooth@kernel.org
 Message-Id: 
- <179632980565.648684.11377610717097237357.git-patchwork-notify@kernel.org>
-Date: Thu, 03 Dec 2026 20:30:05 +0000
-References: <20261203153408.31769-1-seb.witt@googlemail.com>
-In-Reply-To: <20261203153408.31769-1-seb.witt@googlemail.com>
-To: Sebastian Witt <seb.witt@googlemail.com>
+ <179632980689.648684.9837053074953677542.git-patchwork-notify@kernel.org>
+Date: Thu, 03 Dec 2026 20:30:06 +0000
+References: <20261203164225.3278460-1-nauta@google.com>
+In-Reply-To: <20261203164225.3278460-1-nauta@google.com>
+To: Alessandro Parilli <nauta@google.com>
 Cc: linux-bluetooth@vger.kernel.org
 
 Hello:
 
-This series was applied to bluetooth/bluez.git (master)
+This patch was applied to bluetooth/bluez.git (master)
 by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
 
-On Thu,  3 Dec 2026 16:34:02 +0100 you wrote:
-> Since 5.88, HID over GATT devices with a Report Map longer than 512
-> octets no longer work: the Report Map is truncated, the kernel fails to
-> parse it and no input device is created. Several keyboards and
-> touchpads are affected, see https://github.com/bluez/bluez/issues/2814.
-> Mine, an Inateck KB05113, sends 637 octets.
-> 
-> As discussed, accepting them is now controlled by a LongReportMap
-> option in a new [Input] section of main.conf, enabled by default and
-> disabled when Testing is, so the limit is enforced for qualification.
-> shared/hog itself keeps reading at most 512 octets unless told
-> otherwise with bt_hog_set_long_report_map.
+On Thu,  3 Dec 2026 16:42:24 +0000 you wrote:
+> append_timestamp_high_maybe() busy-waits until the high 6 bits of the
+> 13-bit millisecond timestamp become non-zero. This was added by commit
+> c29241fe129f ("midi: Fix random empty timestamp_high value") to avoid
+> sending a header byte of 0x80, at the time the parser in this file
+> treated a timestampHigh of 0 as "header not read yet". Commit
+> 220f102c8db9 ("profiles/midi: Fix zero timestampHigh") fixed the parser,
+> and the BLE MIDI specification allows a timestampHigh of 0 (the header
+> is 0b10hhhhhh), so the workaround is no longer needed.
 > 
 > [...]
 
 Here is the summary with links:
-  - [v3,1/6] shared/gatt-client: Add bt_gatt_client_read_long_value_max_len
-    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=0dcff0e5348b
-  - [v3,2/6] main.conf: Add LongReportMap option to [Input]
-    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=137a141a5732
-  - [v3,3/6] shared/hog: Add bt_hog_set_long_report_map
-    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=3fd5e2572990
-  - [v3,4/6] input/hog: Accept Report Map longer than 512 octets
-    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=66df3faaa886
-  - [v3,5/6] unit/test-gatt: Add tests for long reads beyond 512 octets
-    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=8a415b470b59
-  - [v3,6/6] unit/test-hog: Add tests for long Report Map
-    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=c95d5627bd2b
+  - [BlueZ,v2] midi: Fix stall when timestampHigh is zero
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=259964743fd5
 
 You are awesome, thank you!
 -- 
