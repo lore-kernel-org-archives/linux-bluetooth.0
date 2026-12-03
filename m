@@ -1,60 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796255825;
-	b=SBQKK1vArnmYUoPNUQwzW2CwUHfSs3JBogdFf1Q3ofiHbSfxyKzhbLx3FZK7Y3yfd84a
-	 egaTRgzr2gKsstXJIWg4QrOmbhh0KywQtMrGXV5klJ4bBmrG5/booqwC9sgtEbOTAcbr+
-	 2Wdm9xPFI2wumE40J/e3ZuQLA6I+6vOIYVxi8LyKGVyH4/tHEvqyZ6X++Zx2T/dIf4gYT
-	 mgoA9RYm9k/LxR1O7A0MGzKD3U3Jwh9a9jGUhChfh04/1BDik60x7xJNRuQFjzFcBayGJ
-	 4/bQUo2gm9P46ingVDnoQIyrBTu8tXwksG50QsFtPCuXMx9Gx9dti52mvMBKkVxN+2A==
+	t=1796258780;
+	b=Ci7AZuz/4aaPpq5oqbkINwrHk7eMTyJ2cgyCt9IHylA+TLoj+fyviXA1CT4KNxH4yCj7
+	 C7vPp1vswv6nRBzTqVpCLhgqDTUAB+bibrch1W2iIH1G9SaDySD4Sph66/gttMSNH9iDf
+	 CPmmMhnk1G0xIYlewJq3LYj0C2GEIKjVjLFiAMTBf+04kcaeupA/FDcEQLgmnDgzAyo9N
+	 /zHrPN4AoOqsNSICUnlgeGq/ScLgfU29EXcfWTRZR6+dZze45fQoUZ8SUcgiSMLnIXeDw
+	 4NYBPdM20xXHVamd1I59T/HxrSrib8zcK9cVAvPx6C+WpB3M0ggeoVw6VtQlOeq8jtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796255825;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pA1QG+6WL+GuymUPC4hFvjUvQdKT1+9e6QMrW2n6loE=;
-	b=y0XdyXkcvEFgFETSSdTjqdtkZWwW0RcZRqyE41QlneWtQ5NvaRmDA7THxLv3WnT1fQ0j
-	 eWQUAze6yGXW2XxhD+clXX3I2e8iNAzbZvGJgHOT1oFVbqm2pW+yJe/UO2eYvuYOZbEmr
-	 +TmDAe41cMwVYVjX9QBi9+8BuxEWoEzFSkao7DOHVDEmtvg0FhRmZ609Ut0hB/YsC66Eg
-	 3MWCufQk6PtPjNIqr6baqyJ2WiQJ0YODjEYvV7n3kNwdtOKBfaybLUQC8fn5sbWLKyivY
-	 cdnd+rxhHh1/1roP+ulQYJ+iQMnVMEC4lSMTgItVM12To2T6R1KNf6edmE1GooJrS+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796258780;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=AlxIDu8W3UigDkHKVuFHp9yc5hvfSTRCravRGgIxSJY=;
+	b=hXH9v4uSOavMa6+YFvPFtBY9DWOZBdu4PoYB/ay4GPjU3sYmnFQBZpBf/GytFcAIBm5L
+	 K/tRjt1udQqAFV7zZu1H8KtTvICSKY92loPLZtHr0GrCqJf5LdkTNRW3sMR6Z/qC7rtDt
+	 2ESU2Jnpc8xFFCUmtnwIffkshUaCjL5v0EDE3njijUglxeefzq9eCayYBi3ov9IKsdeIY
+	 vzXTKvBYUcpCNd/RyyXkR9eeDH0Ww6MUF1wd1ycW6SSRF6OkAJNgI+sDRv19SR7moWyBu
+	 nKeACULgHhzqrkaguUdgg4nhO2Y51BFipXmducYoH7pO31a7qKyusKC/cmqc/YihVWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=6oaad7tdgnewhokglqodxdfdxy.protonmail2 header.b=ybXv6ALS;
-	arc=none smtp.remote-ip=185.70.43.103
-Received: from mail-43103.protonmail.ch (mail-43103.protonmail.ch [185.70.43.103])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YrnThv3i;
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D72B606A32C
-	for <linux-bluetooth@vger.kernel.org>; Wed,  2 Dec 2026 23:57:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D72B606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E924606A322
+	for <linux-bluetooth@vger.kernel.org>; Thu,  3 Dec 2026 00:46:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E924606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=6oaad7tdgnewhokglqodxdfdxy.protonmail2 header.b=ybXv6ALS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=6oaad7tdgnewhokglqodxdfdxy.protonmail2; t=1796255822;
-	x=1796515022; bh=pA1QG+6WL+GuymUPC4hFvjUvQdKT1+9e6QMrW2n6loE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=ybXv6ALS7F96rWvAa6tTFi7HQteLj0G1O06LH7P0u4gVMWQiuZaPPyvFCwsveXZzX
-	 kYx8U/D/R6cyvKJstOVkr1Zu/ECl5NbP5kQxSyqREuxoAJcNZhYUZf4xBqT4776CRu
-	 h2QiVWjD3SJrSKodbi9kSH6Kftz1tWiMh+jmMXFmE+Q9BApecwl1ic/7ddfhg+bO5p
-	 qiPrHCPWydI2/tCnRuVpaag5ooNUxX7M2EALhdLHaA1BxgqqRODBgQzdJKL9XMDYqq
-	 ahJyTrfPa0xqgRn4JVPO4wGDOoTRt1+5QreUD+NreT5vleX+Bb09T+OV5VtOiYGsUG
-	 JHeh/limzKyKQ==
-Date: Wed, 02 Dec 2026 23:56:58 +0000
-To: linux-bluetooth@vger.kernel.org
-From: Kyle Pepper <cochcoder@proton.me>
-Cc: marcel@holtmann.org, luiz.dentz@gmail.com
-Subject: [RFC PATCH 2/2] Bluetooth: Add LE connection event length requests
-Message-ID: <20261202235641.3242127-3-cochcoder@proton.me>
-In-Reply-To: <20261202235641.3242127-1-cochcoder@proton.me>
-References: <20261202235641.3242127-1-cochcoder@proton.me>
-Feedback-ID: 97716137:user:proton
-X-Pm-Message-ID: 14494518248692e1a5edb4651b800bdfb5b082b1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YrnThv3i
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b09a83d12aso9499550a91.2
+        for <linux-bluetooth@vger.kernel.org>; Wed, 02 Dec 2026 16:46:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796258779; x=1796863579; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=AlxIDu8W3UigDkHKVuFHp9yc5hvfSTRCravRGgIxSJY=;
+        b=YrnThv3i3JtzB+UH8s9PiY1loXUULaWsVqWwLm1yCvvgqUbSLgz7e2d8Izcuep77Js
+         qQP2SfL/MEqSwOmy8eyd72EnKc8TB5u/jpbdcwFTlEgIRUgxSxAA/EBpt35+JJhEBHWV
+         MktWjQZ3riB2i0ld0rqlkbUnSHW9jeCENAJop2ReIS5BwZ7RGn9HWLTcRCbwrfStO4uN
+         oKZ7oWkmttLwv6RJnnUfEgFXsNBnqvuD/sBpjGdZFZvljpsnhcdAyZ1apxz+mAW5BPBX
+         shxplCJ0szownkdOZlwI0074XP1gR+jQg9WCMzb0AB+8CX+SaOxC4gk6HwSS722VXA6P
+         ErhQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796258779; x=1796863579;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=AlxIDu8W3UigDkHKVuFHp9yc5hvfSTRCravRGgIxSJY=;
+        b=BavV8ZxpiDNnTI7GkuceQopgWvBWBsRLKJBkJuRgpfmazsy0XMbycnkmBONk3Z5X3u
+         JsyxavAaQ34xcWNP8rlv3FhkvIi1RagukDZhTxHYA7nBTyAIiYDPjK5+UTuPd3Xo2AXK
+         n2hElW3MhuDKMjpwFeoZekizZkLcLSp4QL2C4OPRduVM4ubVuesHF/PBaFGl2CuFRi6z
+         luz6cScXLeiqFzQCayODnls9v9ON0cxS78zDfPLs0VRTv0bTE93ZKB+bc64IG80km/kd
+         CsFnReQgSgW2HoeU8pv9OpY0TGtgLqZIfJnLgogz0230ril4fYtppwKnz6E16XEEcvcF
+         bmxA==
+X-Gm-Message-State: APuU4Z+ZwUh2CnwgELDyOr0kkVGOQ4qvfaFpmg058N73pBZeFjDAcuYV
+	MnNYXCAuUzy9q/hhW3LG5SFZ0bM7PnzEfh/fEmplVE+h2m2Q2+llAm7hI8pXAg==
+X-Gm-Gg: AZFdTZdjzy/rBVg4CzHTIXyUKLh4oLWzPfGu141UIFIu0pnRgTmOgArbZbMAcOglmq9
+	J35ClnfHWu+hVgrVnJCAM42ekvPaouBintTkWAvX8hRzkOgHR83edZaKoBnpfFbmyLW23QU1DVF
+	OF2glgvApaHAUu8Prtd6wCnpU9hr9KUzji609C4k+/TTKq6QDQqvE4MrBnEq8V2EUyxrKoRLWZ+
+	xmesGuvZbVYggn3eGp/TPMhtIXOYZRSNI/tmg7gNa/5H2p1bc55p1jVXORvI/TxZg73QJVvgXnN
+	Uz8jou+kMsvbZDLRjtyLVPrJcDmafxoq97/vQfQVYdHjQSLnSl1KOAanhhCek97jN5TZlzxwwS8
+	y3dBpj+Q/OUl4JrZPVWjzs/U3DriqlTHor32/FIxMgq5tBztYGS/ZLHSKpE+vXQENNWrisCe8Ln
+	JSet42Q2NuS67v4MIV74mYmBznLn8yqYm+DN8IqpTmIcFuu+oMmEQzB+bzg2X40YWwzmoVt13Dk
+	KrRy7fCFC+eilQW/PaozxXKc2UKCcq8mDclAU+xnC6Jj5hUFv8YneJlJgwmVNSgTtKCnBg75TsK
+	eKP2DvQ=
+X-Received: by 2002:a17:90a:d2cf:b0:3b4:1714:5bfc with SMTP id 98e67ed59e1d1-3b41c9b9dc1mr44326016a91.61.1796258779344;
+        Wed, 02 Dec 2026 16:46:19 -0800 (PST)
+Received: from [172.17.0.2] ([20.64.183.52])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cfe9bb9sm21924017a12.12.2026.12.02.16.46.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 16:46:18 -0800 (PST)
+Message-ID: <6b10bbda.4c32ab49.38baf7.82f3@mx.google.com>
+Date: Wed, 02 Dec 2026 16:46:18 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============7943189318338032734=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -64,338 +89,41 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, wei.deng@oss.qualcomm.com
+Subject: RE: Bluetooth: qca: Add QCC2072 support over the M.2 auxiliary driver
+In-Reply-To: <20261202-b4-qcc2072-aux-v1-1-9e43386e5417@oss.qualcomm.com>
+References: <20261202-b4-qcc2072-aux-v1-1-9e43386e5417@oss.qualcomm.com>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-Allow connected Central LE sockets to request advisory connection
-event length hints without replacing the live interval, latency or timeout.
-Keep the request on the shared connection and preserve it in later updates.
+--===============7943189318338032734==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Expose queued or executing work as -EINPROGRESS in an optional extended
-getter. Report the final error without clearing a newer pending request.
-Four-byte reads return the requested hint prefix. HCI completion confirms
-the procedure outcome, not reserved airtime.
+This is an automated email and please do not reply to this email.
 
-AI assistance: Codex (GPT-6).
+Dear Submitter,
 
-Signed-off-by: Kyle Pepper <cochcoder@proton.me>
+Thank you for submitting the patches to the linux bluetooth mailing list.
+While preparing the CI tests, the patches you submitted couldn't be applied to the current HEAD of the repository.
+
+----- Output -----
+
+error: patch failed: drivers/power/sequencing/pwrseq-pcie-m2.c:242
+error: drivers/power/sequencing/pwrseq-pcie-m2.c: patch does not apply
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
+
+Please resolve the issue and submit the patches again.
+
+
 ---
-Base: bluetooth-next 7a1a7a5baa1e0f84d0568fc999421ee7dcbccaf5.
-This is a first public kernel CE RFC; local candidate numbers are not
-previous public versions. No kernel CE Message-ID is verified.
+Regards,
+Linux Bluetooth
 
-BlueZ companion, already archived:
-https://lore.kernel.org/linux-bluetooth/20261202160403.226082-1-cochcoder@p=
-roton.me/
 
-Offline validation: four W=3D1 objects; GCC/Clang source-extracted LE dispa=
-tch
-and CE queue tests; getter lengths 0..16 and baseline/negative controls.
-The exact source has no hardware, PTS or running-kernel lockdep result.
-Older integrated N8/MT7922 trials do not establish general controller suppo=
-rt.
-
-diff --git a/include/net/bluetooth/bluetooth.h b/include/net/bluetooth/blue=
-tooth.h
---- a/include/net/bluetooth/bluetooth.h
-+++ b/include/net/bluetooth/bluetooth.h
-@@ -358,6 +358,19 @@
-=20
- #define BT_SCM_PKT_SEQNUM=090x05
-=20
-+#define BT_LE_CONN_EVENT_LEN=0923
-+/* Connection-wide advisory hints in 0.625 ms units; zero is unspecified. =
-*/
-+struct bt_le_conn_event_len {
-+=09__u16 min;
-+=09__u16 max;
-+};
-+
-+struct bt_le_conn_event_len_state {
-+=09struct bt_le_conn_event_len request;
-+=09/* Zero, -EINPROGRESS, or the last completed request's negative errno. =
-*/
-+=09__s32 status;
-+};
-+
- __printf(1, 2)
- void bt_info(const char *fmt, ...);
- __printf(1, 2)
-diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_c=
-ore.h
---- a/include/net/bluetooth/hci_core.h
-+++ b/include/net/bluetooth/hci_core.h
-@@ -786,6 +786,10 @@
- =09__u16=09=09le_conn_interval;
- =09__u16=09=09le_conn_latency;
- =09__u16=09=09le_supv_timeout;
-+=09__u16=09=09le_min_ce_len;
-+=09__u16=09=09le_max_ce_len;
-+=09unsigned int=09le_ce_pending;
-+=09int=09=09le_ce_status;
- =09__u16=09=09le_rate_interval;
- =09__u16=09=09le_subrate;
- =09__u16=09=09le_rate_latency;
-@@ -2493,6 +2497,7 @@
-=20
- u32 hci_conn_get_phy(struct hci_conn *conn);
- int hci_conn_set_phy(struct hci_conn *conn, u32 phys);
-+int hci_conn_set_le_event_len(struct hci_conn *conn, u16 min, u16 max);
-=20
- /* ----- HCI Sockets ----- */
- void hci_send_to_sock(struct hci_dev *hdev, struct sk_buff *skb);
-diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
---- a/net/bluetooth/hci_conn.c
-+++ b/net/bluetooth/hci_conn.c
-@@ -536,8 +536,8 @@
- =09cp.conn_interval_max=09=3D cpu_to_le16(d->max);
- =09cp.conn_latency=09=09=3D cpu_to_le16(d->latency);
- =09cp.supervision_timeout=09=3D cpu_to_le16(d->to_multiplier);
--=09cp.min_ce_len=09=09=3D cpu_to_le16(0x0000);
--=09cp.max_ce_len=09=09=3D cpu_to_le16(0x0000);
-+=09cp.min_ce_len=09=09=3D cpu_to_le16(conn->le_min_ce_len);
-+=09cp.max_ce_len=09=09=3D cpu_to_le16(conn->le_max_ce_len);
- =09timeout=09=09=09=3D conn->conn_timeout;
-=20
- =09hci_dev_unlock(hdev);
-@@ -602,6 +602,96 @@
- =09=09hci_conn_put(conn);
- =09=09kfree(d);
- =09}
-+}
-+
-+static int le_conn_event_len_sync(struct hci_dev *hdev, void *data)
-+{
-+=09struct hci_conn *conn =3D data;
-+=09struct hci_cp_le_conn_update cp =3D {};
-+=09u16 timeout;
-+
-+=09hci_dev_lock(hdev);
-+
-+=09if (!hci_conn_valid(hdev, conn) || conn->state !=3D BT_CONNECTED) {
-+=09=09hci_dev_unlock(hdev);
-+=09=09return -ENOTCONN;
-+=09}
-+
-+=09/* Change only the local hints, preserving the live link parameters. */
-+=09cp.handle =3D cpu_to_le16(conn->handle);
-+=09cp.conn_interval_min =3D cpu_to_le16(conn->le_conn_interval);
-+=09cp.conn_interval_max =3D cpu_to_le16(conn->le_conn_interval);
-+=09cp.conn_latency =3D cpu_to_le16(conn->le_conn_latency);
-+=09cp.supervision_timeout =3D cpu_to_le16(conn->le_supv_timeout);
-+=09cp.min_ce_len =3D cpu_to_le16(conn->le_min_ce_len);
-+=09cp.max_ce_len =3D cpu_to_le16(conn->le_max_ce_len);
-+=09timeout =3D conn->conn_timeout;
-+
-+=09hci_dev_unlock(hdev);
-+
-+=09return __hci_cmd_sync_status_sk(hdev, HCI_OP_LE_CONN_UPDATE,
-+=09=09=09=09       sizeof(cp), &cp,
-+=09=09=09=09       HCI_EV_LE_CONN_UPDATE_COMPLETE,
-+=09=09=09=09       timeout, NULL);
-+}
-+
-+static void le_conn_event_len_complete(struct hci_dev *hdev, void *data,
-+=09=09=09=09       int err)
-+{
-+=09struct hci_conn *conn =3D data;
-+
-+=09hci_dev_lock(hdev);
-+=09/* An older completion must not mark a newer queued request ready. */
-+=09if (!--conn->le_ce_pending)
-+=09=09conn->le_ce_status =3D err > 0 ? -bt_to_errno(err) : err;
-+=09hci_dev_unlock(hdev);
-+
-+=09if (err)
-+=09=09bt_dev_dbg(hdev, "LE connection event length request failed (%d)",
-+=09=09=09   err);
-+
-+=09hci_conn_put(conn);
-+}
-+
-+/* Device must be locked. The values describe the local request, not airti=
-me. */
-+int hci_conn_set_le_event_len(struct hci_conn *conn, u16 min, u16 max)
-+{
-+=09struct hci_dev *hdev =3D conn->hdev;
-+=09u16 old_min, old_max;
-+=09int err;
-+
-+=09if (conn->type !=3D LE_LINK || conn->role !=3D HCI_ROLE_MASTER)
-+=09=09return -EOPNOTSUPP;
-+
-+=09if (!hci_conn_valid(hdev, conn) || conn->state !=3D BT_CONNECTED)
-+=09=09return -ENOTCONN;
-+
-+=09if (min > max)
-+=09=09return -EINVAL;
-+
-+=09old_min =3D conn->le_min_ce_len;
-+=09old_max =3D conn->le_max_ce_len;
-+=09conn->le_min_ce_len =3D min;
-+=09conn->le_max_ce_len =3D max;
-+
-+=09/* Queued work reads the latest request under the device lock. */
-+=09if (hci_cmd_sync_lookup_entry(hdev, le_conn_event_len_sync, conn,
-+=09=09=09=09      le_conn_event_len_complete))
-+=09=09return 0;
-+
-+=09err =3D hci_cmd_sync_queue(hdev, le_conn_event_len_sync,
-+=09=09=09=09 hci_conn_get(conn),
-+=09=09=09=09 le_conn_event_len_complete);
-+=09if (err) {
-+=09=09conn->le_min_ce_len =3D old_min;
-+=09=09conn->le_max_ce_len =3D old_max;
-+=09=09hci_conn_put(conn);
-+=09} else {
-+=09=09conn->le_ce_pending++;
-+=09=09conn->le_ce_status =3D -EINPROGRESS;
-+=09}
-+
-+=09return err;
- }
-=20
- /* Device _must_ be locked */
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -7640,8 +7640,8 @@
- =09cp.interval_max =3D ev->interval_max;
- =09cp.latency =3D ev->latency;
- =09cp.timeout =3D ev->timeout;
--=09cp.min_ce_len =3D 0;
--=09cp.max_ce_len =3D 0;
-+=09cp.min_ce_len =3D cpu_to_le16(hcon->le_min_ce_len);
-+=09cp.max_ce_len =3D cpu_to_le16(hcon->le_max_ce_len);
-=20
- =09hci_send_cmd(hdev, HCI_OP_LE_CONN_PARAM_REQ_REPLY, sizeof(cp), &cp);
-=20
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -8188,14 +8188,23 @@
- {
- =09struct hci_cp_le_conn_update cp;
-=20
-+=09hci_dev_lock(hdev);
-+
-+=09if (!hci_conn_valid(hdev, conn) || conn->state !=3D BT_CONNECTED) {
-+=09=09hci_dev_unlock(hdev);
-+=09=09return -ENOTCONN;
-+=09}
-+
- =09memset(&cp, 0, sizeof(cp));
- =09cp.handle=09=09=3D cpu_to_le16(conn->handle);
- =09cp.conn_interval_min=09=3D cpu_to_le16(params->conn_min_interval);
- =09cp.conn_interval_max=09=3D cpu_to_le16(params->conn_max_interval);
- =09cp.conn_latency=09=09=3D cpu_to_le16(params->conn_latency);
- =09cp.supervision_timeout=09=3D cpu_to_le16(params->supervision_timeout);
--=09cp.min_ce_len=09=09=3D cpu_to_le16(0x0000);
--=09cp.max_ce_len=09=09=3D cpu_to_le16(0x0000);
-+=09cp.min_ce_len=09=09=3D cpu_to_le16(conn->le_min_ce_len);
-+=09cp.max_ce_len=09=09=3D cpu_to_le16(conn->le_max_ce_len);
-+
-+=09hci_dev_unlock(hdev);
-=20
- =09return __hci_cmd_sync_status(hdev, HCI_OP_LE_CONN_UPDATE,
- =09=09=09=09     sizeof(cp), &cp, HCI_CMD_TIMEOUT);
-diff --git a/net/bluetooth/l2cap_sock.c b/net/bluetooth/l2cap_sock.c
---- a/net/bluetooth/l2cap_sock.c
-+++ b/net/bluetooth/l2cap_sock.c
-@@ -591,6 +591,50 @@
- =09return err;
- }
-=20
-+static int l2cap_sock_conn_event_len(struct sock *sk,
-+=09=09=09=09     struct bt_le_conn_event_len *len, int *status, bool set)
-+{
-+=09struct l2cap_chan *chan =3D l2cap_pi(sk)->chan;
-+=09struct l2cap_conn *conn;
-+=09bool have_conn;
-+=09int err =3D 0;
-+
-+=09l2cap_chan_lock(chan);
-+=09conn =3D l2cap_chan_conn(chan);
-+=09if (!conn) {
-+=09=09l2cap_chan_unlock(chan);
-+=09=09return -ENOTCONN;
-+=09}
-+=09l2cap_conn_get(conn);
-+=09l2cap_chan_unlock(chan);
-+
-+=09/* Match the device -> connection -> channel -> socket lock order. */
-+=09hci_dev_lock(conn->hcon->hdev);
-+=09have_conn =3D l2cap_chan_lock_conn(chan);
-+=09lock_sock(sk);
-+
-+=09if (l2cap_chan_conn(chan) !=3D conn || sk->sk_state !=3D BT_CONNECTED |=
-|
-+=09    !hci_conn_valid(conn->hcon->hdev, conn->hcon) ||
-+=09    conn->hcon->state !=3D BT_CONNECTED) {
-+=09=09err =3D -ENOTCONN;
-+=09} else if (conn->hcon->type !=3D LE_LINK) {
-+=09=09err =3D -EOPNOTSUPP;
-+=09} else if (set) {
-+=09=09err =3D hci_conn_set_le_event_len(conn->hcon, len->min, len->max);
-+=09} else {
-+=09=09len->min =3D conn->hcon->le_min_ce_len;
-+=09=09len->max =3D conn->hcon->le_max_ce_len;
-+=09=09*status =3D conn->hcon->le_ce_status;
-+=09}
-+
-+=09release_sock(sk);
-+=09l2cap_chan_unlock_conn(chan, have_conn);
-+=09hci_dev_unlock(conn->hcon->hdev);
-+=09l2cap_conn_put(conn);
-+
-+=09return err;
-+}
-+
- static int l2cap_sock_getsockopt(struct socket *sock, int level, int optna=
-me,
- =09=09=09=09 sockopt_t *sopt)
- {
-@@ -613,6 +657,21 @@
- =09=09return -ENOPROTOOPT;
-=20
- =09len =3D sopt->optlen;
-+=09if (optname =3D=3D BT_LE_CONN_EVENT_LEN) {
-+=09=09struct bt_le_conn_event_len_state event_len;
-+
-+=09=09err =3D l2cap_sock_conn_event_len(sk, &event_len.request,
-+=09=09=09=09=09=09&event_len.status, false);
-+=09=09if (err)
-+=09=09=09return err;
-+
-+=09=09len =3D min_t(size_t, len, sizeof(event_len));
-+=09=09if (copy_to_iter(&event_len, len, &sopt->iter_out) !=3D len)
-+=09=09=09return -EFAULT;
-+
-+=09=09sopt->optlen =3D len;
-+=09=09return 0;
-+=09}
-=20
- =09l2cap_chan_lock(chan);
- =09lock_sock(sk);
-@@ -958,6 +1017,20 @@
-=20
- =09if (level !=3D SOL_BLUETOOTH)
- =09=09return -ENOPROTOOPT;
-+
-+=09if (optname =3D=3D BT_LE_CONN_EVENT_LEN) {
-+=09=09struct bt_le_conn_event_len event_len;
-+
-+=09=09if (optlen !=3D sizeof(event_len))
-+=09=09=09return -EINVAL;
-+
-+=09=09err =3D copy_safe_from_sockptr(&event_len, sizeof(event_len),
-+=09=09=09=09=09     optval, optlen);
-+=09=09if (err)
-+=09=09=09return err;
-+
-+=09=09return l2cap_sock_conn_event_len(sk, &event_len, NULL, true);
-+=09}
-=20
- =09l2cap_chan_lock(chan);
- =09lock_sock(sk);
-
+--===============7943189318338032734==--
