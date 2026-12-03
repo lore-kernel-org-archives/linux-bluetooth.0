@@ -1,60 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796262934;
-	b=b1uB6d8lakF7sgYwk20vlMOpDVY1QwOeY4k+H5Ubc4nyYRwVkCx1biuN6CROhUWggXj5
-	 MNAw9vbZKLgs8ER4vxVBZDTg9fa1O25XUPtgCXkhl4YwhJKsOOPrsAimVlbKAozFtH/eI
-	 nG4JEehYBykJ0tu+5eVW3HkeeOum6P5DRBD9oInT9JI2c1Qj2sZwxI+CV3ckeibeZ5gt2
-	 T1fpMdTop3EN+FxCvr+xi1x4G8z3QXPIaoNQ7Hfek3ByT3VB4BbPuSudfELWNLxQDP8Wa
-	 5UmbiSMaG6pMDO53A5ZAjXKe4MJSgjmRB9lzPLBmJ2vsWpkN5yISOJS92PLaUezIIrA==
+	t=1796265669;
+	b=1drDhJsFP08FOfNIchRlpafuyRknyy5uAo3sw5fSUDgDBir/gBKVbehXnTDzahmE274B
+	 2lSvK/z+VQm9SqAMY4sa1Q1LuZ3tiyEidRiaviP4krrb0qM1vVCEAL8Zy+ngW9TGt56zq
+	 uHVAaddQGOrQl3oP5Uo9dPWyxEgWLjbnz6Thb39tQow7J+pt4kKwvYXfnFeFLWyWO02+T
+	 s+sGFr/nF2Zif2UFUsXxrfSOsL4p2k+Vmf4vnJ08lK6Ylj8kDD9oGm1mjttZBUb3eUOFf
+	 m7BxmA9leyfqw8mjfzyfiLAoWA6kYonf1ov0GlE+Eq8pclYhPKqZ7rQImqEn8MvGBtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796262934;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=6Ax6rZZIeqJaiIJjHY/iPWCrDdd6O6OsRrGk9dNquFY=;
-	b=K0bGHTrrEFJD2zQDGczPx1qs6gJaeW/M38YS+vB+HPLOVOLCY3yLAFlYSqEVruGSOahF
-	 Cej/tpR3IFUO9eSwBThwPD/cFsk64E87rB6UrFAzquNkIEdk5DQIG3w/AlOYiG85IzmZ1
-	 ZJptAhPVtbpwwk2uKCCCNidWN8PlmC26D+7yLf6ns8Axcb8woWHNhXKFaRM4ttqQ0qITR
-	 7vmW/pBDET0QSW9i1Lq6Cy1cky1EXN4edor3LstqLnXsS+VQKDz+xrQjGrwxvdE2beCQF
-	 +BPhmAxwoN+e23MIA7L30oYyKLCyiQTu360gc1tPxks1HwMQw21n75f6Sam2oGvUNGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796265669;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=LAliKIqrfFC1wyTp/8YEn1PZ0A1ZkBPr1FVAzPaVjLo=;
+	b=RjQ3ibMn7DfdPVK/bmrQVO0OCwiNmGDOWp1ho5QpsKcs92MbOg1tar0ccavyuJwAFH9G
+	 tVjkPVh9w3Fkdni555wOFaNFAcKGnsy6UQm8dyHDWW138fIOgicnUvLusKD486qtw/1No
+	 x28tOYcltvnXmTWGBOa0w/qZJo+VPKDaKglNx63gF+2G4MCpbTaUcPC86N1+NOOrIokx5
+	 KehyKQmobLGyjNNmlvKLxd2uL/+kiUgrwm6fMbm6s5whoGHxz5k7kS0i6/9ldZwLaHngl
+	 wiVpMPJe0olFjcctLMrzkXugeT4DhiTiS28MmnfpxzXO84Z5G7co4dpFgiDZFiDsXJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=kolqh242inc5bavrzhtp6c2r4y.protonmail2 header.b=kS+dti3e;
-	arc=none smtp.remote-ip=109.224.244.18
-Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=THm4nHUi;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D72EB606A69C
-	for <linux-bluetooth@vger.kernel.org>; Thu,  3 Dec 2026 01:55:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D72EB606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C86A1606A322;
+	Thu,  3 Dec 2026 02:41:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C86A1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=kolqh242inc5bavrzhtp6c2r4y.protonmail2 header.b=kS+dti3e
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=kolqh242inc5bavrzhtp6c2r4y.protonmail2; t=1796262926;
-	x=1796522126; bh=6Ax6rZZIeqJaiIJjHY/iPWCrDdd6O6OsRrGk9dNquFY=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=kS+dti3e4pU5tNYM2tFJMQMK9D3Kcqcannf2xA2dRdiScHtQT4/PhPHTP6k1hyFtF
-	 ut32KjCC9/int1QxDzntZmenX2n1SLn2SR0DcEo0qIqGzWLZ63v0kUEMFhz5jusFPB
-	 RUpzq/uKMzewJYfd5dzunSatvoNBZ1wPfqrHvljyVZTJDDxkmSBbCsQzN2rVyExMlf
-	 GG3splzXUOkV3ztnXVkAfPTmtrtvYbMTSNDLg3UtN+aYQp7aaLEbk2yqGODZSf5Xsp
-	 HMpCuTckZa+BvEv2ck8NeWV9Eo/vN19JogEsxZMn0/1plVjLnpudijqsDhNpYNVbfa
-	 Uqu+j+4ZLVU6A==
-Date: Thu, 03 Dec 2026 01:55:21 +0000
-To: linux-bluetooth@vger.kernel.org
-From: Kyle Pepper <cochcoder@proton.me>
-Cc: marcel@holtmann.org, luiz.dentz@gmail.com
-Subject: [RFC PATCH v2 2/2] Bluetooth: Add LE connection event length requests
-Message-ID: <20261203015454.3566161-3-cochcoder@proton.me>
-In-Reply-To: <20261203015454.3566161-1-cochcoder@proton.me>
-References: <20261203015454.3566161-1-cochcoder@proton.me>
-Feedback-ID: 97716137:user:proton
-X-Pm-Message-ID: 42d53617494adbe83f21b7909621cd898ce2ad64
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=THm4nHUi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796265669; x=1827801669;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=LAliKIqrfFC1wyTp/8YEn1PZ0A1ZkBPr1FVAzPaVjLo=;
+  b=THm4nHUi0SrLgz1pUfz8xlHpfu7LEVHUccJArJLEFFa8S+jww6YVxtFE
+   eLYiYGkSnTt0hCBh+M8vS/9jcPjqb0Gj68pi0wQPq2vQYjB/rkXylnECJ
+   liy7QsYbrrmDLRMAnOl5OxSaUX4rY7FZuLjZlL3WyUyuesxDzZM/Hy2HS
+   245bILJZcTYbWu7N6ejkqDlrzDNXoNMlEbh7RpJKlCn3F5LQxLRLpWugx
+   YXJXHdD9BzZeGQYfRIMYmGhB6m3rNUQSeu8g7zCxEQgEM0y+X4675PzMk
+   fSych8+liyp+XUtnKXvdQOr0RydQBCQwj5ag1QEB6G4035JK+mtiwVfIw
+   Q==;
+X-CSE-ConnectionGUID: 46QwR2ALRtellhqn0Oqe7g==
+X-CSE-MsgGUID: Q/MtvqkKRFiw/JnaOsrSsQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5058520"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5058520"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:41:07 -0800
+X-CSE-ConnectionGUID: NKOox1LwQQK9nV1F48eGdA==
+X-CSE-MsgGUID: WIUQRO72Qj2SPqphQkF6Tg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13511327"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa004.jf.intel.com with ESMTP; 02 Dec 2026 18:41:04 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xYwkn-00000001gkz-3Bmz;
+	Thu, 03 Dec 2026 02:41:01 +0000
+Date: Thu, 3 Dec 2026 10:40:51 +0800
+From: kernel test robot <lkp@intel.com>
+To: Shuai Zhang <shuai.zhang@oss.qualcomm.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org, chejiang@qti.qualcomm.com,
+	quic_chezhou@quicinc.com, wei.deng@oss.qualcomm.com,
+	jinwang.li@oss.qualcomm.com, mengshi.wu@oss.qualcomm.com,
+	Cheng Jiang <cheng.jiang@oss.qualcomm.com>,
+	Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+Subject: Re: [PATCH v2] Bluetooth: hci_qca: Wait for baudrate change event on
+ WCN6750/6855/7850/QCC2072
+Message-ID: <20261203103436.SmEVip6z-lkp@intel.com>
+References: <20261202131436.3448000-1-shuai.zhang@oss.qualcomm.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -64,369 +91,161 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202131436.3448000-1-shuai.zhang@oss.qualcomm.com>
 
-Allow connected Central LE sockets to request advisory connection
-event length hints without replacing the live interval, latency or timeout.
-Keep the request on the shared connection and preserve it in later updates.
+Hi Shuai,
 
-Expose queued or executing work as -EINPROGRESS in an optional extended
-getter. Report the final error without clearing a newer pending request.
-Four-byte reads return the requested hint prefix. HCI completion confirms
-the procedure outcome, not reserved airtime.
+kernel test robot noticed the following build errors:
 
-AI assistance: Codex (GPT-6).
+[auto build test ERROR on bluetooth/master]
+[also build test ERROR on bluetooth-next/master linus/master v7.4-rc5 next-20261202]
+[cannot apply to linux-review/Shuai-Zhang/Bluetooth-hci_qca-Wait-for-baudrate-change-event-on-WCN6750-6855-7850-QCC2072/20261202-190933]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Signed-off-by: Kyle Pepper <cochcoder@proton.me>
----
-Base: bluetooth-next 7a1a7a5baa1e0f84d0568fc999421ee7dcbccaf5.
+url:    https://github.com/intel-lab-lkp/linux/commits/Shuai-Zhang/Bluetooth-hci_qca-Wait-for-baudrate-change-event-on-WCN6750-6855-7850-QCC2072/20261202-211436
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth.git master
+patch link:    https://lore.kernel.org/r/20261202131436.3448000-1-shuai.zhang%40oss.qualcomm.com
+patch subject: [PATCH v2] Bluetooth: hci_qca: Wait for baudrate change event on WCN6750/6855/7850/QCC2072
+config: i386-randconfig-1000-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203103436.SmEVip6z-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203103436.SmEVip6z-lkp@intel.com/reproduce)
 
-BlueZ companion:
-https://lore.kernel.org/linux-bluetooth/20261202160403.226082-1-cochcoder@p=
-roton.me/
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203103436.SmEVip6z-lkp@intel.com/
 
-Changes in v2:
-- Skip locking and completion state on synchronous cancellation.
-- Take the reference and pending count before queueing; undo both on failur=
-e.
+All errors (new ones prefixed by >>):
 
- include/net/bluetooth/bluetooth.h |  13 +++++
- include/net/bluetooth/hci_core.h  |   5 ++
- net/bluetooth/hci_conn.c          | 106 ++++++++++++++++++++++++++++++++++=
-+++-
- net/bluetooth/hci_event.c         |   4 +-
- net/bluetooth/hci_sync.c          |  13 ++++-
- net/bluetooth/l2cap_sock.c        |  73 ++++++++++++++++++++++++++
- 6 files changed, 208 insertions(+), 6 deletions(-)
+>> drivers/bluetooth/hci_qca.c:1540:8: error: use of undeclared identifier 'QCA_QCC2072'; did you mean 'QCA_QCA2066'?
+    1540 |                 case QCA_QCC2072:
+         |                      ^~~~~~~~~~~
+         |                      QCA_QCA2066
+   drivers/bluetooth/btqca.h:156:2: note: 'QCA_QCA2066' declared here
+     156 |         QCA_QCA2066,
+         |         ^
+   drivers/bluetooth/hci_qca.c:1580:8: error: use of undeclared identifier 'QCA_QCC2072'; did you mean 'QCA_QCA2066'?
+    1580 |                 case QCA_QCC2072:
+         |                      ^~~~~~~~~~~
+         |                      QCA_QCA2066
+   drivers/bluetooth/btqca.h:156:2: note: 'QCA_QCA2066' declared here
+     156 |         QCA_QCA2066,
+         |         ^
+   2 errors generated.
 
-diff --git a/include/net/bluetooth/bluetooth.h b/include/net/bluetooth/blue=
-tooth.h
-index 777bc1a03..720d30d63 100644
---- a/include/net/bluetooth/bluetooth.h
-+++ b/include/net/bluetooth/bluetooth.h
-@@ -358,6 +358,19 @@ struct bt_codecs {
-=20
- #define BT_SCM_PKT_SEQNUM=090x05
-=20
-+#define BT_LE_CONN_EVENT_LEN=0923
-+/* Connection-wide advisory hints in 0.625 ms units; zero is unspecified. =
-*/
-+struct bt_le_conn_event_len {
-+=09__u16 min;
-+=09__u16 max;
-+};
-+
-+struct bt_le_conn_event_len_state {
-+=09struct bt_le_conn_event_len request;
-+=09/* Zero, -EINPROGRESS, or the last completed request's negative errno. =
-*/
-+=09__s32 status;
-+};
-+
- __printf(1, 2)
- void bt_info(const char *fmt, ...);
- __printf(1, 2)
-diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_c=
-ore.h
-index 4aa0b49ae..88c805bd9 100644
---- a/include/net/bluetooth/hci_core.h
-+++ b/include/net/bluetooth/hci_core.h
-@@ -786,6 +786,10 @@ struct hci_conn {
- =09__u16=09=09le_conn_interval;
- =09__u16=09=09le_conn_latency;
- =09__u16=09=09le_supv_timeout;
-+=09__u16=09=09le_min_ce_len;
-+=09__u16=09=09le_max_ce_len;
-+=09unsigned int=09le_ce_pending;
-+=09int=09=09le_ce_status;
- =09__u16=09=09le_rate_interval;
- =09__u16=09=09le_subrate;
- =09__u16=09=09le_rate_latency;
-@@ -2493,6 +2497,7 @@ void *hci_recv_event_data(struct hci_dev *hdev, __u8 =
-event);
-=20
- u32 hci_conn_get_phy(struct hci_conn *conn);
- int hci_conn_set_phy(struct hci_conn *conn, u32 phys);
-+int hci_conn_set_le_event_len(struct hci_conn *conn, u16 min, u16 max);
-=20
- /* ----- HCI Sockets ----- */
- void hci_send_to_sock(struct hci_dev *hdev, struct sk_buff *skb);
-diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
-index 5b7526a85..69901d23f 100644
---- a/net/bluetooth/hci_conn.c
-+++ b/net/bluetooth/hci_conn.c
-@@ -536,8 +536,8 @@ static int le_conn_update_sync(struct hci_dev *hdev, vo=
-id *data)
- =09cp.conn_interval_max=09=3D cpu_to_le16(d->max);
- =09cp.conn_latency=09=09=3D cpu_to_le16(d->latency);
- =09cp.supervision_timeout=09=3D cpu_to_le16(d->to_multiplier);
--=09cp.min_ce_len=09=09=3D cpu_to_le16(0x0000);
--=09cp.max_ce_len=09=09=3D cpu_to_le16(0x0000);
-+=09cp.min_ce_len=09=09=3D cpu_to_le16(conn->le_min_ce_len);
-+=09cp.max_ce_len=09=09=3D cpu_to_le16(conn->le_max_ce_len);
- =09timeout=09=09=09=3D conn->conn_timeout;
-=20
- =09hci_dev_unlock(hdev);
-@@ -604,6 +604,108 @@ void hci_le_conn_update(struct hci_conn *conn, u16 mi=
-n, u16 max, u16 latency,
- =09}
- }
-=20
-+static int le_conn_event_len_sync(struct hci_dev *hdev, void *data)
-+{
-+=09struct hci_conn *conn =3D data;
-+=09struct hci_cp_le_conn_update cp =3D {};
-+=09u16 timeout;
-+
-+=09hci_dev_lock(hdev);
-+
-+=09if (!hci_conn_valid(hdev, conn) || conn->state !=3D BT_CONNECTED) {
-+=09=09hci_dev_unlock(hdev);
-+=09=09return -ENOTCONN;
-+=09}
-+
-+=09/* Change only the local hints, preserving the live link parameters. */
-+=09cp.handle =3D cpu_to_le16(conn->handle);
-+=09cp.conn_interval_min =3D cpu_to_le16(conn->le_conn_interval);
-+=09cp.conn_interval_max =3D cpu_to_le16(conn->le_conn_interval);
-+=09cp.conn_latency =3D cpu_to_le16(conn->le_conn_latency);
-+=09cp.supervision_timeout =3D cpu_to_le16(conn->le_supv_timeout);
-+=09cp.min_ce_len =3D cpu_to_le16(conn->le_min_ce_len);
-+=09cp.max_ce_len =3D cpu_to_le16(conn->le_max_ce_len);
-+=09timeout =3D conn->conn_timeout;
-+
-+=09hci_dev_unlock(hdev);
-+
-+=09return __hci_cmd_sync_status_sk(hdev, HCI_OP_LE_CONN_UPDATE,
-+=09=09=09=09       sizeof(cp), &cp,
-+=09=09=09=09       HCI_EV_LE_CONN_UPDATE_COMPLETE,
-+=09=09=09=09       timeout, NULL);
-+}
-+
-+static void le_conn_event_len_complete(struct hci_dev *hdev, void *data,
-+=09=09=09=09       int err)
-+{
-+=09struct hci_conn *conn =3D data;
-+
-+=09/* A cancelled entry is completed synchronously from
-+=09 * hci_cmd_sync_dequeue(), which hci_conn_del() calls with hdev->lock
-+=09 * already held, so taking it here would self-deadlock. The connection
-+=09 * is being torn down and nobody can still wait for this request, so
-+=09 * only drop the reference taken when the request was queued.
-+=09 */
-+=09if (err =3D=3D -ECANCELED)
-+=09=09goto done;
-+
-+=09hci_dev_lock(hdev);
-+=09/* An older completion must not mark a newer queued request ready. */
-+=09if (!--conn->le_ce_pending)
-+=09=09conn->le_ce_status =3D err > 0 ? -bt_to_errno(err) : err;
-+=09hci_dev_unlock(hdev);
-+
-+=09if (err)
-+=09=09bt_dev_dbg(hdev, "LE connection event length request failed (%d)",
-+=09=09=09   err);
-+
-+done:
-+=09hci_conn_put(conn);
-+}
-+
-+/* Device must be locked. The values describe the local request, not airti=
-me. */
-+int hci_conn_set_le_event_len(struct hci_conn *conn, u16 min, u16 max)
-+{
-+=09struct hci_dev *hdev =3D conn->hdev;
-+=09u16 old_min, old_max;
-+=09int err;
-+
-+=09if (conn->type !=3D LE_LINK || conn->role !=3D HCI_ROLE_MASTER)
-+=09=09return -EOPNOTSUPP;
-+
-+=09if (!hci_conn_valid(hdev, conn) || conn->state !=3D BT_CONNECTED)
-+=09=09return -ENOTCONN;
-+
-+=09if (min > max)
-+=09=09return -EINVAL;
-+
-+=09old_min =3D conn->le_min_ce_len;
-+=09old_max =3D conn->le_max_ce_len;
-+=09conn->le_min_ce_len =3D min;
-+=09conn->le_max_ce_len =3D max;
-+
-+=09/* Queued work reads the latest request under the device lock. */
-+=09if (hci_cmd_sync_lookup_entry(hdev, le_conn_event_len_sync, conn,
-+=09=09=09=09      le_conn_event_len_complete))
-+=09=09return 0;
-+
-+=09hci_conn_get(conn);
-+=09conn->le_ce_pending++;
-+=09err =3D hci_cmd_sync_queue(hdev, le_conn_event_len_sync,
-+=09=09=09=09 conn,
-+=09=09=09=09 le_conn_event_len_complete);
-+=09if (err) {
-+=09=09conn->le_min_ce_len =3D old_min;
-+=09=09conn->le_max_ce_len =3D old_max;
-+=09=09conn->le_ce_pending--;
-+=09=09hci_conn_put(conn);
-+=09} else {
-+=09=09conn->le_ce_status =3D -EINPROGRESS;
-+=09}
-+
-+=09return err;
-+}
-+
- /* Device _must_ be locked */
- void hci_sco_setup(struct hci_conn *conn, __u8 status)
- {
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index ff5238e8e..afd7e3141 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -7640,8 +7640,8 @@ static void hci_le_remote_conn_param_req_evt(struct h=
-ci_dev *hdev, void *data,
- =09cp.interval_max =3D ev->interval_max;
- =09cp.latency =3D ev->latency;
- =09cp.timeout =3D ev->timeout;
--=09cp.min_ce_len =3D 0;
--=09cp.max_ce_len =3D 0;
-+=09cp.min_ce_len =3D cpu_to_le16(hcon->le_min_ce_len);
-+=09cp.max_ce_len =3D cpu_to_le16(hcon->le_max_ce_len);
-=20
- =09hci_send_cmd(hdev, HCI_OP_LE_CONN_PARAM_REQ_REPLY, sizeof(cp), &cp);
-=20
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index ee426ffea..f1d0ed7c3 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -8188,14 +8188,23 @@ int hci_le_conn_update_sync(struct hci_dev *hdev, s=
-truct hci_conn *conn,
- {
- =09struct hci_cp_le_conn_update cp;
-=20
-+=09hci_dev_lock(hdev);
-+
-+=09if (!hci_conn_valid(hdev, conn) || conn->state !=3D BT_CONNECTED) {
-+=09=09hci_dev_unlock(hdev);
-+=09=09return -ENOTCONN;
-+=09}
-+
- =09memset(&cp, 0, sizeof(cp));
- =09cp.handle=09=09=3D cpu_to_le16(conn->handle);
- =09cp.conn_interval_min=09=3D cpu_to_le16(params->conn_min_interval);
- =09cp.conn_interval_max=09=3D cpu_to_le16(params->conn_max_interval);
- =09cp.conn_latency=09=09=3D cpu_to_le16(params->conn_latency);
- =09cp.supervision_timeout=09=3D cpu_to_le16(params->supervision_timeout);
--=09cp.min_ce_len=09=09=3D cpu_to_le16(0x0000);
--=09cp.max_ce_len=09=09=3D cpu_to_le16(0x0000);
-+=09cp.min_ce_len=09=09=3D cpu_to_le16(conn->le_min_ce_len);
-+=09cp.max_ce_len=09=09=3D cpu_to_le16(conn->le_max_ce_len);
-+
-+=09hci_dev_unlock(hdev);
-=20
- =09return __hci_cmd_sync_status(hdev, HCI_OP_LE_CONN_UPDATE,
- =09=09=09=09     sizeof(cp), &cp, HCI_CMD_TIMEOUT);
-diff --git a/net/bluetooth/l2cap_sock.c b/net/bluetooth/l2cap_sock.c
-index 4e7787ec0..2cbbae604 100644
---- a/net/bluetooth/l2cap_sock.c
-+++ b/net/bluetooth/l2cap_sock.c
-@@ -591,6 +591,50 @@ static int l2cap_sock_getsockopt_old(struct socket *so=
-ck, int optname,
- =09return err;
- }
-=20
-+static int l2cap_sock_conn_event_len(struct sock *sk,
-+=09=09=09=09     struct bt_le_conn_event_len *len, int *status, bool set)
-+{
-+=09struct l2cap_chan *chan =3D l2cap_pi(sk)->chan;
-+=09struct l2cap_conn *conn;
-+=09bool have_conn;
-+=09int err =3D 0;
-+
-+=09l2cap_chan_lock(chan);
-+=09conn =3D l2cap_chan_conn(chan);
-+=09if (!conn) {
-+=09=09l2cap_chan_unlock(chan);
-+=09=09return -ENOTCONN;
-+=09}
-+=09l2cap_conn_get(conn);
-+=09l2cap_chan_unlock(chan);
-+
-+=09/* Match the device -> connection -> channel -> socket lock order. */
-+=09hci_dev_lock(conn->hcon->hdev);
-+=09have_conn =3D l2cap_chan_lock_conn(chan);
-+=09lock_sock(sk);
-+
-+=09if (l2cap_chan_conn(chan) !=3D conn || sk->sk_state !=3D BT_CONNECTED |=
-|
-+=09    !hci_conn_valid(conn->hcon->hdev, conn->hcon) ||
-+=09    conn->hcon->state !=3D BT_CONNECTED) {
-+=09=09err =3D -ENOTCONN;
-+=09} else if (conn->hcon->type !=3D LE_LINK) {
-+=09=09err =3D -EOPNOTSUPP;
-+=09} else if (set) {
-+=09=09err =3D hci_conn_set_le_event_len(conn->hcon, len->min, len->max);
-+=09} else {
-+=09=09len->min =3D conn->hcon->le_min_ce_len;
-+=09=09len->max =3D conn->hcon->le_max_ce_len;
-+=09=09*status =3D conn->hcon->le_ce_status;
-+=09}
-+
-+=09release_sock(sk);
-+=09l2cap_chan_unlock_conn(chan, have_conn);
-+=09hci_dev_unlock(conn->hcon->hdev);
-+=09l2cap_conn_put(conn);
-+
-+=09return err;
-+}
-+
- static int l2cap_sock_getsockopt(struct socket *sock, int level, int optna=
-me,
- =09=09=09=09 sockopt_t *sopt)
- {
-@@ -613,6 +657,21 @@ static int l2cap_sock_getsockopt(struct socket *sock, =
-int level, int optname,
- =09=09return -ENOPROTOOPT;
-=20
- =09len =3D sopt->optlen;
-+=09if (optname =3D=3D BT_LE_CONN_EVENT_LEN) {
-+=09=09struct bt_le_conn_event_len_state event_len;
-+
-+=09=09err =3D l2cap_sock_conn_event_len(sk, &event_len.request,
-+=09=09=09=09=09=09&event_len.status, false);
-+=09=09if (err)
-+=09=09=09return err;
-+
-+=09=09len =3D min_t(size_t, len, sizeof(event_len));
-+=09=09if (copy_to_iter(&event_len, len, &sopt->iter_out) !=3D len)
-+=09=09=09return -EFAULT;
-+
-+=09=09sopt->optlen =3D len;
-+=09=09return 0;
-+=09}
-=20
- =09l2cap_chan_lock(chan);
- =09lock_sock(sk);
-@@ -959,6 +1018,20 @@ static int l2cap_sock_setsockopt(struct socket *sock,=
- int level, int optname,
- =09if (level !=3D SOL_BLUETOOTH)
- =09=09return -ENOPROTOOPT;
-=20
-+=09if (optname =3D=3D BT_LE_CONN_EVENT_LEN) {
-+=09=09struct bt_le_conn_event_len event_len;
-+
-+=09=09if (optlen !=3D sizeof(event_len))
-+=09=09=09return -EINVAL;
-+
-+=09=09err =3D copy_safe_from_sockptr(&event_len, sizeof(event_len),
-+=09=09=09=09=09     optval, optlen);
-+=09=09if (err)
-+=09=09=09return err;
-+
-+=09=09return l2cap_sock_conn_event_len(sk, &event_len, NULL, true);
-+=09}
-+
- =09l2cap_chan_lock(chan);
- =09lock_sock(sk);
-=20
 
+vim +1540 drivers/bluetooth/hci_qca.c
+
+  1497	
+  1498	static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
+  1499	{
+  1500		unsigned int speed, qca_baudrate;
+  1501		struct qca_data *qca = hu->priv;
+  1502		int ret = 0;
+  1503	
+  1504		if (speed_type == QCA_INIT_SPEED) {
+  1505			speed = qca_get_speed(hu, QCA_INIT_SPEED);
+  1506			if (speed)
+  1507				host_set_baudrate(hu, speed);
+  1508		} else {
+  1509			enum qca_btsoc_type soc_type = qca_soc_type(hu);
+  1510	
+  1511			speed = qca_get_speed(hu, QCA_OPER_SPEED);
+  1512			if (!speed)
+  1513				return 0;
+  1514	
+  1515			/* Disable flow control for wcn3990 to deassert RTS while
+  1516			 * changing the baudrate of chip and host.
+  1517			 */
+  1518			switch (soc_type) {
+  1519			case QCA_WCN3950:
+  1520			case QCA_WCN3988:
+  1521			case QCA_WCN3990:
+  1522			case QCA_WCN3991:
+  1523			case QCA_WCN3998:
+  1524			case QCA_WCN6750:
+  1525			case QCA_QCA2066:
+  1526			case QCA_WCN6855:
+  1527			case QCA_WCN7850:
+  1528				hci_uart_set_flow_control(hu, true);
+  1529				break;
+  1530	
+  1531			default:
+  1532				break;
+  1533			}
+  1534	
+  1535			switch (soc_type) {
+  1536			case QCA_WCN3990:
+  1537			case QCA_WCN6750:
+  1538			case QCA_WCN6855:
+  1539			case QCA_WCN7850:
+> 1540			case QCA_QCC2072:
+  1541				reinit_completion(&qca->drop_ev_comp);
+  1542				set_bit(QCA_DROP_VENDOR_EVENT, &qca->flags);
+  1543				break;
+  1544	
+  1545			default:
+  1546				break;
+  1547			}
+  1548	
+  1549			qca_baudrate = qca_get_baudrate_value(speed);
+  1550			bt_dev_dbg(hu->hdev, "Set UART speed to %d", speed);
+  1551			ret = qca_set_baudrate(hu->hdev, qca_baudrate);
+  1552			if (ret)
+  1553				goto error;
+  1554	
+  1555			host_set_baudrate(hu, speed);
+  1556	
+  1557	error:
+  1558			switch (soc_type) {
+  1559			case QCA_WCN3950:
+  1560			case QCA_WCN3988:
+  1561			case QCA_WCN3990:
+  1562			case QCA_WCN3991:
+  1563			case QCA_WCN3998:
+  1564			case QCA_WCN6750:
+  1565			case QCA_QCA2066:
+  1566			case QCA_WCN6855:
+  1567			case QCA_WCN7850:
+  1568				hci_uart_set_flow_control(hu, false);
+  1569				break;
+  1570	
+  1571			default:
+  1572				break;
+  1573			}
+  1574	
+  1575			switch (soc_type) {
+  1576			case QCA_WCN3990:
+  1577			case QCA_WCN6750:
+  1578			case QCA_WCN6855:
+  1579			case QCA_WCN7850:
+  1580			case QCA_QCC2072:
+  1581				/* Wait for the controller to send the vendor event
+  1582				 * for the baudrate change command.
+  1583				 */
+  1584				if (!wait_for_completion_timeout(&qca->drop_ev_comp,
+  1585							 msecs_to_jiffies(100))) {
+  1586					bt_dev_err(hu->hdev,
+  1587						   "Failed to change controller baudrate\n");
+  1588					ret = -ETIMEDOUT;
+  1589				}
+  1590	
+  1591				clear_bit(QCA_DROP_VENDOR_EVENT, &qca->flags);
+  1592				break;
+  1593	
+  1594			default:
+  1595				break;
+  1596			}
+  1597		}
+  1598	
+  1599		return ret;
+  1600	}
+  1601	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
