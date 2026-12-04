@@ -1,92 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392944;
-	b=lYyS1r4eCIqnDzYBO8MEd8tEwt+POhkItZ9X58epaqIdr9ZqAM27TS+9iVcQsUT39Qux
-	 T3BaIjnzhV8RGwfJSp8Abcn1cLhSJeDbNvT40GcEk6J9wFh+VJ5QEjdU5D4PLeoMak+uz
-	 3FqRnpU2+aw7Q72HzYAgeWiRcCMQ5NOIGrB9YBFkQPH1UsgSSFNoa1FN+YFb/v9OHiv7o
-	 w9Ho1z8YorjfuAZK1dIF2sCp32LNoSogKmE7IzqMnLzKdQBc0dHDANNcvucHw3tykW3Cz
-	 L6V5b4EFpdJxQEkDj5qhbJHqwzUltOVHfeyObV8UJak46+2o+zt0brPoJGdYsamE9dw==
+	t=1796393198;
+	b=Ar0+uV8R6O3it1JkKHfrfYb5kX179r9AkwWwRnksyynmOAzF6V7hqiTnr8s/Ed27Hw18
+	 PDTCXzUdvz+P2x7dTecdyHDg4T2TnElxdmR/BgKgcBFlAy1hdn9UC1Tfucpfayx4CpkZg
+	 HYU1WS0FOSi0GyHOd4tVoK2AvSmijzCM6hKxmYiUhLMEGFxlz4RdYLUhaHPztlh71xLNr
+	 azYMf0KL7R0hUjg9zgzJ6xACm1eE1SGvrBw7gdiLlFcQnVyDeYJN8YEV+4JBiNM9tBa28
+	 xRyErbl1RvZsw87xoWTlrYxb57Es1nPKzrJgXNPiTvHCwPouB39pAaSLAUDbJM624dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392944;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393198;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=yzbrQH7LG3gdhr/DO02k2ra+xZwi+kz+BHoIsv1out8=;
-	b=BZZ30hm7gjbDgeCIIAzkHad7uulJ8jFFn1wOqtIP98LW7qIFBYUAX61ZeQIWDqnhLrDt
-	 kcxVmc0o8Yjg+/jDyVSgOHsfvMSqb4aVHNQJKrtzjHkmmyTiJRdUqAksSbzX4/UFF7ZoD
-	 daQPxd15qLxbzQONZCoRa4BGzM1ZMhJVxT6HpoSPqibXV1owm7flZTjC4If9pRfchahVT
-	 PJ1Tm4/Z3+o67GRU9aDHnwjddGEXLLW8tgwV20FOA9DACOrLpiQrn15dPbALIXS3HlYor
-	 rxUGeUweOnTqDXxUZiJUx/VHd5Hjw7SvS2f1jpJfI5x7EGUL6E+QymjfbW/oLMcY8SQ==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=zx1GnD+wJvmtwytz16OeFHhqelfnMTtWxnKyoh1d4UU=;
+	b=FbOfIAmOPpChln+Mm4YRHg0+Ktuf6v+udCqyaFmWCfW9VDrGSGzXCGWzwNYSyBcC0I8V
+	 +TE1YaTsNim4WWj38bo9ZRt/j5wN4FXKiCtVrNfNQXhaNCMg8tggziHknJJcK2fkqoHqA
+	 mA2uZqXOg7p2qlaSpyJS8jXCqkxa36zuIlRW5VG4iFTgEfJnRcGgYcC11iWLdMsBacJFs
+	 +vAiQUrna5SWWCeLghdzMlWftoa0wGkU5rN02odqcosJCLYpICTAVQ5dkCL1pckbiKXKV
+	 MTRp7M5Gnj+5+7Zdy01xlJzlmO2LvrDdrVFb1R0c50GZjniJir4rkYoZrJaskuzQFow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=toCTF5wl;
-	arc=none smtp.remote-ip=209.85.217.54
-Received: from mail-vs1-f54.google.com (mail-vs1-f54.google.com [209.85.217.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iFTzu8M5;
+	arc=none smtp.remote-ip=209.85.222.49
+Received: from mail-ua1-f49.google.com (mail-ua1-f49.google.com [209.85.222.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01AE4606A337
-	for <linux-bluetooth@vger.kernel.org>; Fri,  4 Dec 2026 14:02:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01AE4606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE20B606A330
+	for <linux-bluetooth@vger.kernel.org>; Fri,  4 Dec 2026 14:06:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE20B606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=toCTF5wl
-Received: by mail-vs1-f54.google.com with SMTP id ada2fe7eead31-7dad1e3e649so318735137.1
-        for <linux-bluetooth@vger.kernel.org>; Fri, 04 Dec 2026 06:02:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iFTzu8M5
+Received: by mail-ua1-f49.google.com with SMTP id a1e0cc1a2514c-99b49d6a5caso217761241.2
+        for <linux-bluetooth@vger.kernel.org>; Fri, 04 Dec 2026 06:06:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796392943; x=1796997743; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=yzbrQH7LG3gdhr/DO02k2ra+xZwi+kz+BHoIsv1out8=;
-        b=toCTF5wlBeekJAEQkz97zrqr9mT/boQq0k68Hnl26WuLKJi9JXA6EJT1xewY5R09o0
-         9aI3FoRrxnGR0tfo6I7h4Xr+CpSxDOvSJlZ9kzuuDQ8bPGpCoA24JFY8bevYFbJyxBTW
-         iS+rhMcGS7b7uGxe+lNj3oGinCY5CCothS5z/lDjCwmsZYPsr8MtgLs1JzgRGs7otHTS
-         WfPTywivc8PhiBChr2lFaZKAHd2t++jroqKmckEqeIZ2aMiKlUevrf3evWXRN8HT7Bmy
-         uNs9aU601CtTSWKnidEwXQMBCt+1LxdOgIzhQYh1KNxcXmXJp0649Q3VgCP7+VNZICMV
-         jvCw==
+        d=gmail.com; s=20260707; t=1796393197; x=1796997997; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zx1GnD+wJvmtwytz16OeFHhqelfnMTtWxnKyoh1d4UU=;
+        b=iFTzu8M5v8XUjJkA3+UHHoGy/idP8NfJwQzv7yKBLBvadYAOC41F9oxiWCXPtbtAb9
+         ekE9Q0oPY83QteT/ak0unsaERX3TeVAIplJPNC8kFE2Oy4u3maGkXHGi05MGDIL++vYK
+         u1hwdhJvZgWI1bltccF/FphdpNMRdp0+TO3J0yySfhM4eEG9SbXeN91991tIoI1KuqrP
+         kG2sQkMI6ZvmwDTa2o3VNxQ6TMFHf91oUexH3mUNZ9o0ZudrpIDgWCAIwmxsDnsZKlA3
+         04ZLE888JWIa1FGP1Qu9q86yeBbvQTTHeJY5/jhrz4xabPNwiwgafRewT9+jA2+gFORf
+         NQzQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796392943; x=1796997743;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=yzbrQH7LG3gdhr/DO02k2ra+xZwi+kz+BHoIsv1out8=;
-        b=Gn+JDE01FdyhycyAiu0CJAehYl7oCjfUEJbkLIM+L3LBvkxhk3NMNkKPWuX/qJouTA
-         FqgkSeiK3ztjnDeBM4k+WCCpHB7H4L7cUSEDIWX5q2Y0UTRkmnWOBGyf/oU9fmbx0vXG
-         VtWKsQSPPLqT99f5xxeIU4VEDU3tJKzH95Zi3YciNGOZijH6svUHVtsO47tMnClv54er
-         McB+0aI9t0o1tH339EWQqOx0w1RqBhiUzpw/7ok+nFtgA+87jPcuTY5XfQwNTrG1RxcX
-         HXOmrE4iH890EzUX1s5d3Av0/TMTQrrSn8hnzMbipViftrq2MH1f/gU8iQO1Aqa0GEhU
-         FLMA==
-X-Gm-Message-State: APuU4Z9WG+47/peFYnoSRutyg5OsO2yIL5QnABwBoFF4jNItB6fiMgS3
-	+iCSOih4yRoYYtV+yzSqiGOM+G150poO5GSWVJyqru6yVUE8juyAP4At93jMILmf
-X-Gm-Gg: AZFdTZelt3Go3uH7JQ+SLRCVx8gra1tVyd4uF1W13QELZkYmFzzWadTr5CE7TMjk7HG
-	I5ChAoiu7ydOrDtXzvXPQdFBK2ocIGjo6EL5hWcPN5foub1E8tBFCooUZWYARjJ4crfLOfQZHwk
-	lhiWlOox6j4b1Pa4j42cCOOJ+hW2Ozxwy/xDZWZ4YpeAPqS0n91w2G1odNB4ewVkuc5vQuzqKB7
-	/g81fJSRWpHlqvrOX0mh5Ntf/45Ihsz46O8zt4iPqy/G7o4qqMv89Oxheg2YPwRTJtchBXzS+eo
-	mRfWkPNGqvxhlPfSw/0waEdjeVA5ciFw7T0IRzV28OmPwrq7ewRUxAvB5Y8FZTDZxAhE6heeLrF
-	bH8geyTh96FrR8hwTRjgp6TTRr+ieAl2PlKVr7EE1OegKf2pFvimK8RXPS7CDjS02FFrIPaKod2
-	j80biqy4GDXyOaEJQ/R3JuYXySGOnAh6R57qC+4HOlZfe0wgkSH/Pd0n0tO0kk72FxuPaihnfLr
-	t7ChZV4Mx7YyzQJxn/7FL1bviCyn0Kt6ImbWWoYrMnTW3X1jGZ5ypjSfa0HZtfWVHuI0mxdm/Z+
-	Bxb9DyFkJ80aPvoV+UZYJ4pOc1bpchBikOKD5i+UveidHfiT+1tRljCyE5CjEKfISEubMsWTYQx
-	DPTo3vB2+3hPaopQoTKb9Fw8LJ+6uuv+i0Oj7uBa+u5uREurrElromgc=
-X-Received: by 2002:a05:6102:14a1:b0:7cc:2cd0:e74f with SMTP id ada2fe7eead31-7daec817fa3mr1454498137.30.1796392942460;
-        Fri, 04 Dec 2026 06:02:22 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796393197; x=1796997997;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=zx1GnD+wJvmtwytz16OeFHhqelfnMTtWxnKyoh1d4UU=;
+        b=VY7ZUpmXKmTwkehjq5lfbaIx/bHiEXhvtrsT1Djqthspl6IjwF0ICn4fcZ0rAEzWZX
+         0WlNInRu4rwMP9QQV6NC2l2oTbuzvhnGFmLUEf5DS2MEI2CMQsi12JpqFt/taZS/Vn8g
+         I+ZC3xQVXBzlt1krDmn0mKEU+Q8vBI7DsebRID1OTdAmSsdKj5OogF4Tio537PNMb0Ei
+         9RweMYyEaIbzTl9QkzinCRyO4pPyUvbbMuAq19PmSXWgkLsnOtCEERVMdjK9KUJxAtfh
+         aC3Pfh/cP3XgMiKlMFrkPOf/BZxt7FgcGaL1UDc8eEh0ALQQkUf2RIruiweSNiNLsppM
+         pkSg==
+X-Gm-Message-State: APuU4Z9/cguwFKHHPDd2PWkBYVBJWTU0+KNXtI4boDsI35Aq3x1CmQJm
+	I2FNQYoynuKSAwyCnWyGMCM05tcbzsTp5fifj0eO266cdpGqVGMPeDMviGB4GjLY
+X-Gm-Gg: AZFdTZe1GFaXLnsPG2Z74E1I3n6fOTdXyIrJy5bTsck3Q7mTzN6ELe51+uYcnLF9/u5
+	S54rEN6zT/cwCy9o4SgiaaZ8ust87Cy4H8MF1+246Flu1z/euXse8/VmMDe4grgLBUsg0hTi7Ul
+	zcmIQqZ99YBydifPTin9bv/UvsAQC5Um0rBKURSE2Ost2QmcCtf9QkLbmT2F6BleaIzZEigjRlv
+	2y+4Wzq0NRuAOIgGZ0PYVUoOZUro4zDwYh6U/w5gzSf9lJOP+n8mDMO3WdOFhAv3yjy/hzuZOIt
+	hTQdIXZ262V0NoY8qyNxIaifeYPtKGKVqYONkMVr2/yUzVKQw50qXYSESJqkGoQH5Hl4qMdEQsG
+	FmqQGl8vigyE0rJDqIKJ5Sg+ikqqYOrm0ek45wvzDtM7zJ6x/6oe3t5Yh7PE7Jq7qSh0+rGDt3H
+	rH60lZ1Ru6pBSgPBdSMBMqe7c+XbGnD+6wtqHVHJ/9XfqPFzJMe9eJzjb3ZarnjB3xACyB9tjsD
+	61U9TOArXKWb/yDBEeg74FtB/TvkLiNPZPf2iYb+ItDzyUycPFO4En1BTHc+54drj7KzA6dA0Uo
+	lcGy5HlVWh/wanbuBUM1kZA+1hFTtZGILzJrXWjHrK3lSx4RGgG2kbwKZCuvSPFaiZPMFPeb/MY
+	BNUylpFWhNQofySg+zTg/l4PNnCkM0+dwJtCVe8ZvRZ66VMb4Sfs9/kY=
+X-Received: by 2002:a05:6122:3121:b0:5da:a74:d6a4 with SMTP id 71dfb90a1353d-5f01d0c5558mr1861777e0c.15.1796393196572;
+        Fri, 04 Dec 2026 06:06:36 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99f22dc37f7sm1160510241.9.2026.12.04.06.02.21
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f01d3bf678sm1062267e0c.9.2026.12.04.06.06.35
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 06:02:21 -0800 (PST)
+        Fri, 04 Dec 2026 06:06:35 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH v19 2/2] Bluetooth: L2CAP: Keep credits from completing security upgrades
-Date: Fri,  4 Dec 2026 09:02:10 -0500
-Message-ID: <20261204140210.1149344-3-luiz.dentz@gmail.com>
+Subject: [PATCH v2] Bluetooth: hci_event: Fix not emitting Device Connected event
+Date: Fri,  4 Dec 2026 09:06:27 -0500
+Message-ID: <20261204140627.1150694-1-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204140210.1149344-1-luiz.dentz@gmail.com>
-References: <20261204140210.1149344-1-luiz.dentz@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -98,244 +94,190 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Kyle Pepper <cochcoder@proton.me>
+From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-A credit indication can drain queued CoC data and clear socket suspension
-while BT_SECURITY is waiting for stronger security. Keep the request
-pending until the required security level is met.
+If the remote initiates the connection and requests authentication
+early, the Encryption Change event may arrive before Read Remote
+Supported Features Complete. hci_encrypt_cfm() then moves the
+connection from BT_CONFIG to BT_CONNECTED, and hci_remote_features_evt()
+bails out since the state is no longer BT_CONFIG, so the path leading
+to mgmt_device_connected() is never taken and MGMT_EV_DEVICE_CONNECTED
+is never emitted. Userspace then services the connection without
+knowing it exists ("Authorization request for non-connected device!?")
+and Device1.Connected stays false.
 
-Fixes: fad5fc89594d ("Bluetooth: Add LE flow control discipline")
-Signed-off-by: Kyle Pepper <cochcoder@proton.me>
+Fix this by emitting MGMT_EV_DEVICE_CONNECTED from hci_connect_cfm()
+once an ACL/LE connection reaches BT_CONNECTED, which covers every
+place setting that state. To not lose the remote name in the regular
+flow, where BT_CONNECTED is set while the Remote Name Request is still
+outstanding, track the pending request with HCI_CONN_NAME_PEND and
+leave the event to hci_check_pending_name() in that case.
+
+Since mgmt_device_connected() may now be called from within
+hci_conn_enc_key_size_set(), report the security level change before
+calling hci_encrypt_cfm() so it isn't reported twice, and don't report it
+from mgmt_device_connected() while the key size is still pending
+validation as hci_conn_enc_key_size_set() will do it.
+
+Link: https://github.com/bluez/bluez/issues/2485
+Fixes: 7967dc8f797f ("Bluetooth: hci_core: Fix calling mgmt_device_connected")
 Assisted-by: OpenCode:claude-opus-5.5
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 ---
- include/net/bluetooth/l2cap.h | 13 ++++++++
- net/bluetooth/l2cap_core.c    | 58 ++++++++++++++++++++++++++++++-----
- net/bluetooth/l2cap_sock.c    | 37 ++++++++++++++++++++--
- 3 files changed, 98 insertions(+), 10 deletions(-)
+v2:
+ - Drop duplicated mgmt_device_connected() prototype (Sashiko)
+ - Call mgmt_security_level_changed() before hci_encrypt_cfm() in
+   hci_conn_enc_key_size_set() to avoid reporting it twice (Sashiko)
+ - Don't report the security level from mgmt_device_connected() while
+   HCI_CONN_ENC_KEY_SIZE_PEND is set (Sashiko)
+ - Clear HCI_CONN_NAME_PEND before checking HCI_MGMT in
+   hci_remote_name_evt() and hci_cs_remote_name_req() so it cannot get
+   stuck (Sashiko)
 
-diff --git a/include/net/bluetooth/l2cap.h b/include/net/bluetooth/l2cap.h
-index 28a2c0f4eff8..70b01aaaa975 100644
---- a/include/net/bluetooth/l2cap.h
-+++ b/include/net/bluetooth/l2cap.h
-@@ -907,6 +907,17 @@ static inline bool l2cap_clear_timer(struct l2cap_chan *chan,
- 		msecs_to_jiffies(L2CAP_DEFAULT_ACK_TO));
- #define __clear_ack_timer(c) l2cap_clear_timer(c, &c->ack_timer)
+ include/net/bluetooth/hci_core.h | 17 +++++++++++++++--
+ net/bluetooth/hci_event.c        | 28 +++++++++++++++++++---------
+ net/bluetooth/mgmt.c             |  7 +++++--
+ 3 files changed, 39 insertions(+), 13 deletions(-)
+
+diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
+index 4aa0b49ae104..ecc89025e5a6 100644
+--- a/include/net/bluetooth/hci_core.h
++++ b/include/net/bluetooth/hci_core.h
+@@ -733,6 +733,7 @@ enum {
+ 	HCI_CONN_PA_SYNC,
+ 	HCI_CONN_PA_SYNC_FAILED,
+ 	HCI_CONN_ENC_KEY_SIZE_PEND,
++	HCI_CONN_NAME_PEND,
  
-+/* An established credit based channel waiting for a security upgrade
-+ * requested with BT_SECURITY.
-+ */
-+static inline bool l2cap_chan_security_pending(struct l2cap_chan *chan)
-+{
-+	return chan->state == BT_CONFIG &&
-+	       test_bit(FLAG_PENDING_SECURITY, &chan->flags) &&
-+	       (chan->mode == L2CAP_MODE_LE_FLOWCTL ||
-+		chan->mode == L2CAP_MODE_EXT_FLOWCTL);
-+}
+ 	__HCI_CONN_NUM_FLAGS,
+ };
+@@ -2272,10 +2273,24 @@ struct hci_cb {
+ 	void (*role_switch_cfm)	(struct hci_conn *conn, __u8 status, __u8 role);
+ };
+ 
++void mgmt_device_connected(struct hci_dev *hdev, struct hci_conn *conn,
++			   u8 *name, u8 name_len);
 +
- static inline int __seq_offset(struct l2cap_chan *chan, __u16 seq1, __u16 seq2)
+ static inline void hci_connect_cfm(struct hci_conn *conn, __u8 status)
  {
- 	if (seq1 >= seq2)
-@@ -1004,6 +1015,8 @@ int l2cap_chan_send(struct l2cap_chan *chan, struct msghdr *msg, size_t len,
- 		    const struct sockcm_cookie *sockc);
- void l2cap_chan_busy(struct l2cap_chan *chan, int busy);
- void l2cap_chan_rx_avail(struct l2cap_chan *chan, ssize_t rx_avail);
-+bool l2cap_chan_security_resume(struct l2cap_chan *chan);
-+bool l2cap_chan_ecred_rsp_pending(struct l2cap_chan *chan);
- void l2cap_chan_req_mic_len(struct l2cap_chan *chan, struct hci_conn *hcon);
- int l2cap_chan_check_security(struct l2cap_chan *chan, bool initiator);
- void l2cap_chan_set_defaults(struct l2cap_chan *chan, struct l2cap_chan *pchan);
-diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index 6d1f56ff8059..76fd16804736 100644
---- a/net/bluetooth/l2cap_core.c
-+++ b/net/bluetooth/l2cap_core.c
-@@ -870,7 +870,7 @@ static void l2cap_chan_connect_reject(struct l2cap_chan *chan)
-  * response has not been sent yet, which is only sent once all of its channels
-  * are authorized or refused and has to include all of them.
-  */
--static bool l2cap_chan_ecred_rsp_pending(struct l2cap_chan *chan)
-+bool l2cap_chan_ecred_rsp_pending(struct l2cap_chan *chan)
- {
- 	return chan->mode == L2CAP_MODE_EXT_FLOWCTL &&
- 	       test_bit(FLAG_DEFER_SETUP, &chan->flags) &&
-@@ -2751,6 +2751,10 @@ static void l2cap_le_flowctl_send(struct l2cap_chan *chan)
+ 	struct hci_cb *cb;
  
- 	BT_DBG("chan %p", chan);
- 
-+	/* Hold the data while a security upgrade is pending */
-+	if (chan->state != BT_CONNECTED)
-+		return;
-+
- 	while (chan->tx_credits && !skb_queue_empty(&chan->tx_q)) {
- 		l2cap_do_send(chan, skb_dequeue(&chan->tx_q));
- 		chan->tx_credits--;
-@@ -2819,7 +2823,11 @@ int l2cap_chan_send(struct l2cap_chan *chan, struct msghdr *msg, size_t len,
- 
- 		err = l2cap_segment_le_sdu(chan, &seg_queue, msg, len);
- 
--		if (chan->state != BT_CONNECTED) {
-+		/* Data queued while a security upgrade is pending is held
-+		 * by l2cap_le_flowctl_send() until it completes.
-+		 */
-+		if (chan->state != BT_CONNECTED &&
-+		    !l2cap_chan_security_pending(chan)) {
- 			__skb_queue_purge(&seg_queue);
- 			err = -ENOTCONN;
- 		}
-@@ -4179,10 +4187,12 @@ static void l2cap_ecred_rsp_defer(struct l2cap_chan *chan, void *data)
- 		return;
- 
- 	/* Check if channel for outgoing connection or if it wasn't deferred
--	 * since in those cases it must be skipped.
-+	 * since in those cases it must be skipped. FLAG_DEFER_SETUP is only
-+	 * cleared under the channel lock, so BT_SECURITY can't move it to
-+	 * BT_CONFIG after seeing its response still pending.
- 	 */
- 	if (test_bit(FLAG_ECRED_CONN_REQ_SENT, &chan->flags) ||
--	    !test_and_clear_bit(FLAG_DEFER_SETUP, &chan->flags))
-+	    !test_bit(FLAG_DEFER_SETUP, &chan->flags))
- 		return;
- 
- 	lockdep_assert_held(&rsp->locked_chan->lock);
-@@ -4201,6 +4211,9 @@ static void l2cap_ecred_rsp_defer(struct l2cap_chan *chan, void *data)
- 	lockdep_assert_held(&chan->lock);
- 	lockdep_assert_held(&chan->conn->lock);
- 
-+	if (!test_and_clear_bit(FLAG_DEFER_SETUP, &chan->flags))
-+		goto done;
-+
- 	/* Reset ident so only one response is sent */
- 	chan->ident = 0;
- 
-@@ -7379,6 +7392,21 @@ void l2cap_chan_rx_avail(struct l2cap_chan *chan, ssize_t rx_avail)
- 		l2cap_chan_le_send_credits(chan);
- }
- 
-+/* Complete a pending security upgrade of a credit based channel once it is
-+ * met: send the data held meanwhile and the credits not returned. Returns
-+ * true if there are credits left so the caller should resume the channel.
-+ */
-+bool l2cap_chan_security_resume(struct l2cap_chan *chan)
-+{
-+	clear_bit(FLAG_PENDING_SECURITY, &chan->flags);
-+	chan->state = BT_CONNECTED;
-+
-+	l2cap_le_flowctl_send(chan);
-+	l2cap_chan_le_send_credits(chan);
-+
-+	return chan->tx_credits;
-+}
-+
- static int l2cap_ecred_recv(struct l2cap_chan *chan, struct sk_buff *skb)
- {
- 	int err;
-@@ -7553,7 +7581,10 @@ static void l2cap_data_channel(struct l2cap_conn *conn, u16 cid,
- 	if (chan->chan_type == L2CAP_CHAN_FIXED)
- 		l2cap_chan_ready(chan);
- 
--	if (chan->state != BT_CONNECTED)
-+	/* The peer may keep sending while a security upgrade requested on an
-+	 * established credit based channel is pending.
++	/* Make sure MGMT_EV_DEVICE_CONNECTED is emitted once the connection
++	 * reaches BT_CONNECTED regardless of the order events were received
++	 * (e.g. Encryption Change before Read Remote Features Complete on
++	 * remote initiated connections). If a remote name request is pending
++	 * the event is deferred to hci_check_pending_name().
 +	 */
-+	if (chan->state != BT_CONNECTED && !l2cap_chan_security_pending(chan))
- 		goto drop;
- 
- 	switch (chan->mode) {
-@@ -7872,6 +7903,12 @@ int l2cap_chan_connect(struct l2cap_chan *chan, __le16 psm, u16 cid,
- 	case BT_CONNECT:
- 	case BT_CONNECT2:
- 	case BT_CONFIG:
-+		/* Already connected, waiting for a security upgrade */
-+		if (l2cap_chan_security_pending(chan)) {
-+			err = -EISCONN;
-+			goto done;
-+		}
++	if (!status && conn->state == BT_CONNECTED &&
++	    (conn->type == ACL_LINK || conn->type == LE_LINK) &&
++	    !test_bit(HCI_CONN_NAME_PEND, conn->flags))
++		mgmt_device_connected(conn->hdev, conn, NULL, 0);
 +
- 		/* Already connecting */
- 		err = 0;
- 		goto done;
-@@ -8384,8 +8421,15 @@ static void l2cap_security_cfm(struct hci_conn *hcon, u8 status, u8 encrypt)
- 			/* Don't resume a channel the link is not secure enough
- 			 * for, l2cap_check_encryption() deals with it.
- 			 */
--			if (!unmet)
--				chan->ops->resume(chan);
-+			if (!unmet) {
-+				if (!l2cap_chan_security_pending(chan))
-+					chan->ops->resume(chan);
-+				else if (l2cap_chan_security_resume(chan))
-+					chan->ops->resume(chan);
-+				else
-+					chan->ops->suspend(chan);
-+			}
-+
- 			l2cap_check_encryption(chan, encrypt);
- 			l2cap_chan_unlock(chan);
- 			continue;
-diff --git a/net/bluetooth/l2cap_sock.c b/net/bluetooth/l2cap_sock.c
-index 4e7787ec033c..164ce7d1adf8 100644
---- a/net/bluetooth/l2cap_sock.c
-+++ b/net/bluetooth/l2cap_sock.c
-@@ -1029,10 +1029,38 @@ static int l2cap_sock_setsockopt(struct socket *sock, int level, int optname,
- 			    test_bit(BT_SK_DEFER_SETUP, &bt_sk(sk)->flags)) ||
- 			   sk->sk_state == BT_CONNECTED) {
- 			l2cap_sock_set_sec_level(chan, sec.level);
--			if (!l2cap_chan_check_security(chan, true))
-+			if (!l2cap_chan_check_security(chan, true)) {
- 				set_bit(BT_SK_SUSPEND, &bt_sk(sk)->flags);
--			else
-+
-+				/* Like ATT, an established credit based channel
-+				 * is not ready until the upgrade completes, so
-+				 * credits and data don't resume it early. The
-+				 * socket stays connected so senders block on
-+				 * BT_SK_SUSPEND instead of failing. An Enhanced
-+				 * Credit Based channel whose response has not
-+				 * been sent is not established yet.
-+				 */
-+				if (chan->state == BT_CONNECTED &&
-+				    (chan->mode == L2CAP_MODE_LE_FLOWCTL ||
-+				     chan->mode == L2CAP_MODE_EXT_FLOWCTL) &&
-+				    !l2cap_chan_ecred_rsp_pending(chan)) {
-+					set_bit(FLAG_PENDING_SECURITY,
-+						&chan->flags);
-+					chan->state = BT_CONFIG;
-+				}
-+			} else if (l2cap_chan_security_pending(chan) &&
-+				   l2cap_chan_sec_level_ok(chan)) {
-+				/* A level the link already meets was set while
-+				 * an upgrade was pending, l2cap_chan_check_security()
-+				 * may also succeed when it fails to start one.
-+				 */
-+				if (l2cap_chan_security_resume(chan))
-+					clear_bit(BT_SK_SUSPEND,
-+						  &bt_sk(sk)->flags);
-+				sk->sk_state_change(sk);
-+			} else {
- 				sk->sk_state_change(sk);
-+			}
- 		} else {
- 			err = -EINVAL;
- 		}
-@@ -1894,7 +1922,7 @@ static struct sk_buff *l2cap_sock_alloc_skb_cb(struct l2cap_chan *chan,
- 	/* Channel lock is released before requesting new skb and then
- 	 * reacquired thus we need to recheck channel state.
- 	 */
--	if (chan->state != BT_CONNECTED) {
-+	if (chan->state != BT_CONNECTED && !l2cap_chan_security_pending(chan)) {
- 		kfree_skb(skb);
- 		return ERR_PTR(-ENOTCONN);
+ 	mutex_lock(&hci_cb_list_lock);
+ 	list_for_each_entry(cb, &hci_cb_list, list) {
+ 		if (cb->connect_cfm)
+@@ -2581,8 +2596,6 @@ void __mgmt_power_off(struct hci_dev *hdev);
+ void mgmt_mesh_flush(struct hci_dev *hdev);
+ void mgmt_new_link_key(struct hci_dev *hdev, struct link_key *key,
+ 		       bool persistent);
+-void mgmt_device_connected(struct hci_dev *hdev, struct hci_conn *conn,
+-			   u8 *name, u8 name_len);
+ u8 hci_to_mgmt_reason(u8 err);
+ void mgmt_device_disconnected(struct hci_dev *hdev, bdaddr_t *bdaddr,
+ 			      u8 link_type, u8 addr_type, u8 reason,
+diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
+index 749963d0ce77..af32e0ae9802 100644
+--- a/net/bluetooth/hci_event.c
++++ b/net/bluetooth/hci_event.c
+@@ -780,6 +780,15 @@ static u8 hci_conn_enc_key_size_set(struct hci_dev *hdev, struct hci_conn *conn,
+ 			*key_enc_size = conn->enc_key_size;
  	}
-@@ -1998,6 +2026,9 @@ static void l2cap_sock_suspend_cb(struct l2cap_chan *chan)
- {
- 	struct sock *sk = chan->data;
  
-+	if (!sk)
-+		return;
++	/* mgmt_security_level_changed() only reports the change for
++	 * connections already announced to userspace (it checks
++	 * HCI_CONN_MGMT_CONNECTED itself); otherwise it is a no-op here and
++	 * reporting is deferred to mgmt_device_connected(), which may be
++	 * called by hci_encrypt_cfm() below, so this must be done first to
++	 * not report the change twice.
++	 */
++	mgmt_security_level_changed(conn);
 +
- 	set_bit(BT_SK_SUSPEND, &bt_sk(sk)->flags);
- 	sk->sk_state_change(sk);
+ 	hci_encrypt_cfm(conn, status);
+ 
+ 	/* The link was reported as encrypted but it can't be used if the key
+@@ -790,13 +799,6 @@ static u8 hci_conn_enc_key_size_set(struct hci_dev *hdev, struct hci_conn *conn,
+ 	if (status && conn->state == BT_CONNECTED)
+ 		hci_disconnect(conn, HCI_ERROR_AUTH_FAILURE);
+ 
+-	/* mgmt_security_level_changed() only reports the change for
+-	 * connections already announced to userspace (it checks
+-	 * HCI_CONN_MGMT_CONNECTED itself); otherwise it is a no-op here and
+-	 * reporting is deferred to mgmt_device_connected().
+-	 */
+-	mgmt_security_level_changed(conn);
+-
+ 	return status;
  }
+ 
+@@ -2621,6 +2623,8 @@ static void hci_cs_remote_name_req(struct hci_dev *hdev, __u8 status)
+ 	hci_dev_lock(hdev);
+ 
+ 	conn = hci_conn_hash_lookup_ba(hdev, ACL_LINK, &cp->bdaddr);
++	if (conn)
++		clear_bit(HCI_CONN_NAME_PEND, conn->flags);
+ 
+ 	if (hci_dev_test_flag(hdev, HCI_MGMT))
+ 		hci_check_pending_name(hdev, conn, &cp->bdaddr, NULL, 0);
+@@ -3764,6 +3768,8 @@ static void hci_remote_name_evt(struct hci_dev *hdev, void *data,
+ 	hci_dev_lock(hdev);
+ 
+ 	conn = hci_conn_hash_lookup_ba(hdev, ACL_LINK, &ev->bdaddr);
++	if (conn)
++		clear_bit(HCI_CONN_NAME_PEND, conn->flags);
+ 
+ 	if (!hci_dev_test_flag(hdev, HCI_MGMT))
+ 		goto check_auth;
+@@ -4111,7 +4117,9 @@ static void hci_remote_features_evt(struct hci_dev *hdev, void *data,
+ 		memset(&cp, 0, sizeof(cp));
+ 		bacpy(&cp.bdaddr, &conn->dst);
+ 		cp.pscan_rep_mode = 0x02;
+-		hci_send_cmd(hdev, HCI_OP_REMOTE_NAME_REQ, sizeof(cp), &cp);
++		if (!hci_send_cmd(hdev, HCI_OP_REMOTE_NAME_REQ, sizeof(cp),
++				  &cp))
++			set_bit(HCI_CONN_NAME_PEND, conn->flags);
+ 	} else {
+ 		mgmt_device_connected(hdev, conn, NULL, 0);
+ 	}
+@@ -5555,7 +5563,9 @@ static void hci_remote_ext_features_evt(struct hci_dev *hdev, void *data,
+ 		memset(&cp, 0, sizeof(cp));
+ 		bacpy(&cp.bdaddr, &conn->dst);
+ 		cp.pscan_rep_mode = 0x02;
+-		hci_send_cmd(hdev, HCI_OP_REMOTE_NAME_REQ, sizeof(cp), &cp);
++		if (!hci_send_cmd(hdev, HCI_OP_REMOTE_NAME_REQ, sizeof(cp),
++				  &cp))
++			set_bit(HCI_CONN_NAME_PEND, conn->flags);
+ 	} else {
+ 		mgmt_device_connected(hdev, conn, NULL, 0);
+ 	}
+diff --git a/net/bluetooth/mgmt.c b/net/bluetooth/mgmt.c
+index 01969ab57339..24bab42e28ef 100644
+--- a/net/bluetooth/mgmt.c
++++ b/net/bluetooth/mgmt.c
+@@ -10407,9 +10407,12 @@ void mgmt_device_connected(struct hci_dev *hdev, struct hci_conn *conn,
+ 	/* Connections that negotiated encryption as part of setup (e.g. via
+ 	 * an existing link key) had their security level change suppressed
+ 	 * since userspace did not know about them yet, so report it now.
+-	 * Unencrypted connections have no change to report.
++	 * Unencrypted connections have no change to report, and those still
++	 * waiting for the encryption key size to be validated have it
++	 * reported by hci_conn_enc_key_size_set() instead.
+ 	 */
+-	if (test_bit(HCI_CONN_ENCRYPT, conn->flags))
++	if (test_bit(HCI_CONN_ENCRYPT, conn->flags) &&
++	    !test_bit(HCI_CONN_ENC_KEY_SIZE_PEND, conn->flags))
+ 		mgmt_security_level_changed(conn);
+ }
+ 
 -- 
 2.56.1
 
