@@ -1,88 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796371251;
-	b=k4w+CuAn4173683lT6PDVbpNpA/hiiDcZyWIL8DYx7E6G8lxSL+KpcejwEyEvh4kg9ai
-	 KEZ/zMsOGFTOYhyQf238jP3zIGJr/psqjKjUdHlZkZxAQbgNjmZFvcuwhI18KZnZNOtVd
-	 zg+yIfxj4xWevMyeenIpL6v9QhsYsZzQDMVibvjYACJad42tp+vHLuIow7wj+8dLmyx3a
-	 0Jg502tgjuWiLchJxK7RqrtwGDtJXly1aKDoCYtFH0FvpM2fGu2gRTxRHLrMFM68YQUz8
-	 We93mqW3QREF47VETbyU9zZikKMrCxfkaTg/19r5f6jKK8J2MjI37wDl1NjIG2uR5zw==
+	t=1796371550;
+	b=riZaZ89pEdlzTMyKNhzxSIYDPc4j+hSX4kUdx6pXSYf1VFeMkfNAm7hgYyKKYX5fdh/V
+	 tnMDTqgMQ8fkiVb7qIGf2bLrefcVBkMsLQNJ2ZRJGF3MvmNCvU/pIv0i3XCfLRuJX1xHv
+	 qfyOFiLPRuiudh/0DrYevL7h4CGaHQVjtDM4bf/U4IF/suPBP1kdo9u0UlNRbW+SuJyyB
+	 bHaeqPUOebjyh3IeKvehtNEY839eF3KiJfTwIOsYw2Tlpzk9h+1Q9o7TpHSgB81nu0X7a
+	 EECHrgS6aNN7dzhSC93vh5dUW1Z0ptwrFHCwLsWaMOQDUYHQhef3SFS1Pot/Oq/WcTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796371251;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796371550;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=x+ew2XEaipMjJdcEmqNp++1OVjG14iD5dkCC+Yv5uAc=;
-	b=lOdRJUnVdPRzkjOeGTh4Bctfjz75hnAq9HEFeYdtBbdDuzvgHPsA7FfDpimE1zDgcKJq
-	 /OKzM5iDsNTO/3IMi4AdUMUqOqx+FhXgpJhZOHPjEBaOSdPKZPyKkwBH4OJ67MoS7WxdI
-	 LX7kefLudCCHL9BD5wsP1nJMellkPuB7kfVP9iuIDryO5Tyg0HXx1XHLaH0VQKhZ2GjAx
-	 SFN3gSybYGEwqtrc9M3BAw6zBW3NbvCKLBdHZTiQuDCXHgkk+xweu8cqITU8qUxpzDkRc
-	 FcYCnuUMimqxAFrfWxwZGCKYmvL4Lh67hMyiOR0Goo7tbUg0idU1z0ZyuRLvVL/+L0A==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=3VfhmduTPGGGQquna4dgOczPAo4ADCHs1+FAMI4ipUQ=;
+	b=4sjMTXNaW7w6zcB4byhxtThPjUpzGl1SSb92RZ0MFBN1nfxiiY1HsWRFKTqYhvCQRcPT
+	 6jVaBpQn88t6/1c9CElgEVYNm6uXClqcVFxD0Dbhn0kGUmxAAl8t2GUhclDweBulF4iTn
+	 BbUZluspTV5rN30wvm0sLn9gpv+w/e2Z1w0zXQ6rfftMw8cJ2jplZVma173iFZof58WrC
+	 rhn/SRWM7kw+m5AvAsN7gDyl7HUvEdY2TKlYGE4m2t6YX7KOyACQf8rJQODzzEu8/BDIf
+	 R1FiL8evntsNghM8f5rj8bYK11+FHgQ6JLrn+CrP6q4hKVCEuRKSoGZTE44hsayAlkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZUUjGzvA;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sDRgJIc3;
+	arc=none smtp.remote-ip=209.85.219.43
+Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D546E606A32C
-	for <linux-bluetooth@vger.kernel.org>; Fri,  4 Dec 2026 08:00:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D546E606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74F74606A322
+	for <linux-bluetooth@vger.kernel.org>; Fri,  4 Dec 2026 08:05:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74F74606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZUUjGzvA
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c51d158acc6so139573866b.0
-        for <linux-bluetooth@vger.kernel.org>; Fri, 04 Dec 2026 00:00:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sDRgJIc3
+Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-921e822b7f1so2156996d6.3
+        for <linux-bluetooth@vger.kernel.org>; Fri, 04 Dec 2026 00:05:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796371249; x=1796976049; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=x+ew2XEaipMjJdcEmqNp++1OVjG14iD5dkCC+Yv5uAc=;
-        b=ZUUjGzvAaqhwj9WGgoNQLlMC+EBhUZyYas6NXNs0y0ZUmlB9lrN6N41s0PYaUzzhSk
-         P0pPEpMipBCiEGth6QfIZSAuNbmMO03KD/Pc85u9oADqRE9/2pmTk/+3ojfJrhMoN6zG
-         BGLB9klfgACAt6uafgMD8BwUEAGyFfk7AlkjE+XzvHhe+uCw5tXhO4U9h6/kWwCExQLE
-         xgqoOzyMiIMblrVYxVdD8qmmqPcXxUHBXN1bAHCfPGHnxgVJzd161V0B9VnTxtGG5uWP
-         OKavWG1N6306oeJutVSiAQKlsWQ9F0dxAhtiaokNFQvCnkTIFs7i+zuIFRchDnpJlvCt
-         qVGA==
+        d=gmail.com; s=20260707; t=1796371549; x=1796976349; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=3VfhmduTPGGGQquna4dgOczPAo4ADCHs1+FAMI4ipUQ=;
+        b=sDRgJIc3QfzGMQSMqYG2tPZG620kknnI7deW8qNrdRf9KcDZw0WEdAmQysNYAXBAlb
+         dbsBlgpRcOcH/0MhkDvd3PrPL/l4wzAYy2DyY58lEmHOyrSAlFXYn/7Dvt/kHMgDZuBK
+         7mzhYOfjzk4QB/jRQGHEWRlwGt1nCVP1E8u3lGVJbvcG1aJjBY50iup53uXSB6ezpyrJ
+         WJcgtLiVo98e/EElgw8HcWXXU3GrFmAj1S8fZlmvjCAP5qdP33nPqbPFnjUL25BmbFUJ
+         djmsdsXR26a2ilLX6Ll1qFtN0CcFMzGLcObXrT/Drx0MkE27pJQ9slSfKiHy0iYJ0VZG
+         h81w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796371249; x=1796976049;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=x+ew2XEaipMjJdcEmqNp++1OVjG14iD5dkCC+Yv5uAc=;
-        b=WRqXoVDCHPhzzG57h+kpcQekKrSbs9YmlmK85yoCAQWdyZB3I/CC+PeF7c8UMvJJyG
-         SFjNDhV+EXOvCMyHPfJbSbnpE1UhEYX8r5fRfh009IP3T8L6rri0RFzafL0bnHuQDn6i
-         MHhKWPUe65Q5MAio1+zi8EAuYet0cvYeu3uQ1yX5Hcyi0WlKFyowdunQ5efoTdD1VQSt
-         ynsYL6r6gxsBrirbaXxFZLen2+eehHkvaT79YUtqg+p5eXYortI0En6SlSqpAjPqRT7Q
-         uV/EBzEkSaJdoMlncnDy+udkGc2JY9n5pf9Y5eLhzgxeBvD3Wv+Vtj0g6f8V76mg0dSD
-         vwYg==
-X-Gm-Message-State: APuU4Z9aTsUn9eGJMIcAdyER8t8DGsXUlcYutyIURzYlMK4L4gr7jrxK
-	zD5xWY+SclBRbWhWM1J7+7ZJCBrOUhnSZzJQswHSuKVFMHKz8dzXwJ0hbXHJCYUY
-X-Gm-Gg: AZFdTZdsDuQs1AqURxtk/U5ttK+wII8xHxGegzqOX6fT8Q5/UiWk7t6NHVpL9vDZffL
-	fIW1BU2yw+PH0kR54iX+Kj/cKNwWsgQPY9wEerOAgnwDsmUyikuPPe2PHcdkr2jYqIx0FusbXZ/
-	iBoK6himoB96ZKranlD+Y5TROAkgrgoQnmC1zCxOt7fzh8O2xs+xLIQhsFaHPKN5wt+BcrQtvgX
-	siDjli5wWNxFx9Hq/eb6nOlJ2CF6NBo1Izv4vtUQsu7BKYRqytI7ps5bY5vxyqdRbKGgbmeCck+
-	c/HXMN7NlS6oPE5xzijX6ZQPGZR9lzvsTOS8Pg3qhWxcsjwovMw2zEPukUry7sxrZbXsxeBD6Ms
-	y9k5yE0Y3PRSFixopoWEugQ+y/7G4JpAqwIGcCg1mYXnbFwGF0Lskyr6VmtnxtNd9+m66rA5ehZ
-	UtyQy+Ovx1cZmq6R8Xk40hljZsLjHhDL8w8WvEjmWjxCpqT+093kCgpm1JxjVK5SVGL/ieYgIKS
-	f+ru77iWCrxm2a+NH/AfvmAQduM5NCmvQSNT1z+AfmbEW/9BEgIMk+bOJcpcsKe+AroTAwAccVj
-	1GhcUy6IM8ewTfmJKfQz3qppRqUio7mRqV9JrbG/dOLxWsCMXqMFrJuBKwYUihnIPfvIU1REfe5
-	DROnuAyJEs+3HEJMU6x9205vdsbIPLwBYWZOieHqXjscGz+BCbXk=
-X-Received: by 2002:a17:907:73c7:b0:c51:558c:7654 with SMTP id a640c23a62f3a-c5261a02c4cmr79952066b.7.1796371248887;
-        Fri, 04 Dec 2026 00:00:48 -0800 (PST)
-Received: from amd.seeq.cloud ([209.131.115.66])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3bd6c1sm82596166b.45.2026.12.04.00.00.48
+        d=1e100.net; s=20260707; t=1796371549; x=1796976349;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3VfhmduTPGGGQquna4dgOczPAo4ADCHs1+FAMI4ipUQ=;
+        b=PaDf+DKFdEsT/R6o9RL1f2Wc60jp5smomRVa2dNbG8KiHkPNf67KhKv4fmExVpO6BM
+         h4cXD505bRdlyb0DdaGIDzjPYnTMxzVOqqGDGyw2qvso2pL18c/8rhSax0Odftz2jtEd
+         +h4Jjyz06uziuwiaCuykdqJBJHZdN+ct6+ltxZ+JcQFcrKMUGf3cpFwXgy1J8YIpTKsm
+         LMwXKsHzXPECY9Hzanq3ui6Ze+1nvHjyQVihtM6Hfo0hKbv4uQ6lNXT69TSnpvjsRms9
+         HBpYvSpBeCH1APz7D5T/tziK9tskY2HM4lhfjqjjce7sSMLM2TYZGBbamievcZ/it4tX
+         O23A==
+X-Gm-Message-State: APuU4Z+dIfT9EGK7Issms13NsIlq54VxVDigUYl09wPGoZPMU4eVEP7P
+	+34EOZ2rzdqQi9bw3cvL0iFnEhU2cUl9fIkQtqdfHs32bMD6hT2VmM+BXmYdug==
+X-Gm-Gg: AZFdTZfnJVoUHWRilzaTCeKThQpzTbFicb3IZ1qhzRk0qC0WbQebaMDiL8kNQP10RsB
+	bhficLC0x2LzjK8OOccKxGljgL2pSJqB4IyrjKs5h10D+upWiCRZnYzczUTqR8+8eYZ6Hgn1ftN
+	5SyR5MZrB00z2RENEtCRJH2Fg6rtNAqqN4DiyYlmkl688X7bXI1xzi67ARCNJEapNMadMPcFlZk
+	MZRS40ppCoRC5oMFYa6qLT+hS2pHiGFc2esE0aIZVR2fhnbQqy/yuBbyzCMquGpen1kaenGcScv
+	NsEt7gVpPGA4QG5dJa7ik5VBCLsr75mwmysyrmS4oKP/fyLF5owXifnfq8v/ZzOL8eAwBvRo80j
+	objPGeAYSjlgYXPIGX/ykdN1k5UpsZBFO36gIkLOTF552M/Y1Rxg4r/EPBy80LqF2yva38KtD/Q
+	b4Ve3drIIO8DNkCnOYC8wuCWW7/nvrD37G+2v6pW6VoqgO5Hj28YVo7flXUc6oiMGMKAptRpowg
+	AtErlLW2Jt+qTBYPFUkXMEGFcTkJHj8r6OkojMAI5RgoQYeFsDH0+wz4K0IT93P/5zDOxmu5yKT
+	RRtGNaffur+0GtsSbqi9uQ8pQYdg64cYwnRMCtmglHIRuV6/Ditr1Q==
+X-Received: by 2002:a05:6214:767:b0:921:1090:2dbb with SMTP id 6a1803df08f44-921e246533dmr17602326d6.22.1796371549385;
+        Fri, 04 Dec 2026 00:05:49 -0800 (PST)
+Received: from [172.17.0.2] (ec2-3-41-210-118.compute-1.amazonaws.com. [3.41.210.118])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05953a0sm17681206d6.28.2026.12.04.00.05.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 00:00:48 -0800 (PST)
-From: Jakob Stender Guldberg <jakob1379@gmail.com>
-To: linux-bluetooth@vger.kernel.org
-Cc: Jakob Stender Guldberg <jakob1379@gmail.com>
-Subject: [PATCH BlueZ] avdtp: Fix rejected Close dropping A2DP
-Date: Fri,  4 Dec 2026 09:00:44 +0100
-Message-ID: <20261204080044.4151850-1-jakob1379@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Fri, 04 Dec 2026 00:05:48 -0800 (PST)
+Message-ID: <6b12745c.d4683edd.1b07ec.b8d8@mx.google.com>
+Date: Fri, 04 Dec 2026 00:05:48 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============3822376549787561750=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -92,67 +89,52 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, luiz.dentz@gmail.com
+Subject: RE: l2cap-tester: Add tests for changing LE security with SMP pending
+In-Reply-To: <20261203181442.774979-2-luiz.dentz@gmail.com>
+References: <20261203181442.774979-2-luiz.dentz@gmail.com>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-A Close Reject carries only the Error Code, but avdtp_parse_rej() parsed
-it with stream_rej_to_err(), which wants an ACP SEID before it. The
-1 byte reject failed the size check and session_cb() dropped the whole
-session.
+--===============3822376549787561750==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-OnePlus Buds Pro 4 often reject Close with BAD_ACP_SEID, so changing the
-codec left the headset without A2DP:
+This is automated email and please do not reply to this email!
 
-  < 80 08 08
-  > 83 08 12
-  stream_rej_to_err() Too small packet for stream_rej
-  session_cb() Unable to parse reject response
+Dear submitter,
 
-Parse the Error Code alone and release the stream as if the Close had
-been accepted.
+Thank you for submitting the patches to the linux bluetooth mailing list.
+This is a CI test results with your patch series:
+PW Link:https://patchwork.kernel.org/series/1230989/
 
-Fixes: 6763ebb3c231 ("Integrate A2DP work from Johan's and Luiz's GIT trees")
-Assisted-by: Claude:claude-opus-5-5
+---Test result---
+
+Test Summary:
+CheckPatch                    PASS      0.84 seconds
+GitLint                       PASS      0.51 seconds
+BuildEll                      PASS      13.31 seconds
+BluezMake                     PASS      202.32 seconds
+CheckSmatch                   WARNING   184.88 seconds
+bluezmakeextell               PASS      65.45 seconds
+TestFunctional                PASS      911.38 seconds
+IncrementalBuild              PASS      210.69 seconds
+ScanBuild                     PASS      683.41 seconds
+
+Details
+##############################
+Test: CheckSmatch - WARNING
+Desc: Run smatch tool with source
+Output:
+emulator/bthost.c:718:28: warning: Variable length array is used.emulator/bthost.c:719:32: warning: Variable length array is used.emulator/bthost.c:972:28: warning: Variable length array is used.emulator/bthost.c:1006:28: warning: Variable length array is used.emulator/bthost.c:1007:32: warning: Variable length array is used.
+
+
+https://github.com/bluez/bluez/pull/2976
+
 ---
-Tests:
-- A test program runs a2dp.c and avdtp.c against simulated buds that
-  reject Close. The codec change fails on master and works with this
-  patch. The test program is not in the tree.
-- On real OnePlus Buds Pro 4 with BlueZ 5.87, the codec changed from AAC
-  to SBC and back. The buds rejected both Close commands. That build also
-  contained a change to a2dp.c that is not in this patch.
-- make check gives the same result with and without this patch.
+Regards,
+Linux Bluetooth
 
-The BlueZ tree has no test for this case. The functional tests have no
-remote device that rejects Close.
 
- profiles/audio/avdtp.c | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
-
-diff --git a/profiles/audio/avdtp.c b/profiles/audio/avdtp.c
-index c49ac9c0e..191ae12b5 100644
---- a/profiles/audio/avdtp.c
-+++ b/profiles/audio/avdtp.c
-@@ -3192,15 +3192,12 @@ static gboolean avdtp_parse_rej(struct avdtp *session,
- 						sep->user_data);
- 		return TRUE;
- 	case AVDTP_CLOSE:
--		if (!stream_rej_to_err(buf, size, &err, &acp_seid))
-+		if (!seid_rej_to_err(buf, size, &err))
- 			return FALSE;
- 		error("CLOSE request rejected: %s (%d)",
- 				avdtp_strerror(&err), err.err.error_code);
--		if (sep && sep->cfm && sep->cfm->close) {
--			sep->cfm->close(session, sep, stream, &err,
--					sep->user_data);
--			stream->close_int = FALSE;
--		}
-+		if (stream)
-+			return avdtp_close_resp(session, stream, buf, size);
- 		return TRUE;
- 	case AVDTP_ABORT:
- 		if (!stream_rej_to_err(buf, size, &err, &acp_seid))
-
-base-commit: 71f224fd62317779ec6de23098b4dd96ea83ae5e
--- 
-2.56.1
-
+--===============3822376549787561750==--
