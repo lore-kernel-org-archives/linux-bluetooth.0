@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796399001;
-	b=OPVqL1Dy0Yg+bJSnd9dGFcw3DSIW4H6hFBjd+nDyBe8kBxTCvQH7m/PBPmH5RteWsUlp
-	 tq8pVbpKpMNIq23BrdiRB3TyFckYS7S7a8dI4L1Ktu0vPdvyYA0Ba8xNR7HfqfgqVsofu
-	 ZquASxSj4J9ChAnxO70JEP8D4qqLoegXBO5/hRB0m27w82xdB/HmDV8GYhhf7saro9tQw
-	 lsYby3/vvvRJZQDgwibhcJmvAD10j5iHOsvi6o4W5h+95Ae1rxC/QSUYzRs9aC8JaLVzd
-	 1OimpZp5covHtquFIxJhQbAwvk3timq6hN2C30h+kpXEpATuMxz8SrkovTmS8MFERpA==
+	t=1796399275;
+	b=rXzJmq2fRqh+HakF7c8i8h5n5/AQyjd2dh8HHZVcajdgUE1kE1MQWhDwiJMP1Fo/iLgR
+	 /K/xdrhcyrmtmCIFR2BYirpSVMB8PNbCpsnFPfJ8GSIGEDmMowpMAFu6FI1z/KwTiq6HA
+	 Aq0w9b49MxqrIni/mTlD9OwHNauoedOu1kqHNWT07hyEIRKcQ+uFqg1DGy8fc7XCFizEo
+	 qDKVRvOqrH8kVgfcqFcS0NwaM+tjPkGyyiCrC+FQiQUkN8IEgFMGhFJ9r5Luryyv4ghqP
+	 UoKjNaQoBYZU2A2FTd/dFlfB32dE/Mh4OjPyKKJBN79tq6W5RH42Dkfou97r8ytEX1A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399001;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399275;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=MPyLai3iTZzSYA4KcM/77LAFlkR0Vqc8r7FRQJnrFvs=;
-	b=O0uiffMYYjWFuj6QkcPwBO3KNUiuHRRkVx2nvuHXBf8H1McRMEQfrzaW5XKZY2gPw9zE
-	 Pj3QHTNEUKChJCsWVjqL4MVzqXBDlSvMTJAn0qIRr12EaUIhjkiVd5w+8IoljzKXKjbyZ
-	 e8ammxSDy5LcMegqITSWA4NMQYc2U/77JGt87NtDd+2KJJ0rsA9pH0L4jhID4lk58JvyW
-	 JPFVGrW1z+b5j5YvN7TUHlN9eL/Qm+w+8tEWq9BoQ1RJgQjazIbe513UNdgaPD6ZjmeC1
-	 +wpP7z8rVQxIC4g2wWX5kE3yjueiEXxX5oGiVSAu4eE+dC0b7o7f6UvhxI/a+LF7FPw==
+	bh=jxVrDE/BcgYs5kLD3AEhwn/u74PnMH3ZIcueRbwU+Wo=;
+	b=n5c0zc4uajeSV9qISwt1lFiTKD530sCNPJpgYjyFa9o8ybeOP28UB9jg6k8TL/oVBx3C
+	 HZjbIcivszIoIl1vfVno6/UNuHZc4zMEqwl6zyjCUahn3qOjMg+521Qgqnm7aqWf471vN
+	 lhzUk31P482KdDd+0HHdFlJ/2ZFb5gd+Z1q++tVhQjLgKuj7sAMVNM3DTIY9JphYbL1Ce
+	 LDvVrOKkc9MwqzrNpMFgv92uivju2uHzCqDw+4jpc9fT8I5Eety01cmebgQsWPw+Lfayg
+	 E0of1+Jy0VWsx37OF6UzzlGDrhCGJEV4iMhutaVIhcHItuI/vF9bqEoiP0mti8MSMPw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p5zNzvwh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aS2CFsmr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A08606A6A8
-	for <linux-bluetooth@vger.kernel.org>; Fri,  4 Dec 2026 15:43:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85A08606A6A8
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE56D606A32D
+	for <linux-bluetooth@vger.kernel.org>; Fri,  4 Dec 2026 15:47:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE56D606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p5zNzvwh
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b315dd057bso6583747b3.1
-        for <linux-bluetooth@vger.kernel.org>; Fri, 04 Dec 2026 07:43:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796398999; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aS2CFsmr
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b4fb5d96b3so16946577b3.1
+        for <linux-bluetooth@vger.kernel.org>; Fri, 04 Dec 2026 07:47:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796399274; cv=none;
         d=google.com; s=arc-20260327;
-        b=sh0KPI+65+4N8xnDboNmoHwSFeTDxjcQfFsje3zVfxSAO2FAIeZTjIEinQQJ28EK5L
-         s8beeKw03OYFj8LlpGJWjki3AeZZmYEcsE6idOxWFi9NoBWM52bJgIDEAXpCs/BEjJtJ
-         ponsH8/zcjuNeCkFaTqUTiQtNIQWRJJp2emgiNAn+FYK9lypxj4FuKdcniG1hbImOsbY
-         tGlGfmQmCCptcOfJ53Q5ucNoeagQ1Rr6pgdm/ubG9pkS2KYxWpxZUhGc5NF3ek289qHn
-         GEBoOWk9LW5JsvX+4vpTa+JC7oIvnOmDWxV0TUy0csk3nbIfFVlIi4FYtpsS9VBbMLIZ
-         xi2Q==
+        b=E/KJVja+khRpIvc1dscDL5y+Su+1lj5oT/iO9vn+VhMO0HjEMHQ30+B8JljdKivTjR
+         ukKCiLFdyJ5kc5q7/kkDWy4u+LueN17tHgAf4aQy+aVczXwZo2KK12pWO8xOVagjfJlx
+         KUY5VQldF+glzRe2s8jO+T6m3/9zA9kHuje4/20GFj27k7yDzCOmvmWkbmx9Nc12YbJj
+         SQW1Ryh5F2EV042x/pzPAQxhrNQVrsPBpUahfLGf0RhK9yDq8HE79OlpYMX0iil3HBNg
+         FBuPAquCdBPtTtqf/1amaPJatgIeUHvKB/wl4VzVrBJti79ZNtyHoi/LVd+G3Xhzu810
+         lpjQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=MPyLai3iTZzSYA4KcM/77LAFlkR0Vqc8r7FRQJnrFvs=;
-        fh=LF/xQJWdmacWis/5Qlvxjui1q/lXyfnnDkV9J2CeIHU=;
-        b=OIo1ZWU1ga1jgYdsQRtl6WsFoi136bld4dSQeksSyHTqbWDKa95nF65OH3nO3ki8mh
-         tmGC7CTmDTJn9T+J5bmB3VNrBXL1hLDP+XrGFxyX/aD+fv/w+QeNl517l/eAV41g/dFG
-         HcWSBkxhfV7mTi/WhOgT0F297CnNF8hemb1K0LxXGJ2CCk8PHMZNzwhVw+0RCuw1vufl
-         +aYT/X1rPhZQw23LzN7R1Eh4cMhrndVAYj5g2wCfnA0pdemQquWoMtsjncHUFUPua5T0
-         Vg2GT/q+hPwmZZGJDV7ExBqYuvG8kyecfQiuuFVh8+jfAMCnxca9nvIa8kOKrYhi5Eq3
-         ZZ6g==;
+        bh=jxVrDE/BcgYs5kLD3AEhwn/u74PnMH3ZIcueRbwU+Wo=;
+        fh=RUjT0VdUhPSzRTHcEII9MPhESBiIKJVi41Woe6ASscw=;
+        b=ifSOLUGLXZpCp+BVnqwPIZI6q6alUehuR+IIIhAC5QxJ6A+7vTyuAhSSSsvDmQNJvo
+         eXX+jtUtNek9bIeTrZqMFozsEDIXzR+hegmDn6KiRtrk664ybJJhErlwmWjLKwFZvrmG
+         ursYbQlO9gzR0LG2Kg3Y270Weci6UR0+keUa0fVd2xrWCJpmw0YN46wy2ifCqvsEEpbU
+         NVn332DNFiyVU5tsS5v+yhVTGO+noFP7tbWxQiKYDvx30IJAOGmY+vcubG53jNjmvFZX
+         SGwxnuRjLDaVo1lrwzMIoyjW5lpF/I5NN2uPyPUiGbwCNLBJlEItRXZM2L+KcMl7uQWz
+         PyTg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796398999; x=1797003799; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796399274; x=1797004074; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=MPyLai3iTZzSYA4KcM/77LAFlkR0Vqc8r7FRQJnrFvs=;
-        b=p5zNzvwhkZRry5+d8rqwx31euwxsOfwOaxBpg9TSfzQuDWkWVVThKpybS/ZZEBrvVK
-         /I3mC3iO4XL4bwSf8Fhcy9pm5WfUMbF49BqEjRYi3GzEsy7yDMcMpTZEP4OtE51czr7j
-         2TVM0bUdHb5Q4Zfiz0fGOsKCVeNM90wWZCNJfdReqip90fBuo20UlRFewyLG/DLtKt3a
-         ERe6RUNHDGx71wdG11wo3c1CSj1k8nh9sg0Tdv2+co7teAPXwTYOH2KJPfzIxxqF9eL7
-         MrB9djn69lx/BqsDHhwor4PxStpZZzmRvwZZTQfqe/+i/6A50/K2NyalQyKGdoXRO8vV
-         k0hQ==
+        bh=jxVrDE/BcgYs5kLD3AEhwn/u74PnMH3ZIcueRbwU+Wo=;
+        b=aS2CFsmr2+81kELv5z1e68RwBgF3bmt96Geh/359PTUR57FJ2jB/gmzKPLvbtCgEel
+         U/piD65SD0w4Cw4zJBgco78pO96eIVeeS20uy+hRRck9PexCcfeKsSMHuX55Rg6cslzA
+         3yFHT7V5tXIqbezuIEZqODV8+UhlVwviA8HbwW/1WPYB8lWLjagcTGMXoIkxuS/cVnN8
+         Agq/ZbyJiBTJnHAJv7nklwtotwMF5wdDA6EsUBVnTljskZ3Ej9l5wLKE98h9TqNEAajc
+         f41KlVrpzG40G2gfWWhw5vm6ITfIAsOUW0Jde+8u8mrhd8Q+x1uch5Xz63ThUtaqrjh1
+         1Piw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796398999; x=1797003799;
+        d=1e100.net; s=20260707; t=1796399274; x=1797004074;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MPyLai3iTZzSYA4KcM/77LAFlkR0Vqc8r7FRQJnrFvs=;
-        b=gxHzdMlkP6Z8laIzzW3Qoz9wmeDKeoL073NBCvG3eHnuraRsQLYr+AFsNg6ug+/RsT
-         9Yi4D3G/fwKJLMCeWzIqJuFfzAJ5QeJAEHbEZ8wYV9KqDaOeC531J+ypuCZ6217ZZRu5
-         FKJZimNZ8F6H86q+H9+elYIbm/dmDWmfGcemNtBPd7EI55xt/TcRyugFnK5QOuUjl9zK
-         smQtTFX019LGLbrgx5tIkFznSFSHwHEcSZJCBt6TUJeic2axiAJ1jI/PDwsNN2XvMWM+
-         N/dgOrpGxLDa1BTwCUN0EtsL9//EO9R0lcMi9wdydpXsxGdAWLquLafVjEUf5dhS67gt
-         btIA==
-X-Forwarded-Encrypted: i=1; AL+hErGHJRaFBmaIZel+ZewQrSZd8u0SORGMMjEVDcKGfwiS5W/7nn7Y2nG/nPUS6ehxV4d/br81hXZrUQtBQYNmrT0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlvmgPt7GI7DwurN5tgVn1rhv8Rf4e2Tuy41rOf9/2+SS7Y6M1
-	bj8zVU90nWGngWH0loradlNWfFT3MYkRn3o0NW9Fc8vJu3fCE8TueCq65tGDgastgt6sOxcKS0G
-	QelpTH5ypVbEgfRCbKmYYrvUJpyyoK0s=
-X-Gm-Gg: AZFdTZc1X7qWejBLwvP+EkAgi2BD8t5z3rqKXpdvK/+DiwN3h1Nf1trk/gxexmJshzi
-	+V+KstnOC9QfAaTHKviwTAxGY1COPPAoWplJ63ulD9vipD/8eSVRo457K1NirCQ2k8XnS3p0Ri1
-	2SHCeubiSVL0No/c1NsA7gRzJk8wRhtyCM6eI2l5DUClXG/yv28D3ne6QdUGhNFnJ0KhdDBj48A
-	Emb4Gl13uCBuNw/HdWFH5h/GmMMroWeNtOZhzQcC2+YrzC4xI4jo5627jUJ7Hx8r3DoLaWvbwXS
-	Itknz7NuepO2jArxXMCxcIaJCrLaoX+kdqw9fy7O5DkEJqh8Q3BXd9fEMRGiqM0kO9BWYlMqLY+
-	+O7hg15I7/UsYV75A7bk3+/C3376f1P7PZu6G+92r5MJSlIpujui3uUtWNrWBVec7oIRAEgq2Fg
-	PRtfDMd1ZqRzHYuBcwyn/ahId4q4SNT6K4CQ7mPadestZjIfAcpVFRbWOugsA=
-X-Received: by 2002:a05:690c:6d08:b0:8b5:94b7:2c47 with SMTP id
- 00721157ae682-8b660d7cb28mr13259747b3.41.1796398999519; Fri, 04 Dec 2026
- 07:43:19 -0800 (PST)
+        bh=jxVrDE/BcgYs5kLD3AEhwn/u74PnMH3ZIcueRbwU+Wo=;
+        b=Wr6PplnoAsXpk8JbF6vCCVN3nw9VjTFJcqr8FbbK5EYfcFX873osymOrX0BqMHQBhc
+         f/3cmoSU8Q3sDSdPwsrLI1KU1GxYOomyw9P/owKfVbYeKGare3QHH2La3f5PC9dZ5dZj
+         LhWGJ42rKb/t/nZOk6PGkfCozdt3tsSf0VBJtzNux054F2jsy1XstwAC2EelubOlfMkO
+         qyoSrCB5XND8faLnb0ZlsAJpcIp5YxdgaBxunDvT+veP+LAUo3pmI1rmGqg8yqDlpZFr
+         aWENmVY+4vmwni26+rAkqIz0ylV+Dl4tCH+ef652eX21RLjqtNP73QTa48OjZyAhkB+4
+         Maxg==
+X-Forwarded-Encrypted: i=1; AL+hErFSGBZVuDz8Q91Ny+5xUAHnj08CUe3Pd4hysOHRXbt3Z3aBiQkf2Zon2m34UXhrZ/2F6qEcCsDtratkyg5uGsI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uERRpYdP50IW34/mua5YjruknOW0To8IZwMPqsv6eGalBJZAAZa
+	CK2ZK0Z4e20iX8iyfxzKFuEPGMdjUoADM16A5SBKbDjdgsTSMI16Tnj0EqErPEXJwhdQOTDtQb/
+	C57XYow6MM7WolTAPh+IPoHNzUdpGOZ0avJ9qXZk=
+X-Gm-Gg: AZFdTZeJdpD6Rc74nLoOofIMnFpGZADnhRoPUGWYepX6LbsliTcD53odCFtZVXCS1ZI
+	xamlV+iEHUA0OpWRqIh+/7wINGybaVZnVfkwSLfshVOgaBj8BNTIJgU2bTu+CXjoTyrkluMw2cX
+	KJhYsUKzCoOlez3T973nX8JisKfrywD+8Oc8NQ6VEkRWKv/S78e1FuQiD6IQv4IqEi8Zo2iahpT
+	XvpJW4Q0mmF4+io/vDdO1z+bCifv5LI1rsuMp2TfVCTDqc/k6QwCbHs5qhd8j+aSz1fVA1c/1oa
+	wrJSbv7hpsEzorNMnFEyzDv/ebbPsG5q6QPTVdU3KrNylO3d/GRwXclgWNNw8OSAXDsxxw1qBTB
+	9hHyTtcJyXulNFjdqX0RZlp6VQ8am6k7G6PmuBbU2symlnpe2bkn2kznwY8/shbadakVr2LmMsf
+	gHgncoP3BvJgNYkY49cmDnMuF2JnN5xBYqlo1vrkOv8myjwQlLART7BdFfpE4=
+X-Received: by 2002:a05:690c:6e86:b0:8b5:5ac6:46ef with SMTP id
+ 00721157ae682-8b5f63635d5mr27254587b3.34.1796399273660; Fri, 04 Dec 2026
+ 07:47:53 -0800 (PST)
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -105,224 +105,117 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201061237.1776685-1-alex.zhou@oss.nxp.com>
-In-Reply-To: <20261201061237.1776685-1-alex.zhou@oss.nxp.com>
+References: <20261130221722.530577-1-deaner92.ref@yahoo.com> <20261130221722.530577-1-deaner92@yahoo.com>
+In-Reply-To: <20261130221722.530577-1-deaner92@yahoo.com>
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Date: Fri, 4 Dec 2026 10:43:08 -0500
-X-Gm-Features: Aa3M54rpDXI77dv6pVbopRzTznZbaEN0plU_S4rqC0mQjjtdDZoDKRM-VoQRqA0
-Message-ID: <CABBYNZLSVNuBrDszWCkUiPWrC3nh_2F+acno03CaO2-1mraw4g@mail.gmail.com>
-Subject: Re: [PATCH v1] Bluetooth: btnxpuart: fix power sequencing and
- baudrate on reopen
-To: alex.zhou@oss.nxp.com
-Cc: linux-kernel@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
-	sherry.sun@nxp.com, marcel@holtmann.org, lgirdwood@gmail.com, 
-	broonie@kernel.org, neeraj.sanjaykale@nxp.com, amitkumar.karwar@nxp.com, 
-	song.xue_1@nxp.com, alex.zhou@nxp.com
+Date: Fri, 4 Dec 2026 10:47:40 -0500
+X-Gm-Features: Aa3M54rYwEa0wXg6H2oWuKmAZt7zP341bp4NSbn7AgRE54nsOVMD5e9QbgPC4ps
+Message-ID: <CABBYNZKvxQxWrwFDS413PDxR1MLP-QdpCi_CUBwoBd9WA6EFkQ@mail.gmail.com>
+Subject: Re: [PATCH] Bluetooth: hci_event: Ignore Authentication Complete for
+ non-ACL links
+To: Jeremy Dean Clifton <deaner92@yahoo.com>
+Cc: marcel@holtmann.org, linux-bluetooth@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, 
+	syzbot+fc4b5b2477d4ca272907@syzkaller.appspotmail.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Alex,
+Hi Jeremy,
 
-On Tue, Dec 1, 2026 at 1:12=E2=80=AFAM <alex.zhou@oss.nxp.com> wrote:
+On Mon, Nov 30, 2026 at 5:19=E2=80=AFPM Jeremy Dean Clifton <deaner92@yahoo=
+.com> wrote:
 >
-> From: Alex Zhou <alex.zhou@nxp.com>
+> Authentication Complete is only defined for BR/EDR (ACL) links, but
+> hci_auth_complete_evt() looks the connection up by handle and does not
+> check its type. If a controller sends the event with the handle of an
+> LE link, the ACL completion code runs on the LE link.
 >
-> Manage the optional vcc regulator on HCI open and close instead of
-> keeping it enabled for the entire driver lifetime. Track the enable
-> state to balance regulator references. Release any retained reference
-> on removal.
+> For an ACL link still in BT_CONFIG, that code drops the reference
+> hci_conn_complete_evt() took when setup started. An LE link in
+> BT_CONFIG never took that reference; the one that keeps it alive
+> during setup belongs to the remote features request started by
+> hci_le_read_remote_features() and is dropped by
+> le_read_features_complete(). The event therefore drops a reference the
+> LE link does not have, and refcnt stays one below the number of
+> holders. If it reaches zero early, disc_work is queued, and once the
+> last holder drops its reference, whether le_read_features_complete()
+> or another user such as an L2CAP channel added by __l2cap_chan_add(),
+> refcnt goes to -1 and hci_conn_timeout() warns:
 >
-> Separate reset control from regulator state and enable non-persistent
-> setup when vcc is present so firmware setup runs again after power loss.
-> Close the UART if regulator enable fails.
+>   WARNING: net/bluetooth/hci_conn.c:631 at hci_conn_timeout+0x16a/0x230
+>   Workqueue: hci0 hci_conn_timeout
 >
-> After firmware download, initialize the UART and tracked baudrate to
-> fw_init_baudrate. When firmware is already running, restore the tracked
-> baudrate instead of unconditionally switching to fw_init_baudrate.
+> Before commit a106e50be74b ("Bluetooth: HCI: Add support for LL
+> Extended Feature Set"), the LE reference was dropped by the LE Read
+> Remote Features command status and completion handlers, and only while
+> the link was still in BT_CONFIG, which this event had already cleared,
+> so the extra drop did not make refcnt negative. That commit moved the
+> drop to le_read_features_complete(), which drops it unconditionally.
 >
-> Signed-off-by: Alex Zhou <alex.zhou@nxp.com>
+> A controller that follows the specification never sends this event
+> for an LE handle, but the kernel should not corrupt its own state when
+> one does. Ignore the event for any link type other than ACL before it
+> changes the connection's state or references. ACL handling is
+> unchanged.
+>
+> Tested on arm64 under QEMU with the syzbot C reproducer on
+> bluetooth-next, with a temporary WARN in hci_conn_drop() when refcnt
+> goes negative. Without this patch it fired within the first second
+> (337 times, all on an LE link with handle 0 in BT_CONFIG); with it, it
+> did not fire in 300 seconds, and the ignored events were logged. The
+> reproducer sends the event every few milliseconds, and each
+> hci_conn_hold() cancels disc_work, so the hci_conn_timeout() warning
+> itself was not seen locally.
+>
+> Fixes: a106e50be74b ("Bluetooth: HCI: Add support for LL Extended Feature=
+ Set")
+> Reported-by: syzbot+fc4b5b2477d4ca272907@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3Dfc4b5b2477d4ca272907
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Jeremy Dean Clifton <deaner92@yahoo.com>
 > ---
->  drivers/bluetooth/btnxpuart.c | 78 ++++++++++++++++++++++++++++++-----
->  1 file changed, 68 insertions(+), 10 deletions(-)
+>  net/bluetooth/hci_event.c | 11 +++++++++++
+>  1 file changed, 11 insertions(+)
 >
-> diff --git a/drivers/bluetooth/btnxpuart.c b/drivers/bluetooth/btnxpuart.=
-c
-> index 5c730e336114..1d8e54229567 100644
-> --- a/drivers/bluetooth/btnxpuart.c
-> +++ b/drivers/bluetooth/btnxpuart.c
-> @@ -210,12 +210,14 @@ struct btnxpuart_dev {
->         enum bootloader_param_change timeout_changed;
->         enum bootloader_param_change baudrate_changed;
->         bool helper_downloaded;
-> +       bool supply_enabled;
+> diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
+> index a9b6a6ccaa03..55aa714c4d39 100644
+> --- a/net/bluetooth/hci_event.c
+> +++ b/net/bluetooth/hci_event.c
+> @@ -3684,6 +3684,17 @@ static void hci_auth_complete_evt(struct hci_dev *=
+hdev, void *data,
+>         if (!conn)
+>                 goto unlock;
 >
->         struct ps_data psdata;
->         struct btnxpuart_data *nxp_data;
->         struct pwrseq_desc *pwrseq;
->         struct reset_control *pdn;
->         struct hci_uart hu;
-> +       struct regulator *supply;
->  };
->
->  #define NXP_V1_FW_REQ_PKT      0xa5
-> @@ -890,6 +892,40 @@ static bool fw_dump_in_progress(struct btnxpuart_dev=
- *nxpdev)
->         return test_bit(BTNXPUART_FW_DUMP_IN_PROGRESS, &nxpdev->tx_state)=
-;
->  }
->
-> +static int btnxpuart_disable_supply(struct btnxpuart_dev *nxpdev)
-> +{
-> +       int err;
-> +
-> +       if (!nxpdev->supply || !nxpdev->supply_enabled)
-> +               return 0;
-> +
-> +       err =3D regulator_disable(nxpdev->supply);
-> +       if (err)
-> +               bt_dev_err(nxpdev->hdev,
-> +                          "Failed to disable vcc regulator: %d", err);
-> +       else
-> +               nxpdev->supply_enabled =3D false;
-> +
-> +       return err;
-> +}
-> +
-> +static int btnxpuart_enable_supply(struct btnxpuart_dev *nxpdev)
-> +{
-> +       int err;
-> +
-> +       if (!nxpdev->supply || nxpdev->supply_enabled)
-> +               return 0;
-> +
-> +       err =3D regulator_enable(nxpdev->supply);
-> +       if (err)
-> +               bt_dev_err(nxpdev->hdev,
-> +                          "Failed to enable vcc regulator: %d", err);
-> +       else
-> +               nxpdev->supply_enabled =3D true;
-> +
-> +       return err;
-> +}
-> +
->  static bool process_boot_signature(struct btnxpuart_dev *nxpdev)
->  {
->         if (test_bit(BTNXPUART_CHECK_BOOT_SIGNATURE, &nxpdev->tx_state)) =
-{
-> @@ -1458,9 +1494,12 @@ static int nxp_setup(struct hci_dev *hdev)
->                 err =3D nxp_download_firmware(hdev);
->                 if (err < 0)
->                         return err;
-> +               serdev_device_set_baudrate(nxpdev->serdev, nxpdev->fw_ini=
-t_baudrate);
-> +               nxpdev->current_baudrate =3D nxpdev->fw_init_baudrate;
->         } else {
->                 bt_dev_info(hdev, "FW already running.");
->                 clear_bit(BTNXPUART_FW_DOWNLOADING, &nxpdev->tx_state);
-> +               serdev_device_set_baudrate(nxpdev->serdev, nxpdev->curren=
-t_baudrate);
->         }
->
->         snprintf(device_string, 30, "BTNXPUART_DEV=3D%s", dev_name(&serde=
-v->dev));
-> @@ -1469,9 +1508,6 @@ static int nxp_setup(struct hci_dev *hdev)
->                    event_string);
->         kobject_uevent_env(&serdev->dev.kobj, KOBJ_CHANGE, envp);
->
-> -       serdev_device_set_baudrate(nxpdev->serdev, nxpdev->fw_init_baudra=
-te);
-> -       nxpdev->current_baudrate =3D nxpdev->fw_init_baudrate;
-> -
->         ps_init(hdev);
->
->         if (test_and_clear_bit(BTNXPUART_IR_IN_PROGRESS, &nxpdev->tx_stat=
-e))
-> @@ -1707,9 +1743,24 @@ static int btnxpuart_open(struct hci_dev *hdev)
->         if (err) {
->                 bt_dev_err(hdev, "Unable to open UART device %s",
->                            dev_name(&nxpdev->serdev->dev));
-> -       } else {
-> -               set_bit(BTNXPUART_SERDEV_OPEN, &nxpdev->tx_state);
-> +               return err;
->         }
-> +       set_bit(BTNXPUART_SERDEV_OPEN, &nxpdev->tx_state);
-> +
-> +       if (hci_test_quirk(hdev, HCI_QUIRK_NON_PERSISTENT_SETUP)) {
-> +               clear_bit(BTNXPUART_FW_DOWNLOAD_ABORT, &nxpdev->tx_state)=
-;
-> +               set_bit(BTNXPUART_FW_DOWNLOADING, &nxpdev->tx_state);
+> +       /* Authentication Complete is only defined for BR/EDR links. An L=
+E
+> +        * link in BT_CONFIG has not taken the reference that the BT_CONF=
+IG
+> +        * branch below drops, so letting a misbehaving controller report=
+ it
+> +        * for an LE handle makes conn->refcnt go negative.
+> +        */
+> +       if (conn->type !=3D ACL_LINK) {
+> +               bt_dev_err_ratelimited(hdev, "Ignoring Authentication Com=
+plete for non-ACL handle 0x%4.4x",
+> +                                      __le16_to_cpu(ev->handle));
+
+Bluetooth code shall still be within 80 columns.
+
+> +               goto unlock;
 > +       }
 > +
-> +       err =3D btnxpuart_enable_supply(nxpdev);
-> +       if (err)
-> +               goto close_serdev;
-> +
-> +       return 0;
-> +
-> +close_serdev:
-> +       clear_bit(BTNXPUART_SERDEV_OPEN, &nxpdev->tx_state);
-> +       serdev_device_close(nxpdev->serdev);
->         return err;
->  }
->
-> @@ -1724,7 +1775,7 @@ static int btnxpuart_close(struct hci_dev *hdev)
->                 nxpdev->rx_skb =3D NULL;
->         }
->         clear_bit(BTNXPUART_SERDEV_OPEN, &nxpdev->tx_state);
-> -       return 0;
-> +       return btnxpuart_disable_supply(nxpdev);
->  }
->
->  static int btnxpuart_flush(struct hci_dev *hdev)
-> @@ -1888,10 +1939,13 @@ static int nxp_serdev_probe(struct serdev_device =
-*serdev)
->         if (IS_ERR(nxpdev->pdn))
->                 return PTR_ERR(nxpdev->pdn);
->
-> -       err =3D devm_regulator_get_enable(&serdev->dev, "vcc");
-> -       if (err) {
-> -               dev_err(&serdev->dev, "Failed to enable vcc regulator\n")=
-;
-> -               return err;
-> +       nxpdev->supply =3D devm_regulator_get_optional(&serdev->dev, "vcc=
-");
-> +       if (IS_ERR(nxpdev->supply)) {
-> +               err =3D PTR_ERR(nxpdev->supply);
-> +               if (err !=3D -ENODEV)
-> +                       return dev_err_probe(&serdev->dev, err,
-> +                                            "Failed to get vcc regulator=
-\n");
-> +               nxpdev->supply =3D NULL;
->         }
->
->         if (nxp_m2_connector_is_available(&serdev->ctrl->dev)) {
-> @@ -1944,6 +1998,9 @@ static int nxp_serdev_probe(struct serdev_device *s=
-erdev)
->         if (bacmp(&ba, BDADDR_ANY))
->                 hci_set_quirk(hdev, HCI_QUIRK_USE_BDADDR_PROPERTY);
->
-> +       if (nxpdev->supply)
-> +               hci_set_quirk(hdev, HCI_QUIRK_NON_PERSISTENT_SETUP);
-> +
->         err =3D hci_register_dev(hdev);
->         if (err < 0) {
->                 dev_err(&serdev->dev, "Can't register HCI device\n");
-> @@ -1993,6 +2050,7 @@ static void nxp_serdev_remove(struct serdev_device =
-*serdev)
->         }
->
->         ps_cleanup(nxpdev);
-> +       btnxpuart_disable_supply(nxpdev);
->         hci_unregister_dev(hdev);
->         reset_control_assert(nxpdev->pdn);
->         if (nxpdev->pwrseq)
+>         if (!ev->status) {
+>                 clear_bit(HCI_CONN_AUTH_FAILURE, conn->flags);
+>                 set_bit(HCI_CONN_AUTH, conn->flags);
 > --
-> 2.34.1
+> 2.43.0
 
-Sashiko flagged a couple of problems with these changes:
+Netdev sashiko flagged that there are a couple more places where the
+same logic shall be applied:
 
-https://sashiko.dev/#/patchset/20261201061237.1776685-1-alex.zhou%40oss.nxp=
-.com
+https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130221722.530577-1=
+-deaner92%40yahoo.com
+
 
 --=20
 Luiz Augusto von Dentz
