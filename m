@@ -1,80 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796367568;
-	b=Z+cSESOjJAehG7bR/8VqjRXYEZRsd+EbqMR5Tskz2dUv9YKBEA7F008kDxieUMveEvON
-	 Y3wrjk1LD65J9m9CoaSUBRLtSvrYVp7jgReVC9JzdOBAu2Ohau6YUNGNs+RozQVKmlsY2
-	 GQAgZ0atMkt6gFYmLWBPR7Ywm8aJXNFTP31Ug02eCm5yWlsEWt1GRey6oxQ2P9u8BQr9v
-	 sHsejow0gg2ty8dU93MlK4KwJ3AfiA/wkz6G6GPVcrRLW6p3N4syjebg+U+Oa2robKJC6
-	 ySIGkrk+cf3mrseNUfLgMB2IzzLOKTohUIU3W0qw1BOG/zJuFEvhYgCFuLyu1LgU7yA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796367568;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=e7RwomvLqJdC/XTF/fsPwXFoWjXQx6rM9Ld5mnIiZXg=;
-	b=N/EV97BP2AkwdPEmlO7dCTVMG3TunaUowz2gfYekYI1ybyWE9c15nYVqjT0vq0h41F/w
-	 aR0ZFa1HMrHF+oduUlDi6vYsZCZzH9tR839/PcgsenEBou9Ys68wJ5LCoiMWzLlkP9GLc
-	 O8+cT0O9FPym5rdtpC1fJcatkMUw6YNw4LfAsM/G94kUty3Rk4KYZ+0fuoTqKRBS1FrjY
-	 LHs22/riq1XG4i/qIRiG95d4cv65gScmqAYtsewVN9PdHyVwJpMwOXMePrpyXYk2LJ7PP
-	 JDb0DaH5PVYyO/zWPfQ8BleTlvXQ4gQoHHqiIbgAjwaccwULXlWiHj58L/m+x06N3Tw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NU7lQJVj;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796369051;
+	b=zEVItSYLGogU88A+sSBWj6Ty3iinmMTScSfU8wf7NvbCFVRQXnYzBN6O7tBN/E4yNHjG
+	 XWpIeFsSqfrIekJr6IUQfyrMR9/7QCZSE+tVaD2++dmPJquxjrOz9pxS16tH/refztlPq
+	 1O20hb0yk5YGVX5PvxbU+4jN4kNWwPa0Mc7Y7KjjbNzouYWJgoPKpOasOYBF/AymyQaSu
+	 KQoQiQfTqjvVNE9QeBzK7CHstQGFzfxMddyzI7DTjdtxcFh3OXDVKtfMJOSrrlsAcMglB
+	 Yi09TNmA7I7oDDB7Kb6EkY4qPBe7r+1pqn4LPRx0GkIcCC+6otdzO4mNDMPAIYdOz7Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369051;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:MIME-Version:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=Zs2v173kW7Ov+PrwsfuBdft7cYXnAWZsOCca3RKhuCY=;
+	b=csxHGHqQECqHY+IZ+m3SnfkBWkHva/5067FmlvdJpnEpYwr1ZuR6kiI4nppuXF5Un11Y
+	 KAn+PSFZ/GnF6rIBeFpW0PLnMLHwPB1seKmpp0XV7/mCnujCK5UjbSlLrBmgnMCLc93oG
+	 ppT3gl2YxWBoEfinK3V7213tZxKxFNQpumVrfUbFNTJOBPcuruc0futEg2MPBnfvpfmwJ
+	 JvUO7Y3wp9R01YEcKPvKJtWtVGOjFBj8NkaHm8bHj4n/qNpXMdECKYnoohQL98bONvWfJ
+	 5SNk3lDhXF0GMG9s3EhNv52obPQMg5mzcKO0Hm+U52oeJ6NdLT0kVecZxo7/jSx0D+w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abEranx8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF66E606A337;
-	Fri,  4 Dec 2026 06:59:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF66E606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 465BB606A322;
+	Fri,  4 Dec 2026 07:24:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NU7lQJVj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796367568; x=1827903568;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=e7RwomvLqJdC/XTF/fsPwXFoWjXQx6rM9Ld5mnIiZXg=;
-  b=NU7lQJVjrqqwzUtrtCgYYRQoiHnD5lcc6dIzMQskufbz/U75SjQdSwss
-   PmFll55NsljjhlL4e/Q8iPtcwQ7KEaKkMeQ9ejf4Bs3dXxPvria5j6WlP
-   rl4cpHOZdhsS6aUkGNertHJwZ3x8a/UmrTpJyKcczp/Eu3vK46vJSLcLX
-   8q1sWZcoJQQfzu26uO5sRUKI99G6R6nV8yUcXzLqZTrzNoJMaRotnP5lX
-   cJlfraFaR13pWBxVMyilnIEsQl5XjvElUFOtAp1n/R8jjICqxiXamFdJ0
-   VgwMGv49RhX5iu3jtA92TZXeb2K+pyoPfJN4YeRPMZCu8ENElwfmIE1xW
-   w==;
-X-CSE-ConnectionGUID: JVoc492WSGaDo6KHsD0YVA==
-X-CSE-MsgGUID: L9Odyc2AQVCSe/QzVlVy+Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5351098"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5351098"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 22:59:27 -0800
-X-CSE-ConnectionGUID: 8pECNkuzRzOZdjd7uEvXEQ==
-X-CSE-MsgGUID: A2VHK/OBQlCQDEbRF8e02A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14172065"
-Received: from unknown (HELO WEBAPTLH032.iind.intel.com) ([10.66.250.231])
-  by fmviesa009.fm.intel.com with ESMTP; 03 Dec 2026 22:59:24 -0800
-From: Ajay KV <ajay.k.v@intel.com>
-To: linux-bluetooth@vger.kernel.org
-Cc: chandrashekar.devegowda@intel.com,
-	kiran.k@intel.com,
-	linux-kernel@vger.kernel.org,
-	luiz.dentz@gmail.com,
-	marcel@holtmann.org,
-	stable@vger.kernel.org,
-	chethan.tumkur.narayan@intel.com,
-	lakshmipathi.k@intel.com,
-	Ajay KV <ajay.k.v@intel.com>
-Subject: [PATCH v1] Bluetooth: btintel_pcie: Rename yoyo enable flag to ENABLE_YOYO
-Date: Fri,  4 Dec 2026 12:29:21 +0530
-Message-ID: <20261204065921.108324-1-ajay.k.v@intel.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abEranx8
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796369050;
+	b=GQObv8wsmDLqMGFxeJ8zDEJ1R0nhcEI0F7m57Sn3gtb0Mejxi9O5dIDGqTpRq/2tW7UX
+	 TcQYPKH3YdIhOpasfHP+PO17UaQSUDZduiah41V+pu7KFdPKV70je7PQjGak++V6h8pWm
+	 tn9wSqhT+ZsRln4ehT38auMmIQDvlgI50mogciU3THIM26k0zRRAp/FUd7zNIoLMuhVAa
+	 fPsP0vpPIUK8X4DABngbb/xP2Svsg9R3V6Axixtc/c7Yv9tAExq+wqZUgOKjQfEGUm5XZ
+	 cjtI4rSn2hmydLU4li8GyYQmepKOcI8IltYp1Rjr9hewoR4VLnZtdiDb+Z2ciciJsgg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796369050;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:MIME-Version:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=Zs2v173kW7Ov+PrwsfuBdft7cYXnAWZsOCca3RKhuCY=;
+	b=ScSQP8G7EMZ0QRwPVAYcD8RXe5ZVvLNGSNKGC4ZkxEVB0IlkW24Cz1i3VZzMSlo91/ia
+	 RBFerxriAAzYvSjzVF7s0zGEzSjc4mUdqsVVzBo2tDdiypkeEGZfvkP4iafHCzYUocKdp
+	 5YEBjKtsZI91qMtB9KdlDVjhMTVzv5eMhNsyTnbi2+Tv2grPBAsGvKPWaoGsEJoGpZGzB
+	 HrhkXsQ4LXdmwyKT8hpxnbDRrWTfprKniO4Cav1A5kLImrmIVuSfoegXdpKHt+8e8nlqp
+	 aBE4mt/5mjgURlBCbiu8qTg0CgW2Rcd93Qs7y87lU357v5YMC+BzFqZgJbgp0iJioDw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id F30441F000CE;
+	Fri,  4 Dec 2026 07:24:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796369050;
+	bh=Zs2v173kW7Ov+PrwsfuBdft7cYXnAWZsOCca3RKhuCY=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=abEranx8sANKFAyZmxMJkcg31sQGuGCLZzU2Ro6CczGC7ncv3MXYtjMM3xICqzmhz
+	 awYFAXYnfxaKyX0R8kGi/BpTFCBnqyv1b9KSG3FbbwGE8z+zjXoaNheDEsdv1EJwIx
+	 Ov6D61HzIGrOr7wjQ0LM8wE31qjg+fMHeHmlx8oMCJsoS8OXZnVfQLfrNFZ0ffCNW2
+	 +XqIZjJLDezty9ZHEVK57ndhxztdRJ2VBkWl54CBTYYWcP6W1Hkv/ONqzq6yIzBTGG
+	 +w1llUnI2rJku7dyFhwNTmkIj/6u21RolvtBCq4dI4R2KG++n5EpvdPN8MxkolkBsu
+	 0yiD3zPu/pwgw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 577BE4D993;
+	Fri,  4 Dec 2026 07:24:09 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Marcel Holtmann <marcel@holtmann.org>, 
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Archie Pusaka <apusaka@chromium.org>, linux-bluetooth@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH] Bluetooth: hci_conn: fix use-after-free in
+ le_conn_timeout()
+Date: Fri, 04 Dec 2026 15:24:08 +0800
+Message-ID: <20261204072408.486-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -84,131 +89,226 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796369048; l=7159;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=8KIozGG6c49Cf74QY3fTxgh2vyJfL5L7VkxqFSwg1Hg=;
+ b=uQIDfH6SOQRtFsP0gfU+SFdIvS14RexKya/j4I1EfFBQnbfE+vren2srBkntzBpQqkHq4RMHL
+ T5cQ8gTpAa5CfwB0MqmCL6WEWN/gAdmGVqdD9kHU2s9eb91mrFSKfRh
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The debug INI file gates the yoyo framework behind a key named
-ENABLE_INI, which says where the setting comes from rather than what
-it turns on, and so reads as if it enabled the INI file itself. The
-other keys in that file name their target. Rename it, and the driver
-state behind it, to ENABLE_YOYO so the name matches the feature it
-controls. The same loader parses the file and the accepted values are
-unchanged. ENABLE_INI was added in this development cycle and has not
-been released, so no alias is kept.
+From: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
 
-Signed-off-by: Ajay KV <ajay.k.v@intel.com>
+When initiating an LE connection via directed advertising,
+hci_cc_le_set_adv_enable() and hci_cc_le_set_ext_adv_enable() queue
+conn->le_conn_timeout onto hdev->workqueue without holding a reference
+on conn.  Meanwhile, hci_conn_del() only cancels conn->le_conn_timeout
+asynchronously via cancel_delayed_work() before freeing conn through
+hci_conn_cleanup() -> hci_conn_del_sysfs() -> put_device(&conn->dev).
+
+If hci_conn_del() runs from another context (such as hci_abort_conn_sync()
+on hdev->req_workqueue) while le_conn_timeout() is already executing on
+hdev->workqueue, cancel_delayed_work() does not wait for the running
+worker, conn is freed by bt_link_release(), and le_conn_timeout() then
+dereferences the freed conn in hci_conn_failed() or hci_abort_conn():
+
+  BUG: KASAN: slab-use-after-free in hci_conn_failed+0x26e/0x290
+  Read of size 8 at addr ffff8880077291b0 by task kworker/u17:1/70
+  Workqueue: hci0 le_conn_timeout
+  Call Trace:
+   hci_conn_failed+0x26e/0x290
+   le_conn_timeout+0x17c/0x1d0
+   process_one_work+0x8cf/0x19c0
+
+  Freed by task 69:
+   kfree+0x308/0x530
+   bt_link_release+0x3c/0x50
+   device_release+0xcd/0x240
+   kobject_put+0x14d/0x280
+   hci_cmd_sync_work+0x191/0x2e0
+
+Switching hci_conn_del() to cancel/disable_delayed_work_sync() is not
+safe because hci_conn_del() is called with hdev->lock held (including
+from le_conn_timeout() itself on the HCI_ROLE_SLAVE path), which would
+cause an AB-BA lock inversion with hdev->lock or a self-deadlock.
+
+Fix this by keeping conn alive with hci_conn_get()/hci_conn_put() across
+the lifetime of conn->le_conn_timeout, disabling the work via
+disable_delayed_work() in hci_conn_del() and hci_dev_close_sync() (putting
+the reference if a pending work item was cancelled), and re-validating
+conn with hci_conn_valid() and conn->state == BT_CONNECT under hdev->lock
+inside le_conn_timeout() before calling le_disable_advertising(),
+hci_conn_failed(), or hci_abort_conn().
+
+Also move flush_delayed_work(&conn->le_conn_timeout) in
+create_le_conn_complete() before acquiring hdev->lock (where conn is
+already pinned by the hci_cmd_sync reference) to avoid a lock ordering
+inversion with le_conn_timeout() acquiring hdev->lock.
+
+This issue was found during a static audit of asynchronous work teardown
+paths and reproduced on v7.4-rc4 using a virtual HCI (/dev/vhci)
+reproducer in QEMU KVM with KASAN, Lockdep, and DEBUG_OBJECTS enabled.
+With the patch applied, 3 x 150 concurrent timeout/close iterations plus
+additional LE connection-complete cancel, create-error flush, and device
+power-cycle tests completed cleanly with no KASAN, ODEBUG, or Lockdep
+warnings.
+
+Fixes: 9489eca4ab2f ("Bluetooth: Add timeout for LE connection attempts")
+Fixes: 3c857757ef6e ("Bluetooth: Add directed advertising support through connect()")
+Fixes: 5cd39700de9b ("Bluetooth: Make sure LE create conn cancel is sent when timeout")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo (University of Electronic Science and Technology of China) <luob87709@gmail.com>
 ---
- drivers/bluetooth/btintel_pcie.c       |  4 ++--
- drivers/bluetooth/btintel_pcie.h       |  2 +-
- drivers/bluetooth/btintel_pcie_debug.c | 28 +++++++++++++-------------
- 3 files changed, 17 insertions(+), 17 deletions(-)
+ 0 files changed
 
-diff --git a/drivers/bluetooth/btintel_pcie.c b/drivers/bluetooth/btintel_pcie.c
-index ab24c3c75f1b..03a1654a0766 100644
---- a/drivers/bluetooth/btintel_pcie.c
-+++ b/drivers/bluetooth/btintel_pcie.c
-@@ -5359,7 +5359,7 @@ static int btintel_pcie_probe(struct pci_dev *pdev,
- 	data->log_mask = BTINTEL_PCIE_LOG_ALIVE_INTR | BTINTEL_PCIE_LOG_SX;
- 	btintel_pcie_fatal_err_init(data);
- 	data->pcie_alloc_init = false;
--	data->enable_ini = false;
-+	data->enable_yoyo = false;
- 	btintel_pcie_yoyo_init(&data->yoyo);
- 	/* FLR can be invoked by echoing to debugfs path, so explicitly
- 	 * initialized
-@@ -5375,7 +5375,7 @@ static int btintel_pcie_probe(struct pci_dev *pdev,
- 	pcie_configured = true;
- 
- 	pci_set_drvdata(pdev, data);
--	if (data->enable_ini) {
-+	if (data->enable_yoyo) {
- 		err = btintel_pcie_yoyo_load_and_parse(&data->yoyo, &pdev->dev);
- 		if (err) {
- 			BT_WARN("YoYo (BDF - %s): yoyo is not configured (%d)",
-diff --git a/drivers/bluetooth/btintel_pcie.h b/drivers/bluetooth/btintel_pcie.h
-index 8a2c424c9b9e..f4e804e133b7 100644
---- a/drivers/bluetooth/btintel_pcie.h
-+++ b/drivers/bluetooth/btintel_pcie.h
-@@ -857,7 +857,7 @@ struct btintel_pcie_data {
- 	u32	img_resp_cache;
- 	u32	dbg_path_cache;
- 	u32	log_mask;
--	bool	enable_ini;
-+	bool	enable_yoyo;
- 	struct btintel_pcie_fatal_err_cfg fatal_err;
- 	struct btintel_pcie_yoyo_ctx yoyo;
- 
-diff --git a/drivers/bluetooth/btintel_pcie_debug.c b/drivers/bluetooth/btintel_pcie_debug.c
-index 24dbe087a3dd..47ceb422b7ed 100644
---- a/drivers/bluetooth/btintel_pcie_debug.c
-+++ b/drivers/bluetooth/btintel_pcie_debug.c
-@@ -62,16 +62,16 @@ static char *btintel_pcie_ini_next(char **cursor, char **key)
- 	return NULL;
+diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
+--- a/include/net/bluetooth/hci_core.h
++++ b/include/net/bluetooth/hci_core.h
+@@ -1739,6 +1739,26 @@
+ 	put_device(&conn->dev);
  }
  
--/* Loads optional "DBG_PATH=<value>", "ENABLE_INI=<value>" and
-+/* Loads optional "DBG_PATH=<value>", "ENABLE_YOYO=<value>" and
-  * "LOG_MASK=<value>" overrides from BTINTEL_PCIE_DBG_INI_FILE and applies
-- * them to data->dbg_path_cache, data->enable_ini and data->log_mask.
-+ * them to data->dbg_path_cache, data->enable_yoyo and data->log_mask.
-  *
-  * DBG_PATH accepts BTINTEL_PCIE_WIFI_DBGC (0x06, default) and
-  * BTINTEL_PCIE_DRAM (0x01, legacy); an invalid or missing entry leaves
-  * the cached value set by the caller unchanged.
-  *
-- * ENABLE_INI accepts 1 (enabled) or 0 (disabled); an invalid or missing
-- * entry leaves data->enable_ini unchanged.
-+ * ENABLE_YOYO accepts 1 (enabled) or 0 (disabled); an invalid or missing
-+ * entry leaves data->enable_yoyo unchanged.
-  *
-  * LOG_MASK accepts any u32 bitmask (see BTINTEL_PCIE_DUMP_TX and friends).
-  * The default enables alive interrupt and Sx logging; an invalid or missing
-@@ -90,7 +90,7 @@ void btintel_pcie_load_dbg_path_from_ini(struct btintel_pcie_data *data)
- 		       ini_file, PTR_ERR(buf), data->dbg_path_cache,
- 		       data->log_mask);
- 		if (data->dbg_path_cache != BTINTEL_PCIE_DRAM)
--			data->enable_ini = false;
-+			data->enable_yoyo = false;
- 		return;
- 	}
++static inline void hci_conn_queue_le_timeout(struct hci_conn *conn)
++{
++	hci_conn_get(conn);
++	if (!queue_delayed_work(conn->hdev->workqueue, &conn->le_conn_timeout,
++				conn->conn_timeout))
++		hci_conn_put(conn);
++}
++
++static inline void hci_conn_cancel_le_timeout(struct hci_conn *conn)
++{
++	if (cancel_delayed_work(&conn->le_conn_timeout))
++		hci_conn_put(conn);
++}
++
++static inline void hci_conn_disable_le_timeout(struct hci_conn *conn)
++{
++	if (disable_delayed_work(&conn->le_conn_timeout))
++		hci_conn_put(conn);
++}
++
+ static inline struct hci_conn *hci_conn_hold(struct hci_conn *conn)
+ {
+ 	BT_DBG("hcon %p orig refcnt %d", conn, atomic_read(&conn->refcnt));
+diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
+--- a/net/bluetooth/hci_conn.c
++++ b/net/bluetooth/hci_conn.c
+@@ -736,6 +736,12 @@
  
-@@ -122,28 +122,28 @@ void btintel_pcie_load_dbg_path_from_ini(struct btintel_pcie_data *data)
- 				BT_WARN("Invalid LOG_MASK='%s' in %s, using log_mask=0x%08x",
- 					val, ini_file, data->log_mask);
- 			}
--		} else if (!strcasecmp(key, "ENABLE_INI")) {
--			BT_INFO("Read ENABLE_INI from %s: '%s'", ini_file, val);
-+		} else if (!strcasecmp(key, "ENABLE_YOYO")) {
-+			BT_INFO("Read ENABLE_YOYO from %s: '%s'", ini_file, val);
- 			if (!kstrtouint(val, 0, &parsed) && parsed <= 1) {
--				data->enable_ini = !!parsed;
--				BT_INFO("WRT enable_ini accepted: %u",
--					data->enable_ini);
-+				data->enable_yoyo = !!parsed;
-+				BT_INFO("WRT enable_yoyo accepted: %u",
-+					data->enable_yoyo);
- 			} else {
--				BT_WARN("Invalid ENABLE_INI='%s' in %s, using enable_ini=%u",
--					val, ini_file, data->enable_ini);
-+				BT_WARN("Invalid ENABLE_YOYO='%s' in %s, using enable_yoyo=%u",
-+					val, ini_file, data->enable_yoyo);
+ 	BT_DBG("");
+ 
++	hci_dev_lock(hdev);
++	if (!hci_conn_valid(hdev, conn) || conn->state != BT_CONNECT) {
++		hci_dev_unlock(hdev);
++		goto done;
++	}
++
+ 	/* We could end up here due to having done directed advertising,
+ 	 * so clean up the state if necessary. This should however only
+ 	 * happen with broken hardware or if low duty cycle was used
+@@ -744,13 +750,16 @@
+ 	if (conn->role == HCI_ROLE_SLAVE) {
+ 		/* Disable LE Advertising */
+ 		le_disable_advertising(hdev);
+-		hci_dev_lock(hdev);
+ 		hci_conn_failed(conn, HCI_ERROR_ADVERTISING_TIMEOUT);
+ 		hci_dev_unlock(hdev);
+-		return;
++		goto done;
+ 	}
++	hci_dev_unlock(hdev);
+ 
+ 	hci_abort_conn(conn, HCI_ERROR_REMOTE_USER_TERM);
++
++done:
++	hci_conn_put(conn);
+ }
+ 
+ struct iso_list_data {
+@@ -1345,7 +1354,7 @@
+ 			hdev->acl_cnt += conn->sent;
+ 		break;
+ 	case LE_LINK:
+-		cancel_delayed_work(&conn->le_conn_timeout);
++		hci_conn_disable_le_timeout(conn);
+ 
+ 		if (hdev->le_pkts) {
+ 			if (!hci_conn_num(hdev, LE_LINK) ||
+diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
+--- a/net/bluetooth/hci_event.c
++++ b/net/bluetooth/hci_event.c
+@@ -1619,9 +1619,7 @@
+ 
+ 		conn = hci_lookup_le_connect(hdev);
+ 		if (conn)
+-			queue_delayed_work(hdev->workqueue,
+-					   &conn->le_conn_timeout,
+-					   conn->conn_timeout);
++			hci_conn_queue_le_timeout(conn);
+ 	} else {
+ 		hci_dev_clear_flag(hdev, HCI_LE_ADV);
+ 	}
+@@ -1695,9 +1693,7 @@
+ 
+ 		conn = hci_lookup_le_connect(hdev);
+ 		if (conn)
+-			queue_delayed_work(hdev->workqueue,
+-					   &conn->le_conn_timeout,
+-					   conn->conn_timeout);
++			hci_conn_queue_le_timeout(conn);
+ 	} else {
+ 		if (cp->num_of_sets) {
+ 			hci_le_ext_adv_set_enabled(hdev, set->handle, false);
+@@ -5969,7 +5965,7 @@
  			}
  		}
+ 	} else {
+-		cancel_delayed_work(&conn->le_conn_timeout);
++		hci_conn_cancel_le_timeout(conn);
  	}
  
- 	if (data->dbg_path_cache != BTINTEL_PCIE_DRAM)
--		data->enable_ini = false;
-+		data->enable_yoyo = false;
+ 	/* The HCI_LE_Connection_Complete event is only sent once per connection.
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -5852,7 +5852,7 @@
+ 		disable_delayed_work(&conn->disc_work);
+ 		disable_delayed_work(&conn->auto_accept_work);
+ 		disable_delayed_work(&conn->idle_work);
+-		disable_delayed_work(&conn->le_conn_timeout);
++		hci_conn_disable_le_timeout(conn);
+ 	}
+ 	hci_dev_unlock(hdev);
  
- 	if (dbg_path_applied)
- 		BT_DBG("Loaded dbg_path=0x%02x from %s", data->dbg_path_cache, ini_file);
- 	else
- 		BT_WARN("No valid DBG_PATH in %s, dbg_path=0x%02x", ini_file, data->dbg_path_cache);
+@@ -7573,6 +7573,13 @@
+ 	if (err == -ECANCELED)
+ 		goto done;
  
--	BT_DBG("ENABLE_INI effective state: %u", data->enable_ini);
-+	BT_DBG("ENABLE_YOYO effective state: %u", data->enable_yoyo);
++	/* Flush to make sure we send create conn cancel command if needed.
++	 * Flush before taking hdev->lock since le_conn_timeout() acquires
++	 * hdev->lock.
++	 */
++	if (err)
++		flush_delayed_work(&conn->le_conn_timeout);
++
+ 	hci_dev_lock(hdev);
  
- 	if (log_mask_applied)
- 		BT_DBG("Loaded log_mask=0x%08x from %s", data->log_mask, ini_file);
--- 
-2.53.0
+ 	if (!hci_conn_valid(hdev, conn))
+@@ -7592,8 +7599,6 @@
+ 	if (conn->state != BT_CONNECT)
+ 		goto unlock;
+ 
+-	/* Flush to make sure we send create conn cancel command if needed */
+-	flush_delayed_work(&conn->le_conn_timeout);
+ 	hci_conn_failed(conn, bt_status(err));
+ 
+ unlock:
+
 
