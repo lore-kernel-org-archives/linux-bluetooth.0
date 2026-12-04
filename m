@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796399275;
-	b=rXzJmq2fRqh+HakF7c8i8h5n5/AQyjd2dh8HHZVcajdgUE1kE1MQWhDwiJMP1Fo/iLgR
-	 /K/xdrhcyrmtmCIFR2BYirpSVMB8PNbCpsnFPfJ8GSIGEDmMowpMAFu6FI1z/KwTiq6HA
-	 Aq0w9b49MxqrIni/mTlD9OwHNauoedOu1kqHNWT07hyEIRKcQ+uFqg1DGy8fc7XCFizEo
-	 qDKVRvOqrH8kVgfcqFcS0NwaM+tjPkGyyiCrC+FQiQUkN8IEgFMGhFJ9r5Luryyv4ghqP
-	 UoKjNaQoBYZU2A2FTd/dFlfB32dE/Mh4OjPyKKJBN79tq6W5RH42Dkfou97r8ytEX1A==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796399371;
+	b=fILQn89Eo1VM0ggRPxtSctAlP7wAslhliY6mzypM323QqXlqBoUU2qQSioGHCiZy3cuA
+	 7DokCrl7lPF4oYif/diANW0xRuLF6f/uaNkM3FDwpXxPLFYlpt1piI4d5/BQsWldYauON
+	 514a6pRyRKp1CElRJFgSrKJJjsoSkhgHLjSJRwNHTYQoCCIcNkLWpzWgT8FyCrqOwI/d6
+	 7bOYSZls6TmExfsTSC0IZMzA6UDzgdPMLXF6PgA2TVQxK6vrv5G07u2g6nz/D15kpOi+f
+	 ux9zyGaG/UhAIn5zlThObfdqEL+bRarPUFwtXoRFHVhBbwPvyiB560HTMZyOGfXsLtg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399371;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=jxVrDE/BcgYs5kLD3AEhwn/u74PnMH3ZIcueRbwU+Wo=;
-	b=n5c0zc4uajeSV9qISwt1lFiTKD530sCNPJpgYjyFa9o8ybeOP28UB9jg6k8TL/oVBx3C
-	 HZjbIcivszIoIl1vfVno6/UNuHZc4zMEqwl6zyjCUahn3qOjMg+521Qgqnm7aqWf471vN
-	 lhzUk31P482KdDd+0HHdFlJ/2ZFb5gd+Z1q++tVhQjLgKuj7sAMVNM3DTIY9JphYbL1Ce
-	 LDvVrOKkc9MwqzrNpMFgv92uivju2uHzCqDw+4jpc9fT8I5Eety01cmebgQsWPw+Lfayg
-	 E0of1+Jy0VWsx37OF6UzzlGDrhCGJEV4iMhutaVIhcHItuI/vF9bqEoiP0mti8MSMPw==
+	bh=VIP7+r3cbsF7MxFDz1Cd6ZKMxZ1qLZ3YgwhyLa55ObY=;
+	b=Q1QxGoRD8Ghz37TdJk5w0Dril4HtVXJslidfS7cbH25+Y6hDaPc8MPzD++GGbGqTHEcd
+	 ZCG697M5ysIXgtVYSdH67bb4bhjoqfh2Xf5Tr1kClgeUot9CgUkAhuGz7uyb5KYDFh/oR
+	 wxt3iW9dgbGVPGTA53jTzARFvOcWm/077921XCTVOlr6eOdD/t5S/Wn6Gp6gGeq6VI+gV
+	 oZfp+r9Rjww8MGhfDBG5raRKuspXSnqUIEDJ0OkmRqruJrV7OkZNiRU3YIseKOYtgJ0zR
+	 26o1XRYaSy90mOZCwOUc6icIo7tH5dnR24PL23r4AQJAyFgzOt6ysPfKxC0qbOz7Rkw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aS2CFsmr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
-Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A4WGSLvy;
+	arc=fail smtp.remote-ip=209.85.128.179
+Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE56D606A32D
-	for <linux-bluetooth@vger.kernel.org>; Fri,  4 Dec 2026 15:47:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE56D606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4D9B606A32C
+	for <linux-bluetooth@vger.kernel.org>; Fri,  4 Dec 2026 15:49:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4D9B606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aS2CFsmr
-Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b4fb5d96b3so16946577b3.1
-        for <linux-bluetooth@vger.kernel.org>; Fri, 04 Dec 2026 07:47:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796399274; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A4WGSLvy
+Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b4d5e645d1so5785347b3.1
+        for <linux-bluetooth@vger.kernel.org>; Fri, 04 Dec 2026 07:49:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796399370; cv=none;
         d=google.com; s=arc-20260327;
-        b=E/KJVja+khRpIvc1dscDL5y+Su+1lj5oT/iO9vn+VhMO0HjEMHQ30+B8JljdKivTjR
-         ukKCiLFdyJ5kc5q7/kkDWy4u+LueN17tHgAf4aQy+aVczXwZo2KK12pWO8xOVagjfJlx
-         KUY5VQldF+glzRe2s8jO+T6m3/9zA9kHuje4/20GFj27k7yDzCOmvmWkbmx9Nc12YbJj
-         SQW1Ryh5F2EV042x/pzPAQxhrNQVrsPBpUahfLGf0RhK9yDq8HE79OlpYMX0iil3HBNg
-         FBuPAquCdBPtTtqf/1amaPJatgIeUHvKB/wl4VzVrBJti79ZNtyHoi/LVd+G3Xhzu810
-         lpjQ==
+        b=XKPEBGnrR+wquSM0NnyUsfF1PIzwu1TZ+PpI0BufKvIgQ0fG2FlMz23V8hrSHO5pm6
+         paeoiyI4+yQInKmHkxfRBp9HKsypdkLNu+OkQfV1uHMY3NO2uT015KjQoABqr7aC2412
+         /18TIAh8psF8S2ydVp7XmxXtaCWr7uoCj90LjL37WrQdcwBeEb3flHLgZLuP2upfAzHf
+         sND8rjXKFPfvR55kQ44luVWVxcGZZObs7SUddtO/qqBKKr8pRhdwRDkaOuAGUaDkfiQB
+         liOuuJSvxZajexsI2320mRphbrgj8699yEaxkl5Kk8DVdu5o/SVSWbxHGweX3GEdZZvd
+         0QsA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=jxVrDE/BcgYs5kLD3AEhwn/u74PnMH3ZIcueRbwU+Wo=;
-        fh=RUjT0VdUhPSzRTHcEII9MPhESBiIKJVi41Woe6ASscw=;
-        b=ifSOLUGLXZpCp+BVnqwPIZI6q6alUehuR+IIIhAC5QxJ6A+7vTyuAhSSSsvDmQNJvo
-         eXX+jtUtNek9bIeTrZqMFozsEDIXzR+hegmDn6KiRtrk664ybJJhErlwmWjLKwFZvrmG
-         ursYbQlO9gzR0LG2Kg3Y270Weci6UR0+keUa0fVd2xrWCJpmw0YN46wy2ifCqvsEEpbU
-         NVn332DNFiyVU5tsS5v+yhVTGO+noFP7tbWxQiKYDvx30IJAOGmY+vcubG53jNjmvFZX
-         SGwxnuRjLDaVo1lrwzMIoyjW5lpF/I5NN2uPyPUiGbwCNLBJlEItRXZM2L+KcMl7uQWz
-         PyTg==;
+        bh=VIP7+r3cbsF7MxFDz1Cd6ZKMxZ1qLZ3YgwhyLa55ObY=;
+        fh=UChNNgCiTCVDKx+vn6PED5r/jxJ7eZevBi1NrmXtYfA=;
+        b=nBaKnJLv8gbZgyjb5PLcsCJKNBgJq+uskcoTIvP5UOomf8FFVcFZmDobUh4FSiQuMh
+         v0/sbYGabelYsoZplJW+E9k1DlD+kINXEFWw8UwfEDZ4QCFSFrWB5nUa/44PKFyM9TTT
+         aZ8B5k5NMHjAi+eoUS6WNgOla6ze0OoxRnez1j1jQqutFk0allx6KSY/fA1BjNXeUzv+
+         kRPoX3O06qlMsbWGRLP7Ut6/ie9cs9tDhxtlOflngPCMXRUxdVeM+30XlcLwx5LpJoWE
+         JUraaq9dqeb45k3/SVKJYBElOihR+VxDTo+GBxlT4HADTYsobF4S82ClQpTjKWugQKMG
+         WsUg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796399274; x=1797004074; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796399370; x=1797004170; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=jxVrDE/BcgYs5kLD3AEhwn/u74PnMH3ZIcueRbwU+Wo=;
-        b=aS2CFsmr2+81kELv5z1e68RwBgF3bmt96Geh/359PTUR57FJ2jB/gmzKPLvbtCgEel
-         U/piD65SD0w4Cw4zJBgco78pO96eIVeeS20uy+hRRck9PexCcfeKsSMHuX55Rg6cslzA
-         3yFHT7V5tXIqbezuIEZqODV8+UhlVwviA8HbwW/1WPYB8lWLjagcTGMXoIkxuS/cVnN8
-         Agq/ZbyJiBTJnHAJv7nklwtotwMF5wdDA6EsUBVnTljskZ3Ej9l5wLKE98h9TqNEAajc
-         f41KlVrpzG40G2gfWWhw5vm6ITfIAsOUW0Jde+8u8mrhd8Q+x1uch5Xz63ThUtaqrjh1
-         1Piw==
+        bh=VIP7+r3cbsF7MxFDz1Cd6ZKMxZ1qLZ3YgwhyLa55ObY=;
+        b=A4WGSLvyadwazQXCwsBNhpeGAupV9SzDN2DWEmhqmbdKIgXaY8WuW/fmSXf51yJsT5
+         jPUZvi+yOuaL+1UiEfaQmtii5a0Ds44keTThadt6AMaaKOqNMUQW28mVA9C0JJ38gbJy
+         CgXyXYVWkXvmeetOON7qZMU532x5/g8yYBdwY8TEQITCEnMxC6se74DtGkUnDCVQhuDm
+         PmmEJd76usT48VFJglEGWic1PebS/H/GYXFo90DtP+typxqnqwOk9vo6w0NXreRK84KU
+         24QbgJ/WqN+imxyvwTk8Dv0GibIz3UoJ0SjxoZi4jkO1shlgJu/mk+Xe4iiIupqe+BAT
+         fouw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796399274; x=1797004074;
+        d=1e100.net; s=20260707; t=1796399370; x=1797004170;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jxVrDE/BcgYs5kLD3AEhwn/u74PnMH3ZIcueRbwU+Wo=;
-        b=Wr6PplnoAsXpk8JbF6vCCVN3nw9VjTFJcqr8FbbK5EYfcFX873osymOrX0BqMHQBhc
-         f/3cmoSU8Q3sDSdPwsrLI1KU1GxYOomyw9P/owKfVbYeKGare3QHH2La3f5PC9dZ5dZj
-         LhWGJ42rKb/t/nZOk6PGkfCozdt3tsSf0VBJtzNux054F2jsy1XstwAC2EelubOlfMkO
-         qyoSrCB5XND8faLnb0ZlsAJpcIp5YxdgaBxunDvT+veP+LAUo3pmI1rmGqg8yqDlpZFr
-         aWENmVY+4vmwni26+rAkqIz0ylV+Dl4tCH+ef652eX21RLjqtNP73QTa48OjZyAhkB+4
-         Maxg==
-X-Forwarded-Encrypted: i=1; AL+hErFSGBZVuDz8Q91Ny+5xUAHnj08CUe3Pd4hysOHRXbt3Z3aBiQkf2Zon2m34UXhrZ/2F6qEcCsDtratkyg5uGsI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uERRpYdP50IW34/mua5YjruknOW0To8IZwMPqsv6eGalBJZAAZa
-	CK2ZK0Z4e20iX8iyfxzKFuEPGMdjUoADM16A5SBKbDjdgsTSMI16Tnj0EqErPEXJwhdQOTDtQb/
-	C57XYow6MM7WolTAPh+IPoHNzUdpGOZ0avJ9qXZk=
-X-Gm-Gg: AZFdTZeJdpD6Rc74nLoOofIMnFpGZADnhRoPUGWYepX6LbsliTcD53odCFtZVXCS1ZI
-	xamlV+iEHUA0OpWRqIh+/7wINGybaVZnVfkwSLfshVOgaBj8BNTIJgU2bTu+CXjoTyrkluMw2cX
-	KJhYsUKzCoOlez3T973nX8JisKfrywD+8Oc8NQ6VEkRWKv/S78e1FuQiD6IQv4IqEi8Zo2iahpT
-	XvpJW4Q0mmF4+io/vDdO1z+bCifv5LI1rsuMp2TfVCTDqc/k6QwCbHs5qhd8j+aSz1fVA1c/1oa
-	wrJSbv7hpsEzorNMnFEyzDv/ebbPsG5q6QPTVdU3KrNylO3d/GRwXclgWNNw8OSAXDsxxw1qBTB
-	9hHyTtcJyXulNFjdqX0RZlp6VQ8am6k7G6PmuBbU2symlnpe2bkn2kznwY8/shbadakVr2LmMsf
-	gHgncoP3BvJgNYkY49cmDnMuF2JnN5xBYqlo1vrkOv8myjwQlLART7BdFfpE4=
-X-Received: by 2002:a05:690c:6e86:b0:8b5:5ac6:46ef with SMTP id
- 00721157ae682-8b5f63635d5mr27254587b3.34.1796399273660; Fri, 04 Dec 2026
- 07:47:53 -0800 (PST)
+        bh=VIP7+r3cbsF7MxFDz1Cd6ZKMxZ1qLZ3YgwhyLa55ObY=;
+        b=Qbgdv4miQsQI1CmyfevOT7KpV6cmVU+jGaWFDQKPEzFJhgLD+batSujfLyVn+3B9vt
+         WOIq8+jMCMWnOH8fZcVyywlF4xS72/XF9xVx/+jpt8R0qDHK2OW7GgPoaBWT/zFdrZZb
+         CZaP0DMk+L3wJUgXaLMwEtkSF0nn3C5LJvUQIo1LL3XiXV/MDhalBXOauFaHYNNvGMBS
+         qAk5f0trDafSpUuIwADupz30PLic0GzU3Dte8wub0ugnMOds0zRhaAzy8c+tj+hbj+72
+         Z4dKqfb3zpfTHYq8hf2l7dRqAVnuVNf+ZC/N9vG1XjMqDylWWP5uwb2o+tjYnt7W6zYE
+         mmlg==
+X-Forwarded-Encrypted: i=1; AL+hErFERfh7ES1KXJYMgr47srYBcBAwQ9hmrn/TGrWvZZ7FEMNbNw1Ff4Tv3c+OXgj055gHMbRD3Auhb+oCOCfGGYQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFRERVzff9BmFSzMSH7bLuEruOI9tSchmq0jmQtKIS//lIb/Er0
+	d6gSdlky2QUBlGJrefG4eEheT2rDnV9akp+Yue8QXmvct4Xh+ceXAejYc7aWUZ0WA3ehmS/j8mg
+	M/qjt8psCedq0ilUbznYBaXrWq0V5gWY=
+X-Gm-Gg: AZFdTZcK5pTBgO4+6SvzxA5Dl4i6s8QyxIXvsuE6mksugl8VQdjbZM4V+Mwg8pL3DBD
+	fkyfcwH+Sw5HHyA/K3s0FvvzgP8z+re6NPiALTPzMVPsV5dXaBQ9e6adlvuwPvOllTeyYAHe9En
+	U1vCmzJ3YRjnSi+Jtkdd+amoXtCdeqvPQf5jUhhjdmv5rF9hB5o9QSqACZRixXAg6A3trTTLKVR
+	/wepNtWHlk6gi4wUNPW3xtJW3gjEDjBKWgmqMgXwkDXOZ6HaIQFXZ4sSxF1b6TBFHdGcFE3GFCU
+	61WcG9r1f/jdIlIaWN7G7exXvrmTi4OMtPrkcWpWp3jrtUHZfxvNZIRhfsf+GNQl51aYTCdkBwi
+	WHeFYxnd01/7MG/vDPqb0Nic0MFC71SXcuyMaugZHa0u2UdFHWXMh88mQyZvrPSV4PE+EPO/AiE
+	uuuClyJHJMhCoay0Jcyd6W/P45HXsDvd05n3YNP+BaHOVHkuZI25DaS2vLrdA=
+X-Received: by 2002:a05:690c:79b:b0:8b4:cd96:e2f0 with SMTP id
+ 00721157ae682-8b659db232emr10389897b3.6.1796399369668; Fri, 04 Dec 2026
+ 07:49:29 -0800 (PST)
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -105,117 +105,195 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130221722.530577-1-deaner92.ref@yahoo.com> <20261130221722.530577-1-deaner92@yahoo.com>
-In-Reply-To: <20261130221722.530577-1-deaner92@yahoo.com>
+References: <20261130173508.78016-1-loreferro01@gmail.com>
+In-Reply-To: <20261130173508.78016-1-loreferro01@gmail.com>
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Date: Fri, 4 Dec 2026 10:47:40 -0500
-X-Gm-Features: Aa3M54rYwEa0wXg6H2oWuKmAZt7zP341bp4NSbn7AgRE54nsOVMD5e9QbgPC4ps
-Message-ID: <CABBYNZKvxQxWrwFDS413PDxR1MLP-QdpCi_CUBwoBd9WA6EFkQ@mail.gmail.com>
-Subject: Re: [PATCH] Bluetooth: hci_event: Ignore Authentication Complete for
- non-ACL links
-To: Jeremy Dean Clifton <deaner92@yahoo.com>
-Cc: marcel@holtmann.org, linux-bluetooth@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, 
-	syzbot+fc4b5b2477d4ca272907@syzkaller.appspotmail.com
+Date: Fri, 4 Dec 2026 10:49:17 -0500
+X-Gm-Features: Aa3M54p6INOwfq0F396TOImtQiDjeKdiLXZwtOPQPTGjc7bqpHGi7ODLBGrZeEc
+Message-ID: <CABBYNZLEMCPkJT_6d7NVac9XT_4NuXpjHizfueJQQgMxXYBh4Q@mail.gmail.com>
+Subject: Re: [PATCH v2] Bluetooth: RFCOMM: Serialize tty unparenting with hci_conn_del_sysfs()
+To: Lorenzo Ferrari <loreferro01@gmail.com>
+Cc: Marcel Holtmann <marcel@holtmann.org>, linux-bluetooth@vger.kernel.org, 
+	stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Jeremy,
+Hi Lorenzo,
 
-On Mon, Nov 30, 2026 at 5:19=E2=80=AFPM Jeremy Dean Clifton <deaner92@yahoo=
+On Mon, Nov 30, 2026 at 12:36=E2=80=AFPM Lorenzo Ferrari <loreferro01@gmail=
 .com> wrote:
 >
-> Authentication Complete is only defined for BR/EDR (ACL) links, but
-> hci_auth_complete_evt() looks the connection up by handle and does not
-> check its type. If a controller sends the event with the handle of an
-> LE link, the ACL completion code runs on the LE link.
+> An RFCOMM tty device is reparented under the hci_conn device of its peer
+> by rfcomm_reparent_device(), which calls device_move() with hdev->lock
+> held. When the ACL link goes away, hci_conn_del_sysfs(), also under
+> hdev->lock, moves the rfcomm tty children of the connection to no
+> parent. Two other paths touch the tty's parent without that lock:
 >
-> For an ACL link still in BT_CONFIG, that code drops the reference
-> hci_conn_complete_evt() took when setup started. An LE link in
-> BT_CONFIG never took that reference; the one that keeps it alive
-> during setup belongs to the remote features request started by
-> hci_le_read_remote_features() and is dropped by
-> le_read_features_complete(). The event therefore drops a reference the
-> LE link does not have, and refcnt stays one below the number of
-> holders. If it reaches zero early, disc_work is queued, and once the
-> last holder drops its reference, whether le_read_features_complete()
-> or another user such as an L2CAP channel added by __l2cap_chan_add(),
-> refcnt goes to -1 and hci_conn_timeout() warns:
+>  - rfcomm_dev_shutdown() moves the tty to no parent itself;
+>  - rfcomm_dev_destruct() unregisters the tty device. device_del() reads
+>    dev->parent once on entry and later calls
+>    klist_del(&dev->p->knode_parent) for that parent.
 >
->   WARNING: net/bluetooth/hci_conn.c:631 at hci_conn_timeout+0x16a/0x230
->   Workqueue: hci0 hci_conn_timeout
+> If hci_conn_del_sysfs() moves the tty while device_del() is between
+> those two points, the node has already been removed from the parent's
+> klist and its klist pointer cleared, and device_del() unlinks it again:
 >
-> Before commit a106e50be74b ("Bluetooth: HCI: Add support for LL
-> Extended Feature Set"), the LE reference was dropped by the LE Read
-> Remote Features command status and completion handlers, and only while
-> the link was still in BT_CONFIG, which this event had already cleared,
-> so the extra drop did not make refcnt negative. That commit moved the
-> drop to le_read_features_complete(), which drops it unconditionally.
+>   RFCOMMRELEASEDEV                   HCI Disconnection Complete
+>   device_del(tty)
+>     parent =3D dev->parent (hci0:1)
+>                                      hci_conn_del_sysfs()
+>                                        device_move(tty, NULL)
+>                                          klist_remove(knode_parent)
+>     klist_del(&dev->p->knode_parent)
+>       klist_put(): knode_klist() is NULL
 >
-> A controller that follows the specification never sends this event
-> for an LE handle, but the kernel should not corrupt its own state when
-> one does. Ignore the event for any link type other than ACL before it
-> changes the connection's state or references. ACL handling is
-> unchanged.
+>   KASAN: null-ptr-deref in range [0x0000000000000058-0x000000000000005f]
+>   RIP: 0010:klist_put+0x47/0x160
+>   Call Trace:
+>    device_del+0x1ee/0xc90
+>    device_destroy+0x8a/0xd0
+>    tty_unregister_device+0x79/0x1c0
+>    rfcomm_dev_destruct+0x11a/0x280
+>    rfcomm_dev_ioctl+0x1b7/0x1a70
 >
-> Tested on arm64 under QEMU with the syzbot C reproducer on
-> bluetooth-next, with a temporary WARN in hci_conn_drop() when refcnt
-> goes negative. Without this patch it fired within the first second
-> (337 times, all on an LE link with handle 0 in BT_CONFIG); with it, it
-> did not fire in 300 seconds, and the ignored events were logged. The
-> reproducer sends the event every few milliseconds, and each
-> hci_conn_hold() cancels disc_work, so the hci_conn_timeout() warning
-> itself was not seen locally.
+> Commit 9b851b09b392 ("Bluetooth: hci_sysfs: Fix NULL pointer dereference
+> in device_del()") removed the same race for BNEP network devices by
+> limiting hci_conn_del_sysfs() to rfcomm ttys again; for the ttys it is
+> still there.
 >
-> Fixes: a106e50be74b ("Bluetooth: HCI: Add support for LL Extended Feature=
- Set")
-> Reported-by: syzbot+fc4b5b2477d4ca272907@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3Dfc4b5b2477d4ca272907
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Jeremy Dean Clifton <deaner92@yahoo.com>
+> Detach the tty from its parent under hdev->lock, found with the same
+> route lookup as rfcomm_reparent_device(), in rfcomm_dev_shutdown() and
+> before tty_unregister_device() in rfcomm_dev_destruct(). Every move of
+> the tty and its unregistration are then serialized with
+> hci_conn_del_sysfs(): either it has already moved the tty, or the tty is
+> no longer a child of the connection when it looks for it, and
+> device_del() always runs with no parent.
+>
+> Reproduced on bluetooth.git (77bc0f253ff9) with a vhci controller: an
+> L2CAP connect brings up an ACL link, RFCOMMCREATEDEV creates a tty that
+> is reparented under hci0:1, and RFCOMMRELEASEDEV races an HCI
+> Disconnection Complete event. The window is narrow, so it was widened
+> with a 200 ms msleep() in device_del() for rfcomm devices; with it the
+> first round crashes as above. With this patch, with and without the
+> delay, 100 rounds of each ordering, 100 rounds that also open and close
+> the tty (rfcomm_dev_shutdown()) and the syzbot BNEP reproducer ran with
+> no KASAN or lockdep report.
+> The race was analyzed with the help of an AI
+> assistant (Claude); the reproducer and the tests above were run locally.
+>
+> Fixes: acea6852f32b ("[BLUETOOTH]: Move children of connection device to =
+NULL before connection down.")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lorenzo Ferrari <loreferro01@gmail.com>
 > ---
->  net/bluetooth/hci_event.c | 11 +++++++++++
->  1 file changed, 11 insertions(+)
+> Changes v1 -> v2:
+>  - Take and release hdev->lock in the same branch of
+>    rfcomm_dev_unparent(). v1 took and released it conditionally, which
+>    the clang context analysis build rejects (reported by bluez.test.bot).
+>    No functional change.
 >
-> diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-> index a9b6a6ccaa03..55aa714c4d39 100644
-> --- a/net/bluetooth/hci_event.c
-> +++ b/net/bluetooth/hci_event.c
-> @@ -3684,6 +3684,17 @@ static void hci_auth_complete_evt(struct hci_dev *=
-hdev, void *data,
->         if (!conn)
->                 goto unlock;
+> v1: https://lore.kernel.org/linux-bluetooth/20261130103529.65147-1-lorefe=
+rro01@gmail.com/
 >
-> +       /* Authentication Complete is only defined for BR/EDR links. An L=
-E
-> +        * link in BT_CONFIG has not taken the reference that the BT_CONF=
-IG
-> +        * branch below drops, so letting a misbehaving controller report=
- it
-> +        * for an LE handle makes conn->refcnt go negative.
-> +        */
-> +       if (conn->type !=3D ACL_LINK) {
-> +               bt_dev_err_ratelimited(hdev, "Ignoring Authentication Com=
-plete for non-ACL handle 0x%4.4x",
-> +                                      __le16_to_cpu(ev->handle));
-
-Bluetooth code shall still be within 80 columns.
-
-> +               goto unlock;
-> +       }
+> This overlaps with "[PATCH v1 16/16] Bluetooth: RFCOMM: Serialize tty
+> device reparenting", which was not applied with the rest of the series.
+> An RFCOMM-local mutex serializes shutdown with reparent, but the tty is
+> also moved by hci_conn_del_sysfs() under hdev->lock and unregistered by
+> rfcomm_dev_destruct() with no lock held. Taking hdev->lock, which
+> reparent and hci_conn_del_sysfs() already hold, covers all of these
+> paths, so this could replace 16/16. I can share the reproducer if useful.
+>
+>  net/bluetooth/rfcomm/tty.c | 41 ++++++++++++++++++++++++++++++++++----
+>  1 file changed, 37 insertions(+), 4 deletions(-)
+>
+> diff --git a/net/bluetooth/rfcomm/tty.c b/net/bluetooth/rfcomm/tty.c
+> index 745cf1e4bb..407ef72364 100644
+> --- a/net/bluetooth/rfcomm/tty.c
+> +++ b/net/bluetooth/rfcomm/tty.c
+> @@ -74,6 +74,39 @@ static void rfcomm_dev_modem_status(struct rfcomm_dlc =
+*dlc, u8 v24_sig);
+>
+>  /* ---- Device functions ---- */
+>
+> +/* Detach the tty device from the hci_conn device it was reparented unde=
+r.
+> + *
+> + * hci_conn_del_sysfs() moves the rfcomm tty children of a connection th=
+at
+> + * goes away to no parent, under hdev->lock, and rfcomm_reparent_device(=
+)
+> + * moves the tty under a connection with the same lock held. Any other m=
+ove,
+> + * and the unregistration of the tty device, must be serialized with tho=
+se:
+> + * device_del() reads dev->parent once and later unlinks the device from=
+ that
+> + * parent's klist, so a concurrent device_move() makes it unlink a node =
+that
+> + * is no longer on any list.
+> + */
+> +static void rfcomm_dev_unparent(struct rfcomm_dev *dev)
+> +{
+> +       struct device *tty_dev =3D READ_ONCE(dev->tty_dev);
+> +       struct hci_dev *hdev;
 > +
->         if (!ev->status) {
->                 clear_bit(HCI_CONN_AUTH_FAILURE, conn->flags);
->                 set_bit(HCI_CONN_AUTH, conn->flags);
+> +       if (!tty_dev)
+> +               return;
+> +
+> +       hdev =3D hci_get_route(&dev->dst, &dev->src, BDADDR_BREDR);
+> +       if (hdev) {
+> +               hci_dev_lock(hdev);
+> +               if (tty_dev->parent)
+> +                       device_move(tty_dev, NULL, DPM_ORDER_DEV_LAST);
+> +               hci_dev_unlock(hdev);
+> +               hci_dev_put(hdev);
+> +       } else if (tty_dev->parent) {
+> +               /* The adapter the tty was reparented through is down, so=
+ its
+> +                * connections are gone and nothing else moves the tty.
+> +                */
+> +               device_move(tty_dev, NULL, DPM_ORDER_DEV_LAST);
+> +       }
+> +}
+> +
+>  static void rfcomm_dev_destruct(struct tty_port *port)
+>  {
+>         struct rfcomm_dev *dev =3D container_of(port, struct rfcomm_dev, =
+port);
+> @@ -89,8 +122,10 @@ static void rfcomm_dev_destruct(struct tty_port *port=
+)
+>
+>         rfcomm_dlc_put(dlc);
+>
+> -       if (dev->tty_dev)
+> +       if (dev->tty_dev) {
+> +               rfcomm_dev_unparent(dev);
+>                 tty_unregister_device(rfcomm_tty_driver, dev->id);
+> +       }
+>
+>         mutex_lock(&rfcomm_dev_lock);
+>         list_del(&dev->list);
+> @@ -127,10 +162,8 @@ static bool rfcomm_dev_carrier_raised(struct tty_por=
+t *port)
+>  static void rfcomm_dev_shutdown(struct tty_port *port)
+>  {
+>         struct rfcomm_dev *dev =3D container_of(port, struct rfcomm_dev, =
+port);
+> -       struct device *tty_dev =3D READ_ONCE(dev->tty_dev);
+>
+> -       if (tty_dev && tty_dev->parent)
+> -               device_move(tty_dev, NULL, DPM_ORDER_DEV_LAST);
+> +       rfcomm_dev_unparent(dev);
+>
+>         /* close the dlc */
+>         rfcomm_dlc_close(dev->dlc, 0);
 > --
-> 2.43.0
+> 2.56.1
 
-Netdev sashiko flagged that there are a couple more places where the
-same logic shall be applied:
+Sashiko flagged a couple more problems:
 
-https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130221722.530577-1=
--deaner92%40yahoo.com
-
+https://sashiko.dev/#/patchset/20261130173508.78016-1-loreferro01%40gmail.c=
+om
 
 --=20
 Luiz Augusto von Dentz
