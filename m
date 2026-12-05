@@ -1,82 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.2.86.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796458867;
-	b=KCshYESr2UvMS4mwvueVqBtyUWMSvfScp+q7C6di1g63iI9OlA9Gid06HIAKg0VAZjFr
-	 dofvaswIcXZqW2DYy77jK0D+7gV4N+B93YqeixhU4C6aIIlD7QX2vrb3Pwi1AqtUxuW80
-	 g/SuS1P0E0smbsZ+CBPIZe2/eRUF7CV03Fw/jWXz5125tAYzbd7SgQSg+IWNHdSCA1L99
-	 gBoWCArvjKGU6unalFjzkehvQjK8wyjiKKjcmziJ58uN+eoEMyypFYWLMl8WJchjnBzuj
-	 yUvBgxVAuieuSndBp5FzBK7D/IXtC1MBtzQO+FrAcvP3MmKWdgEWtZcWWrp+/gcBldg==
+	t=1796474026;
+	b=xkD7NjAkatmwVEl7d9TFhf2L2ir6HBrr05NMtos9lqWngn0JfgZ8gDpnZ4UU3MsY5Vrr
+	 CCvClEUw8G3zNbPzKWrMAgngbO8HB/ZeDC2LKEOONamWI2UWbgXHdP9xR92C9Ejp8MD5d
+	 8pXU2fm0RnrGTlkoDimkrSn17XZrhCZQYuS9Gzal5n3F2eMAWk/xxpsLIPrLrXJSZE20x
+	 68yVZR73j+zoP3pPZtK1oAD6/PP1e/txll8NkUZ1D3zZAvGIhtuO4W6kVOInw5mqGZJSM
+	 eCvVR0oiZR3cLdkY+NacQN2U5XArpE3YlMcjp77s5dIpbGWEdYQYjP9G4ORgGTmjtRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796458867;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Date:From:To:Cc:Message-ID:References:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=ExHQDe7orY6ufhHR08TVIDCqHRWNq0kCKYkPS0dlZv4=;
-	b=uNqyc8soXAb+urUfJRqcNvnaZ8F7cPgBHNqqqcmBxbws9vH+GbOtKnKQ7SJz1XCZNzvO
-	 sKrDPNNJICjfql+Wkz63fQCNLYVgktFfOxYLtEdxZ1KJP0doeYxjXvkUio2wrMweApzCC
-	 2kG+4QPqsD/lQRIlx9/deAXjxOEPURYDOJNVO6dop8ZhbX/IDA7n7lB5VAduveoI3EVIj
-	 oSDpS5GHu8WTpmkQe0dyAagACFWKYHOzT6ZKzXWiFjV493B4nW0fKmqlQx7LtVV8X4gPU
-	 dMbySOzi40x1bBbu9jWDQ4tDTTDn4yg0Hm5i2PhfTBK2MvF3YXXZ3vUocSX/uQlqpfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796474026;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=zfeo5aLM/sFU0Ep3LZuIJdLs9JAavNIwOl2c9xE5wwk=;
+	b=RpDygMB7kW9EktqFunaRhsMrAYNvzE4yAQjdIvkXkxV1eIzVc0B4CFW2mzhW+k4vXMs7
+	 VhwI/iXPvd8OqAhN8yNqqpscaZKGX2OApBGJltIKrqsLkbNkGLyiGzpjWLw63+ERB18NI
+	 aiNPclShp7Ty10Wc9Jbm8YDD5+Wwi7CC9z2GKL1vs4FJ2y99xRweCGdp3KFhyOU+vzs6F
+	 5QJVkvHHBaqjPIx9aVwQ7cqv0QLoN+qh1wmTksxZpzCPTBNZVW2gzj3st6Ztv+0cAq8bD
+	 B0/idCLMsh4ucZBUP80RqFsfFrk2SOcnxLziUd+ZKLlZ+YV8ITEXKfCgjzOKkMMmreA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=sGQHLQks;
-	arc=none smtp.remote-ip=34.2.86.21
-Received: from sonic.asd.mail.yahoo.com (sonic-euwe4-0022.asd.mail.yahoo.com [34.2.86.21])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zkPevKt7;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FBDC606A687
-	for <linux-bluetooth@vger.kernel.org>; Sat,  5 Dec 2026 08:21:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FBDC606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 060E4606A32F
+	for <linux-bluetooth@vger.kernel.org>; Sat,  5 Dec 2026 12:33:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 060E4606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=sGQHLQks
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796458864; bh=ExHQDe7orY6ufhHR08TVIDCqHRWNq0kCKYkPS0dlZv4=; h=Date:From:To:Cc:References:Subject:Content-Type:From:Subject:Reply-To:Content-Type; b=sGQHLQksNrDxX1tv9SjMOnOk6WMSleL2LXOECMOByIU4izpbfkzGOVne09ptINBgSZj6pW6IRscyWAGmrmUiCNqp5ixLFINctt71LXewwxwDqfTQJ9nsXyfZ136IFepgDT8K4RO6/9PS39GozpwHu170C+/o7A/4J61BABAv90E6LnTWw2e44yxorDDCHF5epS3jAcpggrHb81Ybqa1Fs50exsbxjJPnQGKIaS1ROP9eXUERD+PXZug0Doww4mvDM+qLcM6fxrWO9kR8LfybQ5i1zXp8oAXgn+2iVNetC5Q0LN4WTkXfzF1Q9vr/VyqxpSfXjwMLiMklXDlHFoh2kg==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796458864; bh=N9K2FxOkO4aakWSjBWwc/Ux3KiiU6yIKR6Jb77YTeyA=; h=X-Sonic-MF:Date:From:To:Subject:From:Subject; b=RqYLqCr/QnBjy4mcru+VNCKfcLdGGMX/UfwkjR/Ykq7Nq3JGTzVc7Rkq/sW/Q0HQIVSwO3cITaQ+doGXsdgggJACSxS74/BmKAUI/F0KOsca5ih1J47s5qjXVsGzYy2aUq1cIXtihOATHSihfNC0jikcvA0JvXHqeopJvOW3ZVPDkOnBbaVB2uJoUFqqAb+6uQJc4TP7rIauSEElJbx6d676fzSqb7smO0i53/FKN0AST1mOCU+Hon+d8uOUc9fyxIiZzhip++FOYu5wgpE1ptK/UooPMfJ73QBMnup3cLzYJcap3bXt/HFJp8A7c4NucKtZAQuIdncZvWqy19AyyQ==
-X-YMail-OSG: Bo025UAVM1khZKTy3u39IWB9HGNLigmE7jJbG86CFnSUXjd8KYt3Q1.XhTl1EtR
- N5mNDlPCa.Zs70r3JXVtYORTO8f40ZCgM34_PI2Zgh9nJConnid_2sEbwHCch_QEVomUx83Imo3J
- 8ZD48YXmylj1MFcCDXIsolHH79LEAf9e2q7uouEbxRwtFISMYI.HLAzp3jV2hhRM6m9DuJ1kv8nS
- BTP4R5xlY0z1idx2iFueGisoRulm8uQtxXimiwQs.AqZieTfFb7S9CrdAE.hGtu_BXaK6tR5Q5f2
- uD.DECQ.ofEzPBZWwB3J3u6aGqBrjIQzPMUgBN7XXIBzHSZTD_6PV7nyGvmPoJWAYZhSFLEEEnRo
- ye9JcIpp9s9AMe1vPlzM.Tma3e5CdjzEIqtLza0zDEFrpMtmsZAC5ALqBXqRyZRv1MOpzVx_3Ww_
- Vv7hx9yywD8MOgbdLHmQgO3vpavQVMXKk_orUfI9pe5HlZ4g1.XCNqIUrjCpk9fjQOqCJC7RtfCB
- 2531wGJgqu0v3FlY2srfw3QUUwNe78xPh9ckvZe0p4zgjVq2kLrOpA52j_wTOx5eomv8G.CB_gW2
- NJXnLZZfh0BR472LVKxBFVkql2iTwhS5UkqTHCcuxDbBZ9Afa_L5BBt5vXQUqhIcJAYHaruTwF0x
- .ILKxbGkmscS8D8vFSfG6SQjz1uJw7FLRwVXeSl8nDHGr0gBOdS0r9ESZ3h0tEyrk52Vsxz6h8Pr
- 1FIJUdG74Pu71S5jjDXig7gTo3JiiGoMLPq3SaN9A030Qhlc1LVpMRl82iZGjiv17mFQZ2x.KgrV
- pTpp.sNlVkmoZxMvRYp2sqWGUOacuhQ8A3w4bhUwYa34BVIBYZVO9rJjdcqxfAIlkeh9Qhok090u
- EMh7J9QGlQaVteIW.bfFJoh.PETivMK_P7.3eteL_OJ_c8XVqMQAYlQBIz1k0rcLriN6.YIRiPH2
- PnYdbiwD1zsKMG11g2DufitDQckc4_3oYij68kzv_rZnEivZ49Qp2sH638Ajz1HDjcX8FwWVCXUe
- sbDrFFji09l.w5o5FL1msiuEfU5PoGS8P2LJrL2P08a31NqGRJTO8v7HsY2kJ9OTa0z_4iIn6j2V
- DUVYkajGCekywIl537QEHT4kV1PGdFjSFVu9I0JJV8UmWUE69vMzENb7qkYRu4Ek3zH._bm7Snpm
- t6iIRPKyaC12UsVqsMsMNhjc.2XGK.4Y2yvni20yvtp7tcUbM07NpL0p6ozTEBm_lb2mFxIDIWP_
- 27RS1LAfbEEzguDMNG0diHWELUsHU3KxUziHmkak8vht7chwPRSHscK.gFmB1Ak4HkNITKK4WzYk
- 2vDRGQg8oLFmk28MRUu_ps7EQGjuLaDFjhUgquPv4LZhCVgBdrpoSdKvOukMe02OXPH472u3v9I.
- KRvLhwwm4wFZB3HEQZ88uagHmyjo0GfO.bd9LkkA.lyU70jIBB12Ljwy20te_QNcuptEaM9ZPQnx
- eFOEVGv9rUj.HaqQyDyeIZjGqaWaK88T7OBrSB0sAf1hMBjaBXQuKx1sf.qXVfE8A_5iS3Z23pGs
- wmvHdUUvJQ73c00cIVH9qM3SqHRW13Bv2EM_EvhfGYlDr1pAZWcKCYcylwMGXVgdYGTA2zqwkehU
- HHtKd7TvOecaJFcOXHSkgb1o11um7.e5ELqNzTvjEg64MAItADoMRrJB6kSYMUQbZGZTVNcS3YAN
- VCO9Tj3SNUNc7WwY7VdDdoLW.mwaCQ7u9TqRe6o44CxYhFdjI0CHOK1fzjBMNSpnCgXLu2dIL3Mi
- QjURwfDpNKX1OHxtxL6kqZ6nozobOJcLlCyDihLuUByWWrVnVsDy2nBiXeZC_KXjqBLx3xW.wd3k
- D4llBjvJxzFcTVjC_sGlNgoKf8jbFQEXbwTapZd_2W9RWZ2DpC3tuF_CeqVx6mzkkls8xzjwnmnl
- Lw54HxFn.ijH1AecRWmLm1T56_du_wv1HZ8TH7Hd9JQ0rE_pIoiafY6t5cTc82szQTXQhFBCCuuR
- 5jRlpdXTuJuYzkA_4aaURUDWtWusZ2tRfE8jsl5sMKXzqLWZ74gxkbUzX0KC17Hhl3gOSLKkD
-X-Sonic-MF: <preso_man@yahoo.com>
-X-Sonic-ID: d29ff99b-6c85-4bf8-a871-bcda32800c22
-Received: from sonic.gate.mail.ne1.yahoo.com by mail-asdoutdeli-p-cin-euwe4-prod-sonicconsumer-svc-102 with HTTP; Sat, 5 Dec 2026 08:21:04 +0000
-Date: Sat, 5 Dec 2026 08:20:56 +0000 (UTC)
-From: Presiyan Kostov <preso_man@yahoo.com>
-To: "linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>
-Cc: 
-	"linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>, 
-	"linux-firmware@kernel.org" <linux-firmware@kernel.org>, 
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>
-Message-ID: <1667259847.243881.1796458856195@mail.yahoo.com>
-References: <1667259847.243881.1796458856195.ref@mail.yahoo.com>
-Subject: [REGRESSION] Bluetooth: btmtk: MT7921 (13d3:3563) drops off USB and
- cannot re-enumerate (-71) with BT fw 20260224111243
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zkPevKt7
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386bd881d39so3280370eec.1
+        for <linux-bluetooth@vger.kernel.org>; Sat, 05 Dec 2026 04:33:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796474025; x=1797078825; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=zfeo5aLM/sFU0Ep3LZuIJdLs9JAavNIwOl2c9xE5wwk=;
+        b=zkPevKt7b6aLWOrQO/ed/JUiML1H89vwE0nEUY4XsDPIILb9PLia5h4aU+gh0oOrRS
+         KTx7Ow6XTqWk7dE0quQsryPL+hxuGZBbuZit5jMZ0cq6x/gzmMEcWr+D+cSKV9RO3AYG
+         SdHFCeMm2bWe1wKN+ra7PigsPDJvtoJXv0oE4IftnqN9/mZmPfI5RC3kb8uHL0/omwiA
+         eb1cgzZL4tgrz8coD/Fq0RHYi3TqPK1MH+2RiF3MnsDS3uByEe/tKn4YTM9L7MJOsyu8
+         F38aE0ejO8bTnoyb3CTVvKwAP3CLaDMj2z+hQPHBP5UNeLRRt5jaIG4KJfDy1l/9iblN
+         yiQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796474025; x=1797078825;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=zfeo5aLM/sFU0Ep3LZuIJdLs9JAavNIwOl2c9xE5wwk=;
+        b=FtbuDCyxGs/8QB2xuNSqm9GlAEvkU36irsokqrHes11Td7JXp2Akd36E0lhhGkEVIt
+         AdbGK5Dpo8FLChTvXLWyy+/82rSQWadMgeRFK0X1Te4BVDfaLDgt33GNPrzKTYfFFtj6
+         dixk2h2eOsV9D8r5kTdA9h+wBpsDd+ibE7mBwKxwTDycTIsBcOmF/ygdwcSYb36rvqsb
+         ksASdkjA/fIHIM8az/W+DwmjciwqNmTezCVXXxefkED/IVh4+VUleRS2IaeGBprSNISQ
+         BYHvkVottzOJysDVaCXZgKteF9lDzIlxhT7CCblqBGFzqAEn8TCZjsw6NRvI8uMaT7UW
+         oxpA==
+X-Gm-Message-State: AB4q+uG2YDxWf82dWQrNmzUisNWwef/Kmup+9UEv9HPAQOr2lGOiw+Lk
+	+JminfKI/g2LROM991JK/qRpbW8A020S20qIVY8yqTULRJVnzbcQSu1l3zxwQg==
+X-Gm-Gg: AZFdTZdWbKlxU4Q24jghkhbGqAw3P+STjyUXfKs5G+U8bZ7MO+TWa1sXRe/MJr5q0N0
+	1vmxrZ6+dPuEB+n653lf2NTlubX/CYN3qulb//KrLUfXrfnBpG72emGl/ZLsu8zKjUXDRRTdN4P
+	dsFU1+0r3sq18QNa1UXf5NykeD9L7J8PS4flqHTHtTf6YBqSrJddr+m6z+WP8/Qqq1bUp2Vfusg
+	oQkr6vDMrhFh5YEbC+OhF65I1k63W/Huc8umZpqi0aXPYZdKWZ7CnRy+u2TLgSvKjtivM+ahaeL
+	W2xkHbdeNTzeAc98E5MN1nIxZTmN5nuNUo9wJAHXUwiUja6apEiJLdPS3KkuHuF+dcJCGeY2AA9
+	BTcOFHf5VqDYUOourlephIugv2jXhyHBRNyl9oKXDZClV+YMRbrMk8Ulaf+sXW815YhzWoWlVBT
+	9zOpoFQqBZCIiVB+Nx5uaNndzCgvJ+g+48QEciPd8/MBLUtKJOLPoQLOtjvUJ/4vQ8Q1zy7l4Wx
+	psdZjOzb6fjaAFGqlYNjEawG6qYoEqub5SUS5eq7vAystpuL0uyIGbFlXOMFpOp
+X-Received: by 2002:a05:693c:23ca:b0:386:a915:8b97 with SMTP id 5a478bee46e88-387521537c9mr4972224eec.27.1796474024529;
+        Sat, 05 Dec 2026 04:33:44 -0800 (PST)
+Received: from [172.17.0.2] ([128.24.162.214])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm26304450eec.7.2026.12.05.04.33.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 04:33:44 -0800 (PST)
+Message-ID: <6b1404a8.0c4016f4.2930da.4aac@mx.google.com>
+Date: Sat, 05 Dec 2026 04:33:44 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============3649577049068429968=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -86,76 +88,84 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, xiaqinghuan@mail.ustc.edu.cn
+Subject: RE: Bluetooth: qca: add WCN7861 support
+In-Reply-To: <20261205050048.2994538-2-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261205050048.2994538-2-xiaqinghuan@mail.ustc.edu.cn>
+Reply-To: linux-bluetooth@vger.kernel.org
+
+--===============3649577049068429968==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-X-Mailer: WebService/1.1.27159 YMailCLDNovation
 
-Hi,
+This is automated email and please do not reply to this email!
 
+Dear submitter,
 
-Since the MT7921 Bluetooth firmware was updated to build
-20260224111243 (mediatek/BT_RAM_CODE_MT7961_1_2_hdr.bin, shipped in
-Ubuntu linux-firmware 20260319.git217ca6e4), the Bluetooth USB function
-on my laptop regularly disconnects from the bus and never comes back.
-hci0 disappears until the machine is rebooted. Wi-Fi on the same chip
-(mt7921e) keeps working.
+Thank you for submitting the patches to the linux bluetooth mailing list.
+This is a CI test results with your patch series:
+PW Link:https://patchwork.kernel.org/series/1232657/
 
+---Test result---
 
-With the previous firmware (build 20240219111427) on the same kernel,
-the device occasionally disconnected but always re-enumerated within
-about a second.
+Test Summary:
+CheckPatch                    FAIL      1.33 seconds
+VerifyFixes                   PASS      0.09 seconds
+VerifySignedoff               PASS      0.09 seconds
+GitLint                       FAIL      0.52 seconds
+SubjectPrefix                 FAIL      0.16 seconds
+BuildKernel                   PASS      31.43 seconds
+CheckAllWarning               PASS      34.88 seconds
+CheckSparse                   PASS      37.53 seconds
+BuildKernel32                 PASS      31.05 seconds
+CheckKernelLLVM               PASS      34.16 seconds
+TestRunnerSetup               PASS      741.37 seconds
+IncrementalBuild              PASS      30.29 seconds
 
+Details
+##############################
+Test: CheckPatch - FAIL
+Desc: Run checkpatch.pl script
+Output:
+[v2,1/2] dt-bindings: bluetooth: qcom,wcn7861-bt: add binding
+WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
+#120: 
+new file mode 100644
 
-Hardware: ASUS TUF F15 FX506HC, MediaTek MT7921
-Bluetooth: USB 13d3:3563 (btusb/btmtk), usb 3-14
-Wi-Fi: PCIe 14c3:7961 (mt7921e)
-Kernel: Ubuntu 7.0.0-44-generic (also seen on 7.0.0-38)
-BlueZ: 5.85
-Cmdline: quiet splash pcie_aspm=off rfkill.default_state=1
-asus_wmi.fnlock_default=0
+total: 0 errors, 1 warnings, 72 lines checked
 
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
 
-Log of the most recent occurrence (A2DP headset streaming, no SCO
-traffic, no earlier errors in this boot):
+/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15056995.patch has style problems, please review.
 
+NOTE: Ignored message types: UNKNOWN_COMMIT_ID
 
-08:38:26.599 usb 3-14: USB disconnect, device number 5
-08:38:27.700 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
-08:38:28.652 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
-08:38:28.652 usb usb3-port14: attempt power cycle
-08:38:29.604 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
-08:38:30.399 usb 3-14: new full-speed USB device number 11 using xhci_hcd
-08:38:30.399 usb 3-14: Device not responding to setup address.
-08:38:30.604 usb 3-14: Device not responding to setup address.
-08:38:30.812 usb 3-14: device not accepting address 11, error -71
-08:38:30.812 usb 3-14: WARN: invalid context state for evaluate context command.
-08:38:30.812 usb usb3-port14: unable to enumerate USB device
-
-
-The device normally enumerates as high-speed; after the drop it comes
-back as full-speed and fails addressing.
-
-
-Per-boot history from the journal (same machine):
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
 
 
-Period Kernel BT fw build Boots Disconnects Unrecoverable
-23 Sep - 1 Oct 7.0.0-34 20240219111427 14 1 0
-1 Oct - 4 Oct 7.0.0-38 20240219111427 6 5 0
-4 Oct - 11 Oct 7.0.0-38 20260224111243 11 29 5
+##############################
+Test: GitLint - FAIL
+Desc: Run gitlint
+Output:
+[v2,1/2] dt-bindings: bluetooth: qcom,wcn7861-bt: add binding
+
+19: B1 Line exceeds max length (88>80): " create mode 100644 Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7861-bt.yaml"
+##############################
+Test: SubjectPrefix - FAIL
+Desc: Check subject contains "Bluetooth" prefix
+Output:
+"Bluetooth: " prefix is not specified in the subject
 
 
-Further unrecoverable losses on 3 Dec and 5 Dec with 7.0.0-44. The
-kernel was unchanged across the firmware switch on 4 Oct, so I suspect
-the firmware, possibly combined with how btmtk/xhci handle the reset.
+https://github.com/bluez/bluetooth-next/pull/1293
+
+---
+Regards,
+Linux Bluetooth
 
 
-I can test patches, an older/newer firmware blob or a mainline kernel.
-Full logs are available on request.
-
-
-Downstream report: https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2170483 
-
-
-Thanks,
-Presiyan Kostov
+--===============3649577049068429968==--
