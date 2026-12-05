@@ -1,96 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796452589;
-	b=iymSg/iGS/3TZnd1D4ug0B4uANTZ6T3KxXsy48KR56yVm2Fws4GcmEklavNHHOilVrpN
-	 6VsHeGe07n/hDzBcbdWYVUdsRkj0vS8FI47nV51cIaa52B5eg/ndjzbJEy/qaSbLtW0Sw
-	 SfJWE0MqHpEDeLqGuwLMcB/LqUgq8rQUam/Wf2Oj2k5JSVqWfKIUg6SGmYXWFY8+1QgK6
-	 TEVd/9SaMZWcjGoEL9bEX3jzxkE0daS9TfRP4q9CfcTJm5uiNzQOoxYKjnbOHxiyPgQNa
-	 QU0wwgkh3D2wJ67EPGkJmmHT/A5JhBshkk6hYQbJQSvmdSCoIobmRU0X/NWbx/HyjOw==
+	t=1796453320;
+	b=WPJyJwU5nGofxIrlP2LKLnCSQZV4hIXm6EmYyrmzNVFkm9hogHcp/yLg5lr8FCSq+Pm9
+	 QpUisA+aYsP5g4CSfP9sARS2s8gawPOjj/lalU7dy132tXcAlpXdWZt/6carOjn1DFHMl
+	 SLk2R/c3rWyn/7Me1flyOoBnoAWhT4dIsZG93UBxI+y/+4VIDFJX1Gc/O1QVqA6YRJHS6
+	 MCFF9ispbMkCYd4qSNcZ07UhJIN7dbgrBhSsRSWsQUl7pIVJat5z8BihJZMVo3rYq6Q0e
+	 a4CHFyf9NNx4IpqH0FipxWsxvwthnwOOH/XfsDiKhSoRSLXyZOYUzmp4MpDYTULQRBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796452589;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453320;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=aUk6LzucK0wpEz1HMEJA9gXbc7lPOhUu7QsTnZ1QmBs=;
-	b=H/gZDV6rvagQ05wdEkJ3DeI6M9tyOYhq/kXLHxCD5KvhN+GMYDEA/pwj44AkHyxtUWkc
-	 XdOKz41qLnz16kxY8Ty8A2Z5lnYMQkmKLyEs6QZpTC+mRMarVJz7ElzpkI8JYeI0HCHHt
-	 v3MTNvgWDhh/5oPNhyCNNHtajzwtoIHBvrI3XJTHzemKdOj5FZGHxIM4nyAmKJ2kOY9HD
-	 /KLLj7nqh5OeTWHLFuKGL2My7OSODUehxuOJBqVWkRq6f5qbOWbwm9nIPqSJiXeNwPo65
-	 tKmzWPTPMg/GpGR9Fu2zRd1ffFCtBaLlXTQNXMAUOfDEtzf1NcOKyCR8Q+SrfFg9Mqw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Ltfi9O92fAI/zZOdJu9ZcKgs/OWE9v5ZVnq58MUs6YA=;
+	b=zjawpulbrfmso2QdgNw2PkodedaniPGWKx8toaNLxbPN+2OOoEHxi3Y8UKt1rDh6UGkH
+	 uyg+6P81SSfO/kUAWS112larB2tCnbBqXwd0ucv4B2PhQkWeEJ7MGOn/0dxB/KppA75nQ
+	 zwMlh1fu64W1Lsz4ljcNyu6w92twFNN3MBFiUYfRt5aD1dTgGrZ28CDQOhVXpgUESnNSD
+	 pBoYAwavogvBtg+6+XJGk22DW9/RMkJHjc7pLZi6ioXre5E4+uXFF3dnuO7oeTDSLtbwZ
+	 4B31xZPpdEmM3SiHG4RK9ZHGRgSGBRrTYEztVQzv6lyD+8vJt74LVBeYVGuWmzHrDLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YUS6M4rh;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0S15qIn6;
+	arc=none smtp.remote-ip=209.85.161.52
+Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 398D8606A335
-	for <linux-bluetooth@vger.kernel.org>; Sat,  5 Dec 2026 06:36:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 398D8606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39DC1606A332
+	for <linux-bluetooth@vger.kernel.org>; Sat,  5 Dec 2026 06:48:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39DC1606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YUS6M4rh
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5adf7eacdso6788c88.1
-        for <linux-bluetooth@vger.kernel.org>; Fri, 04 Dec 2026 22:36:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0S15qIn6
+Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-71ac9be615eso29434eaf.0
+        for <linux-bluetooth@vger.kernel.org>; Fri, 04 Dec 2026 22:48:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796452588; x=1797057388; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796453319; x=1797058119; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aUk6LzucK0wpEz1HMEJA9gXbc7lPOhUu7QsTnZ1QmBs=;
-        b=YUS6M4rh3P/N7v0ySlOO+Y0chL8+sVJfosvMtqgt5oZ1CAc/265SO/pEltvoU6AVCQ
-         ZlTIXyWE/AHwx2nc3LeSmHNGDixiNxVX3VjBBBHEKE2LmZ78wJLJ0colAboJYv78+uU2
-         AxgZYRlSgLP/DEJGNtdFACS8nshsIAhxNcbGxSSup8IgPF1Cj3xmYZvCRRng7ZfOGPd6
-         Dro8CqHHYbbS0/0EBhXlD9sw7+z1ZVD7xm9X9412xdch9PvKrKPX8NgabkrulKgUmbcZ
-         +mmUUOlqCoLzbisvHNc2f3/MW6+rEgCN7dZPvCLsDpojJseXovKCB6DGnshnCUsbl16i
-         o+pA==
+        bh=Ltfi9O92fAI/zZOdJu9ZcKgs/OWE9v5ZVnq58MUs6YA=;
+        b=0S15qIn69qZWTmb5KRrpPu2xiDSZNZoyAGnvH7ut9JwyxkRWaLtryzDeXJnQxK3Blh
+         4Y4IqmiQap5KNJPNoeg05qBQ4uye/U5D5CsyD3UH3Cz6QxAkBiwLU63kqbxbyB9FBo1D
+         WvTrdiaw4tUNreqcHZQR1Iq+k/CI9CHzXeoySpOS6WMsuvWXZh3Fi1sIB/1PyT4bkgJH
+         qex31g+RXBnXw8wewCQb81iRIazEYaSaJXPkZjnsNCC2Z+lohVtk4MSoJntvDA5x4GRI
+         k7wkT8Se0nwkrs9i3lYNAAs1Nk5B1s0xEJ2T80e8E0APNbSjvvYitGMF7kgrUUCJf+tn
+         PuIg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796452588; x=1797057388;
+        d=1e100.net; s=20260707; t=1796453319; x=1797058119;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aUk6LzucK0wpEz1HMEJA9gXbc7lPOhUu7QsTnZ1QmBs=;
-        b=CHDqwTa4V9v2KnKaMT0AtDnhka4wRgRbIfqtuCTvmt2gFnaL8aNCrbZPdmtnOOkUq2
-         z5WI5ocmMdbQseSGlbSNdk2EAo7bnYDpaulz3vr8mnonn9Mr4EwNMdQJ0Xe8+Vj876v5
-         hqIpnpnEhxglBkzI1GLOHn74Pcrwcfp64nJCqxYz6L8s/s59Muji1G7qZBbDImPDeutx
-         o/+LoOkfmaiXC74xk4RPWAGfTSd2u494q6y9mJQ7dElQRvn7aZyZS1+NFsjNYHXoaTt2
-         LdgUIUbJH2G6SJWBs3NpLjUahr5UABMjxbWFCmAQeZ2q0xIcYAWajuV+IRBpI7JxuPoe
-         +epQ==
-X-Forwarded-Encrypted: i=1; AL+hErGl3Z5Kg7tvKQag2P1GevS1gpO8iguEoSon58i0XlVJlmAAti6beqKJccU0iLK5akVUzXyKCjXDsirLgIxqQW4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9+YD88xQxoDdIjbe1TMAHPTl2eCibERCqWek/7W4G7MXxdNYuo
-	dd6DBZ/v9ZAxGFoWt4eZsxyr7YKWru3/RSbNS8Ce8RVTRUJeOzy1i2er
-X-Gm-Gg: AZFdTZdrdXgoFiDct4MncvAn+nOdKR/BBFOff0G1U5OAZ/9Nb6d3ORpSGbE+KwbR8U9
-	ibJu9qXL2fzg8VKYtAuorN0CCqFp7XWEnGzuxxvDkEtJBWwg4YZzuFzw8dcgDSlHT1oKpE97k0b
-	vol/GhzS33WgTHdrY5nd/wGlPezbRC4ppzaBcwgNXqqewyyI1eq4y1MlshCAV0zxjgTGKBgZZRj
-	lmVsz9FUGju5NjF449yiBqvOYcQUJqyFb5lQyH3KFeNu0Qm8nobLopou1Nt/lPNjSLUAL+G3wtw
-	OQOBI5rYGvb0P08D1TnL8yfFW1Ckxvqju+7Ru7ndtv5fkwMDaVArqyW0bdy9BUTW4jypfuHVbkN
-	ZCp2uVmTJr7z4lEDU1mRo3hj8O4KDIK+3CPTeHzaj4Sm3to0voEuGU0xj+lJKagL+rhVrXTPDOn
-	5MxBQ/LzDcmk3NdsVL+iIFIKo5yr00XmhOiOHE3kNkjTP8tfQxOYGQlxR6NQoXklLpZzLHJiqpm
-	TXQSP8VaCtMF1+lWhWbb7Rd3EhhLHFPC4gsv61nyD1XvkbLw6GLf1fx813xZwor3S+4hJjIg6rr
-	uxJEOAPTSDNHVbRd00/BYQJhTqHPQTKr/zF9O/9o52Cj5mn86pahac1xndl17HEzwoU=
-X-Received: by 2002:a05:7022:b162:10b0:1a2:2da2:b278 with SMTP id a92af1059eb24-1b5d70f6af1mr4194043c88.14.1796452588385;
-        Fri, 04 Dec 2026 22:36:28 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642f101sm13623915c88.5.2026.12.04.22.36.27
+        bh=Ltfi9O92fAI/zZOdJu9ZcKgs/OWE9v5ZVnq58MUs6YA=;
+        b=pO1QAiRzXo+DdpNd6vRNSXG+lf+yfkKB5mYIel/AlhGzo1fWSElDOcVNpYD2qhhFWQ
+         W0GShxANLourofE7wLAws8lsGQD6qNaXfAG13UKL/ILH+KBh6IrHY7hVemPbCKE44WVZ
+         CADJ2K6LPjUjB0SGh7JX9ErzEp2GNNPgw87KAmOrbxLr+R0nwmTeJcmZ3nSiKyYqEbxR
+         /R5o0wLKY7iL2C9cv86z38xCUXPbMvKd0kiT6qx+TWtsuF4fIhJkKXG4Xzm7RBWOxwRM
+         4MlbIC60d0ykunpzHUUz4dYpeQjJtpfVQqDhcYjcixD9S8JKXQ4opuevPV5ga3Cxj/j1
+         3cfQ==
+X-Gm-Message-State: APuU4Z803okE4kldqYBasgt4nGsLzNUHH7OcCM81q9kOCWzs9s3vpfBV
+	iirxStUocovjpkgkdBBmpxrnA24R5y1HObe4K/qCzbQyZ0MB8cJex1qepNZuRGvtZV8=
+X-Gm-Gg: AZFdTZcRc0TbbXhhZNjR//kLJRCKAMmiaUVgYpt3hOZLHA6AcvT3IhPqYlOkAiKOj4A
+	zBnft6317O87dVFU4MqgEi+pPdUefc8mX7sSWVJ69EhljUF3Tw/uID6PmaBhWWh/gPrP5A5Y4zD
+	mecrHJCOIWYaZ8QaltBG6d4lrGwUUV4XscqyGskX5Bw1B0aGXyBYOFdDbl80R0hLP2SzZtD4TwP
+	wwpWb3GvRiS5Q/5QXrhkQskZaxaymEdwA6vQmDoWOjpNRA69iDEQ02T2Dm7cHAclRus1iTF8dMx
+	MyEoVX0zxogrrM2Nd1pjmhfrn7WXCCyN2bFFXV7Q4ifAuPYNmlYzMOlep1RMf6rUYJTmVlB3Kr3
+	dZsDAqZI6rMWecRfZNYu++zKKHje93GWUbD0bU3CG1GEQGny25x/viDMSeUwa1Fjvs8l3id5tBb
+	9ldfrBnob2rmX1v1rayj1MRw7+zQCVcbXa9yRy4VmdlQsblJbDnnVTcZyO6xqlbBGuCZiK5t8DQ
+	ujfH7dr5vEdGSXs0xsxjM0Q4qAHEXc34T0/O0OYJyMn1oWV6l95O/qPOM43bQaQYQXtqkELAlF0
+	cx3q4KXspY3loMs5DIvg+CJyeLibNNjxzri4OVGWz7gYnR+5cYiedWoVAX1KmeBu3F1JXt+7nOR
+	FuEVezM1f9qRBOxsQwXrNxNd01FOp5g==
+X-Received: by 2002:a05:6820:e10e:b0:70c:bf79:3e6e with SMTP id 006d021491bc7-71bfac63fefmr2131045eaf.0.1796453318900;
+        Fri, 04 Dec 2026 22:48:38 -0800 (PST)
+Received: from localhost.localdomain ([149.40.58.26])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71beee02c30sm4721082eaf.0.2026.12.04.22.48.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:36:28 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
-	stable@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] Bluetooth: btintel: hold req_lock when triggering coredump
-Date: Fri,  4 Dec 2026 22:36:10 -0800
-Message-Id: <20261205063610.2523018-3-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261205063610.2523018-1-praneethb2002@gmail.com>
-References: <20261205063610.2523018-1-praneethb2002@gmail.com>
+        Fri, 04 Dec 2026 22:48:37 -0800 (PST)
+From: Iaroslav Voitovych <yaroslav.voytovych@gmail.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Cen Zhang <zzzccc427@gmail.com>,
+	Aldo Ariel Panzardo <qwe.aldo@gmail.com>,
+	Hitalo Souza <enghitalo@gmail.com>,
+	Pauli Virtanen <pav@iki.fi>
+Subject: Re: [PATCH 0/3] Bluetooth: hci_conn: fix SCO connection reuse
+Date: Sat,  5 Dec 2026 07:43:59 +0100
+Message-ID: <20261205064359.604262-1-yaroslav.voytovych@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261027165009.2401154-1-yaroslav.voytovych@gmail.com>
+References: <20261027165009.2401154-1-yaroslav.voytovych@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -102,64 +103,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-btintel_coredump() calls __hci_cmd_sync() while running from the
-devcoredump sysfs store, which only holds the device lock. The
-__hci_cmd_sync() contract requires hdev->req_lock. Without it the
-coredump trigger command shares hdev->req_status and hdev->req_rsp with
-the cmd_sync work.
+Please do not apply any of the three patches in this series. I will
+send a v2.
 
-A management command issued through MGMT_OP_HCI_CMD_SYNC runs in that
-work with req_lock held. If both callers are in flight, a single
-completion stores one skb in hdev->req_rsp and wakes both waiters. Each
-can read that skb before the other clears the pointer. One path frees it
-and the other frees it again, a use-after-free followed by a double
-free.
+While reworking the series into v2, I found that the wait added by
+patch 3/3 can deadlock when the controller is removed at the same
+time. f99caa0d2467 ("Bluetooth: hci_sync: invoke destroy callbacks
+outside lock") breaks that lock cycle and is in bluetooth-next and in
+mainline (merged after v7.4-rc5), but 7.3.y and 6.18.y, as of 7.3.7
+and 6.18.66, still lack it. I plan to fold 2/3 and 3/3 into one patch
+that does not wait.
 
-The coredump sysfs file is only writable by root, so the exposure is
-limited. I found no path in btusb that takes req_lock before the device
-lock, so taking req_lock here should not deadlock.
+The details, for anyone interested: I was wrong to say in 3/3 that
+the wait is safe under hdev->lock. The call
+cancel_delayed_work_sync(&sco->disc_work) can wait for a running
+hci_conn_timeout() while sco_connect() holds hdev->lock. The worker's
+hci_abort_conn() can block on cmd_sync_work_lock. On kernels without
+f99caa0d2467, hci_cmd_sync_clear() holds that mutex during controller
+removal while invoking destroy callbacks such as
+add_ext_adv_params_complete(), which takes hdev->lock.
 
-Wrap the trigger command with hci_req_sync_lock() and
-hci_req_sync_unlock() so it is serialized against the cmd_sync work as
-the contract requires.
-
-This was found by an LLM-based audit that checks code against the rules
-stated in kernel comments.
-
-Fixes: af395330abed ("Bluetooth: btintel: Add Intel devcoredump support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
----
-
-Notes:
-    This was found by an LLM-based audit, part of research at UCSB SecLab.
-    An LLM turned a kernel comment into a rule, and three LLM votes checked
-    the code against it. The fix and changelog were drafted with GLM-5.3,
-    then checked against the source and partly rewritten with Claude Opus
-    5.5. I reviewed the patch and take responsibility for it.
-    
-    Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
-    clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
-    reproducer. I do not have this hardware.
-
- drivers/bluetooth/btintel.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/bluetooth/btintel.c b/drivers/bluetooth/btintel.c
-index ca98bd106b86..c6cfbfcfed09 100644
---- a/drivers/bluetooth/btintel.c
-+++ b/drivers/bluetooth/btintel.c
-@@ -1713,7 +1713,10 @@ static void btintel_coredump(struct hci_dev *hdev)
- {
- 	struct sk_buff *skb;
- 
-+	hci_req_sync_lock(hdev);
- 	skb = __hci_cmd_sync(hdev, 0xfc4e, 0, NULL, HCI_CMD_TIMEOUT);
-+	hci_req_sync_unlock(hdev);
-+
- 	if (IS_ERR(skb)) {
- 		bt_dev_err(hdev, "Coredump failed (%ld)", PTR_ERR(skb));
- 		return;
--- 
-2.25.1
-
+With debug-only delays that widen the window, all three v1 runs on
+bluetooth-next da3cc02587c6, which predates f99caa0d2467, reached the
+100-second limit without completing; all three base runs with the
+same delays completed. I have not seen the hang without those delays.
