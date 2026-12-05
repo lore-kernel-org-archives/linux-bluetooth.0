@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796435990;
-	b=oRHCgFG0AeadhMSkrTjfhFNiswV8KmvQTMgKzwKhSy+ygJuJKudrJ+6/IhcaJ34SfkWO
-	 R3v+foMqccmgDaeIG/nYQzOEFO5hkR2vpQNAJo9YrEzvi85UoaWfhdYCqF6m6u9YGDot7
-	 e/XuRur5IqLuEiQfRoO7kC/Z1FNU8wKEhe5OHLsYB0WTrjvi4OKRVTZT0snaK3Wc2pyfL
-	 2s2wUiidtn5hpOM8+QJwskKYg2xYRLMXDkgsQjxqtRavVCbHDC4WWKjigt1RabH+Jzc10
-	 Y2MxtN9PFPzxEBpdnLmNtRS2zSYAwrpfcBDv76+V+LtW8wZaFSKxWxDNf8svoQ48SbA==
+	b=jXuw5rI2FZv3hUPoz3cofMLXGS8UYDA61IyeQ6PjDg2Fp6t25Mr64ppvto/rkDImAE9s
+	 a1cS/NI0QZAXftgVhnokrV2iORx6JcMJL2KRbtGVyMnpYxEAv7bjFXW7D52ABgYVurWLN
+	 8lvIFJCyH1ShnCV9H842l6L/VleYupZXICgmR0J/+BhVpGJ1n9a6BctCGM8wgb2tkITW2
+	 9dABi7TkKC7XYMFBRnn9T6YBfpNrUden8heFFNncDcVkwomoCBD2bB57Lkbue/iCq6RsN
+	 lKWlFYu1yPu1wZJPxB7yGHMJOQ8n1qdzPgrW/ygjSyT5W7LLnKGlTdSQ6thrJOoQ5Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796435990;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=OAtY7WFje3/57wcJH6frCbzGuEthwkWQwzLYttwzmwU=;
-	b=2svxrWrOaOdFTilkVhu5vX0K1zN8VbMclGfnnNfTdW5ppz1fm2db51gRgQvoDcoCum1s
-	 FT7T8PC92wgcdDBDtHqm9cK8Ouc22PYn1zmF2FUM7X70GhMy3HejFu90q8BDFLNxFgxAK
-	 zNaN5lJTHINlKut2BG54pzLWrPjH4WUfSAPncbnW8jsddeqj7Kemm4gmsDmv/XeGkwtlW
-	 /n6y5zlvgUf6Fs0FpeKyv28ozoLwmPbwYvftRIYgwOipbJp/+TaSMUppfeXQl031bVlPj
-	 IxjKS3TCZu7uk8+yAIUasiG5idK0E64M6vEv00+gMsGO5wNlV2SAPv+taUI0/ZWHifg==
+	bh=sZhlx3VwcHmljwH0DBqFgbWbXLI3Bh6yIt3P91DL6F8=;
+	b=SrGPYmqq4vS4lRCh12DY031FqCiSzTJ/yEkOtVDz3GTyXABPZ3TjyHfgjdPD8N0GRv1X
+	 2/pOV0BMdSzON50yTOMia1/PSSA9TLj+mMezf3B+mbnkMuWXKNOa1d6w4mW0yoYPF7f7q
+	 MntW5ulP8oeRBN/IWW0Awvj1Mw7QTiVrvzbjNtsQCVyrryi/5nXXUGoGRwRaw5e0dEWsZ
+	 3K4e8AueuTspnZFahIkigcwSgAHel931wx0K17ue4Th3+lCW3H2u0PWDmEcmc7WDbTyoO
+	 cFp2tjt8AZgV76ojX3or5WMvHwVFeq/wk5zBec/+FsDk82bF5nCIhhE79NqwcFSWaaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.ustc.edu.cn;
 	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=lrh9HFXg;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=AS1ILSRy;
 	arc=none smtp.remote-ip=202.38.64.46
 Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 407A4606A32C;
-	Sat,  5 Dec 2026 01:59:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 407A4606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5509C606A32D;
+	Sat,  5 Dec 2026 01:59:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5509C606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=lrh9HFXg
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=AS1ILSRy
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
 	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=OAtY7WFje3/57wcJH6frCbzGuEthwkWQwz
-	LYttwzmwU=; b=lrh9HFXgQ66vsW0iO5swrz3MFEk1/LIitY7dvpYl1eyMo96xgi
-	QrmzTGMf5wIb836l1UG3/TvUrUa17qFeBQVFwGmOZ3IFZE4UktFFoP2I8SBDmTj0
-	+/GiQPppz6QhYKBKtxP+gF+aXJPFO9+BtPTOXBzNFHEtkRu58hMNrK+h4=
+	Content-Transfer-Encoding; bh=sZhlx3VwcHmljwH0DBqFgbWbXLI3Bh6yIt
+	3P91DL6F8=; b=AS1ILSRy7pS8fm1iPyDrYvTmnqZKqY5a/HJn9IkTBP4cgDOkxj
+	c7uTeqzeroyA31t6cezOVoRkDHtGJNNZw/zCKr4ptdLYUAVT7A/MWvtJb2A06FLe
+	81nyW+pSx+LS3KY3vHBtUz1KlQ8nIZM1sJFMpaBpyEjJeZATy1faDcAhA=
 Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.178.189])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgAXlTkRcBNrG9wsAQ--.5777S3;
-	Sat, 05 Dec 2026 09:59:46 +0800 (CST)
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgAXlTkRcBNrG9wsAQ--.5777S4;
+	Sat, 05 Dec 2026 09:59:48 +0800 (CST)
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 To: Marcel Holtmann <marcel@holtmann.org>,
 	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
@@ -52,9 +52,9 @@ Cc: Bartosz Golaszewski <brgl@kernel.org>,
 	devicetree@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] dt-bindings: Bluetooth: add schema for Qualcomm WCN7861
-Date: Sat,  5 Dec 2026 09:59:44 +0800
-Message-ID: <20261205015945.1695359-2-xiaqinghuan@mail.ustc.edu.cn>
+Subject: [PATCH 2/2] Bluetooth: hci_qca: add WCN7861
+Date: Sat,  5 Dec 2026 09:59:45 +0800
+Message-ID: <20261205015945.1695359-3-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205015945.1695359-1-xiaqinghuan@mail.ustc.edu.cn>
 References: <20261205015945.1695359-1-xiaqinghuan@mail.ustc.edu.cn>
@@ -68,129 +68,53 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgAXlTkRcBNrG9wsAQ--.5777S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxWF1UJr4rXrW3KryrXw1fJFb_yoW5uF1xp3
-	y5GwsxuF40qF1xX3y7Zw10kr13Wr4kuryfCry8X34fJ3Z5Ka9aqrWayw1rAFy5AF97Ja1S
-	kFZrZry3KwnYk3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmvb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I2
+X-CM-TRANSID:3pYKCgAXlTkRcBNrG9wsAQ--.5777S4
+X-Coremail-Antispam: 1UD129KBjvJXoW7Aw18WrW8Xw1fKw48GFyUWrg_yoW8JFWxpF
+	ZrXFW5ZFyvgF1YyF4DZ3yIvFW8Zr1a9rWjkw1DA3s8Ar95GFZa9a4rK34SkF1UurWrWF4a
+	yF98XryfXFn0grDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUmmb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_JFI_Gr1l8cAvFVAK0II2c7xJM28CjxkF
+	8067AKxVWUXwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
 	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv
-	6xkF7I0E14v26F4UJVW0owAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzV
-	Aqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUAVWUtwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S
-	6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7Mx
-	kF7I0En4kS14v26r1q6r43MxkIecxEwVAFwVWkMxAIw28IcxkI7VAKI48JMxC20s026xCa
-	FVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_Jr
-	Wlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j
-	6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr
-	0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUv
-	cSsGvfC2KfnxnUUI43ZEXa7IU8BWlDUUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARELB2sR+6J5sgAWsi
+	CY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280
+	aVCY1x0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4
+	CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JF0_Jw1lYx0Ex4A2jsIE14v26r1j6r4UMcvj
+	eVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2xKxw
+	CY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_KwCF04k20xvY0x0EwIxGrwCFx2IqxVCF
+	s4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r
+	1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWU
+	JVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r
+	1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1U
+	YxBIdaVFxhVjvjDU0xZFpf9x07j4KZJUUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARELB2sR+6J5sgAXsj
 
-WCN7861 is wired as a serial device and speaks the same UART protocol as
-the WCN7850, but it ships its own firmware images, so board files carry
-a dedicated compatible rather than falling back to qcom,wcn7850-bt.
-Without a schema, devicetrees using that compatible fail validation with
-"failed to match any schema" and the regulator requirements go unchecked.
+WCN7861 is a UART-attached controller that uses the same setup and
+firmware download sequence as the WCN7850.  It ships its own firmware
+images and PMU rails, so boards describe it with a dedicated compatible;
+without a match entry the serdev driver never probes and the controller
+stays unconfigured.
 
-make dt_binding_check DT_SCHEMA_FILES=qcom,wcn7861-bt.yaml passes.
+Reuse qca_soc_data_wcn7850 for it.  The firmware files are taken from the
+firmware-name property in the device tree, which boards already provide,
+so no new soc_type is required here.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
- .../net/bluetooth/qcom,wcn7861-bt.yaml        | 83 +++++++++++++++++++
- 1 file changed, 83 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7861-bt.yaml
+ drivers/bluetooth/hci_qca.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7861-bt.yaml b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7861-bt.yaml
-new file mode 100644
-index 0000000000000..814b1ad945fd0
---- /dev/null
-+++ b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7861-bt.yaml
-@@ -0,0 +1,83 @@
-+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/net/bluetooth/qcom,wcn7861-bt.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Qualcomm WCN7861 Bluetooth
-+
-+maintainers:
-+  - Bartosz Golaszewski <brgl@bgdev.pl>
-+  - Balakrishna Godavarthi <quic_bgodavar@quicinc.com>
-+  - Rocky Liao <quic_rjliao@quicinc.com>
-+
-+description:
-+  The WCN7861 speaks the same UART protocol as the WCN7850, but it is a
-+  distinct chip with its own firmware images, so it carries its own
-+  compatible and its own schema instead of reusing qcom,wcn7850-bt.
-+
-+properties:
-+  compatible:
-+    const: qcom,wcn7861-bt
-+
-+  vddaon-supply:
-+    description: VDD_AON supply regulator handle
-+
-+  vddrfa0p8-supply:
-+    description: VDD_RFA_0P8 supply regulator handle
-+
-+  vddrfa1p2-supply:
-+    description: VDD_RFA_1P2 supply regulator handle
-+
-+  vddrfa1p8-supply:
-+    description: VDD_RFA_1P8 supply regulator handle
-+
-+  vddrfacmn-supply:
-+    description: VDD_RFA_CMN supply regulator handle
-+
-+  vddwlcx-supply:
-+    description: VDD_WLCX supply regulator handle
-+
-+  vddwlmx-supply:
-+    description: VDD_WLMX supply regulator handle
-+
-+  firmware-name:
-+    minItems: 1
-+    items:
-+      - description: specify the name of nvm firmware to load
-+      - description: specify the name of rampatch firmware to load
-+
-+required:
-+  - compatible
-+  - vddrfacmn-supply
-+  - vddaon-supply
-+  - vddwlcx-supply
-+  - vddwlmx-supply
-+  - vddrfa0p8-supply
-+  - vddrfa1p2-supply
-+  - vddrfa1p8-supply
-+
-+allOf:
-+  - $ref: bluetooth-controller.yaml#
-+  - $ref: qcom,bluetooth-common.yaml
-+  - $ref: /schemas/serial/serial-peripheral-props.yaml#
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    serial {
-+        bluetooth {
-+            compatible = "qcom,wcn7861-bt";
-+
-+            firmware-name = "brhbtnv20.bin", "brhbtfw20.tlv";
-+            max-speed = <8000000>;
-+            vddaon-supply = <&vreg_pmu_aon_0p59>;
-+            vddrfa0p8-supply = <&vreg_pmu_rfa_0p8>;
-+            vddrfa1p2-supply = <&vreg_pmu_rfa_1p2>;
-+            vddrfa1p8-supply = <&vreg_pmu_rfa_1p8>;
-+            vddrfacmn-supply = <&vreg_pmu_rfa_cmn>;
-+            vddwlcx-supply = <&vreg_pmu_wlcx_0p8>;
-+            vddwlmx-supply = <&vreg_pmu_wlmx_0p85>;
-+        };
-+    };
+diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
+index 158f294c18902..2482d9026bc4e 100644
+--- a/drivers/bluetooth/hci_qca.c
++++ b/drivers/bluetooth/hci_qca.c
+@@ -2830,6 +2830,7 @@ static const struct of_device_id qca_bluetooth_of_match[] = {
+ 	{ .compatible = "qcom,wcn6750-bt", .data = &qca_soc_data_wcn6750},
+ 	{ .compatible = "qcom,wcn6855-bt", .data = &qca_soc_data_wcn6855},
+ 	{ .compatible = "qcom,wcn7850-bt", .data = &qca_soc_data_wcn7850},
++	{ .compatible = "qcom,wcn7861-bt", .data = &qca_soc_data_wcn7850},
+ 	{ /* sentinel */ }
+ };
+ MODULE_DEVICE_TABLE(of, qca_bluetooth_of_match);
 -- 
 2.53.0
 
