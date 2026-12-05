@@ -1,63 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796435990;
-	b=jXuw5rI2FZv3hUPoz3cofMLXGS8UYDA61IyeQ6PjDg2Fp6t25Mr64ppvto/rkDImAE9s
-	 a1cS/NI0QZAXftgVhnokrV2iORx6JcMJL2KRbtGVyMnpYxEAv7bjFXW7D52ABgYVurWLN
-	 8lvIFJCyH1ShnCV9H842l6L/VleYupZXICgmR0J/+BhVpGJ1n9a6BctCGM8wgb2tkITW2
-	 9dABi7TkKC7XYMFBRnn9T6YBfpNrUden8heFFNncDcVkwomoCBD2bB57Lkbue/iCq6RsN
-	 lKWlFYu1yPu1wZJPxB7yGHMJOQ8n1qdzPgrW/ygjSyT5W7LLnKGlTdSQ6thrJOoQ5Eg==
+	t=1796442796;
+	b=1lyVRg7PDQyHhZepVVOmpI0w99Vzn7JX3S03vlZGXMwJ+pxa/Rfkx6590CFO7/BlcaxB
+	 TepAag6+xNIivFElA9GGodZsjMELwIU2aZMQ93/xifN/4xOa7gbTP5FCzkBPvFg4CC3ZH
+	 4QP5vHq8KS6eHvGNfflZtvSuozu1eW7i03/1MMyqAHZdf+w3UVjV1jXoqNsI/Y1zpoB/z
+	 bk2ggaisJdiVixukuL2u6Bj5LkXWP0aYdOiq+7udFekgMT+M5B1yjF5lkHnJhrBfvDMoZ
+	 ftghnDxZzZB/rQWC+PZ2Ysp6OIPn8k9KQ4DAEQZ92ScNaUmx1YI5W2QIqMD5+7ObLlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796435990;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=sZhlx3VwcHmljwH0DBqFgbWbXLI3Bh6yIt3P91DL6F8=;
-	b=SrGPYmqq4vS4lRCh12DY031FqCiSzTJ/yEkOtVDz3GTyXABPZ3TjyHfgjdPD8N0GRv1X
-	 2/pOV0BMdSzON50yTOMia1/PSSA9TLj+mMezf3B+mbnkMuWXKNOa1d6w4mW0yoYPF7f7q
-	 MntW5ulP8oeRBN/IWW0Awvj1Mw7QTiVrvzbjNtsQCVyrryi/5nXXUGoGRwRaw5e0dEWsZ
-	 3K4e8AueuTspnZFahIkigcwSgAHel931wx0K17ue4Th3+lCW3H2u0PWDmEcmc7WDbTyoO
-	 cFp2tjt8AZgV76ojX3or5WMvHwVFeq/wk5zBec/+FsDk82bF5nCIhhE79NqwcFSWaaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796442796;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=dILOBIZLF7mJeYTO5Hq5hZAFKrniZjhJFzdMPAFGt9o=;
+	b=mm2sLQ6d0VvBreeSDQ7g6Q9yB1HFQJcbcraRILK7brp7yvaEBjpAxBPR3ZlfQxmJH5wi
+	 2EpbufDcWzYIQ5VC/Qy1jI14fS762sytk7wv+Cwu/Xv/SzNpo5gErW0TpLc/5XSuQmNyG
+	 uxCVDj+KA4FC64ncaCEIxlHSid4vup7ShQ2jf0nDgKGgbyYcQMM1ogFplIaBozXDZ+Kdb
+	 aX4L59+8o6TRv5iJwLl0Z88BhSdLadRpPt2PGui8W+dKLLGrBcunTT2vGlnSdP9ORBjaJ
+	 UzP1+vnk11zcFjToZvWtUzgSIK1fp67N0rcEdizp5CWicmNxi3kkhUH/qrQ554zm9Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=AS1ILSRy;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5509C606A32D;
-	Sat,  5 Dec 2026 01:59:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5509C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wbrbUWIO;
+	arc=none smtp.remote-ip=209.85.167.170
+Received: from mail-oi1-f170.google.com (mail-oi1-f170.google.com [209.85.167.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7AFB606A322
+	for <linux-bluetooth@vger.kernel.org>; Sat,  5 Dec 2026 03:53:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7AFB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=AS1ILSRy
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wbrbUWIO
+Received: by mail-oi1-f170.google.com with SMTP id 5614622812f47-57e47de950fso1003727b6e.0
+        for <linux-bluetooth@vger.kernel.org>; Fri, 04 Dec 2026 19:53:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=sZhlx3VwcHmljwH0DBqFgbWbXLI3Bh6yIt
-	3P91DL6F8=; b=AS1ILSRy7pS8fm1iPyDrYvTmnqZKqY5a/HJn9IkTBP4cgDOkxj
-	c7uTeqzeroyA31t6cezOVoRkDHtGJNNZw/zCKr4ptdLYUAVT7A/MWvtJb2A06FLe
-	81nyW+pSx+LS3KY3vHBtUz1KlQ8nIZM1sJFMpaBpyEjJeZATy1faDcAhA=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.178.189])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgAXlTkRcBNrG9wsAQ--.5777S4;
-	Sat, 05 Dec 2026 09:59:48 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	linux-bluetooth@vger.kernel.org
-Cc: Bartosz Golaszewski <brgl@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] Bluetooth: hci_qca: add WCN7861
-Date: Sat,  5 Dec 2026 09:59:45 +0800
-Message-ID: <20261205015945.1695359-3-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261205015945.1695359-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261205015945.1695359-1-xiaqinghuan@mail.ustc.edu.cn>
+        d=gmail.com; s=20260707; t=1796442794; x=1797047594; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=dILOBIZLF7mJeYTO5Hq5hZAFKrniZjhJFzdMPAFGt9o=;
+        b=wbrbUWIOePP5MIFoTt84TRWtaO1xOlwcZUryQULj4WvXZqDonMI4Ks8J0rlJ75wqJu
+         7THrsfI3b90pChUKZj6TDPkdXiY7/4SSv/NDXneBQJCQaulxPPY4v9Caidh1+ihxsZA1
+         9W/O90HaJAImcN+a3ll8WSPtYAkBzB3Y4DruTVlUb5asV0mrbT+DdEUavssrJeg8LnQT
+         DoWOpRBddpRxEsY1/WJ0gkFM2twBV/XtiSVirp2Z6E5XPECgNZVN3GPvtsy5CNl6rjGk
+         QftIfTmEdWmuLTXVHjkNyQjVlHkfD+GXpxO66HYJJiNKhk4/al91qHUWlL9kWpkdSWW7
+         ZLog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796442794; x=1797047594;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=dILOBIZLF7mJeYTO5Hq5hZAFKrniZjhJFzdMPAFGt9o=;
+        b=lKS213cYRuvPcZx1dJlvpOr5z91Tag2IyEf88zNScS436/Z8lEhu2oNd3kn0w0HlWu
+         pTIFzV9SwWfq1m0zXjTnbjp9wmdvXhh7oUfaUqp+w9CGIMWe+DPlmmyMiP7C1iQwiJGH
+         /Ds51qJSQioTgxMikC889EGV7Ykv2M7jfblaZZwz9QE8TQHaPHhDzl6/rVY3IPlAiJvt
+         QVs8D1vr6IMZPsQmGAEVoRYbEmlKnsLVmKee3m9QSYO6g8Q2pUjN6EITMIqFsrpk/EGr
+         ScmTC12HJCFfU0LWyqq9Lnduz0k1YtOwm2GPgh2KIQUsQSyoEfk+UhHz1A2xPpSSGrds
+         Nk9Q==
+X-Gm-Message-State: APuU4Z/j5wSLKZgSdtu92Q0fjj0JtST1FpjX9MgNElZCAJ2N1yzb/gR0
+	I9Fw9adIXE9Hr8MlAMnX93DQ4eTNBKR58V0qcLkzo1w2dXTKs79/ns0nciTu1A==
+X-Gm-Gg: AZFdTZeZsfCSfqiByIoAuMgLOQTUYJpIzuoRn0+Jhupdzs19MXOBTojP64toCWxpl3N
+	kDQvsJ+iWnFAQsc//8Inz8DPJI5L1q7ZoSb+s+lP/VK1Gph08BDuYJw82ue0L1P5oJYbf+WgQps
+	LdAiTazb+eefkF7sUHaj6O1Lnv4jB1O0CqunDyFutfeKQr7TtJwIW+U/ZWJXwTlBWcecRdIvAyf
+	FnaV4uoeAinAU1oL8TSIyOw30Jav3/yQHTSzdBJwo8RTzXctj43lV62751KSG9pBNeAMzcZVlhg
+	4pPYVcfDMoQyCTEvEh46fsB8MbI95qFAh7T4kGpeRkfi3kdLLxEukzYk/XWNnPWGUjpsl9nlobb
+	Z+PEPS2AGGQlq3HKcEh3bk719qQ8nn52xTTjyEOkRYHflBAO79cWZvcP4i4Gn1jVMrp0w7wEYr3
+	MWtRtVaxugqDTmwV3/c2CpjpkdGTg8/NbBnTC3JHqAzIvKG7XbZvCk2CNyYGz9KurY6fCXxSu+q
+	KhdLedniC3m3WMHRF56SP/n4u8tIfSSRysaIuMPgaHWHHArP2nnw68fiiUjqso9
+X-Received: by 2002:a05:6808:10cc:b0:568:e61:dd02 with SMTP id 5614622812f47-57f208207ccmr4242881b6e.43.1796442794566;
+        Fri, 04 Dec 2026 19:53:14 -0800 (PST)
+Received: from [172.17.0.2] ([64.236.133.202])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f664f91sm3057608b6e.5.2026.12.04.19.53.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 19:53:14 -0800 (PST)
+Message-ID: <6b138aaa.78f81aa7.278944.d9d3@mx.google.com>
+Date: Fri, 04 Dec 2026 19:53:14 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============8047915012788870793=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -67,54 +88,79 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgAXlTkRcBNrG9wsAQ--.5777S4
-X-Coremail-Antispam: 1UD129KBjvJXoW7Aw18WrW8Xw1fKw48GFyUWrg_yoW8JFWxpF
-	ZrXFW5ZFyvgF1YyF4DZ3yIvFW8Zr1a9rWjkw1DA3s8Ar95GFZa9a4rK34SkF1UurWrWF4a
-	yF98XryfXFn0grDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmmb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUXwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280
-	aVCY1x0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4
-	CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JF0_Jw1lYx0Ex4A2jsIE14v26r1j6r4UMcvj
-	eVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2xKxw
-	CY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_KwCF04k20xvY0x0EwIxGrwCFx2IqxVCF
-	s4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r
-	1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWU
-	JVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r
-	1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1U
-	YxBIdaVFxhVjvjDU0xZFpf9x07j4KZJUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARELB2sR+6J5sgAXsj
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, xiaqinghuan@mail.ustc.edu.cn
+Subject: RE: Bluetooth: qca: add WCN7861 support
+In-Reply-To: <20261205015945.1695359-2-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261205015945.1695359-2-xiaqinghuan@mail.ustc.edu.cn>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-WCN7861 is a UART-attached controller that uses the same setup and
-firmware download sequence as the WCN7850.  It ships its own firmware
-images and PMU rails, so boards describe it with a dedicated compatible;
-without a match entry the serdev driver never probes and the controller
-stays unconfigured.
+--===============8047915012788870793==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Reuse qca_soc_data_wcn7850 for it.  The firmware files are taken from the
-firmware-name property in the device tree, which boards already provide,
-so no new soc_type is required here.
+This is automated email and please do not reply to this email!
 
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Dear submitter,
+
+Thank you for submitting the patches to the linux bluetooth mailing list.
+This is a CI test results with your patch series:
+PW Link:https://patchwork.kernel.org/series/1232591/
+
+---Test result---
+
+Test Summary:
+CheckPatch                    FAIL      1.44 seconds
+VerifyFixes                   PASS      0.10 seconds
+VerifySignedoff               PASS      0.10 seconds
+GitLint                       FAIL      0.58 seconds
+SubjectPrefix                 PASS      0.19 seconds
+BuildKernel                   PASS      30.79 seconds
+CheckAllWarning               PASS      35.49 seconds
+CheckSparse                   PASS      37.55 seconds
+BuildKernel32                 PASS      31.43 seconds
+CheckKernelLLVM               PASS      32.66 seconds
+TestRunnerSetup               PASS      747.33 seconds
+IncrementalBuild              PASS      30.84 seconds
+
+Details
+##############################
+Test: CheckPatch - FAIL
+Desc: Run checkpatch.pl script
+Output:
+[1/2] dt-bindings: Bluetooth: add schema for Qualcomm WCN7861
+WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
+#116: 
+new file mode 100644
+
+total: 0 errors, 1 warnings, 83 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15056661.patch has style problems, please review.
+
+NOTE: Ignored message types: UNKNOWN_COMMIT_ID
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+
+
+##############################
+Test: GitLint - FAIL
+Desc: Run gitlint
+Output:
+[1/2] dt-bindings: Bluetooth: add schema for Qualcomm WCN7861
+
+15: B1 Line exceeds max length (88>80): " create mode 100644 Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7861-bt.yaml"
+
+
+https://github.com/bluez/bluetooth-next/pull/1292
+
 ---
- drivers/bluetooth/hci_qca.c | 1 +
- 1 file changed, 1 insertion(+)
+Regards,
+Linux Bluetooth
 
-diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-index 158f294c18902..2482d9026bc4e 100644
---- a/drivers/bluetooth/hci_qca.c
-+++ b/drivers/bluetooth/hci_qca.c
-@@ -2830,6 +2830,7 @@ static const struct of_device_id qca_bluetooth_of_match[] = {
- 	{ .compatible = "qcom,wcn6750-bt", .data = &qca_soc_data_wcn6750},
- 	{ .compatible = "qcom,wcn6855-bt", .data = &qca_soc_data_wcn6855},
- 	{ .compatible = "qcom,wcn7850-bt", .data = &qca_soc_data_wcn7850},
-+	{ .compatible = "qcom,wcn7861-bt", .data = &qca_soc_data_wcn7850},
- 	{ /* sentinel */ }
- };
- MODULE_DEVICE_TABLE(of, qca_bluetooth_of_match);
--- 
-2.53.0
 
+--===============8047915012788870793==--
