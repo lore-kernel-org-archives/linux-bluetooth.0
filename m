@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796524883;
-	b=cJE8YBq+rd09ggRTyHorLI7CeRdmo2mzmsGPE29Wj+cqQhPosxgmJSuI6hVnDHzSR+F8
-	 WjVIWEabBIXbAubO34cNWKX11wsJU0JiX7qka49y7uWJSgC9QXQBhTUeX3pWA0pDVVonr
-	 w8ZHjAwWN7CubzoamjKVQZGCmbHcH0R1eins5PWMEa86e9wQK2XC9+6EQJ+2XsjPn0k8n
-	 Mud5xbfsBHGG8U3T8hQPHHj99HGHNorZpEjMCvqMQn6ORdIcNy2Ny34QixcbagykMf9IB
-	 9hL783Bcs2lxtom7wWUrCeK8Tf26TSsomhlrOC9xqm/xjT1RTlm1KfFuP97oeZPoNRg==
+	t=1796554516;
+	b=pbi+0cPFghqc+ZsRJLrpi5K2y2WG1YZI98nmROH2ZMr6W1YnSzzZkfEw4s7OBeqo5W8+
+	 DFmC+z5zmIBLXgmIC47pRl05FHUNH+2phP6iETg6wUP6ekBVBS02LWYauDJBXXfCRSbXu
+	 Y8AUoithETufq5PptNWB6cTw9NeFIOZcxv/MX18i/JadhGYVwSp+1LlYrVqzg567miMb7
+	 bFl70vyyjKUSxltSfaZpDopq0PKGwnjPbQVciO7OMh7ve5N+ZdrZ4qA44pT6w2dwlxIYr
+	 ToyGRQ5PaPfNx3mHlzpIgiCrqIrP6n3SoV1ty2FJQiqAkrmVNbI8+HmZmXY0TwGpq0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796524883;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796554516;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
 	 Reply-To;
-	bh=J5857WXQP8q1uFGOTYglm1B/QyI47+OIrcyjyQTvw5M=;
-	b=pG7l0v9CzkNHLOMxzLyvm4vSHdgg9QyPRz6kcTSLMx85D5MoLD50KH1IuDk8UyPVx8zw
-	 yn75pRFIBOpo27wlxSrLuzZw28ioCg8fhmv2TEhGdNekm1pnckxo05G7xmS3sA7hfHhMX
-	 RBGZpVPy1HEcAOQ4fMAQ4wgERBw5pXDGVQ+F1p+Xcy2fxl6TxhIaRZzAGANRjpt2bsB9m
-	 8jyW3XwiXXPft2u301zPvn0GTHc63+yZM3yTh4zmJJT2wXpCALaOzhYL1jf852Wc5vBHu
-	 yVIYOT8C1pvQfxqsvjP7pIfqxf6hDgY0RGMdmhItOPZ8mDH2H9aFLmKvJg52kX8VJYg==
+	bh=tVLq+ChxOmYVKfN7INm9fPLUBoT1wvQV0UdhgQW7AV0=;
+	b=y+KxsQzNSoQyYVVaQN7nbkQMp0D3YJlbakY4EZM+0D9DdxDt00U8hfjBIZE9GOJUflm9
+	 ymZxo0BkSWXye6OcKzaxgEJzG8/y9yw+Vysk0g1glGS/dqXZIXbKXqWMMLQ6GF3a8c60Y
+	 IIaNwrTiIwtUsM5gKjfBz7fuHCRKSCwliXN6xLigX1Vo5NlQSufijv+khIfeccwhQTmqH
+	 0EeHVh4W0Od91tl5kH+LMb/2h8BWrAl2Ihf6z+OEePaHiUMRbNUyyLmZyxmMCrG4GFu7Y
+	 yvtkWS7MlfXo6XbYRYjUMN1z0IiuA0bYZC4M+C5oR5/epsmmfFfPuvNKJlynSeI12dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BgAeYZHv;
-	arc=none smtp.remote-ip=209.85.161.41
-Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ud497GrT;
+	arc=none smtp.remote-ip=209.85.160.176
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33981606A31F
-	for <linux-bluetooth@vger.kernel.org>; Sun,  6 Dec 2026 02:41:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33981606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3B25606A31F
+	for <linux-bluetooth@vger.kernel.org>; Sun,  6 Dec 2026 10:55:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3B25606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BgAeYZHv
-Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-70b875f6f1fso1734312eaf.2
-        for <linux-bluetooth@vger.kernel.org>; Sat, 05 Dec 2026 18:41:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ud497GrT
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-5364d86f7f0so32212681cf.1
+        for <linux-bluetooth@vger.kernel.org>; Sun, 06 Dec 2026 02:55:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796524882; x=1797129682; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796554514; x=1797159314; darn=vger.kernel.org;
         h=reply-to:references:in-reply-to:subject:to:from:mime-version
          :content-type:date:message-id:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=J5857WXQP8q1uFGOTYglm1B/QyI47+OIrcyjyQTvw5M=;
-        b=BgAeYZHvREgCrmVyGN+OQFOP/SS5P/XrurIm3juGZ8Z5ZafaBoOhKpq8uTBK1/dzm0
-         alqyg9QJXfKSicwvKA1tsezRFEPGmFUKxjdD3GufFBCeYU2PON5AgURTkd0vsh0x/uaC
-         rIH9jSKUNKqzNsbskVokO+Xmsm9igzyj2DslE8/awMG5XLcCDgn7p/QH8sekupNDScK2
-         UwJP2wqjyQatxgG6deFjpDkwfXjHZRonDXqi4CiZ6+mLxGR2Ryjg6feJAoR2YG2An7u0
-         S7g3Nt4zUDsRRtGyuuKDLwcb/q0R81t2aV4qvKhiusfNQSMdIxI3EALzmkM8/qGkhFyx
-         DDqw==
+        bh=tVLq+ChxOmYVKfN7INm9fPLUBoT1wvQV0UdhgQW7AV0=;
+        b=Ud497GrTKna7eB0P6uefObaT2yJUWf+S7bUFsjTGzhKWeEviEgk5TvqXKr0hk1Rzgg
+         UnYqQ+GVvS8u64gR7vAp3mSwVXY8srM6CJoZ8IDc/v/iLPEu2xizRvu18XSjxay0e04j
+         DoCpD7E7jbup0CxjltvFFiIIIVS5TM6hmHkd5ewjeYDugaC/fy25QZqYoCLEFfWS8Juy
+         ddqUlD70DT07s90hmR+l92TOhLvj+eoK/eiXAiCoioGc8qGceNXIGxOQ+AFpo0HJqveX
+         tyc3EFYIbWVnMXxT8M2/QR4CRlGd96RovWIhEvxWJb1QtV9P+vPkXmfipXRERwNdgerw
+         2bUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796524882; x=1797129682;
+        d=1e100.net; s=20260707; t=1796554514; x=1797159314;
         h=reply-to:references:in-reply-to:subject:to:from:mime-version
          :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=J5857WXQP8q1uFGOTYglm1B/QyI47+OIrcyjyQTvw5M=;
-        b=B39izG1hUvIejwLJ4IzkK5rxDZwP0RmoHMN2RSMaOR5TLHE2+gcXhVWkckQoJGQGwB
-         X0AohuerYWDBWs0yiwvL7n9bwjWb9hs0gFI8O/vmIvAP/hSWxWrCJrd6/g+HGwqeB3JQ
-         V83S4qywZoQ9PVQv44hcQGHOFtGTySLmTvDseP6HDB+GCyk5xP2IYLpjxhL/dwx0iMqX
-         /kA+QzR54KRo/vf2RpLcboB5xCg1olIl31RPLvPiR4SAxOgFZNBqwX0RiFzaFSrtAUqp
-         /N9RLlSqd6NR2X20VjuCqJDL+5XOV0lIb3Eh/86xVvRHhd/rotE+CgbXWwMPQTd9Vlyu
-         xbVw==
-X-Gm-Message-State: APuU4Z8JR63QgrIuskB3pWHzqhPebMdxHVUAjy/XOHEBOhlHO/MDP8uY
-	524cgCuDdin0uNjYm+b/U/qGBvijGr8seRebLE7571cd8qGYCVoM9nBDFDENgg==
-X-Gm-Gg: AZFdTZe7WqACuNxCoNEf/rb4zIVBZ9JkrHmYOp5QPuVnke9eLHN8ARX42MBtzImUWIp
-	qu94AXynxGsd9p8Qs6owK5ka4NsOtJ60uaVzJOoAH/wkoQCBYdtkylICLreHWGXgZ7jAgsWSLnN
-	BUFZBnrwogNNatXpfIolVCuN+8qmoLCPQM3ynjiriv5yXEEVtzojB0FC1rxMq+81t9LzQX4VuOo
-	P7Yi1yenkQ6yUpjiUtE2Tm4zZleGns0KvKgrtgGQ2qhxrnB/kYB07Pos1FK/n9nmJ5efRr3FWVq
-	kW7jHU0fu38wMcaO+rRuXGM8KIercqK1CfuW1pmRe2ifx7avvmyGXeTVYgdGTsgqm3EWuRa2j47
-	nc3XANRGsMM2lEftrxI+7Envmx8/Tzj1UCfN/ig6hNm5NgEAJLllVExNVGjqjPHpz0Q0S6EWqSF
-	4tjFJpmM/qlZ6OXQEbyQTzEQVm/ip2CNKe1zDCYb6/hULwc0mRoDbks6iecMrtiGs8OY/2vzjJV
-	TNPbGZQM9JzufZPCDkhlgL9KbmsGNjvRoSi9OPsA13ciEUYhbksWE/LcU4LaORJ
-X-Received: by 2002:a05:6820:1606:b0:71a:efbe:ef1e with SMTP id 006d021491bc7-71bf1acf201mr5225298eaf.8.1796524882132;
-        Sat, 05 Dec 2026 18:41:22 -0800 (PST)
-Received: from [172.17.0.2] ([20.125.228.212])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71beef0644asm6055687eaf.1.2026.12.05.18.41.21
+        bh=tVLq+ChxOmYVKfN7INm9fPLUBoT1wvQV0UdhgQW7AV0=;
+        b=NqIrXT6mMsAZYMF946vD7GEOWqQaomYsHRJnIAGXNFYqRRk6y6UiRRdygQ5V04g0mu
+         Hs39fXXCpMJaWmICyPAyrgSYDwopI7hvZ6Qnh44zpDpJHzaXKxUZufs6WUEAoecSrC+Y
+         lGJrguMIAwg8C73kYl6EtM5TVDAJ/3Q5ne1Xb1Kx8Q3YYxmWUowTHtxQTgmz7DKpm+jU
+         RPqu03cqfv13bJbC2Z8V8jtE+nDp6QJjR+uFEE6iLyc8uTXdgosSShWJGJBuqVFNMemS
+         iNY4FIc3y4p2XHGFI0cVp6r2r+5yG4/goHDpsLPvSsvvljDhCpHjrsp26HXlL2xHEANq
+         lH4w==
+X-Gm-Message-State: APuU4Z/UDUqrXEkM+0TDpXjOR16I+7wVXXpz5d+swJ0Q2DN390K+wo1o
+	xUV2f5+TJo5hR9ZkTdxRqjRTho9Jjyit+c+U4+30AZob903vKm3WLkzyKCG4+w==
+X-Gm-Gg: AZFdTZdhtqZgjuM/Ea7Fk5O2BebHqAkbe+Lmdy4w6NQ3rlpf3EWLnRgSdWFAymUE/lk
+	x1DNTbYFyf9BYP/M77zBSVbwr8U+xlyIZwVL3lq5QaXZzjLEDrvsOYA/+flAP1zh8pHUAvJjbP8
+	k6byXE566nAPeKAnSaXm3v25CSSO7CZNpU0cv12tJWv20RgtXqaEMS4ogkr02IbSZKWEA0u1OT0
+	6dGVC0Lxt3F7Df26zt0JT2g90uP+9E1QSgIjEoZBz6p2rdbb+halm+mRQEyriqmwfn3DytNSHS5
+	ra8k6oj8DHouU5G7TVmHocExMjRZIQCY9w2WXKD6RFOl/BRACUIKGZlJp2MVqNAo6dmf8HJyeg3
+	QCbFtV/o9Z8Q7+jZDloPNILF6oB3myasZbZj7oDzFcR4SRCrJ38EpjzqUk8e3O5rlr6eAvCCkys
+	g44nanpX8C2t8MDpQuv/YrVUzr3Vj9F1casUz6aicEYiFo04gu0yYfJ369pZZTejNVfed1dlcQB
+	c3yxIZzRBkURjCWIyaxhZW/zZH5Uh8+D2kDEBX5Flv+XQEwBH4H7WpJhGvJbFA=
+X-Received: by 2002:a05:622a:4209:b0:55d:137a:244 with SMTP id d75a77b69052e-55e38957c64mr109250661cf.12.1796554514638;
+        Sun, 06 Dec 2026 02:55:14 -0800 (PST)
+Received: from [172.17.0.2] ([40.76.239.144])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e3669008fsm65277961cf.26.2026.12.06.02.55.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 18:41:21 -0800 (PST)
-Message-ID: <6b14cb51.def8e1cc.27e407.d105@mx.google.com>
-Date: Sat, 05 Dec 2026 18:41:21 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============0866315750717127548=="
+        Sun, 06 Dec 2026 02:55:13 -0800 (PST)
+Message-ID: <6b153f11.1f6d1e42.1fcb4e.0f51@mx.google.com>
+Date: Sun, 06 Dec 2026 02:55:13 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============2811751534063611345=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,13 +89,13 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, noplatinumfound@protonmail.com
-Subject: RE: [BlueZ,v2] main.conf: Add SecureSimplePairing option
-In-Reply-To: <20261120144201.19188-1-noplatinumfound@protonmail.com>
-References: <20261120144201.19188-1-noplatinumfound@protonmail.com>
+To: linux-bluetooth@vger.kernel.org, muxianli5401@gmail.com
+Subject: RE: [BlueZ,v2,1/2] device: Fix SDP records without a record handle
+In-Reply-To: <20261121055157.131496-1-muxianli5401@gmail.com>
+References: <20261121055157.131496-1-muxianli5401@gmail.com>
 Reply-To: linux-bluetooth@vger.kernel.org
 
---===============0866315750717127548==
+--===============2811751534063611345==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -108,9 +108,9 @@ This series was picked up by the CI more than 2 weeks ago and the pull
 request created for it is still open, which means the series was never
 applied to the tree.
 
-   Series:       [BlueZ,v2] main.conf: Add SecureSimplePairing option
-   Pull Request: https://github.com/bluez/bluez/pull/2858
-   Created:      2026-11-20 21:43:12+00:00
+   Series:       [BlueZ,v2,1/2] device: Fix SDP records without a record handle
+   Pull Request: https://github.com/bluez/bluez/pull/2863
+   Created:      2026-11-21 10:20:16+00:00
 
 The pull request has been closed and no further action is taken on this
 series.
@@ -123,4 +123,4 @@ picked up again.
 Regards,
 Linux Bluetooth
 
---===============0866315750717127548==--
+--===============2811751534063611345==--
