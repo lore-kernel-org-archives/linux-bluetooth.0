@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658597;
-	b=D+7lUPKM+2zR0Kx9Su+v47FQfWe59zDU3J9x0qWWpCO1pSlOFqSMS6cUHmj5XwFYpN6p
-	 3Cdlt3YoiwL1Z1/oFfjBXnxX3k1xyNeDKunv4fxNJLDFJtDTiTkJ3D8GtHfyBOGlq2bc9
-	 MwfWDiOrRMTi7QJhBY3hOZflyVCegcsGkLNmx45P+jQNh/ZQYKWeJ9MqRP2nLXZQl7m4/
-	 luxBx0DAgNXoeKn0m9pyYmut8uxFMXV0hq48EIQWUOOq2z3FucIbTLfk3NLav4sdvX5Ou
-	 xezeMvFt6oq2d0G0iSHT2SMBdkCytiBcp8oCEIubO/DRu6LXrU0vwbiaI+wCDNW3BcQ==
+	t=1796658590;
+	b=yjak3x7RoreUkPGbK0MRKVBmv09fjyCE4YCPFb0Bk3met2nH6lhUQDUsVuTZVU68iWt4
+	 UiUz6+/qoe5Zn7Fr5mim+c1HYbR5D6ZZZDJRvhKdR8C32Dj9BH93WeeB7Bts9wyw5JV2K
+	 j9nLIobmmZ/fRTtKefnHL14OLZE7BjNlj5kQJRERb4jsI8rEItBPuBdn7Ui5AK+858/a6
+	 S42ZQ4g5PgsV4XPCdO7lL3eohKnejcDO1j53l/mysr7PMf7XfuPAfnjJAA+5EQ4c5PvC3
+	 g34le3BKwCG2xdkR8rTM8h0s2CdgURAgZmW+P4HMetwBMsldkaah/GJj8Nez3Y10jKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658590;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=FkFKCYXfwW9GWxktzMZzCo+daXI1qZXWrJIROL+5z04=;
-	b=OSi1qDNGvZQPGqCRKL3TZ/hvQ2e+xXX+umCU5t+Ac4BaLSStuW/Bq5yQWGNyIN6GojYf
-	 Rbj1NGZL3DC5Nkb6KScgE7yhCkQnySg4UO9gas5KqEB817cqlOooeXmXfLJRw7wBu6r0x
-	 VwsX7W4+tImkY5TTG3U1iCGKUvt3PYJ8pfqdWRnPYJpoDPt7DcjExsSvhlWtTuX5j8ZOM
-	 4NYZ65PXigVCRFu0O8LLa5dkWtjFKjL+CfE004DIhGEpjthQBrXCzWgWhJeSkTK+/AReq
-	 t1Z78CfN/HalFhP8Khm8mpoIWkWKkTTRwgclVFn152GebZ4Q1juRMou+W6jBX1S1o/Q==
+	bh=MzEv58gtYCCHGPYNnbxWZ9X9vWiPuIRaTx92YlF3VG4=;
+	b=2J5Xs6gFZsFcF9pc/Stx03Qg1g+TdISzQmfFrP0e2CQK+JKma8gfm2pXYJEE7rKNsSXY
+	 ksMHO3PRkv/JlKfw8h0a4B7r4MeU9a6hZ/dO6pwI9m6Y4rNjDPxYP3/pdI65u2sk9TEXm
+	 NdN6pBF5HjM/GPR+nwA9iG6cCyLhpiSsTXWMuLG0jrVBsXevvC88jaaFdBIZzwql4CS+h
+	 dvnbM/21jpxeAcLrF7RCrz98jkVKg+qAXNVuSgyQ7NevaTWj7NdXWZZlfUQTtY0Msq5qN
+	 WEvwKpFhsyHR33NxDwlRVCxL8D62M6OQ4zyYnAl8hDa40Vt05McFaHgrGxXJhSAUjOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L/FxsAPF";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mlO3N/Lp";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35C22606A321;
-	Mon,  7 Dec 2026 15:49:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAB35606A322;
+	Mon,  7 Dec 2026 15:49:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L/FxsAPF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 679401F0093B;
-	Mon,  7 Dec 2026 15:49:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mlO3N/Lp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35A1F1F00A15;
+	Mon,  7 Dec 2026 15:49:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796658596;
-	bh=FkFKCYXfwW9GWxktzMZzCo+daXI1qZXWrJIROL+5z04=;
+	s=k20260515; t=1796658590;
+	bh=MzEv58gtYCCHGPYNnbxWZ9X9vWiPuIRaTx92YlF3VG4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L/FxsAPFIhuY78naQDwTOzXOEIfXr+25+xgg9yuZPxTKcpJ+1yo3wepilZh8qU0US
-	 7K1Vd2O3fVo5sXLb+N30UsFJPz2X5taTNUfcWWnf6VPoVxDl5ethIDA+UVwDcSkfGJ
-	 SRUe7p28swtjalEE3G8caJbnObTKxHAtW7jRf3fq6kPgs/16xj6cmwY0wqAY5yFU1d
-	 w4XPUA1sgmyT3ZIQ5ugliD/vFuSWuyEmWqAGLB8ytfHOL7ZpmkvcOirbGuiH+Ntwyc
-	 Naq4sEbx7bfVPBF1Hy3miA7m6ov29jDfXrXGYTALbwItuZ1xnkaZpaktlCh8FmBB8V
-	 QQCUwzmGvMj6g==
+	b=mlO3N/LpiQb3fji+RTQ1KW3gvNPkAxpEMqkViBIo7BwY1dSxF46ZYzWqiivEvleWk
+	 o/n0dhP8SuWI0ZLERKxJohBppoVoAfsSZd7Iy1lwiaEuE8GBc6UbG04ucMMDOu051i
+	 s4X/8FWrbtXvlE71Ot83Ai+tGdQFcIQDDjVZdocOz01ZS2fdfq7UKgCbLeVw3wqiyP
+	 V1QoODkGgJBHfBDgyfQAXxZrePLAbRb+HDtd6DgEnitPDYDy0CEyY/K5Ev/jDk1NXl
+	 HKpSHrla4SogrWDEBV16ZOLS+vC9PDnm4gn2SGUA6JELlkqVHtRw2ezE0JMH66W64d
+	 juSWDJvbSv/HA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Marcel Holtmann <marcel@holtmann.org>,
 	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Ho-Jeong An <tedd.an@intel.com>,
-	Kiran K <kiran.k@intel.com>,
+	Jukka Rissanen <jukka.rissanen@linux.intel.com>,
 	linux-bluetooth@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 06/10] Bluetooth: btintel_pcie: Validate cr_tia in TX and RX MSI-X handlers
-Date: Mon,  7 Dec 2026 15:48:27 +0000
-Message-ID: <20261207154915.2417-7-lee@kernel.org>
+Subject: [PATCH 05/10] Bluetooth: 6lowpan: Unlink devices without allocation in disconnect_devices()
+Date: Mon,  7 Dec 2026 15:48:26 +0000
+Message-ID: <20261207154915.2417-6-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261207154915.2417-1-lee@kernel.org>
 References: <20261207154915.2417-1-lee@kernel.org>
@@ -65,71 +64,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-btintel_pcie_msix_tx_handle() and btintel_pcie_msix_rx_handle() read
-cr_hia and cr_tia from DMA-coherent device memory and validate only
-cr_hia against the queue count.  A corrupt or malicious device can set
-cr_tia >= count, causing an out-of-bounds access into txq->urbd0s or
-rxq->urbd1s on the first iteration of the ring loop.
+disconnect_devices() builds a temporary snapshot of bt_6lowpan_devices
+using GFP_ATOMIC allocations under rcu_read_lock(), then unregisters
+each copied netdev without removing it from bt_6lowpan_devices first.
+Under memory pressure devices are skipped and left registered past
+module exit, and any device concurrently freed after rcu_read_unlock()
+causes a use-after-free.
 
-Read cr_hia and cr_tia with READ_ONCE() and bounds-check cr_tia as well
-as cr_hia before indexing the ring arrays.
+Pop and unlink entries directly from bt_6lowpan_devices under
+devices_lock, wait for an RCU grace period, and unregister each device
+without allocating memory.
 
-Fixes: c2b636b3f788 ("Bluetooth: btintel_pcie: Add support for PCIe transport")
-Closes: https://sashiko.dev/#/bug/linux-d1b8e3bb-a1f7-4aa8-9b4c-7b65b802ea12
+Fixes: 7f118253820f ("Bluetooth: 6LoWPAN: Remove network devices when unloading")
+Closes: https://sashiko.dev/#/bug/linux-61d42943-839c-4826-8d50-2b5a7de79967
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/bluetooth/btintel_pcie.c | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ net/bluetooth/6lowpan.c | 34 ++++++++++------------------------
+ 1 file changed, 10 insertions(+), 24 deletions(-)
 
-diff --git a/drivers/bluetooth/btintel_pcie.c b/drivers/bluetooth/btintel_pcie.c
-index ab24c3c75f1b..8b1796214146 100644
---- a/drivers/bluetooth/btintel_pcie.c
-+++ b/drivers/bluetooth/btintel_pcie.c
-@@ -2735,16 +2735,17 @@ static void btintel_pcie_msix_tx_handle(struct btintel_pcie_data *data)
- 	struct txq *txq;
- 	struct urbd0 *urbd0;
+diff --git a/net/bluetooth/6lowpan.c b/net/bluetooth/6lowpan.c
+index 613bfe0dcd47..ab8b301e2809 100644
+--- a/net/bluetooth/6lowpan.c
++++ b/net/bluetooth/6lowpan.c
+@@ -1259,38 +1259,24 @@ static const struct file_operations lowpan_control_fops = {
  
--	cr_tia = data->ia.cr_tia[BTINTEL_PCIE_TXQ_NUM];
--	cr_hia = data->ia.cr_hia[BTINTEL_PCIE_TXQ_NUM];
-+	cr_tia = READ_ONCE(data->ia.cr_tia[BTINTEL_PCIE_TXQ_NUM]);
-+	cr_hia = READ_ONCE(data->ia.cr_hia[BTINTEL_PCIE_TXQ_NUM]);
+ static void disconnect_devices(void)
+ {
+-	struct lowpan_btle_dev *entry, *tmp, *new_dev;
+-	struct list_head devices;
++	struct lowpan_btle_dev *entry;
  
- 	if (cr_tia == cr_hia)
- 		return;
+-	INIT_LIST_HEAD(&devices);
++	for (;;) {
++		spin_lock(&devices_lock);
++		entry = list_first_entry_or_null(&bt_6lowpan_devices,
++						 struct lowpan_btle_dev, list);
++		if (entry)
++			list_del_rcu(&entry->list);
++		spin_unlock(&devices_lock);
  
- 	txq = &data->txq;
+-	/* We make a separate list of devices because the unregister_netdev()
+-	 * will call device_event() which will also want to modify the same
+-	 * devices list.
+-	 */
+-
+-	rcu_read_lock();
+-
+-	list_for_each_entry_rcu(entry, &bt_6lowpan_devices, list) {
+-		new_dev = kmalloc_obj(*new_dev, GFP_ATOMIC);
+-		if (!new_dev)
++		if (!entry)
+ 			break;
  
--	if (cr_hia >= txq->count) {
--		bt_dev_err(data->hdev, "TXQ: invalid cr_hia %u", cr_hia);
-+	if (cr_hia >= txq->count || cr_tia >= txq->count) {
-+		bt_dev_err(data->hdev, "TXQ: invalid cr_hia %u cr_tia %u",
-+			   cr_hia, cr_tia);
- 		return;
+-		new_dev->netdev = entry->netdev;
+-		new_dev->hdev = entry->hdev;
+-		INIT_LIST_HEAD(&new_dev->list);
+-
+-		list_add_rcu(&new_dev->list, &devices);
+-	}
+-
+-	rcu_read_unlock();
+-
+-	list_for_each_entry_safe(entry, tmp, &devices, list) {
++		synchronize_rcu();
+ 		ifdown(entry->netdev);
+ 		BT_DBG("Unregistering netdev %s %p",
+ 		       entry->netdev->name, entry->netdev);
+ 		unregister_dev(entry);
+-		kfree(entry);
  	}
- 
-@@ -3460,8 +3461,8 @@ static void btintel_pcie_msix_rx_handle(struct btintel_pcie_data *data)
- 	int ret;
- 	struct hci_dev *hdev = data->hdev;
- 
--	cr_hia = data->ia.cr_hia[BTINTEL_PCIE_RXQ_NUM];
--	cr_tia = data->ia.cr_tia[BTINTEL_PCIE_RXQ_NUM];
-+	cr_hia = READ_ONCE(data->ia.cr_hia[BTINTEL_PCIE_RXQ_NUM]);
-+	cr_tia = READ_ONCE(data->ia.cr_tia[BTINTEL_PCIE_RXQ_NUM]);
- 
- 	bt_dev_dbg(hdev, "RXQ: cr_hia: %u  cr_tia: %u", cr_hia, cr_tia);
- 
-@@ -3471,8 +3472,9 @@ static void btintel_pcie_msix_rx_handle(struct btintel_pcie_data *data)
- 
- 	rxq = &data->rxq;
- 
--	if (cr_hia >= rxq->count) {
--		bt_dev_err(hdev, "RXQ: invalid cr_hia %u", cr_hia);
-+	if (cr_hia >= rxq->count || cr_tia >= rxq->count) {
-+		bt_dev_err(hdev, "RXQ: invalid cr_hia %u cr_tia %u",
-+			   cr_hia, cr_tia);
- 		return;
- 	}
+ }
  
 -- 
 2.56.1.915.g69d5ec7298-goog
