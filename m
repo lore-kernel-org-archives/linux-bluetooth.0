@@ -1,100 +1,101 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796675294;
-	b=xA0ULT+aNyHNPhbgsg8e5cgZWA1WzkCktZbDH3f4GoNfl1xhykMdXevG7elvqo3RjxPf
-	 mCDZmXIkrqlW/N2tUlhExtM+Gh7r75HzCxE32ITnGrVJXuWRAb0I53mxqP2eeZ6Pcd2ZM
-	 /iRigk7z/yGYkGp8lcfmdlhP+mmicsgltJ4lkKUvgdmITpqzxBiWurdM2FLvHzD3LNGXR
-	 lrY+9yjWE4z4vwy7w0N4YM7hNultArHVS+791lIuh/9UPbwUqqEL3rZPxU88docN1kLMI
-	 oMQlsUKFZkiElkscN8IZZLvFVspBLv1/yWYLgPi1z8YKgtIHKaNxGPu9TVbUH32Gb0Q==
+	t=1796678984;
+	b=VJX0BXl42ctFYroSVZR2BgoJX4dWVioaaglEo0luz6tEvkWAng07Zx3hJQYR35NHtP9H
+	 ILSaYj29ifANTsn54Od+IOuu1LpVBSCU9wGimIwTWItiteQLO0aFcq0hGfcED6ywdW0JN
+	 0OCpSFuDykxy0RG8KkarTu9ZNtlTBknXW+hY9LdqwbujHxe6kpUOXXxGA9vHnUSO6nZKz
+	 2jDDokZXLmS7rcmf8B5SssLWKr4q58Amg3DLZmnuZAfnqGz6gdokSZyR6SkdGDAZJFomB
+	 nLqv/ssbHgCGXQ0I8Qc9q7uJzImhR/gZgJ+mD9QQ8pZGslDGRHBhD6NrXpBsSs5/rtA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796675294;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796678984;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=C3FSMEMVUOzCuJaxjB0yCHr0wzCyRFhKwjMekAe8JlA=;
-	b=VfX0r3W6y9B2fluJ1pWWeBgErGDCHkM4OwDYiVW5mG11TGrd1GwB5PcxQ0qjMLgNx59L
-	 RKiHrSQ+1D0EIqWaxQqPufKvlzbIU7tnBmlJwd+1J/LGIKMtkrZfa8mbAHHq2bu/oX6DO
-	 yvGMra/rWDjyA1m7dgelel6MfP5QnQnOyHHUYvlTliffknVfbyjvSv4M6IIUCGNnzruZu
-	 NdEXxHcuncCThzWjbilMMQ+0IHjxgr4BtiKpnrB0FqszoJw2c+77lVkqsLxK7f4Fy1mKC
-	 mjruqhBcqTASdDVfQWUUsH3paA1tVRPhBGX5cKl73Rum8QUtYSk79dIDv16ZcqO4sLw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=jT3DVM4RpDReY2jfQKXjwM1COw7PH/0wSGZ6bJbYdKM=;
+	b=jCYXTrQM559JsRqiw+8juzcPPdXXJ/J08wNNvX9tdhuEYHrr6VfYnEYYX8wTaNS+m7+R
+	 l4ubbFHEILf+VpYH8K5dnyp8+xekIH6PdXduQZ/Arg8SrLbOMQNZ5H/0dyAtb+HZln26k
+	 wiR45+fW/fgX9IG4FvGoDBO1+xJBCPKiHndS0Aweja2GC9GRaU0ZyQBGi1eGJlFROGYci
+	 14udRt1D7OfxB/+NcO9PkEnfJvwIlRYw1rykiVEa0d5FhDJw4ZDngh575q0OMKS5KEH2c
+	 2VNGpvcilwZswmTTEG+lqsBHUsqwf5PpaKYUiK+TDz6LgqSXiC4QK+EX5HX2A1JeNVw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WX8Kb+zj;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SYLK6zAQ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
 Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18DDF606A32F
-	for <linux-bluetooth@vger.kernel.org>; Mon,  7 Dec 2026 20:28:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18DDF606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E328606A31C
+	for <linux-bluetooth@vger.kernel.org>; Mon,  7 Dec 2026 21:29:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E328606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WX8Kb+zj
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b4ea3c5afaso25936137b3.1
-        for <linux-bluetooth@vger.kernel.org>; Mon, 07 Dec 2026 12:28:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796675293; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SYLK6zAQ
+Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b4dd5cb4f6so1002807b3.2
+        for <linux-bluetooth@vger.kernel.org>; Mon, 07 Dec 2026 13:29:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796678983; cv=none;
         d=google.com; s=arc-20260327;
-        b=KidOsfeA/Abq0zc4mqEgDb5lXwP/aEhHvAeLPBvkTPXWPFg9L283Hm3CTiD6NpNqvj
-         Y08j+QEorwEzzzRauH087YN9wIYxuxoGH4/DBrFLZOVgnrTFMb+JgN4S2CgA5HHD20/C
-         7O8beKmr1p7WhITque+vzvTghq3gIBReKENWLSS1EqfwY4r9BgxRpnIJruaOcGzFlsVu
-         Xb+r8emZh3iLqTNTjZq/wnVqOwgFrhyX0lqwg8m7QzPYqPcz7BVh7vX+uOqasYyah/Vp
-         PoERlwPSAEabDcVmPFv2qgBdKRnCOpnh7zRR/7/NntDOVsvD03ZDWC0YmL30uap/5IJC
-         3ZwA==
+        b=JyxAMCjMfIqC+y2yE8+GJuJjEZdV9YDj6tZD1Ib1MNdmf3G6YlhlKIh3KXy83PnH1I
+         X2CVJTUU0xKQWeHm6FiATrAZt78XtubQZDV/OWr+ij4O6Z7nGDOP8+8ESjaghBDP9vuV
+         rZoBGB7zsebrh9Dko94l21aX0ibc/ONEkjhrcqAiAT25xN9wUZo3dtiCTxXENcXjdWFE
+         rMK3jIEc2vklhpfaWNKV0kaFG8dZyyx2Cr3m4f9YYg/ukVHpVcxJWuMgWpSTXbK6Avsz
+         shk0bB1el2sAoBUDalxOsUPsU0bE/vQ6RPoBHYb/pTpOav/SlRP/Aq6Hls8UovRLsHfd
+         X2zQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=C3FSMEMVUOzCuJaxjB0yCHr0wzCyRFhKwjMekAe8JlA=;
-        fh=lzekJrICDAGdY2J/1U7emoK+9ZNTog+KMv/p8qf5lbI=;
-        b=F4yIPDZCgUkU+ehun2dOKQ17LFMt4QRRCQpXWPIIaMmOI9Kva5dDLOGbfeSu9stD4V
-         PRTE0mb4wsrkoOxIxv64B7wpw7TYhemQgvDoK4Q3A19pvECSf3ijsDVQ3w7gecalxwmi
-         vcsyDnWvCbrakstzu67WYdZzO4HzN7tdDmVgjmrenOUVgsEH2Va/YDkTAcaXWQnboxMF
-         hWAd1hCdaG8GtNf3iUJG+LFcL+7W2IKc/ahwvvbVTFExrGaENt5htQmgXy626oTTSMJ2
-         8wdBET3yfITQxI04lhNnC8pTc4gcB+ipiWsqOJu3P25h6RSABiNjlc9QpwRezmjlgQBe
-         M5Nw==;
+        bh=jT3DVM4RpDReY2jfQKXjwM1COw7PH/0wSGZ6bJbYdKM=;
+        fh=Qgb3LbvutqZ0AZ4eA2KwZhcoNbn45y/MYc0mLEUMNds=;
+        b=E+Gzjw7u/AAt7++E18dbxGBF9Wn2jfme7w+wN8HuXQ9+BWBgrAtNsvRr8HHZFTRSzG
+         iPpr6lSIE/iZznF7Onz8TeRdQObM90K9XiirQvc+S5X7v+/ANWNJsgXaKUgCHH6U4MRF
+         MdSAPk3q1ePAH8gz46vWc8v4eZsQVJEnDtjiXn+lm69wygNmPjeiHgHoF5i1RuBY5wRe
+         ShjkWTVJedvTeHn4wNuz4oBZEE+NnItwUPfcVe4uAKma65qav+E4lvm0l7vOshNKFC1e
+         MMavWUppAntPMqFrtOf432RbA34fLF1FEgOIDt9I+wkz+IY0pGYBpKXqhfxvb/yXhKTH
+         jlXQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796675293; x=1797280093; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796678983; x=1797283783; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=C3FSMEMVUOzCuJaxjB0yCHr0wzCyRFhKwjMekAe8JlA=;
-        b=WX8Kb+zjhua63wGCb7pIOrVBTs9SvCR20c6Ect3om/9i72qEyvkKBILLNo74fujthi
-         IvaCq4GWPTfTnlGD/dB0TlT+sWhyK/6O31d7lxu9soLaAiqoQkTGrteZTudP7wJk/+vz
-         2rfxURUoF4GzDUgEx0ew+hF/P1wW1abKwdT7qfLVcY+CHiHfj92hZlFv/kkkOag4PX56
-         ZWBZQEvcybT0ps23L3WU5AQpiNCxwDh87z4EzLMrMT2HTWVuFGQJU/tNy8giFdL/qa/H
-         FEwq3jOdWowcU8vZURJVBowS5mlL9CZ+swOjxwRDUnrybIhtHfJr1g8eeo8d+PNhBNVv
-         c7jA==
+        bh=jT3DVM4RpDReY2jfQKXjwM1COw7PH/0wSGZ6bJbYdKM=;
+        b=SYLK6zAQ0PFQVC1+SbniRPy/GYie/uuUimEK9jwb/PvNytryfldOMVqMnB0PxkGsbB
+         ajwQQf3weFfTi6R4ImpOgcVhoxFkyrDTWYZcPjeXJRa3TgUmbVQpzrxhKp78vhEOITUQ
+         usTR2jVh0QUFEODizyVkL2cj+y4KoUEoFIci2UEd5CG8I9WxzaEdGwoUlOnJDKmUghzQ
+         2Jyl1EPqWTg8s2Rj4pmh0/jrShqXp7DH6UHdcv2zMYnhp1kZciCEwPYiN3LHEeqzmhx+
+         4C6oeqdcefrAzYysAk7Pvv5yD1AqeSxpWJ/BO3sS8H2hy63D9aCvp+X68mwpa8M7Yrov
+         iSAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796675293; x=1797280093;
+        d=1e100.net; s=20260707; t=1796678983; x=1797283783;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=C3FSMEMVUOzCuJaxjB0yCHr0wzCyRFhKwjMekAe8JlA=;
-        b=QsvcJ6Rz6HU1QZJCR3Oe+m2shC7o+BOQNJm/KsRrFE7a1z5NolaCikArWhB/014UT2
-         IVFz7BH0FimYF8hu8hWbkJbocd5fnlLpi9NqrecfkHVCyWhfxUuCpafKw+58ZjDFJ3QU
-         RHwT5UUZd3VGaged6qa197NgGj0mPp1adL5YP1Ue1omDY7KyFhMWEkGIlVtJSRJKoXPG
-         b87aRRvIUpx7oB7NSgg5vuY9ffWEe9sKkXAp4t7IhgDQ/mYNIg4lt2MEcLaUzJNjWgXw
-         yqpj8t7yh2CUuk8o00rPP27wBfSUYKjkGJUkPrfNRrDwfLVAeNoBstwhzzgdiSf2gwX5
-         QYlw==
-X-Gm-Message-State: AB4q+uHcI4f+OCi//5Vnx/+XVAllrvKFvpkjmG1hMM54LYmfAXIRIbB2
-	e9VrxNLZkxmYHn+tHPW6QGogLG3j5eFf+t98zMA+c+/ZBvoQvPWVCWz+d1FdLRq9PK36ScVLzlC
-	1QPCQpYLFswwvd49CB3prE3dqRu9DaR+egngoIdWXeg==
-X-Gm-Gg: AZFdTZdVhE6opWU6v7lIlqGU24Bxu0wIaeptPYC3TUm6ZIoM0qeVc02EHH70avgQSqq
-	lisCRkCj2LUEWiQQMDpYnPcqurErcJGyvKGCrLXWEE18k+g+KBOloWTeFCVyt5Yunq8WcQ7nwqj
-	sR4H1Vjec8tatCgyc0mveW06cWI0ijh8zKX9EkH6uFp6B0tw9j4gBKvqHjl0Wt1soKDyjTFtKK5
-	Y1RgTCX74iqaNs57nScINxWxjxDg13GuRFDznnzorg6+o8gY1MLNUw+BReR16Hx8RcfyEFObn14
-	DJrD5lVi0GqKaNetYZGfx/lrJCvnUDYTLjPwDwPxtN0WIh6Am9MkioCiLwZUIDu2ugtYZiEeNE3
-	IALV6GaSsQZKSFHxG0c2K3QrepwYOhguGIXjRW9zJ/JhZvC1mdt9M4SrCdF70kVVN4P0C64H/cU
-	vgPANE0GtVUxb649LSfozVtcsy58AMNv8cA7aSf+1GpNfSZdd7LF36Mleq
-X-Received: by 2002:a05:690c:338d:b0:8af:4ffb:712f with SMTP id
- 00721157ae682-8b660651c90mr46534787b3.37.1796675292877; Mon, 07 Dec 2026
- 12:28:12 -0800 (PST)
+        bh=jT3DVM4RpDReY2jfQKXjwM1COw7PH/0wSGZ6bJbYdKM=;
+        b=PCfTvSkCIG64fukW6atjapi6VPiXbJE180yim2Xo7+FlhqNYiXb4ENn1wGdSbXkmYY
+         nc8DfTYOny4UroE2Pvob/Cyl8wFF5waPY75Q8k8Q3dFiDkQvUGyGSIfdukxSK03e/dQC
+         bFWx93bKx0jQQJCx5xtVYFVQphVO2F+DpUEb0mv3ytqNQrOj0vIEEQoDp01Q4sQMWWjS
+         KGXR+he05H+ZAyoGuJIuLZAYzaTGK2jlgsx7gVxYU1It1+yOONFXGz+tPplSv6E8FAJ7
+         Xez8+SfGs9IDizGvcRR0GH6L+qfYM6vA0Jar/5aKTgCfIzBwlj7hYaTy7Kvrwc4uhnJ7
+         WIFg==
+X-Forwarded-Encrypted: i=1; AL+hErGU0mSLcLM3r3X4DYSX6hJNFNNgGRBncBd0xnlq/FKiTUU8YGOG2SSdEOPipfxqsBmJGs2Za2WODVOX02IXr1c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGn6P9Wy9kdG1XxLi9Tf31b3hezLT6D3XlNJ9U8eOts9S0fimqf
+	gprfupuIJNgweEfuGgoMoVU/7uZKAUAU6bkrgJNm/cb9D3/ApfyMFq6I5rM5E2tpIiqHzzR0xnF
+	YOgCrG82X01tFv+c60nrv3KLOraroWjA=
+X-Gm-Gg: AZFdTZd4ma6S7bRf14kPZDVSnRQu/GIzkw/xoS6nWnbC9WTpqQ5eq4Ysj/43XPqbyLJ
+	qjiJeG//Wc5OPFC+YLAxx7agIUBwkrqTHWAxirIzZMN6mEEH1/vFNQmKG5qXTc6UEsQ8fV0SnWe
+	+ZGwc2btVA0hsMpeuRhwNdW8OQwsQ9wVPE57E3HF0HKoY6y3uqfl1u2U5KXBn1GDZ7JvVO0dL9H
+	mWHU4RpocehYO3EEEZhuvBeGWFKVW/gnXPGr3Y8TVgxYOgqtMjwa13JHqgC60qZN67J/oe8V3Ji
+	bXYP6os0S0sPEKuTK+SDTk6t7dNky1qxjWDVDl6e2+66fz8er8vL6spjdxxPZCWjxVylj8hS0v1
+	q9OTxXYxZ8PjwAQ+tPybmucLknk7HuyJtE5EgUhZd4/ZsgLOuboAwaMiArh3FweY+a7vAZu7I6x
+	3i47XRpt6JsdIv1B8dGXoeFVl5eSX79ea6ELlVQGciWE3YC9ZROkFK6OR3TK4=
+X-Received: by 2002:a05:690c:740a:b0:8b5:e22e:49ef with SMTP id
+ 00721157ae682-8b659dc8f69mr56755967b3.5.1796678983382; Mon, 07 Dec 2026
+ 13:29:43 -0800 (PST)
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -104,69 +105,69 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207052222.211349-1-xiaqinghuan@mail.ustc.edu.cn> <6b16e4ae.42d84360.11cd93.626b@mx.google.com>
-In-Reply-To: <6b16e4ae.42d84360.11cd93.626b@mx.google.com>
+References: <20261207020345.22917-1-chris.lu@mediatek.com>
+In-Reply-To: <20261207020345.22917-1-chris.lu@mediatek.com>
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Date: Mon, 7 Dec 2026 15:27:54 -0500
-X-Gm-Features: Aa3M54rar4jiG4PIxY825wiy9wvQoiOZyefEgkiO3V7CQXZyw-lr1KdnRyLXxpc
-Message-ID: <CABBYNZKHtV2cmnQLw=JUZQf9FVt2d3sBQp79J3kcxBja3RP2Ow@mail.gmail.com>
-Subject: Re: [v4] Bluetooth: dt-bindings: qcom,wcn7850-bt: add WCN7861 fallback
-To: linux-bluetooth@vger.kernel.org
-Cc: xiaqinghuan@mail.ustc.edu.cn
+Date: Mon, 7 Dec 2026 16:29:31 -0500
+X-Gm-Features: Aa3M54ryU0-vIO6D0QFSTEt8NXDrusfClR2hoI3eJlcQGJBcf68KL5xQQUM_Mpg
+Message-ID: <CABBYNZJTZeFoud7mRU3As51XiGwSwdCafkVzENbxpZRR5hweTg@mail.gmail.com>
+Subject: Re: [PATCH RESEND] Bluetooth: btusb: Add USB ID 0e8d:e028 for
+ MediaTek MT7928
+To: Chris Lu <chris.lu@mediatek.com>
+Cc: Marcel Holtmann <marcel@holtmann.org>, Johan Hedberg <johan.hedberg@gmail.com>, 
+	Hao Qin <hao.qin@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
+	Will Lee <will-cy.Lee@mediatek.com>, SS Wu <ss.wu@mediatek.com>, 
+	linux-bluetooth <linux-bluetooth@vger.kernel.org>, 
+	linux-kernel <linux-kernel@vger.kernel.org>, 
+	linux-mediatek <linux-mediatek@lists.infradead.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Hi Chris,
 
-On Mon, Dec 7, 2026 at 11:58=E2=80=AFAM <bluez.test.bot@gmail.com> wrote:
+On Sun, Dec 6, 2026 at 9:03=E2=80=AFPM Chris Lu <chris.lu@mediatek.com> wro=
+te:
 >
-> This is automated email and please do not reply to this email!
+> Add the USB device ID of the MediaTek MT7928 Bluetooth controller.
+> MT7928 is the marketing name of the chip, which identifies itself as
+> MT7935 (chip ID 0x7935) in hardware.
 >
-> Dear submitter,
+> The hardware ID of the Bluetooth interface is:
 >
-> Thank you for submitting the patches to the linux bluetooth mailing list.
-> This is a CI test results with your patch series:
-> PW Link:https://patchwork.kernel.org/series/1233895/
+> USB\VID_0E8D&PID_E028&MI_00
+
+We normally require the contents of /sys/kernel/debug/usb/devices to
+attest that the hardware exists.
+
 >
-> ---Test result---
->
-> Test Summary:
-> CheckPatch                    PASS      0.64 seconds
-> VerifyFixes                   PASS      0.12 seconds
-> VerifySignedoff               PASS      0.12 seconds
-> GitLint                       PASS      0.31 seconds
-> SubjectPrefix                 PASS      0.12 seconds
-> BuildKernel                   PASS      24.06 seconds
-> CheckAllWarning               PASS      27.49 seconds
-> CheckSparse                   PASS      29.28 seconds
-> BuildKernel32                 PASS      24.98 seconds
-> CheckKernelLLVM               PASS      24.77 seconds
-> TestRunnerSetup               PASS      567.65 seconds
-> TestRunner_l2cap-tester       PASS      15.51 seconds
-> TestRunner_iso-tester         PASS      11.60 seconds
-> TestRunner_bnep-tester        PASS      2.95 seconds
-> TestRunner_mgmt-tester        PASS      85.68 seconds
-> TestRunner_rfcomm-tester      PASS      4.20 seconds
-> TestRunner_sco-tester         PASS      5.21 seconds
-> TestRunner_ioctl-tester       PASS      4.33 seconds
-> TestRunner_mesh-tester        PASS      4.20 seconds
-> TestRunner_smp-tester         PASS      4.06 seconds
-> TestRunner_userchan-tester    PASS      2.97 seconds
-> TestRunner_6lowpan-tester     PASS      4.11 seconds
-> IncrementalBuild              PASS      23.91 seconds
->
->
->
-> https://github.com/bluez/bluetooth-next/pull/1300
->
+> Signed-off-by: Chris Lu <chris.lu@mediatek.com>
 > ---
-> Regards,
-> Linux Bluetooth
+>  drivers/bluetooth/btusb_main.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+>
+> diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_mai=
+n.c
+> index 7d510c399ec3..349a41b8a48f 100644
+> --- a/drivers/bluetooth/btusb_main.c
+> +++ b/drivers/bluetooth/btusb_main.c
+> @@ -850,6 +850,10 @@ static const struct usb_device_id quirks_table[] =3D=
+ {
+>         { USB_DEVICE(0x2c7c, 0x7009), .driver_info =3D BTUSB_MEDIATEK |
+>                                                      BTUSB_WIDEBAND_SPEEC=
+H },
+>
+> +       /* MediaTek MT7928 (MT7935) Bluetooth devices */
+> +       { USB_DEVICE(0x0e8d, 0xe028), .driver_info =3D BTUSB_MEDIATEK |
+> +                                                    BTUSB_WIDEBAND_SPEEC=
+H },
+> +
+>         /* Additional Realtek 8723AE Bluetooth devices */
+>         { USB_DEVICE(0x0930, 0x021d), .driver_info =3D BTUSB_REALTEK },
+>         { USB_DEVICE(0x13d3, 0x3394), .driver_info =3D BTUSB_REALTEK },
+> --
+> 2.45.2
+>
 
-Sashiko flagged a couple of problems with this one:
-
-https://sashiko.dev/#/patchset/20261207052222.211349-1-xiaqinghuan%40mail.u=
-stc.edu.cn
 
 --=20
 Luiz Augusto von Dentz
