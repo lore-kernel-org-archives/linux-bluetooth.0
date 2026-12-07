@@ -1,84 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796603103;
-	b=rDN7Fr3mbtk9LKglsxe8YaR8KZAR1Dzwc90QSF4mEJ7aBldXoCFCJttqIlWBS/QjuO8q
-	 m0ZECtOy1ek8/Cq+9gtyT7e+ckJu6PLf8KPYGiBQhznIak4R8oyHFrj5aOVjmUUAwOKZW
-	 idTAv/dTiwT4pwgmK0nMLdKIjH+rxNnRNJeFdYuV8H9XOl/uxZ4dK5wPAo+Ake/0qRLU3
-	 MQ/1QRPrkjTHXhFRqFHgGZ+tHE9boFXExNJFaWex0Gm1UOWR7EBFS7ymOa4e+ln+udITc
-	 tlHnIRAXCdMXEdYD6Wc5ZTEuTQROixnLsHJd4pI3N1beE+u4FRhkCsqPF/hJfURvqkA==
+	t=1796609041;
+	b=0z1Ozd0/iNFP9g0mlhCPAJKJMXBoKy/p6BBbW4G29a2MMgJueM8yvcajxhY+1zLmGkjc
+	 1d7vLgUQDF6mo1CZm5JIJS1OMQ0AQ7wUEsk3bLG1avYpKSsF7m0S4bsk91PRKDKqEa48Q
+	 69+R3d7ch5O+2xCoLAgSMsemJc4DJcOxVLtMwHgxsx1Oc5nsnwVaEx+eY+tSUqxpvsWRa
+	 FFDqLeTjMnawV3kJrP/Br62EUXwndiGu7iIX9PRUe++uTOba/WnBnaupz8hniiTwZcU6n
+	 YgGWI6GBWRr4XqrSoNyrG42C5xMbdoXryrgzfFWl8lwFEoXm3ruAZXlxcTrBUq5jBzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796603103;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=85rVDlPGgpgnE2/jrDRg20mzOiUULODO6IvQ7dUJrgw=;
-	b=vnR2GNvqrI0ueL+SWnYg2MFfdTXANn1OCOqUOtjBgZGWbPP56Y/zqLwzFUv9b28BPoSq
-	 cSgNxL9WXikaoXzJlrWY4IoSiywr0ZVOb/DwythLOThidGSEfzk4NWKnQdeUgIMfqPTXW
-	 ROZEc9R0nLYrlgZTVW073lyz7DfpGUS8vZ2JFLY4AsJtS0IvqZZEW8YHhnpxn0x7eUr1s
-	 mYosoYXFS6roPFzY7qbhiDbOYALulPwTUBRwiN7agULj2ydTs0OeX1BCJvYvJkOr8wwc+
-	 OacNN+Nzrv2OP3Fox4/1crAE4cLg+ko35AlfXQMKa9BjOR0ZDRyEa3wOA5EMh0Z1UYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796609041;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=txAiPD62OEQRVB4eQMoswuTbAySf6JBtvViLVpiJ7II=;
+	b=V/57TrqkKP+R3S53/DmEixexRk58TvYkNjmF4cICCfH9tZ3OtZNXpwcZgNynEuaJeqxN
+	 tUNjY2A8UXSHtdJzHyW/xNXCr1mpCkaDlF3B0QP6sZc6XSOW2jZUEr+HJluBSuQhA/HKl
+	 rrazFqo4HfTvV5v+MQixbG0GPeTg+9uMM90yd0Uw1gUD9Ux9+g130vDDogfRQDmTTAdTI
+	 uDGlhiAdn+0Y7NDkpt9aqNz7+Equ1MUPODwDAcvGn0cclXZMD+x6C4/kD54dXcWoNhxI+
+	 SzfQHM07d5bQy4hcHmwWMpnR4/J40hq5CIQEK2nanEpURsc/CxOrhuciU4KsWfgRmyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="F4g2/C/7";
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=NgiJ4iAb;
+	arc=none smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E138606A321
-	for <linux-bluetooth@vger.kernel.org>; Mon,  7 Dec 2026 00:25:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E138606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98C20606A330;
+	Mon,  7 Dec 2026 02:04:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98C20606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F4g2/C/7
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8b2382bf051so1315200b3a.3
-        for <linux-bluetooth@vger.kernel.org>; Sun, 06 Dec 2026 16:25:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796603102; x=1797207902; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=85rVDlPGgpgnE2/jrDRg20mzOiUULODO6IvQ7dUJrgw=;
-        b=F4g2/C/7kp7HBpxR2VfL21wgFh+/V5LxTJJPdAzDKvQQw3ZRu3kdY6YR5yA+6rg0jh
-         1kTcJs+oXkERNFhNUZqVt218nfuro+RHYtoA2PqmTlFgEhhrq50Efzwv/iSaRLmhQGKd
-         ppB7QoZAwRxT0xTCrAedJo/qg6RHmHZPKhr4asHvF18v1qhEFOjpZ02pC7ELVXlE7IEm
-         rIlJEgpoSsPdpCQf1Q+QG/VtojsHkuUYBEePVlE6T2u9qTk50e/RXKuZ2ij+3buIlQaP
-         iI4gdd8cUFcVnRzG7PcmTM/MsODJCWfI0R1PrRBpHbO5rWMuJgO+fbS8rYRIATQf4rjP
-         VKaQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796603102; x=1797207902;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=85rVDlPGgpgnE2/jrDRg20mzOiUULODO6IvQ7dUJrgw=;
-        b=nbD57ga9Kx7HwdfKB/zKKDnkfKvw99yymzxrPE6y5rpMR9T4GGIr+PpQj2YplUPEEc
-         trympAN1oxHS5ZPHBZJiX79qVeXaJgmlg1qAgze0XJOHafSB9Pihvti8XJdDR2Uf8RwN
-         Wq3BWWyVHnLtl+n8yMfYweON8A2ANcwh4dC/lXfHwnmsyHLkILcdPNvx2Pc2i+F+H131
-         VZCU0zGn1Y36TOmKsoOLOEndL43A1Z+qG13vVbRLkJqwoK8j7AzYEznSok3TR7IUGh9Q
-         /2YmC2ru2wXZg1MGIZSYGFVvBDpV5eOuPu4tsMAZjlXQno1QLR+qJng4CFYrhw2A7scT
-         iqng==
-X-Gm-Message-State: AB4q+uEZ8anX0NYgJzxB+Fh26xQVsIUg37DQCeZXJEEVQQwSEzk5LCH/
-	8iAIDuJzNyjnHO9tXyhwcrXuUH3DIj9/j45zaZoQCrov/pnwYDLf+Ba/7ddtrg==
-X-Gm-Gg: AZFdTZfTolfZwQuPgKj3FHRka9sQFYLyU8+1WGVmZ8NAqv3n83nF8NfXHLDwENJJtNT
-	7Rq/f+kvfhF4R5e6s+oleKCFQk3mR3gsOrQOiRdKDA2ltsxpag5isT4Z00j+2nCZmO0qxNB7v9D
-	mZIjcUrnoasPqSlCaxtlVcN3PzYx5e9WzXqAmUcHf6UNrK/0EyZpnbIgh5kYdC/xjuONXCHRr/I
-	yOJY7CDCh/Xt5kT/8w7M9v6CIXFWc4OOJpleR95dRvxGqdljJFfFRHiTO52KIE8oepTiRPtzBki
-	rMxnBzdDJLxRH3yfV1OpvxVND0/rv+7WsTJxsA+B0QLpS1wPPbGbEf7w+5VbqhAYybwgrVElG93
-	N4MdCS9bPYdg0jBWW62bqeYdL+jbKQ89OYHPRk1hiZXs6TnItTcb6cbuGluJmPIFoYGAGhjw0kF
-	VMRoEzKpWxOQ1eND/+vt/5106/IkCYoThwSlvEBWMjxQHwIclGvpw67LApPuEruN4HfNq3KIISP
-	jYtHoOXKHOzX2+IJhvs70USV7ZxBPINtnwHbDGYR2m/qzhd9ZOpjq5HnF+c
-X-Received: by 2002:a17:90b:1e53:b0:3b5:32db:117 with SMTP id 98e67ed59e1d1-3b5e063e1f3mr8131506a91.53.1796603102296;
-        Sun, 06 Dec 2026 16:25:02 -0800 (PST)
-Received: from [172.17.0.2] ([4.154.55.33])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d5e934sm19539085a91.10.2026.12.06.16.25.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 16:25:01 -0800 (PST)
-Message-ID: <6b15fcdd.46eb37c6.163aa5.081b@mx.google.com>
-Date: Sun, 06 Dec 2026 16:25:01 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============5694476626034427999=="
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=NgiJ4iAb
+X-UUID: 714fc688f1e211f1a7aecdb2598be72c-20261207
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=txAiPD62OEQRVB4eQMoswuTbAySf6JBtvViLVpiJ7II=;
+	b=NgiJ4iAbqEFkjMdbNNgSm7srCDZB2AelQEvNpMInAq4LriucvTCFv4qySWxE4l/kaTff6dhCt9+G8wLQ8s3Kq/Gl/ELmM+yGj91WC5MZ4kgrVmKg5KJxPI946FknSLFVWGkvRyYDmOgqVL+U7q279uXoMM62JGoy3pevX0039Zk=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:999eea8d-5eef-4556-9b57-ef7dc24dc424,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:41513cd8-37a8-4f64-b7e9-1fab23324f03,B
+	ulkID:nil,BulkQuantity:0,SF:102|836|865|888|898,TC:-5,Content:0|15|50|99,E
+	DM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0
+	,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 714fc688f1e211f1a7aecdb2598be72c-20261207
+Received: from mtkmbs10n1.mediatek.inc [(172.21.101.34)] by mailgw02.mediatek.com
+	(envelope-from <chris.lu@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1044337742; Mon, 07 Dec 2026 10:03:49 +0800
+Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
+ mtkmbs11n2.mediatek.inc (172.21.101.187) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 7 Dec 2026 10:03:48 +0800
+Received: from mtksitap99.mediatek.inc (10.233.130.16) by
+ mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Mon, 7 Dec 2026 10:03:48 +0800
+From: Chris Lu <chris.lu@mediatek.com>
+To: Marcel Holtmann <marcel@holtmann.org>, Johan Hedberg
+	<johan.hedberg@gmail.com>, Luiz Von Dentz <luiz.dentz@gmail.com>
+CC: Hao Qin <hao.qin@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, Will
+ Lee <will-cy.Lee@mediatek.com>, SS Wu <ss.wu@mediatek.com>, linux-bluetooth
+	<linux-bluetooth@vger.kernel.org>, linux-kernel
+	<linux-kernel@vger.kernel.org>, linux-mediatek
+	<linux-mediatek@lists.infradead.org>, Chris Lu <chris.lu@mediatek.com>
+Subject: [PATCH RESEND] Bluetooth: btusb: Add USB ID 0e8d:e028 for MediaTek MT7928
+Date: Mon, 7 Dec 2026 10:03:43 +0800
+Message-ID: <20261207020345.22917-1-chris.lu@mediatek.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -88,50 +83,37 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, artu72@gmail.com
-Subject: RE: Bluetooth: L2CAP: Accept LE Flow Control Credit with identifier 0
-In-Reply-To: <20261206-l2cap-le-credits-ident0-v1-1-d63fb9b98ee0@gmail.com>
-References: <20261206-l2cap-le-credits-ident0-v1-1-d63fb9b98ee0@gmail.com>
-Reply-To: linux-bluetooth@vger.kernel.org
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
---===============5694476626034427999==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Add the USB device ID of the MediaTek MT7928 Bluetooth controller.
+MT7928 is the marketing name of the chip, which identifies itself as
+MT7935 (chip ID 0x7935) in hardware.
 
-This is automated email and please do not reply to this email!
+The hardware ID of the Bluetooth interface is:
 
-Dear submitter,
+USB\VID_0E8D&PID_E028&MI_00
 
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1233608/
-
----Test result---
-
-Test Summary:
-CheckPatch                    PASS      0.57 seconds
-VerifyFixes                   PASS      0.06 seconds
-VerifySignedoff               PASS      0.06 seconds
-GitLint                       PASS      0.21 seconds
-SubjectPrefix                 PASS      0.05 seconds
-BuildKernel                   PASS      31.06 seconds
-CheckAllWarning               PASS      35.67 seconds
-CheckSparse                   PASS      37.90 seconds
-BuildKernel32                 PASS      31.03 seconds
-CheckKernelLLVM               PASS      34.90 seconds
-TestRunnerSetup               PASS      754.36 seconds
-TestRunner_l2cap-tester       PASS      14.99 seconds
-IncrementalBuild              PASS      29.44 seconds
-
-
-
-https://github.com/bluez/bluetooth-next/pull/1296
-
+Signed-off-by: Chris Lu <chris.lu@mediatek.com>
 ---
-Regards,
-Linux Bluetooth
+ drivers/bluetooth/btusb_main.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
+diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
+index 7d510c399ec3..349a41b8a48f 100644
+--- a/drivers/bluetooth/btusb_main.c
++++ b/drivers/bluetooth/btusb_main.c
+@@ -850,6 +850,10 @@ static const struct usb_device_id quirks_table[] = {
+ 	{ USB_DEVICE(0x2c7c, 0x7009), .driver_info = BTUSB_MEDIATEK |
+ 						     BTUSB_WIDEBAND_SPEECH },
+ 
++	/* MediaTek MT7928 (MT7935) Bluetooth devices */
++	{ USB_DEVICE(0x0e8d, 0xe028), .driver_info = BTUSB_MEDIATEK |
++						     BTUSB_WIDEBAND_SPEECH },
++
+ 	/* Additional Realtek 8723AE Bluetooth devices */
+ 	{ USB_DEVICE(0x0930, 0x021d), .driver_info = BTUSB_REALTEK },
+ 	{ USB_DEVICE(0x13d3, 0x3394), .driver_info = BTUSB_REALTEK },
+-- 
+2.45.2
 
---===============5694476626034427999==--
