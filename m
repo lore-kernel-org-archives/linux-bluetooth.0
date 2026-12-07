@@ -1,84 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796639144;
-	b=f8YJn9cBraCzMjeF4ijsiPjC6PNeN/ZE6avsfDwelLdz6cKJ+2aFMU6JomGelsyGZsQ+
-	 QgXSH/adRG4UpWe6w+YINQdFAGgEp6tTjm3f+nBeDUZ4ZStsWxmqtfSvjOKvSs2mzQfx8
-	 qDBm67G6n7OLJEsAWHrFamb1noFy2Ptg42bUk8kIaFk4tId3VDiuY95K0ZTOThlm1hwBt
-	 u5bX0qODaiNHVbh7RWHy6KeCQxKCETVTzlA+/hf9lMvc47FfKX0nD5cQ9q0JU6vp4oWmZ
-	 mF+5h2wmKqy5ztqOCnHgAnGKSt+OIo1mDUAFISQUQ81h2G0+crwzhKNR6Vso8iL3/GQ==
+	t=1796642282;
+	b=wKct5v8DDo0TmiKj2ntPeMwJaam7lNCW2OiHDXOB2Ho/s2Rn4iqhhTMEP0k7UWwQsH/o
+	 032N2GtEItwq+CfyV2T20rYgqqe6pQKG/6VJ0RC7tDkdzkq7dTRzhu+DpBWOn+fJivK8d
+	 p/B7mTUOCaeOACnk/aKCqUVeOkXARR48gPZiDVVF4WmSsPi8hxlxxpycQr3pXLdmPMG4U
+	 XSROgO+d9SkijP1DjmNFb9y8XgKqoKTIoiURTCwAwef8/SfbApNxCmXg0jaUyLZgl8HX+
+	 BcCtDrrscBE3zvU20dJQdaOzg/oRbm3/kTzX7VOIWHskoU0s4eBzNAQvdgyEO+H2b+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796639144;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=gsgUJe+rQiVyNNyoHld0P7mJvX9BohJ38ZGZsP7Mb5g=;
-	b=AikXPxnPiOPFhvW1vQpU7gjEeRHQWfu4tNIrfMnbOKFo4dwenokHpq+8pzaZC+8sS1dI
-	 bGSIFn33e+w92etf6bRwmyfvrekxhDuhif9YaBBupCBo52F5STzIjdWIy+1cZBAdhGLJ0
-	 zygqrn7K9ZWYBaP0rSj4HZg5obpnfAMNyIwzA9Es01oA7pYWupjuOfQtG2oD850XNoRql
-	 6PfDkEsssOYNG07m2/gdPxh5VPNzEcv+rJ2KVKL+eDYwGc/dnY2C2BoRwKR4p5WR0+qtO
-	 /4SOWVLOVDMhgbmzZO+8MJxZxArZaXWEWlLJO0EWvtMm1FLzrZAaf21b9qZ7oXZicmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642282;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=wOnzINCTZATItCoazs6dDus9vo6HQuPlUxKU/bLAcM8=;
+	b=V3ylN2vMXE3o5arUibrif3q/VBWmoUzrW7v7oSmdW+IqyCJvECPDMCppulDtrI1X/KCU
+	 nF3FsGg+C8I3VyYNlrQXXAzhX9mgccpGDXnTJSBBlrZH/xYJ2NxrSg0Txr7Z5zun05sH9
+	 KRWVZXu1YetEK67Zn0maSNwpR0MS6BPQRpYnAJCVhqyyltOasIVeOcNAqPj1KdR3CMPdA
+	 rxL62ri2TBQi46t1oK7NZjMJBAZ/KxGrNXBrM7oxXhrOs+0TFVkUSQ4b+zkWpRmuWG1kq
+	 SbyYzMI7nV9++EXzSrUmbwoPUb5EYCS+hJn+vrzjOmUixQU/lJwFXUa4qjjkVv3d5vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XFNV8ptw;
-	arc=none smtp.remote-ip=209.85.210.43
-Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ERyoRpXC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 195CB606A31D
-	for <linux-bluetooth@vger.kernel.org>; Mon,  7 Dec 2026 10:25:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 195CB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F30B0606A31F;
+	Mon,  7 Dec 2026 11:18:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XFNV8ptw
-Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-847ac7ccd85so1635754a34.3
-        for <linux-bluetooth@vger.kernel.org>; Mon, 07 Dec 2026 02:25:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796639143; x=1797243943; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=gsgUJe+rQiVyNNyoHld0P7mJvX9BohJ38ZGZsP7Mb5g=;
-        b=XFNV8ptwkpakFh8aH7zcaZn+vTUMlAByo3C1JRyLazeRZVnG1AYfHpqBmy5vuB118F
-         n/vfmj1L8DA9HMOPB5Syt79Jo1o3oq9bz/blL8pLA+Y7ynC1yJ+x9m8UNa+u5tfD5Ya+
-         yNbpwZSUOBQKSM9lV8uJXBWbET8jbCNaMsR3BVS0L92K4MZTDk5TuME7U1ibLm4QViv/
-         tx3alo65AkTzqDY0wVSu68ifXem/zcuOaAd18tcLwdAd5z/Yy8hFxvceHQbDlVZQ19qh
-         k2NVDQjHBzIQ4TiVrfemsVCd4MilJZR8X17sjiC5mRfss4sfPJdXamBlEUIoLa8bnHVO
-         pLug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796639143; x=1797243943;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=gsgUJe+rQiVyNNyoHld0P7mJvX9BohJ38ZGZsP7Mb5g=;
-        b=zg26I7f9a6vnnOiGIIXnHtf7MunlEcrGZIm4RpMDy6Sd8A44xlarLI7AlHAopOohID
-         18QI9E+Pii4Yzk/oF7jS/maLsdp2Q2P9A2m1DfnUD2MgUsIlt5p+Wu20v9ownrkPY69w
-         k2hH5O6dJRvSAVNeDw/K+GoO/eYbG5XfHPcKomdPAenwzuT6d341w24lJLLu3QCgpmIm
-         mhx7n44MxYyU6Pah3aXSmRJv4ddite4bDNzxI9fxhAZ06jZ2//yVU1ubUCnIqtIq66+M
-         YCTl7i/RPsi+eg9vtYebt/U6ENsLnpsVDN/N0/rG7IfqHp8b7NJXsbY6wGluoS8QHYjp
-         0dPg==
-X-Gm-Message-State: APuU4Z8zQdydEyLlq9uW+vMeAYWr4zPLbZ0Cb69l2w+4fO1vbm8aOnh6
-	wSjBBj71WqzkSPFXJHKdyWQmUt2kRgw7aRCZaydf0onMgQNRLClDEyw1SRbreA==
-X-Gm-Gg: AZFdTZd2mZPNcDFNygiNR+a3/eK4Klp38zEDTa7kbZ5udkfbq4c9n2AnLEbq/0qcmPK
-	jmTYk54rtywlrXyxPRgBEW36Yx55HepuX2rQmwMeY8CgEdZcfpBHv41rpXIcuJuJakgUupc7bNJ
-	6l6tk1Q1ZEWtm1xt5QvyWbUTCn7Yl0xW7pbS8XSRPqo98Ek6AQJ3YuEq5m6XcruBRTKAmqDrliG
-	f/MZr/0ZYe4NzpmcJA3CoMY+whnZGHCCw5W/59rMeIE50E7ccJ3RfQ+KyaAFfkcVvY7zw8xvVy6
-	yFwBK5eYy1bHqrkTKfOEf3NmjG0mmDaL7Cw+iFOuLLWh73KgDNtlJwQgQWEa60a7/jk0b5PP6sZ
-	iuugyIfOGeSfpllzd0in55QCx+pr+sJQpG9sNSNBgdPpzgle/4Z4iwR11IOHjfAIywXuMfzcJL9
-	mOXg56RuGG/mxKK2OUZ5R/JxVlUpgHGl3AQq9JPKZhJqDYYZlCptkeR+B2SvWzEvtzv+ThL6ChR
-	9J6dEDTLMPhblRdwt/Fv70lpOOBWN08jsCXRl7bF+CjEy05KrwAXZrFQEwyfA==
-X-Received: by 2002:a05:6830:4c18:b0:862:c4ae:7fca with SMTP id 46e09a7af769-863f8a0db53mr10564199a34.26.1796639143016;
-        Mon, 07 Dec 2026 02:25:43 -0800 (PST)
-Received: from [172.17.0.2] ([20.64.107.28])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f835374esm10167053a34.25.2026.12.07.02.25.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 02:25:42 -0800 (PST)
-Message-ID: <6b1689a6.d643d4e7.2f28e.9170@mx.google.com>
-Date: Mon, 07 Dec 2026 02:25:42 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============6763460493618567579=="
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ERyoRpXC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 943161F00A07;
+	Mon,  7 Dec 2026 11:18:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796642281;
+	bh=wOnzINCTZATItCoazs6dDus9vo6HQuPlUxKU/bLAcM8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ERyoRpXCCcuTeEYWocQQ2ZbVGQegybGOMX5dJEjAZ1XNovrx1fca3VJxfGmUjk1e2
+	 8zbTLYNf+Q+DdNuDtKJcB0FrpjXxEsIq7CSq/95AcQZmvYuIQCFb2Pl7XARr2iORyb
+	 GyDz7usIWqgYJC4gmuOuTeX3374oUw08jI39YxwSJGbz+Ii8XJDknjpht848azvGNg
+	 98PvdW0a8O8QHsvqsntBtOwRzuax4TEIHG48ETAc6vgRTNHXeAzP1sVLKCOP9Jw/Rp
+	 VGkqrO0oFboT003J3oTJ+lAujQ3ZzIdDxoxyXywGGGIXMrsmh3zDY4ysw7Yqng+NFH
+	 4AM6mGlZyZBPw==
+Message-ID: <3a36f24f-c7a4-4b9e-b35d-7f046ddf4717@kernel.org>
+Date: Mon, 7 Dec 2026 12:17:58 +0100
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -88,46 +51,130 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, sadiq@sadiqpk.org
-Subject: RE: obexd: Add "IM" filter type
-In-Reply-To: <20261207073541.602504-2-sadiq@sadiqpk.org>
-References: <20261207073541.602504-2-sadiq@sadiqpk.org>
-Reply-To: linux-bluetooth@vger.kernel.org
-
---===============6763460493618567579==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH] Bluetooth: btusb: Try the device lock when the CSR
+ quirk re-enables autosuspend
+To: Praneeth Balasubramanian <praneethb2002@gmail.com>,
+ Marcel Holtmann <marcel@holtmann.org>,
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, linux-usb <linux-usb@vger.kernel.org>
+References: <20261204185010.1687331-1-praneethb2002@gmail.com>
+From: Hans de Goede <hansg@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <20261204185010.1687331-1-praneethb2002@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-This is automated email and please do not reply to this email!
+Hi,
 
-Dear submitter,
+On 4-Dec-26 19:50, Praneeth Balasubramanian wrote:
+> btusb_setup_csr() ends its workaround for fake CSR controllers by
+> calling usb_enable_autosuspend() when btusb was loaded with
+> enable_autosuspend. usb_enable_autosuspend() changes the policy that
+> user space sets through power/control, and its kernel-doc says that the
+> caller must hold the udev device lock, which serializes it with writes
+> to power/control. btusb_setup_csr() runs from the HCI power-on work
+> without that lock.
+> 
+> A plain usb_lock_device() would deadlock: USB interface drivers are
+> unbound with the parent device locked, and btusb_disconnect() ->
+> hci_unregister_dev() waits for the power-on work with
+> disable_work_sync(). So take the lock with usb_trylock_device(). If it
+> is busy, which mostly means that the device is going away, leave
+> autosuspend off and warn; it can still be enabled through power/control.
+> 
+> pm_runtime_allow() and pm_runtime_forbid(), which the workaround calls
+> before, have no such requirement and are left as they are.
+> 
+> The missing lock was found by a static check that turns the locking rule
+> in a function's comment into a Clang context-analysis requirement on its
+> callers.
+> 
+> Fixes: 0671c0662383 ("Bluetooth: btusb: Add workaround for remote-wakeup issues with Barrot 8041a02 fake CSR controllers")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+> ---
+> 
+> Notes:
+>     This was found by a compiler-based check, part of research at UCSB SecLab.
+>     The locking rule stated in the kernel-doc comment of the called function
+>     was turned into a Clang context-analysis requirement (__must_hold) on that
+>     function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
+>     caller. An LLM was used only to turn the comment into a machine-readable
+>     rule; the report itself comes from the compiler. The patch and changelog
+>     were drafted with Claude Opus 5.5. I reviewed the patch and take
+>     responsibility for it.
+>     
+>     Testing: builds without new warnings with W=1 (x86_64, clang 23,
+>     allmodconfig). Not runtime-tested; I do not have this hardware, and I
+>     have not observed the race myself.
 
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1233996/
+Please stop wasting people's time with tools generated bug reports where
+you do not really understand the problem.
 
----Test result---
+First properly analyse the problem *yourself* and then explain why this
+is a real problem. Instead of relying on maintainers to do this for you.
 
-Test Summary:
-CheckPatch                    PASS      0.65 seconds
-GitLint                       PASS      0.48 seconds
-BuildEll                      PASS      13.93 seconds
-BluezMake                     PASS      185.80 seconds
-CheckSmatch                   PASS      191.37 seconds
-bluezmakeextell               PASS      64.12 seconds
-TestFunctional                PASS      909.44 seconds
-IncrementalBuild              PASS      197.65 seconds
-ScanBuild                     PASS      680.57 seconds
+Congrats you just wasted 30 minutes of my valuable time with a nonsense patch:
 
+usb_enable_autosuspend() is just a wrapper for pm_runtime_allow(&data->udev->dev);
+something which the btusb_setup_csr() function already does a few lines
+up without locking and you are not fixing the locking there.
 
+More over you claim this is to fix against a race of writing a device's
+"power/control" sysfs file, but all the handler for that does is call
+pm_runtime_allow() and pm_runtime_forbid() just like setup_csr() does
+here and pm_runtime_allow() and pm_runtime_forbid() both take:
 
-https://github.com/bluez/bluez/pull/2988
+spin_lock_irq(&dev->power.lock);
 
----
+as first thing so they cannot race against each other in a meaningful
+way.
+
+drivers/base/power/sysfs.c: control_store() does take the device lock
+I guess this is to avoid racing against a driver's probe() function but
+other then that there is no need for the device lock at all since
+pm_runtime_allow() and pm_runtime_forbid() already do their own locking.
+
+Arguably the whole comment on usb_enable_autosuspend() needing to lock
+the device is bogus and should be removed.
+
 Regards,
-Linux Bluetooth
+
+Hans
 
 
---===============6763460493618567579==--
+
+> 
+>  drivers/bluetooth/btusb_main.c | 16 +++++++++++++---
+>  1 file changed, 13 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
+> index 95398e2ca098..d1d4b9a70606 100644
+> --- a/drivers/bluetooth/btusb_main.c
+> +++ b/drivers/bluetooth/btusb_main.c
+> @@ -2838,9 +2838,19 @@ static int btusb_setup_csr(struct hci_dev *hdev)
+>  
+>  		device_set_wakeup_capable(&data->udev->dev, false);
+>  
+> -		/* Re-enable autosuspend if this was requested */
+> -		if (enable_autosuspend)
+> -			usb_enable_autosuspend(data->udev);
+> +		/*
+> +		 * Re-enable autosuspend if this was requested. This needs the
+> +		 * device lock, but btusb_disconnect() holds it while it waits
+> +		 * for the power-on work that runs this setup, so only try it.
+> +		 */
+> +		if (enable_autosuspend) {
+> +			if (usb_trylock_device(data->udev)) {
+> +				usb_enable_autosuspend(data->udev);
+> +				usb_unlock_device(data->udev);
+> +			} else {
+> +				bt_dev_warn(hdev, "CSR: Couldn't re-enable autosuspend");
+> +			}
+> +		}
+>  	}
+>  
+>  	kfree_skb(skb);
+
