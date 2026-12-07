@@ -1,57 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679669;
-	b=XYl4Diu1gDoucc5Eg2w3w3DoUXZa16BIQdJvRnnjtjXSNxwSFrB9I4ASLwEntvCuegvb
-	 0OItO75WDafs7TKgPQK9nItQa5fZwUJLPA8QPwkJdcZjrps9tuDy8uAXLQ2UGPO0+9WlK
-	 nZRkc6nZme/ATNp4xukQN0qQtYQtnltTkDq1vSxtHEe2/ERG4XRT444mdpoeE6/A53zb4
-	 RuhKbZGLQ7mlm+SJQWCnxz5IAork1eeU9TSl7eoHaFK550mecLl+HPmh4FQnv8BkhwE9p
-	 UAABOCSOvQPB+TBu2gTofh+JK89LOhM/wFDwCC87vWmZO5TZRj9/riYS/mrnwayY0Wg==
+	t=1796685736;
+	b=Bh5GiiiNn+O3Y0Znc7Y5TW2QO0c+BU1bB7YDwrtH7GJ8QplVQHZLZWe4H3QsBpyP4S5r
+	 cF+hyk/v2cv7mRV5FGqgowMzTnJjztGNrxkj5HK4RAaao96lDMoKcNXkWqlS2VUK7QeY7
+	 zvReNjeg2bRgMWWsNCGTAc91Izg69gLiAZ9OHAsH4ny09v5JqInNIwFJgkBMaF0uWwMgV
+	 sTPdDqE7+w5Nwp/uwf/IkDwbyZsOpICsfRBDrzlzt9Ujcp8KUrVV+VaWiJ4ZESj8Zx3iU
+	 ibELhZl/dMhHYEz4PEVOXfENcq0ExHP0qStnF4C77d4+SMNoqi2fkmn1Auiamy1zK+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679669;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=EH7QFH29H2rhFqltsoUBKrhJxOVsvJKj49GRvlMdOtE=;
-	b=JgQZC7O4dF3rRJwyEtBKvYS6G1tk2K2e4ll16lMlGJ/QwgWOuWDLBdG5YXVbnzFyzVK5
-	 uMkCvbdyIQjeGAF/Og1m5QJAb9JOWHgWafzMEeg7js+wW7EXIGxvm2EpxSfuT1AFOX0AU
-	 1BTvwK0n2s9Vw9UCbXT71/FOVbhFG4wEuOKIF2lm5lGRxYmdQZy5Nmr9Bme/VBguqRs5G
-	 ZSpN+RfO6trLBLBGQ6CF+Pxy1jI1bA2SLmBPh67FobMve7PPQKzrbXMw7nh6i8Um12otT
-	 ntl0hrqSL+KgzjUyH7zENKiQMkOUFY36idRrBZoJpROBgiPsLR2zVRkwsuQV2M2+HHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685736;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=CleBF9BTqkMmGq057OmNmqWyVI9/0pmrjpAPT5/OR7g=;
+	b=BryyDvMm8K+3XtlnL7afltLOOAk9hvr+39n/hGkHNj4HsQ1h3p+cyuUh5JW4oDYOxZzr
+	 DkScABrI/7JWI46CX+s6CBsnsBMkNl6yg+4PAjbhncqVtG7IlNJ5qZ8cP0woHEeZOw7gU
+	 l6g04CwDAoqi1mpmbBLq/END8bVXTqa2rNaMTQJjgAIgfDgEXFn1XrH/g3uWeM9lvB2Mq
+	 8dGI2jXaCcroE+9whcPBV9wDGkPB6Ny0Iz5wige8QHyWTsjEEOaiVM+NIrSs5xGeDlKsW
+	 fm4f7XSnNo0UWGV8lpE3YdnuyWtYwJEoU3tFb00UgwogL4n//VUv37Tg8vB+5k+FH2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ixjMvalm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dFd1d2QB;
+	arc=none smtp.remote-ip=209.85.219.52
+Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3716D606A31D;
-	Mon,  7 Dec 2026 21:41:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F03B606A31D
+	for <linux-bluetooth@vger.kernel.org>; Mon,  7 Dec 2026 23:22:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F03B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ixjMvalm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 261A41F0093B;
-	Mon,  7 Dec 2026 21:41:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679669;
-	bh=EH7QFH29H2rhFqltsoUBKrhJxOVsvJKj49GRvlMdOtE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ixjMvalmAQ21OyzWVZRpMXu0m3XqWrmgXAs4Mgs/KWx7DOjmemQrmbFc49+AJ7hgE
-	 1XFgapYrybW8qIu7lGv/KnOAbGwBgD8CNgujGdh/6Rma0mvAH6dVjYFuqREJ4Y/Yvq
-	 rJ6XO4oa9RhqnBJ8dye5s5YVSD7YFFnsgA+C+imBlfLCmtPUnf2qs6mR6BxMsa8YXT
-	 d3iZboPqowGqI7+7wk2xg3dLhewUThTJLmT4uqVdN1WPqefLRV5nEFGrNILRmwweJ3
-	 /4iBvV3/RwTvTS/zrfL1qnTlKvL+ls2MyRnDQGVC+zLUGPHJwgx4U855Utn87KT/fz
-	 hWjYQSUHOLGEQ==
-Date: Mon, 7 Dec 2026 14:41:04 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Rosen Penev <rosenp@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org, Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>, Kiran K <kiran.k@intel.com>,
-	"open list:CLANG/LLVM BUILD SUPPORT:Keyword:b(?i:clang|llvm)b" <llvm@lists.linux.dev>
-Subject: Re: [PATCH] Bluetooth: btintel_pcie: fix context analysis error in
- YoYo config sets
-Message-ID: <20261207214104.GA895469@ax162>
-References: <20261126000439.318058-1-rosenp@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dFd1d2QB
+Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-920fed989b2so42017026d6.2
+        for <linux-bluetooth@vger.kernel.org>; Mon, 07 Dec 2026 15:22:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796685735; x=1797290535; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=CleBF9BTqkMmGq057OmNmqWyVI9/0pmrjpAPT5/OR7g=;
+        b=dFd1d2QBzJLgby192Wi4FkBnEzlFLtZx6V8FC+yB9EjcLWmZwjMhYzWF5TpvPEUTDx
+         hjgutFweLvAZYTTap7sZUK26PMv2MYnVHfhWcewK0nZduUiFPK3cfw4Wg3LB1UZyc4Qn
+         1BkN5tfqpvS6IKToaJ7aSQ3+FWZymUVZZ9zwYbugEmxcsQkkd24RV7v1y+otqRF3R1G7
+         jKhv1h3L08OAl8wNsffdpeFz7MgKu1Ii5xL/FNGmANM0UBf1xU+l/mSHiEACy6EMv3PI
+         +dsMyW5FJ+KSkTJm9AFm2TOxixwQctOIz3kk0VoIj3SazJ99nKzVxXmwmuTAYRj5zXvR
+         Z0aA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796685735; x=1797290535;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=CleBF9BTqkMmGq057OmNmqWyVI9/0pmrjpAPT5/OR7g=;
+        b=d+xbuyqxYZOUdI925AhRx7vt/1UM5tSdLIKYCNL9lYiQEl/jg9XZQZZkQ8+jd8R2Ok
+         1sxrNIEslpyuZ/Km75/nvqECAG5Jtu0I4xboIuDUyJX4uJNrSvjAV8O3gzJa99R9RcA0
+         Zok1zJBHGDu8PwonfIlPM9qdibUm3lSnx8wdOHX3jw0Uel+riFR8pbeThVhlGD7Qnilt
+         VeqE98JB0OEu240HCd8lErDlll/UjwqHosxYuvpc3pdpk1TFQWKe8FgnR8+CHvX4z7/O
+         UQ/CpDXeL3o+I1ZSIl0W/AqxG+NOyhTf2uzIamKOIwX09oSxdUWYMdWnrywE6xfpCe9q
+         vF7Q==
+X-Gm-Message-State: AB4q+uEcmJeEToSNCPUBlY1jRaRsCJ+3COJdS5sP42l58y76wjCftqZ+
+	twSqZMskuPE3WWCuaX0gHZipyCpngEJiGP6yUZAbAUFBfmcOz969AbiR4mJ2XQ==
+X-Gm-Gg: AZFdTZcj9Y9MgeyuKDuqvHwaECk2QRC4avBQF0+vNP4w3yX1poSnypkNbPcCcGWQz6V
+	mZvRcTSCRsQEuM5JAy7z6l+WE67gsoSSPMPGW27+QIMvcHQjNctnse4TyG+HaSt0DlxpQ//n0F9
+	ynbBEGUtb52JkU63Jql0ut12h2wkK6NgY6OVViA3Murz5bMmj4ZSTTL6KfHO7+ms660iDpfv3gO
+	QDtm0n2BToIt/0fui+yxoKKE/w5WXua+FrrbvAGPXToVE6tVBR2o9YkuHN+bOjfveRqqrme2Tqf
+	rAUlfbTbgD2ermV4UlZ+isjVr7Okd7RlBPu6hqi8x2FO+mT9Kn2VR2U/UPsCzOWDk4zywAmtYUa
+	DvBg73aA2lOGrPPi0BGWZvzm33CaHViK5XvQzONy5s5iIgecnya27VqCmUjX/EhgCWUDY3n51WF
+	oX6mZNzt1YAXJgjDFXCHNvMRqZqSvFYSejwstHKV9nYzkR/ppWWIX9AAM/OAnHfWx9IYCcCkTmB
+	Glp86sPzhpIaAwZRD9GT1jKAKJP6zNDe2x+0En0GwjzxmWCHds7fKsNO/BLfaSfoWhQeHzUu9zf
+	b8ksmw==
+X-Received: by 2002:ad4:5de4:0:b0:91c:7f1f:2c9e with SMTP id 6a1803df08f44-921e268a0a2mr185580706d6.55.1796685735591;
+        Mon, 07 Dec 2026 15:22:15 -0800 (PST)
+Received: from [172.17.0.2] ([20.96.175.0])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05b3d22sm99722086d6.40.2026.12.07.15.22.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 15:22:14 -0800 (PST)
+Message-ID: <6b173fa6.8d4db4dd.2b279.ee29@mx.google.com>
+Date: Mon, 07 Dec 2026 15:22:14 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============8917541068005588464=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -61,32 +89,39 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126000439.318058-1-rosenp@gmail.com>
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, zijun.hu@oss.qualcomm.com
+Subject: RE: [bluez] tools/test-runner: Add /usr/bin paths for btmon and btvirt
+In-Reply-To: <20261122-tr_paths-v1-1-044cfb9521ac@oss.qualcomm.com>
+References: <20261122-tr_paths-v1-1-044cfb9521ac@oss.qualcomm.com>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-On Wed, Nov 25, 2026 at 04:04:39PM -0800, Rosen Penev wrote:
-> btintel_pcie_apply_yoyo_config_sets() takes mac_access_lock only for
-> PERIPH_MAC and DEVICE_MEM config sets, writes the pairs, and later drops
-> the lock under a second, identical type check. Clang's context analysis
-> cannot correlate the two conditions, so with CONTEXT_ANALYSIS enabled for
-> drivers/bluetooth the build fails:
-> 
->   drivers/bluetooth/btintel_pcie.c:1052:12: error: mutex 'data->mac_access_lock' is not held on every path through here [-Werror,-Wthread-safety-analysis]
->   drivers/bluetooth/btintel_pcie.c:1110:4: error: releasing mutex 'data->mac_access_lock' that was not held [-Werror,-Wthread-safety-analysis]
-> 
-> Move the pair-writing loop into a helper and take and release the lock
-> within a single switch case for the indirect config set types. No
-> functional change.
-> 
-> Fixes: 5bf3a9b6b720 ("Bluetooth: btintel_pcie: Serialize MAC access requests")
-> Signed-off-by: Rosen Penev <rosenp@gmail.com>
+--===============8917541068005588464==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Tested-by: Nathan Chancellor <nathan@kernel.org> # build
+This is an automated email and please do not reply to this email.
 
-I am still seeing this error in -next, it would be great if this patch
-could be picked up quickly.
+Dear Submitter,
 
--- 
-Cheers,
-Nathan
+This series was picked up by the CI more than 2 weeks ago and the pull
+request created for it is still open, which means the series was never
+applied to the tree.
+
+   Series:       [bluez] tools/test-runner: Add /usr/bin paths for btmon and btvirt
+   Pull Request: https://github.com/bluez/bluez/pull/2872
+   Created:      2026-11-22 17:49:00+00:00
+
+The pull request has been closed and no further action is taken on this
+series.
+
+If the change should still be considered, it must be resent to the Linux
+Bluetooth mailing list (linux-bluetooth@vger.kernel.org) so that it is
+picked up again.
+
+---
+Regards,
+Linux Bluetooth
+
+--===============8917541068005588464==--
