@@ -1,68 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796628997;
-	b=pUPSSgXGBr/PdcP/nOpX8CKHW2C0VMFiO0zkYjL3AWLqAkthDbV5oz4+MDHMUoWoskMS
-	 SxBD7ifTw9J/6RibQfx4pOyM/cN6/GQ1GhKfhkuk90sg92i32mdKcWKvNa9bcSdsdExaz
-	 msDqGNXXrtCUuXrjpKblEprb6BJkbpJ9YQ/9M6Ti3GXO23FO4hOyI5j/MjsbyFL4UDlFp
-	 qxmfEFyNCL5n1BvYNgiB0TkAG2Pb9bM1xk3GsWGqunK4I5Dz3MMm4VVDuS6PJ10AI6wvU
-	 FGn8HJod6mmOOZn8dkqgmzELoW/EHI5QNDbdpa4oT828cbmH5TXmvQGapiNhyFnxOHg==
+	t=1796630463;
+	b=de4d6K4qr6Kt/LRSuiH4caNLUwCQOprxPxQlN9JP2VfFM9s++v6+4tSOiNr7RN2Sld1v
+	 9ydnkJ05hoNKy5WtJXlS3U1Vls5bbNQyddWNc/sUcGYXdUNZL7b1Up0yoGCwlYNduOuJu
+	 C8qXNgEwrMY66wRqvR1sV9b2U7g8hIixBTcsIlLKjFZ6ecuywcJJBuY4/BFo2wC0JTtbe
+	 538wTKXBUw0zc4t8dr59CfXUt40T08JrGJE/kxSpYKUR3ChsT14O8vRkcTg+kUv7oDTFM
+	 LBrugzBjTZxf3PqoLJML9ezWxeADv8hj+Z0YVB/QxbnzaQKr0SkRdhmVbQHU/YLvBRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628997;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=oSXikyDhP/D8WS2e2iQuHg4+t9cBxSvvkZKnNUQWFgo=;
-	b=XqTTZGqBEdUp/hNvfyhP7lcECT1YFoir/rSbPsv8bekHrp7A2p5cN3aFFEdfMvlDMIoD
-	 HOScat3exyIGr5weBNn6BBdwSidbnz67nagUgiK/bQ+yPm0jjB+2xJbMsfaXen+ut1/ky
-	 +cWLxfvPy9H3KzdTg0c8Zxp7IkC+eOTrcbFlJ/ux4/n/ZOB+Jwmxfa02iF1nXx/c5eh9k
-	 jzICY7xaRzNs7VkZpM1mhfLeVLh/V0sL7JUy5TqqoEno0uS3va5T3wSJ1Y7CjETntYUti
-	 gWFOQJVWmKBviwXMwIuUOJf1yhSbAx79o49vA7yq7243HGdVb9Vv7BpdxsKK6xSsA+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796630463;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=jZhZFCATpEQ57zw/BZv5yQnPw6NU27Hn/DO2vmK6ebA=;
+	b=PVvPeVrzbEHJa8IYRnbvUm+N4IvRbKadReYCwTrPAWcVg+kp3Ef95+EB7d84HIEogPTp
+	 g7YfG+uTjkoLSGwyMtTfX0cp5CIDhK76kqin0A267Fq8ek5JdHPu3amRLXa/kylFBD33P
+	 rd0SFp7x+vxtrIO3ePL99WX2luduiXJL2Sr5qVDl8JkPJ5jzaDUQOEqY8sVpRLNzZf0g4
+	 ZaMJFAJdKhblzXhP5aks5h8hc9xVZWcNvt31YLHuPt7WV8Gup//I7iI8n9c8U/RxoKb7W
+	 LpO+ZIrOtAREnX8CJBQOUgzyEgBDnrkNuZnVYpvUxOwecRAZkj2/le+f7BlqHaAbODA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sadiqpk.org;
-	spf=pass smtp.mailfrom=sadiqpk.org;
-	dkim=pass header.d=sadiqpk.org header.i=@sadiqpk.org header.a=rsa-sha256 header.s=MBO0001 header.b="L/PkEP27";
-	arc=none smtp.remote-ip=80.241.56.172
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ok+luNUE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B1F4606A31F
-	for <linux-bluetooth@vger.kernel.org>; Mon,  7 Dec 2026 07:36:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B1F4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sadiqpk.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sadiqpk.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09F52606A31F;
+	Mon,  7 Dec 2026 08:01:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sadiqpk.org header.i=@sadiqpk.org header.a=rsa-sha256 header.s=MBO0001 header.b=L/PkEP27
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jjYnb4PHjzMm0l;
-	Mon, 07 Dec 2026 08:36:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sadiqpk.org; s=MBO0001;
-	t=1796628995;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=oSXikyDhP/D8WS2e2iQuHg4+t9cBxSvvkZKnNUQWFgo=;
-	b=L/PkEP27RrKaqivnF+IcEQs7EF4iQ03g3O0rBelapmtGtsAh1s4rXXc/sAfhrM+ged/Lj5
-	gBxTaJuCynhAsIzUuW7xO7MgcVCEiiHw4K3p0uUTlfsMzlmrBPP/PvRG/2eh2Tdt+WY/Q+
-	YCpNZe9Nazz5hRTj8bUI8fuXDGKisysj0vHhezrU+HUhOyOT+yQhryx6N77egPoyre6n/e
-	RzzECdQlkIdH3M1ajxsUAUFhvqwu0Fo6nn48tcBjguMduHApig33X82b7pB+/UH2Cw036S
-	jiF4SM3js66oMrGPiAl6AC2/EEMiq8R1CM8nTO8xIvjNgvKc0vQK8fpQMJdG+w==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of sadiq@sadiqpk.org designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=sadiq@sadiqpk.org
-From: Mohammed Sadiq <sadiq@sadiqpk.org>
-To: linux-bluetooth@vger.kernel.org
-Cc: Mohammed Sadiq <sadiq@sadiqpk.org>
-Subject: [PATCH BlueZ 2/2] obexd/map: Handle "IM" filter type
-Date: Mon,  7 Dec 2026 13:05:41 +0530
-Message-ID: <20261207073541.602504-3-sadiq@sadiqpk.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207073541.602504-1-sadiq@sadiqpk.org>
-References: <20261207073541.602504-1-sadiq@sadiqpk.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ok+luNUE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9861A1F0093B;
+	Mon,  7 Dec 2026 08:01:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796630462;
+	bh=jZhZFCATpEQ57zw/BZv5yQnPw6NU27Hn/DO2vmK6ebA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ok+luNUEomW8lOuco+y1sISrNXOhO89JKjSQX4kkKj0bQ9w1rhRQaTiiaHavw50uw
+	 /GlEVKvDgYl+EgRLkEo2LJRUJI4rJQix+RXV5Y8fnNxiUGj6elmjY48Lh/4hlPlRJp
+	 hBdFgs1v3Y+xm/+wB571LabkfH+fm5OOkflWYC3gP5S211c1Mqkw3O/CBR3QzdCvOA
+	 IpyDrJBd9X9wpvYWj74lzh5gLMXVSnTnEdvYGGnhuhO3q6Gnp/C9AN40KRKWfEbj1H
+	 dcjxP1HSgoTSyD7ukw3HXJTiW/Qm2Cuv2yaAPWGzHVGjx7szWaN3WNCaAEEcbYCayI
+	 NFM50S2hjwvLw==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xaTec-00000007AqC-09U0;
+	Mon, 07 Dec 2026 09:00:58 +0100
+Date: Mon, 7 Dec 2026 09:00:58 +0100
+From: Johan Hovold <johan@kernel.org>
+To: Leon Romanovsky <leon@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v5 10/33] USB: Pin modules for unregistered interface
+ claims
+Message-ID: <axZnukR7a9XCpXm5@hovoldconsulting.com>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+ <20261203-device-trust-core-v5-10-485cc6eddd46@nvidia.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -72,38 +106,46 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jjYnb4PHjzMm0l
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-device-trust-core-v5-10-485cc6eddd46@nvidia.com>
 
-"IM" filter seems to be present in MAP since 1.3.1.  See
-FilterMessageType in "6.3.1 Application Parameters Header" in Message
-Access Profile documentation
----
- obexd/client/map.c | 4 ++++
- 1 file changed, 4 insertions(+)
+On Thu, Dec 03, 2026 at 02:03:32PM +0200, Leon Romanovsky wrote:
+> From: Leon Romanovsky <leonro@nvidia.com>
+> 
+> A successful CDC-ACM control probe can claim its data interface before
+> registration. If data registration fails, cleanup can race with module
+> unload when no tty is open:
+> 
+> Thread A (cleanup)                            Thread B (unload)
+> 
+> usb_driver_release_refused_claim(data)
 
-diff --git a/obexd/client/map.c b/obexd/client/map.c
-index 1c9d7f719..d434d53b1 100644
---- a/obexd/client/map.c
-+++ b/obexd/client/map.c
-@@ -945,6 +945,8 @@ static void parse_type(struct map_msg *msg, const char *value)
- 		type = "email";
- 	else if (strcasecmp(value, "MMS") == 0)
- 		type = "mms";
-+	else if (strcasecmp(value, "IM") == 0)
-+		type = "im";
- 
- 	if (g_strcmp0(msg->type, type) == 0)
- 		return;
-@@ -1534,6 +1536,8 @@ static GObexApparam *parse_filter_type(GObexApparam *apparam,
- 			types |= 0x04; /* email */
- 		else if (!g_ascii_strcasecmp(string, "mms"))
- 			types |= 0x08; /* mms */
-+		else if (!g_ascii_strcasecmp(string, "im"))
-+			types |= 0x10; /* im */
- 
- 		dbus_message_iter_next(&array);
- 	}
--- 
-2.47.3
+This function is not added until later in this series so this
+commit message does not make much sense as it stands.
 
+>  usb_unbind_interface(data)
+>   acm_disconnect(data)
+>    usb_driver_release_interface(control)
+>     device_release_driver(control)
+>      device_release_driver_internal()
+>       __device_release_driver()
+>        klist_remove() [last bound interface]
+>                                               delete_module()
+>                                                acm_exit()
+>                                                 usb_deregister()
+>                                                  driver_unregister()
+>                                                   bus_remove_driver()
+>                                                    driver_detach()
+>                                                     [empty list]
+>                                                free_module()
+>    [resumes in freed acm_disconnect()]
+>    tty_port_put()
+> 
+> The empty list lets unload skip the USB device lock and free the module
+> before the callback returns. Hold a module reference through registration
+> or cleanup, preparing for the cleanup added next.
+> 
+> Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+
+Johan
