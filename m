@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796660617;
-	b=dQrKqyc5enalXeKGtNNVHLFUx7LfOGfpvxF8f5i27TCsMk/I+GxgHTDxjd078ksZw96i
-	 hYk4e/2N/h1NJIteFuLza0O9qnCH76h/t6WT3xPtUenpmIIvFTjJ6rgkGOIXioZplw8ZA
-	 qejjg2Ru5sUj+zwfLN2qeO47GsQwEFxBH/9hbyrSFvdeJ4uLMfp53k7VfsCleSEnZbXTv
-	 ZFO9xjKX8sTYekv/TdbeL0G46H0KiICXOG3VrA1CzWWDzfilJ9MMnZCeASz0XNRhVGc27
-	 0pQ75fxhRuo5uRFTbXKithdhnY+vBjLn7Qcmf4VJhNfIbpcCpbbMd4jpOms7YAzVfZQ==
+	b=KwXWrI0euVCi2ZQ8vnPgiGYGf/bPVXGKQQ1ZQB9gfDorlAS2evuuvayFmsQcKMYGKL71
+	 z6DxPKok1mTuHNfgnmyL3lTBElRDcXecbFydq3XWXrcI78sxZdSXOs85u3SwJkV5jWdRt
+	 wfZR9rxYBM6c7BmjdwFnnWqDMs0WPWWFqhV3pa3hNzXSVrgw90jbN6XPzOe/89YHtF6rg
+	 RgBiutpH65m5zFjbLhoRVMwRkhdMUOv8Uc9ZvywglzleCdIX0es+a2J4RrlbLyW0FlZMO
+	 ujlgggzkri+yvVVN9ajF/4usfRMq83v5BYQPS+RDvreOiCkD5tKXi5aPxVpsC2ewAEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796660617;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=oMw8BkYz5taqp/5gugI2kOc48WynbpqS6Zd13hzD/Uo=;
-	b=Cl2J2lltghBSFYNc3WeY5+rzxdTJSjvkXnnAbyqYkkxBnNa3e7qoaOWmP9uQC+G2Kp4k
-	 v+fsVqgfDOsh1BjrdsZ73t96ScGF1HHjuO/eSYPcNk8p60IpkRgJ9yBNzpOR39yEUUKN0
-	 LnYyStAxKsdfdGKGTC5WbktU8tr3IKt91pGpXs+4ATVA2OZIUJMy0o7QoghI4Q9rStQcg
-	 6g0s8TaPnWaJEiCEa0TTonVCdGKr9/Au1+X48zd1Z9MIwxnt/RBHEDIiMqOlWIO6GOyfw
-	 f3bij7qDLDGmBE5juNbvp0+3AEvstEjmJFgiW/kbilyC3I2eLHFu9g5YcvNvzyn8jDw==
+	bh=GEMtscO40l7s3ptpLVVweFiBkyV11I0+2Y6YfvDJ+Jc=;
+	b=VoBjt6O5/3RFbbBdCROOT9u80ifsM4SFdq3BntaVClc82uOZyMTLLD8Bx926wha+jpp5
+	 uMNTDO564AtxRHAkfd4hMctl2hgoQmZ+DhuEUn48QyvFnGoDsBU/fFfBZvLXIxIPwcq4R
+	 37SSPTHDxCRl7I4UIK6AW5OjKp7YeNDOiaMVABWokB8l4+BImr+xdoWrVBHWvBb5NklBE
+	 JY0MMxgUJ4FTkN6lFPiyHR4/odzXS+19BQaq7gdis9Vhx6H9TDjiw60fDJfcAMSNENf4M
+	 nBvGfPhrvHu3H9W9fxgV4rOYNU2wu/k73aLWbl9wecG2Nfz2N5HS22S5yj8CfRSJZ/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=WWBFhxWC;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=XFqPnUz+;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 370DD60A3813
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71D25606A683
 	for <linux-bluetooth@vger.kernel.org>; Mon,  7 Dec 2026 16:23:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 370DD60A3813
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71D25606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=WWBFhxWC
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=XFqPnUz+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796660614;
-	bh=/EAIrTDumLFo6f0vYlG92RhLi2tM6wVOG0aT5pcDl2A=;
+	s=mail; t=1796660615;
+	bh=p6bqj+HqqlTwypKwXeC5E6x1QBMwMvGMxNx26FQER8g=;
 	h=From:To:Subject:Date:In-Reply-To:References:From;
-	b=WWBFhxWCBCe3BHN4pdngixiX0mSJQ+TOGrzBd3jX15FwZbCjzUBMhi1g6UOih8IOP
-	 8THaAuspqBccyPhnOnXz+GIoxohIeGwbwAEeWWjaKYxKI/pFMLXTOYBjzbyYNyQqU0
-	 VAtAa4ZwK5O56d6F+qa+D1+Dh5Xy0IstzZQHrIEcPxLPE5dFmqR71QcIi3xIa0pa0G
-	 yLOF8Vs3H1KhvXEUYj0fnpY/mR+zrKFgi2dT2pbMMk6BMludkQA+zrZ17ViLyy8udj
-	 D2GDZao9gCOz609ePhuAjpr7zL6+S8MZ03M+wlqX3vERK/UpDBZXZYD1myzWLFxGUS
-	 AAMuOMLZ0Dy5w==
+	b=XFqPnUz+XNmSP4Kdq7jZmi+76J+5XlgYJq4cVwn9vGf4ImG4x0lgWLJwFMBbieNLy
+	 qmFecy2KBqlC/kF/6OmhbFnazABgFNTgFuEBABRZ0UTYUtp2F8iwKF6kI6MU08iZil
+	 jiEqyoZqeK4OsRAHdzxrl8WuRJpFBfUZ5WJR1LQ0oH4hKoQrC/wDXc3OiKaqF7fQPK
+	 Q9CGF3sFBmU1dX8qmPK3zNIK/EoH0bqpF6I8CHTGhOXYOzx5YOgJThmo61VaZ60Y1E
+	 CcYI9bUfvhKqZfB0Q22o1dMi71p2eoxxv9rVPmC5/LxKAm7IyYLzH8BmNOLvhK6Mzw
+	 82cwfyAlxktMQ==
 Received: from fdanis-ThinkPad-X1.. (unknown [100.64.1.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: fdanis)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id A90E017E097F
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id EAB2117E0E6C
 	for <linux-bluetooth@vger.kernel.org>; Mon, 07 Dec 2026 17:23:34 +0100 (CET)
 From: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Danis?= <frederic.danis@collabora.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v9 1/7] monitor: Strip trailing L2CAP FCS before upper layer dissectors
-Date: Mon,  7 Dec 2026 17:23:20 +0100
-Message-ID: <20261207162326.1412997-2-frederic.danis@collabora.com>
+Subject: [PATCH BlueZ v9 2/7] monitor: Add OBEX protocol decoder
+Date: Mon,  7 Dec 2026 17:23:21 +0100
+Message-ID: <20261207162326.1412997-3-frederic.danis@collabora.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207162326.1412997-1-frederic.danis@collabora.com>
 References: <20261207162326.1412997-1-frederic.danis@collabora.com>
@@ -72,371 +72,1497 @@ Content-Transfer-Encoding: 8bit
 
 From: Frédéric Danis <frederic.danis.oss@gmail.com>
 
-ERTM and Streaming mode frames end with a 2-byte FCS, which was passed
-to the upper layer dissectors as part of the payload.
+Decode OBEX traffic instead of hexdumping it: opcodes, response codes,
+CONNECT/SETPATH fields and headers, including the BIP IMG-Handle and
+IMG-Descriptor headers, and the Target/Who UUIDs of PBAP, FTP, MAP, BIP
+and IrMC/SyncML.
 
-Track the FCS option negotiated for each channel and remove the FCS
-from ERTM/Streaming mode frames before PSM dispatch. FCS is used unless
-both directions negotiate "No FCS", so the option is tracked per
-direction. An FCS option from a Config Request or Response only takes
-effect once the final Config Response fragment reports success, and is
-dropped on failure.
+OBEX runs on RFCOMM channels and L2CAP PSMs announced in SDP records,
+so scan SDP attribute responses, including continuations, for OBEX
+service records, and record the RFCOMM channel or L2CAP PSM of their
+Protocol Descriptor List and Additional Protocol Descriptor Lists, or
+their GoepL2capPsm. UIH frames on such a channel and L2CAP frames on
+such a PSM are passed to the OBEX decoder. These mappings are dropped
+on ACL disconnection.
 
-Convert the Config Response result to host byte order before comparing
-it, as the comparisons were wrong on big-endian hosts.
+A client may connect to a PSM learned from a cached SDP record, so also
+record the dynamic PSM of an ERTM channel carrying a CONNECT request.
+
+Key L2CAP OBEX sessions on l2cap_chan_key(), so that a CONNECT request
+and its response, sent on different CIDs, are matched and the fixed
+fields of the response are decoded. The request state of a session is
+cleared on RFCOMM DISC/DM and on L2CAP Disconnection Request.
+
+Hexdump frame.data/frame.size instead of data/size for PSMs without a
+dissector, so the ERTM/Streaming control fields and FCS are not
+included.
 
 Assisted-by: Claude:claude-sonnet-5
 ---
+v2->v3:
+  - Fix a possible uint32_t overflow in obex_de_next()'s SDP
+    element-length arithmetic by computing it in 64-bit space before
+    comparing it against the available buffer size.
+  - Fix obex_de_uuid16() extracting the short value from the wrong half
+    (high instead of low 16 bits) of a 32-bit SDP UUID.
+  - Stop special-casing L2CAP PSM 0x1001: only dispatch to the OBEX
+    decoder once a PSM has actually been learned from an SDP record via
+    obex_add_psm()/obex_psm().
+
 v3->v4:
-  - Track the FCS value requested by a Config Request and apply it on
-    a successful Config Response that doesn't repeat it (a successful
-    response need not repeat accepted options), instead of only
-    reading the FCS option when the response itself carries it.
+  - Fix the disconnect handler's SCID/DCID resolution to the
+    direction-independent session key: SCID is the sender's own CID so
+    it matches the local chan_list entry on a locally-initiated
+    disconnect, and DCID matches it on a peer-initiated one (the two
+    were swapped).
+  - Drop obex_remove_channel()'s clearing of the SDP-learned
+    obex_chan_list mapping itself, so a peer can reopen the same
+    RFCOMM service on the still-up ACL link without repeating SDP;
+    only the per-session request/profile state is cleared on teardown
+    now.
+  - Use a channel/handle-zero check (!channel) instead of an explicit
+    handle == 0x0000 comparison to detect free obex_req_list slots.
+  - Validate a 128-bit UUID against the Bluetooth Base UUID suffix
+    before treating it as a 16-bit assigned number, instead of
+    assuming any 128-bit value in that attribute is Base UUID-derived.
+  - Recognize OBEX running directly over a dedicated L2CAP PSM (e.g.
+    BIP's AVRCP Cover Art) by also scanning the Protocol Descriptor
+    List for an L2CAP PSM parameter, not just an RFCOMM channel
+    number.
+  - Only trust a record's attribute 0x0200 as a GOEP L2CAP PSM once
+    the record has been confirmed to actually speak OBEX via its
+    protocol descriptor list(s), since other profiles reuse the same
+    attribute ID for unrelated UINT16 values; remember the candidate
+    PSM and decide once the whole record has been scanned.
+  - Decode UTF-16 surrogate pairs into their combined supplementary-
+    plane code point instead of encoding each surrogate half as its
+    own (invalid) UTF-8 sequence.
 
 v4->v5:
-  - Discard a pending requested FCS value when its Config Request is
-    rejected with Unknown Options (discard_req_fcs()), so a later,
-    unrelated successful Config Response in the same renegotiation
-    doesn't apply the rejected value.
+  - Use the processed frame's data/size, not the original pre-FCS-
+    strip/pre-reassembly packet parameters, in the default-PSM
+    hexdump fallback.
 
 v5->v6:
-  - Extend discard_req_fcs() to any final failure result (Unacceptable
-    Parameters, Rejected, Flow Spec Rejected), not just Unknown
-    Options, leaving the pending value alone while the result is
-    Pending or the response is a non-final fragment.
-  - Only apply a Config Response's FCS option (print_config_options())
-    on a definitively successful result, instead of on any response,
-    so a failed negotiation doesn't change the channel's tracked FCS
-    mode.
-
-v6->v7:
-  - Compare the Config Response result against le16_to_cpu(pdu->result)
-    instead of the raw wire value, so a big-endian host no longer
-    misreads e.g. a Pending (0x0004) response as a final failure.
-  - Stage a Config Response's own FCS option (rsp_fcs) instead of
-    applying it as soon as a fragment's result reads Success, and
-    commit it with the rest of the response's final result handling,
-    so a non-final fragment reading Success no longer changes the
-    channel's FCS mode ahead of a later fragment that actually rejects
-    the configuration.
+  - Special-case the SDP Nil type (size index 0) in obex_de_next() to
+    a zero data length instead of 1, matching monitor/sdp.c's
+    get_size(), so scanning a Nil-valued attribute doesn't desync by
+    consuming one byte too many.
 
 v7->v8:
-  - Track the FCS option per direction, as FCS is only disabled once
-    both directions negotiate "No FCS".
-  - Also discard the staged Config Response FCS option on Unknown
-    Options, and discard both staged values once committed, so a later
-    Config Response can't apply them again.
   - Trim comments and commit message.
 
- monitor/l2cap.c | 243 +++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 238 insertions(+), 5 deletions(-)
+v8->v9:
+  - Also record the dynamic PSM of an ERTM channel carrying an OBEX
+    CONNECT request, as a client may connect to a PSM learned from a
+    cached SDP record, e.g. for AVRCP Cover Art.
+  - Trim comments and commit message.
 
+ Makefile.tools   |    1 +
+ monitor/l2cap.c  |   16 +-
+ monitor/obex.c   | 1077 ++++++++++++++++++++++++++++++++++++++++++++++
+ monitor/obex.h   |  119 +++++
+ monitor/packet.c |    5 +-
+ monitor/rfcomm.c |   16 +-
+ monitor/sdp.c    |   12 +-
+ 7 files changed, 1238 insertions(+), 8 deletions(-)
+ create mode 100644 monitor/obex.c
+ create mode 100644 monitor/obex.h
+
+diff --git a/Makefile.tools b/Makefile.tools
+index 3a376b3d0..f67a89085 100644
+--- a/Makefile.tools
++++ b/Makefile.tools
+@@ -49,6 +49,7 @@ monitor_btmon_SOURCES = monitor/main.c monitor/bt.h \
+ 				monitor/a2dp.h monitor/a2dp.c \
+ 				monitor/rfcomm.h monitor/rfcomm.c \
+ 				monitor/bnep.h monitor/bnep.c \
++				monitor/obex.h monitor/obex.c \
+ 				monitor/hwdb.h monitor/hwdb.c \
+ 				monitor/keys.h monitor/keys.c \
+ 				monitor/analyze.h monitor/analyze.c \
 diff --git a/monitor/l2cap.c b/monitor/l2cap.c
-index ddc2388d5..114037336 100644
+index 114037336..541be732f 100644
 --- a/monitor/l2cap.c
 +++ b/monitor/l2cap.c
-@@ -100,6 +100,10 @@ struct chan_data {
- 	uint8_t  ext_ctrl;
- 	uint8_t  seq_num;
- 	uint16_t sdu;
-+	uint8_t  fcs;
-+	uint8_t  fcs_dir[2];
-+	int8_t   req_fcs[2];
-+	int8_t   rsp_fcs[2];
- 	struct packet_latency tx_l;
- };
+@@ -35,6 +35,7 @@
+ #include "rfcomm.h"
+ #include "bnep.h"
+ #include "att.h"
++#include "obex.h"
  
-@@ -158,6 +162,15 @@ static void assign_scid(const struct l2cap_frame *frame, uint16_t scid,
- 	chan_list[n].ctrlid = ctrlid;
- 	chan_list[n].mode = mode;
- 
-+	/* FCS is used unless both directions negotiate "No FCS" */
-+	chan_list[n].fcs = 1;
-+	chan_list[n].fcs_dir[0] = 1;
-+	chan_list[n].fcs_dir[1] = 1;
-+	chan_list[n].req_fcs[0] = -1;
-+	chan_list[n].req_fcs[1] = -1;
-+	chan_list[n].rsp_fcs[0] = -1;
-+	chan_list[n].rsp_fcs[1] = -1;
-+
- 	chan_list[n].seq_num = seq_num;
- }
- 
-@@ -255,6 +268,189 @@ static void assign_mode(const struct l2cap_frame *frame,
- 	}
- }
- 
-+/* A successful Config Response doesn't need to repeat the FCS option of
-+ * the Request, so keep it until the final response, per direction.
-+ */
-+static void assign_req_fcs(const struct l2cap_frame *frame,
-+					uint8_t fcs, uint16_t dcid)
-+{
-+	int i;
-+	int dir = frame->in ? 1 : 0;
-+
-+	for (i = 0; i < MAX_CHAN; i++) {
-+		if (chan_list[i].index != frame->index)
-+			continue;
-+
-+		if (chan_list[i].handle != frame->handle)
-+			continue;
-+
-+		if (frame->in) {
-+			if (chan_list[i].scid == dcid) {
-+				chan_list[i].req_fcs[dir] = fcs;
-+				break;
-+			}
-+		} else {
-+			if (chan_list[i].dcid == dcid) {
-+				chan_list[i].req_fcs[dir] = fcs;
-+				break;
-+			}
-+		}
-+	}
-+}
-+
-+/* Called with the Response frame, sent in the opposite direction of the
-+ * Request.
-+ */
-+static void apply_req_fcs(const struct l2cap_frame *frame, uint16_t scid)
-+{
-+	int i;
-+	int dir = frame->in ? 0 : 1;
-+
-+	for (i = 0; i < MAX_CHAN; i++) {
-+		if (chan_list[i].index != frame->index)
-+			continue;
-+
-+		if (chan_list[i].handle != frame->handle)
-+			continue;
-+
-+		if (frame->in) {
-+			if (chan_list[i].scid == scid) {
-+				if (chan_list[i].req_fcs[dir] >= 0)
-+					chan_list[i].fcs_dir[dir] =
-+						chan_list[i].req_fcs[dir];
-+				chan_list[i].fcs = chan_list[i].fcs_dir[0] ||
-+							chan_list[i].fcs_dir[1];
-+				break;
-+			}
-+		} else {
-+			if (chan_list[i].dcid == scid) {
-+				if (chan_list[i].req_fcs[dir] >= 0)
-+					chan_list[i].fcs_dir[dir] =
-+						chan_list[i].req_fcs[dir];
-+				chan_list[i].fcs = chan_list[i].fcs_dir[0] ||
-+							chan_list[i].fcs_dir[1];
-+				break;
-+			}
-+		}
-+	}
-+}
-+
-+static void discard_req_fcs(const struct l2cap_frame *frame, uint16_t scid)
-+{
-+	int i;
-+	int dir = frame->in ? 0 : 1;
-+
-+	for (i = 0; i < MAX_CHAN; i++) {
-+		if (chan_list[i].index != frame->index)
-+			continue;
-+
-+		if (chan_list[i].handle != frame->handle)
-+			continue;
-+
-+		if (frame->in) {
-+			if (chan_list[i].scid == scid) {
-+				chan_list[i].req_fcs[dir] = -1;
-+				break;
-+			}
-+		} else {
-+			if (chan_list[i].dcid == scid) {
-+				chan_list[i].req_fcs[dir] = -1;
-+				break;
-+			}
-+		}
-+	}
-+}
-+
-+/* A Config Response option only takes effect once the final fragment
-+ * reports success.
-+ */
-+static void assign_rsp_fcs(const struct l2cap_frame *frame,
-+					uint8_t fcs, uint16_t dcid)
-+{
-+	int i;
-+	int dir = frame->in ? 0 : 1;
-+
-+	for (i = 0; i < MAX_CHAN; i++) {
-+		if (chan_list[i].index != frame->index)
-+			continue;
-+
-+		if (chan_list[i].handle != frame->handle)
-+			continue;
-+
-+		if (frame->in) {
-+			if (chan_list[i].scid == dcid) {
-+				chan_list[i].rsp_fcs[dir] = fcs;
-+				break;
-+			}
-+		} else {
-+			if (chan_list[i].dcid == dcid) {
-+				chan_list[i].rsp_fcs[dir] = fcs;
-+				break;
-+			}
-+		}
-+	}
-+}
-+
-+static void apply_rsp_fcs(const struct l2cap_frame *frame, uint16_t scid)
-+{
-+	int i;
-+	int dir = frame->in ? 0 : 1;
-+
-+	for (i = 0; i < MAX_CHAN; i++) {
-+		if (chan_list[i].index != frame->index)
-+			continue;
-+
-+		if (chan_list[i].handle != frame->handle)
-+			continue;
-+
-+		if (frame->in) {
-+			if (chan_list[i].scid == scid) {
-+				if (chan_list[i].rsp_fcs[dir] >= 0)
-+					chan_list[i].fcs_dir[dir] =
-+						chan_list[i].rsp_fcs[dir];
-+				chan_list[i].fcs = chan_list[i].fcs_dir[0] ||
-+							chan_list[i].fcs_dir[1];
-+				break;
-+			}
-+		} else {
-+			if (chan_list[i].dcid == scid) {
-+				if (chan_list[i].rsp_fcs[dir] >= 0)
-+					chan_list[i].fcs_dir[dir] =
-+						chan_list[i].rsp_fcs[dir];
-+				chan_list[i].fcs = chan_list[i].fcs_dir[0] ||
-+							chan_list[i].fcs_dir[1];
-+				break;
-+			}
-+		}
-+	}
-+}
-+
-+static void discard_rsp_fcs(const struct l2cap_frame *frame, uint16_t scid)
-+{
-+	int i;
-+	int dir = frame->in ? 0 : 1;
-+
-+	for (i = 0; i < MAX_CHAN; i++) {
-+		if (chan_list[i].index != frame->index)
-+			continue;
-+
-+		if (chan_list[i].handle != frame->handle)
-+			continue;
-+
-+		if (frame->in) {
-+			if (chan_list[i].scid == scid) {
-+				chan_list[i].rsp_fcs[dir] = -1;
-+				break;
-+			}
-+		} else {
-+			if (chan_list[i].dcid == scid) {
-+				chan_list[i].rsp_fcs[dir] = -1;
-+				break;
-+			}
-+		}
-+	}
-+}
-+
- static int get_chan_data_index(const struct l2cap_frame *frame)
- {
- 	int i;
-@@ -797,7 +993,8 @@ static void print_unknown_options(const struct l2cap_frame *source,
- }
- 
- static void print_config_options(const struct l2cap_frame *frame,
--				uint8_t offset, uint16_t cid, bool response)
-+				uint8_t offset, uint16_t cid, bool response,
-+				bool success)
- {
- 	const uint8_t *data = frame->data + offset;
- 	uint16_t size = frame->size - offset;
-@@ -882,6 +1079,14 @@ static void print_config_options(const struct l2cap_frame *frame,
- 					get_le16(data + consumed + 9));
- 			break;
- 		case 0x05:
-+			if (response) {
-+				if (success)
-+					assign_rsp_fcs(frame,
-+							data[consumed + 2],
-+									cid);
-+			} else
-+				assign_req_fcs(frame, data[consumed + 2], cid);
-+
- 			switch (data[consumed + 2]) {
- 			case 0x00:
- 				str = "No FCS";
-@@ -1178,20 +1383,43 @@ static void sig_config_req(const struct l2cap_frame *frame)
+ #define L2CAP_MODE_BASIC		0x00
+ #define L2CAP_MODE_RETRANS		0x01
+@@ -1428,6 +1429,13 @@ static void sig_disconn_req(const struct l2cap_frame *frame)
  
  	print_cid("Destination", pdu->dcid);
- 	print_config_flags(pdu->flags);
--	print_config_options(frame, 4, le16_to_cpu(pdu->dcid), false);
-+	print_config_options(frame, 4, le16_to_cpu(pdu->dcid), false, false);
+ 	print_cid("Source", pdu->scid);
++
++	obex_remove_session(frame->index, frame->handle,
++			l2cap_chan_key(frame->index, !frame->in, frame->handle,
++						le16_to_cpu(pdu->scid)));
++	obex_remove_session(frame->index, frame->handle,
++			l2cap_chan_key(frame->index, frame->in, frame->handle,
++						le16_to_cpu(pdu->dcid)));
  }
  
- static void sig_config_rsp(const struct l2cap_frame *frame)
- {
- 	const struct bt_l2cap_pdu_config_rsp *pdu = frame->data;
-+	bool final = !(le16_to_cpu(pdu->flags) & 0x0001);
-+	uint16_t result = le16_to_cpu(pdu->result);
-+	bool success = result == 0x0000;
- 
- 	print_cid("Source", pdu->scid);
- 	print_config_flags(pdu->flags);
- 	print_config_result(pdu->result);
--	if (pdu->result == 0x0003)
-+	if (result == 0x0003) {
-+		if (final) {
-+			discard_req_fcs(frame, le16_to_cpu(pdu->scid));
-+			discard_rsp_fcs(frame, le16_to_cpu(pdu->scid));
+ static void sig_disconn_rsp(const struct l2cap_frame *frame)
+@@ -3000,7 +3008,13 @@ void l2cap_frame(uint16_t index, bool in, uint16_t handle, uint16_t cid,
+ 			avdtp_packet(&frame);
+ 			break;
+ 		default:
+-			packet_hexdump(data, size);
++			if (obex_psm(index, handle, frame.psm) ||
++					(frame.mode == L2CAP_MODE_ERTM &&
++					obex_psm_detect(&frame)))
++				obex_packet(&frame, l2cap_chan_key(index, in,
++								handle, cid));
++			else
++				packet_hexdump(frame.data, frame.size);
+ 			break;
+ 		}
+ 		break;
+diff --git a/monitor/obex.c b/monitor/obex.c
+new file mode 100644
+index 000000000..3a22d0e30
+--- /dev/null
++++ b/monitor/obex.c
+@@ -0,0 +1,1077 @@
++// SPDX-License-Identifier: LGPL-2.1-or-later
++/*
++ *
++ *  BlueZ - Bluetooth protocol stack for Linux
++ *
++ *  Copyright © 2025 Collabora Ltd.
++ *
++ *
++ */
++
++#ifdef HAVE_CONFIG_H
++#include <config.h>
++#endif
++
++#define _GNU_SOURCE
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <inttypes.h>
++
++#include "bluetooth/bluetooth.h"
++#include "bluetooth/uuid.h"
++
++#include "src/shared/util.h"
++#include "bt.h"
++#include "packet.h"
++#include "display.h"
++#include "l2cap.h"
++#include "obex.h"
++
++/* SDP Data Element types (see monitor/sdp.c type_table) */
++#define SDP_DE_UINT		1
++#define SDP_DE_UUID		3
++#define SDP_DE_SEQ		6
++
++#define SDP_ATTR_SVCLASS_ID_LIST	0x0001
++#define SDP_ATTR_PROTO_DESC_LIST	0x0004
++#define SDP_ATTR_ADD_PROTO_DESC_LISTS	0x000d
++#define SDP_ATTR_GOEP_L2CAP_PSM		0x0200
++
++#define MAX_OBEX_CHAN 64
++#define MAX_OBEX_REQ  32
++
++struct obex_chan_data {
++	uint16_t index;
++	uint16_t handle;
++	uint8_t channel;
++	char profile[32];
++};
++
++static struct obex_chan_data obex_chan_list[MAX_OBEX_CHAN];
++
++struct obex_req_data {
++	uint16_t index;
++	uint16_t handle;
++	uint16_t channel;
++	uint8_t opcode;
++};
++
++static struct obex_req_data obex_req_list[MAX_OBEX_REQ];
++
++void obex_add_channel(uint16_t index, uint16_t handle, uint8_t channel,
++							const char *profile)
++{
++	int i, n = -1;
++
++	if (!channel)
++		return;
++
++	for (i = 0; i < MAX_OBEX_CHAN; i++) {
++		if (!obex_chan_list[i].channel) {
++			if (n < 0)
++				n = i;
++			continue;
 +		}
- 		print_unknown_options(frame, 6);
--	else
--		print_config_options(frame, 6, le16_to_cpu(pdu->scid), true);
-+	} else {
-+		print_config_options(frame, 6, le16_to_cpu(pdu->scid), true,
-+								success);
 +
-+		/* Pending (0x0004) isn't final */
-+		if (final) {
-+			if (success) {
-+				apply_req_fcs(frame, le16_to_cpu(pdu->scid));
-+				apply_rsp_fcs(frame, le16_to_cpu(pdu->scid));
++		if (obex_chan_list[i].index == index &&
++				obex_chan_list[i].handle == handle &&
++				obex_chan_list[i].channel == channel) {
++			n = i;
++			break;
++		}
++	}
 +
-+				discard_req_fcs(frame, le16_to_cpu(pdu->scid));
-+				discard_rsp_fcs(frame, le16_to_cpu(pdu->scid));
-+			} else if (result != 0x0004) {
-+				discard_req_fcs(frame, le16_to_cpu(pdu->scid));
-+				discard_rsp_fcs(frame, le16_to_cpu(pdu->scid));
++	if (n < 0)
++		return;
++
++	obex_chan_list[n].index = index;
++	obex_chan_list[n].handle = handle;
++	obex_chan_list[n].channel = channel;
++
++	if (profile)
++		snprintf(obex_chan_list[n].profile,
++				sizeof(obex_chan_list[n].profile),
++							"%s", profile);
++	else
++		obex_chan_list[n].profile[0] = '\0';
++}
++
++bool obex_channel(uint16_t index, uint16_t handle, uint8_t channel,
++							const char **profile)
++{
++	int i;
++
++	if (!channel)
++		return false;
++
++	for (i = 0; i < MAX_OBEX_CHAN; i++) {
++		if (!obex_chan_list[i].channel)
++			continue;
++
++		if (obex_chan_list[i].index == index &&
++				obex_chan_list[i].handle == handle &&
++				obex_chan_list[i].channel == channel) {
++			if (profile)
++				*profile = obex_chan_list[i].profile;
++			return true;
++		}
++	}
++
++	return false;
++}
++
++#define MAX_OBEX_PSM 16
++
++struct obex_psm_data {
++	uint16_t index;
++	uint16_t handle;
++	uint16_t psm;
++};
++
++static struct obex_psm_data obex_psm_list[MAX_OBEX_PSM];
++
++void obex_add_psm(uint16_t index, uint16_t handle, uint16_t psm)
++{
++	int i, n = -1;
++
++	if (!psm)
++		return;
++
++	for (i = 0; i < MAX_OBEX_PSM; i++) {
++		if (!obex_psm_list[i].psm) {
++			if (n < 0)
++				n = i;
++			continue;
++		}
++
++		if (obex_psm_list[i].index == index &&
++				obex_psm_list[i].handle == handle &&
++				obex_psm_list[i].psm == psm) {
++			n = i;
++			break;
++		}
++	}
++
++	if (n < 0)
++		return;
++
++	obex_psm_list[n].index = index;
++	obex_psm_list[n].handle = handle;
++	obex_psm_list[n].psm = psm;
++}
++
++bool obex_psm(uint16_t index, uint16_t handle, uint16_t psm)
++{
++	int i;
++
++	if (!psm)
++		return false;
++
++	for (i = 0; i < MAX_OBEX_PSM; i++) {
++		if (!obex_psm_list[i].psm)
++			continue;
++
++		if (obex_psm_list[i].index == index &&
++				obex_psm_list[i].handle == handle &&
++				obex_psm_list[i].psm == psm)
++			return true;
++	}
++
++	return false;
++}
++
++/* A GOEP client may connect to a dynamic PSM learned from a cached SDP
++ * record, so recognize the channel from its initial Connect request.
++ */
++bool obex_psm_detect(const struct l2cap_frame *frame)
++{
++	const uint8_t *data = frame->data;
++
++	if (frame->psm < 0x1001 || frame->size < 7)
++		return false;
++
++	if (data[0] != (OBEX_FINAL_BIT | OBEX_OP_CONNECT) ||
++				get_be16(data + 1) != frame->size ||
++				data[3] != 0x10)
++		return false;
++
++	obex_add_psm(frame->index, frame->handle, frame->psm);
++
++	return true;
++}
++
++static void obex_clear_request(uint16_t index, uint16_t handle,
++							uint16_t channel)
++{
++	int i;
++
++	for (i = 0; i < MAX_OBEX_REQ; i++) {
++		if (obex_req_list[i].index == index &&
++				obex_req_list[i].handle == handle &&
++				obex_req_list[i].channel == channel)
++			memset(&obex_req_list[i], 0, sizeof(obex_req_list[i]));
++	}
++}
++
++void obex_remove_channel(uint16_t index, uint16_t handle, uint8_t channel)
++{
++	if (!channel)
++		return;
++
++	obex_clear_request(index, handle, channel);
++}
++
++void obex_remove_session(uint16_t index, uint16_t handle, uint16_t channel)
++{
++	obex_clear_request(index, handle, channel);
++}
++
++void obex_disconnect_handle(uint16_t index, uint16_t handle)
++{
++	int i;
++
++	for (i = 0; i < MAX_OBEX_CHAN; i++) {
++		if (!obex_chan_list[i].channel)
++			continue;
++
++		if (obex_chan_list[i].index == index &&
++				obex_chan_list[i].handle == handle)
++			memset(&obex_chan_list[i], 0,
++						sizeof(obex_chan_list[i]));
++	}
++
++	for (i = 0; i < MAX_OBEX_REQ; i++) {
++		if (obex_req_list[i].index == index &&
++				obex_req_list[i].handle == handle)
++			memset(&obex_req_list[i], 0, sizeof(obex_req_list[i]));
++	}
++
++	for (i = 0; i < MAX_OBEX_PSM; i++) {
++		if (!obex_psm_list[i].psm)
++			continue;
++
++		if (obex_psm_list[i].index == index &&
++				obex_psm_list[i].handle == handle)
++			memset(&obex_psm_list[i], 0,
++						sizeof(obex_psm_list[i]));
++	}
++}
++
++static void obex_set_last_request(uint16_t index, uint16_t handle,
++					uint16_t channel, uint8_t opcode)
++{
++	int i, n = -1;
++
++	for (i = 0; i < MAX_OBEX_REQ; i++) {
++		if (!obex_req_list[i].channel && n < 0) {
++			n = i;
++			continue;
++		}
++
++		if (obex_req_list[i].index == index &&
++				obex_req_list[i].handle == handle &&
++				obex_req_list[i].channel == channel) {
++			n = i;
++			break;
++		}
++	}
++
++	if (n < 0)
++		return;
++
++	obex_req_list[n].index = index;
++	obex_req_list[n].handle = handle;
++	obex_req_list[n].channel = channel;
++	obex_req_list[n].opcode = opcode;
++}
++
++static bool obex_last_request_is(uint16_t index, uint16_t handle,
++					uint16_t channel, uint8_t opcode)
++{
++	int i;
++
++	for (i = 0; i < MAX_OBEX_REQ; i++) {
++		if (obex_req_list[i].handle != handle ||
++				obex_req_list[i].index != index ||
++				obex_req_list[i].channel != channel)
++			continue;
++
++		return obex_req_list[i].opcode == opcode;
++	}
++
++	return false;
++}
++
++/* Returns the size of the SDP Data Element at data, 0 if invalid */
++static uint32_t obex_de_next(const uint8_t *data, uint32_t size,
++				uint8_t *type, const uint8_t **value,
++				uint32_t *vsize)
++{
++	uint32_t extrabytes, datalen, elemlen;
++	uint64_t total;
++
++	if (size < 1)
++		return 0;
++
++	*type = (data[0] & 0xf8) >> 3;
++
++	switch (data[0] & 0x07) {
++	case 0:
++		extrabytes = 0;
++		datalen = (data[0] & 0xf8) == 0 ? 0 : 1;
++		break;
++	case 1:
++		extrabytes = 0;
++		datalen = 2;
++		break;
++	case 2:
++		extrabytes = 0;
++		datalen = 4;
++		break;
++	case 3:
++		extrabytes = 0;
++		datalen = 8;
++		break;
++	case 4:
++		extrabytes = 0;
++		datalen = 16;
++		break;
++	case 5:
++		extrabytes = 1;
++		if (size < 2)
++			return 0;
++		datalen = data[1];
++		break;
++	case 6:
++		extrabytes = 2;
++		if (size < 3)
++			return 0;
++		datalen = get_be16(data + 1);
++		break;
++	case 7:
++		extrabytes = 4;
++		if (size < 5)
++			return 0;
++		datalen = get_be32(data + 1);
++		break;
++	default:
++		return 0;
++	}
++
++	total = (uint64_t) 1 + extrabytes + datalen;
++
++	if (total > size)
++		return 0;
++
++	elemlen = (uint32_t) total;
++
++	*value = data + 1 + extrabytes;
++	*vsize = datalen;
++
++	return elemlen;
++}
++
++static uint16_t obex_de_uuid16(const uint8_t *data, uint32_t size)
++{
++	/* Bluetooth Base UUID */
++	static const uint8_t base_uuid_suffix[12] = {
++		0x00, 0x00, 0x10, 0x00, 0x80, 0x00, 0x00, 0x80,
++		0x5f, 0x9b, 0x34, 0xfb
++	};
++
++	switch (size) {
++	case 2:
++		return get_be16(data);
++	case 4: {
++		uint32_t uuid32 = get_be32(data);
++
++		if (uuid32 & 0xffff0000)
++			return 0;
++
++		return (uint16_t) uuid32;
++	}
++	case 16:
++		if (memcmp(data + 4, base_uuid_suffix,
++						sizeof(base_uuid_suffix)))
++			return 0;
++
++		if (data[0] || data[1])
++			return 0;
++
++		return get_be16(data + 2);
++	default:
++		return 0;
++	}
++}
++
++/* Record the RFCOMM channel or L2CAP PSM of a Protocol Descriptor List
++ * carrying OBEX. Returns whether it carries OBEX.
++ */
++static bool obex_scan_proto_list(uint16_t index, uint16_t handle,
++				const uint8_t *data, uint32_t size,
++				const char *profile)
++{
++	uint32_t pos = 0;
++	uint8_t channel = 0;
++	uint16_t psm = 0;
++	bool have_obex = false;
++
++	while (pos < size) {
++		uint8_t type;
++		const uint8_t *entry;
++		uint32_t entry_size;
++		uint32_t elemlen = obex_de_next(data + pos, size - pos,
++							&type, &entry,
++							&entry_size);
++		uint32_t epos;
++		uint16_t uuid16 = 0;
++		bool have_uuid = false;
++
++		if (!elemlen)
++			break;
++
++		if (type != SDP_DE_SEQ)
++			goto next;
++
++		epos = 0;
++
++		while (epos < entry_size) {
++			uint8_t etype;
++			const uint8_t *eval;
++			uint32_t evsize;
++			uint32_t eelemlen = obex_de_next(entry + epos,
++							entry_size - epos,
++							&etype, &eval,
++							&evsize);
++
++			if (!eelemlen)
++				break;
++
++			if (!have_uuid) {
++				if (etype == SDP_DE_UUID) {
++					uuid16 = obex_de_uuid16(eval, evsize);
++					have_uuid = true;
++				}
++			} else if (uuid16 == 0x0003 && evsize >= 1) {
++				channel = eval[0];
++			} else if (uuid16 == 0x0100 && evsize >= 2) {
++				psm = get_be16(eval);
 +			}
++
++			epos += eelemlen;
 +		}
++
++		if (uuid16 == 0x0008)
++			have_obex = true;
++
++next:
++		pos += elemlen;
++	}
++
++	if (have_obex && channel)
++		obex_add_channel(index, handle, channel, profile);
++	else if (have_obex && psm)
++		obex_add_psm(index, handle, psm);
++
++	return have_obex;
++}
++
++static bool obex_scan_svclass(const uint8_t *data, uint32_t size,
++							char *buf, size_t len)
++{
++	uint8_t type;
++	const uint8_t *value;
++	uint32_t vsize;
++	uint16_t uuid16;
++
++	if (!obex_de_next(data, size, &type, &value, &vsize))
++		return false;
++
++	if (type != SDP_DE_UUID)
++		return false;
++
++	uuid16 = obex_de_uuid16(value, vsize);
++	if (!uuid16)
++		return false;
++
++	snprintf(buf, len, "%s", bt_uuid16_to_str(uuid16));
++
++	return true;
++}
++
++static void obex_scan_attr_list(uint16_t index, uint16_t handle,
++				const uint8_t *data, uint32_t size)
++{
++	uint32_t pos = 0;
++	char profile[32] = { 0 };
++	bool have_obex = false;
++	uint16_t goep_psm = 0;
++
++	while (pos < size) {
++		uint8_t type;
++		const uint8_t *id_val;
++		uint32_t id_size;
++		uint32_t idlen = obex_de_next(data + pos, size - pos, &type,
++							&id_val, &id_size);
++		uint16_t attr_id;
++		uint32_t vallen;
++		const uint8_t *attr_val;
++		uint32_t attr_size;
++
++		if (!idlen || id_size < 2)
++			break;
++
++		attr_id = get_be16(id_val);
++		pos += idlen;
++
++		vallen = obex_de_next(data + pos, size - pos, &type,
++						&attr_val, &attr_size);
++		if (!vallen)
++			break;
++
++		switch (attr_id) {
++		case SDP_ATTR_SVCLASS_ID_LIST:
++			obex_scan_svclass(attr_val, attr_size, profile,
++							sizeof(profile));
++			break;
++		case SDP_ATTR_PROTO_DESC_LIST:
++			if (obex_scan_proto_list(index, handle, attr_val,
++							attr_size, profile))
++				have_obex = true;
++			break;
++		case SDP_ATTR_ADD_PROTO_DESC_LISTS: {
++			uint32_t apos = 0;
++
++			while (apos < attr_size) {
++				uint8_t atype;
++				const uint8_t *aval;
++				uint32_t avsize;
++				uint32_t aelemlen = obex_de_next(
++						attr_val + apos,
++						attr_size - apos,
++						&atype, &aval, &avsize);
++
++				if (!aelemlen)
++					break;
++
++				if (atype == SDP_DE_SEQ &&
++						obex_scan_proto_list(index,
++								handle, aval,
++								avsize,
++								profile))
++					have_obex = true;
++
++				apos += aelemlen;
++			}
++			break;
++		}
++		case SDP_ATTR_GOEP_L2CAP_PSM:
++			/* Attribute 0x0200 is profile specific, only used
++			 * once the record is known to carry OBEX.
++			 */
++			if (type == SDP_DE_UINT && attr_size == 2)
++				goep_psm = get_be16(attr_val);
++			break;
++		}
++
++		pos += vallen;
++	}
++
++	if (have_obex && goep_psm)
++		obex_add_psm(index, handle, goep_psm);
++}
++
++/* nested is set for a Service Search Attribute Response, which holds a
++ * sequence of attribute lists.
++ */
++void obex_sdp_scan(const struct l2cap_frame *frame, const uint8_t *data,
++						uint32_t size, bool nested)
++{
++	uint8_t type;
++	const uint8_t *val;
++	uint32_t vsize;
++	uint32_t pos = 0;
++
++	if (!obex_de_next(data, size, &type, &val, &vsize) ||
++							type != SDP_DE_SEQ)
++		return;
++
++	if (!nested) {
++		obex_scan_attr_list(frame->index, frame->handle, val, vsize);
++		return;
++	}
++
++	while (pos < vsize) {
++		uint8_t rtype;
++		const uint8_t *rval;
++		uint32_t rvsize;
++		uint32_t relemlen = obex_de_next(val + pos, vsize - pos,
++							&rtype, &rval, &rvsize);
++
++		if (!relemlen)
++			break;
++
++		if (rtype == SDP_DE_SEQ)
++			obex_scan_attr_list(frame->index, frame->handle,
++							rval, rvsize);
++
++		pos += relemlen;
++	}
++}
++
++struct obex_opcode_data {
++	uint8_t code;
++	const char *str;
++};
++
++static const struct obex_opcode_data obex_req_table[] = {
++	{ OBEX_OP_CONNECT,	"Connect"		},
++	{ OBEX_OP_DISCONNECT,	"Disconnect"		},
++	{ OBEX_OP_PUT,		"Put"			},
++	{ OBEX_OP_GET,		"Get"			},
++	{ OBEX_OP_SETPATH,	"Set Path"		},
++	{ OBEX_OP_ACTION,	"Action"		},
++	{ OBEX_OP_SESSION,	"Session"		},
++	{ OBEX_OP_ABORT,	"Abort"			},
++	{ }
++};
++
++static const struct obex_opcode_data obex_rsp_table[] = {
++	{ OBEX_RSP_CONTINUE,			"Continue"		},
++	{ OBEX_RSP_SUCCESS,			"OK, Success"		},
++	{ OBEX_RSP_CREATED,			"Created"		},
++	{ OBEX_RSP_ACCEPTED,			"Accepted"		},
++	{ OBEX_RSP_NON_AUTHORITATIVE,		"Non-Authoritative"	},
++	{ OBEX_RSP_NO_CONTENT,			"No Content"		},
++	{ OBEX_RSP_RESET_CONTENT,		"Reset Content"		},
++	{ OBEX_RSP_PARTIAL_CONTENT,		"Partial Content"	},
++	{ OBEX_RSP_MULTIPLE_CHOICES,		"Multiple Choices"	},
++	{ OBEX_RSP_MOVED_PERMANENTLY,		"Moved Permanently"	},
++	{ OBEX_RSP_MOVED_TEMPORARILY,		"Moved Temporarily"	},
++	{ OBEX_RSP_SEE_OTHER,			"See Other"		},
++	{ OBEX_RSP_NOT_MODIFIED,		"Not Modified"		},
++	{ OBEX_RSP_USE_PROXY,			"Use Proxy"		},
++	{ OBEX_RSP_BAD_REQUEST,			"Bad Request"		},
++	{ OBEX_RSP_UNAUTHORIZED,		"Unauthorized"		},
++	{ OBEX_RSP_PAYMENT_REQUIRED,		"Payment Required"	},
++	{ OBEX_RSP_FORBIDDEN,			"Forbidden"		},
++	{ OBEX_RSP_NOT_FOUND,			"Not Found"		},
++	{ OBEX_RSP_METHOD_NOT_ALLOWED,		"Method Not Allowed"	},
++	{ OBEX_RSP_NOT_ACCEPTABLE,		"Not Acceptable"	},
++	{ OBEX_RSP_PROXY_AUTH_REQUIRED,
++					"Proxy Authentication Required" },
++	{ OBEX_RSP_REQUEST_TIME_OUT,		"Request Time Out"	},
++	{ OBEX_RSP_CONFLICT,			"Conflict"		},
++	{ OBEX_RSP_GONE,			"Gone"			},
++	{ OBEX_RSP_LENGTH_REQUIRED,		"Length Required"	},
++	{ OBEX_RSP_PRECONDITION_FAILED,		"Precondition Failed"	},
++	{ OBEX_RSP_REQ_ENTITY_TOO_LARGE,
++					"Requested Entity Too Large"	},
++	{ OBEX_RSP_REQ_URL_TOO_LARGE,		"Requested URL Too Large" },
++	{ OBEX_RSP_UNSUPPORTED_MEDIA_TYPE,	"Unsupported Media Type" },
++	{ OBEX_RSP_INTERNAL_SERVER_ERROR,	"Internal Server Error"	},
++	{ OBEX_RSP_NOT_IMPLEMENTED,		"Not Implemented"	},
++	{ OBEX_RSP_BAD_GATEWAY,			"Bad Gateway"		},
++	{ OBEX_RSP_SERVICE_UNAVAILABLE,		"Service Unavailable"	},
++	{ OBEX_RSP_GATEWAY_TIMEOUT,		"Gateway Timeout"	},
++	{ OBEX_RSP_VERSION_NOT_SUPPORTED,	"HTTP Version Not Supported" },
++	{ OBEX_RSP_DATABASE_FULL,		"Database Full"	},
++	{ OBEX_RSP_DATABASE_LOCKED,		"Database Locked"	},
++	{ }
++};
++
++static const char *obex_opcode_str(uint8_t code, bool *is_request)
++{
++	int i;
++
++	for (i = 0; obex_req_table[i].str; i++) {
++		if (obex_req_table[i].code == code) {
++			*is_request = true;
++			return obex_req_table[i].str;
++		}
++	}
++
++	for (i = 0; obex_rsp_table[i].str; i++) {
++		if (obex_rsp_table[i].code == code) {
++			*is_request = false;
++			return obex_rsp_table[i].str;
++		}
++	}
++
++	return NULL;
++}
++
++static const struct {
++	uint8_t id;
++	const char *str;
++} obex_hdr_table[] = {
++	{ OBEX_HDR_COUNT,		"Count"			},
++	{ OBEX_HDR_NAME,		"Name"			},
++	{ OBEX_HDR_TYPE,		"Type"			},
++	{ OBEX_HDR_LENGTH,		"Length"		},
++	{ OBEX_HDR_TIME,		"Time"			},
++	{ OBEX_HDR_DESCRIPTION,		"Description"		},
++	{ OBEX_HDR_TARGET,		"Target"		},
++	{ OBEX_HDR_HTTP,		"HTTP"			},
++	{ OBEX_HDR_BODY,		"Body"			},
++	{ OBEX_HDR_BODY_END,		"End of Body"		},
++	{ OBEX_HDR_WHO,			"Who"			},
++	{ OBEX_HDR_CONNECTION,		"Connection ID"		},
++	{ OBEX_HDR_APPARAM,		"Application Parameters" },
++	{ OBEX_HDR_AUTHCHAL,		"Authentication Challenge" },
++	{ OBEX_HDR_AUTHRESP,		"Authentication Response" },
++	{ OBEX_HDR_CREATOR,		"Creator ID"		},
++	{ OBEX_HDR_WANUUID,		"WAN UUID"		},
++	{ OBEX_HDR_OBJECTCLASS,		"Object Class"		},
++	{ OBEX_HDR_SESSIONPARAM,	"Session Parameters"	},
++	{ OBEX_HDR_SESSIONSEQ,		"Session Sequence Number" },
++	{ OBEX_HDR_ACTION,		"Action ID"		},
++	{ OBEX_HDR_DESTNAME,		"Destination Name"	},
++	{ OBEX_HDR_PERMISSIONS,		"Permissions"		},
++	{ OBEX_HDR_SRM,			"Single Response Mode"	},
++	{ OBEX_HDR_SRMP,		"SRM Parameters"	},
++	{ OBEX_HDR_IMG_HANDLE,		"Image Handle"		},
++	{ OBEX_HDR_IMG_DESC,		"Image Descriptor"	},
++	{ }
++};
++
++static const char *obex_hdr_str(uint8_t id)
++{
++	int i;
++
++	for (i = 0; obex_hdr_table[i].str; i++) {
++		if (obex_hdr_table[i].id == id)
++			return obex_hdr_table[i].str;
++	}
++
++	return "Unknown";
++}
++
++/* Target/Who header values, as used by obexd/client */
++static const struct {
++	const uint8_t uuid[16];
++	uint8_t len;
++	const char *str;
++} obex_target_table[] = {
++	{ { 0x79, 0x61, 0x35, 0xf0, 0xf0, 0xc5, 0x11, 0xd8,
++	    0x09, 0x66, 0x08, 0x00, 0x20, 0x0c, 0x9a, 0x66 }, 16,
++					"Phonebook Access (PBAP)" },
++	{ { 0xf9, 0xec, 0x7b, 0xc4, 0x95, 0x3c, 0x11, 0xd2,
++	    0x98, 0x4e, 0x52, 0x54, 0x00, 0xdc, 0x9e, 0x09 }, 16,
++					"File Transfer (FTP)" },
++	{ { 0xbb, 0x58, 0x2b, 0x40, 0x42, 0x0c, 0x11, 0xdb,
++	    0xb0, 0xde, 0x08, 0x00, 0x20, 0x0c, 0x9a, 0x66 }, 16,
++					"Message Access (MAP)" },
++	{ { 0xbb, 0x58, 0x2b, 0x41, 0x42, 0x0c, 0x11, 0xdb,
++	    0xb0, 0xde, 0x08, 0x00, 0x20, 0x0c, 0x9a, 0x66 }, 16,
++					"Message Notification (MNS)" },
++	{ { 0x71, 0x63, 0xdd, 0x54, 0x4a, 0x7e, 0x11, 0xe2,
++	    0xb4, 0x7c, 0x00, 0x50, 0xc2, 0x49, 0x00, 0x48 }, 16,
++				"Basic Imaging (BIP, AVRCP Cover Art)" },
++	{ { 'I', 'R', 'M', 'C', '-', 'S', 'Y', 'N', 'C' }, 9,
++					"Synchronization (IrMC/SyncML)" },
++	{ }
++};
++
++static const char *obex_target_str(const uint8_t *data, uint16_t len)
++{
++	int i;
++
++	for (i = 0; obex_target_table[i].len; i++) {
++		if (obex_target_table[i].len != len)
++			continue;
++
++		if (!memcmp(obex_target_table[i].uuid, data, len))
++			return obex_target_table[i].str;
++	}
++
++	return NULL;
++}
++
++static void print_unicode_header(const char *label, const uint8_t *data,
++						uint16_t len, uint8_t indent)
++{
++	char buf[256];
++	size_t n = 0;
++	uint16_t i;
++
++	for (i = 0; i + 1 < len && n + 4 < sizeof(buf); i += 2) {
++		uint16_t ch = get_be16(data + i);
++		uint32_t cp;
++
++		if (ch == 0x0000)
++			break;
++
++		/* Unpaired surrogates are shown as U+FFFD */
++		if (ch >= 0xd800 && ch <= 0xdbff) {
++			uint16_t lo = 0;
++
++			if (i + 3 < len)
++				lo = get_be16(data + i + 2);
++
++			if (lo >= 0xdc00 && lo <= 0xdfff) {
++				cp = 0x10000 + (((uint32_t) ch - 0xd800) << 10)
++							+ (lo - 0xdc00);
++				i += 2;
++			} else {
++				cp = 0xfffd;
++			}
++		} else if (ch >= 0xdc00 && ch <= 0xdfff) {
++			cp = 0xfffd;
++		} else {
++			cp = ch;
++		}
++
++		if (cp < 0x80) {
++			buf[n++] = (char) cp;
++		} else if (cp < 0x800) {
++			buf[n++] = 0xc0 | (cp >> 6);
++			buf[n++] = 0x80 | (cp & 0x3f);
++		} else if (cp < 0x10000) {
++			buf[n++] = 0xe0 | (cp >> 12);
++			buf[n++] = 0x80 | ((cp >> 6) & 0x3f);
++			buf[n++] = 0x80 | (cp & 0x3f);
++		} else {
++			buf[n++] = 0xf0 | (cp >> 18);
++			buf[n++] = 0x80 | ((cp >> 12) & 0x3f);
++			buf[n++] = 0x80 | ((cp >> 6) & 0x3f);
++			buf[n++] = 0x80 | (cp & 0x3f);
++		}
++	}
++
++	buf[n] = '\0';
++
++	print_field("%*c%s: %s", indent, ' ', label, buf);
++}
++
++static void obex_print_apparam(const uint8_t *data, uint16_t size,
++								uint8_t indent)
++{
++	uint16_t pos = 0;
++
++	while (pos + 2 <= size) {
++		uint8_t tag = data[pos];
++		uint8_t len = data[pos + 1];
++
++		if ((uint32_t) pos + 2 + len > size) {
++			print_text(COLOR_ERROR, "invalid app parameter length");
++			break;
++		}
++
++		print_field("%*cTag 0x%02x len %d", indent, ' ', tag, len);
++		if (len)
++			packet_hexdump(data + pos + 2, len);
++
++		pos += 2 + len;
++	}
++}
++
++static bool obex_print_headers(struct l2cap_frame *frame, uint8_t indent)
++{
++	while (frame->size > 0) {
++		uint8_t hdr_id;
++		const char *label;
++
++		if (!l2cap_frame_get_u8(frame, &hdr_id))
++			return false;
++
++		label = obex_hdr_str(hdr_id);
++
++		switch (hdr_id & OBEX_HDR_TYPE_MASK) {
++		case OBEX_HDR_TYPE_UNICODE:
++		case OBEX_HDR_TYPE_BYTES: {
++			uint16_t hlen, vlen;
++			const uint8_t *data;
++
++			if (!l2cap_frame_get_be16(frame, &hlen))
++				return false;
++
++			if (hlen < 3 || hlen - 3 > frame->size) {
++				print_text(COLOR_ERROR,
++						"invalid header length");
++				return false;
++			}
++
++			vlen = hlen - 3;
++			data = frame->data;
++
++			if ((hdr_id & OBEX_HDR_TYPE_MASK) ==
++							OBEX_HDR_TYPE_UNICODE) {
++				print_unicode_header(label, data, vlen,
++									indent);
++			} else if (hdr_id == OBEX_HDR_TARGET ||
++					hdr_id == OBEX_HDR_WHO) {
++				const char *profile =
++					obex_target_str(data, vlen);
++
++				if (profile) {
++					print_field("%*c%s: %s", indent, ' ',
++							label, profile);
++				} else {
++					print_field("%*c%s: [len %d]", indent,
++							' ', label, vlen);
++					if (vlen)
++						packet_hexdump(data, vlen);
++				}
++			} else if (hdr_id == OBEX_HDR_TYPE ||
++					hdr_id == OBEX_HDR_IMG_DESC) {
++				print_field("%*c%s: %.*s", indent, ' ',
++							label, vlen, data);
++			} else {
++				print_field("%*c%s: [len %d]", indent, ' ',
++								label, vlen);
++
++				if (hdr_id == OBEX_HDR_TIME)
++					print_field("%*c%.*s", indent + 2, ' ',
++								vlen, data);
++
++				if (hdr_id == OBEX_HDR_APPARAM)
++					obex_print_apparam(data, vlen,
++								indent + 2);
++				else if (vlen)
++					packet_hexdump(data, vlen);
++			}
++
++			l2cap_frame_pull(frame, frame, vlen);
++			break;
++		}
++		case OBEX_HDR_TYPE_UINT8: {
++			uint8_t value;
++
++			if (!l2cap_frame_get_u8(frame, &value))
++				return false;
++
++			print_field("%*c%s: %d (0x%02x)", indent, ' ', label,
++							value, value);
++			break;
++		}
++		case OBEX_HDR_TYPE_UINT32: {
++			uint32_t value;
++
++			if (!l2cap_frame_get_be32(frame, &value))
++				return false;
++
++			print_field("%*c%s: %u (0x%08x)", indent, ' ', label,
++							value, value);
++			break;
++		}
++		}
++	}
++
++	return true;
++}
++
++static bool obex_connect_fields(struct l2cap_frame *frame, uint8_t indent)
++{
++	uint8_t version, flags;
++	uint16_t mtu;
++
++	if (!l2cap_frame_get_u8(frame, &version) ||
++			!l2cap_frame_get_u8(frame, &flags) ||
++			!l2cap_frame_get_be16(frame, &mtu))
++		return false;
++
++	print_field("%*cVersion: %d.%d", indent, ' ', version >> 4,
++							version & 0x0f);
++	print_field("%*cFlags: 0x%02x", indent, ' ', flags);
++	print_field("%*cMax Packet Length: %d", indent, ' ', mtu);
++
++	return true;
++}
++
++static bool obex_setpath_fields(struct l2cap_frame *frame, uint8_t indent)
++{
++	uint8_t flags, constants;
++
++	if (!l2cap_frame_get_u8(frame, &flags) ||
++			!l2cap_frame_get_u8(frame, &constants))
++		return false;
++
++	print_field("%*cFlags: 0x%02x", indent, ' ', flags);
++	print_field("%*cConstants: 0x%02x", indent, ' ', constants);
++
++	return true;
++}
++
++void obex_packet(const struct l2cap_frame *frame, uint16_t channel)
++{
++	struct l2cap_frame obex_frame;
++	struct l2cap_frame *f = &obex_frame;
++	uint8_t opcode, code, indent = 1;
++	uint16_t length, pdu_len;
++	const char *opcode_str;
++	const char *color;
++	bool is_request = false;
++	const uint8_t *trailer;
++	uint16_t trailer_len;
++
++	l2cap_frame_pull(f, frame, 0);
++
++	if (f->size < 3)
++		goto fail;
++
++	if (!l2cap_frame_get_u8(f, &opcode) ||
++			!l2cap_frame_get_be16(f, &length))
++		goto fail;
++
++	if (length < 3)
++		goto fail;
++
++	pdu_len = length - 3;
++
++	if (f->size < pdu_len)
++		goto fail;
++
++	trailer = (const uint8_t *) f->data + pdu_len;
++	trailer_len = f->size - pdu_len;
++
++	f->size = pdu_len;
++
++	code = opcode & ~OBEX_FINAL_BIT;
++
++	opcode_str = obex_opcode_str(code, &is_request);
++
++	if (opcode_str)
++		color = frame->in ? COLOR_MAGENTA : COLOR_BLUE;
++	else {
++		opcode_str = "Unknown";
++		color = COLOR_WHITE_BG;
++	}
++
++	print_indent(6, color, "OBEX: ", opcode_str, COLOR_OFF,
++			" (0x%2.2x) final %d len %d", code,
++			(opcode & OBEX_FINAL_BIT) ? 1 : 0, length);
++
++	if (is_request && code == OBEX_OP_CONNECT) {
++		if (!obex_connect_fields(f, indent))
++			goto fail;
++	} else if (!is_request && obex_last_request_is(frame->index,
++						frame->handle, channel,
++						OBEX_OP_CONNECT)) {
++		if (!obex_connect_fields(f, indent))
++			goto fail;
++	} else if (is_request && code == OBEX_OP_SETPATH) {
++		if (!obex_setpath_fields(f, indent))
++			goto fail;
++	}
++
++	if (!obex_print_headers(f, indent))
++		goto fail;
++
++	if (is_request)
++		obex_set_last_request(frame->index, frame->handle, channel,
++								code);
++
++	if (trailer_len) {
++		print_field("%*cTrailing data: [len %d]", indent, ' ',
++							trailer_len);
++		packet_hexdump(trailer, trailer_len);
++	}
++
++	return;
++
++fail:
++	print_text(COLOR_ERROR, "frame too short");
++	packet_hexdump(frame->data, frame->size);
++}
+diff --git a/monitor/obex.h b/monitor/obex.h
+new file mode 100644
+index 000000000..57d60e596
+--- /dev/null
++++ b/monitor/obex.h
+@@ -0,0 +1,119 @@
++// SPDX-License-Identifier: LGPL-2.1-or-later
++/*
++ *
++ *  BlueZ - Bluetooth protocol stack for Linux
++ *
++ *  Copyright (C) 2024  BlueZ project
++ *
++ *
++ */
++
++/* OBEX request opcodes (FINAL bit 0x80 is masked out before matching) */
++#define OBEX_OP_CONNECT		0x00
++#define OBEX_OP_DISCONNECT	0x01
++#define OBEX_OP_PUT		0x02
++#define OBEX_OP_GET		0x03
++#define OBEX_OP_SETPATH	0x05
++#define OBEX_OP_ACTION		0x06
++#define OBEX_OP_SESSION	0x07
++#define OBEX_OP_ABORT		0x7f
++
++#define OBEX_FINAL_BIT		0x80
++
++/* OBEX response codes */
++#define OBEX_RSP_CONTINUE			0x10
++#define OBEX_RSP_SUCCESS			0x20
++#define OBEX_RSP_CREATED			0x21
++#define OBEX_RSP_ACCEPTED			0x22
++#define OBEX_RSP_NON_AUTHORITATIVE		0x23
++#define OBEX_RSP_NO_CONTENT			0x24
++#define OBEX_RSP_RESET_CONTENT			0x25
++#define OBEX_RSP_PARTIAL_CONTENT		0x26
++#define OBEX_RSP_MULTIPLE_CHOICES		0x30
++#define OBEX_RSP_MOVED_PERMANENTLY		0x31
++#define OBEX_RSP_MOVED_TEMPORARILY		0x32
++#define OBEX_RSP_SEE_OTHER			0x33
++#define OBEX_RSP_NOT_MODIFIED			0x34
++#define OBEX_RSP_USE_PROXY			0x35
++#define OBEX_RSP_BAD_REQUEST			0x40
++#define OBEX_RSP_UNAUTHORIZED			0x41
++#define OBEX_RSP_PAYMENT_REQUIRED		0x42
++#define OBEX_RSP_FORBIDDEN			0x43
++#define OBEX_RSP_NOT_FOUND			0x44
++#define OBEX_RSP_METHOD_NOT_ALLOWED		0x45
++#define OBEX_RSP_NOT_ACCEPTABLE		0x46
++#define OBEX_RSP_PROXY_AUTH_REQUIRED		0x47
++#define OBEX_RSP_REQUEST_TIME_OUT		0x48
++#define OBEX_RSP_CONFLICT			0x49
++#define OBEX_RSP_GONE				0x4a
++#define OBEX_RSP_LENGTH_REQUIRED		0x4b
++#define OBEX_RSP_PRECONDITION_FAILED		0x4c
++#define OBEX_RSP_REQ_ENTITY_TOO_LARGE		0x4d
++#define OBEX_RSP_REQ_URL_TOO_LARGE		0x4e
++#define OBEX_RSP_UNSUPPORTED_MEDIA_TYPE	0x4f
++#define OBEX_RSP_INTERNAL_SERVER_ERROR		0x50
++#define OBEX_RSP_NOT_IMPLEMENTED		0x51
++#define OBEX_RSP_BAD_GATEWAY			0x52
++#define OBEX_RSP_SERVICE_UNAVAILABLE		0x53
++#define OBEX_RSP_GATEWAY_TIMEOUT		0x54
++#define OBEX_RSP_VERSION_NOT_SUPPORTED		0x55
++#define OBEX_RSP_DATABASE_FULL			0x60
++#define OBEX_RSP_DATABASE_LOCKED		0x61
++
++/* OBEX header identifiers */
++#define OBEX_HDR_COUNT		0xc0
++#define OBEX_HDR_NAME		0x01
++#define OBEX_HDR_TYPE		0x42
++#define OBEX_HDR_LENGTH	0xc3
++#define OBEX_HDR_TIME		0x44
++#define OBEX_HDR_DESCRIPTION	0x05
++#define OBEX_HDR_TARGET	0x46
++#define OBEX_HDR_HTTP		0x47
++#define OBEX_HDR_BODY		0x48
++#define OBEX_HDR_BODY_END	0x49
++#define OBEX_HDR_WHO		0x4a
++#define OBEX_HDR_CONNECTION	0xcb
++#define OBEX_HDR_APPARAM	0x4c
++#define OBEX_HDR_AUTHCHAL	0x4d
++#define OBEX_HDR_AUTHRESP	0x4e
++#define OBEX_HDR_CREATOR	0xcf
++#define OBEX_HDR_WANUUID	0x50
++#define OBEX_HDR_OBJECTCLASS	0x51
++#define OBEX_HDR_SESSIONPARAM	0x52
++#define OBEX_HDR_SESSIONSEQ	0x93
++#define OBEX_HDR_ACTION	0x94
++#define OBEX_HDR_DESTNAME	0x15
++#define OBEX_HDR_PERMISSIONS	0xd6
++#define OBEX_HDR_SRM		0x97
++#define OBEX_HDR_SRMP		0x98
++
++/* BIP (Basic Imaging Profile) specific headers, see BIP spec section
++ * 5.1. Only meaningful on a BIP channel, but the header IDs are not
++ * reused by any other known profile so they can be decoded generically.
++ */
++#define OBEX_HDR_IMG_HANDLE	0x30
++#define OBEX_HDR_IMG_DESC	0x71
++
++/* Header ID encoding (top 2 bits of the header ID byte) */
++#define OBEX_HDR_TYPE_MASK	0xc0
++#define OBEX_HDR_TYPE_UNICODE	0x00
++#define OBEX_HDR_TYPE_BYTES	0x40
++#define OBEX_HDR_TYPE_UINT8	0x80
++#define OBEX_HDR_TYPE_UINT32	0xc0
++
++void obex_packet(const struct l2cap_frame *frame, uint16_t channel);
++
++void obex_add_channel(uint16_t index, uint16_t handle, uint8_t channel,
++							const char *profile);
++bool obex_channel(uint16_t index, uint16_t handle, uint8_t channel,
++							const char **profile);
++void obex_remove_channel(uint16_t index, uint16_t handle, uint8_t channel);
++void obex_remove_session(uint16_t index, uint16_t handle, uint16_t channel);
++void obex_disconnect_handle(uint16_t index, uint16_t handle);
++
++void obex_add_psm(uint16_t index, uint16_t handle, uint16_t psm);
++bool obex_psm(uint16_t index, uint16_t handle, uint16_t psm);
++bool obex_psm_detect(const struct l2cap_frame *frame);
++
++void obex_sdp_scan(const struct l2cap_frame *frame, const uint8_t *data,
++						uint32_t size, bool nested);
+diff --git a/monitor/packet.c b/monitor/packet.c
+index eddf8706a..7414910c7 100644
+--- a/monitor/packet.c
++++ b/monitor/packet.c
+@@ -47,6 +47,7 @@
+ #include "keys.h"
+ #include "packet.h"
+ #include "l2cap.h"
++#include "obex.h"
+ #include "control.h"
+ #include "vendor.h"
+ #include "msft.h"
+@@ -12311,8 +12312,10 @@ static void disconnect_complete_evt(struct timeval *tv, uint16_t index,
+ 	print_handle(evt->handle);
+ 	print_reason(evt->reason);
+ 
+-	if (evt->status == 0x00)
++	if (evt->status == 0x00) {
+ 		release_handle(le16_to_cpu(evt->handle));
++		obex_disconnect_handle(index, le16_to_cpu(evt->handle));
 +	}
  }
  
- static void sig_disconn_req(const struct l2cap_frame *frame)
-@@ -2740,6 +2968,11 @@ void l2cap_frame(uint16_t index, bool in, uint16_t handle, uint16_t cid,
- 			}
+ static void auth_complete_evt(struct timeval *tv, uint16_t index,
+diff --git a/monitor/rfcomm.c b/monitor/rfcomm.c
+index 419910127..9e01c8a96 100644
+--- a/monitor/rfcomm.c
++++ b/monitor/rfcomm.c
+@@ -31,6 +31,7 @@
+ #include "keys.h"
+ #include "sdp.h"
+ #include "rfcomm.h"
++#include "obex.h"
  
- 			display_printf("\n");
-+
-+			chan = get_chan(&frame);
-+			if (chan && chan->fcs && frame.size >= 2)
-+				frame.size -= 2;
-+
- 			break;
- 		}
+ static const char *cr_str[] = {
+ 	"RSP",
+@@ -390,8 +391,9 @@ static bool uih_frame(struct rfcomm_frame *rfcomm_frame, uint8_t indent)
+ 	uint8_t credits;
+ 	struct l2cap_frame *frame = &rfcomm_frame->l2cap_frame;
+ 	struct rfcomm_lhdr *hdr = &rfcomm_frame->hdr;
++	uint8_t channel = RFCOMM_GET_CHANNEL(hdr->address);
  
+-	if (!RFCOMM_GET_CHANNEL(hdr->address))
++	if (!channel)
+ 		return mcc_frame(rfcomm_frame, indent);
+ 
+ 	/* fetching credits from UIH frame */
+@@ -402,7 +404,11 @@ static bool uih_frame(struct rfcomm_frame *rfcomm_frame, uint8_t indent)
+ 		print_field("%*cCredits: %d", indent, ' ', hdr->credits);
+ 	}
+ 
+-	packet_hexdump(frame->data, frame->size);
++	if (obex_channel(frame->index, frame->handle, channel, NULL))
++		obex_packet(frame, channel);
++	else
++		packet_hexdump(frame->data, frame->size);
++
+ 	return true;
+ }
+ 
+@@ -494,9 +500,13 @@ void rfcomm_packet(const struct l2cap_frame *frame)
+ 	print_rfcomm_hdr(&rfcomm_frame, indent);
+ 
+ 	/* UIH frame */
+-	if (ctype == 0xef)
++	if (ctype == 0xef) {
+ 		if (!uih_frame(&rfcomm_frame, indent))
+ 			goto fail;
++	} else if (ctype == 0x43 || ctype == 0x0f) {
++		obex_remove_channel(frame->index, frame->handle,
++					RFCOMM_GET_CHANNEL(hdr.address));
++	}
+ 
+ 	return;
+ 
+diff --git a/monitor/sdp.c b/monitor/sdp.c
+index ce06b73ec..25a718be8 100644
+--- a/monitor/sdp.c
++++ b/monitor/sdp.c
+@@ -29,6 +29,7 @@
+ #include "display.h"
+ #include "l2cap.h"
+ #include "sdp.h"
++#include "obex.h"
+ 
+ #define MAX_TID 16
+ #define MAX_CONT_SIZE 17
+@@ -423,7 +424,8 @@ struct cont_data {
+ 
+ static struct cont_data cont_list[MAX_CONT];
+ 
+-static void handle_continuation(struct tid_data *tid, bool nested,
++static void handle_continuation(const struct l2cap_frame *frame,
++			struct tid_data *tid, bool nested,
+ 			uint16_t bytes, const uint8_t *data, uint16_t size)
+ {
+ 	uint8_t *newdata;
+@@ -437,6 +439,7 @@ static void handle_continuation(struct tid_data *tid, bool nested,
+ 	if (tid->cont[0] == 0x00 && data[bytes] == 0x00) {
+ 		decode_data_elements(0, 2, data, bytes,
+ 				nested ? print_attr_lists : print_attr_list);
++		obex_sdp_scan(frame, data, bytes, nested);
+ 
+ 		print_continuation(data + bytes, size - bytes);
+ 		return;
+@@ -489,6 +492,8 @@ static void handle_continuation(struct tid_data *tid, bool nested,
+ 
+ 		decode_data_elements(0, 2, cont_list[n].data, cont_list[n].size,
+ 				nested ? print_attr_lists : print_attr_list);
++		obex_sdp_scan(frame, cont_list[n].data, cont_list[n].size,
++								nested);
+ 
+ 		free(cont_list[n].data);
+ 		cont_list[n].data = NULL;
+@@ -641,7 +646,7 @@ static void attr_rsp(const struct l2cap_frame *frame, struct tid_data *tid)
+ 
+ 	bytes = common_rsp(frame, tid);
+ 
+-	handle_continuation(tid, false, bytes,
++	handle_continuation(frame, tid, false, bytes,
+ 					frame->data + 2, frame->size - 2);
+ 
+ 	clear_tid(tid);
+@@ -689,7 +694,8 @@ static void search_attr_rsp(const struct l2cap_frame *frame,
+ 
+ 	bytes = common_rsp(frame, tid);
+ 
+-	handle_continuation(tid, true, bytes, frame->data + 2, frame->size - 2);
++	handle_continuation(frame, tid, true, bytes, frame->data + 2,
++							frame->size - 2);
+ 
+ 	clear_tid(tid);
+ }
 -- 
 2.43.0
 
