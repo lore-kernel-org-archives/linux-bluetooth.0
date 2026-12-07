@@ -1,98 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667373;
-	b=YT4jh4NKHWUDTm1/Ggt/v0QeVp1p/pHpAemWeCHiWmDSEEcrfupMQZBZlQ9i/qVIU2TJ
-	 C1smBPHIzi4Wg+hKBndeRju6C734DphlsTT8UX7rJQQM3NbKrHTjBQaERAtPEzpugq2JO
-	 2dZjI5Lj0GWbdYRqylHbFpCXaOdmHJ+smUYhljApfYMMkBoGumnDh712isL4sJAdyf67T
-	 PKRckrJB78WFHs5pNzgPYXcDBY2+0A6wTKwAaWCziF71W7ko7BcoIvb+pYN4PN4Z1qwPa
-	 vU+YaXEsV3xnkSG6REjg3SWXUFMOQ3itbL4BNvBDtd8yDaSDWi+iVCOO/ZPTUiycPwA==
+	t=1796667971;
+	b=YH4tc6h+WDzy7mMn646f4gfU6nW1Ew+HDYO7zx5YpobN8a4GTEWC9tiIF0AjIHE6REDl
+	 Sph0ssZaLHkn3sDdvLI2+oqZdzqQBCzWXq2cZDHxg79HzeVS92BVdDHRJSC783vhxQ2MY
+	 BmJ0MbDW3jhbEHnJYBp+8chIIighpOt69TLUEkkB+m5fGQoIRhA1ccdjA+eVr4sHEodBj
+	 rQZgZLS+Q2OuqzsRaqIiGl1c4GUPG1KapzlDLNsRo4dsFShNww5gWYfZa5sKebAwZNr7f
+	 k883NJVGGIs4f2B71opT8n1OHOvlWuryPxqW4own5MUtL8MsYH54gEyDZfFCIabg3Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667373;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=OCv5Xph4DR/wGamwzGJb9hW45QJCFodBh4vhmdmM6Xc=;
-	b=bkrukqE9oWXRyydti3Dgw4EK0x7bAMFYT+2qB14LqnDPfkZluc9+qbP3tcNEVUG8SNEn
-	 X7VJXCem7rxW3mSjMLdhaaOIKtVmZgZoOfcws8HUZ30FI/xaVOalN1oGR2EkkvF0tv1vm
-	 oTpQ9rQrgkS71NNUWfSmdFUVZb1q/SkeEzfJH18JMMKFlEUAq0itnXGejffNSPXMxu9Ol
-	 t+ZvMfQlK9mOkyYiMbL+ag6rLzoyroCJuLZvcr/7hgZdn00CGfhA1NueycKAk63bKYvVh
-	 rSWPDSRymSJbJK14XkOLmyVlJCetE4DQab1wH6MKKa3zR8oook0x0q4AHeAge/3aixQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667971;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=JBOo/3wEWNLPRpxqYy3AsVI8L/riP+ITPWEYXxhkU48=;
+	b=3zVmwhAEAeEECidDsHZ4SwvftsWuK1gTKRi2akkYuG167x3Vy4OFjIRQMV1bWmFfwIwp
+	 WqNwj8wzFM0WBe6mt5LgM24D62kTQqM90MSXMYzmbi9ANNcAbY7//wkdZsgFkgxuTIZAU
+	 Arnvf2a3Sw6iZul6ArLl16D+iJWrWmadmxD7bQxp6wuMDHui9jlfY57tkhMPUxmol4Djq
+	 RcS8HcmlhCfpe3uSCL30laYL6sUpCMvzYiXLf4AoVRTF2JZPGBXeIZgrofsiYuh7IkrdI
+	 dOUDVhn6QRU85H6LD1FxBPmMvCNp9YldcTNM8swEDiXxO3sC+JbVPButlPZNL2e8B1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DvcmHkaq;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cMtzTrLP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F149606A335
-	for <linux-bluetooth@vger.kernel.org>; Mon,  7 Dec 2026 18:16:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F149606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D9DF606A6A7;
+	Mon,  7 Dec 2026 18:26:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DvcmHkaq
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-387486ad5abso6370568eec.0
-        for <linux-bluetooth@vger.kernel.org>; Mon, 07 Dec 2026 10:16:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796667372; x=1797272172; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OCv5Xph4DR/wGamwzGJb9hW45QJCFodBh4vhmdmM6Xc=;
-        b=DvcmHkaqjODjHMv0mNX4endHSMxkeFLYfEwiLEtO5K/mN8I7L29QATRox/HTQAerhO
-         iUrYPmPYMqdtna9XV6maDYVzPGyTImt330SGArcEU8l59l8wpESZYFoUs/aIFrHIrRW/
-         /nJ5t36Jp505lY1W3OwATNb0iHunRcNZ+SCPaRRgwJy/23biHtjqBoBEoz+3eYZvKQcK
-         wCmfPqLIIapcN/tGWSZwSYBSbS3u4dbUJOaxNFwfk2ASbU7+4Ad/1dgK+iL82wp8CwZ1
-         0XU7R4Qq9YN62vLlgNrAc6y34JvHT+gNF65S4MmPJB0J32v0TVmwf+VWNpDuwTSjYxbt
-         Rjyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796667372; x=1797272172;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OCv5Xph4DR/wGamwzGJb9hW45QJCFodBh4vhmdmM6Xc=;
-        b=II8ySsYas8sysFHPsIH/gRATx8+9JYCi1IteDjNzezP1PbKpssod2L6Y4xszKEk+Oi
-         dwsKee359SmaGESg+SgB2bhWBXenORs/su81mdpgxuZ2RilEgGSEcpWWRtmi43MhM3UW
-         l6ewCO9QU5om4/PXvbegUtqkGlDG6128R6ljQVTL4LECzoFKRvTn4lucTjC4KPt6MaFj
-         r3Xml0+RNAs7H2wmnp6o4b4FWNYCC88P/lWbhp53wfyVtphclqrPayd/X+kfWY710f05
-         AiNPHoK/yIM0glJtrea1684cU6UHqaL8qCRgqBGp2yx0bXqhJ2wcNe652bcd97XlhtAx
-         SgKA==
-X-Forwarded-Encrypted: i=1; AL+hErExKB9XFCz8ioqGTG5iPH0TGDuofbySt5dGf1rPeui9Cu6tnm0MqFTgAF0xEkZTRr1qNg3WCi91G3AkyzerjDQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH8St5zqSma9M5mAC0vngiiBNfeaXJsknNZWeAOaKwpm1yFeYOB
-	rbS7waHZlvgEBZXglYV9oEkn0qr4bK0cvvdAJ9JNUCC6dlA+lZf/f4eP
-X-Gm-Gg: AZFdTZcEk4XVvQ7n7LaU5gNu/0IZh2NoFoRx90yZXTcjoB02FU+pRKUdkBu53YgK/Pw
-	PBmviXA5h/aT0S1K6EtslcT0Rg/kGfgPGLOmjN2uV6iP5k2h2BHw/9YCcPGJCvDVJplpXo+8eod
-	9IcRywQk6Ugl41gl1fJpoxzmRnL+9i4UggY1cjtsgUIBFrN8JAjWW6vkmNyWoEIu4JmWAtu5lZD
-	E2kK/+YtjfuoCxrCw7dtJkuoSfpvg4cDjeb8XwyzfaMZfKKbInGue2XmXSQB1KXNzHwqfI4mYrI
-	ZMlkv81Mpr5HKpHi00B+jgPjrvkyAfw2Fp0ixBLrEXDxVV9XCkqBHY2lOpo289GTe6wXSwW5vSu
-	KXeLSno7AGTg9LrQjjdkXp/nwjZzprCDANgR1/oFNDzhhuQNO6ZWVXnHUOwAek5b5aNO4W8fIXr
-	VT08Ny2P0xDdLXeh71a7HF04MlCLH5gyo2eaaMzzlgGcOOKif81EP2aunJRF7tFPDQd65ph83IL
-	Irez+KRM3YQU2mIFH2GRUB5Fo8pkSilhTKrx0RDbvQacisRUZICkhxjvEnYXUWeXhOWlaKRUGts
-	O2LzcgWVuWxEM7Jvgac3yZNCVA3rAtiim6LLXtP9xZV8M3pmZDStBI0dH3tRGIe0W7c=
-X-Received: by 2002:a05:7301:fe94:b0:36f:551:2bd5 with SMTP id 5a478bee46e88-387521ec3b9mr11497501eec.32.1796667372011;
-        Mon, 07 Dec 2026 10:16:12 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm51612174eec.21.2026.12.07.10.16.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 10:16:11 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-bluetooth@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 1/2] Bluetooth: btusb: Use a PM reference during QCA memory dumps
-Date: Mon,  7 Dec 2026 10:16:02 -0800
-Message-Id: <20261207181602.3668550-1-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261204185017.1687516-1-praneethb2002@gmail.com>
-References: <20261204185017.1687516-1-praneethb2002@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cMtzTrLP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA7DA1F00A1D;
+	Mon,  7 Dec 2026 18:26:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796667971;
+	bh=JBOo/3wEWNLPRpxqYy3AsVI8L/riP+ITPWEYXxhkU48=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cMtzTrLP1fYCnmLF33CB64idBoeDy8GLTjBn/fdAelb750AdDv360bUUUZvwoUmUV
+	 3b+cBirtqAA6Z+ow4T/mCzDQbRDo3jRGl35nITjmdUs7f1MV8pvc4zDbTZy4SsOsWr
+	 UDVSz6PEP3r6cJXFnxSPnn51nIYIHWfWERm57F1H6bqnmTqQ6R5vXOlgkSMtNfPt8Y
+	 hS8G5ZgyackBJxZm+Ni4B3RmNhA9oEOLD0s3teEzzgtNcs6JleRDWoLYLx7wvkITdU
+	 xH6DdBvYmIz04hKCM6yuU1RuMg4DJNCcyYuKHHs+JqW4+hGIAdu9996meqCFfFfhkj
+	 Hxu+SjTcyIjog==
+Date: Mon, 7 Dec 2026 10:26:09 -0800
+From: Drew Fustini <fustini@kernel.org>
+To: luiz.dentz@gmail.com
+Cc: Thomas Gerner <thomas.gerner@muenchen-mail.de>, marcel@holtmann.org,
+	luiz.dentz@gmail.com, guoren@kernel.org, wefu@redhat.com,
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu,
+	alex@ghiti.fr, linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v3 0/2] Enable bluetooth on BeagleV-Ahead
+Message-ID: <axb6QRZYa_D93MUA@thelio>
+References: <20261130152100.164892-1-thomas.gerner@muenchen-mail.de>
+ <179640060590.1250723.3545398333493615094.git-patchwork-notify@kernel.org>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -102,12 +62,44 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179640060590.1250723.3545398333493615094.git-patchwork-notify@kernel.org>
 
-Please drop this series, both patches. It relies on the kernel-doc of
-usb_enable_autosuspend() and usb_disable_autosuspend(), which asks for
-the udev device lock. But both only call pm_runtime_allow() and
-pm_runtime_forbid(), which do their own locking. Hans de Goede pointed
-this out on the related CSR RFC:
+On Fri, Dec 04, 2026 at 04:10:05PM +0000, patchwork-bot+bluetooth@kernel.org wrote:
+> Hello:
+> 
+> This series was applied to bluetooth/bluetooth-next.git (master)
+> by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
+> 
+> On Mon, 30 Nov 2026 16:20:49 +0100 you wrote:
+> > The single board system BeagleV-Ahead uses a Ampak AP6203BM chip for wifi
+> > and bluetooth. Wifi is already enabled for this board. The bluetooth
+> > module of the chip connects by UART and PCM to the TH1520 SOC. The PCM
+> > interface is currently not used because of missing I2S drivers for the
+> > SOC and may be added with a later patch.
+> > 
+> > This patch set enables bluetooth.
+> > 
+> > [...]
+> 
+> Here is the summary with links:
+>   - [v3,1/2] Bluetooth: btbcm: disable read tx power for BeagleV-Ahead
+>     https://git.kernel.org/bluetooth/bluetooth-next/c/878acc0cafde
+>   - [v3,2/2] riscv: dts: thead: Bluetooth: Enable bt on BeagleV-Ahead
+>     https://git.kernel.org/bluetooth/bluetooth-next/c/c682d192a77e
 
-https://lore.kernel.org/all/3a36f24f-c7a4-4b9e-b35d-7f046ddf4717@kernel.org/
+Hi Luiz, I would normally take the dts through thead-dt-for-next once I
+see the driver applied. Mark resolved in linux-next for now [1], but I
+think there will be a conflict when Linus handles the net and soc tree
+pull requests.
+
+Do you want to drop patch 2/2?
+
+I could fix it up and apply it to thead-dt-for-next. If next is clean,
+then I could send a new pull request to the soc tree.
+
+Thanks,
+Drew
+
+[1] https://lore.kernel.org/lkml/axbH-EbikAWVQaf5@sirena.org.uk/
