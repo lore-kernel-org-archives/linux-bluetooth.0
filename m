@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658585;
-	b=uYpcTX5R22vpCOIp7Kb/EqLuhnTb1FPAMN4W/DXX25N6YxCbZNAJF6CFC9ggffNM/PDq
-	 mjQ2eNEFd6Dmspkyo+CROUv+Y4PjFBijeqAMvz5rpFW9naAD0ecU5zC4PqoMlgDKMQt0W
-	 5UNw/eUdaWQhpmUjBYo5PHWNFAF98pzeW+vFdFsigXlzTbxx0ndigD182Dm6XHXltMQbS
-	 HVnlt3JmMmpjKypkSQd2ineQcEyj6gBvhIl/eWZe27j1h91zF4u//5KlSM7Yk95cO/dBh
-	 Z8UGx5jOKyXny1XvxJlz6SW8gZS8azK9QPJm2Suff5N70xfDlfIbvwxAxyYGlRr97Cw==
+	t=1796658597;
+	b=D+7lUPKM+2zR0Kx9Su+v47FQfWe59zDU3J9x0qWWpCO1pSlOFqSMS6cUHmj5XwFYpN6p
+	 3Cdlt3YoiwL1Z1/oFfjBXnxX3k1xyNeDKunv4fxNJLDFJtDTiTkJ3D8GtHfyBOGlq2bc9
+	 MwfWDiOrRMTi7QJhBY3hOZflyVCegcsGkLNmx45P+jQNh/ZQYKWeJ9MqRP2nLXZQl7m4/
+	 luxBx0DAgNXoeKn0m9pyYmut8uxFMXV0hq48EIQWUOOq2z3FucIbTLfk3NLav4sdvX5Ou
+	 xezeMvFt6oq2d0G0iSHT2SMBdkCytiBcp8oCEIubO/DRu6LXrU0vwbiaI+wCDNW3BcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658585;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658597;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=eDz9F30E3YUYfbd4bQ4C7RAZRzoL0ERhhrbULjC2AEg=;
-	b=0VTWgzs3/TJBTmsGti/sYI2JZ/p1KAb5AfgcNc9islWnNID4Dss1HndknSfLBwByiqgc
-	 U8XPRKAZZDWZBic2XXormzTzhfhGQhrrtlsFXBj43E8YqxRu6Ia5iUSE9aaFcGBiOejsk
-	 Z0cLnCpwVhfBDlgq7wh8qbgz0jruu6EOW+Qm5FQbDQDlKeoRWwc3Ztp8ge7VBehAO/fiO
-	 aLaHsU8IAs3IDf8xxzsAi/azuteGYxLhyV3vgWxh+1R+VshlGwCET6wAA7P4yJTjvtoMZ
-	 ZFOi0ek5UzVUXvy4xV7RQy4KseZ9nIBIiPTbWchjThO967I3OBKOBLu/d5jS4i52aKg==
+	bh=FkFKCYXfwW9GWxktzMZzCo+daXI1qZXWrJIROL+5z04=;
+	b=OSi1qDNGvZQPGqCRKL3TZ/hvQ2e+xXX+umCU5t+Ac4BaLSStuW/Bq5yQWGNyIN6GojYf
+	 Rbj1NGZL3DC5Nkb6KScgE7yhCkQnySg4UO9gas5KqEB817cqlOooeXmXfLJRw7wBu6r0x
+	 VwsX7W4+tImkY5TTG3U1iCGKUvt3PYJ8pfqdWRnPYJpoDPt7DcjExsSvhlWtTuX5j8ZOM
+	 4NYZ65PXigVCRFu0O8LLa5dkWtjFKjL+CfE004DIhGEpjthQBrXCzWgWhJeSkTK+/AReq
+	 t1Z78CfN/HalFhP8Khm8mpoIWkWKkTTRwgclVFn152GebZ4Q1juRMou+W6jBX1S1o/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P9TYJEc/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L/FxsAPF";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0440C606A321;
-	Mon,  7 Dec 2026 15:49:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35C22606A321;
+	Mon,  7 Dec 2026 15:49:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9TYJEc/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 681951F00936;
-	Mon,  7 Dec 2026 15:49:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L/FxsAPF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 679401F0093B;
+	Mon,  7 Dec 2026 15:49:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796658584;
-	bh=eDz9F30E3YUYfbd4bQ4C7RAZRzoL0ERhhrbULjC2AEg=;
+	s=k20260515; t=1796658596;
+	bh=FkFKCYXfwW9GWxktzMZzCo+daXI1qZXWrJIROL+5z04=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P9TYJEc/Pawz997IN9C0HXUGa0Maqlm3D1hMXFv50VQ7jl+G+wyaTNE3cvF5ZB2Hw
-	 IUK4cnHx8rY2lPm7kU0T3UXkPsvmO8Ge1uZQSP+82DSuTkIufR/n+9emanv/lBLdby
-	 tUDErf+kLAsR43XHb4XTg+RllSBtRYNDEj8rLVzt5z6MBLGceG+ZlL6WTZX3/y0eoL
-	 fq3McpAcUfWVT6MIqfjhc0pO8IdiLUi0xXf6RQS6JWuG7EDkSEHCxttppcsdmtpNKU
-	 Asa/jvelDKzeiWaOMLmkzwC5FL9FrtRK6VM2QYyRF0Fyz1b9pVfpj+5nScU5KMLXCP
-	 HWwpdYoBVAc0A==
+	b=L/FxsAPFIhuY78naQDwTOzXOEIfXr+25+xgg9yuZPxTKcpJ+1yo3wepilZh8qU0US
+	 7K1Vd2O3fVo5sXLb+N30UsFJPz2X5taTNUfcWWnf6VPoVxDl5ethIDA+UVwDcSkfGJ
+	 SRUe7p28swtjalEE3G8caJbnObTKxHAtW7jRf3fq6kPgs/16xj6cmwY0wqAY5yFU1d
+	 w4XPUA1sgmyT3ZIQ5ugliD/vFuSWuyEmWqAGLB8ytfHOL7ZpmkvcOirbGuiH+Ntwyc
+	 Naq4sEbx7bfVPBF1Hy3miA7m6ov29jDfXrXGYTALbwItuZ1xnkaZpaktlCh8FmBB8V
+	 QQCUwzmGvMj6g==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Marcel Holtmann <marcel@holtmann.org>,
 	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Jukka Rissanen <jukka.rissanen@linux.intel.com>,
-	Johan Hedberg <johan.hedberg@intel.com>,
+	Ho-Jeong An <tedd.an@intel.com>,
+	Kiran K <kiran.k@intel.com>,
 	linux-bluetooth@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 04/10] Bluetooth: 6lowpan: Serialise device teardown with peer insertion
-Date: Mon,  7 Dec 2026 15:48:25 +0000
-Message-ID: <20261207154915.2417-5-lee@kernel.org>
+Subject: [PATCH 06/10] Bluetooth: btintel_pcie: Validate cr_tia in TX and RX MSI-X handlers
+Date: Mon,  7 Dec 2026 15:48:27 +0000
+Message-ID: <20261207154915.2417-7-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261207154915.2417-1-lee@kernel.org>
 References: <20261207154915.2417-1-lee@kernel.org>
@@ -65,196 +65,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When the last peer disconnects in chan_close_cb(), devices_lock is
-released while the device remains on bt_6lowpan_devices until
-delete_netdev() later triggers NETDEV_UNREGISTER.  Meanwhile,
-chan_ready_cb() calls lookup_dev() outside devices_lock and later
-attaches the peer, allowing a concurrent chan_ready_cb() or
-disconnect_devices() to race with device destruction and cause a
-use-after-free or double unregistration.
+btintel_pcie_msix_tx_handle() and btintel_pcie_msix_rx_handle() read
+cr_hia and cr_tia from DMA-coherent device memory and validate only
+cr_hia against the queue count.  A corrupt or malicious device can set
+cr_tia >= count, causing an out-of-bounds access into txq->urbd0s or
+rxq->urbd1s on the first iteration of the ring loop.
 
-Unlink the device from bt_6lowpan_devices under devices_lock in
-chan_close_cb() and wait for an RCU grace period before tearing it down.
-In chan_ready_cb() and setup_netdev(), allocate the peer first and
-perform device lookup and peer insertion atomically under devices_lock
-so a dying device cannot receive new peers and a newly registered device
-is never published without a peer.
+Read cr_hia and cr_tia with READ_ONCE() and bounds-check cr_tia as well
+as cr_hia before indexing the ring arrays.
 
-Fixes: 18722c247023 ("Bluetooth: Enable 6LoWPAN support for BT LE devices")
-Closes: https://sashiko.dev/#/bug/linux-d3253c60-57da-43b7-87ea-fa5f722d4240
+Fixes: c2b636b3f788 ("Bluetooth: btintel_pcie: Add support for PCIe transport")
+Closes: https://sashiko.dev/#/bug/linux-d1b8e3bb-a1f7-4aa8-9b4c-7b65b802ea12
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- net/bluetooth/6lowpan.c | 86 +++++++++++++++++++++++++----------------
- 1 file changed, 53 insertions(+), 33 deletions(-)
+ drivers/bluetooth/btintel_pcie.c | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/net/bluetooth/6lowpan.c b/net/bluetooth/6lowpan.c
-index 655e51856edc..613bfe0dcd47 100644
---- a/net/bluetooth/6lowpan.c
-+++ b/net/bluetooth/6lowpan.c
-@@ -221,6 +221,18 @@ static struct lowpan_peer *lookup_peer(struct l2cap_conn *conn)
- 	return peer;
- }
+diff --git a/drivers/bluetooth/btintel_pcie.c b/drivers/bluetooth/btintel_pcie.c
+index ab24c3c75f1b..8b1796214146 100644
+--- a/drivers/bluetooth/btintel_pcie.c
++++ b/drivers/bluetooth/btintel_pcie.c
+@@ -2735,16 +2735,17 @@ static void btintel_pcie_msix_tx_handle(struct btintel_pcie_data *data)
+ 	struct txq *txq;
+ 	struct urbd0 *urbd0;
  
-+static struct lowpan_btle_dev *__lookup_dev(struct l2cap_conn *conn)
-+{
-+	struct lowpan_btle_dev *entry;
-+
-+	list_for_each_entry(entry, &bt_6lowpan_devices, list) {
-+		if (conn->hcon->hdev == entry->hdev)
-+			return entry;
-+	}
-+
-+	return NULL;
-+}
-+
- static struct lowpan_btle_dev *lookup_dev(struct l2cap_conn *conn)
- {
- 	struct lowpan_btle_dev *entry;
-@@ -654,9 +666,9 @@ static struct l2cap_chan *chan_create(void)
- 	return chan;
- }
+-	cr_tia = data->ia.cr_tia[BTINTEL_PCIE_TXQ_NUM];
+-	cr_hia = data->ia.cr_hia[BTINTEL_PCIE_TXQ_NUM];
++	cr_tia = READ_ONCE(data->ia.cr_tia[BTINTEL_PCIE_TXQ_NUM]);
++	cr_hia = READ_ONCE(data->ia.cr_hia[BTINTEL_PCIE_TXQ_NUM]);
  
--static struct l2cap_chan *add_peer_chan(struct l2cap_chan *chan,
--					struct lowpan_btle_dev *dev,
--					bool new_netdev)
-+static void unregister_dev(struct lowpan_btle_dev *dev);
-+
-+static struct lowpan_peer *alloc_peer(struct l2cap_chan *chan)
- {
- 	struct lowpan_peer *peer;
- 
-@@ -665,26 +677,17 @@ static struct l2cap_chan *add_peer_chan(struct l2cap_chan *chan,
- 		return NULL;
- 
- 	peer->chan = chan;
--
- 	baswap((void *)peer->lladdr, &chan->dst);
--
- 	lowpan_iphc_uncompress_eui48_lladdr(&peer->peer_addr, peer->lladdr);
--
--	spin_lock(&devices_lock);
- 	INIT_LIST_HEAD(&peer->list);
--	peer_add(dev, peer);
--	spin_unlock(&devices_lock);
- 
--	/* Notifying peers about us needs to be done without locks held */
--	if (new_netdev)
--		INIT_DELAYED_WORK(&dev->notify_peers, do_notify_peers);
--	schedule_delayed_work(&dev->notify_peers, msecs_to_jiffies(100));
--
--	return peer->chan;
-+	return peer;
- }
- 
--static int setup_netdev(struct l2cap_chan *chan, struct lowpan_btle_dev **dev)
-+static int setup_netdev(struct l2cap_chan *chan, struct lowpan_peer *peer,
-+			struct lowpan_btle_dev **dev)
- {
-+	struct lowpan_btle_dev *existing;
- 	struct net_device *netdev;
- 	bdaddr_t addr;
- 	int err;
-@@ -707,21 +710,14 @@ static int setup_netdev(struct l2cap_chan *chan, struct lowpan_btle_dev **dev)
- 	(*dev)->netdev = netdev;
- 	(*dev)->hdev = chan->conn->hcon->hdev;
- 	INIT_LIST_HEAD(&(*dev)->peers);
--
--	spin_lock(&devices_lock);
- 	INIT_LIST_HEAD(&(*dev)->list);
--	list_add_rcu(&(*dev)->list, &bt_6lowpan_devices);
--	spin_unlock(&devices_lock);
-+	INIT_DELAYED_WORK(&(*dev)->notify_peers, do_notify_peers);
- 
- 	err = lowpan_register_netdev(netdev, LOWPAN_LLTYPE_BTLE);
- 	if (err < 0) {
- 		BT_INFO("register_netdev failed %d", err);
--		spin_lock(&devices_lock);
--		list_del_rcu(&(*dev)->list);
--		spin_unlock(&devices_lock);
--		synchronize_rcu();
- 		free_netdev(netdev);
--		goto out;
-+		return err;
- 	}
- 
- 	BT_DBG("ifindex %d peer bdaddr %pMR type %d my addr %pMR type %d",
-@@ -729,10 +725,20 @@ static int setup_netdev(struct l2cap_chan *chan, struct lowpan_btle_dev **dev)
- 	       &chan->src, chan->src_type);
- 	set_bit(__LINK_STATE_PRESENT, &netdev->state);
- 
--	return 0;
-+	spin_lock(&devices_lock);
-+	existing = __lookup_dev(chan->conn);
-+	if (existing) {
-+		peer_add(existing, peer);
-+		spin_unlock(&devices_lock);
-+		unregister_dev(*dev);
-+		*dev = existing;
-+		return 0;
-+	}
-+	peer_add(*dev, peer);
-+	list_add_rcu(&(*dev)->list, &bt_6lowpan_devices);
-+	spin_unlock(&devices_lock);
- 
--out:
--	return err;
-+	return 0;
- }
- 
- static inline void chan_ready_cb(struct l2cap_chan *chan)
-@@ -740,25 +746,37 @@ static inline void chan_ready_cb(struct l2cap_chan *chan)
- 	__must_hold(&chan->conn->lock)
- {
- 	struct lowpan_btle_dev *dev;
--	bool new_netdev = false;
-+	struct lowpan_peer *peer;
- 
- 	if (!try_module_get(THIS_MODULE))
+ 	if (cr_tia == cr_hia)
  		return;
  
--	dev = lookup_dev(chan->conn);
-+	peer = alloc_peer(chan);
-+	if (!peer) {
-+		l2cap_chan_del(chan, -ENOMEM);
-+		module_put(THIS_MODULE);
-+		return;
-+	}
-+
-+	spin_lock(&devices_lock);
-+	dev = __lookup_dev(chan->conn);
-+	if (dev)
-+		peer_add(dev, peer);
-+	spin_unlock(&devices_lock);
+ 	txq = &data->txq;
  
- 	BT_DBG("chan %p conn %p dev %p", chan, chan->conn, dev);
- 
- 	if (!dev) {
--		if (setup_netdev(chan, &dev) < 0) {
-+		if (setup_netdev(chan, peer, &dev) < 0) {
-+			kfree(peer);
- 			l2cap_chan_del(chan, -ENOENT);
- 			module_put(THIS_MODULE);
- 			return;
- 		}
--		new_netdev = true;
+-	if (cr_hia >= txq->count) {
+-		bt_dev_err(data->hdev, "TXQ: invalid cr_hia %u", cr_hia);
++	if (cr_hia >= txq->count || cr_tia >= txq->count) {
++		bt_dev_err(data->hdev, "TXQ: invalid cr_hia %u cr_tia %u",
++			   cr_hia, cr_tia);
+ 		return;
  	}
  
--	add_peer_chan(chan, dev, new_netdev);
-+	/* Notifying peers about us needs to be done without locks held */
-+	schedule_delayed_work(&dev->notify_peers, msecs_to_jiffies(100));
- 	ifup(dev->netdev);
- }
+@@ -3460,8 +3461,8 @@ static void btintel_pcie_msix_rx_handle(struct btintel_pcie_data *data)
+ 	int ret;
+ 	struct hci_dev *hdev = data->hdev;
  
-@@ -823,7 +841,9 @@ static void chan_close_cb(struct l2cap_chan *chan)
+-	cr_hia = data->ia.cr_hia[BTINTEL_PCIE_RXQ_NUM];
+-	cr_tia = data->ia.cr_tia[BTINTEL_PCIE_RXQ_NUM];
++	cr_hia = READ_ONCE(data->ia.cr_hia[BTINTEL_PCIE_RXQ_NUM]);
++	cr_tia = READ_ONCE(data->ia.cr_tia[BTINTEL_PCIE_RXQ_NUM]);
+ 
+ 	bt_dev_dbg(hdev, "RXQ: cr_hia: %u  cr_tia: %u", cr_hia, cr_tia);
+ 
+@@ -3471,8 +3472,9 @@ static void btintel_pcie_msix_rx_handle(struct btintel_pcie_data *data)
+ 
+ 	rxq = &data->rxq;
+ 
+-	if (cr_hia >= rxq->count) {
+-		bt_dev_err(hdev, "RXQ: invalid cr_hia %u", cr_hia);
++	if (cr_hia >= rxq->count || cr_tia >= rxq->count) {
++		bt_dev_err(hdev, "RXQ: invalid cr_hia %u cr_tia %u",
++			   cr_hia, cr_tia);
+ 		return;
  	}
- 
- 	if (!err && last && dev && !atomic_read(&dev->peer_count)) {
-+		list_del_rcu(&entry->list);
- 		spin_unlock(&devices_lock);
-+		synchronize_rcu();
- 
- 		cancel_delayed_work_sync(&dev->notify_peers);
  
 -- 
 2.56.1.915.g69d5ec7298-goog
