@@ -1,102 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796674692;
-	b=vQJirPUStWgkqoUfKS6z2cAxbPz2TdNa/Zoki9RJxqkt55zI7fXwZR/E/8I3XGuOUF24
-	 NWlZP7P++/OSlj4VuAZcKTv4qKK9aIAZpW1VRrQwK6aj0BojKRJ4jo44r78IWi3aUD/PE
-	 CeOv83G63IlWY36tKyqxe4WXQ4fBv+Q0EtV5cUaH5vJkTc242g4Fuvsx2ZGY0+KYr2G3i
-	 AqprL8N5AjR0QCgsQUcqNI7QpQ/cdDpiC28pP5D2DMBx7wfQ26lSHlZRz2Ybx6t12iXtu
-	 Q0QNqRnLEjdTJ3e2hxG70N6H74iKXE5tg5JLKEbqfQsTqk33Gp7SjhrrlFa3fEWPqgw==
+	t=1796674855;
+	b=YuowhHJX/zaZNwubMDL9gQulosjfB4/q9PkuLHFHBkOKSgOAwrIAl5cUCctcOVOR+tFy
+	 ZW8plCsKPOHAEs32CVbDbkv4UL2xoXUeUkK44BEzCJU05W02dC0iiQO+LUEh223SBhiB1
+	 ePtfP/7Q19HtrESRD4h0FGWw5Y0d2tnAmtpk8T5VtC7zCniZrt6ZsOnzYgTWUur67XMRO
+	 npPOUcQoC6Hzt4rMAP35DVSGt3Q1HF4TyN+KS/HJ28cUzrndg2b0c7fQhTsoOh1/1cejQ
+	 dMLVxCC7dqAnzBTi7uzADNjkhDNSzXAAhmm8IT+wMzE6CM1rj9ZcFI5BUKlnTDYRHpQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674692;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674855;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5m8JmeIeB/D9jJ3kGYYgqQ4ONuLt2KlFg11ctmTzhA8=;
-	b=zxalysnFrQ68iftuHMQbHosH5tDAeYMMhptzVhgE7MEyNhJTXnVMEsyJaBkNqELUhFV9
-	 xW+c2QSogOSNiqNUk3DdfSScm/dra6EFNEGukQaLTK/AolnSWn9Wh/0nkvgOvm9zRtf84
-	 45Gg9KuDg9CpWSumPY97cUdrlaJmNPfKs7ISBufn9eXjtT4neYvruJx6/Z0JvpiG47p7w
-	 DJmGuYbweU3XGzqsQL30+jiWBlWghK7NyIUxLYJk+S1vEWeYUf4jmTCAttAYyQ/Djtziu
-	 kVW53qaQL41tajWvSait7QcBl2CCGbp9EwVHRO6Q9q3zAXGaInbNOPNb/44w9rNf2Lw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=2eiSZGky8yhRlTVxJ+sZ2NJuUmxuGPSsT2u7wRD+46g=;
+	b=3l/T7I9cnsxIktCYyjIgKQo05tyBgNJnMS63DcTRQz36iJtkQ8x/thp0aEehWM+fKq9r
+	 zoO2pVhoRooUV+fUQzoHFQ/OzvbFWcWUpoluS0gQyBYkbGWlMMKpJZneAAdkXxisWuqJC
+	 GPboAa4znKsrgk1mNyCPXf5pViRgYm9kiE0LwN1d6BFiPoxx9RZLk/eqsKctRyx83iRRt
+	 BIEV8OitEjGCZ/waAQOufnw7WxS+TxZWiXSTExhVwolToIED9hPA3Y8jOqDtsLcHgJ22k
+	 QCK8hLfebVERVxjcGHE5YWsZk3nmrfHYZy3cI3ZksfrDOGs4Ajtr8MYMnZ3+5gxwysQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tTjDIL1M;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
-Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qh+rzEqF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
+Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69361606A31C
-	for <linux-bluetooth@vger.kernel.org>; Mon,  7 Dec 2026 20:18:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69361606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF541606A31C
+	for <linux-bluetooth@vger.kernel.org>; Mon,  7 Dec 2026 20:20:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF541606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tTjDIL1M
-Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b6fc6923f7so27681617b3.3
-        for <linux-bluetooth@vger.kernel.org>; Mon, 07 Dec 2026 12:18:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796674691; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qh+rzEqF
+Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b4e2fcc300so34125677b3.2
+        for <linux-bluetooth@vger.kernel.org>; Mon, 07 Dec 2026 12:20:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796674854; cv=none;
         d=google.com; s=arc-20260327;
-        b=bX+8Bg/6G6kIcmo2IChpwSQJsBIjor0B9QVxbyKgG3BuvYB+Phbn82DRI9Npu3JKqD
-         vU+I///3guGDsOo5l1qWeL5PyJBUxgTNr2PnN7eTVQOmP6Q+sr40W5uXJkMG/Qi8xZuC
-         2HkK+uSfJUsUtEZA9K4TTl0EGgXN/ZLJSzdq03M6+Fu4NhXXPdk1apMlfEOppLW+IrZN
-         ok6ZuZEw/K2IYNmDbGK+B+5/zHPo7mvSh/Liy1Lgohb+GUlYNdungvEzUXUeNnaTXo3m
-         FSbm5cNWkPsti899HHSKUIXUNqtUZ1ddzXciE7wDjEtt85OAvj61HX2BYcsrpUX8IxUY
-         Jzeg==
+        b=o1Eny4BzPj/rWFAQfaLRz0eOAG+rnIN9XpKwfVOsu3n26eFZEgtXvOqwtjV9NjoZwE
+         nP1pKbHOhq9TVDo2QTj5nRFUShTHCzL4PByIWSnw4ilk6H+mixkLXFo6wXjjTmNTkiTK
+         tgq8ik+y+75rFZNDkRGlRDagcN/0hd11WUGMNaldDTv6Vc3pZLjWy+CVbuKJopXd1JfS
+         unPOp5WC7J4Q1iVkQTZcokSeqTlk77CXJSkYL7aboT0xHNObF1WX4t21+iTGadoWc4ng
+         PlJQa2xB9Dtlb3uUoe0au/BQo3Y4DeLxdDAuq4jFnHCVyc38iHSgbK3Iw1XM6nxOO+uU
+         lLIw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=5m8JmeIeB/D9jJ3kGYYgqQ4ONuLt2KlFg11ctmTzhA8=;
-        fh=DCZ6OnwUaxv2uvmJ/hoWQhVg32Bpoc1s95FkK4w0pNg=;
-        b=HSKqBLXAqIWqwvHfoAcTPZp1vu+MEWHaEJhBh5VKm88RKJUBhrFrbqxXMG+Lm76HMw
-         vBjBch2BYDqiWcXQiyEX02Jw379U0pruYbrUu3hNPJ/vbGtYtCMVU2mOOqgRwzDSOehN
-         WRf6nOICgvB7+nVGgvCe+achxwYUfYdfewmLI6qWwMqUZmpYnQbSRoM+mGHxQ7Ug7zil
-         V4cKL+9pjSyRotZq6hfkNE5JXBX7aRrhzXhfNk54IH2vOh9JaU0H2ecAI1I5t8BFQEVH
-         DhDHPxu/hMGqgOKZHl+FD5yAR9PByPWl+nmYorb2qkDhYmdy9cDVKe99ojP1XaWfdqR4
-         CMPg==;
+        bh=2eiSZGky8yhRlTVxJ+sZ2NJuUmxuGPSsT2u7wRD+46g=;
+        fh=fJTvNhOwO3AM3tYUbNMUqA+BVc/up3gAa8zqoR5nDD4=;
+        b=SxWwpjQ7ZMqF3SfGtqNUkGSH0IJUmoe1Z2mHQgYBLx7jNCmviH13vdYfk60D4u7qbq
+         bRmifXTmYE4Oa3IEli3UdXOWzyoIoN/xhKhqCJLM8zm5IbOTa3ZYoDdPOX3OieoskRrd
+         6ZK+tGbHMxT2E9+x7Sc5fdWlrb4vFn49arheAWbr8yZ3n+mo41En0TowKzfNFvMIz9e4
+         +z6cmRwHrTReuNPlCtrywvZZmL+gIh6Rut+MOBzNG6DPINddT4TuQiPsrXJiVNM8vcvz
+         WGEakdm4X5D7j3fKpiS7ycwhYMm7ULBoagIXBB5qqCY3azbVo2oG/FRlo79oH2uiNmwL
+         iEHQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796674691; x=1797279491; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796674854; x=1797279654; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=5m8JmeIeB/D9jJ3kGYYgqQ4ONuLt2KlFg11ctmTzhA8=;
-        b=tTjDIL1MntJugziyXIS9w9TsNdTnBcxs+Ibv47vmSsQa6bJ4Cqnvn8FGfazpjyDIkt
-         X0+bKMNxKVsl0/84oqKD0utjjrq6IpNy4jHa1ffmhGZHx9yL2UjUQTtsWHCetr8QvYmW
-         K+8pbZjuEB7QvVZFlptduH4T1OSs+/tRi4s7O5i9yiqkJ53WQYBKaz/dQW27V82yZFBg
-         axcLpmDm0oKKv/9ZPVj7of0J+BhxAecW5zQpP/dtglyNgm8SGg4mDfOeNczIHne8eNPc
-         tZFoJ2Xc3l1suYleIjQQ1QaIH2Nz+Jqn4YdhmZ4ftgr2q14otKscR8jSG982QXuvKk3u
-         HEEg==
+        bh=2eiSZGky8yhRlTVxJ+sZ2NJuUmxuGPSsT2u7wRD+46g=;
+        b=qh+rzEqF5ccUYoaqtc6it6WF0l4TRJv4z3UeppN1c0P0DweSCRBYjVUXW2gitIKj2C
+         GPSNxlCOgQjCLWqXIiQccdioNIzLmUvWLxvx8FVPhVYOZ04Mt4MWiSqb4BGdPv26dDgX
+         PTUuA8oPTz5b5u1Ky4gDwRUZAvQJq6LBGowndXlSwR12YX1V99NiCgColJmrky0EOuAZ
+         Tb1Cqxq2CVaM4o41WaQe4e7Z39TAlOsU6AsGdVGbRqbGetdoURxStMKWJzqKvG5+kcLL
+         zfedkHgRI9PRqOnjW1A0DY6dEzHqvdIeLXQioYiRCvN6sJBwbPGghXbqlYtPZqxycONU
+         fNdQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796674691; x=1797279491;
+        d=1e100.net; s=20260707; t=1796674854; x=1797279654;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5m8JmeIeB/D9jJ3kGYYgqQ4ONuLt2KlFg11ctmTzhA8=;
-        b=cO5uspzq++WVbKNIBH70Zk5hDg2zvuJMhh0GwY2zSbsiRzRUD0YwgwwPCz7m2jS/cv
-         gGZ9Yhq+42TgIqeLIn9Pwg0Luw2WhIRhnXR2XypBeQJgbJh5b1pfzMqdXfuJc4h+i4sO
-         4VfTsecFGu0nWaJ8I7e9CMYluY2UC5OMabXGK+Q3aZ9iaSAK7WYZQXqpY2tuHNiZF+qU
-         XbaWWXYtBUtnu19aPS7W9GilmyvdWXjABmmCqvxVHg6gbz2aacoX+NY+E/WkGlWqTpeq
-         k159FxFA92NUCfCL8XddLWUJkRpwtWg09QDdyINKLrJKqs4+3VKh3CZKkGsTf2YDwD0/
-         9V9Q==
-X-Forwarded-Encrypted: i=1; AL+hErETjb4B5pso83HszWdwRSvzalXg23bGAWJvGBXM2aN8lTpB/4/r0iHn6lWq7Mw0aaWerOxhpY0cFf4vvlHN/Hs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFsl0gNe+4x4aMwNr7fywsNwcVj3cmS3qJeDH9d+colNbeDPykd
-	z/YpTb+KD3D2pN7ugkxr9B9VFUD0GceOBjiipG4cmhX05X0qZxZx42BVK6EUkGcIPTctWUMYt6w
-	Zu74Qt45WeUuMbkXHf6k71p0fXfQpx64=
-X-Gm-Gg: AZFdTZfhVWEWMjhNk7nBYtQiMgxwHzNY7df/fu0d6XVuUtxVwUC5hxIEIm5UhC9PRZz
-	xL1r8H+It0WFBTcy8QVuxameajvBOz1Xh2w4AyPgXfrm4t0wNwEon2DjJCZCp9NZw9e4EEs3WBb
-	HoRm+zqOW3sejv2IV9Rf9UGZUDlMPM6SMgTn1j4cXgk+eLtrqRWTomCs76gCvl2OY37tArisS1y
-	Xj8qNKt0MOID1wUhyOWWV1XKj1oq0qZlm9dd4K2HncggyRHlAIZxK9yEmWLe2TjHl5yJr95zW/s
-	tOgQvjfOzRBTXl+77OdZcke3fmVky6PLFixQzrRH0FSeP6slDfr5pqExoFJfV25cf4Zfg6QAH2Z
-	+DUd+jpeMAJYO0sc8uvpd3bbAtT3+aLGRHkYLIsB4L5CP/5KJsKiDj7acNcroeJOZiyDxHRlQSJ
-	Eb1lSBNzmHRz+WX9ZP6pU2qh3w+bNmQiHCuziMRdyiYYSNFlDeKgEvAEgMjuFB4mj5v7Z9y+j3t
-	3r3vg==
-X-Received: by 2002:a05:690c:260f:b0:8b4:c71b:e4d6 with SMTP id
- 00721157ae682-8b660d64e7bmr53563867b3.35.1796674691234; Mon, 07 Dec 2026
- 12:18:11 -0800 (PST)
+        bh=2eiSZGky8yhRlTVxJ+sZ2NJuUmxuGPSsT2u7wRD+46g=;
+        b=ucvLobqRynvgaMAT9m3R8hZFrkceWRHGTyv3R8bapmVDs+j2VPH4+fDfZTHwGbB0nU
+         4UMUzWQ/nPfUGyykvh5fv32Wkqu8HkJRs02dsunt77aFM7zCiHuiZdQqpF8wlTQj5OXS
+         6FUavZ5SKfGkjy/Soa1SCQ4PQXJpE/HAG5nrsOIs+6CZRkvCGOC57xb5CSZNrPBrj36U
+         G9Mz1QLi+N3eD0w/R8E4m8+8D5oa8Kt5eRc3Zo/ZqOkh5u5z/QgnE7m8V5tFUPAO0N/I
+         dnwwLr3U6Y6J1M3oQGE8qY8RylR0xMY4jB4fAUE/vF8Cu6wzGBxCkkAEpanEqwmXq4wT
+         WP7g==
+X-Gm-Message-State: AB4q+uGW8d8/XWz/t8W7IDkj24O5S2pRj1Xv13cd4cixlX61HJqCUayA
+	XOW+gJIZHRSWrCNtvz5jm0fQ72j0ZV9danxR3cuUDO+fhqFp8/jPc5kpvzdESTcpyReB7t+2sUo
+	877qtwxL6ns2ZNnO37o/VcKG3EOQK44OJ1L69bR7diA==
+X-Gm-Gg: AZFdTZcpMu3GaNDrJVo/3FmoRmR77+dS5mJA7v4PS+QqqrbJ4jtaWyTkUEi5jNLuqLD
+	VoDhVTjSZMEIeVO2v/CbtUizbDZFmvYy/K8IprYNZqCZTWwzQtqKxyPCu+HK7XY74QnYINR5lqU
+	4X/s1EmFQ/geLoskkE8tQDxA9WZ4+F+NZ1bwZTIyzVEmeLrwA/inJe+eIbOYHg5lC5yvxk+5KVa
+	KBp6G482TghQi0a5e/UnCJkf5CeFUDzktleBTNwfGQIDnBdKPkvVEjk+I4Gpn/wjSgNupf61TzB
+	UL06eq8jn+vfnbIJnKzA7wBnR7FOHLikal+m4tUX3gqB6x0g1miXPAiTradlv7sfvv93yE7w5MY
+	y44lQkzQ0ttm1tb9+MXYmsjMrOZxVmy9U7CxZ7QcClFK+oinzSS3Z0hsj26we65X+kLjtHIEcAe
+	Ipu1a86f2aNuOXKJcs+E4gpCsdmxpQGNUZ/O251JEevXthOyj4KmDc1u95
+X-Received: by 2002:a05:690c:6104:b0:8b5:240a:1b12 with SMTP id
+ 00721157ae682-8b660651cf7mr39424887b3.22.1796674853559; Mon, 07 Dec 2026
+ 12:20:53 -0800 (PST)
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -106,241 +104,341 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207084959.12852-1-loreferro01@gmail.com>
-In-Reply-To: <20261207084959.12852-1-loreferro01@gmail.com>
+References: <20261207141011.388219-1-rolandschober1968@gmail.com>
+In-Reply-To: <20261207141011.388219-1-rolandschober1968@gmail.com>
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Date: Mon, 7 Dec 2026 15:17:59 -0500
-X-Gm-Features: Aa3M54qzhOGyG9HryPHuUJ6x_WAIPboCmpKrOe3_p9PJ0v1O6vzRwsgKBBiGWEQ
-Message-ID: <CABBYNZJcVEfVuhW-58zMv6xSr6kDxYh3S+JGipZTo=dTcqfG6w@mail.gmail.com>
-Subject: Re: [PATCH v3] Bluetooth: RFCOMM: Serialize tty unparenting with hci_conn_del_sysfs()
-To: Lorenzo Ferrari <loreferro01@gmail.com>
-Cc: Marcel Holtmann <marcel@holtmann.org>, linux-bluetooth@vger.kernel.org, 
-	stable@vger.kernel.org
+Date: Mon, 7 Dec 2026 15:20:42 -0500
+X-Gm-Features: Aa3M54oYlt29acXSACNbmMJ3STSHv4BkyVbCzUTqg_TvGX4QPmZm4oR4On3q7kQ
+Message-ID: <CABBYNZJLW=T7v2ZD=9bGoLD0ip5GWTodW6czXcHzCjWGJ34T6Q@mail.gmail.com>
+Subject: Re: [RFC PATCH v3 0/6] Bluetooth: Periodic advertising and PAwR over MGMT
+To: Roland Schober <rolandschober1968@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Lorenzo,
+Hi Roland,
 
-On Mon, Dec 7, 2026 at 3:53=E2=80=AFAM Lorenzo Ferrari <loreferro01@gmail.c=
-om> wrote:
+On Mon, Dec 7, 2026 at 9:10=E2=80=AFAM Roland Schober
+<rolandschober1968@gmail.com> wrote:
 >
-> An RFCOMM tty device is reparented under the hci_conn device of its peer
-> by rfcomm_reparent_device(). When the ACL link goes away,
-> hci_conn_del_sysfs() moves the rfcomm tty children of the connection to
-> no parent before unregistering it, and nothing serializes that move with
-> the unregistration of the tty in rfcomm_dev_destruct():
+> Hi Luiz,
 >
->  - device_del() reads dev->parent once on entry and later calls
->    klist_del(&dev->p->knode_parent) for that parent. If the tty is moved
->    in between, its node is unlinked twice and klist_put() dereferences
->    a NULL klist:
+> v3 of the RFC for periodic advertising and the advertiser side of
+> Periodic Advertising with Responses (PAwR) over MGMT. It follows your
+> answers to v2 and the review of Sashiko, which had 23 findings on v2.
+> The commands, the events and their parameters are those of v2. What
+> they do, and in which state they are refused, has changed.
 >
->   RFCOMMRELEASEDEV                   HCI Disconnection Complete
->   device_del(tty)
->     parent =3D dev->parent (hci0:1)
->                                      hci_conn_del_sysfs()
->                                        device_move(tty, NULL)
->                                          klist_remove(knode_parent)
->     klist_del(&dev->p->knode_parent)
->       klist_put(): knode_klist() is NULL
+> What is different from v2:
 >
->   KASAN: null-ptr-deref in range [0x0000000000000058-0x000000000000005f]
->   RIP: 0010:klist_put+0x47/0x160
->   Call Trace:
->    device_del+0x1ee/0xc90
->    device_destroy+0x8a/0xd0
->    tty_unregister_device+0x79/0x1c0
->    rfcomm_dev_destruct+0x11a/0x290
->    rfcomm_dev_ioctl+0x1b1/0x1a00
+>  - Periodic advertising is enabled by Add Extended Advertising Data,
+>    after the advertising set, and no longer by Add Periodic
+>    Advertising Parameters. A step which fails later can then not
+>    leave a train behind in the controller.
+>  - An instance with a timeout and a train is kept when the timeout
+>    ends (question 6 of v2): no Advertising Removed, the train and its
+>    data requests go on, Add Extended Advertising Data starts the
+>    advertising again and Remove Advertising ends the train. Over MGMT
+>    every periodic instance is created with Add Extended Advertising
+>    Parameters first, so none is "created solely for periodic
+>    advertising". The queued removal of v2 is gone, and with it the
+>    races Sashiko found there.
+>  - Set Periodic Advertising Subevent Data is queued with
+>    hci_cmd_sync_queue() and has a pending command with a completion
+>    callback (question 2, see below).
+>  - The kernel checks before anything is sent (question 3): the PAwR
+>    parameters against each other and the interval, and the entries of
+>    the subevent data against the subevents and the response slots of
+>    the instance.
+>  - The handlers only check and queue. The queued function takes the
+>    values from the command, checks the instance again under
+>    hdev->lock, and puts the old values back if the controller refuses.
+>  - Add Periodic Advertising Parameters is refused with Busy while the
+>    instance advertises or its train runs, while global advertising
+>    uses its advertising set, and for the instance of a BIG. Add
+>    Advertising and Add Extended Advertising Parameters are refused
+>    with Busy for a periodic instance: it has to be removed first.
+>  - A periodic instance gets an advertising SID no other instance has.
+>  - The two events stay as they are, to all MGMT sockets (question 5):
+>    Advertising Added and Advertising Removed do the same.
 >
->  - if hci_conn_del_sysfs() finds the tty just before it is deleted, its
->    device_move() then runs on a device that device_del() has removed:
+> Question 2, the delay of a queued Set Periodic Advertising Subevent
+> Data. You were right: it is not the scheduling, it is an entry of the
+> queue which waits for an event. Measured from the btmon timestamps of
+> the data request event and of the command which answers it, with
+> btmgmt answering every request at once (min / median / max):
 >
->   KASAN: null-ptr-deref in range [0x0000000000000030-0x0000000000000037]
->   RIP: 0010:kernfs_rename_ns+0x3e/0x980
->   Call Trace:
->    kobject_move+0x126/0x270
->    device_move+0x2ea/0xdc0
->    hci_conn_del_sysfs.cold+0x7e/0x12f
->    hci_conn_del+0x56f/0xeb0
->    hci_conn_hash_flush+0x155/0x1f0
->    hci_dev_close_sync+0x595/0x10a0
+>   emulator, nothing else going on          1.2 / 1.9 / 2.4 ms  (19)
+>   Nordic controller, nothing else going on 0.6 / 1.3 / 5.6 ms  (96)
 >
-> Commit 9b851b09b392 ("Bluetooth: hci_sysfs: Fix NULL pointer dereference
-> in device_del()") removed the same race for BNEP network devices by
-> limiting hci_conn_del_sysfs() to rfcomm ttys again; for the ttys it is
-> still there.
+> With one LE connection set up, updated and closed while the train
+> runs (Nordic controller), 82 of 89 answers were as fast as above and
+> 7 waited 43 to 298 ms. The queue was held by LE Extended Create
+> Connection (46 ms), LE Read Remote Features (244 ms), LE Connection
+> Update (347 ms) and Disconnect (51 ms), each until its event. The
+> controller refused 4 of the 7 as late. On the emulator, a broadcast
+> sink for a broadcaster which is not there held the queue for 35 s in
+> hci_le_pa_create_sync(), until its timeout; no answer and no Remove
+> Advertising went out in that time.
 >
-> Add a lock to hci_sysfs.c that hci_conn_del_sysfs() holds while it moves
-> the rfcomm ttys, and hci_conn_detach_child() that detaches a device
-> under the same lock. rfcomm_dev_destruct() calls it before
-> tty_unregister_device(): either hci_conn_del_sysfs() has already moved
-> the tty, or it no longer finds it among the children of the connection,
-> and device_del() always runs with no parent. The lock is global and
-> innermost, so RFCOMM needs neither to find the controller of the
-> connection, which hci_get_route() no longer returns once HCI_UP is
-> cleared, nor to take hdev->lock, which is ordered before rfcomm_mutex
-> and rfcomm_dev_destruct() can run in krfcommd under rfcomm_mutex.
+> hci_send_cmd() in v2 avoided the wait, but its Command Complete ends
+> the wait of the entry which waits for an event, as Sashiko found. So
+> v3 queues the command and takes the late answers: the application
+> gets the error, and the controller asks again for the next periodic
+> advertising event.
 >
-> Reproduced on bluetooth.git (b8897792d795) with a vhci controller: an
-> L2CAP connect brings up an ACL link, RFCOMMCREATEDEV creates a tty that
-> is reparented under hci0:1, and RFCOMMRELEASEDEV races an HCI
-> Disconnection Complete event, HCIDEVDOWN or the removal of the
-> controller. With msleep() calls widening the windows in device_del()
-> and in hci_conn_del_sysfs(), every run crashes as above in the first
-> round. Without any delay, a stress test with four threads creating,
-> opening and releasing ttys while the link is repeatedly dropped crashes
-> with the first trace within 20 seconds.
+> Questions:
 >
-> With this patch, with and without the delays, 100 rounds of each
-> ordering and trigger, rounds with a connected DLC (an emulated RFCOMM
-> peer), the syzbot BNEP reproducer and 90 seconds of the stress test
-> (about 33000 tty cycles and 2700 link drops) ran with no KASAN, lockdep
-> or hung task report, and a KCSAN build reported nothing in the code
-> changed here.
+> 1. Is there a way to send a command while an entry of the queue waits
+>    for an event? If not, are the late answers acceptable to start
+>    with?
 >
-> Fixes: acea6852f32b ("[BLUETOOTH]: Move children of connection device to =
-NULL before connection down.")
-> Cc: stable@vger.kernel.org
-> Assisted-by: Claude Opus 5.5 <noreply@anthropic.com>
-> Signed-off-by: Lorenzo Ferrari <loreferro01@gmail.com>
-> ---
-> Changes v2 -> v3:
->  - Serialize with a lock in hci_sysfs.c instead of hdev->lock, after the
->    sashiko review of v2: hci_get_route() returns NULL once
->    hci_dev_close_sync() has cleared HCI_UP while the connections are
->    still being deleted, and taking hdev->lock in rfcomm_dev_destruct(),
->    which can run in krfcommd under rfcomm_mutex, inverts the order that
->    commit ac022970e9fb ("Bluetooth: RFCOMM: connect the session socket
->    without rfcomm_mutex") restored for rfcomm_dlc_open().
->  - Leave rfcomm_dev_shutdown() unchanged: concurrent device_move() calls
->    are serialized by device_pm_lock(), only device_del() is not.
->  - Rebased on bluetooth.git b8897792d795.
-> Changes v1 -> v2:
->  - Take and release hdev->lock in the same branch (clang context
->    analysis).
+> 2. Add Advertising and Add Extended Advertising Parameters for a
+>    periodic instance fail with Busy, and Remove Advertising is the one
+>    way out. They would replace the instance while the controller
+>    still has its train. Is Busy what you would expect here?
 >
-> v2: https://lore.kernel.org/linux-bluetooth/20261130173508.78016-1-lorefe=
-rro01@gmail.com/
-> v1: https://lore.kernel.org/linux-bluetooth/20261130103529.65147-1-lorefe=
-rro01@gmail.com/
+> 3. User space cannot see whether the controller supports periodic
+>    advertising and the PAwR advertiser, other than by Not Supported
+>    from the commands. Do you want a bit for it, and where: in the
+>    settings, or in the flags of Read Advertising Features?
 >
-> Unrelated to this patch, the same inversion is still taken when the DLC
-> of an RFCOMM tty connects: rfcomm_dev_state_change() calls
-> rfcomm_reparent_device(), which takes hdev->lock, from krfcommd under
-> rfcomm_mutex. With an emulated peer, opening the tty and then sending an
-> Encryption Change event makes lockdep report it on b8897792d795:
+> 4. From v2, open: the controller's Too Late error (0x46) reaches user
+>    space as Failed. It stays that way unless a status of its own is
+>    wanted.
 >
->   -> #2 (&hdev->lock): rfcomm_reparent_device <- rfcomm_dev_state_change
->                        <- rfcomm_run
->   -> #0 (rfcomm_mutex): rfcomm_security_cfm <- hci_encrypt_cfm
->                         <- hci_encrypt_change_evt
+> The findings of Sashiko on v2, in the order of its review, and what v3
+> does for each:
 >
->  include/net/bluetooth/hci_core.h |  1 +
->  net/bluetooth/hci_sysfs.c        | 23 +++++++++++++++++++++++
->  net/bluetooth/rfcomm/tty.c       | 10 +++++++++-
->  3 files changed, 33 insertions(+), 1 deletion(-)
+> Patch 2 (hci_sync: Disable PA before removing an advertising set)
+>   1. Handle 0x00 is missed when the function is called with instance 0
+>      on a controller with a single set: the periodic advertising of
+>      the instance which uses handle 0x00 is disabled then.
+>   2. An array of HCI_MAX_ADV_INSTANCES is too small for a controller
+>      with more sets: the instances are listed with
+>      adv_instance_list_copy().
 >
-> diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci=
-_core.h
-> index 7cf63bc0f4..85ac1dff0f 100644
-> --- a/include/net/bluetooth/hci_core.h
-> +++ b/include/net/bluetooth/hci_core.h
-> @@ -1998,6 +1998,7 @@ void hci_init_sysfs(struct hci_dev *hdev);
->  void hci_conn_init_sysfs(struct hci_conn *conn);
->  void hci_conn_add_sysfs(struct hci_conn *conn);
->  void hci_conn_del_sysfs(struct hci_conn *conn);
-> +void hci_conn_detach_child(struct device *dev);
+> Patch 3 (hci_event: Stop PA when an advertising set times out)
+>   3. (High) The queued removal also removes an instance a BIG runs on:
+>      nothing is removed any more. The instance is kept and marked as
+>      expired, that of a BIG as well.
+>   4. The instance stays behind if the queued removal fails,
+>   5. the queued removal races with a MGMT command for the instance,
+>   6. and each further event queues a removal again: there is no
+>      queued work any more.
 >
->  #define SET_HCIDEV_DEV(hdev, pdev) ((hdev)->dev.parent =3D (pdev))
->  #define GET_HCIDEV_DEV(hdev) ((hdev)->dev.parent)
-> diff --git a/net/bluetooth/hci_sysfs.c b/net/bluetooth/hci_sysfs.c
-> index c2065abf75..71bb61f0df 100644
-> --- a/net/bluetooth/hci_sysfs.c
-> +++ b/net/bluetooth/hci_sysfs.c
-> @@ -34,6 +34,27 @@ static int __match_tty(struct device *dev, const void =
-*data)
->         return !strncmp(dev_name(dev), "rfcomm", 6);
->  }
+> Patch 4 (MGMT: Add Add Periodic Advertising Parameters command)
+>   7. (Low) The command cannot grow: it is registered with
+>      HCI_MGMT_VAR_LEN and may be longer than its parameters, as Add
+>      Extended Advertising Parameters may. It has no flags field; see
+>      question 3.
+>   8. A train which is enabled here goes on if Add Extended Advertising
+>      Data fails later and the instance is dropped: the train is
+>      enabled by Add Extended Advertising Data, after the set, and a
+>      periodic instance is not dropped when a command for it is
+>      refused.
+>   9. As 2.
+>  10. After a command which the controller refuses, host and controller
+>      differ: the instance is left as it was, and the extended
+>      advertising parameters of an instance which was not periodic are
+>      set again.
+>  11. The PAwR parameters are not checked: they are, against their
+>      ranges, each other and the interval. The check is the one of the
+>      BlueZ emulator. For a single subevent or a single response slot
+>      it is wider than the ranges of the HCI command, where the
+>      interval and the spacing have no meaning.
+>  12. No adv_busy() check: added.
+>  13. A scannable instance is not refused: it is, and so is scan
+>      response data for a periodic instance in Add Extended Advertising
+>      Data.
+>  14. Race with Set Advertising on a controller with a single set: the
+>      command is refused with Busy while global advertising uses the
+>      set, in the handler and again in the queued function.
+>  15. The instance is changed before the command is queued, also that
+>      of a BIG: it is changed in the queued function, with the values
+>      of the command, and the instance of a BIG is refused.
+>  16. All trains have advertising SID 0: a periodic instance gets a SID
+>      which no other instance has.
 >
-> +/* Serializes hci_conn_del_sysfs() moving the rfcomm ttys out of a conne=
-ction
-> + * with hci_conn_detach_child() detaching one before it is unregistered.
-> + */
-> +static DEFINE_MUTEX(hci_conn_child_lock);
-> +
-> +/* Detach @dev from the connection device it was moved under, if any.
-> + *
-> + * device_del() reads dev->parent once and later unlinks the device from
-> + * that parent's klist, and a device_move() concurrent with device_del()=
- acts
-> + * on a device that is going away. Callers detach the device with this b=
-efore
-> + * unregistering it, so that hci_conn_del_sysfs() can't move it meanwhil=
-e.
-> + */
-> +void hci_conn_detach_child(struct device *dev)
-> +{
-> +       mutex_lock(&hci_conn_child_lock);
-> +       if (dev->parent)
-> +               device_move(dev, NULL, DPM_ORDER_DEV_LAST);
-> +       mutex_unlock(&hci_conn_child_lock);
-> +}
-> +EXPORT_SYMBOL(hci_conn_detach_child);
-> +
->  void hci_conn_init_sysfs(struct hci_conn *conn)
->  {
->         struct hci_dev *hdev =3D conn->hdev;
-> @@ -79,6 +100,7 @@ void hci_conn_del_sysfs(struct hci_conn *conn)
->         /* If there are devices using the connection as parent reset it t=
-o NULL
->          * before unregistering the device.
->          */
-> +       mutex_lock(&hci_conn_child_lock);
->         while (1) {
->                 struct device *dev;
+> Patch 5 (MGMT: Add Add Periodic Advertising Data command)
+>  17. Success if the instance is gone when the command runs: it fails
+>      with Invalid Parameters.
+>  18. No mgmt_le_support() check: added.
+>  19. No adv_busy() and global advertising checks: added.
+>  20. The data is copied into the instance before the command is
+>      queued: it is copied in the queued function, after the instance
+>      was checked again, and the old data is put back if the controller
+>      refuses it.
 >
-> @@ -88,6 +110,7 @@ void hci_conn_del_sysfs(struct hci_conn *conn)
->                 device_move(dev, NULL, DPM_ORDER_DEV_LAST);
->                 put_device(dev);
->         }
-> +       mutex_unlock(&hci_conn_child_lock);
+> Patch 6 (MGMT: Add PAwR subevent data and response reports)
+>  21. The events of handle 0x00 are dropped while advertising is
+>      paused: they are forwarded for the instance which has subevents
+>      on that handle, whether it advertises or not.
+>  22. The pending command stays if the controller does not answer, and
+>  23. (High) hci_send_cmd() ends the wait of a queued command: the
+>      command is queued and completed by its callback. This also
+>      closes the "known gap" of v2.
 >
->         device_unregister(&conn->dev);
->  }
-> diff --git a/net/bluetooth/rfcomm/tty.c b/net/bluetooth/rfcomm/tty.c
-> index 43a03837e3..166878a66d 100644
-> --- a/net/bluetooth/rfcomm/tty.c
-> +++ b/net/bluetooth/rfcomm/tty.c
-> @@ -89,8 +89,16 @@ static void rfcomm_dev_destruct(struct tty_port *port)
+> After that I had the series reviewed again here, and ran Sashiko on it
+> locally (0.9.7, with another model than sashiko.dev uses, so its
+> result there can differ). That changed a few more things:
 >
->         rfcomm_dlc_put(dlc);
+>  - Patch 1: the two events are named HCI_EVT_LE_*, as the events
+>    around them are.
+>  - Patch 2: Set LE off forgets the instances without a command to the
+>    controller. With a train running, the next power off then failed.
+>    Periodic advertising is disabled before the instances are
+>    forgotten. If disabling it fails, the removal goes on.
+>  - Patch 3: a BIG which takes an expired instance clears the mark. An
+>    expired instance is no longer the current instance, and Add
+>    Extended Advertising Data clears the mark only when the data is
+>    set.
+>  - Patch 4: if the controller refuses the parameters of an instance
+>    which was periodic already, the SID of its set is put back as
+>    well.
+>  - Patch 5: an AD structure which does not end within the data is
+>    refused.
+>  - Patches 5 and 6: Not Supported without the controller features.
 >
-> -       if (dev->tty_dev)
-> +       if (dev->tty_dev) {
-> +               /* hci_conn_del_sysfs() moves the tty out of its connecti=
-on when
-> +                * the link goes down: detach it serialized with that fir=
-st.
-> +                * With the last port reference gone and the DLC detached=
- above,
-> +                * rfcomm_dev_shutdown() and rfcomm_reparent_device() can=
- no
-> +                * longer move it.
-> +                */
-> +               hci_conn_detach_child(dev->tty_dev);
->                 tty_unregister_device(rfcomm_tty_driver, dev->id);
-> +       }
+> The interface (patches 4 to 6):
 >
->         mutex_lock(&rfcomm_dev_lock);
->         list_del(&dev->list);
+>   Add Periodic Advertising Parameters (0x005d)
+>       Makes an instance created with Add Extended Advertising Parameters
+>       periodic, before Add Extended Advertising Data enables it and
+>       starts the train. With a number of subevents it is PAwR, without
+>       it is plain periodic advertising.
+>   Add Periodic Advertising Data (0x005e)
+>       The data of a plain periodic advertising train.
+>   Periodic Advertising Subevent Data Request event (0x0035)
+>       The controller asks for the data of a range of subevents.
+>   Set Periodic Advertising Subevent Data (0x005f)
+>       The answer: the data of one or more subevents, in one HCI command.
+>   Periodic Advertising Response Report event (0x0036)
+>       The responses received in the response slots of a subevent.
+>
+> The parameters and the entries are those of the HCI commands and
+> events, in their units; the advertising handle is replaced by the
+> instance.
+>
+> Not in this series:
+>
+>  - a way for user space to see the support (question 3), a properties
+>    field (TxPower in the train), a MGMT status for Too Late;
+>  - splitting an answer over several HCI commands, and tracking which
+>    subevents the controller asked for: the controller refuses data
+>    for a subevent it has not requested;
+>  - periodic advertising data of more than one HCI command (252 octets);
+>  - Periodic Advertising Sync Transfer over MGMT (the tests send
+>    LE Periodic Advertising Set Info Transfer with HCI Cmd Sync);
+>  - connecting to a synchronised device through a subevent
+>    (LE Extended Create Connection [v2]);
+>  - the scanner side.
+>
+> Known limits, not solved here:
+>
+>  - Suspend pauses advertising but not a train: the data requests of a
+>    PAwR train keep coming.
+>  - On a controller with a single set, instance 1 and global
+>    advertising share handle 0x00. Set Advertising on while instance 1
+>    has a train is refused by the controller but answered with
+>    success, and directed advertising removes the set with the train.
+>  - MGMT and ISO broadcast share the instance numbers. A BIG can take
+>    an instance over which MGMT made periodic (it becomes plain
+>    periodic advertising), and Remove Advertising for the instance of
+>    a BIG removes its set. With patch 3, an instance with a timeout
+>    which MGMT added and a BIG took over stays when the timeout ends,
+>    without Advertising Removed; before, it was freed under the BIG.
+>  - Answers which wait behind a held queue are all sent when it is
+>    free, and each one the controller refuses logs an error.
+>  - The instances are not reset when the controller is closed without
+>    being powered off, so an instance can be marked for a set the
+>    controller no longer has. Old, but periodic_enabled is one more
+>    mark of that kind; patch 2 does not let it stop the removal.
+>  - Old gaps which Sashiko touched and which are not changed:
+>    add_ext_adv_params_complete() sends no reply when the instance is
+>    gone, and add_adv_complete() removes all pending instances when
+>    one command fails. The second one also takes a periodic instance
+>    which is still pending when the controller refuses Add Extended
+>    Advertising Data; only the checks of the handler keep it.
+>  - MGMT_REVISION is not changed.
+>
+> Patch 2 replaces the fix I sent on its own after v1 ("Bluetooth:
+> hci_sync: Disable PA before removing an advertising set"): that one
+> can be dropped. It stands on its own and has a Fixes tag; a backport
+> needs adv_instance_list_copy() (d7e77168da34). Patch 3 changes nothing
+> for an instance without periodic advertising.
+>
+> Tested in two ways.
+>
+> With the BlueZ emulator: the BlueZ series (v4) has 61 mgmt-tester
+> cases for the three commands, 33 before. New are cases for each check
+> and each Busy state, a second instance with its own SID, the timeout
+> (the instance stays, the requests go on, the advertising is started
+> again, Remove Advertising ends the train), Set Powered off and Set LE
+> off with a train, and removal and power off after a refused command.
+> mgmt-tester passes 591 of 591. The other testers pass: iso 213, l2cap
+> 152, sco 30, ioctl 28, mesh 10, smp 8, userchan 4. No KASAN or
+> lockdep reports.
+>
+> With a real controller, in QEMU: the Nordic SoftDevice Controller on a
+> simulated nRF52 (BabbleSim), with Zephyr's periodic_sync_rsp sample as
+> the responder. Plain periodic advertising: the train starts, its data
+> is set and changed while it runs, the instance is removed. PAwR: the
+> train starts, the responder is connected and synchronised by PAST,
+> and the responses arrive; of 90 data requests in 8 s, 86 are answered
+> in time and 4 are late while the connection is set up (see above). An
+> instance with a timeout of 2 s and a PAwR train: the controller sends
+> LE Advertising Set Terminated and goes on with the train, the
+> instance stays, 61 requests are answered, Add Periodic Advertising
+> Parameters and Add Extended Advertising Parameters fail with Busy,
+> Add Extended Advertising Data starts the advertising for another 2 s,
+> and Remove Advertising disables the train and removes the set. No
+> request comes after that.
+>
+> The Bluetooth code builds with W=3D1 without warnings, every patch
+> builds on its own. I could not run sparse, a 32-bit build or an LLVM
+> build here.
+>
+> The BlueZ side (doc/mgmt-protocol.rst, btmon decoding, btmgmt
+> commands, emulator and tests) is posted as
+> "[RFC PATCH BlueZ v4 00/12] Periodic advertising and PAwR over MGMT".
+>
+> v2: "[RFC PATCH v2 0/6] Bluetooth: Periodic advertising and PAwR over
+> MGMT"
+>  - New patch 3 for an instance with a timeout and a train (replaced
+>    in v3), patch 2 with the message of the fix sent on its own,
+>    rebased.
+>
+> v1: "[RFC PATCH 0/5] Bluetooth: Periodic advertising and PAwR over
+> MGMT"
+>
+> Roland Schober (6):
+>   Bluetooth: hci: Add Periodic Advertising with Responses definitions
+>   Bluetooth: hci_sync: Disable PA before removing an advertising set
+>   Bluetooth: hci_event: Keep a periodic instance after its timeout
+>   Bluetooth: MGMT: Add Add Periodic Advertising Parameters command
+>   Bluetooth: MGMT: Add Add Periodic Advertising Data command
+>   Bluetooth: MGMT: Add PAwR subevent data and response reports
+>
+>  include/net/bluetooth/hci.h      |  59 +++
+>  include/net/bluetooth/hci_core.h |  27 ++
+>  include/net/bluetooth/hci_sync.h |   7 +
+>  include/net/bluetooth/mgmt.h     |  92 ++++
+>  net/bluetooth/hci_core.c         |   1 +
+>  net/bluetooth/hci_event.c        | 111 ++++-
+>  net/bluetooth/hci_sync.c         | 200 ++++++++-
+>  net/bluetooth/mgmt.c             | 730 ++++++++++++++++++++++++++++++-
+>  8 files changed, 1195 insertions(+), 32 deletions(-)
+>
+>
+> base-commit: 2892a50b803affec7150e401867f729e9ae17169
 > --
-> 2.56.1
+> 2.47.3
 
-Sashiko flagged one more problem:
+Sashiko flagged more problems:
 
-https://sashiko.dev/#/patchset/20261207084959.12852-1-loreferro01%40gmail.c=
-om
+https://sashiko.dev/#/patchset/20261207141011.388219-1-rolandschober1968%40=
+gmail.com
 
 --=20
 Luiz Augusto von Dentz
