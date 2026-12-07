@@ -1,91 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633593;
-	b=n82tboDieCwBOCqfsNMa3UZNavpnWShC7ugFv7xMT65QVB06voTr9mDSYZfebX57FfT9
-	 Kbvs7oxznBw64TPRn0dB8PmODdk9en8mFkg8g+sRvY96yONTucHwMVOuSt7QDflytPVFd
-	 U4roCD0jr4LMwircGb0/Y8WvGpoHSWYuUR27taVGOBGyaVTHI6n0DLtGNZRGlOqiuhtpv
-	 al8yF7BiEWxWAWxr7zaE/GOjowOUKhFP1AWct0RroTK0SKaVf2EV4reauzwTeWJyASK16
-	 K57obPbXSjjsZzSr1DACplTC9qxTekmusCowkphzB2dpRJc3rwChQq1uzTm47aSPLjA==
+	t=1796635488;
+	b=29x3r17dS2EsaORj1KYKUU7eN/vL3P6pii5qlnHanuZ8W1sY2HhNngDlp7nEZ23otE8T
+	 oBWqHavwgZSp38faZBR1d84ELPfYQewPTQJT8ieuVKiVHXxQbZZ5MNVyNiZ1iUXiC8vZE
+	 /irYEG289gr110JCSZ6w0o9dt9grXEJvBuhaMiVyAUXcwpYC4TvqyeU+ZIHjE1zYIMwgp
+	 W2bNDlFaKuxw0uJnogvrGYcTx0c8QZxhm7LybloFNJxZPjDJwtLr8r325P9Obh8dGZeYq
+	 1vnAnCI1Og+QlBmnjERFWjQ0AmHbZK3qKBe3dve/JwHUzBNunpCx16EziW1axTHvOog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633593;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=iMZBKvcl0FPBBXZ+uqwUCsL/GAetkv2QM5qb5XmDJdc=;
-	b=UUeJqGmfUu5mo7ekdaW3AsvpeQY5E1C7I3LTunQJD3wl5ShJTwTpazSJdFyr6DdO1VKk
-	 rbXqUhxQEydFCdyjGnfi5T8wb4QWvJKQ1/B/TFLxIo/D+pvzAhuufkVJ7FKfUOAh6hCo6
-	 /3slFtOKXpr4WzpS7JXXi9xcXMYUc8cUhTsmOwY+V/d7LiM2mjDZQtD2W9GLLMc2ssX5j
-	 a3vjiw69InKwtq1XXDky9bUTEKpLMYFUyQltwl7UrSlF8uf4xwlP+RRcuX/gn5GJo+5n8
-	 3BFwce8kqku3XZNySsJxnAP+dyJV1cUTK6sSteXnFs4lyg9HRpNZtpXqbSvbI7gr2xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635488;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=u8b2HdtQEhf9pj/bTZr9gL7aSy/jjL0zkqa/5dwLUtk=;
+	b=qLZtq3tVtpG56JHZO1qkYZgRQdAAxzQ+FjWaaj63XSGL9GqjIkgkbigxnrV0KlE0LZP3
+	 +u2/It2qZsTWWmjt+htHGnfHYDVDzUUOgul/K5rAyQUTj7xRan6jEYxv76mdipSkl1P3R
+	 MH31lEZKu51+N6AIT8nTgRpou+VQYSIEZ+R+rrKuASPjCmgr2yYR1/GcK5Jto9DmBzRfP
+	 5SRpdHrLpnBztBNjkVxt5bSLhmFwwTxzsz1sbFKb7mlAQwcZZ+4hm0SBVGeTfCzuIdzzC
+	 06t7k9N0nhB6A4gsuUlgDGBGe94cBgRhWI6Mm2JlYd/bwNr0V+mkkjCMCsI8i7bIRdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EU5DFiJL;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ktzyezbn;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CPCtY8qw;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE468606A322
-	for <linux-bluetooth@vger.kernel.org>; Mon,  7 Dec 2026 08:53:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE468606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1A14606A32D
+	for <linux-bluetooth@vger.kernel.org>; Mon,  7 Dec 2026 09:24:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1A14606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EU5DFiJL
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a9be758734so2458679f8f.1
-        for <linux-bluetooth@vger.kernel.org>; Mon, 07 Dec 2026 00:53:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ktzyezbn;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CPCtY8qw
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76jxgL1026207
+	for <linux-bluetooth@vger.kernel.org>; Mon, 7 Dec 2026 09:24:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=u8b2HdtQEhf9pj/bTZr9gL
+	7aSy/jjL0zkqa/5dwLUtk=; b=ktzyezbnd+ctMQ68gXwnUXGXuuU+k9sP4xNGTp
+	It/Yd/stLCa9PrxHQH8+eX+EsybyElPu9osnWzgw4BlyzKoVczDSqF9WsXC/j6DL
+	n+3deeH31m+9UV0luZdKskr/AqBUCIl4Bd+fDpDD+0sHZ31qEINzUWZuFw4oxBkV
+	xsMrYN/l+KrIGVMXQVdgt+JBSzcjBeb3tSb/7tUzsVUdzs+rL7CNqbPLdSUJ6x6C
+	hjxgEab6g3qYfuwtBs8KVzY5eOkXQxkzPbZOqtxt8HgtpAesayjJOxKgxpB3ehj0
+	UwmyCRF+OMOu9N8uuL72SUlkD5Duq5z4QPAkmhtmXD0Qa6CA==
+Received: from mail-ua1-f71.google.com (mail-ua1-f71.google.com [209.85.222.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbshpnj0-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-bluetooth@vger.kernel.org>; Mon, 07 Dec 2026 09:24:47 +0000 (GMT)
+Received: by mail-ua1-f71.google.com with SMTP id a1e0cc1a2514c-99e0e6de971so587718241.3
+        for <linux-bluetooth@vger.kernel.org>; Mon, 07 Dec 2026 01:24:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796633591; x=1797238391; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iMZBKvcl0FPBBXZ+uqwUCsL/GAetkv2QM5qb5XmDJdc=;
-        b=EU5DFiJLq8HDVKIP8lbIbVm9IdMajjLyFqL/QG3DMa7YIYBOJxHuQo2Nx9CThwd/cC
-         xJT3Kkh6rXF6CkSeRsvhKGyg7s2cthJG3bdXMb35p+8+i4dq0Fm44ZBohCQF0rK3wI5X
-         i8mO6tbUsAGE7uSLAc+2ld5aezWqJmmA9DkDELY06PXOQZDqh6sjBOZJI6E/lZRXCopp
-         M/+hpAwIeJVNss9gCjIQZd5NUyw6Gwb6N6gVg09nMOdI7TH7Ds0knAccGwRvM5fR3Jg9
-         c1+yqEEzXSVcxq03sZXC5wyemdZ90OIdN4mbruZf4q0OurBFdZsyKsHaP19yvxFtQCM2
-         dCsw==
+        d=oss.qualcomm.com; s=google; t=1796635486; x=1797240286; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=u8b2HdtQEhf9pj/bTZr9gL7aSy/jjL0zkqa/5dwLUtk=;
+        b=CPCtY8qwXGWd/KrUGUMcy3AUD4fsjT5KlU/JA017iu0GARK5McK/32DTBkovS5sg7N
+         tQvmLnd0AT+lG3VqQ5PxKowQz2m86WxOvyQnrQfBA5zr8ixMvNfqIJFRYBcnySlj9AjQ
+         BjZ5xFQAyWuFjrJc4zWBJX7LM8INqjbSILVv03+uLvvLikrJcnorU18bH5319E5Wogb7
+         CxnwfUoWyjx4NVovoGy2AR9F70MutTASRJfdnmCcn38rsnYK0bZBOVo/pku9Gxojp8Xz
+         kBhj+262TG9X7fK76Uk4gHwFJzWG7C4sXZkmelXrgSxCbHkNJqvxAEUWdRlzgje0ZUjX
+         ZAKA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796633591; x=1797238391;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iMZBKvcl0FPBBXZ+uqwUCsL/GAetkv2QM5qb5XmDJdc=;
-        b=0Vn98xO9/UVYgAaPb1nzg8zpuBFuF1iCEb/kNdXt37rl73lSqLHnxeaXcKWiy+K7by
-         aMA8n/XFPFaM043mpQR9cJn+nev4oEjGt6CvJi6E/mOJiZAIOAdjw7aGgLih+p+8fpZe
-         Fm8R4uO3v8aoKv6CLb+yah1fBQGq8BHPdgzLWfDdoxXELTnUT+R3aq9V6E3OGkm6k6Oo
-         laBG45JAKJuNhvEJANIiizDt4lJhBO9xMk3NY3xmdCKgXRgaKEPG6u3JmeC1eTVUfzCn
-         5HMTePIG5cMMv3iE+zFLtCT/F6x/ZEELBu9xVtVHDQdReQoUWPLx3uG4IBPj3T3LekOK
-         l2wg==
-X-Gm-Message-State: AB4q+uF8vvH187wRcASW1Eyo05MokYsT9zthE14vTidwDoTB+Iu7i5ch
-	lXUAiflhT14OeyxObx0Y4YPJDwJYa1Kc3FyPN/GM92ajq8X59d1k5EGV
-X-Gm-Gg: AZFdTZfHuTU9pYzu1UxKzVl1Ql7gXMoQbs0vXwf5s7JPy7BzhaSBemGOGy+Q7Ktuull
-	AHYsiNbOlGD8bOEoXzDrZbv3sbhc55nyf5B4xWeiULDpKv5Jo/ejnatGq0aprvcXwNnk7HiZFJ8
-	ROvAKOQHcLX2o9As6mCsuR7hqxpiCBLCYyVLUvbXB/Iobw2xcwlQv7P4xPkRZOSwCfJWeT6Ex6M
-	QSCrLocJvembq+PORQyESh5mMIxYbuMIf8ORAWDT8zq0eErq4P6BJAlTyJxXzZNQyip4QK8pARi
-	yVqjCIxl07gZC7CR3Vt4TSpHgSvuQRvgmOOgEFVITGBhCPCpa84DEfviYEwnuTpPsDp2uX1KXsF
-	BXMPzQwD8pUa+Jk0TuyLP7/nMNqGfU7FRiX5+ZYKy1NXh6QJm1hX4V/jl2tTKtec10HJpk4LWJJ
-	cVlsUrszHHesne5vG3fnwcEQr+mnDRuZhZkRVtfTU95YdVxDV/+VXaxpBYuGSzok5n92PHOOsb7
-	SkoD/wDztnVnriHAT0oMVQMSK/HRkLQV2SY4k6ZOMe/QsA6Sz1uTTbo5SiwvX77Wa1Dslom0Bc+
-	5UMhmCjJTZHPsdBGcuiE5vU64/KiJr3caDY7xy209sukVco3+y0teBJUQBtHkdL6032T2C+Y2yn
-	71jVYBJL8b/FVDpAtVxXWjZla1xsDQFg=
-X-Received: by 2002:a05:6000:299c:10b0:4d1:73e9:44c2 with SMTP id ffacd0b85a97d-4d1eb8cc8aemr13707300f8f.54.1796633590873;
-        Mon, 07 Dec 2026 00:53:10 -0800 (PST)
-Received: from fedora.homenet.telecomitalia.it (host-79-29-251-162.business.telecomitalia.it. [79.29.251.162])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8ac3sm21469935f8f.13.2026.12.07.00.53.10
+        d=1e100.net; s=20260707; t=1796635486; x=1797240286;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=u8b2HdtQEhf9pj/bTZr9gL7aSy/jjL0zkqa/5dwLUtk=;
+        b=qp6X/pVs/Gd0eoKi/gpN7n3HnmnLACAvv6jWKA1KGEWqZcyZUkj+VN65dmouzrFZzI
+         tnRQSwxcTp0NI5ICyjBQu1zBlLKwPCjy80iwKSgUoWHM0c+4DbA4WN2XBSXnGf1VWOs3
+         j0bEbt5OouDly8AAH5sZyeXb6ClAxxvaJ++TOw9K4FoikEfnzKZgXT0Igm4hEobctE1g
+         AMEKpn5Ivc1Sgjnbh9yTsN4lBzxb6cHN7fCD85bn36UXbTkUEzd2JZgvw3rQd1uwev7u
+         L1Cb88eeP+vr30osDvtsK9UIRMCKzuvI38QKhtA0kiA10WQYe2b+3IzkGKzZwAmJ35bX
+         nOFw==
+X-Forwarded-Encrypted: i=1; AL+hErFc8nw8wXY1bfMEpsH2UqzOBTVUCcaVjA16pJgTVOkzpAHIT6nskdH464qKD38I0tIeiaiRlFKpZVu9HKhK/GY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFl2bFWZKrh54GUBYBNfgeasvc5OCWfe/kZeGyjtlhgLlk9yXPy
+	PylryBvA2jAzoEpz0bvc+1GhjHum8bdKC87VyN6pTBlELRAMrxsRWrnCmf+Vke4eLo7VXBBrK6J
+	R1aQO4BPFZJ9utcxxTcTeKdbdnTcdPMlj0ZkTv7rEq1EYrtyy5rKWqSA7IzzM0qzBsgXqu9g=
+X-Gm-Gg: AZFdTZdRJ4eurdd+u1U1SNH+8Nl5/Yc3E3Gro+SWFpwCNsx0LekWre9k8EtLuwd8AR7
+	45gTuexoadlGNGoaC2pfDlsqZdMOwJc6aZ30EIfI0MXoBA2FQ13hnol/+owhOBJP3OQGHi3OYod
+	9WIbgGXTzKEbLOj1qTSYFnXoIrngW0oHoZux0sLuUUgZM1/BWgCAb0JmeM/uNeDKBoUlqhnqj/B
+	B5watI9O246dqMeHkaaQsITsE4YnRBJMZb9XFpKwdOdkVIZRRDPxsenIs45xnwOpZfAYor6yx9V
+	nZ3qcgqBlxMIoxxqv14Jsyu00LAsxoKOzaD1FGGXNE2hVqlpvyBMyMnsuG3rL15lManu+ISYPw2
+	VuwinJt26V3fxfHuXTKRI2CkkPaiK4f4WCuvWzOgv3iua14Hs5av4JoARSnYk7xskh7nIr/wYN2
+	0i1lkaL34mfoIuFku4fgqXHbe/Ld0x79+Og+VvOsctO4xy7O1QQ/4SxZaRjLueZN+H2aAcBh1yc
+	QToahy1kMj10e1/zwXtgyS9PT8N
+X-Received: by 2002:a05:6102:26d1:b0:7a6:a24e:8140 with SMTP id ada2fe7eead31-7daec7ff565mr8307427137.14.1796635485609;
+        Mon, 07 Dec 2026 01:24:45 -0800 (PST)
+X-Received: by 2002:a05:6102:26d1:b0:7a6:a24e:8140 with SMTP id ada2fe7eead31-7daec7ff565mr8307399137.14.1796635484954;
+        Mon, 07 Dec 2026 01:24:44 -0800 (PST)
+Received: from QCOM-eG0v1AUPpu.na.qualcomm.com ([2a01:e0a:830:450:2022:3328:5af7:2b49])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435e113sm23233691f8f.52.2026.12.07.01.24.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 00:53:10 -0800 (PST)
-From: Lorenzo Ferrari <loreferro01@gmail.com>
-To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Marcel Holtmann <marcel@holtmann.org>
-Cc: linux-bluetooth@vger.kernel.org,
-	Lorenzo Ferrari <loreferro01@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v3] Bluetooth: RFCOMM: Serialize tty unparenting with hci_conn_del_sysfs()
-Date: Mon,  7 Dec 2026 09:49:59 +0100
-Message-ID: <20261207084959.12852-1-loreferro01@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Mon, 07 Dec 2026 01:24:44 -0800 (PST)
+From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Subject: [PATCH v15 0/2] Support for block device NVMEM providers
+Date: Mon, 07 Dec 2026 10:24:39 +0100
+Message-Id: <20261207-block-as-nvmem-v15-0-3beab20f0f95@oss.qualcomm.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -95,204 +115,257 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAFd7FmsC/33SzW6cMBDA8VeJOJdoZvydU9+j6sHgmQY1u7RLg
+ lpF++4d5wKS416QbIkfePx/Hza+LbwNTw/vw433ZVvWqy7QfXkY5ud8/cHjUnRjICAPluI4vaz
+ zzzFv43W/8GW0k4HIcSo55UFf+nVjWf58iN++6/p52V7X29+PD+xYd7vUjiOMPhcyHBwmyF/Xb
+ Xv8/ZZf5vVyedTHUMWdDsVBaBRSZRIMXIpDY7mjmEPx0P6LUSWSjygOcjauo9izkhrFqmJdQGI
+ /Ec2+o7iTgtQoTpXkGHTUIpKgo/iTQu2/eFUESGdS5mJ96SjhUAJgowRVjHAkcCyQY0eJZ8U0S
+ qwnipkNTTLb1LvpdFIMNEqqJwqUjIsYyiQdBeFgIvg2O6jFsEtxoux0eD3nyBcBXevUfiVquHO
+ wEkNvwngEjAjtdWMtWGymrPnBfxxzcqgdMtaGkxdhjTgZQz3niBjpkyvHWrHJEMSKkPXzJ879f
+ v8HjA3bt0wEAAA=
+X-Change-ID: 20260428-block-as-nvmem-4b308e8bda9a
+To: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+        Johannes Berg <johannes@sipsolutions.net>,
+        Jeff Johnson <jjohnson@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Marcel Holtmann <marcel@holtmann.org>,
+        Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+        Balakrishna Godavarthi <quic_bgodavar@quicinc.com>,
+        Rocky Liao <quic_rjliao@quicinc.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+        Simon Horman <horms@kernel.org>,
+        Srinivas Kandagatla <srini@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
+        Heiner Kallweit <hkallweit1@gmail.com>,
+        Russell King <linux@armlinux.org.uk>,
+        Saravana Kannan <saravanak@kernel.org>,
+        Christian Marangi <ansuelsmth@gmail.com>,
+        Eric Dumazet <edumazet@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Eric Dumazet <edumazet@kernel.org>
+Cc: linux-mmc@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-block@vger.kernel.org, linux-wireless@vger.kernel.org,
+        ath10k@lists.infradead.org, linux-bluetooth@vger.kernel.org,
+        netdev@vger.kernel.org, daniel@makrotopia.org,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Christoph Hellwig <hch@lst.de>
+X-Mailer: b4 0.14.2
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNyBTYWx0ZWRfXyXPvSNEYgr6y
+ GVYMUXDUqEqUjFmcwZTU/flH99l3V7HDyviLNOmobUT2d6hn8XTOnK5zgH2quXAo64ZsBJPj50J
+ O54IFZb+SAhvIzysm/tdMYYpuZ9o8GA=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNyBTYWx0ZWRfXzrzE0Nlmq58Y
+ IJw0z1zKMHoEkOM/MvjGXQW/ydltCc7NmJFPVEWnzGnzstfvau0QRvucF9d4NEminHZyKTpEKF/
+ U0eNTcdNUOMp87HlnV06U/Y7dYUaNhwyuATiT8yEnfwUqcP2scE5icv1uRlyHU3vRqIRu2EsRSK
+ uLEFvOuza+PJPC3ZJCI/LF6dBwLo8wXZv80efuA0zcmbjIoA1MV3Bb4qBWMJq7pLfhYBbBYfBdU
+ jQVptG6ZVSM5L+hrTPwl4THnRY4A92DR5YEFs2tSie46o04cbLqBDaJE/kreHd8+an2U24Imzy5
+ xTQj5HBVu3mAFienqpro2Bq1KgsblYNaWOSr2X8siOew3J7Sx9mti1B9bX7YykV9MYMv07IaONY
+ tO5qQzGiE7EndbDArrmlHjNqRVGm/43/L1bYJUfXqDdiTQA7pVinFGaXxrgEL5R9umKrVhsmlbq
+ sJWInHoK8Pkav0GuJ8g==
+X-Authority-Analysis: v=2.4 cv=ONiyTiaB c=1 sm=1 tr=0 ts=6b167b5f cx=c_pps
+ a=KB4UBwrhAZV1kjiGHFQexw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=VwQbUJbxAAAA:8
+ a=VT4XjZGOAAAA:8 a=EUspDBNiAAAA:8 a=nS6SbYedgE1Ie_kpN5gA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=o1xkdb1NAhiiM49bd1HK:22 a=6CpsfURP9XNmmWg3j1mJ:22
+X-Proofpoint-ORIG-GUID: 6vX2aF9LgLB4_zLOBIrjY5GZVt3q-ICM
+X-Proofpoint-GUID: 6vX2aF9LgLB4_zLOBIrjY5GZVt3q-ICM
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 spamscore=0 suspectscore=0 lowpriorityscore=0 phishscore=0
+ impostorscore=0 adultscore=0 clxscore=1015 bulkscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070027
 
-An RFCOMM tty device is reparented under the hci_conn device of its peer
-by rfcomm_reparent_device(). When the ACL link goes away,
-hci_conn_del_sysfs() moves the rfcomm tty children of the connection to
-no parent before unregistering it, and nothing serializes that move with
-the unregistration of the tty in rfcomm_dev_destruct():
+On embedded devices, it is common for factory provisioning to store
+device-specific information, such as Ethernet or WiFi MAC addresses,
+in a dedicated area of an eMMC partition. This avoids the need for
+and additional EEPROM/OTP and leverages the persistence of eMMC.
 
- - device_del() reads dev->parent once on entry and later calls
-   klist_del(&dev->p->knode_parent) for that parent. If the tty is moved
-   in between, its node is unlinked twice and klist_put() dereferences
-   a NULL klist:
+One example is the Arduino UNO-Q, where the WiFi MAC address and the
+Bluetooth Device address are stored in the eMMC Boot1 partition.
 
-  RFCOMMRELEASEDEV                   HCI Disconnection Complete
-  device_del(tty)
-    parent = dev->parent (hci0:1)
-                                     hci_conn_del_sysfs()
-                                       device_move(tty, NULL)
-                                         klist_remove(knode_parent)
-    klist_del(&dev->p->knode_parent)
-      klist_put(): knode_klist() is NULL
+Until now, accessing this information required a custom bootloader
+to read the data and inject it into the Device Tree before handing
+control over to the kernel. This approach is fragile and leads to
+device-specific workarounds.
 
-  KASAN: null-ptr-deref in range [0x0000000000000058-0x000000000000005f]
-  RIP: 0010:klist_put+0x47/0x160
-  Call Trace:
-   device_del+0x1ee/0xc90
-   device_destroy+0x8a/0xd0
-   tty_unregister_device+0x79/0x1c0
-   rfcomm_dev_destruct+0x11a/0x290
-   rfcomm_dev_ioctl+0x1b1/0x1a00
+Rather than adding a new NVMEM provider specifically to the eMMC
+subsystem, the new support operates at the block layer, allowing any
+block device to behave like other non-volatile memories such as EEPROM
+or OTP.
 
- - if hci_conn_del_sysfs() finds the tty just before it is deleted, its
-   device_move() then runs on a device that device_del() has removed:
+This series builds on earlier work by Daniel Golle that enables block
+devices to act as NVMEM providers:
+https://lore.kernel.org/all/6061aa4201030b9bb2f8d03ef32a564fdb786ed1.1709667858.git.daniel@makrotopia.org/
 
-  KASAN: null-ptr-deref in range [0x0000000000000030-0x0000000000000037]
-  RIP: 0010:kernfs_rename_ns+0x3e/0x980
-  Call Trace:
-   kobject_move+0x126/0x270
-   device_move+0x2ea/0xdc0
-   hci_conn_del_sysfs.cold+0x7e/0x12f
-   hci_conn_del+0x56f/0xeb0
-   hci_conn_hash_flush+0x155/0x1f0
-   hci_dev_close_sync+0x595/0x10a0
+Note that this is currently limited to MMC-backed block devices, as
+only the MMC core associates a firmware node with the block device
+(add_disk_fwnode). This can be easily extended in the future to
+support additional block drivers.
 
-Commit 9b851b09b392 ("Bluetooth: hci_sysfs: Fix NULL pointer dereference
-in device_del()") removed the same race for BNEP network devices by
-limiting hci_conn_del_sysfs() to rfcomm ttys again; for the ttys it is
-still there.
-
-Add a lock to hci_sysfs.c that hci_conn_del_sysfs() holds while it moves
-the rfcomm ttys, and hci_conn_detach_child() that detaches a device
-under the same lock. rfcomm_dev_destruct() calls it before
-tty_unregister_device(): either hci_conn_del_sysfs() has already moved
-the tty, or it no longer finds it among the children of the connection,
-and device_del() always runs with no parent. The lock is global and
-innermost, so RFCOMM needs neither to find the controller of the
-connection, which hci_get_route() no longer returns once HCI_UP is
-cleared, nor to take hdev->lock, which is ordered before rfcomm_mutex
-and rfcomm_dev_destruct() can run in krfcommd under rfcomm_mutex.
-
-Reproduced on bluetooth.git (b8897792d795) with a vhci controller: an
-L2CAP connect brings up an ACL link, RFCOMMCREATEDEV creates a tty that
-is reparented under hci0:1, and RFCOMMRELEASEDEV races an HCI
-Disconnection Complete event, HCIDEVDOWN or the removal of the
-controller. With msleep() calls widening the windows in device_del()
-and in hci_conn_del_sysfs(), every run crashes as above in the first
-round. Without any delay, a stress test with four threads creating,
-opening and releasing ttys while the link is repeatedly dropped crashes
-with the first trace within 20 seconds.
-
-With this patch, with and without the delays, 100 rounds of each
-ordering and trigger, rounds with a connected DLC (an emulated RFCOMM
-peer), the syzbot BNEP reproducer and 90 seconds of the stress test
-(about 33000 tty cycles and 2700 link drops) ran with no KASAN, lockdep
-or hung task report, and a KCSAN build reported nothing in the code
-changed here.
-
-Fixes: acea6852f32b ("[BLUETOOTH]: Move children of connection device to NULL before connection down.")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude Opus 5.5 <noreply@anthropic.com>
-Signed-off-by: Lorenzo Ferrari <loreferro01@gmail.com>
+Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 ---
-Changes v2 -> v3:
- - Serialize with a lock in hci_sysfs.c instead of hdev->lock, after the
-   sashiko review of v2: hci_get_route() returns NULL once
-   hci_dev_close_sync() has cleared HCI_UP while the connections are
-   still being deleted, and taking hdev->lock in rfcomm_dev_destruct(),
-   which can run in krfcommd under rfcomm_mutex, inverts the order that
-   commit ac022970e9fb ("Bluetooth: RFCOMM: connect the session socket
-   without rfcomm_mutex") restored for rfcomm_dlc_open().
- - Leave rfcomm_dev_shutdown() unchanged: concurrent device_move() calls
-   are serialized by device_pm_lock(), only device_del() is not.
- - Rebased on bluetooth.git b8897792d795.
-Changes v1 -> v2:
- - Take and release hdev->lock in the same branch (clang context
-   analysis).
+Changes in v15:
+- block/blk-nvmem: initialize the block size of the block device before
+  reading through its page cache. A block device that was never opened
+  still has the block size its inode was created with, which does not
+  necessarily divide the size of the device, and the read of the last
+  block failed with -EIO after running past the end of it (sashiko)
+- block/genhd: unregister the NVMEM device of the whole disk once the
+  disk is marked dead, instead of before the freeze. nvmem_unregister()
+  could otherwise wait for a reader that is itself waiting for an
+  unfreeze that only happens after disk->open_mutex is released (sashiko)
+- block/bdev: test bd_nvmem under disk->open_mutex, the lock it is
+  published under, rather than before claiming the block device, so that
+  an exclusive opener cannot race the NVMEM registration. bd_nvmem is now
+  only ever accessed under that mutex, so the READ_ONCE()/WRITE_ONCE()
+  pairs are gone (sashiko)
+- block/blk-nvmem: flag the firmware node of the block device as
+  initialized without a driver while it provides NVMEM cells. The block
+  device owns that node but never binds a driver to it, which left
+  fw_devlink waiting for one on behalf of the cell consumers (sashiko)
+- Link to v14: https://lore.kernel.org/r/20261201-block-as-nvmem-v14-0-3a07f4ff246c@oss.qualcomm.com
 
-v2: https://lore.kernel.org/linux-bluetooth/20261130173508.78016-1-loreferro01@gmail.com/
-v1: https://lore.kernel.org/linux-bluetooth/20261130103529.65147-1-loreferro01@gmail.com/
+Changes in v14:
+- block/blk-nvmem: read through the block device page cache instead of
+  opening the device, so that a read never takes disk->open_mutex. This
+  also drops the per-read BLK_OPEN_EXCL open, whose only purpose was to
+  keep other exclusive openers away (moved to bdev_open).
+- block/blk-nvmem: with that out of the way, register and unregister the
+  NVMEM device synchronously again. The v13 ordered workqueue is gone,
+  and so is the window in which the NVMEM device outlived the block
+  device it is a child of (sashiko)
+- block/bdev: refuse exclusive openers of a block device that provides
+  NVMEM cells, which is what the per-read exclusive open was really
+  meant to achieve. Plain openers are unaffected (Christoph)
+- Link to v13: https://lore.kernel.org/r/20261123-block-as-nvmem-v13-0-96ffe1f59332@oss.qualcomm.com
 
-Unrelated to this patch, the same inversion is still taken when the DLC
-of an RFCOMM tty connects: rfcomm_dev_state_change() calls
-rfcomm_reparent_device(), which takes hdev->lock, from krfcommd under
-rfcomm_mutex. With an emulated peer, opening the tty and then sending an
-Encryption Change event makes lockdep report it on b8897792d795:
+Changes in v13:
+- block/blk-nvmem: defer the NVMEM registration and removal to an ordered
+  workqueue, fixing the self-deadlock on disk->open_mutex when a layout
+  driver reads the device from nvmem_register(), and the ABBA deadlock
+  between disk->open_mutex and nvmem->srcu in nvmem_unregister() (sashiko)
+- block/blk-nvmem: use bdev_fput() to yield the exclusive claim
+  synchronously instead of deferring it through fput() (sashiko)
+- block/blk-nvmem: sample the block device size when queuing the
+  registration, so that the validated value is the one handed to the
+  NVMEM core
+- Link to v12: https://lore.kernel.org/r/20261102-block-as-nvmem-v12-0-f4a2a681087d@oss.qualcomm.com
 
-  -> #2 (&hdev->lock): rfcomm_reparent_device <- rfcomm_dev_state_change
-                       <- rfcomm_run
-  -> #0 (rfcomm_mutex): rfcomm_security_cfm <- hci_encrypt_cfm
-                        <- hci_encrypt_change_evt
+Changes in v12:
+- Simplify the series and remove consumer changes (BT/Net) that will be
+  submitted separately.
+- Link to v11: https://lore.kernel.org/r/20261015-block-as-nvmem-v11-0-f890ac74f87d@oss.qualcomm.com
 
- include/net/bluetooth/hci_core.h |  1 +
- net/bluetooth/hci_sysfs.c        | 23 +++++++++++++++++++++++
- net/bluetooth/rfcomm/tty.c       | 10 +++++++++-
- 3 files changed, 33 insertions(+), 1 deletion(-)
+Changes in v11:
+- Rebase on linux-next + resend
+- Link to v10: https://lore.kernel.org/r/20260806-block-as-nvmem-v10-0-be598b2a5606@oss.qualcomm.com
 
-diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
-index 7cf63bc0f4..85ac1dff0f 100644
---- a/include/net/bluetooth/hci_core.h
-+++ b/include/net/bluetooth/hci_core.h
-@@ -1998,6 +1998,7 @@ void hci_init_sysfs(struct hci_dev *hdev);
- void hci_conn_init_sysfs(struct hci_conn *conn);
- void hci_conn_add_sysfs(struct hci_conn *conn);
- void hci_conn_del_sysfs(struct hci_conn *conn);
-+void hci_conn_detach_child(struct device *dev);
- 
- #define SET_HCIDEV_DEV(hdev, pdev) ((hdev)->dev.parent = (pdev))
- #define GET_HCIDEV_DEV(hdev) ((hdev)->dev.parent)
-diff --git a/net/bluetooth/hci_sysfs.c b/net/bluetooth/hci_sysfs.c
-index c2065abf75..71bb61f0df 100644
---- a/net/bluetooth/hci_sysfs.c
-+++ b/net/bluetooth/hci_sysfs.c
-@@ -34,6 +34,27 @@ static int __match_tty(struct device *dev, const void *data)
- 	return !strncmp(dev_name(dev), "rfcomm", 6);
- }
- 
-+/* Serializes hci_conn_del_sysfs() moving the rfcomm ttys out of a connection
-+ * with hci_conn_detach_child() detaching one before it is unregistered.
-+ */
-+static DEFINE_MUTEX(hci_conn_child_lock);
-+
-+/* Detach @dev from the connection device it was moved under, if any.
-+ *
-+ * device_del() reads dev->parent once and later unlinks the device from
-+ * that parent's klist, and a device_move() concurrent with device_del() acts
-+ * on a device that is going away. Callers detach the device with this before
-+ * unregistering it, so that hci_conn_del_sysfs() can't move it meanwhile.
-+ */
-+void hci_conn_detach_child(struct device *dev)
-+{
-+	mutex_lock(&hci_conn_child_lock);
-+	if (dev->parent)
-+		device_move(dev, NULL, DPM_ORDER_DEV_LAST);
-+	mutex_unlock(&hci_conn_child_lock);
-+}
-+EXPORT_SYMBOL(hci_conn_detach_child);
-+
- void hci_conn_init_sysfs(struct hci_conn *conn)
- {
- 	struct hci_dev *hdev = conn->hdev;
-@@ -79,6 +100,7 @@ void hci_conn_del_sysfs(struct hci_conn *conn)
- 	/* If there are devices using the connection as parent reset it to NULL
- 	 * before unregistering the device.
- 	 */
-+	mutex_lock(&hci_conn_child_lock);
- 	while (1) {
- 		struct device *dev;
- 
-@@ -88,6 +110,7 @@ void hci_conn_del_sysfs(struct hci_conn *conn)
- 		device_move(dev, NULL, DPM_ORDER_DEV_LAST);
- 		put_device(dev);
- 	}
-+	mutex_unlock(&hci_conn_child_lock);
- 
- 	device_unregister(&conn->dev);
- }
-diff --git a/net/bluetooth/rfcomm/tty.c b/net/bluetooth/rfcomm/tty.c
-index 43a03837e3..166878a66d 100644
---- a/net/bluetooth/rfcomm/tty.c
-+++ b/net/bluetooth/rfcomm/tty.c
-@@ -89,8 +89,16 @@ static void rfcomm_dev_destruct(struct tty_port *port)
- 
- 	rfcomm_dlc_put(dlc);
- 
--	if (dev->tty_dev)
-+	if (dev->tty_dev) {
-+		/* hci_conn_del_sysfs() moves the tty out of its connection when
-+		 * the link goes down: detach it serialized with that first.
-+		 * With the last port reference gone and the DLC detached above,
-+		 * rfcomm_dev_shutdown() and rfcomm_reparent_device() can no
-+		 * longer move it.
-+		 */
-+		hci_conn_detach_child(dev->tty_dev);
- 		tty_unregister_device(rfcomm_tty_driver, dev->id);
-+	}
- 
- 	mutex_lock(&rfcomm_dev_lock);
- 	list_del(&dev->list);
+Changes in v10:
+- block/blk-nvmem: simplify read error handling (Christoph)
+- block/blk-nvmem: verify dev_t wasn't reassigned before reading (sashiko)
+- block/blk-nvmem: drop __free() cleanup for explicit of_node_put() (Christoph)
+- block/blk-nvmem: init static nvmem_config fields at declaration (Christoph)
+- block/partitions/of: fix fwnode ref leak on skip/abort/error paths (sashiko)
+- Link to v9: https://lore.kernel.org/r/20260730-block-as-nvmem-v9-0-f72935817dbf@oss.qualcomm.com
+
+Changes in v9:
+- Add nvmem support for partition blocks, not only disk (Christoph)
+- Prevent concurrent exclusive access to the block device on read (Christoph)
+- Add comment about nvmem being a side channel for block device access (Christoph)
+- Link to v8: https://lore.kernel.org/r/20260703-block-as-nvmem-v8-0-98ae32bfc49a@oss.qualcomm.com
+
+Changes in v8:
+- block: Fix bdev->bd_nvmem on registering failure (sashiko)
+- net: of_net: of_get_nvmem_eui48() now also rejects all-ones cells (sashiko)
+- Bluetooth: mgmt: account for HCI_QUIRK_USE_BDADDR_NVMEM in
+  is_configured() and get_missing_options() (sashiko)
+- Reword blk-nvmem KCONFIG help text to satisfy checkpatch
+- Link to v7: https://lore.kernel.org/r/20260701-block-as-nvmem-v7-0-3fe8205ef0a8@oss.qualcomm.com
+
+Changes in v7:
+- Rework bindings/dts so that the eMMC boot partition can be a nvmem fixed-layout
+  and not a child of fixed-partition. (Rob)
+- Add Support for fixed-layout as the nvmem device node itself
+- Remove "block: partitions: of: Skip child nodes without reg property"
+  This is no more required in this series and will be submitted separately (Rob)
+- Add missing linux/cleanup.h and linux/device.h includes (Bartosz)
+- simplify nvmem_register() error path using dev_err_probe() (Bartosz)
+- nvmem_device forward declaration to blk_types.h (Bartosz)
+- Add hci_dev_get_bd_addr_from_nvmem() kernel-doc for return value (Piotr)
+- Link to v6: https://lore.kernel.org/r/20260629-block-as-nvmem-v6-0-f02513dcd46d@oss.qualcomm.com
+
+Changes in v6:
+- blk_nvmem_add() returns int, error properly propagated (Bartosz)
+- Redundant if (bdev->bd_nvmem) guard removed in blk_nvmem_del() (Bartosz)
+- Size guard changed from UINT_MAX → INT_MAX to avoid signed overflow in config.size (sashiko)
+- BLK_OPEN_RESTRICT_WRITES removed from blk_nvmem_reg_read() (sashiko)
+- Link to v5: https://lore.kernel.org/r/20260612-block-as-nvmem-v5-0-95e0b30fff90@oss.qualcomm.com
+
+Changes in v5:
+- Fixed ath10k binding issue + extended commit message (Krzysztof)
+- Moved blk-nvmem handling to block core instead of a class_interface
+  This allows correct/robust integration with block device life cycle (Bartosz).
+- block: partitions: of: Skip child nodes without reg property (sashiko)
+- Link to v4: https://lore.kernel.org/r/20260609-block-as-nvmem-v4-0-45712e6b22c6@oss.qualcomm.com
+
+Changes in v4:
+- Fix squash issue (dts commit incorrectly squashed) (Konrad)
+- Use devres for nvmem resources (Bartosz)
+- use __free() destructor helper when possible (Bartosz)
+- Fix value return checking for bdev_file_open_by_dev
+- Link to v3: https://lore.kernel.org/r/20260608-block-as-nvmem-v3-0-82681f50aa35@oss.qualcomm.com
+
+Changes in v3:
+- Fixed missing 'fixed-partitions' compatible in partition (Rob)
+- Fixed clashing nvmem cells, document calibration along mac (Sashiko)
+- Remove workaround to handle dangling nvmem references after
+  unregistering, this is a generic nvmem framework issue handled
+  in Bartosz's series:
+   https://lore.kernel.org/all/20260429-nvmem-unbind-v3-0-2a694f95395b@oss.qualcomm.com/
+- Validate mac (is_valid_ether_addr) before copying to output buffer
+- Link to v2: https://lore.kernel.org/r/20260507-block-as-nvmem-v2-0-bf17edd5134e@oss.qualcomm.com
+
+Changes in v2:
+- Fix example nvmem-layout cells to use compatible = "mac-base"
+- Squash WiFi MAC and Bluetooth BD address consumer patches into the nvmem layout patch
+- Fix possible use-after-free in blk-nvmem: bnv (nvmem priv) linked to nvmem lifetime
+- Simplify nvmem-cell-names from items: - const: to plain const:
+- Factor out common NVMEM EUI-48 retrieval logic
+- Reorder changes
+- Link to v1: https://lore.kernel.org/r/20260428-block-as-nvmem-v1-0-6ad23e75190a@oss.qualcomm.com
+
+---
+Loic Poulain (2):
+      block: partitions: of: Attach partition fwnode to the block device
+      block: implement NVMEM provider
+
+ MAINTAINERS               |   1 +
+ block/Kconfig             |  11 ++++
+ block/Makefile            |   1 +
+ block/bdev.c              |  16 ++++++
+ block/blk-nvmem.c         | 138 ++++++++++++++++++++++++++++++++++++++++++++++
+ block/blk.h               |  21 +++++++
+ block/genhd.c             |   5 ++
+ block/partitions/check.h  |   1 +
+ block/partitions/core.c   |  25 ++++++++-
+ block/partitions/of.c     |   3 +
+ include/linux/blk_types.h |   4 ++
+ 11 files changed, 223 insertions(+), 3 deletions(-)
+---
+base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
+change-id: 20260428-block-as-nvmem-4b308e8bda9a
+
+Best regards,
 -- 
-2.56.1
+Loic Poulain <loic.poulain@oss.qualcomm.com>
 
