@@ -1,131 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650646;
-	b=dmTn+V4fe7JpX1RjnujLJYMSMqeMFlljnXfK384arZqHPTHzgsimC7gOx1ZQ/dq+yMMn
-	 z9puWwtr7y9cxUB8vLSEHBFrZjJ35Hq0ixYm2clWB4DeEKGUjvCL1z21a8DlTkUW3G2k8
-	 3sQQUSffv6SEg/oA1pNDSdo0j8FnC7itTzEoyGLEDtAMmwNa4DelSQhaQ4TQCk4uDoXfc
-	 ptm1Beqwxcyu1wpOTB/UwUE5EchGN2YglkcyGlobVaAgCUWgFYPj6Z/jzDeDN4jTr5Kym
-	 x62Hnh1RLMLWIbddIsvCFOKlDeWXemSvs4W5JCJI3Ki4EAK9pH0C5EO/MbMpIIdMStw==
+	t=1796652628;
+	b=Zozu6Ae4IMpJFHKDUEUdd7rk7l1kNMHikxiSweBlBC9uJhkLRVfOEjH2jBHQXSMK5NGD
+	 ioRFN0GnhUKtNgqTNrb5cIMgCmwtOdlmisvNdBE8RTRfhK3IgeeKtV5pohcRDYHO0jw0L
+	 aGpl5m51CcxHr/s85mYx9+wfkLs7CkX6KbtogWyq6Riy6cXxoi3btOsIFZ+oFA1onhsOH
+	 yEIfPP9Di5zNIi5aN9eMHHp8aV0TUwP0tHByHwdVTvQPZK9hx/hdDnrj86c9MYYH664N0
+	 /WgefiF/mBokpYIg95QmCoEE+dpvLKV0YAUN5sDOffTHJQM4raoRu4okES26vbVwYbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650646;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652628;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=fopdSLjUahFpA9/2RzQXfBMLWAz5Gz7bmrXSp6lvjEk=;
-	b=JC+mdvQBtbMT2pMZPtbJ9XTV3OLC88VZIAgVVgs8UvMsEaDdZPyQERUUNweQ+F8um1HC
-	 NrVuokOgMHmqQmJNwhmH/Vblou+DsCK2XeUIvgvnajkwB4X6W35YM5DcNh7uiZ9nSWjwj
-	 61PcesDJfnNZIGbr9c1jSKBIkat0qS5sC92Do9rdyZWkeD0tcAZwLa2mEWUZOZ2LSXy5m
-	 c9CeENjzH+BzpCe3HAUte1X3UtbfZjFooWkQ124BNd6eaY1VppxU4+EisTus4jguTaXRG
-	 Q7mhVut8+5itTd12AtxgpETUVmHmMydj1/DxW4ci30biK4suckmZmhcHxd9DzMo4wWQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vui48mm/bK7KVd/EHVuCSElOfs6rv0FlwXFNjY3RNqI=;
+	b=MCgtKqLyPgEntJJJneeM8U1+gxNtXGNoLz/5+Xf4Q6FfuYmMufwGQXz+9UjPhllqF+4j
+	 reOVct0isAPA4ObFJjTQm7Wj4J6xa2ZnM577hYdTj6NJj+0ZPASzcjT7RZ3sPTGxNmudH
+	 /EMXOb/6gN0jzQrrSxXJIj+lRjcwgRxo9p3xJkTOT6hmHRFkTUA88DX2aqRCGsHDYmyQT
+	 GazxGO0RmixqmTL0ZDX99BxBQN8/kKliND+xPtY/jnAZFEUDN+4Tv36zQ65Kpk0/kItCK
+	 L6HTOhfIx8O0oJrJ0aS2pCDiBJIewcEhvuCdsnFyS2Jw9hS+0t5htKrt3av/pI3mF7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=OQwqmSzN;
-	arc=none smtp.remote-ip=209.85.219.47
-Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AltjgbEG;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82960606A32F
-	for <linux-bluetooth@vger.kernel.org>; Mon,  7 Dec 2026 13:37:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82960606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 111E0606A31D
+	for <linux-bluetooth@vger.kernel.org>; Mon,  7 Dec 2026 14:10:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 111E0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=OQwqmSzN
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-91e7af9a67fso23960116d6.2
-        for <linux-bluetooth@vger.kernel.org>; Mon, 07 Dec 2026 05:37:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AltjgbEG
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a440c9e13aso547905f8f.3
+        for <linux-bluetooth@vger.kernel.org>; Mon, 07 Dec 2026 06:10:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796650645; x=1797255445; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fopdSLjUahFpA9/2RzQXfBMLWAz5Gz7bmrXSp6lvjEk=;
-        b=OQwqmSzNRI6EGk3/lrlLjN9cB21/ZR3w6zSdBvAyLME1LnHPGEG5nlf1qt+qdNqKJK
-         sF/IrmfbZNJmDZP5zFJGNSMHa3SnVXq85j5ztEo7iWMnJbFDiNXH3PeHG0Xgr90s+fXT
-         wKrm/xYly4Lt4c9aP/4KLfvaZ6Uq8T36HjaZ75F7RW5oS3gXnMaUOazi/WmgZ9Jck+c7
-         aTOutFuh/aGXrbOB24rbKMS5ng49hpVHnLIK/RsWy8NoqsJO4nai15IG2sJ2eUA2XBRm
-         0dFeZBd1EfgKvBggP++OyOhbyYkVAaHx9v5zaqfN9pMAwf73Qy6Ubsa+cfMFQlm5Rc9C
-         YYmw==
+        d=gmail.com; s=20260707; t=1796652626; x=1797257426; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vui48mm/bK7KVd/EHVuCSElOfs6rv0FlwXFNjY3RNqI=;
+        b=AltjgbEGkp4yGJY8dlYxJQJnGGxomMqFZiUdwoov5KreqNFuGlWPmE7XBiqKV/m5Xf
+         VeQV0TBV5rExSjvLpsFcVZO14yRD8tWtUyz9W1p5nOWSRCN8yTAf8e07xThyqaJOUNfN
+         3QEoe6K9xNROnnLbRegKhjz0YTa2WEroT0AUuQ0OmG46nvuPN28ug3bT2jQVYDctOfRu
+         ePy+/fUJuCLGFOzznEvuc0dGzX0NMXg4bmsUYvB/eFOx75GkC2cIICCFeEGMhIRFgsk+
+         m0emHhRW/dLuqaDN4wR2nYo3MmYgzUCkpBrhqsdMRlpSKNQJOmSNW4AzqrfsPyUAQaLa
+         EIYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796650645; x=1797255445;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fopdSLjUahFpA9/2RzQXfBMLWAz5Gz7bmrXSp6lvjEk=;
-        b=AJOVI/f8WGbwhItUM/nem96PIXtsgsEibpL/wwCb1PmMmkDQoh9mtfsfTZRlKekF5V
-         30de9SeOyUQa7b1ubUszx4HcxrAH1Io+Mseuc7gOlPTvdGHNIN9MWq3+cgnoT9rSgwE5
-         CReq73U4HRo2HWG2uM7IGydUtUCON2lkTe3Ryu9TYnZhz4zjVNAzCOqTt4+vX1lvIytP
-         pI5f9c3wUc2xsx9eI8HFUpQB6SFUro2TXORs7NQv30LdHeRsEHNR/w+xoD2U4vRxi72n
-         Z+EJzFGqo/e7iAT84LkeO/uU1kM/483y3TsZPlfUy1qMXGLqONZ5qszxKuW4baqcTSie
-         8/9g==
-X-Forwarded-Encrypted: i=1; AL+hErH54BDqwS/BJ+pK2kG4aJQ2T5zyWNomUc1QGOggRxBltip/lzusJICem9uQlrDgtePKTVBaPAtK/1Wo/dnM7J4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEnNwJ80pWiVfbka6eeNGxbJIFtYbv266ZyFLFm3jMQCGZIydiV
-	qr+hZC9OLHgb/CkbLyjEoOfRwCrl1h7t3HU1iWxuTXys9t68j0sxIJhEVQgm4ol1ayk=
-X-Gm-Gg: AZFdTZdQNhXDsXsdxTHfdRz+xRd0tYS+Ia6CDdKiYVGDLX4bbynvmv3+JLYexJTyRW7
-	N8FELV5Xowi+GrJgQZb3SDZA95xQZKlOSyMWsh/nr3iobm4r7CXeL/akWtTJ/8DiI3n+3LCOl0k
-	n8ne8xzqdTdHXLqLQoYA2fmQFvlFWbNKI7FQk6Sxp0TlWbi5+Wp/KTWtfNuJGp9cAutCZXxfZUC
-	vUMe/+wby8rUhHtBeMXTc4UjG3y+/4CdR0XNDnS6EYCyQhDdalZAEKtalaT7rveb4YimiIOJXVe
-	ac6eCK+xL5rwFGzIXcf4WPz9vndQrr6ZEOW/K+s0glwF+O2QnAslELpSLkYnl2qichkzveEorjU
-	Xfn4Bq4uGm0C3RK35vx5CS/XOZ/A5yulTewLO0nPk54lvtgUX5umWEMOJf0vPLc4debBju0EUVT
-	WiLJPniNXbWpDHyPbbLRHQXqMl+eqphlNy2iTVBz8V1fXNURivX7zMkRjouEXnzq0wX3Sp4/Aq/
-	jM5BV1lknmj6mU9Burh5kq6g5l0/weNU5pXZXc3040QZ1tplMukzS/d/sBDbnMWULerfReVg64D
-	YK7jWxvq+Lb7akQLWkCNik51CBUunwlfn41FH0YzxQzhmlz9SDMYyKEkQWc7fwylbzOI8yZ9pOa
-	e2rEN2OKETr7rClijPdbQg0x7gTTFhio=
-X-Received: by 2002:a05:6214:dae:b0:91f:3230:2a4 with SMTP id 6a1803df08f44-921e2686ab6mr157828926d6.53.1796650645444;
-        Mon, 07 Dec 2026 05:37:25 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e04e24efsm90464566d6.6.2026.12.07.05.37.24
+        d=1e100.net; s=20260707; t=1796652626; x=1797257426;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vui48mm/bK7KVd/EHVuCSElOfs6rv0FlwXFNjY3RNqI=;
+        b=JcwlHQoQUVC+tfSyfkMm2Pqt0wegdG+pieQxRT6xkrfNFvYctRBp/nmRQFcgEBHgTo
+         bOXkgnrIrn/NcwG1ZyCUjBOh7ybI+eL1AgF5gSZT4ZMSEDP+Lqy0/GzwougpuzShuKCv
+         Mw+zPkwhmMXs4pc3oTqIsCmVnNxHLsxd3jC+uFgNr6WpTQ12vTT6y7oK1OYHlNZagisI
+         ovmQHwhmApQVV4RwcseKcJE2U165/T4weNPtbpVj3nOOsbFgfU/ba4objwQEx5b7GUC2
+         59Aydsj4ArfbKBM97bdpr4+H4mCx9yf9JXieLMBlWWR/f9UayUutueUNPcqUglM3dbID
+         RPPw==
+X-Gm-Message-State: AB4q+uEebuPhhBf0tPQ0ddPYR2+J2Wegx531Cbk8A0fDVDTFoWpOuooJ
+	LDkWfimFlPyB1Ishe33mSYdBN7jo3eVy9iLCnk4Xk0D6s3VjBLpfFjA1csF1dbxK
+X-Gm-Gg: AZFdTZfgvwuOvZq5NorqEdBp5/oaFy04ktqEGUgmA93QJHMQ2QI/lGQEmxqfWmxzifQ
+	D2icfUXm+I/3jEJFz5x7oIgxmiMBH5fVtBMSE1eN3qNVyLwOqN59SlflYf+wzhvBm7TOe8PLrVV
+	HkQ/4QfC2WGs/Y29spFbX4/YMnVfCLDL9RawLf/c7spctrW/r/bsge/BVmzjXrHC2myWIJ93jrl
+	5Rj1xciYHdu7HTNEB94zCLV3cLjK/GZg1KI+DC3gK+7HdJVBEPQ/b56R3fQbaUAUlIg9/evulyp
+	UEVCiSklLmz0FtpNDEmY/Aa+P1TTRu7mgdT/zU2fv0w0ucepLTX6rK73ZznApKuydwwoQxNy6fj
+	UiIyEpirZIAGC2jD2HJHQjLIy/f/RBCtWdp3VTloUDks0J83Bp5v3YQMo9tTLGxU6u5lXNpEjU2
+	TjgJDAY6ZdWsTNqFz4IS8rMyDLTSxgv5RiaKwLVN4AadTNwRmNBuaRGWc80Hnb+SNNLJABvLf1y
+	DaG/QCS8GcB4snHlzq6MXkluEYAyRl1N9lJgJ7lMHL6bYIUjqAvVKDv0DiMTnka5tWkJghjuJKM
+	4Eof/AntotKy6eqdGBXeFfeiN+/oomGh2fE1WzvklRHyTfBYWi+41OYaiafqoTpQg6/lMrs=
+X-Received: by 2002:a5d:5f89:0:b0:48e:5d5e:c27b with SMTP id ffacd0b85a97d-4d43007bb4emr15499888f8f.6.1796652626323;
+        Mon, 07 Dec 2026 06:10:26 -0800 (PST)
+Received: from schinder.fritz.box ([2001:9e8:b3a9:da00:24e5:3777:bcfb:6457])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435dbccsm25668072f8f.47.2026.12.07.06.10.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 05:37:24 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xaYuC-0000000HZtm-0vp5;
-	Mon, 07 Dec 2026 09:37:24 -0400
-Date: Mon, 7 Dec 2026 09:37:24 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Leon Romanovsky <leon@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev
-Subject: Re: [PATCH 10/17] driver core: Expose device trust authorization
- through sysfs
-Message-ID: <20261207133724.GM1074888@ziepe.ca>
-References: <20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com>
- <20261105-device-trust-core-v1-10-1e536825b4eb@nvidia.com>
- <yq5a33s9pogf.fsf@kernel.org>
+        Mon, 07 Dec 2026 06:10:26 -0800 (PST)
+From: Roland Schober <rolandschober1968@gmail.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: luiz.dentz@gmail.com,
+	Roland Schober <rolandschober1968@gmail.com>
+Subject: [RFC PATCH v3 1/6] Bluetooth: hci: Add Periodic Advertising with Responses definitions
+Date: Mon,  7 Dec 2026 15:10:05 +0100
+Message-ID: <20261207141011.388219-2-rolandschober1968@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261207141011.388219-1-rolandschober1968@gmail.com>
+References: <20261207141011.388219-1-rolandschober1968@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -135,47 +96,129 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <yq5a33s9pogf.fsf@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 12:27:52PM +0530, Aneesh Kumar K.V wrote:
-> Leon Romanovsky <leon@kernel.org> writes:
-> 
-> > From: Leon Romanovsky <leonro@nvidia.com>
-> 
->  [ ... 249 lines skipped ... ] 
-> 
-> > +static ssize_t trust_policy_store(struct device *dev,
-> > +				  const struct device_attribute *attr,
-> > +				  const char *buf, size_t count)
-> > +{
-> > +	int policy, ret;
-> > +
-> > +	policy = sysfs_match_string(device_trust_policy_names, buf);
-> > +	if (policy < 0)
-> > +		return policy;
-> > +
-> > +	ret = device_trust_set_policy(dev, policy);
-> > +
-> > +	return ret ? ret : count;
-> > +}
-> > +static DEVICE_ATTR_RW(trust_policy);
-> > +
-> 
-> Should we have a bus-level callback here? For example, for a PCI device
-> in a confidential-computing guest, the callback could reject a
-> transition to the fully trusted state unless the device has been
-> accepted through TDISP and is in the TDISP_RUN state.
+Add the HCI definitions of the advertiser side of Periodic Advertising
+with Responses (PAwR), from the Bluetooth Core Specification 5.4:
 
-Why?
+ - the LE feature bits of the PAwR advertiser and scanner;
+ - LE Set Periodic Advertising Parameters [v2], which adds the subevent
+   and response slot timing to the periodic advertising parameters;
+ - LE Set Periodic Advertising Subevent Data, by which the host hands
+   the controller the data of the next subevents;
+ - LE Periodic Advertising Subevent Data Request, by which the
+   controller asks for that data;
+ - LE Periodic Advertising Response Report, which carries the responses
+   received in the response slots of a subevent.
 
-It is a weird choice, but there is no technical reason to prevent a
-user from selecting that configuration.
+Assisted-by: Claude:claude-fable-5-2
+Signed-off-by: Roland Schober <rolandschober1968@gmail.com>
+---
+ include/net/bluetooth/hci.h      | 59 ++++++++++++++++++++++++++++++++
+ include/net/bluetooth/hci_core.h |  6 ++++
+ 2 files changed, 65 insertions(+)
 
-Realistically there won't often be a difference between adversarial
-and full in a CC VM unless there is special driver support. There is
-rarely a vIOMMU in a CC VM, and we already have forced swiotlb
-protections.
+diff --git a/include/net/bluetooth/hci.h b/include/net/bluetooth/hci.h
+index ac64780274a5..56fab533ed27 100644
+--- a/include/net/bluetooth/hci.h
++++ b/include/net/bluetooth/hci.h
+@@ -659,6 +659,8 @@ enum {
+ #define HCI_LE_ISO_BROADCASTER		0x40
+ #define HCI_LE_ISO_SYNC_RECEIVER	0x80
+ #define HCI_LE_LL_EXT_FEATURE		0x80
++#define HCI_LE_PAWR_ADVERTISER		0x08	/* byte 5 */
++#define HCI_LE_PAWR_SCANNER		0x10	/* byte 5 */
+ #define HCI_LE_CS			0x40
+ #define HCI_LE_CS_HOST			0x80
+ #define HCI_LE_SCI			0x01	/* byte 9 - Shorter Connection Intervals */
+@@ -2294,6 +2296,37 @@ struct hci_cp_le_set_host_feature {
+ 	__u8     bit_value;
+ } __packed;
+ 
++struct hci_le_per_adv_subevent_data {
++	__u8    subevent;
++	__u8    response_slot_start;
++	__u8    response_slot_count;
++	__u8    data_len;
++	__u8    data[] __counted_by(data_len);
++} __packed;
++
++/* What fits one command next to handle and num_subevents */
++#define HCI_MAX_PER_ADV_SUBEVENT_DATA_LEN	253
++
++#define HCI_OP_LE_SET_PER_ADV_SUBEVENT_DATA	0x2082
++struct hci_cp_le_set_per_adv_subevent_data {
++	__u8    handle;
++	__u8    num_subevents;
++	__u8    subevents[];
++} __packed;
++
++#define HCI_OP_LE_SET_PER_ADV_PARAMS_V2		0x2086
++struct hci_cp_le_set_per_adv_params_v2 {
++	__u8    handle;
++	__le16  min_interval;
++	__le16  max_interval;
++	__le16  periodic_properties;
++	__u8    num_subevents;
++	__u8    subevent_interval;
++	__u8    response_slot_delay;
++	__u8    response_slot_spacing;
++	__u8    num_response_slots;
++} __packed;
++
+ #define HCI_OP_LE_READ_ALL_LOCAL_FEATURES	0x2087
+ struct hci_rp_le_read_all_local_features {
+ 	__u8    status;
+@@ -3380,6 +3413,32 @@ struct hci_evt_le_big_info_adv_report {
+ 	__u8    encryption;
+ } __packed;
+ 
++#define HCI_EVT_LE_PER_ADV_SUBEVENT_DATA_REQ	0x27
++struct hci_evt_le_per_adv_subevent_data_req {
++	__u8    handle;
++	__u8    subevent_start;
++	__u8    subevent_data_count;
++} __packed;
++
++struct hci_le_per_adv_response {
++	__s8    tx_power;
++	__s8    rssi;
++	__u8    cte_type;
++	__u8    response_slot;
++	__u8    data_status;
++	__u8    data_len;
++	__u8    data[] __counted_by(data_len);
++} __packed;
++
++#define HCI_EVT_LE_PER_ADV_RESPONSE_REPORT	0x28
++struct hci_evt_le_per_adv_response_report {
++	__u8    handle;
++	__u8    subevent;
++	__u8    tx_status;
++	__u8    num_responses;
++	__u8    responses[];
++} __packed;
++
+ #define HCI_EVT_LE_ALL_REMOTE_FEATURES_COMPLETE 0x2b
+ struct hci_evt_le_read_all_remote_features_complete {
+ 	__u8    status;
+diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
+index ecc89025e5a6..457feaa7826f 100644
+--- a/include/net/bluetooth/hci_core.h
++++ b/include/net/bluetooth/hci_core.h
+@@ -2141,6 +2141,12 @@ void hci_conn_del_sysfs(struct hci_conn *conn);
+ /* Periodic advertising support */
+ #define per_adv_capable(dev) (((dev)->le_features[1] & HCI_LE_PERIODIC_ADV))
+ 
++/* Periodic Advertising with Responses support */
++#define pawr_adv_capable(dev) \
++	((dev)->le_features[5] & HCI_LE_PAWR_ADVERTISER)
++#define pawr_scan_capable(dev) \
++	((dev)->le_features[5] & HCI_LE_PAWR_SCANNER)
++
+ /* CIS Master/Slave and BIS support */
+ #define iso_capable(dev) (cis_capable(dev) || bis_capable(dev))
+ #define iso_enabled(dev) (le_enabled(dev) && iso_capable(dev))
+-- 
+2.47.3
 
-Jason
