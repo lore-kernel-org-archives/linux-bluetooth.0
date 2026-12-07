@@ -1,90 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796635927;
-	b=MKmGgDG3PlO4Rsuu6Yi9CQFM30ajC9tMGavYwnw5BJ8mIK4ysxrHai1T7jpWIqbaCRa1
-	 rTCB45f8QggtKgzFkuAsdPROVyjiupI7p5B2FYbQmayLiWYmM2B5DVbTfghU+NZGAKA8Y
-	 fJBfeu8RTgPHCI3p1L1+LfshKt3L40QuxCOXOBwF9ImhXd0tcd75SrZDR7UMwDooOk66P
-	 owVMF6HU6AWOrO7QiSOZMvfcK8QleoKHbvmemWOiHrbeEPcHnAvH88jR4TRTLe3S3CRlU
-	 5F0bfqtivgSZZxQBD6n4nMgf7hl7OP2mBxjmZ41i7jBef/JVCK28Ilf/FVu4qMlHhSg==
+	t=1796639144;
+	b=f8YJn9cBraCzMjeF4ijsiPjC6PNeN/ZE6avsfDwelLdz6cKJ+2aFMU6JomGelsyGZsQ+
+	 QgXSH/adRG4UpWe6w+YINQdFAGgEp6tTjm3f+nBeDUZ4ZStsWxmqtfSvjOKvSs2mzQfx8
+	 qDBm67G6n7OLJEsAWHrFamb1noFy2Ptg42bUk8kIaFk4tId3VDiuY95K0ZTOThlm1hwBt
+	 u5bX0qODaiNHVbh7RWHy6KeCQxKCETVTzlA+/hf9lMvc47FfKX0nD5cQ9q0JU6vp4oWmZ
+	 mF+5h2wmKqy5ztqOCnHgAnGKSt+OIo1mDUAFISQUQ81h2G0+crwzhKNR6Vso8iL3/GQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635927;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=6gKGtZWXuP+eiZVR+VCejUKY9zb2N7pZUw1BfnkIHio=;
-	b=XhuUgQBZEiP2bNRy63Rj8/qDW2vCp0MmBxAwfrbE42xsEs7JTLxS3peUtgNdBawoduC6
-	 ePVsQw2X9IHuhrFBpt1llSPVzDpjr1zfcZlFVJS8+ZZPHJ4EeVOUOORB+XiYQ2cbPPsEH
-	 eMo13Maspo2IpWZxaF4cKjQEX+PN2NQvUC23v2Jdj5ggZrFf7uN1qx4Xp1CZDEE4nRYC+
-	 8D7Jv/8GHTnvx+dms1O/S5aG4Tk7ZjBFLqLZTE+cWG00FAfneBdAbpr96EmXaV2uFY1nq
-	 GeZr47yRRDItVYxIWOjU4/RikS2KYU1BrbKgwDbtaNqHlr6BQsxBzi9bPXW357q8yKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796639144;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=gsgUJe+rQiVyNNyoHld0P7mJvX9BohJ38ZGZsP7Mb5g=;
+	b=AikXPxnPiOPFhvW1vQpU7gjEeRHQWfu4tNIrfMnbOKFo4dwenokHpq+8pzaZC+8sS1dI
+	 bGSIFn33e+w92etf6bRwmyfvrekxhDuhif9YaBBupCBo52F5STzIjdWIy+1cZBAdhGLJ0
+	 zygqrn7K9ZWYBaP0rSj4HZg5obpnfAMNyIwzA9Es01oA7pYWupjuOfQtG2oD850XNoRql
+	 6PfDkEsssOYNG07m2/gdPxh5VPNzEcv+rJ2KVKL+eDYwGc/dnY2C2BoRwKR4p5WR0+qtO
+	 /4SOWVLOVDMhgbmzZO+8MJxZxArZaXWEWlLJO0EWvtMm1FLzrZAaf21b9qZ7oXZicmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJdStcyh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XFNV8ptw;
+	arc=none smtp.remote-ip=209.85.210.43
+Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52144606A338;
-	Mon,  7 Dec 2026 09:32:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 195CB606A31D
+	for <linux-bluetooth@vger.kernel.org>; Mon,  7 Dec 2026 10:25:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 195CB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJdStcyh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35DD31F00A18;
-	Mon,  7 Dec 2026 09:31:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796635926;
-	bh=6gKGtZWXuP+eiZVR+VCejUKY9zb2N7pZUw1BfnkIHio=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=fJdStcyh27e7q1A2ePItNKDMZ5uqIJi6YDhcapvcdbiCIDD8iOr4NebhXRRBm505e
-	 j0k4+Vw03oC33x/oGQBVAQoBcA4xsWXe+dPbTbXtg1SWkXAK8ymY0pNzdYNfLwSodS
-	 cEIkWSeoMjugIM2WD5vM324G5fndRnIdjKCYBm0cV0wSuPxCpGYzaEb5TijqwO9Vnq
-	 q+xLD0Z3fs7QUCNmzbY6T7PdS5qMUY1DTw/tn16GN0aROVGxAshbq+qLu0ia5uKDln
-	 SIWAX++YdnK+Ny8gl1zvywFqIHU40T+wE2uKqZII2r9cOoraASNpTNJDG9RrS1GkY4
-	 nV7EIgUNxN8fg==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Leon Romanovsky <leon@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev
-Subject: Re: [PATCH 17/17] PCI: Replace untrusted state with device trust
-In-Reply-To: <20261116144103.GU11319@unreal>
-References: <20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com>
- <20261105-device-trust-core-v1-17-1e536825b4eb@nvidia.com>
- <yq5amrr8yldi.fsf@kernel.org> <20261116132046.GI2532299@ziepe.ca>
- <20261116144103.GU11319@unreal>
-Date: Mon, 07 Dec 2026 15:01:52 +0530
-Message-ID: <yq5a33s9cu7r.fsf@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XFNV8ptw
+Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-847ac7ccd85so1635754a34.3
+        for <linux-bluetooth@vger.kernel.org>; Mon, 07 Dec 2026 02:25:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796639143; x=1797243943; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=gsgUJe+rQiVyNNyoHld0P7mJvX9BohJ38ZGZsP7Mb5g=;
+        b=XFNV8ptwkpakFh8aH7zcaZn+vTUMlAByo3C1JRyLazeRZVnG1AYfHpqBmy5vuB118F
+         n/vfmj1L8DA9HMOPB5Syt79Jo1o3oq9bz/blL8pLA+Y7ynC1yJ+x9m8UNa+u5tfD5Ya+
+         yNbpwZSUOBQKSM9lV8uJXBWbET8jbCNaMsR3BVS0L92K4MZTDk5TuME7U1ibLm4QViv/
+         tx3alo65AkTzqDY0wVSu68ifXem/zcuOaAd18tcLwdAd5z/Yy8hFxvceHQbDlVZQ19qh
+         k2NVDQjHBzIQ4TiVrfemsVCd4MilJZR8X17sjiC5mRfss4sfPJdXamBlEUIoLa8bnHVO
+         pLug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796639143; x=1797243943;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=gsgUJe+rQiVyNNyoHld0P7mJvX9BohJ38ZGZsP7Mb5g=;
+        b=zg26I7f9a6vnnOiGIIXnHtf7MunlEcrGZIm4RpMDy6Sd8A44xlarLI7AlHAopOohID
+         18QI9E+Pii4Yzk/oF7jS/maLsdp2Q2P9A2m1DfnUD2MgUsIlt5p+Wu20v9ownrkPY69w
+         k2hH5O6dJRvSAVNeDw/K+GoO/eYbG5XfHPcKomdPAenwzuT6d341w24lJLLu3QCgpmIm
+         mhx7n44MxYyU6Pah3aXSmRJv4ddite4bDNzxI9fxhAZ06jZ2//yVU1ubUCnIqtIq66+M
+         YCTl7i/RPsi+eg9vtYebt/U6ENsLnpsVDN/N0/rG7IfqHp8b7NJXsbY6wGluoS8QHYjp
+         0dPg==
+X-Gm-Message-State: APuU4Z8zQdydEyLlq9uW+vMeAYWr4zPLbZ0Cb69l2w+4fO1vbm8aOnh6
+	wSjBBj71WqzkSPFXJHKdyWQmUt2kRgw7aRCZaydf0onMgQNRLClDEyw1SRbreA==
+X-Gm-Gg: AZFdTZd2mZPNcDFNygiNR+a3/eK4Klp38zEDTa7kbZ5udkfbq4c9n2AnLEbq/0qcmPK
+	jmTYk54rtywlrXyxPRgBEW36Yx55HepuX2rQmwMeY8CgEdZcfpBHv41rpXIcuJuJakgUupc7bNJ
+	6l6tk1Q1ZEWtm1xt5QvyWbUTCn7Yl0xW7pbS8XSRPqo98Ek6AQJ3YuEq5m6XcruBRTKAmqDrliG
+	f/MZr/0ZYe4NzpmcJA3CoMY+whnZGHCCw5W/59rMeIE50E7ccJ3RfQ+KyaAFfkcVvY7zw8xvVy6
+	yFwBK5eYy1bHqrkTKfOEf3NmjG0mmDaL7Cw+iFOuLLWh73KgDNtlJwQgQWEa60a7/jk0b5PP6sZ
+	iuugyIfOGeSfpllzd0in55QCx+pr+sJQpG9sNSNBgdPpzgle/4Z4iwR11IOHjfAIywXuMfzcJL9
+	mOXg56RuGG/mxKK2OUZ5R/JxVlUpgHGl3AQq9JPKZhJqDYYZlCptkeR+B2SvWzEvtzv+ThL6ChR
+	9J6dEDTLMPhblRdwt/Fv70lpOOBWN08jsCXRl7bF+CjEy05KrwAXZrFQEwyfA==
+X-Received: by 2002:a05:6830:4c18:b0:862:c4ae:7fca with SMTP id 46e09a7af769-863f8a0db53mr10564199a34.26.1796639143016;
+        Mon, 07 Dec 2026 02:25:43 -0800 (PST)
+Received: from [172.17.0.2] ([20.64.107.28])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f835374esm10167053a34.25.2026.12.07.02.25.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 02:25:42 -0800 (PST)
+Message-ID: <6b1689a6.d643d4e7.2f28e.9170@mx.google.com>
+Date: Mon, 07 Dec 2026 02:25:42 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============6763460493618567579=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -94,66 +88,46 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, sadiq@sadiqpk.org
+Subject: RE: obexd: Add "IM" filter type
+In-Reply-To: <20261207073541.602504-2-sadiq@sadiqpk.org>
+References: <20261207073541.602504-2-sadiq@sadiqpk.org>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-Leon Romanovsky <leon@kernel.org> writes:
+--===============6763460493618567579==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-> On Mon, Nov 16, 2026 at 09:20:46AM -0400, Jason Gunthorpe wrote:
->> On Mon, Nov 16, 2026 at 06:38:25PM +0530, Aneesh Kumar K.V wrote:
->> > > +static inline bool
->> > > +pci_dev_default_is_restricted(const struct pci_dev *pdev)
->> > > +{
->> > > +	enum device_trust_policy policy = READ_ONCE(pdev->dev.trust_policy);
->> > > +
->> > > +	return policy == DEVICE_TRUST_POLICY_DISABLED ||
->> > > +	       policy == DEVICE_TRUST_POLICY_ADVERSARY;
->> > > +}
->> > > +
->> > 
->> > Could you clarify how this series will work alongside device acceptance
->> > and private-memory access?
->> > 
->> > In particular, what should callers of device_cc_accepted() use under
->> > this model?
->> 
->> Who is calling device_cc_accepted? I thought we were keeping that
->> internal to the DMA PI?
->> 
->> > My understanding is that trust describes the operating
->> > policy, not TDISP acceptance or DMA access to private memory.
->> 
->> Right.
->> 
->> > Therefore,
->> > neither FULL nor ADVERSARY alone indicates whether a device can access
->> > private memory?
->> 
->> Right.
->> 
->> Once you turn on TDISP you effectively activate DMA, just like turning
->> on the IOMMU.
->> 
->> Userspace then gets to choose how the rest of the system behavess. You
->> can still run a strict viommu with an adversarial driver even if you
->> enabled TDISP and can DMA to all memory.
->> 
->> I don't know if many people would choose that combination, but it is
->> there.
->> 
->> > You also mention that once a trust level other than DISABLED is set, it
->> > cannot be changed during the device's lifetime. If a device initially
->> > operates in ADVERSARY mode and later attestation justifies FULL
->> > operation, is that transition intentionally unsupported for the existing
->> > device object? As documented, unbind/rebind and reset preserve the
->> > committed level.
->> 
->> I think it should only be for the duration of a bound driver?
->
-> For now, I decided to disallow state changes because the IOMMU may outlive the
-> bound device. Unbinding does not fully reset the device, so we must quiesce it
-> to ensure complete security.
->
+This is automated email and please do not reply to this email!
 
-Can we allow this when the guest has no IOMMU and uses dma-direct instead?
+Dear submitter,
 
--aneesh
+Thank you for submitting the patches to the linux bluetooth mailing list.
+This is a CI test results with your patch series:
+PW Link:https://patchwork.kernel.org/series/1233996/
+
+---Test result---
+
+Test Summary:
+CheckPatch                    PASS      0.65 seconds
+GitLint                       PASS      0.48 seconds
+BuildEll                      PASS      13.93 seconds
+BluezMake                     PASS      185.80 seconds
+CheckSmatch                   PASS      191.37 seconds
+bluezmakeextell               PASS      64.12 seconds
+TestFunctional                PASS      909.44 seconds
+IncrementalBuild              PASS      197.65 seconds
+ScanBuild                     PASS      680.57 seconds
+
+
+
+https://github.com/bluez/bluez/pull/2988
+
+---
+Regards,
+Linux Bluetooth
+
+
+--===============6763460493618567579==--
