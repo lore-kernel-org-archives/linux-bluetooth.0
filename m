@@ -1,47 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667213;
-	b=nbbaIpCVp16V7H7d2G3O3GtMS0aq5VMZr6YKAmvzSMePEXTgOOAtOxqcAdjsFMyv2iP9
-	 mBxvNbDV9ehnj1PMFDwx+XNBT+UjyuQzd7X98YripjnclMuId11XQblsgf7mAb74DkNtx
-	 jSz2NcQ6EZ6X/nbStMTnDHm3P7pb2/arI2hbWtkzH0XMwtctGfuYD6wLiL3lm1X93qKNK
-	 1xflqgMyO1hc4qVe2BFtC2XD/9pvmO4XvaBaRJeFpt2UcwYEhWEs+PKLm7aOvO6ufvxor
-	 kHXkt7G0ZT+a2I4EuFa8xPNDwHzW+bCFvxxTZ/aYnjsS7T1+IQz2+88JKM9XAv8tA3Q==
+	t=1796667342;
+	b=K2aQ0fwitUtPL51bqT5gP4RHYiRf2FcXQETY426coFLJZNUD+liz67fVSndl1uX5fmJT
+	 DevIkYAPBuvniba3hAReKZEAiEwMq/2z08eQ2KAoH82l7ZD9PZdalFqXeAaBBpJd5mHgj
+	 Lx+/vO4mg2GqhnMm+UzbvlZbn1Pkc0HhOg5mH+TDdYRsr8Y+pp5cjWlpvdvWhqHHftDOR
+	 TSj3Qh4fKUwETxua8yh0qkh6Z3jYEPL3hy7KgRNzc2Wc/YB3nKkAoyaCkrfCVdXirHAcJ
+	 1EV/Dv/8tIZmcq0ar9OQopATG2XMj8eJ3cWyhxUJ6/MZzu2T1mGA4RhOdY+msIdf4VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667213;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=eP6SKR3wQqCbVfN57QE0UoDY088fTXpN1IBYLSHtwco=;
-	b=nCEwLu6nTWuGtMSZa8tGmuEeBTP3DAYFclCzUi50+cp+YVeYeTZ3l1d3wrDoPUx5GnND
-	 iASxL2zGYoL7kCDeD4wD1igdSDmJSQ/N7/WaodVHv5ig1HXf7LwMjj+Et/zWbVlxxm3uy
-	 mW7omVRR59/40kcAv1r+SobrCvfsHHvowwsrTUk8JjAw+FHRDn9DstGETTQQRID/+KBqO
-	 pCbkSWCpJ1zVSiOWXHxR/Vt+BXfacU+PnzywM9kC+fpIyoTtcaDI50RlRGjBRpAkwxsrK
-	 ic3pIs9Btrk0tEX54zLLtM/jxiLtxJPTAGGiZGL8ZGCQ3fo87HRPdPzVD7EinEs2xKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667342;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=oXHB6SXxxW5vwDV2TvmJxFMUc2a1yd2SGEHM2Mi1h7E=;
+	b=NwVcGNdi+BH0+7YslMaeuG1BzneyCdUSg1uttboiTkRmYZgSHDbmjjO1vFuZUWJbmIg2
+	 U2O/iOvPwizf7EMg/0EVcpIqQUdTgALFekJdgFbo4uIiFkfOmnHueT6DxP43WGyL6NMRQ
+	 JoSkfXRuqKA5CVoUHeQgwxWmyklmqFGD0PbmvV9eKnxE9fW6LWcoem+siMpcgTGplDs7l
+	 vBkgoPW+hYGh5iD3AFJj26Kd7zLM///daHrkNT9785c/RwqVKSthi2YWquy8gVqxsV+4m
+	 Da891ycXKDDqsakPVxpJExy/aTHSSS17QuUKB19cXdPOpmH2b8Db+ofyFiAMSmihaPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z9ZxyPB+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="mIF+/MMH";
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FB78606A333;
-	Mon,  7 Dec 2026 18:13:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8F8A606A333
+	for <linux-bluetooth@vger.kernel.org>; Mon,  7 Dec 2026 18:15:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8F8A606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z9ZxyPB+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E24A1F00936;
-	Mon,  7 Dec 2026 18:13:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796667212;
-	bh=eP6SKR3wQqCbVfN57QE0UoDY088fTXpN1IBYLSHtwco=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Z9ZxyPB+yx9vI4MsPJwAHEH/6Eg0H8Ha1MO8e04FXhpz4wrd74aJTb90alP9t6qXi
-	 +DH37b48bBKw/moaNubs28TzLkPN3OdCa8Pn9aczN4XQZdiYt83FkqPyfKSKrZUC5d
-	 SP1qIDq0QNscqlrkSKNLK70JaGPwPgole2K7vHmK49veqJ1IZIC7/hoJwk/G+IshGs
-	 NuXlwUlechX5KwcFJDkNnLGsQz2vffBtmKjUrGhvEGravbJ+YKQ432yb9kfgU4ujmr
-	 1oY5cNgkEKXgw8zOIYBcVLxPyC7t5vD4XD1SFwBSaLvV9E+dsLQioA2DSHB1EhSR8X
-	 XBSXnqn11e3tQ==
-Message-ID: <6793d96c-ba37-4bbc-aebf-5675866c1225@kernel.org>
-Date: Mon, 7 Dec 2026 19:13:29 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mIF+/MMH
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so6030782c88.1
+        for <linux-bluetooth@vger.kernel.org>; Mon, 07 Dec 2026 10:15:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796667341; x=1797272141; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oXHB6SXxxW5vwDV2TvmJxFMUc2a1yd2SGEHM2Mi1h7E=;
+        b=mIF+/MMHD4Ea5xjrfR+l2M+l4JTIY23KWVhXsQwQwrQWjSEpyGmX+gR+Ftkjcy41NK
+         sf7/FvmtYMUiELtnF1v7GSzUIadgsWNXVUybzZ05ocEfcZNGaJIRCHCHQ9AvbE3rO5t3
+         X1aH07XcLuJoN8+6FVvYhuF+jPAl4fcmMOmtmbxQftY0lYprHuKI+4e8BO16mgzvrcja
+         Pwg+JW642TCRdh+swNTMidGQslA4cD+Zp9kBNgQRz9SH57WU0y+zELkFhXM/lWA0Bjya
+         sFxi6FiIGsMEezybtF6DhQ4M6a97+GmjvGzeKop6bKV/M3dgPRMZs5QnxveTdY36AvDz
+         85Pg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796667341; x=1797272141;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oXHB6SXxxW5vwDV2TvmJxFMUc2a1yd2SGEHM2Mi1h7E=;
+        b=XdCmVtZUuxVLZaGyQ3pttosNO65eStNvh5K8HAfA8w2gTt53FRIoUeIUrQq7BcNXii
+         hCi9DwyfwfiLz85/6+e05v1nz4yDP65vPsvfcnRWzsWmCbIL9t4IoL0Y7B6Ug6+zwUoa
+         sj0UZpWqMheBiHDTeeOJ5sdsMKz4R6lrqJrE0vdPe71niEJRII5/KVQ1JflEm12eddC6
+         gy0Xb8OjuYFfMET0ABigP80RASOtojORvwP6fqR/EpyN7gv1lJ4jTbiDUvvv9pUJZXcY
+         YbT3zber5oRf2EruxycVJf4M+8HsugMD3TF6dFMX+x7wK2JkmXnzFNLLXsryJfLR3Y9S
+         T3aA==
+X-Forwarded-Encrypted: i=1; AL+hErFtnTb3gkQtzm5TMOn9DXJeMMNDPxqGbDc9bXqL/AKlnOQq5W1bHeSqdWh3SrcUltzyWcdUKKrP1QibgpV/1gU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/0AB8qLzSMF+erRtUP7cYVwFPY0a60p3k/zUUpDA59t5kgUQJM
+	QFN2u/BSTVUijEqykwMyUYHGBf1kWMiIUOVJDeIbMkGy2m0uAUafK9U/
+X-Gm-Gg: AZFdTZd2WIXfw9GjK8vSZC4l9XiuHGNKC7Mj6BpEzuUOYJN5RRK24k2/yKuTpjEsY5L
+	OPIQy0G75elED2pqRCtpqBV5oIrNSXaMSLCE5Huan1D/dYuHC8IWLhwc7c+rEJx5MXlQ85LT7Yu
+	BCyGiNiHdQ9CpnmGhhehKCjjd6sval9W6jCnB+WkiNIygvel0fuXlGy4VBEV1jvnCWCoGUAYuZ+
+	kg2y5pe3TDLKatrgzJQckCvJjEYQH6oEPfp7fiTFQgLTJDCJop0vNs3LTS2KXYBlNeVHgrx7WHC
+	/J9mRhtPsCHYNnKVl++0g7kHRhKiXyJhDIFnKynHzbSb/fiw2G8oT/AezR31zZos3v38HhkHl2T
+	rnS33M+Hm3WigXAotJpV9VzKmWxiu0BULaAPvJFwrNIvPW1Qv7eYQQd8wS/Xj9xNslt0Pf/VMS7
+	NzcUvr9BtPA4bJGx6EQE7C5pOXRMWxoyjRcmRMUIRxr/QnqHykIfFmtpLbOvLuVb0s7NgnN7+jz
+	k5ao1SmPWqcptkmLBWeFlLncbAwu9/uXAQ2N/BBfJED3w1Es3dgFo79aMwd35tcxQ0/GmmDsDGl
+	fMkAy/jH2VcJ8pQD3baatEz5R0z59MHU/VrgfA/wRnFCijjNkHeeYVVAYCKsUDTkaBo=
+X-Received: by 2002:a05:701b:281c:b0:1b5:1a41:f3b6 with SMTP id a92af1059eb24-1b5d70647c7mr9785279c88.4.1796667340621;
+        Mon, 07 Dec 2026 10:15:40 -0800 (PST)
+Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6487115sm35471925c88.15.2026.12.07.10.15.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 10:15:39 -0800 (PST)
+From: Praneeth Balasubramanian <praneethb2002@gmail.com>
+To: Hans de Goede <hansg@kernel.org>
+Cc: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-usb <linux-usb@vger.kernel.org>
+Subject: Re: [RFC PATCH] Bluetooth: btusb: Try the device lock when the CSR quirk re-enables autosuspend
+Date: Mon,  7 Dec 2026 10:14:57 -0800
+Message-Id: <20261207181457.3668122-1-praneethb2002@gmail.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <3a36f24f-c7a4-4b9e-b35d-7f046ddf4717@kernel.org>
+References: <20261204185010.1687331-1-praneethb2002@gmail.com> <3a36f24f-c7a4-4b9e-b35d-7f046ddf4717@kernel.org>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -51,136 +101,20 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 09/10] Bluetooth: hci_bcm: Avoid dereferencing freed
- device in bcm_device_exists()
-To: Lee Jones <lee@kernel.org>, Marcel Holtmann <marcel@holtmann.org>,
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
- "Pawel Zalewski (The Capable Hub)" <pzalewski@thegoodpenguin.co.uk>,
- linux-bluetooth@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261207154915.2417-1-lee@kernel.org>
- <20261207154915.2417-10-lee@kernel.org>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261207154915.2417-10-lee@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi,
+On Mon, Dec 07, 2026 at 12:17:58PM +0100, Hans de Goede wrote:
+> usb_enable_autosuspend() is just a wrapper for pm_runtime_allow(&data->udev->dev);
+> something which the btusb_setup_csr() function already does a few lines
+> up without locking and you are not fixing the locking there.
+[...]
+> Arguably the whole comment on usb_enable_autosuspend() needing to lock
+> the device is bogus and should be removed.
 
-On 7-Dec-26 16:48, Lee Jones wrote:
-> bcm_device_exists() is used to verify whether a cached bcm_device
-> pointer is still present on bcm_device_list after platform or ACPI
-> unbinding.  However, with CONFIG_PM enabled, it dereferences device->hu
-> before scanning the list, causing a use-after-free whenever the
-> underlying bcm_device has already been removed and freed.
-> 
-> Pass the live struct hci_uart pointer into bcm_device_exists() and check
-> hu->serdev directly without dereferencing the untrusted device pointer.
-> 
-> Fixes: 8a92056837fd ("Bluetooth: hci_bcm: Add (runtime)pm support to the serdev driver")
-> Closes: https://sashiko.dev/#/bug/linux-047cc845-677e-473e-b1b6-9fc628888239
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+You are right. pm_runtime_allow() does its own locking, so the comment
+asks for a lock the code does not need, and the patch fixes nothing.
+Checking the code behind the comment was my job, not yours. Sorry for
+the time it cost you. Please drop this RFC.
 
-Thanks, patch looks good to me:
-
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-
-Regards,
-
-Hans
-
-
-
-> ---
->  drivers/bluetooth/hci_bcm.c | 22 +++++++++++++---------
->  1 file changed, 13 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/bluetooth/hci_bcm.c b/drivers/bluetooth/hci_bcm.c
-> index 1f62a8c2fb38..bd523eaa8053 100644
-> --- a/drivers/bluetooth/hci_bcm.c
-> +++ b/drivers/bluetooth/hci_bcm.c
-> @@ -226,13 +226,16 @@ static int bcm_set_baudrate(struct hci_uart *hu, unsigned int speed)
->  }
->  
->  /* bcm_device_exists should be protected by bcm_device_lock */
-> -static bool bcm_device_exists(struct bcm_device *device)
-> +static bool bcm_device_exists(struct hci_uart *hu, struct bcm_device *device)
->  {
->  	struct list_head *p;
->  
-> +	if (!device)
-> +		return false;
-> +
->  #ifdef CONFIG_PM
->  	/* Devices using serdev always exist */
-> -	if (device && device->hu && device->hu->serdev)
-> +	if (hu && hu->serdev)
->  		return true;
->  #endif
->  
-> @@ -331,13 +334,14 @@ static irqreturn_t bcm_host_wake(int irq, void *data)
->  	return IRQ_HANDLED;
->  }
->  
-> -static int bcm_request_irq(struct bcm_data *bcm)
-> +static int bcm_request_irq(struct hci_uart *hu)
->  {
-> +	struct bcm_data *bcm = hu->priv;
->  	struct bcm_device *bdev = bcm->dev;
->  	int err;
->  
->  	mutex_lock(&bcm_device_lock);
-> -	if (!bcm_device_exists(bdev)) {
-> +	if (!bcm_device_exists(hu, bdev)) {
->  		err = -ENODEV;
->  		goto unlock;
->  	}
-> @@ -410,7 +414,7 @@ static int bcm_setup_sleep(struct hci_uart *hu)
->  	return 0;
->  }
->  #else
-> -static inline int bcm_request_irq(struct bcm_data *bcm) { return 0; }
-> +static inline int bcm_request_irq(struct hci_uart *hu) { return 0; }
->  static inline int bcm_setup_sleep(struct hci_uart *hu) { return 0; }
->  #endif
->  
-> @@ -536,7 +540,7 @@ static int bcm_close(struct hci_uart *hu)
->  
->  	if (hu->serdev) {
->  		bdev = serdev_device_get_drvdata(hu->serdev);
-> -	} else if (bcm_device_exists(bcm->dev)) {
-> +	} else if (bcm_device_exists(hu, bcm->dev)) {
->  		bdev = bcm->dev;
->  #ifdef CONFIG_PM
->  		bdev->hu = NULL;
-> @@ -654,7 +658,7 @@ static int bcm_setup(struct hci_uart *hu)
->  	if (hci_test_quirk(hu->hdev, HCI_QUIRK_INVALID_BDADDR))
->  		hci_set_quirk(hu->hdev, HCI_QUIRK_USE_BDADDR_PROPERTY);
->  
-> -	if (!bcm_request_irq(bcm))
-> +	if (!bcm_request_irq(hu))
->  		err = bcm_setup_sleep(hu);
->  
->  	return err;
-> @@ -716,7 +720,7 @@ static int bcm_recv(struct hci_uart *hu, const void *data, int count)
->  	} else if (!bcm->rx_skb) {
->  		/* Delay auto-suspend when receiving completed packet */
->  		mutex_lock(&bcm_device_lock);
-> -		if (bcm->dev && bcm_device_exists(bcm->dev)) {
-> +		if (bcm_device_exists(hu, bcm->dev)) {
->  			pm_runtime_get(bcm->dev->dev);
->  			pm_runtime_put_autosuspend(bcm->dev->dev);
->  		}
-> @@ -747,7 +751,7 @@ static struct sk_buff *bcm_dequeue(struct hci_uart *hu)
->  
->  	mutex_lock(&bcm_device_lock);
->  
-> -	if (bcm_device_exists(bcm->dev)) {
-> +	if (bcm_device_exists(hu, bcm->dev)) {
->  		bdev = bcm->dev;
->  		pm_runtime_get_sync(bdev->dev);
->  		/* Shall be resumed here */
-
+The btusb series "Use a PM reference during QCA memory dumps" relies on
+the same comment, so I am withdrawing it as well.
