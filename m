@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658567;
-	b=ukmX/HdDyG27DUsGtmYm0YZY110NwSWRZkZrPUlzLwL98m0w4M6nh7CDV+rDabP+oJcF
-	 DgnSAfFlUHPFKBLy4/FwfIKOD2akfDJGgLbwf88/rJFXa3/u0TdQTtGG30Yd9BWj4wRsZ
-	 LXPziwSzxAAD0HZ2Y+xoT9blYPpcZ9/ZDL563aJqCyi+67vdWjbqh/mzmD52h6EEG9K7A
-	 y3Mj/KrxuBAGzSAvh9zlAGE7LTsvdKU5smhTRxF0V74sl4ujgv93ZGCm0W6bfzRo0ToR7
-	 qG938Mh2Tn8OMDb3bbUv60CkfNt6GJjzV0wapLeTtkd8bUb31BpYzcq6bp1ETmmN+RQ==
+	t=1796658573;
+	b=MIX17g1doa4cPMWB8iFtH4F2kdAIaCtb7j56Xw0r6bELasH8zHdmYRiOrdxAGNj19Zm1
+	 m8h++W5wsQqoR0ZAUGw8zDZP9sdvAWNNIvz0gQqiMwRFSMZtgZjJLR+OSxqZq9g+m+Udz
+	 1AcuKm+BZYYZt45cDhUDsjOpwxV4+QMzsXzWjKpoY+dspy9KY4bFNED5yn+Ja/DARzR+w
+	 sH6TkE5qoCjTaTOrSwsfKrglb8HU96eKBQBfz91NOnaqDBoDUvwMoUhBk+H1X2D0yQUU0
+	 bhFqT9NpC1m0HAg3BljrDuneRZ7GAE3y5LC2nD1oIbTVhP67V0OM4sIC441XA+U9syg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658567;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658573;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=eoA3T8jhOo/snkDcNCuBdndKRp2vVxbRO6mdfwF2Yug=;
-	b=APENPXGBk3ZQHiIRGaOJjlwJ+Exxi9JscYHoyO9FPPXR6QqGpP7fhEVn6yQflP3p69XR
-	 XfiDEfTCmGwOps1JE4xDscyvUgzDu9Tpv/WUCiix6Yc4DeMGzXjCw34l5ZlnU6URE9LLE
-	 OJ5s+403QtcTSSryfF4SwwP6bNT6mSbOyahX6rpHRVSxmt5+zicDsPPGRl0H93ugVbclJ
-	 pIepG2CzPnB6NTjgh4u9tsk83nCsUfkqrQA0uckH1A+Bh20ZLEgF5yghDLN6jHuHHnGQ2
-	 pOINUn7u/hZXUk3bP+tFp0OirJiNzsLU4Y48yJ/HH5vXOkcCEkkEpwRhu9SGekNR7bw==
+	bh=UbMkQSZAZtB01XWHXXOjBv4CqYHDQFT4puVQLF6SZtw=;
+	b=fW7NaNS53FOH3bYYGxEXUKHKQAb6r2vQCdoofeZL/dV0lB7lbAN7oOzSGh0PngJGolrL
+	 K2DO5V1xot3Iq2cbrl71OybheiH6jo+l8sv9Av43AHh3dcTRQ6zxkdT2D2P8bFztmM1Ny
+	 Oo1ufFEArZ9ah2WmDjLS22erZzb/DxSY+bx9jDN/BMqa+cUhp/b0cCJ1C0glHKXrlCaBb
+	 0JliN4HK6zB66Skk+zlfonnpWq3BUPkXHCCo249iN0VG914J3nyFaxylHBv54z2LtoUt3
+	 gjIoC47/pz+0feVQrPBnqgFYwwc5Xfi2HRhSWsVa9yn8C/ulyLqjzDzI2nLuLXbajTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gb7ArRMI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpJwdUHy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 903EF606A326;
-	Mon,  7 Dec 2026 15:49:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ED1C606A337;
+	Mon,  7 Dec 2026 15:49:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gb7ArRMI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02AE01F00A13;
-	Mon,  7 Dec 2026 15:49:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpJwdUHy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD6601F00A12;
+	Mon,  7 Dec 2026 15:49:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796658567;
-	bh=eoA3T8jhOo/snkDcNCuBdndKRp2vVxbRO6mdfwF2Yug=;
+	s=k20260515; t=1796658573;
+	bh=UbMkQSZAZtB01XWHXXOjBv4CqYHDQFT4puVQLF6SZtw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gb7ArRMIc+LzucCBrlw6GJDSXW5DrYRMxN3wYjCP99ZUTm0mr/+5au1Vqz8bBXWiL
-	 zHNYm2l5ys+DM25ZWG6qt3CaVUXgtlTHrLJJ4OPFLl52mHrE29ayLscgQG7kAv6hQ0
-	 iyv/YoDttO6246dfWygQ2CdeteAmuUIylVdUWmiDe02ndrYImH7Ycto/gSVtMJS5qp
-	 GeZfByLo2cxIEitMTZbvEUaobaVv8R3VvILD+NXQUmkueLXuLex5HKdkBw6peMYTP0
-	 m7jQOuSXpWexV4zRfzA3L4NazPWONG32ZK6WX0v1RCqe3H0RMjjDP8iunGB/OSYVdQ
-	 BCKMPiyJEMsqA==
+	b=jpJwdUHyl+rAZSXdmjlWFVAt5IRRojeQuLviRufhd5HO3BqhtX4lcvSYwAyVLh3mh
+	 528z8SoDyLAu2PxlCPyPSd01r14j/1OIgROi3SIAkXqVzHao/nScQ3sBtAl+7YoQCm
+	 Abb4k8H0SdB/hd+WxXtpYwFdc3Px2foHvfiaPpb5K2rs1deVs01tgvTJ4mtj3WWvd2
+	 2QK/N4CXZEQgCquK4glzKea7GmrS8g98llxYjYOnypM22nLjaArxflGnyLtElkBpoE
+	 VjKCmuj2xBG6hNKKXsnKPKOedbEL3EiHSe4Bkq8xTPdl1UI9rOSoulycA1pfct4Ns5
+	 swO3HRTcVR+ig==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Marcel Holtmann <marcel@holtmann.org>,
 	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
 	Jukka Rissanen <jukka.rissanen@linux.intel.com>,
-	Alexander Aring <alex.aring@gmail.com>,
+	Glenn Ruben Bakke <glennrubenbakke@nordicsemi.no>,
 	linux-bluetooth@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 01/10] Bluetooth: 6lowpan: Ensure dispatch byte is linear in recv_pkt()
-Date: Mon,  7 Dec 2026 15:48:22 +0000
-Message-ID: <20261207154915.2417-2-lee@kernel.org>
+Subject: [PATCH 02/10] Bluetooth: 6lowpan: Validate IPv6 header length in setup_header()
+Date: Mon,  7 Dec 2026 15:48:23 +0000
+Message-ID: <20261207154915.2417-3-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261207154915.2417-1-lee@kernel.org>
 References: <20261207154915.2417-1-lee@kernel.org>
@@ -65,49 +65,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-recv_pkt() only checks skb->len before dereferencing
-*skb_network_header(skb) and calling skb_pull(skb, 1).  If the incoming
-skb is non-linear with skb_headlen(skb) == 0, reading the dispatch byte
-accesses uninitialised or out-of-bounds headroom and skb_pull() triggers
-BUG_ON().
+setup_header() calls ipv6_hdr(skb) and copies hdr->daddr without
+verifying that the network header offset is valid or that a full IPv6
+header is present in linear skb data.  Short or non-linear packets from
+packet sockets can therefore trigger an out-of-bounds read.
 
-Call skb_share_check() first, then pskb_may_pull(skb, 1) to pull the
-dispatch byte into linear storage before resetting the network header.
+Validate skb_network_offset(skb) and ensure the IPv6 header is linear
+with pskb_may_pull() before reading ipv6_hdr(skb).
 
-Fixes: cefdb801c807 ("bluetooth: 6lowpan: use lowpan dispatch helpers")
-Closes: https://sashiko.dev/#/bug/linux-51d0a43c-af7d-44dc-9d5d-32f331e05f06
+Fixes: 55441070ca1c ("Bluetooth: 6lowpan: Fix memory corruption of ipv6 destination address")
+Closes: https://sashiko.dev/#/bug/linux-990f9bef-2c9b-4d8a-b434-06f1e07a5b6c
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- net/bluetooth/6lowpan.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ net/bluetooth/6lowpan.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/net/bluetooth/6lowpan.c b/net/bluetooth/6lowpan.c
-index 68ca2f49dadc..978ce7068c2d 100644
+index 978ce7068c2d..dd9283e97e8c 100644
 --- a/net/bluetooth/6lowpan.c
 +++ b/net/bluetooth/6lowpan.c
-@@ -270,15 +270,18 @@ static int recv_pkt(struct sk_buff *skb, struct net_device *dev,
- 	if (!netif_running(dev))
- 		goto drop;
+@@ -392,6 +392,10 @@ static int setup_header(struct sk_buff *skb, struct net_device *netdev,
+ 	u8 *daddr;
+ 	int err, status = 0;
  
--	if (dev->type != ARPHRD_6LOWPAN || !skb->len)
-+	if (dev->type != ARPHRD_6LOWPAN)
- 		goto drop;
- 
--	skb_reset_network_header(skb);
--
- 	skb = skb_share_check(skb, GFP_ATOMIC);
- 	if (!skb)
- 		goto drop;
- 
-+	if (!pskb_may_pull(skb, 1))
-+		goto drop;
++	if (skb_network_offset(skb) < 0 ||
++	    !pskb_may_pull(skb, skb_network_offset(skb) + sizeof(*hdr)))
++		return -EINVAL;
 +
-+	skb_reset_network_header(skb);
-+
- 	/* check that it's our buffer */
- 	if (lowpan_is_ipv6(*skb_network_header(skb))) {
- 		/* Pull off the 1-byte of 6lowpan header. */
+ 	hdr = ipv6_hdr(skb);
+ 
+ 	dev = lowpan_btle_dev(netdev);
 -- 
 2.56.1.915.g69d5ec7298-goog
 
