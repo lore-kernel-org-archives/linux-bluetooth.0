@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658603;
-	b=pQi1STAASnZYR/jaaUgbXGMe1fZHdadqhmGFzg8L5Tb8hrQKTPYwb6fZEdxFYK2ZAMEI
-	 EZ/zqw/baK55sTT9phRM3Kc0at050OD5sryNSzXPSR00SkZd8zg4zT7T+JP5DE476jZkf
-	 bV+mqU8J+SLdHIEMCHSHPqbBzkFk1RBDMhROABb+Ia9myujFs9BPMRP339PBosqS3ijeL
-	 jPZdHg2ceE6A3h2unv0f/rhBMwKiBVBrGwIBbH7vOtYz647iQxHdIZFUfNEavdRwLEFQ5
-	 J90Lyvtec90+Uyt9+ZHF4ekNGZUZ5CwgoZeyyvrMCYmDH69x8KwjybtD6N8ZZmDWIAw==
+	t=1796658610;
+	b=eNvw7ylQXMxd0RWueopYmolY+3oViexs9Tnnfa3AzuY2TSOdzP7AaMaG398I8pDb1r3V
+	 o1DR4mRRxZ/dQpjeSN1HAofCDYZHLiCe5qh8/PxtV8D2aKwqxPaMciNmby4R+qPG78lrx
+	 i0smOdSBtdKR99FkG+FlN4SH+LcyU252qkLD26Jhx2XPdIup6LfWjyqX7j4KXRHgnE3ET
+	 Bnig9KVr5l93W7yv6tEVanTioKNavkIuyqaTs/hcgHSh6DODmRCvF0ej5GSZhZxQX5o5W
+	 aYCGbSI9bb5ukPqb6QDspU3tP+nUJWh+IxI9N6Kdyl34idgckfz/EoBOhEXtqLmo6Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658603;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658610;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=9bRL1vBK+66+UmLe3rgs37gV0b5dMHiFIGs8CnPiWQE=;
-	b=vHqk/2nGjpK8ryNN7fRFuDH3md3elCRt4O6RaQ4CWYGFtbafvjsJDeIw9vwGonDAyHr6
-	 xZtFDJD3F87f2bxTNbD18TMuwKOvgl6L3bW6y4mH70Pl+hLvGTYaz88QFAWr/f0KqoHdF
-	 spK95xtfJOy6dQQhRw7d1qiFy67adek6ds2tNPgnGWXD3ga8VbNA0IL+5ZyWDtK2dr5nX
-	 zDO+R5P0r08VWfeKLm4OdDr5NRpFK2p5fvqYn7fm8B4E2NFwoXkNCWrYaWmKxhFEfkS3V
-	 MbioJczy+GG1p5cob/ZtAH1YV0S1AfGu8mA1tDYCs+I6TSXK16SlbcU3Xfox3JD44og==
+	bh=nIFhD+hDXov/wh7zqATloX+qYVAB9c8uSc0V7qqG6xw=;
+	b=J1rCv+cmm9bAr3CXY+YUyDYdEzyZyVoX+YiiXhDfIBrlf3M700/XyXNp2ESN2TaEt+2M
+	 oIQo4b4SFvG8qZYPJQJ4uI5jkM3GmeLEcNVss4tKKEFWkPqR/Fp0gViozEl166jc1qsuP
+	 epfqkbIc2w1axAiAFmsHehT+XJDu8Axn1Om2HfR1ViG+k2tFRXf3Tu94VNuWochXoO6ud
+	 N7Szx6ARyNPiiKdyenFgSfZgnhYAFv7V4wYWhzHcfMEWpkp54m0nCUfahjuq2Sf+tDMQ4
+	 GSBzF9jejkzzzF52rRbii/+fOz1s1EzzllXeclcG0rF4aZDEicnxBP5RNg0BCzLZyWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RPhkn68W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUPOh1Rb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 782D9606A31F;
-	Mon,  7 Dec 2026 15:50:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74FC6606A31D;
+	Mon,  7 Dec 2026 15:50:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RPhkn68W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF29D1F00A07;
-	Mon,  7 Dec 2026 15:50:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUPOh1Rb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AB191F00A10;
+	Mon,  7 Dec 2026 15:50:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796658603;
-	bh=9bRL1vBK+66+UmLe3rgs37gV0b5dMHiFIGs8CnPiWQE=;
+	s=k20260515; t=1796658610;
+	bh=nIFhD+hDXov/wh7zqATloX+qYVAB9c8uSc0V7qqG6xw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RPhkn68WCTngkYDw7q4lHJmkIN2PxToap9cbQPXlf8wXt75kr3sz4SzxgU8OWIYZK
-	 Xxxo6INyYzHz9sIl9H/1WqCKAM0hqvTT070JNQLAKPWQqbLYK6YPoq8QK5mkfN1tor
-	 7LQfrONsobmgnfO8bSLZEbjqX6Vsw+I/atfOibLHjJRLkjWupGV8voP4c26wVmULV0
-	 ZgRMTIh2zuzkLRO864FfhpcL4zkMfsac7MT9oKP3R8qHDoRrVTbF74ooJqhGrBJoO/
-	 8JBvtbr/4+171XwcWW3EvFgjnRrAM90sihfH+aEyoTj2+lNZIM+uz0kcczhHZ2VG4E
-	 CNKwccXjkL1mw==
+	b=fUPOh1RbIDX7+Yjnbm1MNHYm+8Ez/1+MLArRDS6WQTnClGXWvqjSd6Yu2sA2MOnxi
+	 kjIoPqd5yaYhvGOYfrScsHPo4PvpCluEBBpwHC7YzrWdsrlF/H0TqyXSS8IX6Q7IGf
+	 nmNR/2ddOWZWZYiu2+g02keUhw/sqwzEKbF78s2WRmRNSsmZoJgOuTY5Mif2IhPaEI
+	 KWMXeYdDqAL9IP+uyUsY3U5xSdWgkcx9dijldIpDbgeiKje1xVocgl0++qDXN4Fc1F
+	 9H+15YUTm+rboibgaOWz4GL3geYQYCfKHSsP5AHLF6r9wUttIv5D3AKqWeTaLOk/Fu
+	 DRDPqLTPhGxAQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Sean Wang <sean.wang@mediatek.com>,
 	Marcel Holtmann <marcel@holtmann.org>,
 	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Ho-Jeong An <tedd.an@intel.com>,
-	Kiran K <kiran.k@intel.com>,
-	Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>,
-	linux-bluetooth@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 07/10] Bluetooth: btintel_pcie: Guard against NULL hdev in GP0 handler
-Date: Mon,  7 Dec 2026 15:48:28 +0000
-Message-ID: <20261207154915.2417-8-lee@kernel.org>
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Chris Lu <chris.lu@mediatek.com>,
+	linux-bluetooth@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH 08/10] Bluetooth: btmtkuart: Cache event code before hci_recv_frame()
+Date: Mon,  7 Dec 2026 15:48:29 +0000
+Message-ID: <20261207154915.2417-9-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261207154915.2417-1-lee@kernel.org>
 References: <20261207154915.2417-1-lee@kernel.org>
@@ -66,67 +69,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-MSI-X interrupts are enabled during probe before data->hdev is
-allocated and assigned.  If the controller enters error or lockdown
-state during early boot and raises a GP0 interrupt,
-btintel_pcie_msix_gp0_handler() passes NULL data->hdev to bt_dev_err()
-and btintel_pcie_dump_debug_registers(), causing a NULL pointer
-dereference.
+btmtkuart_recv_event() dereferences hdr->evt (pointing into skb->data)
+after passing skb to hci_recv_frame().  Once queued to the HCI core,
+skb can be consumed and freed immediately on another CPU, resulting in a
+use-after-free.
 
-Snapshot data->hdev with READ_ONCE() and fall back to dev_err() when
-hdev is not yet available.
+Save hdr->evt in a local variable before calling hci_recv_frame().
 
-Fixes: 190377500fde ("Bluetooth: btintel_pcie: Dump debug registers on error")
-Closes: https://sashiko.dev/#/bug/linux-a11bd1be-b0d1-41c6-a6f7-d3b186806471
+Fixes: 7237c4c9ec92 ("Bluetooth: mediatek: Add protocol support for MediaTek serial devices")
+Closes: https://sashiko.dev/#/bug/linux-4e83c7db-4df9-4f07-bb5d-ef11814dd8f4
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/bluetooth/btintel_pcie.c | 21 ++++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+ drivers/bluetooth/btmtkuart.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/bluetooth/btintel_pcie.c b/drivers/bluetooth/btintel_pcie.c
-index 8b1796214146..eee88859d3b0 100644
---- a/drivers/bluetooth/btintel_pcie.c
-+++ b/drivers/bluetooth/btintel_pcie.c
-@@ -2609,6 +2609,7 @@ static void btintel_pcie_msix_gp1_handler(struct btintel_pcie_data *data)
-  */
- static void btintel_pcie_msix_gp0_handler(struct btintel_pcie_data *data)
+diff --git a/drivers/bluetooth/btmtkuart.c b/drivers/bluetooth/btmtkuart.c
+index 744a87acaadc..4166c62ce8a8 100644
+--- a/drivers/bluetooth/btmtkuart.c
++++ b/drivers/bluetooth/btmtkuart.c
+@@ -211,6 +211,7 @@ static int btmtkuart_recv_event(struct hci_dev *hdev, struct sk_buff *skb)
  {
-+	struct hci_dev *hdev = READ_ONCE(data->hdev);
- 	bool submit_rx, signal_waitq;
- 	u32 reg, old_ctxt;
+ 	struct btmtkuart_dev *bdev = hci_get_drvdata(hdev);
+ 	struct hci_event_hdr *hdr = (void *)skb->data;
++	u8 evt = hdr->evt;
+ 	int err;
  
-@@ -2630,15 +2631,25 @@ static void btintel_pcie_msix_gp0_handler(struct btintel_pcie_data *data)
- 		data->img_resp_cache = reg;
+ 	/* When someone waits for the WMT event, the skb is being cloned
+@@ -228,7 +229,7 @@ static int btmtkuart_recv_event(struct hci_dev *hdev, struct sk_buff *skb)
+ 	if (err < 0)
+ 		goto err_free_skb;
  
- 	if (btintel_pcie_in_error(data)) {
--		bt_dev_err(data->hdev, "Controller in error state (boot_stage: 0x%8.8x)",
--			   data->boot_stage_cache);
--		btintel_pcie_dump_debug_registers(data->hdev);
-+		if (hdev) {
-+			bt_dev_err(hdev, "Controller in error state (boot_stage: 0x%8.8x)",
-+				   data->boot_stage_cache);
-+			btintel_pcie_dump_debug_registers(hdev);
-+		} else {
-+			dev_err(&data->pdev->dev,
-+				"Controller in error state (boot_stage: 0x%8.8x)\n",
-+				data->boot_stage_cache);
-+		}
- 		return;
+-	if (hdr->evt == HCI_EV_WMT) {
++	if (evt == HCI_EV_WMT) {
+ 		test_and_clear_wake_up_bit(BTMTKUART_TX_WAIT_VND_EVT,
+ 				       &bdev->tx_state);
  	}
- 
- 	if (btintel_pcie_in_lockdown(data)) {
--		bt_dev_err(data->hdev, "Controller in lockdown state");
--		btintel_pcie_dump_debug_registers(data->hdev);
-+		if (hdev) {
-+			bt_dev_err(hdev, "Controller in lockdown state");
-+			btintel_pcie_dump_debug_registers(hdev);
-+		} else {
-+			dev_err(&data->pdev->dev, "Controller in lockdown state\n");
-+		}
- 		return;
- 	}
- 
 -- 
 2.56.1.915.g69d5ec7298-goog
 
