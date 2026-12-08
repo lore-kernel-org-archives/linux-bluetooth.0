@@ -1,85 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749146;
-	b=IOuYedma3bVM5OY8HglDMcbJL5BR1gR4jkpVjH0KPvU9UQN7gsYYwMHdzVcfV6hZMwLC
-	 VT+oUfXQTR4tQcggBYQPgLKfhMHOZPJylS6AFef4vLPc5CUk9gtusNN/kJwSaBIWp7iR2
-	 uAAOCFPPa7xoGPlWM8ByaHRpHiOE56JEFan+LQI4LxPP+7QyJrOl9MbIpyDVUJdhBtDZ2
-	 HDKPI+ln/WCnFFjMTr1G++vLRu1zcFsYOIseEzALQauXnr2WGHN+6BtdhLvcFV6BHJAs7
-	 zPUOT0w06XEcetUXsZg+RLcuQ8DY1+1Hy1TlUlIsVNLQLnIzLK0HLmIIwN2g7sIdUHA==
+	t=1796749164;
+	b=xZX7CMSYzdpEq3bQ3dVrWmqrdGo8MI1kE2wLOqdaPwlU3y3s9JuhoLhgANQawFt40g7y
+	 NBHleBRNxLa7jOAdavZsRQE0qRroqehJ2fKcV5mVFq3SUhs+fQU+KshEMFmzo1BxzTJjV
+	 wEzbznR+ZsE7rZYPIc0lPLCGkbASD3SZt0iIvEFyblTTt0sxyzN9yjn24bLAfDN0fAfRO
+	 NEd1+nAevS3SgP5+w4r9Is2JEpI9pyfE81SjUM4y9Xy3MdtaWzdJv+SmK9OnFipq0uxZ/
+	 QSE9SjCbXipMZ2pOdeKekbOl08OZ3Rhs+5AgtZYKPSrXn4ZzYrldtFEJYcg2e0CG7GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749146;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749164;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=CVsD/+vM700tPSBxzV4+cCvf9RnVak2UZgchin/Qb3Y=;
-	b=ibXO4vQYoCCbymb9mDufuaGt+zuUAnuXr2zxt9dPPne315EOOkwBGlR0DeihvCb9iEhb
-	 v0VZ+Px//ZVvw/1bIR+O0TPC0GIMnPfQD7haYQrdMG4Z0eu6xd+9AjfRSpIZexmaLrefV
-	 bhRyNWdgrGAPY6vZ/16GkIeyWUKFchItKnoaZm2g6cVvJnyu5kXVVHLW5VPqedFMM05cC
-	 Dx3Rt67i8Zrd98/SV05WPu2kzyg4oETB7h91MYFjHHoLfQGwjv3YeC0dbD0Flsz+Rot15
-	 IQhOIwoZB83ra4vf1wqLIAj/cdkXIsxOTBXuMJGuhouT2YoTBiHbM6Mtp9TiZDZ9Qmg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=EcaT5HnUTSNRXbs6y1XRNheiMVeVX+WsqCGJdT+C1pM=;
+	b=P1iVO+yCols32FPPgkrPatUHcnaV6x7Jw6Pw5huu9amxaGEEx5b0j7GKi6gGrU/iRa13
+	 JMPCt97W4E2bEZ2rdZyEvaDla6kk62d4BIuVYvnGb/Zz3R0jLe/GQWbHfF3LP6wfMz7mM
+	 havSaa/eQCM5UeVnSJ3Z9qgGk6lNTYZwoI4anlyYlfXxt1BtudIP22zp5NWQdGcZWaSlR
+	 wJmocZb6+h1uA0cseyJQ/nYAEHN7pOiBpdX/aR8RC9QMUA/1v8K/t7zDf0fYPpLdJLo/o
+	 fCXVYrRKDAH1mKcuBaTYPaDmdn/b+HGegmmFOMG2QGrdi9QIlXnTbF7dIpF4t+vo28g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="T+1zj/kq";
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f1TRXQAt;
+	arc=none smtp.remote-ip=209.85.221.178
+Received: from mail-vk1-f178.google.com (mail-vk1-f178.google.com [209.85.221.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A453606A32D
-	for <linux-bluetooth@vger.kernel.org>; Tue,  8 Dec 2026 16:59:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A453606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F78606A31D
+	for <linux-bluetooth@vger.kernel.org>; Tue,  8 Dec 2026 16:59:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3F78606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T+1zj/kq
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b602512f9aso7067a91.1
-        for <linux-bluetooth@vger.kernel.org>; Tue, 08 Dec 2026 08:59:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f1TRXQAt
+Received: by mail-vk1-f178.google.com with SMTP id 71dfb90a1353d-5f02c224215so22471e0c.0
+        for <linux-bluetooth@vger.kernel.org>; Tue, 08 Dec 2026 08:59:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796749146; x=1797353946; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=CVsD/+vM700tPSBxzV4+cCvf9RnVak2UZgchin/Qb3Y=;
-        b=T+1zj/kqCYlBt1lvwT2sbp5jlUimRGrnMBfkgY5yIGARcBVz0QpHoBZLX6HQhcgeck
-         PzTyX8aR5ZKBYQI9ly8BUKVF3idHxM71TqmElROKx80WRQ8cMRZfM3j+JkR2pv5RAL7O
-         HNoWUIr+6BJ4e2NVUE1JSSou1QtAsKqvQW+W+olc2i/yzCHVQeoaA4j388ZNFhG9mHx5
-         u3icgKbDwTkTcgOW8DbFDjRZP8mIpTRh1xH+KJDsyx4CQ4wYEVTG/6JgUfj34q9xapiK
-         bD9y/r/fRdCKPVu/cP2qaPZbZybJfOrTQbyl7EP7xGcTlXzcZtgrBLuW86Ozkg+2J7cz
-         jBmw==
+        d=gmail.com; s=20260707; t=1796749163; x=1797353963; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EcaT5HnUTSNRXbs6y1XRNheiMVeVX+WsqCGJdT+C1pM=;
+        b=f1TRXQAtLihoWCLZEeDKdt1AMiK4dt1FDNzp5NyBGbBUoXaLRYv9icIpDhVBO2tBDQ
+         GMzT4IPae9f6883oMPq/EyZ9tkMXVcyCWqJO1xArV39VTsP8uMO/9AjIrxV/C6/VOgq+
+         bMtyhyUmDfQ97pKX3nfMGU32457NHjYsKstKIUddMGKvEAtfSKPbc7rVUcETdp6kPjDk
+         mve8Oj1PHebGiP9dNL24va79ItOXHXSxJpEKwExIvNmpD8Sokl+mvn+L7Bk2k6Z31P47
+         +Gx9XGRTv/nN1FPhjCVEpLNZPIrpBL7CTm++qdPr68oS/uhHsm5vnNjNdBRGgsDnHUXW
+         MnwA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796749146; x=1797353946;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=CVsD/+vM700tPSBxzV4+cCvf9RnVak2UZgchin/Qb3Y=;
-        b=bufy3YMX01D/OaY/3t/etHHlsiakRfnHu5PPK2v9J/tvKzLPO9WHy/XjkOzyp7KfKy
-         CH9EeC7FRjKHi1ZVUpz+NYRA0XRDe6dwOs24ix5q0K1hjIeP/6X2zkMReAJ5V3tjHoV8
-         1A/6dlJAECCRakcPuOMsu+cdnD1xMFKEGp0hjpmTSqtPTgG/m1PCxX+fBEkAlKLh9NnE
-         mw/ZbtKXYC4Czi6earpCaFWdEZLMDmfJ0H6tgyn2s90edGk+Z3GzCAWh2AmeMPdm3Dcz
-         m0aoQnXZEeSSaGntJhdOAhAbIsd/eDYFd2dCDC+dWbdORoY4e2gUzXpzu8nrgBpgaLKN
-         0scA==
-X-Gm-Message-State: AB4q+uGGZ0RYVx38S+O0sYsJw3CdD6m0Ro/wuKO7vHoiwemymbYFk3D6
-	WTP97PQWQ2QxhDHPOGif4xQ87s+XLdps14z37xnjpmWOokLSaBKrjjMSFBzN1A==
-X-Gm-Gg: AZFdTZfjolDFrB17OjiFw4p1O75aHx7LbnrrN/Wn96ZZNyCTKL54+ATlhYXJ4MkoIz+
-	tDzY10NsATLLpz0T7XbGPd9454jPt+OZ33ct266o2BT2H4o2ewo6NVoPU3PZ7hUynif1EEPgy22
-	IpvUbr5G7hsRRoMVhSVs+gK2A9sRuOdIx9Esr+YLMMAyF7zPT/wy8vJTv9aIVhzdFbp/Watg/q0
-	QFR1ICpvmkYsq8HkOQ9mcM5XjGf0YAdlvnXV6WpxNRXO6cCAv9/Sf1b931r3a6lh2B16jNMkYF4
-	AXa59GO2AQnHBZSts+FROZkd1PzpPbZVBLKQbYlOFd/f6P92su1OeE+hBtMorEAQntKnMoRbpba
-	mEtJ095oiEF3Fug/8KoiWNH7HcultjCNiLLT6Qc8LtYI3LiRX3eM4bgTSF3fg0fiKECYwA2h+qi
-	H7Q0gfnjQL++LSDXzyhCRQq6k48ZGmSt2Ioa0MPSurdwX2fZFflyRhCSTJBzCSWcSljZr84ExCW
-	Gyt/q/9HrKM8lOqVGPCMqAUUjYJMJ//SUB6NCD9K3du+TGT13R5V0IzrkKiXsjNmthwOXB0UJve
-	pNQomV4Eg86sMr6yJiMo3pvRRCDJunhnqZUlW1BBBw==
-X-Received: by 2002:a17:90b:4c0f:b0:3b4:f260:72c7 with SMTP id 98e67ed59e1d1-3b86f312e22mr194013a91.31.1796749145662;
-        Tue, 08 Dec 2026 08:59:05 -0800 (PST)
-Received: from [172.17.0.2] (ec2-3-42-157-133.us-west-2.compute.amazonaws.com. [3.42.157.133])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd1d740sm5166579a91.6.2026.12.08.08.59.05
+        d=1e100.net; s=20260707; t=1796749163; x=1797353963;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=EcaT5HnUTSNRXbs6y1XRNheiMVeVX+WsqCGJdT+C1pM=;
+        b=lF6rmrY+UoMvDtFZUex208QAoq/KKQ7jnGhdutlcQCjgZMdibx+Gh73HeLLzlm/ezG
+         e2HsxJAL8vebuCUeRJbyG9L+TWLLqzqd6nkmV0GbxPtQc41+3KFLxjRFMkqbLnxQUOHT
+         c3FG0dmUP6imhzEWp3s/y3uIYgXJ+Joks7nurx2YPcbCFi6P5v7BBJOA+4lupgSTXZjL
+         rbQKwT5ddJ03Qew2IQqa2G3WQXj2t1+pP0IOc+PyfrXbFwiD1iMTnIy8F7od1qAV6YJS
+         JT4ziXPu65FqoYjOc23pXh4S2Fr1jDHbpEPQ1c+XDm8GPIA07/Z+YtGejY+q6dQe8PnM
+         o7Tg==
+X-Gm-Message-State: AB4q+uHG6mwXmiT72fsuLUBFp9RX95NNeQrH2PZ29yXLLEnFx+eKUwlp
+	qbepf/6FwBSITBhEGAx2lje3FI6+OvQJ2YWaNfxwcspmtgP8DFsrKi18HLBJbcV7
+X-Gm-Gg: AZFdTZczzBjCvYl9KRdmuw+xVzsxMmYpIbuRKyBEOvb+CaxJdrbYwLCiF2Tc/ySAeJx
+	D9+t046mcXIJ/RHFsbH7LggUsvUh+4xJlDSc0LS83tWnjd9cEPfsaF53iJkgqbsFjgviHmtmt5o
+	lOoZUvJ0HN7e7Oncj8DdSJgf/CoDOiTTqIaaakN+etw8HTZDPfPkRgjDqL5KZ2xAZaVO2I5r4UX
+	9542vviAnYVBngDRVks6sVWraU6mO3OQM2lntOr38TbC8kY0dqqTJfV0TfVbZQPM8wNX2J4+2qR
+	mXZzEzv0Zzk/JBJBLju3/wCmDpj6xi7YiMKJHEIw6+OLJhe7UD06SvTC61MpoOqta/x9oIjmnpv
+	4D6VqES2cicScuN09OENjK2pUaPsfI8kEZfob5hWUVc5ou68gHBZ5cl50gcQ0CkiV9ycr7ioPxy
+	9TyjXZ7Oc4QxNSdvoLvo3d/uwhlhHHnMFozJ8+PjgEUd99RLEsivQ1JP56vb6gTOBb8pCAG2M7l
+	TYn/3TpaAz4v6venGCM1iugNTz7bVVwdei09A2TuJryXLBFaPPRMZAND7NVFu7Q55d2+ONbIcnX
+	8vb3PMVPhtSE82Foy++rDRONhWDpziqdd3Mu/NMTIx62/lDe4+bd0y5c5uumXBYTIr60bqnXvEf
+	lpuqdjPqryqnMV0OMe5NAy5t59K4MiWaz9wfff4ud+/Kfm+dkPhwyOQ22A6bydcRAMidZz8IDnm
+	KS
+X-Received: by 2002:a05:6123:2e:b0:5f0:416c:5bf2 with SMTP id 71dfb90a1353d-5f047cfeb66mr1582741e0c.13.1796749162759;
+        Tue, 08 Dec 2026 08:59:22 -0800 (PST)
+Received: from lvondent-mobl5 ([72.188.211.115])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99f22db0424sm6954009241.3.2026.12.08.08.59.21
+        for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 08:59:05 -0800 (PST)
-Message-ID: <6b183759.62d904de.28342e.759b@mx.google.com>
-Date: Tue, 08 Dec 2026 08:59:05 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============6215137454704884732=="
+        Tue, 08 Dec 2026 08:59:22 -0800 (PST)
+From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+To: linux-bluetooth@vger.kernel.org
+Subject: [PATCH v22 0/2] Bluetooth: L2CAP: Fix LE credits resuming channels pending security
+Date: Tue,  8 Dec 2026 11:59:11 -0500
+Message-ID: <20261208165913.2736018-1-luiz.dentz@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,74 +93,78 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, enderaoelyther@gmail.com
-Subject: RE: Bluetooth: L2CAP: Fix remote removal of fixed channels
-In-Reply-To: <20261208091648.26753-1-enderaoelyther@gmail.com>
-References: <20261208091648.26753-1-enderaoelyther@gmail.com>
-Reply-To: linux-bluetooth@vger.kernel.org
+Content-Transfer-Encoding: 8bit
 
---===============6215137454704884732==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-This is automated email and please do not reply to this email!
+An LE Flow Control Credit packet resumes the channel, which on a CoC
+waiting for a security upgrade requested with BT_SECURITY drains queued
+data and clears the socket suspension before the upgrade completes.
 
-Dear submitter,
+While the upgrade is pending, an established CoC is now moved to
+BT_CONFIG with FLAG_PENDING_SECURITY set, like ATT, so credits are only
+accounted, not acted upon, and the existing l2cap_security_cfm() path
+resumes or closes the channel once the upgrade completes.
 
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1235440/
+This set has a companion userspace set for BlueZ adding l2cap-tester
+cases covering it:
 
----Test result---
+  [PATCH BlueZ v1 0/2] l2cap-tester: Add tests for changing LE security
+  with SMP pending
 
-Test Summary:
-CheckPatch                    FAIL      0.40 seconds
-VerifyFixes                   PASS      0.04 seconds
-VerifySignedoff               PASS      0.04 seconds
-GitLint                       PASS      0.15 seconds
-SubjectPrefix                 PASS      0.04 seconds
-BuildKernel                   PASS      20.15 seconds
-CheckAllWarning               PASS      23.27 seconds
-CheckSparse                   PASS      24.61 seconds
-BuildKernel32                 PASS      20.59 seconds
-CheckKernelLLVM               PASS      20.73 seconds
-TestRunnerSetup               PASS      485.12 seconds
-TestRunner_l2cap-tester       PASS      13.77 seconds
-IncrementalBuild              PASS      18.94 seconds
+Changes in v22:
+- Only consider the deferred channels whose response has not been sent
+  when checking the ident of an Enhanced Credit Based request, instead
+  of checking the state of established ones which BT_SECURITY may be
+  changing.
+- Restore the channel state before clearing FLAG_PENDING_SECURITY when
+  completing a pending upgrade.
 
-Details
-##############################
-Test: CheckPatch - FAIL
-Desc: Run checkpatch.pl script
-Output:
-Bluetooth: L2CAP: Fix remote removal of fixed channels
-WARNING: 'suppport' may be misspelled - perhaps 'support'?
-#138: 
-Fixes: 3defe01a4839 ("Bluetooth: Add L2CAP Disconnect suppport for LE")
-                                                      ^^^^^^^^
+Changes in v21:
+- Only move connection oriented channels to BT_CONFIG, LE raw sockets
+  have no credits to resume them once the upgrade completes.
+- Don't treat an established channel waiting for a security upgrade as
+  refused when checking the ident of an Enhanced Credit Based request.
+- Rebase on bluetooth-next.
 
-total: 0 errors, 1 warnings, 0 checks, 40 lines checked
+Changes in v20:
+- Read the channel state under its lock in l2cap_chan_connect(), so
+  connect() returning EISCONN doesn't race with BT_SECURITY.
 
-NOTE: For some of the reported defects, checkpatch may be able to
-      mechanically convert to the typical style using --fix or --fix-inplace.
+Changes in v19:
+- Ignore credits for an Enhanced Credit Based channel whose response
+  has not been sent, the peer doesn't know its CID yet.
+- Only clear FLAG_DEFER_SETUP of a sibling under its lock when sending
+  the Enhanced Credit Based response, so BT_SECURITY can't move it to
+  BT_CONFIG after seeing the response pending.
+- Only complete a pending upgrade from BT_SECURITY if the link meets the
+  security level of the channel.
+- Return EISCONN from connect() while an upgrade is pending.
+- Check for a NULL socket in l2cap_sock_suspend_cb().
 
-/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15066067.patch has style problems, please review.
+Changes in v18:
+- Ignore credits on non connection oriented channels.
+- Don't move an Enhanced Credit Based channel whose response has not
+  been sent to BT_CONFIG.
+- Let senders racing with BT_SECURITY queue data while the upgrade is
+  pending instead of failing with ENOTCONN.
+- Return the RX credits not returned while the upgrade was pending, and
+  only resume the socket once the held data is sent and credits remain.
+- Complete a pending upgrade when BT_SECURITY sets a level the link
+  already meets.
+- Don't claim key size and MIC are enforced in the commit message.
 
-NOTE: Ignored message types: UNKNOWN_COMMIT_ID
+v21: https://lore.kernel.org/linux-bluetooth/20261204202912.1336184-1-luiz.dentz@gmail.com/
 
-NOTE: If any of the errors are false positives, please report
-      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+Kyle Pepper (2):
+  Bluetooth: L2CAP: Restrict LE credits to connected CoCs
+  Bluetooth: L2CAP: Keep credits from completing security upgrades
 
+ include/net/bluetooth/l2cap.h | 14 +++++
+ net/bluetooth/l2cap_core.c    | 96 ++++++++++++++++++++++++++++++++---
+ net/bluetooth/l2cap_sock.c    | 38 ++++++++++++--
+ 3 files changed, 137 insertions(+), 11 deletions(-)
 
+-- 
+2.56.1
 
-
-https://github.com/bluez/bluetooth-next/pull/1310
-
----
-Regards,
-Linux Bluetooth
-
-
---===============6215137454704884732==--
