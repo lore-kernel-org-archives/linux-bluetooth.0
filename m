@@ -1,85 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.85.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796688738;
-	b=ZwsSF8ZRCbhYw15hc6cV5fvTjsL9z4XVnZCK1nzYx/p6fTptbyZM9yoBu79jINUjOYF7
-	 My0tlhnkIN5v76O4j5gLoBkjHaxTcgYtkrSFSf67hoksEj6J0yuZL4imKkmOzmynAZtqq
-	 wMXGzncZjrz0agp0J/K5GM7EzU5CpSubu5/gtXjgK6rJDu4tGq8125q8oJ5BuhYi4iQOO
-	 eYLM1iRKG4FjJjrtPEnL9BKhHsREyBpEvcfG5gzZBS5GMwPxxK9ruZJBF6wZ/bRx6XlKf
-	 YD9X6Lxa9vvzzL5dloI8tvS5R2a8vNtR3uAS/mhJC9YjCVf/mqwc5b2JM2R3L8CCrJg==
+	t=1796691831;
+	b=WsV7pJY/f1ia5ceB3ljaMW5Vlut2UVYtAZCK5atIyjER/UPaLPWSDaC6oAINUGW0VtNW
+	 81OYMNneFz9mxGfQfAZg1Dvu93gp+/KGxjGI5gCy5egXrxdmBa5kWelj5q1wPM3E7ZrP+
+	 dkqZjNdRtmAuhJw8XRPzS0RXroDdrulKqvGi6xgyrL2PKRqf0B5bfmyA7U8/oCKH3gEyI
+	 rtgzslPVMCuRSOgqPhaNqkHWepWs9YTeACx7J+qspj1hjqTJVTlXzkQTzJdGJN0rh9riS
+	 g2kyZrjZ3EJKnQHxo3FgPNgQyeErZXFFWR8sUQnI+kIneQUfBLedNws6YG5hpaj1n4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796688738;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=C+2yjKorNDcAw2w6srBYX1ulLaRI0Qje9R1kQzGDuJc=;
-	b=JYwEHINyf8TimY5AtdstmgHn0Kc1nAcgOBUhygmY6HpsBMX7V7l01EIjBDtgGfahvPLB
-	 pIhmJUy6oEz/rG/6kGXzfiH0NYGBDITv9SgpmRZ1WDouWlwCfJszGG9rkk1DDR9dWn4MQ
-	 Oa/fbvp5lycZn1ySi6zGYn6ooOSEYTskjU4YW5C7U27R4AAv6S0RZnTK934xv2Sgs+C8f
-	 yFr/KkH6F24W1UxlaKW5R/WQmiipUsrrAh4yzMUYCCInGNGgpSocnHq51uwbWKlOujEeh
-	 zKpxu94PPXN8G/B+yGmTm+/u3tVqPAQSkkoEyEOceDmcDvBTR1/eGyuHq9XCz/TAheg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796691831;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:From:Subject:To:Content-Language:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Info-Out:X-Proofpoint-GUID:X-JNJ;
+	bh=l0vBzbItexz1nCGFnAmY2WFYBi9+/d3/YmPlW6Q1rZc=;
+	b=VfbtBuRFFZndihEaa0/qeuLaqubiKfbdtFMK0iCL+foy9CHDjWKsx3S1FjHe+DjSADP7
+	 D92av2DAliXRBWWMd5XTJih/V1XRLRRYXG0oayvd6b4b7HiydlyNfNEMm7onV78J1x39y
+	 rzNjfk9NNZpM4TcTz5QSiWMAVuSc6reqXofZkR49LFhoHitYapPd/BfQ0Rzfcbz11FjvW
+	 GRImh0C/qeYMZ6UbznpIx423gZW+GOGcRcw6CMu0XVG/V4imGZyKF8Q4lAMmpAJPtf0WP
+	 HmYs4ydQrcp6FjPZD7Hy5IUrVakwM2paxlcUD5SdhVRuZGSxFW8Fu/3FIeTKZ6yvh/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WzBFE9hw;
-	arc=none smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=tawheed.cc;
+	spf=pass smtp.mailfrom=tawheed.cc;
+	dkim=pass header.d=tawheed.cc header.i=@tawheed.cc header.a=rsa-sha256 header.s=sig1 header.b=XQENO2V8;
+	arc=none smtp.remote-ip=57.103.85.233
+Received: from outbound.qs.icloud.com (qs-2006k-snip4-2.eps.apple.com [57.103.85.233])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B7A5606A31D
-	for <linux-bluetooth@vger.kernel.org>; Tue,  8 Dec 2026 00:12:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B7A5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB959606A31D
+	for <linux-bluetooth@vger.kernel.org>; Tue,  8 Dec 2026 01:03:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB959606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tawheed.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tawheed.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WzBFE9hw
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-53634b8328eso38495921cf.0
-        for <linux-bluetooth@vger.kernel.org>; Mon, 07 Dec 2026 16:12:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796688736; x=1797293536; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=C+2yjKorNDcAw2w6srBYX1ulLaRI0Qje9R1kQzGDuJc=;
-        b=WzBFE9hwu7Vtnh5diTaMqUR47XwFuNKRqjCgNv2zRDY3vHlurOAXZNZK/mkXSMo+Og
-         olGcrrqqOUkt6aVwWtH8LtEuoexiuYdcA7QGb+6wK//pAPt/vFlUvfRRU64xQuLxZiVJ
-         H7c3n2ZBroMGE35OlsfntaWs+pB28tz5QeUIp6XBGM0nHWPE5/0CY11v6ypvSmbph9zn
-         IzAbLWefHOiHaN5DdL1a2z6r1fU6lTfTKiy/ZjoKZdc2FiMn89RlwkztY4YYxkjoZf89
-         Gt33mBtvvfajXPLJ1gu/Ds5ESjiILNPiuKO+Ki9eTnJru0t7udO0PFwjz+61hBv+P3CE
-         dbxQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796688736; x=1797293536;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=C+2yjKorNDcAw2w6srBYX1ulLaRI0Qje9R1kQzGDuJc=;
-        b=bZqOEmrCnWK2Gm41ZGEG4ALwoz2EURUWehtcEPTZuRbTAVRq4Bws1ifj6Ljd3rxPXp
-         6NGJkOmtDq3wtLQdKRvy3k6tOYdCdAXnLQB1BZuErADZdtStr/9jk8t55f/VkV1GhAbE
-         lanf4ezP+rG0IOCTXhRx2MIyB4vHHBPvP/+gmW86OyALllOlY3A8SwHVB7igQHj+3HzO
-         EO8kfvMKYnTF+ZUG+3vw30KDsDZC9TK5756DY96nqk2dipVEulaOqQY9MZ4maIU6yH0q
-         ihLuJuMyF5EQ5BwmlD2R4wIK263tktpEpgSolaesi+Bz+nzxUUU1Io/3naVu8vRdDXpG
-         fL5Q==
-X-Gm-Message-State: APuU4Z/yNUeygWZa1XwNs/vfwBKudgNlevBKqEgbYQ3xDVQpmL/VtQtP
-	spAveNeAFGzF3ZQiAqblFp5IWd3/8qco+CcSiGkGq2XDsonn86wEfa6boXNp1Q==
-X-Gm-Gg: AZFdTZe/n5EvGmckg8azErelJTytjEXamecTJG9Pf+IWakJKPqMq9meI/7SQVeQxbsF
-	QyMvvwTwy24PS/Fki4SQduoBT0fDN4bVqpu5Z/adp7yA33KiAveNEozqNm4vShZ5x1W9UWjzyBj
-	RzrEM6MDsfLR8U1ev4ez8FJwsGb5I+jm+rudjKCa8iwHcNDuJzuMGkyjX/vxguH99dFduDh6M9R
-	Uir11ISxcPpbEORWLC4I1MtasQpnZneyYyKLc4q5K7oG62v/npQE7v8+/nEMG27B94qMHlNRgCH
-	f2JRP+dG2xKiqNo8F1kHoaj8fIXgKoPyEFMoPbOyg0OkowZYCkGsDnabAKtn2+3GRf55Bj5zFkB
-	HIg+9ySgKZ2GjrLm093/KGxs0Qk5GAIfi4OWlM9r05XvRIffkAwTWI2SX4vyh6eMnIY5b0qVx2J
-	wsAoYLmMgQ/D5KkSdg1cCKzdg7XETUSzeTwuOwQvvOqnSguzItRKWnkSZcgXJkl2tMiUPlovkaY
-	p1mqYW6yDMroOGgAwZHunUGKxkWVxPvVXsNG/j3sbYp/fYVge27owVl+xkujpt1MN33JdbWLPrO
-	j0D1N9/tMPCUIoKJDH04ifW9MLp4aiY=
-X-Received: by 2002:a05:622a:2306:b0:55d:33e9:59c with SMTP id d75a77b69052e-55e38956634mr167450901cf.15.1796688735534;
-        Mon, 07 Dec 2026 16:12:15 -0800 (PST)
-Received: from [172.17.0.2] (ec2-98-89-53-239.compute-1.amazonaws.com. [98.89.53.239])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e3669184csm103750331cf.27.2026.12.07.16.12.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 16:12:14 -0800 (PST)
-Message-ID: <6b174b5e.a9a8a742.1fd131.3d23@mx.google.com>
-Date: Mon, 07 Dec 2026 16:12:14 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============4677935977336933239=="
+	dkim=pass (2048-bit key, unprotected) header.d=tawheed.cc header.i=@tawheed.cc header.a=rsa-sha256 header.s=sig1 header.b=XQENO2V8
+Received: from outbound.qs.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-2d-60-percent-5 (Postfix) with ESMTPS id 89C5030004F4
+	for <linux-bluetooth@vger.kernel.org>; Tue, 08 Dec 2026 01:03:47 +0000 (UTC)
+X-ICL-RepId: 01a2532d-9ac5-7a53-8733-f184868a2f22
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tawheed.cc; s=sig1; t=1796691829; x=1828227829; bh=l0vBzbItexz1nCGFnAmY2WFYBi9+/d3/YmPlW6Q1rZc=; h=Message-ID:Date:MIME-Version:From:Subject:To:Content-Type:x-icloud-hme; b=XQENO2V819wlD7BQryecGDKXZ+d/Up4UcO/KK7+NF+65TFw7y6MSMJ6bjCqjvM2M+7m5NpFbID5xtpIO7+eh+UDu+XV2IHtPyKA6EPTUApSRsrBL5BJzhMQKeIdzBN/B9Iqvy9ZCOclJBZvHZEhYPrudCXcdjQ9Zmd6Aw6Gep+QWe50oIEFZubkLxM8pR8q+nTghx3NevjJ8UyN/mUeEfdNyD+IGFIcfjzDakxv34+/BRbYo/p10MAm18/+rekHV0ovUykg4y5cVlM+H6w+/coMHbnHwS0jJKt3XBHG8bnEGBQFVXcRalzBVrclUdoOIQT6wOQ/6wkv3ColSVk9f5w==
+mail-alias-created-date: 1711150425226
+Received: from [10.0.0.97] (unknown [17.57.155.37])
+	by p00-icloudmta-asmtp-us-east-2d-60-percent-5 (Postfix) with ESMTPSA id 69D0E300025E
+	for <linux-bluetooth@vger.kernel.org>; Tue, 08 Dec 2026 01:03:46 +0000 (UTC)
+Message-ID: <672c588b-b106-4b9f-894f-a245240da660@tawheed.cc>
+Date: Mon, 7 Dec 2026 20:03:45 -0500
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,144 +56,166 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, rolandschober1968@gmail.com
-Subject: RE: Periodic advertising and PAwR over MGMT
-In-Reply-To: <20261207141331.389383-2-rolandschober1968@gmail.com>
-References: <20261207141331.389383-2-rolandschober1968@gmail.com>
-Reply-To: linux-bluetooth@vger.kernel.org
-
---===============4677935977336933239==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: Tawheed Makhdoomi <_@tawheed.cc>
+Subject: [PATCH BlueZ] gatt-database: Restore app CCCs on reconnect
+To: linux-bluetooth@vger.kernel.org
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAwNCBTYWx0ZWRfX4Neia9bLMGj3
+ Ha8Ln+BhMb24m3LSqBNUCGQUltKeW+k7+1KflqbvPjQ/9TrO1UTVATMoR7n7X7pdewoQuYjALfy
+ 8Y5+gWFrgNZLEpdyaCENxMqSAoJGBBo=
+X-Proofpoint-ORIG-GUID: J-RNHQMzq9-M0EYm39otGDxs2vt2pItg
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAwNCBTYWx0ZWRfX6JfPJDV7c4vW
+ hdkZMrapXhd+iR0pj97PEiFVUM8uxXsSlqdHDL0qGWodmTKHR6CbQOz3n0dvCnfZ/l76rwuqZuq
+ XCnaUnpA77hDRNHLf8bbIGdoDvin2+U1T856B7T+gCQbrCH8dcYzJyNs+OYiMVAZylHcv/xNaRR
+ emq0of0JKp169pSsKR4rfLtZg/34qdD0NHqhIzgZz/2PWqNS63sxqRu1mUJpWAKvovCe2qlmAWD
+ ddX5Q5qaXrbLd4QaehrkDOGetuFrYk9DytZki2k03+Au+ej4/x/g0UQQ83WBc4frJep5U7QJhS9
+ 0DjPTN1ZlyMXlvHJnqZfwc72H7u3+ZcnqJo402/xOT6RvKqYYEjvVAcjlbQhmA=
+X-Authority-Info-Out: v=2.4 cv=L92I0OT8 c=1 sm=1 tr=0 ts=6b175773
+ cx=c_apl:c_pps:t_out a=bsP7O+dXZ5uKcj+dsLqiMw==:117
+ a=bsP7O+dXZ5uKcj+dsLqiMw==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
+ a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=fajnDIswKVxD1YtQT70F:22 a=MUMyTuqJ5fOr1Nv7BSmb:22 a=s4QWKuXCb4Hc8WuBfKYA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: J-RNHQMzq9-M0EYm39otGDxs2vt2pItg
+X-JNJ: AAAAAAABOZQF0FIiOO1QXLPKRPOLHIomAMsvFgPbkv1bBuLhFf3zu62/7Otn/dXzowREjd
+ XxAXNT/yPLi3y+j8mKVoBE8GBOlHnV83lE+6HGmz+pfGfhqe5Rh/lV9YjnDgrxWTKChdhK
+ 0DvRhkbCNHCgjkByqvJnV9EKwDaVF2zMIFdbxe9F4QaNliSH9fem5xi3qv9iYEzkVuk6Jw
+ XM6LbK0XyaIHiWSOV4ubhR/BcQ0RKtdQOQpbtu68JH7axoJTcroCK8mdtDN9m5yR5FQq8x
+ jCuNFniBG7D+S1Hv4/d2n4mU04/g9SzQ6IinBXkVzBT6HGemtYr4pcR17JvCr793I4dyaz
+ SK3ENqDUR7z3sar3Ka4T7k2MJVdfTD41uH5SdYUrU2kAFPrr01+kfZQCuqgvYkOLzZEZbT
+ ruppXu4Wt7sl6LLGRy5R+rYSLM2dMDshFkd/lBLi6H+VNkqelBhBPbZVFBAlD5p/kJ3eFu
+ cApu6b2jrMqrSKCHIaWYT4ta9spul8HOwDQxibMPzS9YaHya9g5SsyDG/m/W1qnAcQddC3
+ /w43piDZyP5vVu1zce2proTY9tFT1VEZ8xIqv1mUZw4a28mFQyqmeLSk3IqIW6ywkNVUY2
+ ul/AUcMhLQuIWUnQmp+wBgwZuSzroiZ0zsg8El55EF41+d1YluwocoERLNsncS0qQF6v7J
+ xfXkxKhC1V01EomnTJCG/kCWcXvvWjZmlGerGT4vm2PBIesTIASnbxHlkGL0udDDWbtrsG
+ wvhcB4t5V2jgXHHY0HBHYWSgZzNukcoevBLf86QEWaH6WN9k+Iln13MO5K7hlJMvj+j9hL
+ 6GfMdMCBs2VIcpZC0grKqeT0lR9J3w5oyeXjbyKcDNLk3GeRqKHNWL328qknEye5hhi1PP
+ X5kr5u7U/Jqhd9jYN0qzzfl74RI3VbS45VI8V49Lst4Ij6cYvBSOy6ZFfyoOneUqdHGuqg
+ N3lIEDMfSJ5u1ibH8FHo3m8B4x41yU6nqv3EEFjEvr0ALAViMYMGBC2+XsHaJW5RPJ4CaJ
+ 8fprS9k8fNscPK8jTzUwVAQjMFknjpBbtxsIUtXsitblrmRbo8F6D5abs2OhjCC4/MkOtJ
+ sMttcIXvYnrJptv+x1mR77OFHSJ2YoCKoF44FwJLQxzuHVcsj5dU8wAwwNVF6MztGESmt2
+ Zt1pdaPdaa2H2H0N4eRJekdwL1A4BLVnlstcD2OxtKP42RN5/R03RImT3o9cZ2
 
-This is automated email and please do not reply to this email!
+The CCC state of a bonded device is kept across connections, but the
+notification IO an application hands over with AcquireNotify is tied
+to the ATT bearer and closed on disconnect. A bonded client does not
+have to write its CCCs again (Core spec, Vol 3, Part G, 3.3.3.3), and
+writing an unchanged value does not reach ccc_write_cb(), so the
+application is never asked for a new IO and its notifications to that
+client stop. macOS behaves like this when it reconnects to a HID over
+GATT peripheral implemented with GattManager1: input reports stop
+until the pairing is removed.
 
-Dear submitter,
+When a bonded device connects, replay its stored CCC values for
+characteristics that use AcquireNotify, and stop counting the closed
+IO, so the application acquires one for the new bearer.
 
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1234449/
-
----Test result---
-
-Test Summary:
-CheckPatch                    PASS      6.04 seconds
-GitLint                       PASS      3.36 seconds
-BuildEll                      PASS      13.86 seconds
-BluezMake                     PASS      206.20 seconds
-MakeCheck                     PASS      12.80 seconds
-MakeDistcheck                 PASS      103.33 seconds
-CheckValgrind                 PASS      251.05 seconds
-CheckSmatch                   WARNING   189.44 seconds
-bluezmakeextell               PASS      67.34 seconds
-TestFunctional                FAIL      956.83 seconds
-IncrementalBuild              PASS      345.92 seconds
-ScanBuild                     PASS      702.94 seconds
-
-Details
-##############################
-Test: CheckSmatch - WARNING
-Desc: Run smatch tool with source
-Output:
-monitor/packet.c:2292:26: warning: Variable length array is used.monitor/packet.c: note: in included file:monitor/bt.h:4304:52: warning: array of flexible structuresmonitor/bt.h:4292:40: warning: array of flexible structuresemulator/btdev.c: note: in included file:./monitor/bt.h:3048:52: warning: array of flexible structuresemulator/btdev.c: note: in included file:./monitor/bt.h:3048:52: warning: array of flexible structuresemulator/btdev.c: note: in included file:./monitor/bt.h:3048:52: warning: array of flexible structuresemulator/btdev.c: note: in included file:./monitor/bt.h:3048:52: warning: array of flexible structures
-##############################
-Test: TestFunctional - FAIL
-Desc: Run test-functional
-Output:
-FAIL functional.test_bap::test_bap_broadcast_earbuds_transport_created[hosts8-vm3]: AssertionError: Failed to acquire: org.bluez.Error.Failed
-FAIL functional.test_bap::test_bap_broadcast_earbuds_transport_created[hosts8-vm3]: failed on teardown with "pytest_bluezenv.plugin.CoredumpWarning: Core dump: test-bluezenv-hosts8.0-bluetoothd-1796687647-118.core
-        /usr/bin/gdb: warning: Couldn't determine a path for the index cache directory.
-        [New LWP 118]
-        [Thread debugging using libthread_db enabled]
-        Using host libthread_db library "/usr/lib/x86_64-linux-gnu/libthread_db.so.1".
-        Core was generated by `/home/runner/work/bluez/bluez/src/src/src/bluetoothd --nodetach -f /run/bluetoo'.
-        Program terminated with signal SIGABRT, Aborted.
-        #0  __pthread_kill_implementation (threadid=<optimized out>, signo=6, no_tid=0) at ./nptl/pthread_kill.c:44
-
-        warning: 44	./nptl/pthread_kill.c: No such file or directory
-
-        Thread 1 (Thread 0x7f91ab46f900 (LWP 118)):
-        #0  __pthread_kill_implementation (threadid=<optimized out>, signo=6, no_tid=0) at ./nptl/pthread_kill.c:44
-                tid = <optimized out>
-                ret = 0
-                pd = <optimized out>
-                old_mask = {__val = {0}}
-                ret = <optimized out>
-        #1  __pthread_kill_internal (threadid=<optimized out>, signo=6) at ./nptl/pthread_kill.c:89
-        No locals.
-        #2  __GI___pthread_kill (threadid=<optimized out>, signo=signo@entry=6) at ./nptl/pthread_kill.c:100
-        No locals.
-        #3  0x00007f91abbcab7e in __GI_raise (sig=sig@entry=6) at ../sysdeps/posix/raise.c:26
-                ret = <optimized out>
-        #4  0x00007f91abbad8ec in __GI_abort () at ./stdlib/abort.c:77
-                act = {__sigaction_handler = {sa_handler = 0x0, sa_sigaction = 0x0}, sa_mask = {__val = {0 <repeats 16 times>}}, sa_flags = 0, sa_restorer = 0x0}
-        #5  0x00007f91ac7d5a0f in __sanitizer::Abort () at ../../../../src/libsanitizer/sanitizer_common/sanitizer_posix_libcdep.cpp:165
-        No locals.
-        #6  0x00007f91ac8fbc2d in __sanitizer::Die () at ../../../../src/libsanitizer/sanitizer_common/sanitizer_termination.cpp:58
-        No locals.
-        #7  0x00007f91ac8d093c in __asan::ScopedInErrorReport::~ScopedInErrorReport (this=0x7ffcb9723646) at ../../../../src/libsanitizer/asan/asan_report.cpp:221
-                buffer_copy = {buffer_ = {<__sanitizer::InternalMmapVectorNoCtor<char, false>> = {data_ = 0x7f91ab001000 '=' <repeats 65 times>, "\n==118==ERROR: AddressSanitizer: heap-use-after-free on address 0x7c11aa8e68e4 at pc 0x5642d27eb4e3 bp 0x7ffcb97242c0 sp 0x7ffcb97242b0"..., capacity_bytes_ = 4096, size_ = 3753}, <No data fields>}}
-                buffer_copy = <optimized out>
-                l = <optimized out>
-        #8  0x00007f91ac8cfe02 in __asan::ReportGenericError (pc=94844999349475, bp=140723419759296, sp=sp@entry=140723419759280, addr=addr@entry=136415317747940, is_write=is_write@entry=false, access_size=4, fatal=true, exp=<optimized out>) at ../../../../src/libsanitizer/asan/asan_report.cpp:536
-                in_report = {error_report_lock_ = {<No data fields>}, static current_error_ = {kind = __asan::kErrorKindGeneric, {Base = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, DeadlySignal = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, signal = {siginfo = 0x7ca100000002, context = 0x7c11aa8e68e4, addr = 0, pc = 0, sp = 7374458848795, bp = 136415317747940, is_memory_access = 68, write_flag = __sanitizer::SignalContext::Unknown, is_true_faulting_addr = 160}}, DoubleFree = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, second_free_stack = 0x7ca100000002, addr_description = {addr = 136415317747940, alloc_tid = 0, free_tid = 0, alloc_stack_id = 1563, free_stack_id = 1717, chunk_access = {bad_addr = 136415317747940, offset = 68, chunk_begin = 136415317747872, chunk_size = 88, user_requested_alignment = 8, access_type = 2, alloc_type = 1}}}, NewDeleteTypeMismatch = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, free_stack = 0x7ca100000002, addr_description = {addr = 136415317747940, alloc_tid = 0, free_tid = 0, alloc_stack_id = 1563, free_stack_id = 1717, chunk_access = {bad_addr = 136415317747940, offset = 68, chunk_begin = 136415317747872, chunk_size = 88, user_requested_alignment = 8, access_type = 2, alloc_type = 1}}, delete_size = 137033793012736, delete_alignment = 136415317722400}, FreeNotMalloced = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, free_stack = 0x7ca100000002, addr_description = {data = {kind = 2861459684, {shadow = {addr = 0, kind = __asan::kShadowKindLow, shadow_byte = 0 '\000'}, heap = {addr = 0, alloc_tid = 0, free_tid = 7374458848795, alloc_stack_id = 2861459684, free_stack_id = 31761, chunk_access = {bad_addr = 68, offset = 136415317747872, chunk_begin = 88, chunk_size = 4294926344, user_requested_alignment = 1024, access_type = 0, alloc_type = 0}}, stack = {addr = 0, tid = 0, offset = 7374458848795, frame_pc = 136415317747940, access_size = 68, frame_descr = 0x7c11aa8e68a0 "\265\006"}, global = {addr = 0, static kMaxGlobals = 4, globals = {{beg = 0, size = 7374458848795, size_with_redzone = 136415317747940, name = 0x44 <error: Cannot access memory at address 0x44>, module_name = 0x7c11aa8e68a0 "\265\006", has_dynamic_init = 88, gcc_location = 0xffff6008, odr_indicator = 137033793012736}, {beg = 136415317722400, size = 0, size_with_redzone = 0, name = 0xf7235301dc0 <error: Cannot access memory at address 0xf7235301dc0>, module_name = 0x7ffcb9723b30 "P\001\216\252!}", has_dynamic_init = 140263638289756, gcc_location = 0x7ffcb9723b30, odr_indicator = 140263638290494}, {beg = 5, size = 5948112640, size_with_redzone = 136965073538120, name = 0x825466876288ff00 <error: Cannot access memory at address 0x825466876288ff00>, module_name = 0x2 <error: Cannot access memory at address 0x2>, has_dynamic_init = 140263638239598, gcc_location = 0x7ffcb9723b40, odr_indicator = 140263638295253}, {beg = 137583548825936, size = 140723419757392, size_with_redzone = 140723419757424, name = 0x7f91ac53cd6a <_dbus_connection_unlock+106> "H\211\303H\205\300u\336H\213E\350dH+\004%(", module_name = 0x0, has_dynamic_init = 9391243854634090240, gcc_location = 0x7cb1aa8e0040, odr_indicator = 1}}, reg_sites = {3111271344, 32764, 2891188869, 32657}, access_size = 140723419757488, size = 227 '\343'}, wild = {addr = 0, access_size = 0}}}}}, AllocTypeMismatch = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, dealloc_stack = 0x7ca100000002, alloc_type = 2861459684, dealloc_type = 31761, addr_description = {data = {kind = __asan::kAddressKindWild, {shadow = {addr = 0, kind = (__asan::kShadowKindGap | __asan::kShadowKindHigh | unknown: 0x18), shadow_byte = 6 '\006'}, heap = {addr = 0, alloc_tid = 7374458848795, free_tid = 136415317747940, alloc_stack_id = 68, free_stack_id = 0, chunk_access = {bad_addr = 136415317747872, offset = 88, chunk_begin = 4294926344, chunk_size = 137033793012736, user_requested_alignment = 1312, access_type = 0, alloc_type = 0}}, stack = {addr = 0, tid = 7374458848795, offset = 136415317747940, frame_pc = 68, access_size = 136415317747872, frame_descr = 0x58 <error: Cannot access memory at address 0x58>}, global = {addr = 0, static kMaxGlobals = 4, globals = {{beg = 7374458848795, size = 136415317747940, size_with_redzone = 68, name = 0x7c11aa8e68a0 "\265\006", module_name = 0x58 <error: Cannot access memory at address 0x58>, has_dynamic_init = 4294926344, gcc_location = 0x7ca1aa8e0400, odr_indicator = 136415317722400}, {beg = 0, size = 0, size_with_redzone = 16983193034176, name = 0x7ffcb9723b30 "P\001\216\252!}", module_name = 0x7f91ac55cd5c "\205\300\017\204\214", has_dynamic_init = 140723419757360, gcc_location = 0x7f91ac55d03e, odr_indicator = 5}, {beg = 5948112640, size = 136965073538120, size_with_redzone = 9391243854634090240, name = 0x2 <error: Cannot access memory at address 0x2>, module_name = 0x7f91ac55096e <dbus_message_unref+46> "\203\370\001tmH\213]\370\311\303\017\037\200", has_dynamic_init = 140723419757376, gcc_location = 0x7f91ac55e2d5 <_dbus_list_pop_first_link+21>, odr_indicator = 137583548825936}, {beg = 140723419757392, size = 140723419757424, size_with_redzone = 140263638158698, name = 0x0, module_name = 0x825466876288ff00 <error: Cannot access memory at address 0x825466876288ff00>, has_dynamic_init = 137102512488512, gcc_location = 0x1, odr_indicator = 140723419757488}}, reg_sites = {2891188869, 32657, 3111271344, 32764}, access_size = 94844999349475, size = 192 '\300'}, wild = {addr = 0, access_size = 7374458848795}}}}}, MallocUsableSizeNotOwned = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, stack = 0x7ca100000002, addr_description = {data = {kind = 2861459684, {shadow = {addr = 0, kind = __asan::kShadowKindLow, shadow_byte = 0 '\000'}, heap = {addr = 0, alloc_tid = 0, free_tid = 7374458848795, alloc_stack_id = 2861459684, free_stack_id = 31761, chunk_access = {bad_addr = 68, offset = 136415317747872, chunk_begin = 88, chunk_size = 4294926344, user_requested_alignment = 1024, access_type = 0, alloc_type = 0}}, stack = {addr = 0, tid = 0, offset = 7374458848795, frame_pc = 136415317747940, access_size = 68, frame_descr = 0x7c11aa8e68a0 "\265\006"}, global = {addr = 0, static kMaxGlobals = 4, globals = {{beg = 0, size = 7374458848795, size_with_redzone = 136415317747940, name = 0x44 <error: Cannot access memory at address 0x44>, module_name = 0x7c11aa8e68a0 "\265\006", has_dynamic_init = 88, gcc_location = 0xffff6008, odr_indicator = 137033793012736}, {beg = 136415317722400, size = 0, size_with_redzone = 0, name = 0xf7235301dc0 <error: Cannot access memory at address 0xf7235301dc0>, module_name = 0x7ffcb9723b30 "P\001\216\252!}", has_dynamic_init = 140263638289756, gcc_location = 0x7ffcb9723b30, odr_indicator = 140263638290494}, {beg = 5, size = 5948112640, size_with_redzone = 136965073538120, name = 0x825466876288ff00 <error: Cannot access memory at address 0x825466876288ff00>, module_name = 0x2 <error: Cannot access memory at address 0x2>, has_dynamic_init = 140263638239598, gcc_location = 0x7ffcb9723b40, odr_indicator = 140263638295253}, {beg = 137583548825936, size = 140723419757392, size_with_redzone = 140723419757424, name = 0x7f91ac53cd6a <_dbus_connection_unlock+106> "H\211\303H\205\300u\336H\213E\350dH+\004%(", module_name = 0x0, has_dynamic_init = 9391243854634090240, gcc_location = 0x7cb1aa8e0040, odr_indicator = 1}}, reg_sites = {3111271344, 32764, 2891188869, 32657}, access_size = 140723419757488, size = 227 '\343'}, wild = {addr = 0, access_size = 0}}}}}, SanitizerGetAllocatedSizeNotOwned = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, stack = 0x7ca100000002, addr_description = {data = {kind = 2861459684, {shadow = {addr = 0, kind = __asan::kShadowKindLow, shadow_byte = 0 '\000'}, heap = {addr = 0, alloc_tid = 0, free_tid = 7374458848795, alloc_stack_id = 2861459684, free_stack_id = 31761, chunk_access = {bad_addr = 68, offset = 136415317747872, chunk_begin = 88, chunk_size = 4294926344, user_requested_alignment = 1024, access_type = 0, alloc_type = 0}}, stack = {addr = 0, tid = 0, offset = 7374458848795, frame_pc = 136415317747940, access_size = 68, frame_descr = 0x7c11aa8e68a0 "\265\006"}, global = {addr = 0, static kMaxGlobals = 4, globals = {{beg = 0, size = 7374458848795, size_with_redzone = 136415317747940, name = 0x44 <error: Cannot access memory at address 0x44>, module_name = 0x7c11aa8e68a0 "\265\006", has_dynamic_init = 88, gcc_location = 0xffff6008, odr_indicator = 137033793012736}, {beg = 136415317722400, size = 0, size_with_redzone = 0, name = 0xf7235301dc0 <error: Cannot access memory at address 0xf7235301dc0>, module_name = 0x7ffcb9723b30 "P\001\216\252!}", has_dynamic_init = 140263638289756, gcc_location = 0x7ffcb9723b30, odr_indicator = 140263638290494}, {beg = 5, size = 5948112640, size_with_redzone = 136965073538120, name = 0x825466876288ff00 <error: Cannot access memory at address 0x825466876288ff00>, module_name = 0x2 <error: Cannot access memory at address 0x2>, has_dynamic_init = 140263638239598, gcc_location = 0x7ffcb9723b40, odr_indicator = 140263638295253}, {beg = 137583548825936, size = 140723419757392, size_with_redzone = 140723419757424, name = 0x7f91ac53cd6a <_dbus_connection_unlock+106> "H\211\303H\205\300u\336H\213E\350dH+\004%(", module_name = 0x0, has_dynamic_init = 9391243854634090240, gcc_location = 0x7cb1aa8e0040, odr_indicator = 1}}, reg_sites = {3111271344, 32764, 2891188869, 32657}, access_size = 140723419757488, size = 227 '\343'}, wild = {addr = 0, access_size = 0}}}}}, CallocOverflow = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, stack = 0x7ca100000002, count = 136415317747940, size = 0}, ReallocArrayOverflow = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, stack = 0x7ca100000002, count = 136415317747940, size = 0}, PvallocOverflow = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, stack = 0x7ca100000002, size = 136415317747940}, InvalidAllocationAlignment = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, stack = 0x7ca100000002, alignment = 136415317747940}, InvalidAlignedAllocAlignment = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, stack = 0x7ca100000002, size = 136415317747940, alignment = 0}, InvalidPosixMemalignAlignment = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, stack = 0x7ca100000002, alignment = 136415317747940}, AllocationSizeTooBig = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, stack = 0x7ca100000002, user_size = 136415317747940, total_size = 0, max_size = 0}, RssLimitExceeded = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, stack = 0x7ca100000002}, OutOfMemory = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, stack = 0x7ca100000002, requested_size = 136415317747940}, StringFunctionMemoryRangesOverlap = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, stack = 0x7ca100000002, length1 = 136415317747940, length2 = 0, addr1_description = {data = {kind = __asan::kAddressKindWild, {shadow = {addr = 7374458848795, kind = (unknown: 0xe4), shadow_byte = 104 'h'}, heap = {addr = 7374458848795, alloc_tid = 136415317747940, free_tid = 68, alloc_stack_id = 2861459616, free_stack_id = 31761, chunk_access = {bad_addr = 88, offset = 4294926344, chunk_begin = 137033793012736, chunk_size = 136415317722400, user_requested_alignment = 0, access_type = 0, alloc_type = 0}}, stack = {addr = 7374458848795, tid = 136415317747940, offset = 68, frame_pc = 136415317747872, access_size = 88, frame_descr = 0xffff6008 <error: Cannot access memory at address 0xffff6008>}, global = {addr = 7374458848795, static kMaxGlobals = 4, globals = {{beg = 136415317747940, size = 68, size_with_redzone = 136415317747872, name = 0x58 <error: Cannot access memory at address 0x58>, module_name = 0xffff6008 <error: Cannot access memory at address 0xffff6008>, has_dynamic_init = 137033793012736, gcc_location = 0x7c11aa8e0520, odr_indicator = 0}, {beg = 0, size = 16983193034176, size_with_redzone = 140723419757360, name = 0x7f91ac55cd5c "\205\300\017\204\214", module_name = 0x7ffcb9723b30 "P\001\216\252!}", has_dynamic_init = 140263638290494, gcc_location = 0x5, odr_indicator = 5948112640}, {beg = 136965073538120, size = 9391243854634090240, size_with_redzone = 2, name = 0x7f91ac55096e <dbus_message_unref+46> "\203\370\001tmH\213]\370\311\303\017\037\200", module_name = 0x7ffcb9723b40 "p;r\271\374\177", has_dynamic_init = 140263638295253, gcc_location = 0x7d21aa8e0150, odr_indicator = 140723419757392}, {beg = 140723419757424, size = 140263638158698, size_with_redzone = 0, name = 0x825466876288ff00 <error: Cannot access memory at address 0x825466876288ff00>, module_name = 0x7cb1aa8e0040 "\031", has_dynamic_init = 1, gcc_location = 0x7ffcb9723bb0, odr_indicator = 140263638174341}}, reg_sites = {3111271344, 32764, 3531519203, 22082}, access_size = 140723419759296, size = 176 '\260'}, wild = {addr = 7374458848795, access_size = 136415317747940}}}}, addr2_description = {data = {kind = __asan::kAddressKindGlobal, {shadow = {addr = 140263642281879, kind = __asan::kShadowKindLow, shadow_byte = 253 '\375'}, heap = {addr = 140263642281879, alloc_tid = 140723419806976, free_tid = 94845002988288, alloc_stack_id = 2861436736, free_stack_id = 31873, chunk_access = {bad_addr = 136965073538368, offset = 94845003249551, chunk_begin = 4294967298, chunk_size = 136893492625409, user_requested_alignment = 1, access_type = 0, alloc_type = 0}}, stack = {addr = 140263642281879, tid = 140723419806976, offset = 94845002988288, frame_pc = 136896354062144, access_size = 136965073538368, frame_descr = 0x5642d2ba378f <bt_bap_stream_release+383> "\213D$\bH\203\304([]A^A_\303f\220H\203\304(1\300[]A^A_\303H\211\317\350K\377\277\377H\211\312H\211\336H\211L$\bH\215=Y\177{"}, global = {addr = 140263642281879, static kMaxGlobals = 4, globals = {{beg = 140723419806976, size = 94845002988288, size_with_redzone = 136896354062144, name = 0x7c91aa8e0d40 "\001", module_name = 0x5642d2ba378f <bt_bap_stream_release+383> "\213D$\bH\203\304([]A^A_\303f\220H\203\304(1\300[]A^A_\303H\211\317\350K\377\277\377H\211\312H\211\336H\211L$\bH\215=Y\177{", has_dynamic_init = 4294967298, gcc_location = 0x7c8100000001, odr_indicator = 1}, {beg = 136071720434240, size = 136003001038736, size_with_redzone = 136071720434240, name = 0x0, module_name = 0x5642d2b63b00 <stream_state_changed> "\363\017\036\372H\203\354(H\211\370I\211\360H\205\377\017\204#\001", has_dynamic_init = 136896354062144, gcc_location = 0x7ffcb97241c0, odr_indicator = 0}, {beg = 9391243854634090240, size = 136003001044576, size_with_redzone = 3, name = 0x1 <error: Cannot access memory at address 0x1>, module_name = 0x7ffcb97241f0 "@s~\322BV", has_dynamic_init = 136965073538368, gcc_location = 0x825466876288ff00, odr_indicator = 136896354062144}, {beg = 140723419759120, size = 94844999332672, size_with_redzone = 9391243854634090240, name = 0x7c81aa8e0f40 "\335\006", module_name = 0x7c81aa8e0f40 "\335\006", has_dynamic_init = 94844999332672, gcc_location = 0x5642d2b916c4 <stream_set_state+292>, odr_indicator = 136896354062144}}, reg_sites = {2861436224, 31889, 2861568352, 31681}, access_size = 94845003005124, size = 64 '@'}, wild = {addr = 140263642281879, access_size = 140723419806976}}}}, function = 0x7c81aa8e0f40 "\335\006"}, StringFunctionSizeOverflow = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, stack = 0x7ca100000002, addr_description = {data = {kind = 2861459684, {shadow = {addr = 0, kind = __asan::kShadowKindLow, shadow_byte = 0 '\000'}, heap = {addr = 0, alloc_tid = 0, free_tid = 7374458848795, alloc_stack_id = 2861459684, free_stack_id = 31761, chunk_access = {bad_addr = 68, offset = 136415317747872, chunk_begin = 88, chunk_size = 4294926344, user_requested_alignment = 1024, access_type = 0, alloc_type = 0}}, stack = {addr = 0, tid = 0, offset = 7374458848795, frame_pc = 136415317747940, access_size = 68, frame_descr = 0x7c11aa8e68a0 "\265\006"}, global = {addr = 0, static kMaxGlobals = 4, globals = {{beg = 0, size = 7374458848795, size_with_redzone = 136415317747940, name = 0x44 <error: Cannot access memory at address 0x44>, module_name = 0x7c11aa8e68a0 "\265\006", has_dynamic_init = 88, gcc_location = 0xffff6008, odr_indicator = 137033793012736}, {beg = 136415317722400, size = 0, size_with_redzone = 0, name = 0xf7235301dc0 <error: Cannot access memory at address 0xf7235301dc0>, module_name = 0x7ffcb9723b30 "P\001\216\252!}", has_dynamic_init = 140263638289756, gcc_location = 0x7ffcb9723b30, odr_indicator = 140263638290494}, {beg = 5, size = 5948112640, size_with_redzone = 136965073538120, name = 0x825466876288ff00 <error: Cannot access memory at address 0x825466876288ff00>, module_name = 0x2 <error: Cannot access memory at address 0x2>, has_dynamic_init = 140263638239598, gcc_location = 0x7ffcb9723b40, odr_indicator = 140263638295253}, {beg = 137583548825936, size = 140723419757392, size_with_redzone = 140723419757424, name = 0x7f91ac53cd6a <_dbus_connection_unlock+106> "H\211\303H\205\300u\336H\213E\350dH+\004%(", module_name = 0x0, has_dynamic_init = 9391243854634090240, gcc_location = 0x7cb1aa8e0040, odr_indicator = 1}}, reg_sites = {3111271344, 32764, 2891188869, 32657}, access_size = 140723419757488, size = 227 '\343'}, wild = {addr = 0, access_size = 0}}}}, size = 140723419759296}, BadParamsToAnnotateContiguousContainer = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, stack = 0x7ca100000002, beg = 136415317747940, end = 0, old_mid = 0, new_mid = 7374458848795}, BadParamsToAnnotateDoubleEndedContiguousContainer = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, stack = 0x7ca100000002, storage_beg = 136415317747940, storage_end = 0, old_container_beg = 0, old_container_end = 7374458848795, new_container_beg = 136415317747940, new_container_end = 68}, BadParamsToCopyContiguousContainerAnnotations = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, stack = 0x7ca100000002, old_storage_beg = 136415317747940, old_storage_end = 0, new_storage_beg = 0, new_storage_end = 7374458848795}, ODRViolation = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, global1 = {beg = 137030931578882, size = 136415317747940, size_with_redzone = 0, name = 0x0, module_name = 0x6b50000061b <error: Cannot access memory at address 0x6b50000061b>, has_dynamic_init = 136415317747940, gcc_location = 0x44, odr_indicator = 136415317747872}, global2 = {beg = 88, size = 4294926344, size_with_redzone = 137033793012736, name = 0x7c11aa8e0520 "\003", module_name = 0x0, has_dynamic_init = 0, gcc_location = 0xf7235301dc0, odr_indicator = 140723419757360}, stack_id1 = 2891304284, stack_id2 = 32657}, InvalidPointerPair = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, pc = 137030931578882, bp = 136415317747940, sp = 0, addr1_description = {data = {kind = __asan::kAddressKindWild, {shadow = {addr = 7374458848795, kind = (unknown: 0xe4), shadow_byte = 104 'h'}, heap = {addr = 7374458848795, alloc_tid = 136415317747940, free_tid = 68, alloc_stack_id = 2861459616, free_stack_id = 31761, chunk_access = {bad_addr = 88, offset = 4294926344, chunk_begin = 137033793012736, chunk_size = 136415317722400, user_requested_alignment = 0, access_type = 0, alloc_type = 0}}, stack = {addr = 7374458848795, tid = 136415317747940, offset = 68, frame_pc = 136415317747872, access_size = 88, frame_descr = 0xffff6008 <error: Cannot access memory at address 0xffff6008>}, global = {addr = 7374458848795, static kMaxGlobals = 4, globals = {{beg = 136415317747940, size = 68, size_with_redzone = 136415317747872, name = 0x58 <error: Cannot access memory at address 0x58>, module_name = 0xffff6008 <error: Cannot access memory at address 0xffff6008>, has_dynamic_init = 137033793012736, gcc_location = 0x7c11aa8e0520, odr_indicator = 0}, {beg = 0, size = 16983193034176, size_with_redzone = 140723419757360, name = 0x7f91ac55cd5c "\205\300\017\204\214", module_name = 0x7ffcb9723b30 "P\001\216\252!}", has_dynamic_init = 140263638290494, gcc_location = 0x5, odr_indicator = 5948112640}, {beg = 136965073538120, size = 9391243854634090240, size_with_redzone = 2, name = 0x7f91ac55096e <dbus_message_unref+46> "\203\370\001tmH\213]\370\311\303\017\037\200", module_name = 0x7ffcb9723b40 "p;r\271\374\177", has_dynamic_init = 140263638295253, gcc_location = 0x7d21aa8e0150, odr_indicator = 140723419757392}, {beg = 140723419757424, size = 140263638158698, size_with_redzone = 0, name = 0x825466876288ff00 <error: Cannot access memory at address 0x825466876288ff00>, module_name = 0x7cb1aa8e0040 "\031", has_dynamic_init = 1, gcc_location = 0x7ffcb9723bb0, odr_indicator = 140263638174341}}, reg_sites = {3111271344, 32764, 3531519203, 22082}, access_size = 140723419759296, size = 176 '\260'}, wild = {addr = 7374458848795, access_size = 136415317747940}}}}, addr2_description = {data = {kind = __asan::kAddressKindGlobal, {shadow = {addr = 140263642281879, kind = __asan::kShadowKindLow, shadow_byte = 253 '\375'}, heap = {addr = 140263642281879, alloc_tid = 140723419806976, free_tid = 94845002988288, alloc_stack_id = 2861436736, free_stack_id = 31873, chunk_access = {bad_addr = 136965073538368, offset = 94845003249551, chunk_begin = 4294967298, chunk_size = 136893492625409, user_requested_alignment = 1, access_type = 0, alloc_type = 0}}, stack = {addr = 140263642281879, tid = 140723419806976, offset = 94845002988288, frame_pc = 136896354062144, access_size = 136965073538368, frame_descr = 0x5642d2ba378f <bt_bap_stream_release+383> "\213D$\bH\203\304([]A^A_\303f\220H\203\304(1\300[]A^A_\303H\211\317\350K\377\277\377H\211\312H\211\336H\211L$\bH\215=Y\177{"}, global = {addr = 140263642281879, static kMaxGlobals = 4, globals = {{beg = 140723419806976, size = 94845002988288, size_with_redzone = 136896354062144, name = 0x7c91aa8e0d40 "\001", module_name = 0x5642d2ba378f <bt_bap_stream_release+383> "\213D$\bH\203\304([]A^A_\303f\220H\203\304(1\300[]A^A_\303H\211\317\350K\377\277\377H\211\312H\211\336H\211L$\bH\215=Y\177{", has_dynamic_init = 4294967298, gcc_location = 0x7c8100000001, odr_indicator = 1}, {beg = 136071720434240, size = 136003001038736, size_with_redzone = 136071720434240, name = 0x0, module_name = 0x5642d2b63b00 <stream_state_changed> "\363\017\036\372H\203\354(H\211\370I\211\360H\205\377\017\204#\001", has_dynamic_init = 136896354062144, gcc_location = 0x7ffcb97241c0, odr_indicator = 0}, {beg = 9391243854634090240, size = 136003001044576, size_with_redzone = 3, name = 0x1 <error: Cannot access memory at address 0x1>, module_name = 0x7ffcb97241f0 "@s~\322BV", has_dynamic_init = 136965073538368, gcc_location = 0x825466876288ff00, odr_indicator = 136896354062144}, {beg = 140723419759120, size = 94844999332672, size_with_redzone = 9391243854634090240, name = 0x7c81aa8e0f40 "\335\006", module_name = 0x7c81aa8e0f40 "\335\006", has_dynamic_init = 94844999332672, gcc_location = 0x5642d2b916c4 <stream_set_state+292>, odr_indicator = 136896354062144}}, reg_sites = {2861436224, 31889, 2861568352, 31681}, access_size = 94845003005124, size = 64 '@'}, wild = {addr = 140263642281879, access_size = 140723419806976}}}}}, Generic = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, addr_description = {data = {kind = __asan::kAddressKindHeap, {shadow = {addr = 136415317747940, kind = __asan::kShadowKindLow, shadow_byte = 0 '\000'}, heap = {addr = 136415317747940, alloc_tid = 0, free_tid = 0, alloc_stack_id = 1563, free_stack_id = 1717, chunk_access = {bad_addr = 136415317747940, offset = 68, chunk_begin = 136415317747872, chunk_size = 88, user_requested_alignment = 8, access_type = 2, alloc_type = 1}}, stack = {addr = 136415317747940, tid = 0, offset = 0, frame_pc = 7374458848795, access_size = 136415317747940, frame_descr = 0x44 <error: Cannot access memory at address 0x44>}, global = {addr = 136415317747940, static kMaxGlobals = 4, globals = {{beg = 0, size = 0, size_with_redzone = 7374458848795, name = 0x7c11aa8e68e4 "", module_name = 0x44 <error: Cannot access memory at address 0x44>, has_dynamic_init = 136415317747872, gcc_location = 0x58, odr_indicator = 4294926344}, {beg = 137033793012736, size = 136415317722400, size_with_redzone = 0, name = 0x0, module_name = 0xf7235301dc0 <error: Cannot access memory at address 0xf7235301dc0>, has_dynamic_init = 140723419757360, gcc_location = 0x7f91ac55cd5c, odr_indicator = 140723419757360}, {beg = 140263638290494, size = 5, size_with_redzone = 5948112640, name = 0x7c91aa8e0c48 "\300\n\216\252\261|", module_name = 0x825466876288ff00 <error: Cannot access memory at address 0x825466876288ff00>, has_dynamic_init = 2, gcc_location = 0x7f91ac55096e <dbus_message_unref+46>, odr_indicator = 140723419757376}, {beg = 140263638295253, size = 137583548825936, size_with_redzone = 140723419757392, name = 0x7ffcb9723b70 "\260;r\271\374\177", module_name = 0x7f91ac53cd6a <_dbus_connection_unlock+106> "H\211\303H\205\300u\336H\213E\350dH+\004%(", has_dynamic_init = 0, gcc_location = 0x825466876288ff00, odr_indicator = 137102512488512}}, reg_sites = {1, 0, 3111271344, 32764}, access_size = 140263638174341, size = 176 '\260'}, wild = {addr = 136415317747940, access_size = 0}}}}, pc = 94844999349475, bp = 140723419759296, sp = 140723419759280, access_size = 4, bug_descr = 0x7f91ac92b797 "heap-use-after-free", is_write = false, shadow_val = 253 '\375'}}}, halt_on_error_ = true}
-                error = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\2606r\271\374\177\000\000\213\005\217\254\221\177", '\000' <repeats 11 times>, "\377\210b\207fT\202`", '\000' <repeats 15 times>, "\0207r\271\374\177\000\0002\021\217\254\221\177\000\000p\204.5r\017\000\000\000\377\210b\207fT\202\000\000\000\000\221{\000\000,\333\245\254\221\177\000\000\331\006\000\000r\017\000\000\220m\340\252\221\177\000\000\2207r\271\374\177\000\000\002\000\000\000\000\000\000\000\300\037\227\254\221\177\000\000 \027\220\252\301{\000\000`7r\271\374\177\000\0008\367}\254"...}, tid = 0}, addr_description = {data = {kind = __asan::kAddressKindHeap, {shadow = {addr = 136415317747940, kind = __asan::kShadowKindLow, shadow_byte = 0 '\000'}, heap = {addr = 136415317747940, alloc_tid = 0, free_tid = 0, alloc_stack_id = 1563, free_stack_id = 1717, chunk_access = {bad_addr = 136415317747940, offset = 68, chunk_begin = 136415317747872, chunk_size = 88, user_requested_alignment = 8, access_type = 2, alloc_type = 1}}, stack = {addr = 136415317747940, tid = 0, offset = 0, frame_pc = 7374458848795, access_size = 136415317747940, frame_descr = 0x44 <error: Cannot access memory at address 0x44>}, global = {addr = 136415317747940, static kMaxGlobals = 4, globals = {{beg = 0, size = 0, size_with_redzone = 7374458848795, name = 0x7c11aa8e68e4 "", module_name = 0x44 <error: Cannot access memory at address 0x44>, has_dynamic_init = 136415317747872, gcc_location = 0x58, odr_indicator = 4294926344}, {beg = 137033793012736, size = 136415317722400, size_with_redzone = 0, name = 0x0, module_name = 0xf7235301dc0 <error: Cannot access memory at address 0xf7235301dc0>, has_dynamic_init = 140723419757360, gcc_location = 0x7f91ac55cd5c, odr_indicator = 140723419757360}, {beg = 140263638290494, size = 5, size_with_redzone = 5948112640, name = 0x7c91aa8e0c48 "\300\n\216\252\261|", module_name = 0x825466876288ff00 <error: Cannot access memory at address 0x825466876288ff00>, has_dynamic_init = 2, gcc_location = 0x7f91ac55096e <dbus_message_unref+46>, odr_indicator = 140723419757376}, {beg = 140263638295253, size = 137583548825936, size_with_redzone = 140723419757392, name = 0x7ffcb9723b70 "\260;r\271\374\177", module_name = 0x7f91ac53cd6a <_dbus_connection_unlock+106> "H\211\303H\205\300u\336H\213E\350dH+\004%(", has_dynamic_init = 0, gcc_location = 0x825466876288ff00, odr_indicator = 137102512488512}}, reg_sites = {1, 0, 3111271344, 32764}, access_size = 140263638174341, size = 176 '\260'}, wild = {addr = 136415317747940, access_size = 0}}}}, pc = 94844999349475, bp = 140723419759296, sp = 140723419759280, access_size = 4, bug_descr = 0x7f91ac92b797 "heap-use-after-free", is_write = false, shadow_val = 253 '\375'}
-        #9  0x00007f91ac8cff8d in __asan::ReportGenericError (pc=<optimized out>, bp=bp@entry=140723419759296, sp=sp@entry=140723419759280, addr=addr@entry=136415317747940, is_write=is_write@entry=false, access_size=access_size@entry=4, exp=<optimized out>, fatal=true) at ../../../../src/libsanitizer/asan/asan_report.cpp:536
-                in_report = <optimized out>
-                error = <optimized out>
-                enable_fp = <optimized out>
-        #10 0x00007f91ac8d12e9 in __asan::__asan_report_load4 (addr=addr@entry=136415317747940) at ../../../../src/libsanitizer/asan/asan_rtl.cpp:130
-                bp = 140723419759296
-                pc = <optimized out>
-                local_stack = 136346598289856
-                sp = 140723419759280
-        #11 0x00005642d27eb4e3 in transport_bap_resume (transport=0x7c11aa8e68a0, owner=0x7bc1aa901160) at profiles/audio/transport.c:2232
-                bap = 0x7c11aa8e6920
-                id = <optimized out>
-        #12 0x00005642d27e793e in acquire (conn=<optimized out>, msg=0x7c91aa8e0140, data=0x7c11aa8e68a0) at profiles/audio/transport.c:912
-                transport = <optimized out>
-                owner = 0x7bc1aa901160
-                req = 0x7bb1aa90d410
-                id = <optimized out>
-        #13 acquire (conn=<optimized out>, msg=0x7c91aa8e0140, data=0x7c11aa8e68a0) at profiles/audio/transport.c:887
-                transport = 0x7c11aa8e68a0
-                owner = <optimized out>
-                req = 0x0
-                id = <optimized out>
-        #14 0x00005642d2abbe71 in process_message (connection=0x7cb1aa8e0040, message=0x7c91aa8e0140, method=0x5642d2db5060 <transport_methods>, iface_user_data=<optimized out>) at gdbus/object.c:293
-                reply = <optimized out>
-        #15 0x00007f91ac5440f4 in dbus_connection_dispatch () from /usr/lib/x86_64-linux-gnu/libdbus-1.so.3
-        No symbol table info available.
-        #16 0x00005642d2aab1a8 in message_dispatch (data=0x7cb1aa8e0040) at gdbus/mainloop.c:59
-                conn = 0x7cb1aa8e0040
-        #17 0x00007f91ac5dbb9b in ?? () from /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
-        No symbol table info available.
-        #18 0x00007f91ac5dd1d7 in ?? () from /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
-        No symbol table info available.
-        #19 0x00007f91ac5dd577 in g_main_loop_run () from /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
-        No symbol table info available.
-        #20 0x00005642d2c45259 in mainloop_run () at src/shared/mainloop-glib.c:65
-        No locals.
-        #21 0x00005642d2c45b8b in mainloop_run_with_signal (func=func@entry=0x5642d2a8df30 <signal_callback>, user_data=user_data@entry=0x0) at src/shared/mainloop-notify.c:196
-                data = 0x7bc1aa8e3670
-                io = 0x7bd1aa8f9a50
-                ret = <optimized out>
-        #22 0x00005642d27b7630 in main (argc=<optimized out>, argv=<optimized out>) at src/main.c:1817
-                context = <optimized out>
-                err = <optimized out>
-                sdp_mtu = 0
-                sdp_flags = <optimized out>
-                gdbus_flags = <optimized out>
-                __func__ = "main""
-
-
-https://github.com/bluez/bluez/pull/2990
-
+Fixes: 88dfe179a568 ("gatt: Implement AcquireNotify for server")
+Assisted-by: Claude:claude-opus-5-5
 ---
-Regards,
-Linux Bluetooth
+Tested with an application that implements HID over GATT (keyboard
+and mouse) through GattManager1 and AcquireNotify, and macOS 27: after
+a link loss the Mac reconnects and input reports arrive again within
+about a second, without writing its CCCs.
 
+Not done: I have not written a unit or functional test for this.
+Also not covered: CCC values of application characteristics are not
+stored, so after bluetoothd restarts the client still has to
+rediscover the services.
 
---===============4677935977336933239==--
+ src/gatt-database.c | 69 ++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 68 insertions(+), 1 deletion(-)
+
+diff --git a/src/gatt-database.c b/src/gatt-database.c
+index cbee49d..4b004a8 100644
+--- a/src/gatt-database.c
++++ b/src/gatt-database.c
+@@ -4225,6 +4225,57 @@ struct gatt_db *btd_gatt_database_get_db(struct btd_gatt_database *database)
+ 	return database->db;
+ }
+ 
++struct ccc_restore_data {
++	struct btd_gatt_database *database;
++	struct bt_att *att;
++};
++
++static void restore_external_ccc(void *data, void *user_data)
++{
++	struct ccc_state *ccc = data;
++	struct ccc_restore_data *restore = user_data;
++	struct ccc_cb_data *ccc_cb;
++	struct external_chrc *chrc;
++	struct gatt_db_attribute *attrib;
++	struct pending_op *op;
++	DBusMessageIter iter;
++
++	if (!ccc->value)
++		return;
++
++	ccc_cb = queue_find(restore->database->ccc_callbacks,
++				ccc_cb_match_handle, UINT_TO_PTR(ccc->handle));
++	if (!ccc_cb || ccc_cb->callback != ccc_write_cb)
++		return;
++
++	/*
++	 * Notifications through StartNotify go to every device with the CCC
++	 * set and keep working, but the IO from AcquireNotify belonged to the
++	 * previous ATT bearer and was closed with it.
++	 */
++	chrc = ccc_cb->user_data;
++	if (!g_dbus_proxy_get_property(chrc->proxy, "NotifyAcquired", &iter))
++		return;
++
++	/* The closed IO was still counted, ccc_write_cb() counts the new one */
++	if (chrc->ntfy_cnt)
++		__sync_sub_and_fetch(&chrc->ntfy_cnt, 1);
++
++	attrib = gatt_db_get_attribute(restore->database->db, ccc->handle);
++	if (!attrib)
++		return;
++
++	op = pending_ccc_new(restore->att, attrib, ccc->value,
++					bt_att_get_link_type(restore->att));
++	if (!op)
++		return;
++
++	DBG("Restoring CCC 0x%04x value 0x%04x", ccc->handle, ccc->value);
++
++	if (ccc_cb->callback(op, ccc_cb->user_data))
++		pending_op_free(op);
++}
++
+ void btd_gatt_database_server_connected(struct btd_gatt_database *database,
+ 						struct bt_gatt_server *server)
+ {
+@@ -4239,7 +4290,23 @@ void btd_gatt_database_server_connected(struct btd_gatt_database *database,
+ 	bt_gatt_server_set_authorize(server, server_authorize, database);
+ 
+ 	state = find_device_state(database, &bdaddr, bdaddr_type);
+-	if (!state || !state->pending)
++	if (!state)
++		return;
++
++	/*
++	 * A bonded client expects its CCC configuration to persist across
++	 * connections (Core spec, Vol 3, Part G, 3.3.3.3) and does not write
++	 * the same value again, so let applications acquire the notification
++	 * IO for this new bearer.
++	 */
++	if (state->ccc_states) {
++		struct ccc_restore_data restore = { database, att };
++
++		queue_foreach(state->ccc_states, restore_external_ccc,
++								&restore);
++	}
++
++	if (!state->pending)
+ 		return;
+ 
+ 	send_notification_to_device(state, state->pending);
+-- 
+2.53.0
+
