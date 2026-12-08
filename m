@@ -1,102 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.222.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796754699;
-	b=F1+mIqlBLk6AwQZ4wTmgyPeilbI8ewYbz20KlODGlADcu0YfrNVwsEDUPcASU3higlWF
-	 P0ddCrVRMBiVS/FZJAbj9vXbLROOX2Epc4iCfj1w5jW2xpf8X8nMz5RA56bFjJAvzpSzI
-	 2S46mSrRjjY3ywKeq5hy09wms53L0oFcmsnPE0v2aEW7/7NGBbbBnI6zwyZTxMj+ijJz7
-	 L2ONvpjixhRSjFkBtsDAShE63VH+IOaP/xRKfdiHe3XS2dTGwdNGmskL8Ilr0mZ/JoCRg
-	 ysLdH3+wMC/7N/c2/hHZCvKWCaWJ65lmahF6SzyRRg8C1iggRVZzVQ6zB4X1iq9A0Kg==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796755307;
+	b=01IaKszMGgaiqkcgzf2GXIoFhO1/AqmGfixP7VEVQd4gKwQHCVAME/OojJX/m7Bz5n7t
+	 hQHAb0voM5QlMVPvVjQP7AuTW8cC6Urn5OzTkrabGcCMCihfx+T7Fz80iFOB0wyWEZdXF
+	 orDMhsQ++dBWK62JgHvCm5QCacrbPtbOeg0mGx5OWotBUnT/KgZpPPC7nqjzLQLljOejH
+	 VdMPIL6DV1jYnDrJISybt3vxrcKkT7CgTNwOh71M/C6yM+Ia8G+ltQAsNUJ+1GWhbHpM1
+	 24jeypx7vTsI3qR7Fx90Kg+wz2NtroDompeTmq5qlxFIFS6RraNmyzFmxAsMzEvbAfw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754699;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Ql4TkU8+sxtPiFVvfaG0OcorSfaudSBa80VcTU4BdBQ=;
-	b=xkZNF4GLDto8MZGNig/G1dV1yFcAimXTUN2utl8cVbH4ozE4AlAalScTnATscZBWyS+M
-	 RxkxKsejbQ5278YVXn3oAqwWL2N9GXkZzQLQaj6XR2K+YzhCv+nweu5fVkfizmHqdQGZu
-	 U7pYTyaz9IB849i/75wYC/ZMrRjwXXfdye0qewAmp4j0YNU1qZ0RMfOo8EXIhYB9YUoeV
-	 +LmcB36K/44wd+fP2ld9SfchLdQv6U3YAjoxwsOrMiPWT3cKtS1jnEnAm642BUoVEC8Ke
-	 EWwlvpaAkWHs6BCb+hy4Iidkj6DcYMMaB5frZUjXaW1sVLdY5ZPpoYrMSmw+GqMnY/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755307;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SVjp7Ow1iTUMGbCfngAXgwq8xrW8dIbo7TMObxCe1n8=;
+	b=fXK+C9juO7J3HQsdBwgUJsQ7hr088SWzBJhX8XjGNhsKGjBGCTcNdUhBMThcVtQvVC5u
+	 kbBEex9rdhqfxvn7K6Z9DYmzSuar/9wC7D/wKvfM9Ba2X9ps/vQc0bJEghOsoWv4mTcvM
+	 bmRsbs9aLhmu35GNIfzPHN39gpUDZR+sd8liQMc3a4jHpA6tn4J5/EqcVj3jgVOK5aZzX
+	 xPyzwoNPJvBmq9UqpUEyeQ/WVHRKFZI4bN5a3jrLmyktShPnnzI9b4b464wjkggOYR7Bt
+	 nJ42RhaA5OjOxJWD2mctb8QiUNsUj41hnWkadbSbRNM4OtTi0aWb0b4pGlEGOGyDbGA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hMhnRgW+;
-	arc=fail smtp.remote-ip=209.85.222.47
-Received: from mail-ua1-f47.google.com (mail-ua1-f47.google.com [209.85.222.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R42dh9qb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01E24606A31D
-	for <linux-bluetooth@vger.kernel.org>; Tue,  8 Dec 2026 18:31:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01E24606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5250606A333
+	for <linux-bluetooth@vger.kernel.org>; Tue,  8 Dec 2026 18:41:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hMhnRgW+
-Received: by mail-ua1-f47.google.com with SMTP id a1e0cc1a2514c-99e1babd683so24849241.0
-        for <linux-bluetooth@vger.kernel.org>; Tue, 08 Dec 2026 10:31:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796754698; cv=none;
-        d=google.com; s=arc-20260327;
-        b=FxB2XfLigpyW0oOIvd+PXu0zUkpQAoFtO2b8g0gtaVpqvCLIJf1lwy/Ig0jNs/9UiJ
-         gHR1yq7libJWdvBbAsMZdUllkPQdicgW+iglKqtF72WCiTPdDCdNdKlbmqW/gGuNNJWt
-         +Xjwxj7H592UwfZUBfFCYCMKxmjwEWhOZcDURMJeN9aHIW6du6wbUCqwJ8sQMQCJeWqh
-         u4cfg8eQDMfh1vahQ8f4pmprgX1435HXLPVq26ErlrF87gDmK2GFNM8U0DcUvtshXdKs
-         J8CHxdUe2NT1enOpH2t3IopZV67HNODydVyyIrUBMMpBaTRrNJshSKlgJeGcEyB4yM93
-         T+kw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Ql4TkU8+sxtPiFVvfaG0OcorSfaudSBa80VcTU4BdBQ=;
-        fh=otm1FhVNBX/jMZzhJs8dWXHlYtssa5foyYqICNzG+uk=;
-        b=bLn8vas5mbRFVNcreGpU68PCb8gEwPFK+QFcbR54gOlPnfbhFL0jwj6dsNr+2hLkj3
-         UAJu7qqssH9aM9A0Q/CvIGCUENy9Mi8Ufuwm0JgnZ21hz8KlQgmXdz0KynwuoP7kKBti
-         k/c8qEvzYnVri0qM9DFhnAWsVDdAbqIoVdWCJ8befkynFTfqFqC7HYD9gs5p1mZ/cSJt
-         NyCDr5clCecreTTJadxsfx4FeI5caGdWgBchRwZaYmUmJNIktAbUOhbdGaQ7KZNs50WF
-         t+e/lafWOBfeSOfoBuPdok6JTim6UiPJi7jLkLEG1P2wp1D632tiJivEVYoo5gooKoNL
-         29Aw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796754698; x=1797359498; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Ql4TkU8+sxtPiFVvfaG0OcorSfaudSBa80VcTU4BdBQ=;
-        b=hMhnRgW+cVT3SOMgOTZp73cy+dNeRkFKHluxwA608euM6gfkM8GDYbDV4o9XDeQAyc
-         lI76xclnaWJdbDN+9dwIbRffW6o/bVqJCJ1x+7220sTZX4Z3b8u27QNPK3yDuRToeEio
-         NesAn8U14n/qpLygxszHJWEDgxaZbZectaCz5qpgpUHEf2ZR+Cwj+TSEboQAmskc1+xt
-         l87J5fDmINgsKLP+QrCZOGWbrX+D2Qn+PSpr5FUkRMCtWBGN285LIA91IG0cAWbQhjE6
-         ecUyyc8dZPHrFTiJ9uwrz1L3AzDGnH9v3hbuZ2lKaVboChEqWCOna5unPxUCf4mdEFjW
-         cVMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796754698; x=1797359498;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ql4TkU8+sxtPiFVvfaG0OcorSfaudSBa80VcTU4BdBQ=;
-        b=QhAOXs8mHyBivCWBlIgVqnGcV/a88IHT5KmhcdGu6MQQBaDCMe+JBsk8nwjcIIB8Ow
-         d4Z9WNSsFuz+yPX8LV+rTyNCdZmgjz9njrAd5eTlo2oHjuJ2zBCrPjPBtVUYubM8IUU3
-         mc9XnRO1LXxvHnVj2qdsQwVnXeDYJiqec/D+H4u7Cz0S+07aOFf/rtKHFCpoWfSWfTCB
-         d5E5hLejoWm5lCiVbHCfglj0GbQwTTLbZSGTMXUU9DMNNKXqQH6+cNHqPoe+X70Lky46
-         mhWiO7/mp+4GbFMHMq3bxrgTwmKm9Cz3/vMH6YsI8A9yjF+LFNn65LubZPZRc5frQNhi
-         ZCuw==
-X-Forwarded-Encrypted: i=1; AL+hErFzrZ3i6qK9Jz9fpcSl3mNNVz3Pi4QnunyxA9wuFho/zF4NPgSk61U4JdBgb4xSE4A7xfsXk+29vLym8KHxFxk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEdiudT5Jhp1hHsqUZX/CRtdR8GcLg089vihJf10uMIMypEbKkj
-	FMn8mF2yErEWYINSf6Sr2FYezhuRPJTfNG1oYZmMbuU49HwdRaM+30RLSkTvoeXKS8rykLzNZ5S
-	gpIE07WlfSu9dnp451qJ+tPwDYKtRML4=
-X-Gm-Gg: AZFdTZcbKJfIfjQoXDtmZYVlBT8Z6bkKmfzo0Uqco4m8e0hTCSG0VaQCFnZn7oh8BR/
-	v1Wm5E4H2hwuNs400We1jZ0IJwsj4tymCVMY2qxWBwd9f4AYZUXqzzek/syvNj6Cl8V75jR9fgV
-	/9/aNYkTQCCNdY1C2pZNQTUtjLFrniZOfEHraDoZaqBln53xVKKzYKM7EFofB0baG2H5gumDX9S
-	fpA4DnOMbFJCPMzs0wkqgkoi6/KDS/b+WyMte17AlWfVCBBxkZhJc7L1N1MqCN3mXGO1Kj4+SWb
-	E8+FAe/pJ0qDEWS6RELoa/P6SCmER3A6oV72ArgIMA3dPyCeroFO54AWFMWU87422Ho3lpKqTz9
-	QA55j5onS9975lZOlrAswqzxoFssivleiuKMlliDR5QjL+tmnlldK/5gI3yzgow2QRUxTShzuz9
-	CR4xQ7UiVwxtPbteujesmniP5qR679qUY8NqwIzNQGPEjLboftdDDiMunf2uQJToUxqWvpCBbwV
-	0ZNoItkBM3pPqtVctlCS02PFOvb6Dg=
-X-Received: by 2002:a05:6102:6cf:b0:7d8:7198:9ff with SMTP id
- ada2fe7eead31-7db48ac8f3cmr61428137.5.1796754697899; Tue, 08 Dec 2026
- 10:31:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R42dh9qb
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796755306;
+	b=bvWbWUxVZSuaUcH69MaUfg8yxxy4pSQoDqKrLurRnUrwP4Fw+zHNFvhzG77UPYIytpAR
+	 b1naBSljImAWu+mnbE2kl0QURo3SYf5JV9KJUlCYltcK+pWAEXLmGoYPS6yvsvYCuHDEN
+	 ldJlDlBmyYTP+2r+4W6lrBpDUfD/9EKsW7/2GdiihQd7T+kx/sXn7FWshottqH/FUpeU/
+	 gtHRzI3Bn3nWUIJTF8HuFdx8K/CG4gynXr9UB4S0MxrnNnmM5oESB0sawrWy2UGBjCtgc
+	 X84OWcDWxhu7Pt7e94G0GyIpglnkoqc60sZ/64iKmyIWNQc8cdRDQ1u6V9VxVdmpjrA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796755306;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SVjp7Ow1iTUMGbCfngAXgwq8xrW8dIbo7TMObxCe1n8=;
+	b=hkMmYrcFWa/YSZ302Y8smZJZZp/UzFXcAUH3rmXh2qSN8Q/VxefNRMxIP0kNzjTvZ56Q
+	 FXPS7epjpUDEpIiUi8pWRlPJgVXSh0rFR5233eV+DBsIUZINTnhBLr6TuLAgWP5bBngu6
+	 UjHH2d2LL9KoD38gQ8ItwUnxVtXxPAIApnvofxX80oj6UJnlwzPB7a4BeAJ2Ixscac+F2
+	 A5QUInpix3dw3/S6zl2aib1FQK6+47PdEfDFG+jlFqAjTf/nyjbpkOmcHOJflJIvQPoRx
+	 vmgAzklKaZM0PPFvTd8jigqcFfEgaBFSiW46GkRKn7kaqrtrtFpQihBcQS1iG3rtTjQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id EBA6E1F00A04;
+	Tue,  8 Dec 2026 18:41:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796755306;
+	bh=SVjp7Ow1iTUMGbCfngAXgwq8xrW8dIbo7TMObxCe1n8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=R42dh9qbGdCZOD8WU5qUkA5WbVljCkYJYlQhIDy7VG5a2uRpdqg/+85mA0pQ1s3Rn
+	 O8Za/qpNC545kPETlfwcQ/OoDwE33KW5xzKF9YRfWr32ZG2N3D9HTTeOsObvldR4vx
+	 nBVN+yVHzy6SSMCqLomBj9UAQl7+r7UND0z35pR762Fm5IZZ3Mxo+eXja58aT81YDr
+	 ruHPrlZgIqu9EKdoJCRj2RGy0ZQPW/Qw31MllbfhDW32FnSll7cCxKtjyqog44mys9
+	 sjU1rqP0g5u97w7AVqHDxlsZxUu0gg1hpG21VD7c7dpoqMaZaKqkFmnr0lgOX2z295
+	 j7q1nQ+gyNqkw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 668AF51485;
+	Tue,  8 Dec 2026 18:41:45 +0000 (UTC)
+From: Zhongyuan Zhang via B4 Relay <devnull+zhongyuan026.gmail.com@kernel.org>
+Date: Tue, 08 Dec 2026 19:41:42 +0100
+Subject: [PATCH] Bluetooth: hci_sync: Reprogram the public address after
+ every setup
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -106,90 +83,118 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
- <2026120809-stubble-disloyal-f8c7@gregkh> <fa3f5de7-e13a-4b49-ad0f-c3fc0bdcd645@kernel.dk>
-In-Reply-To: <fa3f5de7-e13a-4b49-ad0f-c3fc0bdcd645@kernel.dk>
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 8 Dec 2026 11:31:26 -0700
-X-Gm-Features: Aa3M54pwP_ChFYes77yYFEyJHk8oNUU3pSOo_jtcQSuOnecEE-Cx7FAOnOjtRnQ
-Message-ID: <CADvTj4o=rWqqEg4Kn8muLfXRkX4ECsNqRgRczunuG0NvhAUF6g@mail.gmail.com>
-Subject: Re: [PATCH 0/6] tty: support IOCB_NOWAIT for reads and writes
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
-	Shuah Khan <shuah@kernel.org>, Daan De Meyer <daan@amutable.com>, 
-	Christian Brauner <brauner@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
-	Marcel Holtmann <marcel@holtmann.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	David Heidelberg <david@ixit.cz>, Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>, 
-	linux-bluetooth@vger.kernel.org, linux-input@vger.kernel.org, 
-	linux-ppp@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-serial@vger.kernel.org, oe-linux-nfc@lists.linux.dev, 
-	linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-upstream-bt-public-addr-v1-1-f52caa314682@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCMBBFf6XM2sE0lCD+irjIY2ojNoaZRAql/
+ 26iy3O55+wgxJEErsMOTJ8o8Z0ajKcB/GLTgzCGxqCVNqNWF6xZCpNd0RXM1b2iRxsCo5mCmye
+ vPBkFzc5Mc9x+5dv9z1Ldk3zpuf5wVggd2+SXPiXaynm1UojhOL6kSdV3mQAAAA==
+X-Change-ID: 20261208-upstream-bt-public-addr-64dbf4c0ce60
+To: Marcel Holtmann <marcel@holtmann.org>, 
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org, 
+ Zhongyuan Zhang <zhongyuan026@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796755304; l=4164;
+ i=zhongyuan026@gmail.com; s=20261204; h=from:subject:message-id;
+ bh=sKQJH6wGppX3ABK1BWnu8DXnqTCumInQgCpdPhWUd6o=;
+ b=Gt/PE04so6m2oLnDU7j32xEIHrJtqRUZgJsyLM4ALkHBMypXNLMWZLYYv4FZZrr82TT5GnXBh
+ +p0j3IfcBBaDBzjm8b5Ff+fX+yNY+0TK8ocgt825Iy3w8zVvjTBeOUP
+X-Developer-Key: i=zhongyuan026@gmail.com; a=ed25519;
+ pk=LXUzJruFhHk72kGUipnMzWjZmowP81WocjfgTfEt5CU=
+X-Endpoint-Received: by B4 Relay for zhongyuan026@gmail.com/20261204 with
+ auth_id=1741
+X-Original-From: Zhongyuan Zhang <zhongyuan026@gmail.com>
+Reply-To: zhongyuan026@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 8, 2026 at 6:29=E2=80=AFAM Jens Axboe <axboe@kernel.dk> wrote:
->
-> On 12/7/26 11:12 PM, Greg Kroah-Hartman wrote:
-> > On Mon, Dec 07, 2026 at 02:32:38PM -0700, Jens Axboe wrote:
-> >> Hi,
-> >>
-> >> ttys have no way of being told that a single read or write shouldn't
-> >> block. IOCB_NOWAIT is never looked at, and the files don't set
-> >> FMODE_NOWAIT, so RWF_NOWAIT fails and io_uring either punts tty IO to
-> >> io-wq or issues it inline once poll says the tty is ready, where it ca=
-n
-> >> then sleep in io_uring_enter().
-> >>
-> >> Patches 1-2 are prep. The line discipline read and write ops get the
-> >> kiocb rather than the file, and the read op becomes an iov_iter based
-> >> one, which gets rid of the 64 byte bounce loop and the cookie
-> >> continuation in tty_read(). Patch 3 makes the tty core, n_tty, n_hdlc
-> >> and serport treat IOCB_NOWAIT like O_NONBLOCK, and patch 4 sets
-> >> FMODE_NOWAIT on tty and ptmx files. Patch 5 stops n_tty_write() from
-> >> failing a nowait write with -EINTR because io_uring task work is
-> >> pending, and patch 6 adds a selftest for the io_uring case.
-> >>
-> >> One behavior change to note from patch 2: with VMIN above 64, a
-> >> non-canonical read no longer returns after the first 64 bytes.
-> >
-> > So the goal here is to use io_uring for tty connections?  While that is
-> > cool, who actually needs this?  Are people doing lots of tty connection=
-s
-> > that they care about the overhead of a normal read/write?
-> >
-> > Ok, as I write this, I guess cell modems would care as that's how cpus
-> > are tied to them for network data, but even then, the overall speeds
-> > seem quite low to require io_uring.
->
-> The goal is not specifically to use io_uring for tty connections, it's
-> to ensure that the kernel drivers are sane and predictable and allow the
-> use of proper nonblocking IO for any device type, really. We have a long
-> history of shitty and unreliable nonblock semantics, and let's not get
-> into the historical mistake that is O_NONBLOCK!
->
-> And while tty and model speeds are obviously low, there's no need to
-> equate io_uring usage with only being for the fastest and lowest of
-> lateancies. While it does do that, it's also just a generic async
-> interface that you should be able to use across any file type,
-> predictably.
+From: Zhongyuan Zhang <zhongyuan026@gmail.com>
 
-One rather common issue I've run into is that uart TX doesn't have
-a good way to provide frame separation, we can kind of hack around
-this issue in userspace but it's not ideal so I had prototyped using
-io_uring to allow submission of multiple opaque frames:
-https://lore.kernel.org/all/20261208-submit-serial-framed-tx-v1-v1-0-07c775=
-4dbdee@gmail.com/T/
+A public address set through mgmt (MGMT_OP_SET_PUBLIC_ADDRESS) is
+programmed into the controller by hci_dev_setup_sync() only when the
+transport driver marked the controller's own address as invalid
+(HCI_QUIRK_INVALID_BDADDR or HCI_QUIRK_USE_BDADDR_PROPERTY).
 
->
-> I sent out 11 short series for this, with the hopes of closing all of
-> these gaps once and for all.
->
-> > Anyway, sashiko turned up a few issues, if you want to address them?
->
-> For sure, I'll take a look at them.
->
-> --
-> Jens Axboe
->
+Controllers with HCI_QUIRK_NON_PERSISTENT_SETUP run their setup again at
+every power on, and the QCA WCN chips reload their firmware there. When
+the firmware's default address is not one that the driver flags as
+invalid, every later power cycle (rfkill, a desktop toggling Bluetooth,
+suspend) silently brings back the default address, while hdev->public_addr
+still holds the configured one. Bonded LE devices then reconnect to an
+address that bluetoothd does not listen on: the ATT channel is never
+picked up, and the link is dropped as idle every two seconds.
+
+Also program hdev->public_addr after every setup of a controller with
+non-persistent setup, so the configured address survives power cycles.
+
+Tested on the Xiaomi 13 Ultra (SM8550, WCN7850 over UART; v7.4-rc5 with
+out-of-tree board support, hci_dev_setup_sync() is unchanged in
+linux-next), with the address set from userspace through mgmt: without
+this change the controller is back on its firmware default address
+00:00:00:00:5A:AD after a Bluetooth off/on; with it the configured
+address is kept across Bluetooth off/on and suspend.
+
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Zhongyuan Zhang <zhongyuan026@gmail.com>
+---
+Note for reviewers: on this board the WCN7850 firmware's default address
+(00:00:00:00:5A:AD) is not the NVM's, so qca_check_bdaddr() does not set
+HCI_QUIRK_USE_BDADDR_PROPERTY and the controller comes up configured with
+the default address. Userspace then sets the board's address through mgmt
+(btmgmt public-addr). That works until the next power cycle; this patch
+makes the core reapply it after each non-persistent setup instead of
+relying on a driver quirk. Happy to look at a driver-side fix instead if
+that is preferred.
+
+Test on the phone, same kernel with and without this patch, address set
+at boot with "btmgmt public-addr", then read back with "btmgmt info"
+after each step, btmon recording:
+
+                           without      with
+  after boot               configured   configured
+  btmgmt power off/on      5A:AD        configured
+  rfkill block/unblock     5A:AD        configured
+  15 s s2idle suspend      5A:AD        configured
+
+btmon shows the firmware reloaded (HCI Reset) at each power on in both
+cases; with the patch each reload is followed by the QCA write address
+vendor command (0xfc14), without it there is none.
+
+I looked at covering this in mgmt-tester: hci_vhci has
+HCI_QUIRK_NON_PERSISTENT_SETUP but no set_bdaddr callback, so Set Public
+Address is not supported there and the path cannot be reached without
+adding address programming to vhci and the emulator first. I can do that
+as a follow-up if you want a test for it.
+---
+ net/bluetooth/hci_sync.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index c76ae0c5a2c1..26af979be4e0 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -5978,7 +5978,14 @@ static int hci_dev_setup_sync(struct hci_dev *hdev)
+ 		    !bacmp(&hdev->public_addr, BDADDR_ANY))
+ 			hci_dev_get_bd_addr_from_property(hdev);
+ 
+-		if (invalid_bdaddr && bacmp(&hdev->public_addr, BDADDR_ANY) &&
++		/* A controller with non-persistent setup (e.g. QCA WCN
++		 * chips, which reload their firmware at every power on)
++		 * forgets a public address configured through mgmt: program
++		 * it again after every setup, not only after the first one.
++		 */
++		if ((invalid_bdaddr ||
++		     hci_test_quirk(hdev, HCI_QUIRK_NON_PERSISTENT_SETUP)) &&
++		    bacmp(&hdev->public_addr, BDADDR_ANY) &&
+ 		    hdev->set_bdaddr) {
+ 			ret = hdev->set_bdaddr(hdev, &hdev->public_addr);
+ 			if (!ret)
+
+---
+base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
+change-id: 20261208-upstream-bt-public-addr-64dbf4c0ce60
+
+Best regards,
+--  
+Zhongyuan Zhang <zhongyuan026@gmail.com>
+
+
