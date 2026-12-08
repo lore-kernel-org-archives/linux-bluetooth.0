@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796737292;
-	b=HQm1IPXwUcGou/GctLBY7FNjGg4msigfxd6D+/kyo2Po4fN+sBPDEE8deQlfkONsdnFs
-	 +5qxXwib3Q31Glkb8l7lz1TQi//FmXvvcH14MeXuDfHLWaZB/QkhJg+E0N7AupnDts4pR
-	 5E0fTHckJLUB/57oQbHFtIaHnltcxpO9korComstsudg9/wLEqW3883HQRIqL7vLvMLPi
-	 ++bWfV166z2u8uckcMMm8Vg/fJAfusIkwlfp0FU+07iNrXzFdD9Y9nuPdZs9TfkCWsa4F
-	 mJ88imDvDw5Lbx1K/qjlgmvQ+a6/5GMvBAlZlwOX8qKh+MCzgLciY1qpj7Nq2eL8gGQ==
+	t=1796737293;
+	b=fpUvDt8cOrsANlb4syvyCPWIdHxDszTWewRvq3kSgHSlkrDmObK+KMIV0Z0k1wHi1VK4
+	 0pp/3m8E0zqYtnfJoHsyPBWCer8SQcaOfIQ+VH6ERpY+R46fNsxvjExav0BJh9ATO4J7p
+	 LeGXpGEbtps8fSeTuLhuK0Ykf8sRe8c/RQqnDP/MFz+rS71jusjNDMuE1Rmqw+Gdv0WcP
+	 LdWbRXmmZYoyPAV9/htkVBIW29JznY7maixMm7H7hXS+H2+czF1tA6Apf3qZSOA85sL3Z
+	 84WZiN0m+TyZDkIQUGsOSYKExMrJ3dPPm108uxc6A4pDGndepNfsKSx30mQSe8WAt9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796737292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796737293;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=i4SpsmSRM8dBfIAtESk/tn9LAqdgx+m0X4LFvt9iC6M=;
-	b=eQGH44HWxrmHq0jSY3Dguezdy5NbY3V+5wFmXwIvHSTLKI68+Xn9BHEFnz5yuXBACKxm
-	 VG7mByRvYjUeVgqMmjw2KCgFlLTODbhFcE/fiMSxsHszkKFAPbIHM8jTu8mk627XYxc2l
-	 JeSK2A6HbF/yDunocc012XNGkDHhrQG/tPGK4kPX4RPcweaR6kuNTfN9yqmSXK03oK0iT
-	 pPiu7MiDFkEorWPrYkLVd3CVx3o7pZZegxMRKSekbGYzhkzXw3Tpd81Zl/ulAw5ob4YIS
-	 mfZOhsVFTmHaIPmRSvbgdAu546NHicCW951vxtfbTJZyhjyifmCHG5iwUm/QEWxgQ9A==
+	bh=9txECwrfPIlu+KXdc2K3q/9Bclm9Kmi3D6qeNG7QacE=;
+	b=B2T40AMssL/M2csg2ti04LlGL9taingi7IHgOEZ/XlD61XxPwuF9ek2MVbWMVfInEUFd
+	 YF7jWBfhnQyCTo/dgAGPFF37vjYc+M5dyvZX8LnlgNn00xkOuIGOrlFNOZhFOe2olgH7n
+	 De8fu9/HKLoKnxpy76/2FzrSvlct9Ap/itkftrhVs1NBfoye6E2BV7VqtfvNt1Ut2t7Ii
+	 jFdW7umZ/mfU5t7F86SbUS6dNAFo7qQIoI/IWU3YgqqMj9Nr343v1v+v5CgI/eGQeHEu1
+	 k+dzOkNFS9E4AGDwvX6eQq7daFjbOJwzTH6tkWJ0XfVAKMxmBp4SZG1hZLi9aRMddFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=streamunlimited.com;
 	spf=pass smtp.mailfrom=streamunlimited.com;
-	dkim=pass header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=ghKkHpGB;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=vyj040qT;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B1A3606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23DFF606A339
 	for <linux-bluetooth@vger.kernel.org>; Tue,  8 Dec 2026 13:41:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B1A3606A32F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23DFF606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=streamunlimited.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=streamunlimited.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=ghKkHpGB
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc0b273d2dso3409715e9.3
+	dkim=pass (1024-bit key) header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=vyj040qT
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso4632685f8f.0
         for <linux-bluetooth@vger.kernel.org>; Tue, 08 Dec 2026 05:41:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=streamunlimited.com; s=google; t=1796737291; x=1797342091; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=i4SpsmSRM8dBfIAtESk/tn9LAqdgx+m0X4LFvt9iC6M=;
-        b=ghKkHpGBiXUiqD1vuW6HUD0kwd78A2flFnzDaqKrfAw+s9yPxD0ESAAjyu8El3zQjm
-         yfepCL3bI8u7Ak79iiF2BmxPP7/VQBtO3LLZVjNgoGarRiWMs20UKJNweZlj3yeYdkw2
-         6qnBR0oi9pq4vBum3iUCtQkCcgYXO8DdSNa2c=
+        bh=9txECwrfPIlu+KXdc2K3q/9Bclm9Kmi3D6qeNG7QacE=;
+        b=vyj040qTHUvGuJO1JNr4AD/5ZlkJRJQps8JbjYtalFysxkfgpD/0fWmlzQTJqUfZbh
+         Xd+VCnpStQXFKP7mjK5ANs442t4MAvG4LQMmkE7Ohkt38q7OmWhHW8aeNuwGh7OC/9i1
+         8zUzThya2PWFfn+f7o8pjU6nugkaLpCMVtiQo=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796737291; x=1797342091;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=i4SpsmSRM8dBfIAtESk/tn9LAqdgx+m0X4LFvt9iC6M=;
-        b=nWuhaxbcDXoru2Nx5YWpm9DQdRx99eWoxq8TqVtH72kuAKP1aa5PvfuQpEw9qh4f0h
-         h0WlNIqBLihrUk9Blay61tlen7Pbl/wH7JIqB7jM9JyyDKJekQ36BaPYtKU6KeWY0Lp/
-         aRH2nRPAZBMyTjit8xBx2yhopAMZEPkzKoihMmagZeQ/UcTNKwgh8XoclbCNGDecxfmJ
-         TY2T355i4FqfsQtgaZpbjEMgH4FCQSoh9eeeJzu2vVZJyU+L8Jl3/YWX/ShVEWCZTobU
-         T1XKgjzF6H8NMMfuYjnWrTjQ0/NP1ogpf9ohk2e+n8yw6ZroNOMHF+T67QmmaTzeQ2+1
-         gxsA==
-X-Gm-Message-State: APuU4Z/3atQCGow2Y6DaF9xis8TGxbC7CC0D5bgRjVR/fHUEPwMpZ/eh
-	DeCJQTM+OAJC1bYqcY0bR/+Tw0EAL2KCiQkbRjyQft6fjw54RScFhGrBl68OQPE5FqtdUOUWUgL
-	++3FRji0=
-X-Gm-Gg: AZFdTZemoPcp1zGeW4CRdAsqwKGmve0sfTiRRnvMdrQ7NQhRVWspDdVX3OF5Ow7aQUg
-	UqAA92Esp/uNrBykXdEY5M6Wn6WyZG5KdNmlldeA/iy59cmtc+y1+Pki8HRtBQl8psmLbqqB0kW
-	wEY4DDPOUkgWawqxXcUTPwZxZBQSE/4oJiKX8eMD8XKjhcCAGxgKvV6k/cpACrdNHGXl8yvOpeF
-	lqAv62ZE8+zbHYMI6Li4A0DIUA/55u3ebPLQz+/GnRi1liEqwME3FEhrlEFMZ1H4/MuCA7gpIEY
-	UrYyxrznoyAB5r6aAwuIXtvhN0J9fmIiUDRXBZyHfcko16Z+roSFmlTvWs0HAmttYwsJhBjXHgk
-	ukTyUpy5GCPCJp2XYZOBuDESyAdEwzOWLBnAdKtYKaV6GsrJAsniYH93oVqkOmpgMpmAXbvdNvP
-	+cVqErgtiFDaNNYqQ+wNnRPbrsL25/j7Qfse5P2bdplG6TijbpjvHl/JrEWdPcqQMxXh47JUJur
-	sxqrNbiY4f480XsiAo51BSbnnHNQMxZoA4eQIvexptzAFGTw7DZsx+Kf1MEg70H2LPES5MODm3x
-	1tzCbStAhzlMG+u5d+P689mWpsoKe4tCTYT53LhSGMOSoN0jF/H4LEts6ecl8D9iZg==
-X-Received: by 2002:a05:600c:1f8d:b0:4bb:f0eb:cfe with SMTP id 5b1f17b1804b1-4bbf0eb0d1cmr244608135e9.29.1796737290889;
-        Tue, 08 Dec 2026 05:41:30 -0800 (PST)
+        bh=9txECwrfPIlu+KXdc2K3q/9Bclm9Kmi3D6qeNG7QacE=;
+        b=e1YrRa/VetvE8zMykbQ9qQnJsneb8r9OOndN6udLgvXTpL5DZJrUz9t4QNskEM6gMn
+         O1asodcglXsZOcUfmiKoTjoMbjlo0+wCHnUBZBjEpvLpVELhPFHdYjpZR6d+caqYWWAy
+         8J7IIQSSUdJSUzEYHEfwz9uNx9SKXLS8w+yzOHMUquBrB4bur5AYzwgnEeLHrWaAZyRq
+         Eylas+zTuZv5SarnoAZ541tQ37E16J2auME4VDn+kNDdVu4ayAUCR/MIPnxyKgqxjf4D
+         Cl8xRsqtDGotfrotIPW05TfhNIcY7fK1Z3tURD6MiA23MYF4/ugg4Q42VCJiolyyLHdE
+         jB4A==
+X-Gm-Message-State: AB4q+uGwxLtiseNvUmK+WebRtA4aTJIAl8hpiss7xeBpd/oanASa/mNv
+	PeHdkxCjBcfM8zmwT/cPL89k10zjj50DuwO83hTZh+TaPPSdIiy6nmS3cUyuJDKg/vpoEBYSn9h
+	i9MqWjcE=
+X-Gm-Gg: AZFdTZfqAq6mAOGUHIiPfv/Lqy6q9zyNpPK9NwCRQ38q7Qu6pyXoFGq5BNSxlQ8JLgi
+	b5ElMdrH6ezEyJO5BiBKqohuAk4n6hiJwkBW8CintF3zxyO3zmXpF7wmGJzzcThUY6vUDgauJbZ
+	ijYanf6+YtkKgHZm62Ck3GXJRRpwEzG4HJzyUNx2YGySmi9bFMgfI+susFuEZP/mwKHHi+yfIDC
+	wiM1sj5s+0tzji08aAUO63ei5KRRe9zE2HUEk5/QAWPbEvPZe1STl1PHG3Sfe08VMELnKiWlFD8
+	owCzb2SlMxhuAc9r+koT5K8z2uBK5X2KE4hs1hbZb7nT2K6DikA2acMp/Wl09ThjZEz9JJlM0T2
+	n85dQPAx02FayUjowF80EZA+/EFISO9G0r60quqeZNVh8mqRUKv6JbGTsUbMz7cZ70dlziUYE6c
+	sbTSA4zBG9On3TYmOcekE4jtdMv4U09oLigIXkZf9cxXoJiSmvuM5uhGy73CtTUVTfdfCURG3k8
+	DvEUn/A7TKr7wYN0nUoe+UfPWv+clnIqTxcqqvWBz2PI861IVRkIe1wdbzz+CJdZf8buqojWs3y
+	mhd4ZQT+nb0rn5FIyf4KednnFIYR1D9TkSG/N7c5LUOQvMu3Nyyecr8G4Y09tH+2kA==
+X-Received: by 2002:a5d:5f49:0:b0:4dd:46df:f17d with SMTP id ffacd0b85a97d-4dd46dff18emr6680976f8f.40.1796737291549;
+        Tue, 08 Dec 2026 05:41:31 -0800 (PST)
 Received: from SMI-ubuntu.tail1789c7.ts.net ([2a01:390:0:101:c938:714f:97dd:e93e])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174452809sm32813753f8f.53.2026.12.08.05.41.30
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174452809sm32813753f8f.53.2026.12.08.05.41.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 05:41:30 -0800 (PST)
+        Tue, 08 Dec 2026 05:41:31 -0800 (PST)
 From: Simon Mikuda <simon.mikuda@streamunlimited.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: Simon Mikuda <simon.mikuda@streamunlimited.com>
-Subject: [PATCH BlueZ v3 1/4] l2test: Authorize deferred connections on the accepted socket
-Date: Tue,  8 Dec 2026 14:41:21 +0100
-Message-ID: <20261208134124.2073685-2-simon.mikuda@streamunlimited.com>
+Subject: [PATCH BlueZ v3 2/4] l2test: Size frames to the channel's current MTU
+Date: Tue,  8 Dec 2026 14:41:22 +0100
+Message-ID: <20261208134124.2073685-3-simon.mikuda@streamunlimited.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261208134124.2073685-1-simon.mikuda@streamunlimited.com>
 References: <20261208134124.2073685-1-simon.mikuda@streamunlimited.com>
@@ -95,35 +95,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With -W, the read that authorizes a deferred connection is made on the
-listening socket since authorization moved into do_listen(). It waits
-there and the connection is never accepted, so the peer's connect times
-out:
+Without -b, a frame was as large as the output MTU at connection time.
+An enhanced credit based channel can be reconfigured to a larger MTU
+later, so each frame is now as large as BT_SNDMTU says when it is sent.
 
-    l2test -r -W 2 -P 0x1011
-    l2test -n -P 0x1011 <bdaddr>
-
-Read on the accepted socket instead.
-
-Fixes: bf52d63014fb ("l2test: small improvements for deferred setup")
 Assisted-by: Claude:claude-opus-5-5
 ---
- tools/l2test.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/l2test.c | 33 ++++++++++++++++++++++++++++++++-
+ 1 file changed, 32 insertions(+), 1 deletion(-)
 
 diff --git a/tools/l2test.c b/tools/l2test.c
-index d7a52fe0d..906d70dc1 100644
+index 906d70dc1..0a885a271 100644
 --- a/tools/l2test.c
 +++ b/tools/l2test.c
-@@ -885,7 +885,7 @@ static void do_listen(void (*handler)(int sk))
- 				goto error;
- 			}
+@@ -1059,8 +1059,36 @@ static void recv_mode(int sk)
+ 	}
+ }
  
--			len = read(sk, buf, buffer_size);
-+			len = read(nsk, buf, buffer_size);
- 			if (len < 0)
- 				syslog(LOG_ERR, "Initial read error: %s (%d)",
- 							strerror(errno), errno);
++/* The channel's MTU now: the peer may have reconfigured it since connection
++ * (enhanced credit based mode). The buffer grows with it, filled like the
++ * rest of a frame.
++ */
++static int current_omtu(int sk)
++{
++	uint16_t mtu;
++	socklen_t len = sizeof(mtu);
++	unsigned char *b;
++
++	if (getsockopt(sk, SOL_BLUETOOTH, BT_SNDMTU, &mtu, &len) < 0 || !mtu)
++		return omtu;
++
++	if (mtu > buffer_size) {
++		b = realloc(buf, mtu);
++		if (!b)
++			return buffer_size;
++
++		memset(b + buffer_size, 0x7f, mtu - buffer_size);
++		buf = b;
++		buffer_size = mtu;
++	}
++
++	return mtu;
++}
++
+ static void do_send(int sk)
+ {
++	/* Without -b each frame is as large as the channel's MTU */
++	bool follow_mtu = data_size < 0;
+ 	uint32_t seq;
+ 	int i, fd, len, buflen, size, sent;
+ 
+@@ -1096,7 +1124,7 @@ static void do_send(int sk)
+ 		close(fd);
+ 		return;
+ 	} else {
+-		for (i = 6; i < data_size; i++)
++		for (i = 6; i < buffer_size; i++)
+ 			buf[i] = 0x7f;
+ 	}
+ 
+@@ -1105,6 +1133,9 @@ static void do_send(int sk)
+ 
+ 	seq = seq_start;
+ 	while ((num_frames == -1) || (num_frames-- > 0)) {
++		if (follow_mtu)
++			data_size = omtu = current_omtu(sk);
++
+ 		put_le32(seq, buf);
+ 		put_le16(data_size, buf + 4);
+ 
 -- 
 2.43.0
 
