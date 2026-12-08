@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731021;
-	b=FkE5tauDO6np8ijgPotD81HFk4Sneqb0ZBTf1TpK378NZCDeNxXh89+E/HP1bZUhyM0B
-	 EKEcWMfPZAbwG6qFu33IAC/g+u32pfYzux/rPZCkYz/+FFLvmPCeqddJmVDOWkQ98RmtZ
-	 Z6w39XHJMy/hy2cpE4Lp6MacVRHL1gU9U+JzxWBhnO9Wtod528mSpAI/WHvDGLX815uh+
-	 idhkjfCI61+N7bTq4XfyHBrxfdPLeND1+ak9OFpzgj5Dq5XIZQmKNbdELUb5PBdhrX7ZO
-	 VQaj0RnsDIs7RlJedZX/zP6g8SLvBsJNFngW0N43yxNLgy9pYCUJjJB9EKfBqkxdJwQ==
+	t=1796731027;
+	b=ZDsc6niAtYpJHciEiw3ppsLbQMVsIXbeOQAex+tJJZUr+pnM2cltDOxa5ikEb3unO+G1
+	 8Dgs1P5kxX6G3cvQCwd6QyAbFO0sBQ8AVHwD65nxPsfT5/SNWp891digFmoRjUrxgeAPH
+	 lLt7Vq0Ej7njpuAc8ZjWB0kiaC0qjy9jNAtL9At24cFoDQcPSIYwuMT+TVoji4EhhHxdh
+	 CanbNNhAguYRok2d1GfhrWTqaSHvaQAeEC0mD6gAF70FhGgDRwGaEOGQunSAXTvGWaZry
+	 4rpR58UjSEJYGmdl+yvNOzTPBDvMZ6tSpl4Luq7mppEYg2ZL7KCKC2oXITCgxNmY7Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731021;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731027;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=VAvZTcfY8No2xZz/VjzC7rsIaUsBKSqwbakTEZld4kw=;
-	b=T+iIBw+nuz2fCm6RYTEU2TkXgUNFeeKttMJ1euNJm00NaZ3HKnRMZfS7dmajzFtJY6Sx
-	 2WKX82fbzPC+LM40eNiqeRPto6i6M2+Kv/FLX2MwVP9dWkct5GykGjvv6GjcJDmV8o0w8
-	 v2yLjEh9hfgmYRuPyU13t+HFk/8PTY6FfOjCf9HMVVyn88WL+R08tKRzgPODPGhdQDYJZ
-	 BraWm4W/KP82Ep62MM5do/QsJKGLLc9rAAMdo/4UK793D0rDAS+bp8V5I8AUoxBJ5NQb7
-	 JbGOOHppoAQU7z1O2DxUGQ2nCUatNBWq95oPhvDpqaEV7svjisDg28dIbeHwJP+gf5A==
+	bh=L9G3Tdhen9vpcufoYW31sYTCyOCQaPp+im+gQJqiEsU=;
+	b=BOQXm01uytn16Mr4Q6y91taIf/5n5RHcRtJDzFzHKEon/Sc7XipJ3UMTXUZLEGr+W8Yw
+	 caNTLlGD+WDqEarETq+D28iYF/xBwER09H7JwW5XJKSqPv48RP6eR2qjedy8P4Dxyws94
+	 oqXFBIu+Xvt/kGLL7l8HT+j2kSLfd5nnc/xuKbC3YRqRM2r3+WvRLMmjfFzB9iEIUaOC8
+	 TbRKYZtG+Ba8Rf6udgR7KyjWxq373rN5vnL/48+Jg9Yq+DFXHK5t+XrsRjg4kH71cCQrM
+	 56/j+p7+oGUVOEuwrqNMHyJJg323p1yFPJkjjgj3z4ZQ1bw5SGmnzwZJY7OrtAKOTbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwUEQqoO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dJK+ZHJZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 117A4606A32F;
-	Tue,  8 Dec 2026 11:57:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67685606A33B;
+	Tue,  8 Dec 2026 11:57:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwUEQqoO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A9C41F00A04;
-	Tue,  8 Dec 2026 11:56:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dJK+ZHJZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF4191F00A06;
+	Tue,  8 Dec 2026 11:57:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796731020;
-	bh=VAvZTcfY8No2xZz/VjzC7rsIaUsBKSqwbakTEZld4kw=;
+	s=k20260515; t=1796731027;
+	bh=L9G3Tdhen9vpcufoYW31sYTCyOCQaPp+im+gQJqiEsU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fwUEQqoOn1kfWcnTCkV8f6WR2TGZAnWAefzSjN7B5zo4LuZ/hJECZczLcfyEaZCbX
-	 tjFckt7oQ5WmuJzKjK+JHugA0bIl155wR12O2OEpdxdnNWy2LYTc6KFNWHS3YHI5YJ
-	 IbO4zKxvzCHlsPZZjAoi09+Dzfm1P5V7Oa8lXwIW3uTfRX3uLHqnSTo4mo7bg9G1bK
-	 fx9qXLap/Z1OKi9SZaS2rZ9q+Kb4riWzHEIgLrTEM0wUQ6zHeUXp8R4FqWhyr9AnLn
-	 unQQtkEXBNtn5CbkYpnW21W0J2c71HFPIoxLvibPdkQrXWMxM1JD8J1J7F7CHjgUK7
-	 bM1JXHI0yUxhw==
+	b=dJK+ZHJZ16bXFfI/NHtOJMV3gZJSkljzd1+pvYhF7+4E2oKFjG8led9hxlPBwX2V8
+	 R1P38UbDfGLdSr1u8AqLTBUWhoMb59B0v9jposAla7+DDW+olhDEMUw4DZmDIWJK+8
+	 FZdrJqbT69Q9wMXXpoDVOncLpbAr9qryU9gtXPaehue3MPcEBcjzxx/+JDODhcDxtQ
+	 h3Tv7X8rcaCGGk1hijMwskWMAXK1WAUg0Gd7BjvZ+eNMvcDUDHNClaPwZco/SEPA45
+	 ptqhidjv007wTtezR9eLd8PlyS2YH737ZQhWXuW4kcCwhWy9ISs3W38Cl+lv28Adpb
+	 zB385D1/JdM0A==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Marcel Holtmann <marcel@holtmann.org>,
 	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
 	Jukka Rissanen <jukka.rissanen@linux.intel.com>,
-	Glenn Ruben Bakke <glennrubenbakke@nordicsemi.no>,
 	linux-bluetooth@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 2/8] Bluetooth: 6lowpan: Validate IPv6 header length in setup_header()
-Date: Tue,  8 Dec 2026 11:55:53 +0000
-Message-ID: <20261208115641.3436920-3-lee@kernel.org>
+Subject: [PATCH v2 3/8] Bluetooth: 6lowpan: Unlink devices without allocation in disconnect_devices()
+Date: Tue,  8 Dec 2026 11:55:54 +0000
+Message-ID: <20261208115641.3436920-4-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261208115641.3436920-1-lee@kernel.org>
 References: <20261208115641.3436920-1-lee@kernel.org>
@@ -65,41 +64,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-setup_header() calls ipv6_hdr(skb) and copies hdr->daddr without
-verifying that the network header offset is valid or that a full IPv6
-header is present in linear skb data.  Short or non-linear packets from
-packet sockets can therefore trigger an out-of-bounds read.
+disconnect_devices() builds a temporary snapshot of bt_6lowpan_devices
+using GFP_ATOMIC allocations under rcu_read_lock(), then unregisters
+each copied netdev without removing it from bt_6lowpan_devices first.
+Under memory pressure devices are skipped and left registered past
+module exit, and any device concurrently freed after rcu_read_unlock()
+causes a use-after-free.
 
-Validate skb_network_offset(skb) and ensure the IPv6 header is linear
-with pskb_may_pull() before reading ipv6_hdr(skb).
+Pop entries directly from bt_6lowpan_devices under devices_lock while
+marking them closing, wait for an RCU grace period, cancel any pending
+notify_peers work, and unregister each device without allocating memory.
 
-Fixes: 55441070ca1c ("Bluetooth: 6lowpan: Fix memory corruption of ipv6 destination address")
-Closes: https://sashiko.dev/#/bug/linux-990f9bef-2c9b-4d8a-b434-06f1e07a5b6c
+Fixes: 7f118253820f ("Bluetooth: 6LoWPAN: Remove network devices when unloading")
+Closes: https://sashiko.dev/#/bug/linux-61d42943-839c-4826-8d50-2b5a7de79967
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v1 => v2:
- - Rebase onto next-20261207 (no functional change)
+ - Rebase onto next-20261207 on top of commit b8897792d795
+ - Set entry->closing = true under devices_lock and call cancel_delayed_work_sync(&entry->notify_peers) after synchronize_rcu()
 
- net/bluetooth/6lowpan.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ net/bluetooth/6lowpan.c | 41 +++++++++++++++--------------------------
+ 1 file changed, 15 insertions(+), 26 deletions(-)
 
 diff --git a/net/bluetooth/6lowpan.c b/net/bluetooth/6lowpan.c
-index 862c0f7f3105..dce0ce724306 100644
+index dce0ce724306..ed6dd85e1b4a 100644
 --- a/net/bluetooth/6lowpan.c
 +++ b/net/bluetooth/6lowpan.c
-@@ -405,6 +405,10 @@ static int setup_header(struct sk_buff *skb, struct net_device *netdev,
- 	u8 *daddr;
- 	int err, status = 0;
+@@ -1285,38 +1285,27 @@ static const struct file_operations lowpan_control_fops = {
  
-+	if (skb_network_offset(skb) < 0 ||
-+	    !pskb_may_pull(skb, skb_network_offset(skb) + sizeof(*hdr)))
-+		return -EINVAL;
+ static void disconnect_devices(void)
+ {
+-	struct lowpan_btle_dev *entry, *tmp, *new_dev;
+-	struct list_head devices;
+-
+-	INIT_LIST_HEAD(&devices);
+-
+-	/* We make a separate list of devices because the unregister_netdev()
+-	 * will call device_event() which will also want to modify the same
+-	 * devices list.
+-	 */
+-
+-	rcu_read_lock();
+-
+-	list_for_each_entry_rcu(entry, &bt_6lowpan_devices, list) {
+-		new_dev = kmalloc_obj(*new_dev, GFP_ATOMIC);
+-		if (!new_dev)
++	struct lowpan_btle_dev *entry;
 +
- 	hdr = ipv6_hdr(skb);
++	for (;;) {
++		spin_lock(&devices_lock);
++		entry = list_first_entry_or_null(&bt_6lowpan_devices,
++						 struct lowpan_btle_dev, list);
++		if (entry) {
++			entry->closing = true;
++			list_del_rcu(&entry->list);
++		}
++		spin_unlock(&devices_lock);
++
++		if (!entry)
+ 			break;
  
- 	dev = lowpan_btle_dev(netdev);
+-		new_dev->netdev = entry->netdev;
+-		new_dev->hdev = entry->hdev;
+-		INIT_LIST_HEAD(&new_dev->list);
+-
+-		list_add_rcu(&new_dev->list, &devices);
+-	}
+-
+-	rcu_read_unlock();
+-
+-	list_for_each_entry_safe(entry, tmp, &devices, list) {
++		synchronize_rcu();
++		cancel_delayed_work_sync(&entry->notify_peers);
+ 		ifdown(entry->netdev);
+ 		BT_DBG("Unregistering netdev %s %p",
+ 		       entry->netdev->name, entry->netdev);
+ 		unregister_dev(entry);
+-		kfree(entry);
+ 	}
+ }
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
