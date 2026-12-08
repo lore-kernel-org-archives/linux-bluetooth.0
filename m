@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.248.207
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796730345;
-	b=rwHMOH+Jo/Nvua+qVD68j7NoirIDzboViNn2J2rr1z4tJymCX3JzywXoz0wKDBDS1rXF
-	 zgH2LphzDFYDEG8/D0QwcGC+NAmkx6dgmQZz4mSTzWtFpccjRw9ylAEuRIhtfxedo3gaR
-	 y8GeEErMGrp5XohhWBwKayrGHcNfJCuk3Usz4qhrBcPUON1Qjd2bEB6tntBIu354QOfHG
-	 b4TUqv+SXsynJhDqoUOzK9YqzhPycsvIwRa6Ht9mTbw69qhqSqbgcI1jaMgqJIoPkb7XC
-	 jJH7AVPre4Bd7WhTv0Cj1cTN+6EFswlPNYvKl3u6iPzoAExg4nKCUP9fvi0LrEat+VQ==
+	t=1796730347;
+	b=IXxNSwzsLTqIh6k3xe/FDwRT2eBwWvoXQ0rHLTSfgCot9UAmeNh0vImLK9ax1FBhhORt
+	 /T0bJPgS1LSdNMur+G69vT6uY45vT1DoUisc2m3ZZ7zEhOshuIUIB6XggY8u/eDofcvi2
+	 Lo/jL5Xr7Y5AChiULDc0MVrTrKOmk62AfjDER1ajm7+FV74rSrPxDMKVg3qhkHZOElGdv
+	 qAXERYUnK7kqsVPvnulDECwPnpK8Amkep9ptmUshkvnyaGz8yduSVFTPvtbMFJOKfmzga
+	 RkKZIQKbn8Gte4H1S2O6/2R/YOEWHdwHKuBU1REo4NzhTnCKuuvHMlX9My6UhGydefQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796730345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796730347;
 	h=DMARC-Filter:From:X-Lima-ML-UUID:DKIM-Signature:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/uDoh/BwhgTkhWr8z2eiDfs+ir3HWeiw7hMRvPI/yNs=;
-	b=Jp08JGoKK4VYYP6LSzMF+bf06nLdMmsIqnJovi8voPmC2Evwhw8VoKkCs3ozMrH7ZWCB
-	 Iyp5dJVo5D67U8pWq949yPAv4gypXZImJaybEoQlJbyyyn3v9DLRK3+4lP7sznl34vIJc
-	 Ols8VjnexvRLELvPwVfRo1pk9MqVztvrFQgdLwKhfADCMNZmITKiDJF5hR2l8l/x37UEd
-	 nuv3C+4Sx2rmBhr+zRoDRrMy0ZCOioPxZouMJzJC9NfQ2AHjFoJp0mhNdLlOGc/S3oh3+
-	 ueg29E+f0LBfB8LH0O1hlVE2Yy4RDQR4atU4zj8zb7dcfMHZ+BeUO+iTXVrkEJn839A==
+	bh=PkZ3IPyRnvOeikhVnNxHsXn/CiGHa5qR9j67JMScJ0o=;
+	b=Ium/XyZxFQAz7JmUhcK/DV3MJu30XbQGdQ8RsztOH6n+Kx5hRCkVF5e5tPFEKev3Xvy1
+	 lnZXkg8kIFGQajyobyNfCsJkWZaMYid+OhgkdjlhXj0w1YAs7klAFyZnjzE7TlvcZdxZd
+	 2Q+8GM1qHWB6y0ZROvCLY2lMzFDKSLQdYZ08yJ2s0i/NhNYj4FhS+qL8a4ihWnEmYn3KO
+	 vlxKI75fD+YDeWv7KKgqS2fQo4nJhdoOdYQPq3Bc106pVWsFt/4Sa6f0uUGPAMNrtVbDr
+	 rfBfcKonNWVdPJxSdzLF1el6g2U/cdCukf5+EYY51fy9PzPUrFNdNyS/vvH8yOk0m2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=deq.rocks;
 	spf=none smtp.mailfrom=deq.rocks;
-	dkim=pass header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=txq44ydP;
+	dkim=pass header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=H9cyAwro;
 	arc=none smtp.remote-ip=91.216.248.207
 Received: from mx5.mail-out.lima-city.de (mx5.mail-out.lima-city.de [91.216.248.207])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED0C4606A689;
-	Tue,  8 Dec 2026 11:45:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED0C4606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6676606A6A8;
+	Tue,  8 Dec 2026 11:45:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6676606A6A8
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=deq.rocks
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=deq.rocks
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=txq44ydP
+	dkim=pass (2048-bit key) header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=H9cyAwro
 From: Andre Eikmeyer <dev@deq.rocks>
-X-Lima-ML-UUID: 0215c189-f0fc-43f5-b301-607fed3c5ca1
+X-Lima-ML-UUID: 0a731e23-5538-4c8e-a513-f28b6aa2eef1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=deq.rocks;
-	s=securedbylima-20251205; t=1796730342;
-	bh=MCP2jqh+tluNy+ZanYLf6CUEloPgnXiLQbh6O2y6zD0=;
+	s=securedbylima-20251205; t=1796730344;
+	bh=Qtook9qq+edBcsQa4B3n4DmO+vDBUmc0TKSp6RRIqvw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=txq44ydPKqeoBsjMObKFSElKQxmk7YFI38akFM6ka/3qgakln5oR3UBnQaLQ/lbz2
-	 G+DIAZdGnW7MqlmZdgEQOaIuxXxjt4HVcn4e/ql2quHashkCEhij5YDQuiodPfsPAe
-	 YEufbSqE/PHwz3s/NhRmpSioVs35trbrkeP6GNsik3XxJmLsawcCKyHntiP2GyEWuj
-	 Q9JSIHi0w65gErQ9AjTmFvyffJGJeVCuDyUU/YW1p4TYB7EQGZSD+tdCIE73cgK50J
-	 syjz5N2WghOzZmEJBFOKAJSV/fuRs8oq8IpTsXxsT7IJWSVoqYMP8ihqL3sYYuLZ+t
-	 wB0saCEACMEMg==
+	b=H9cyAwroeFxaSjUP2CR3+gAhiKtBYBGucxX78jzGLuYclNRDmDK9bD8a323y11qyq
+	 Gew/H9WRTLTA4xeiVnQGCer9uZghb/E/59flQgktQVKn/lyEIZiEhMmNayxNweWtnb
+	 OyCjat/dQWYdA5XuV78fs/BLMV3Mpo9WIo5dr5BlY5yrhwoIhxwA/4DO0mZJj74e5t
+	 UgDhJHd9xNZsm5OTHYiplc0CQQbDCeliJj12e/mF6lXUTwel05tqHscMz6ILznM2BO
+	 u7C8HTI2TSCBw955G1jmg/ifSrhI22vvMK2PfGhNaXLR+3HsOx2IcTL2vVhNRa+L8R
+	 GhuV2atESDSEA==
 To: sven@kernel.org,
 	marcel@holtmann.org,
 	luiz.dentz@gmail.com
@@ -55,9 +55,9 @@ Cc: j@jannau.net,
 	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Raymond Berger <ray.berger@archive.org>
-Subject: [PATCH v4 2/3] Bluetooth: hci_bcm4377: probe again after a resume through firmware
-Date: Tue,  8 Dec 2026 12:45:36 +0100
-Message-ID: <20261208114537.148960-3-dev@deq.rocks>
+Subject: [PATCH v4 3/3] Bluetooth: hci_bcm4377: keep ASPM off only while the firmware boots
+Date: Tue,  8 Dec 2026 12:45:37 +0100
+Message-ID: <20261208114537.148960-4-dev@deq.rocks>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261208114537.148960-1-dev@deq.rocks>
 References: <20261208114537.148960-1-dev@deq.rocks>
@@ -72,122 +72,119 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The BCM4377 is powered off during ACPI S3 and loses its firmware. On
-resume the driver only unquiesces it, so every command times out.
+The BCM4377 needs ASPM disabled because of a hardware erratum, and the
+driver disables it on the whole link for as long as the device is bound.
+On the MacBookAir9,1 this keeps the link to the Wi-Fi and Bluetooth chip
+in L0, and the package does not go deeper than PC3.
 
-When the platform firmware handled the resume, probe the controller
-again from a work item and skip the ring teardown messages to the lost
-firmware. Suspend to idle keeps the quiesce path.
+Disable ASPM only in this function's Link Control register before the
+function level reset and the firmware boot, and restore the saved value
+once the firmware runs, or when the probe fails before that. A non-ARI
+Multi-Function Device enables only the ASPM states enabled in all of its
+functions, so the link stays in L0 until then.
 
+Tested on a MacBook Air 9,1, with ASPM L1 enabled, the link returns to L1
+after (re-)probe that follows ACPI S3 and the package can reach deeper
+states than PC3 at idle.
+
+Acked-by: Sven Peter <sven@kernel.org>
 Tested-by: Raymond Berger <ray.berger@archive.org>
 Signed-off-by: Andre Eikmeyer <dev@deq.rocks>
 ---
- drivers/bluetooth/hci_bcm4377.c | 59 +++++++++++++++++++++++++++++++++
- 1 file changed, 59 insertions(+)
+v4: restore ASPM when the probe fails before the firmware runs (Raymond).
+Kept Sven's Acked-by, the change only touches the error path.
+
+ drivers/bluetooth/hci_bcm4377.c | 42 +++++++++++++++++++++++++--------
+ 1 file changed, 32 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/bluetooth/hci_bcm4377.c b/drivers/bluetooth/hci_bcm4377.c
-index 8c9833d625e..f1beb09c9f5 100644
+index f1beb09c9f5..89d4887398d 100644
 --- a/drivers/bluetooth/hci_bcm4377.c
 +++ b/drivers/bluetooth/hci_bcm4377.c
-@@ -16,6 +16,9 @@
- #include <linux/of.h>
- #include <linux/pci.h>
- #include <linux/printk.h>
-+#include <linux/slab.h>
-+#include <linux/suspend.h>
-+#include <linux/workqueue.h>
+@@ -497,7 +497,8 @@ struct bcm4377_data;
+  * clear_pciecfg_subsystem_ctrl_bit19: Set to true if bit 19 in the
+  *                                     vendor-specific subsystem control
+  *                                     register has to be cleared
+- * disable_aspm: Set to true if ASPM must be disabled due to hardware errata
++ * disable_aspm: Set to true if ASPM must be disabled while the firmware is
++ *               loaded and booted due to hardware errata
+  * broken_ext_scan: Set to true if the chip erroneously claims to support
+  *                  extended scanning
+  * broken_mws_transport_config: Set to true if the chip erroneously claims to
+@@ -572,6 +573,9 @@ struct bcm4377_data {
+ 	/* set when the controller lost its firmware during system sleep */
+ 	bool fw_lost;
  
- #include <linux/unaligned.h>
- 
-@@ -566,6 +569,9 @@ struct bcm4377_data {
- 	struct pci_dev *pdev;
- 	struct hci_dev *hdev;
- 
-+	/* set when the controller lost its firmware during system sleep */
-+	bool fw_lost;
++	/* Link Control value saved while ASPM is disabled for the boot */
++	u16 link_ctl;
 +
  	void __iomem *bar0;
  	void __iomem *bar2;
  
-@@ -1017,6 +1023,11 @@ static int bcm4377_destroy_completion_ring(struct bcm4377_data *bcm4377,
- 	struct bcm4377_destroy_completion_ring_msg msg;
- 	int ret;
- 
-+	if (bcm4377->fw_lost) {
-+		ring->enabled = false;
-+		return 0;
-+	}
-+
- 	memset(&msg, 0, sizeof(msg));
- 	msg.msg_type = BCM4377_CONTROL_MSG_DESTROY_COMPLETION_RING;
- 	msg.ring_id = cpu_to_le16(ring->ring_id);
-@@ -1107,6 +1118,11 @@ static int bcm4377_destroy_transfer_ring(struct bcm4377_data *bcm4377,
- 	struct bcm4377_destroy_transfer_ring_msg msg;
- 	int ret;
- 
-+	if (bcm4377->fw_lost) {
-+		ring->enabled = false;
-+		return 0;
-+	}
-+
- 	memset(&msg, 0, sizeof(msg));
- 	msg.msg_type = BCM4377_CONTROL_MSG_DESTROY_XFER_RING;
- 	msg.ring_id = cpu_to_le16(ring->ring_id);
-@@ -2432,11 +2448,54 @@ static int bcm4377_suspend(struct device *dev)
+@@ -2260,20 +2264,29 @@ static int bcm4377_probe_of(struct bcm4377_data *bcm4377)
  	return 0;
  }
  
-+struct bcm4377_reprobe {
-+	struct work_struct work;
-+	struct pci_dev *pdev;
-+};
-+
-+static void bcm4377_reprobe_work(struct work_struct *work)
++/*
++ * ASPM is disabled in this function's Link Control register only. A
++ * non-ARI Multi-Function Device enables only the ASPM states enabled in
++ * all of its functions, so the link stays in L0 until it is restored.
++ */
+ static void bcm4377_disable_aspm(struct bcm4377_data *bcm4377)
+ {
+-	pci_disable_link_state(bcm4377->pdev,
+-			       PCIE_LINK_STATE_L0S | PCIE_LINK_STATE_L1);
+-
+-	/*
+-	 * pci_disable_link_state can fail if either CONFIG_PCIEASPM is disabled
+-	 * or if the BIOS hasn't handed over control to us. We must *always*
+-	 * disable ASPM for this device due to hardware errata though.
+-	 */
++	pcie_capability_read_word(bcm4377->pdev, PCI_EXP_LNKCTL,
++				  &bcm4377->link_ctl);
+ 	pcie_capability_clear_word(bcm4377->pdev, PCI_EXP_LNKCTL,
+ 				   PCI_EXP_LNKCTL_ASPMC);
+ }
+ 
++static void bcm4377_restore_aspm(void *data)
 +{
-+	struct bcm4377_reprobe *reprobe =
-+		container_of(work, struct bcm4377_reprobe, work);
-+	int ret;
++	struct bcm4377_data *bcm4377 = data;
 +
-+	/*
-+	 * Probing stays blocked until the system resume completes, the driver
-+	 * core then retries the deferred probe.
-+	 */
-+	ret = device_reprobe(&reprobe->pdev->dev);
-+	if (ret && ret != -EPROBE_DEFER)
-+		dev_err(&reprobe->pdev->dev, "re-probe after resume failed (%d)\n",
-+			ret);
-+
-+	pci_dev_put(reprobe->pdev);
-+	kfree(reprobe);
++	pcie_capability_clear_and_set_word(bcm4377->pdev, PCI_EXP_LNKCTL,
++					   PCI_EXP_LNKCTL_ASPMC,
++					   bcm4377->link_ctl &
++					   PCI_EXP_LNKCTL_ASPMC);
 +}
 +
- static int bcm4377_resume(struct device *dev)
+ static void bcm4377_pci_free_irq_vectors(void *data)
  {
- 	struct pci_dev *pdev = to_pci_dev(dev);
- 	struct bcm4377_data *bcm4377 = pci_get_drvdata(pdev);
+ 	pci_free_irq_vectors(data);
+@@ -2326,8 +2339,14 @@ static int bcm4377_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 		return -ENODEV;
+ 	}
  
-+	/*
-+	 * The controller is powered off when the platform firmware handles
-+	 * the system sleep, as with ACPI S3 on x86 Macs, and comes back
-+	 * without its firmware. Probe it again.
-+	 */
-+	if (pm_resume_via_firmware()) {
-+		struct bcm4377_reprobe *reprobe;
-+
-+		reprobe = kzalloc_obj(*reprobe);
-+		if (!reprobe)
-+			return -ENOMEM;
-+
-+		bcm4377->fw_lost = true;
-+		reprobe->pdev = pci_dev_get(pdev);
-+		INIT_WORK(&reprobe->work, bcm4377_reprobe_work);
-+		schedule_work(&reprobe->work);
-+		return 0;
+-	if (bcm4377->hw->disable_aspm)
++	if (bcm4377->hw->disable_aspm) {
+ 		bcm4377_disable_aspm(bcm4377);
++		/* Also restored when the probe fails before the firmware runs */
++		ret = devm_add_action_or_reset(&pdev->dev, bcm4377_restore_aspm,
++					       bcm4377);
++		if (ret)
++			return ret;
 +	}
-+
- 	iowrite32(BCM4377_BAR0_SLEEP_CONTROL_UNQUIESCE,
- 		  bcm4377->bar0 + BCM4377_BAR0_SLEEP_CONTROL);
  
+ 	ret = pci_reset_function_locked(pdev);
+ 	if (ret)
+@@ -2425,6 +2444,9 @@ static int bcm4377_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 	if (ret)
+ 		return ret;
+ 
++	if (bcm4377->hw->disable_aspm)
++		devm_release_action(&pdev->dev, bcm4377_restore_aspm, bcm4377);
++
+ 	ret = hci_register_dev(hdev);
+ 	if (ret < 0)
+ 		return ret;
 -- 
 2.56.1
 
