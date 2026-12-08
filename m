@@ -1,71 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=37.230.196.243
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796730679;
-	b=XDXpps3gF489+3pY4813ci421CKd7mZU8GQ4Vj+sfaV2i0/oJJQXQfmbi8g96t0KNDOH
-	 SpYrBuLkRLvIIBSdJLakALsciNTylzhhf83Mx/UXdKsidA6j2zg7nsVJmeGXpgn5KQqmE
-	 b6ccWjKq5YQhZhhol2sicNlDA4ExqP9OarLqfDCRLD8sbkyIjpvLh+/mkOHR3Ae5GChMt
-	 BcMKTdIOahat3g6oMOlUGKo9Q7217WYBKrTWtYebPCYIZ7Tu21eMcQL2/DilfTQ5oPpux
-	 qdRJSjeziq2CSGtB0dO36PwU2ELbLRfPn29M4lazzRBrB5LNCWDLe9Qn47Abf5EFIuA==
+	t=1796731008;
+	b=FMcvwvJ1HLsxIaYzDx+U8rwZKgBAFJmKr3/ardz57K2SdgrvrRKHhaflGwxbw6Z9xRMH
+	 q9UeKIoZjp51huo3OaE1fZ+IEX10OP43kkDElKLIST7V3+PBaf30rbzVaCh8LjuzHtLcN
+	 CWucrFcXTIPAj7Qpw1dxzaMVZcqdWYzhpypGntK2vVeoSNTGbI4/TjHO5DqbWoIUDPB+w
+	 vm3gaIRGQt9T9/dFDaDsI96yV9cR/qogkPtokcUQBQqD+5W38L8v0cCPehafeq0KQYdhD
+	 qR7vfuqyrA+XRB8SgGanqJQnJjReN5k0x7yNG1zegu2NUIO8k5Hnut9ij2VLXYGnqpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796730679;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-KSMG-AntiPhishing:X-KSMG-AntiSpam-Auth:
-	 X-KSMG-AntiSpam-Envelope-From:X-KSMG-AntiSpam-Info:
-	 X-KSMG-AntiSpam-Interceptor-Info:X-KSMG-AntiSpam-Lua-Profiles:
-	 X-KSMG-AntiSpam-Method:X-KSMG-AntiSpam-Rate:X-KSMG-AntiSpam-Status:
-	 X-KSMG-AntiSpam-Version:X-KSMG-AntiVirus:X-KSMG-AntiVirus-Status:
-	 X-KSMG-LinksScanning:X-KSMG-Message-Action:X-KSMG-Rule-ID;
-	bh=t8DRgAUpIUXxiAZGm/X5kilJGE1Old6evA0YqhPdqws=;
-	b=TEPROEtcc265njgs+X8+2mYh+HtuEpLpgqh48GPGryORGXoabUC5yl+MvrwQskP3OYMx
-	 p8gvMCIPTuX0oeEOAo6tnNkMVc147JBJov2LCgts8hbTZOahAfcQqJUEMiFRG3H5wNMfH
-	 FhTUJrxTnriV7hQUaMBCkF4EWxfafddVLd+I9pkZUF9N+ldiQn7hcfZRRdQBhFHvPYTz/
-	 yCJ4ngIMbm+Loip8RQWP7thKRGctpsEaw75WrG1WMEabPTf27sA4iBIBwKV5T7yxszokD
-	 q4WLBuEazVa8qN7c0FsdbbFKZneLjl2jUUTHmRWQ+iaiMz4NCe4Kz+o3ohOPjLev1tA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731008;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=F01vv9uiGEc52Cl3p6m+Qr/UzI+uAIbQkcenRsCBk+Q=;
+	b=TzIXwbXqlaOc4sdcKtpv9vsFTyphnOmhgo8Mo7LJFJAoxCDN15vJtFR0/6olWYyw+dsw
+	 3khL52MicrwhZIjOq0Tjxkj9TYsAay9gXFgWNtHWLe9NyZDyhqIhg4rMh2Nf1+VDBr/1V
+	 eHpRCgJ6takmPuwdnjKsuculv93zHNPSTupiQhD4lHmMTKYX+MDpFZfJqq/mCwzFiVqmx
+	 FJBt4wwbqM43oTuvO9NFxN3MaqaUuUPFmk67kzzWQKWJUekaacbm0ALEV3wB6gmqHpLpU
+	 jDopn6gq+WDPiJe8XCb+TePAtBlh/MisTvcqucmcsFI/E40KwQMjX8bQyrNrDgtsiug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=astralinux.ru;
-	spf=pass smtp.mailfrom=astralinux.ru;
-	dkim=pass header.d=astralinux.ru header.i=@astralinux.ru header.a=rsa-sha256 header.s=mail header.b=RsZJn+5+;
-	arc=none smtp.remote-ip=37.230.196.243
-Received: from mail-gw01.astralinux.ru (mail-gw01.astralinux.ru [37.230.196.243])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQPYCxmj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35DF6606A31D
-	for <linux-bluetooth@vger.kernel.org>; Tue,  8 Dec 2026 11:51:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35DF6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=astralinux.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=astralinux.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E58AD606A335;
+	Tue,  8 Dec 2026 11:56:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=astralinux.ru header.i=@astralinux.ru header.a=rsa-sha256 header.s=mail header.b=RsZJn+5+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=astralinux.ru;
-	s=mail; t=1796730675;
-	bh=bbwxeGyb8MTzBcf6sy+l6R9R9jHpDK6eIJ1vUPfKufs=;
-	h=From:To:Subject:Date:From;
-	b=RsZJn+5+LbO2nG127vsvbXjvE8UFmY/uCxRVrVsa6WCrgh+E4QXyXc1NdtRkJTAHB
-	 GbUgXsjwAc8tYEO+uW962u0V1KYU6Ww3QnNyd/H1wG4qj8ap9Swr/9ANc4G4tfD6zX
-	 GLCClf0NoamNUYFaUo7cJatSxvv50BNuPJcPvXrg/Tz0Dn8dCbQmgo7iSmDiS43fMH
-	 kcooyjbl8habUSW7Hi39SQsT2XEH3xClPHbqs8G7JlwBi6JEj9BvIl2jf/WaMgWWas
-	 VjY6MeMD6mkbLlRyHb1xfs/5cXFM3mAo1vg5GXlPTNwQqGjFoJMqJSPP80wWbqJHgp
-	 7KeoVUGRarbRg==
-Received: from gca-sc-a-srv-ksmg01.astralinux.ru (localhost [127.0.0.1])
-	by mail-gw01.astralinux.ru (Postfix) with ESMTP id 636B025C33
-	for <linux-bluetooth@vger.kernel.org>; Tue,  8 Dec 2026 14:51:15 +0300 (MSK)
-Received: from mail.astralinux.ru (unknown [10.205.207.10])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail-gw01.astralinux.ru (Postfix) with ESMTPS
-	for <linux-bluetooth@vger.kernel.org>; Tue,  8 Dec 2026 14:51:15 +0300 (MSK)
-Received: from 401ffc8846f1.devsec.astralinux.ru (unknown [10.203.69.54])
-	by mail.astralinux.ru (Postfix) with ESMTPA id 4jkHNy6Tfjzjx0
-	for <linux-bluetooth@vger.kernel.org>; Tue, 08 Dec 2026 14:51:14 +0300 (MSK)
-From: Andrey Kolesnik <akolesnik@astralinux.ru>
-To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ] gobex: Fix utf16 leak in g_obex_header_encode
-Date: Tue,  8 Dec 2026 11:51:06 +0000
-Message-Id: <20261208115106.203187-1-akolesnik@astralinux.ru>
-X-Mailer: git-send-email 2.39.5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQPYCxmj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B78521F00A04;
+	Tue,  8 Dec 2026 11:56:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796731007;
+	bh=F01vv9uiGEc52Cl3p6m+Qr/UzI+uAIbQkcenRsCBk+Q=;
+	h=From:To:Cc:Subject:Date;
+	b=RQPYCxmjtt71rRVf6zFECn5IodUTCo6UNlCU5z/Z+WBztbJOzhbIW7Sxs2I00/AvP
+	 QwoVg39gGtI65/3SuHc0Kx4GgCnWkExoHjujXhWxD/LZChgCZZ6tVZeo/hZkyibBHN
+	 +fcTl7E3B3B0n9nDmT1bXc6JYib3Nz+kQB85jqS6zcURjcXmTL3D97+Z5UypfE1vsm
+	 PMphs8VCpcpeIEHLp/VTsTHSij/YL2hpjPOSWoK3YjYIyUiwpqpDvcU7s3GqWdcxYf
+	 o4bdc3K3OUF0b8Q9UnXiHV6DDQFcbYAn39/Ukb9ufJbEGE1AubCTXYLcQQUHghdOLC
+	 CXNWJf8IHKjug==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Cc: "Pawel Zalewski (The Capable Hub)" <pzalewski@thegoodpenguin.co.uk>,
+	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
+	Alexander Aring <alex.aring@gmail.com>,
+	Arnaud Bonnet <abo@medichon.fr>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>,
+	Chris Lu <chris.lu@mediatek.com>,
+	Glenn Ruben Bakke <glennrubenbakke@nordicsemi.no>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Ho-Jeong An <tedd.an@intel.com>,
+	Jukka Rissanen <jukka.rissanen@linux.intel.com>,
+	Kiran K <kiran.k@intel.com>,
+	linux-arm-msm@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Ohad Ben-Cohen <ohad@bencohen.org>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Venkata Lakshmi Narayana Gubba <gubbaven@codeaurora.org>
+Subject: [PATCH v2 0/8] Bluetooth: Fix 8 critical and high bugs across 6lowpan and HCI drivers
+Date: Tue,  8 Dec 2026 11:55:51 +0000
+Message-ID: <20261208115641.3436920-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -75,48 +78,60 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-KSMG-AntiPhishing: NotDetected
-X-KSMG-AntiSpam-Auth: dkim=none
-X-KSMG-AntiSpam-Envelope-From: akolesnik@astralinux.ru
-X-KSMG-AntiSpam-Info: LuaCore: 137 0.3.137 b38bf689564ab3736c649271a1585df5cebd87d6, {date_rfc_vio_soft_silent}, {Tracking_internal2}, {Tracking_from_domain_doesnt_match_to}, mail.astralinux.ru:7.1.1;astralinux.ru:7.1.1;d41d8cd98f00b204e9800998ecf8427e.com:7.1.1;127.0.0.199:7.1.2, FromAlignment: s
-X-KSMG-AntiSpam-Interceptor-Info: scan successful
-X-KSMG-AntiSpam-Lua-Profiles: 208249 [Dec 08 2026]
-X-KSMG-AntiSpam-Method: none
-X-KSMG-AntiSpam-Rate: 0
-X-KSMG-AntiSpam-Status: not_detected
-X-KSMG-AntiSpam-Version: 6.1.1.29
-X-KSMG-AntiVirus: Kaspersky Secure Mail Gateway, version 2.1.0.7854, bases: 2026/12/08 10:02:00 #29058664
-X-KSMG-AntiVirus-Status: NotDetected, skipped
-X-KSMG-LinksScanning: NotDetected
-X-KSMG-Message-Action: skipped
-X-KSMG-Rule-ID: 1
 
-When encoding a unicode header, the UTF-16 buffer allocated by
-utf8_to_utf16() was not freed if the converted string did not fit
-into the output buffer, leaking it on that error path.
----
- gobex/gobex-header.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+These issues were reported by Sashiko.
 
-diff --git a/gobex/gobex-header.c b/gobex/gobex-header.c
-index f368f0e22..334d83ff4 100644
---- a/gobex/gobex-header.c
-+++ b/gobex/gobex-header.c
-@@ -121,8 +121,12 @@ gssize g_obex_header_encode(GObexHeader *header, void *buf, gsize buf_len)
- 	switch (G_OBEX_HDR_ENC(header->id)) {
- 	case G_OBEX_HDR_ENC_UNICODE:
- 		utf16_len = utf8_to_utf16(&utf16, header->v.string);
--		if (utf16_len < 0 || (guint16) utf16_len > buf_len)
-+		
-+		if (utf16_len < 0 || (guint16) utf16_len > buf_len) {
-+			g_free(utf16);
- 			return -1;
-+		}
-+	
- 		g_assert_cmpuint(utf16_len + 3, ==, header->hlen);
- 		u16 = g_htons(utf16_len + 3);
- 		ptr = put_bytes(ptr, &u16, sizeof(u16));
+v1 => v2:
+ - Rebase onto latest next-20261207 (including bluetooth-next)
+ - Drop v1 patches 3 and 4 (superseded by commits ebdf7346596b and b8897792d795)
+ - Update disconnect_devices() to set entry->closing and cancel notify_peers work
+ - Collect Reviewed-by tag from Hans de Goede
+
+Cc: "Pawel Zalewski (The Capable Hub)" <pzalewski@thegoodpenguin.co.uk>
+Cc: Abhishek Pandit-Subedi <abhishekpandit@chromium.org>
+Cc: Alexander Aring <alex.aring@gmail.com>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Arnaud Bonnet <abo@medichon.fr>
+Cc: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
+Cc: Chris Lu <chris.lu@mediatek.com>
+Cc: Glenn Ruben Bakke <glennrubenbakke@nordicsemi.no>
+Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Cc: Ho-Jeong An <tedd.an@intel.com>
+Cc: Jukka Rissanen <jukka.rissanen@linux.intel.com>
+Cc: Kiran K <kiran.k@intel.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-bluetooth@vger.kernel.org
+Cc: linux-mediatek@lists.infradead.org
+Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Marcel Holtmann <marcel@holtmann.org>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>
+Cc: Ohad Ben-Cohen <ohad@bencohen.org>
+Cc: Sean Wang <sean.wang@mediatek.com>
+Cc: Venkata Lakshmi Narayana Gubba <gubbaven@codeaurora.org>
+
+Lee Jones (8):
+  Bluetooth: 6lowpan: Ensure dispatch byte is linear in recv_pkt()
+  Bluetooth: 6lowpan: Validate IPv6 header length in setup_header()
+  Bluetooth: 6lowpan: Unlink devices without allocation in
+    disconnect_devices()
+  Bluetooth: btintel_pcie: Validate cr_tia in TX and RX MSI-X handlers
+  Bluetooth: btintel_pcie: Guard against NULL hdev in GP0 handler
+  Bluetooth: btmtkuart: Cache event code before hci_recv_frame()
+  Bluetooth: hci_bcm: Avoid dereferencing freed device in
+    bcm_device_exists()
+  Bluetooth: hci_qca: Cancel memdump work items in qca_close()
+
+ drivers/bluetooth/btintel_pcie.c | 39 +++++++++++++++--------
+ drivers/bluetooth/btmtkuart.c    |  3 +-
+ drivers/bluetooth/hci_bcm.c      | 22 +++++++------
+ drivers/bluetooth/hci_qca.c      |  2 ++
+ net/bluetooth/6lowpan.c          | 54 +++++++++++++++-----------------
+ 5 files changed, 68 insertions(+), 52 deletions(-)
+
 -- 
-2.47.3
+2.56.1.987.g2ec0ab4260-goog
 
