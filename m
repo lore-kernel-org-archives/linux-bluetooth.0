@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749210;
-	b=dFppAlVXv54AxqevjVs5Tq6w5qukOWtRpW7kgIPysdPx/DoiaXsK6MBLD48p6MujyC1K
-	 ZVkxWMr4QZFeAsXy2eCZX9OlZLKg6cb0Angg8cjf9HMRKCI49UBBsNAn9bLdt1fT9u4EJ
-	 mRxip5QbmM15QKFe9yMB6fGzm4XMYH/tX57mAWGEHL1H4Q+lRqIRf3xJn4Nmo6cMSTjuO
-	 Up0RcVhTf89ovnGofRSdbBeobebzcU7dX4HOYjNTpE8liyVmpNk9TUT7tG1sDxdXTCOf5
-	 2ZqhgZ33uyGkV+0xxbw3VRIi2y3I321hGJNwy8HKXoZi6+iLXgOlQbbVsNu9Pi0/3og==
+	t=1796749213;
+	b=Yn1wjPTYJ7BnKU10/s1nduNXQDvfberKPGNqraCZrpxblEKmQG2FvsaVF7G+vAOOcc4P
+	 qFSfc2xbzhG4Scwim4BQCQ2DxJIZG/F9ZBkJENWqlh8Dul9GGuJAGo7M4nK0kDOccomnO
+	 8A9hnH32VLT3dmyAWbG97lbZKUtCGYK9oqfbANnYr0oI0RFjCpZ0DrrpRrVEylR9NafwM
+	 /94z1lJpwjEvIZOXYeg6VXw8I55s2ItAVJX0fWV/OyYgCNNq35pi0BXU3uy37Hnz/NHsC
+	 9ei1idQUwhqJ5hV5Xg+Zw92FnV6ypuhYngmTyT2VA8t1YBOhCC1jxec0XyX9e+AWRyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749210;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749213;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=/hF9tWe00Dx+6m1fWySy41i7+/4xZ44MkOjxugo5b1c=;
-	b=ARA1nNG1W5LgIUogFJsalV4xUZqJyVWFKfjnvIcqOXGVmVXENcOrHSgu4GhncqhuZE2N
-	 o4xDP0Df4/Q9ho75uK2uXAfQ/S6WdYxGWm8gI32JNO9Xhop2ZOrKB7t3YXw9Y6D79tvSC
-	 pG6R6ATH5eXwZ1T0/CuzgSCMxpOv5Z2m1xYOHGd9PT3F74ZrAkFpbRO+4GUG/2s6Zx+3X
-	 wzlX+2sgJIhmjA8WVp9lqpGWW7fQgkkR6z/cb5nuG2dJG6JKZ0JlJah2vDRNAjcqyOWGS
-	 2X/9bDWGrBAOzQANYaEYf+ngcjPsQOEk7utkOq/8IGXmM3pF7GSGcyv9G8X7JJEsYig==
+	bh=cGTFgxOfFSITp+sZcNl5TjODeBQ/9yyzt1laR8Dy0Ec=;
+	b=LhM4KhxwBPfhTAkbIK54aekL9TNY2HPp+xcJEg/s5HTm1TaA1x2nW5/AImX6Y/Uv1XKU
+	 qYr4QM7I2NgVrWNyAw2V9nMOvpHtt9DA4fFU6kqqr70DTgFOMecXd5US09o7CG/MWObB/
+	 MWgVlg2mZGeWRTRRqE5B0sByw1c6vAeVpNaVHsmW0qr0zh9B7ltKpsWgYDyJCgb2metme
+	 Thr8ZRti2KGXNeaCo0kE5ItYn34MCC1flMBke85sU5ET88F67N17xSOjJcUYPzrY+VdGx
+	 9pQVsOKvDlHg5sg+nGFOv8xuppjqt0lWgffHnLlYJFdU5VfQ9bzSEax63LES/R+TUaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Jc9xV/3D";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Egm4Hxf3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86AA6606A31D;
-	Tue,  8 Dec 2026 17:00:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D36D606A339;
+	Tue,  8 Dec 2026 17:00:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jc9xV/3D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2789F1F0092B;
-	Tue,  8 Dec 2026 17:00:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Egm4Hxf3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 286031F00A07;
+	Tue,  8 Dec 2026 17:00:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796749210;
-	bh=/hF9tWe00Dx+6m1fWySy41i7+/4xZ44MkOjxugo5b1c=;
+	s=k20260515; t=1796749213;
+	bh=cGTFgxOfFSITp+sZcNl5TjODeBQ/9yyzt1laR8Dy0Ec=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Jc9xV/3D05bdiqPCars20c2+xroAj+Qxlkl52AGULTJsj3m1dw0MrQeoexpIsQA2L
-	 zZ1r/ZA6iYGyKuZD0XoBGW46u+Lqq6j8F7oaaflNxxE7DVexCRoMybRu5ryaf9fghZ
-	 Fk/CX7bB8GlTPitCJ506IU8k4ArKqmmvvIRcWQd1HWvyptBhKrg8SmHRHQAwfcoX9w
-	 laFW1yAi84Sx198l6Mu5hfqbDheo0DF9/ivvvoyeELejtGwpYclryMUVJxz48q1MNB
-	 8bqiTuZxMpJ4ax1aVhGU3YeKuEr76zynvPBJoZvfvgr4/eKmJCI0xBO2yW31Z7i6Lc
-	 aIfqvMWmsjmKw==
+	b=Egm4Hxf3ddlU9VPU3nK7/NKiSnvu8F2QjV69uEAc0tSv8UzJJ2VbCUlKElwJfXEML
+	 PSTirTVsTexPSZYXf6imq42FvRNTjL9xjZqBcOfPrHcJUKq1HohXMo9vTX0isv0Txs
+	 Ix651mcie+JzRD1ny+HAXsAO5JpWetxx5rugeV/myCU7SyrC1xoBjLODrfD1HaPsDb
+	 dJco/DtrFUuOJLU7A+IMMfUl7Ou9d3YCizAePG1pINY7t8nyr6tfTTK35DlTrpbnxu
+	 OYcDjjOSaqEgOrjuwwDnH2PMzTfX3DM7BFsCLqvS6Y8mxU+ivwrIF88Rl51eewh2qb
+	 A73ueMW/Omp8g==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA713808236;
-	Tue,  8 Dec 2026 17:00:10 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9D53808236;
+	Tue,  8 Dec 2026 17:00:13 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
@@ -54,65 +54,43 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH 00/10] Bluetooth: Fix 10 critical and high bugs across
- 6lowpan
- and HCI drivers
+Subject: Re: [PATCH] Bluetooth: L2CAP: Fix remote removal of fixed channels
 From: patchwork-bot+bluetooth@kernel.org
 Message-Id: 
- <179674920864.1324336.17625329788436070135.git-patchwork-notify@kernel.org>
-Date: Tue, 08 Dec 2026 17:00:08 +0000
-References: <20261207154915.2417-1-lee@kernel.org>
-In-Reply-To: <20261207154915.2417-1-lee@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, pzalewski@thegoodpenguin.co.uk,
- abhishekpandit@chromium.org, alex.aring@gmail.com, brgl@kernel.org,
- chandrashekar.devegowda@intel.com, chris.lu@mediatek.com,
- glennrubenbakke@nordicsemi.no, johannes.goede@oss.qualcomm.com,
- tedd.an@intel.com, johan.hedberg@intel.com, jukka.rissanen@linux.intel.com,
- kiran.k@intel.com, linux-arm-msm@vger.kernel.org,
- linux-bluetooth@vger.kernel.org, luiz.dentz@gmail.com, marcel@holtmann.org,
- ohad@bencohen.org, sean.wang@mediatek.com, gubbaven@codeaurora.org
+ <179674921165.1324336.17102012248807928426.git-patchwork-notify@kernel.org>
+Date: Tue, 08 Dec 2026 17:00:11 +0000
+References: <20261208091648.26753-1-enderaoelyther@gmail.com>
+In-Reply-To: <20261208091648.26753-1-enderaoelyther@gmail.com>
+To: Zhao Li <enderaoelyther@gmail.com>
+Cc: marcel@holtmann.org, luiz.dentz@gmail.com, johan.hedberg@gmail.com,
+ howardchung@google.com, linux-bluetooth@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
 Hello:
 
-This series was applied to bluetooth/bluetooth-next.git (master)
+This patch was applied to bluetooth/bluetooth-next.git (master)
 by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
 
-On Mon,  7 Dec 2026 15:48:21 +0000 you wrote:
-> These issues were reported by Sashiko.
+On Tue,  8 Dec 2026 17:16:48 +0800 you wrote:
+> l2cap_disconnect_req(), l2cap_config_req(), l2cap_config_rsp() and
+> l2cap_le_credits() look up the channel named by a CID among all
+> channels of the connection, fixed channels included, and disconnect it
+> on a Disconnection Request, a failed configuration or a credit
+> overflow.
 > 
-> This series addresses ten critical and high issues across Bluetooth
-> 6LoWPAN, btintel_pcie, btmtkuart, hci_bcm, and hci_qca, grouped by
-> driver.  The fixes cover skb header linearity checks, 6LoWPAN module
-> reference and device teardown serialisation, Intel PCIe ring index and
-> NULL hdev validation, MediaTek skb use-after-free, Broadcom device
-> lookup safety, and Qualcomm memdump work cancellation.
+> Fixed channels are set up with the link, not by a connection request,
+> and are not automatically set up again after removal. Without the LE
+> SMP channel, smp_conn_security() can return 1 as if the requested security
+> level were met: locally initiated channels can proceed without
+> encryption or authentication, and Pair Device can report success
+> without pairing. Removing the ATT channel closes its socket, and
+> removing the BR/EDR SMP channel stops cross-transport key derivation.
 > 
 > [...]
 
 Here is the summary with links:
-  - [01/10] Bluetooth: 6lowpan: Ensure dispatch byte is linear in recv_pkt()
-    https://git.kernel.org/bluetooth/bluetooth-next/c/8f4202b321b0
-  - [02/10] Bluetooth: 6lowpan: Validate IPv6 header length in setup_header()
-    https://git.kernel.org/bluetooth/bluetooth-next/c/6e4c660e797f
-  - [03/10] Bluetooth: 6lowpan: Acquire module reference before setup_netdev()
-    (no matching commit)
-  - [04/10] Bluetooth: 6lowpan: Serialise device teardown with peer insertion
-    (no matching commit)
-  - [05/10] Bluetooth: 6lowpan: Unlink devices without allocation in disconnect_devices()
-    (no matching commit)
-  - [06/10] Bluetooth: btintel_pcie: Validate cr_tia in TX and RX MSI-X handlers
-    https://git.kernel.org/bluetooth/bluetooth-next/c/f74e13288321
-  - [07/10] Bluetooth: btintel_pcie: Guard against NULL hdev in GP0 handler
-    https://git.kernel.org/bluetooth/bluetooth-next/c/82cff482ab11
-  - [08/10] Bluetooth: btmtkuart: Cache event code before hci_recv_frame()
-    https://git.kernel.org/bluetooth/bluetooth-next/c/418b134d3f6f
-  - [09/10] Bluetooth: hci_bcm: Avoid dereferencing freed device in bcm_device_exists()
-    https://git.kernel.org/bluetooth/bluetooth-next/c/b0e9b26838bf
-  - [10/10] Bluetooth: hci_qca: Cancel memdump work items in qca_close()
-    https://git.kernel.org/bluetooth/bluetooth-next/c/560aa6a0ab9d
+  - Bluetooth: L2CAP: Fix remote removal of fixed channels
+    https://git.kernel.org/bluetooth/bluetooth-next/c/1d237594d85b
 
 You are awesome, thank you!
 -- 
