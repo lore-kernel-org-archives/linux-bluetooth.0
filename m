@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731049;
-	b=RohrVSEMWTvZ7Q+I5U6QjdzThxwL4bx1tmeWKMDlI2E3qz2hHYYrXQbmE6kfhYE1Z6WM
-	 6PkTwDcOBZFLP3eTIvMxBqgCx3FW7qpxcE/6yEGYjDA3m77iSGNS/PKSNHTqV2QOreEsB
-	 AW8fU2eszUibpOUzjUGttBrTUSHyuyzVPrIUlrhbwukPQ06SRPuWnej1CtzOUDuZucLud
-	 9THQErpxKlUgHR7Mc4hKlWYlNIZnXkoyCRfCKNQTvuWHTQ0v3soackgBpFVcp8AOAQPFS
-	 meQFKR8qesJiADsnlX4mZfrkQmwI5R7EfnQGvm/Bti/mZmCxVaKzynZTl5xBVJFm0ng==
+	t=1796731056;
+	b=b1HXQNotQFcFXkSIqHz1jH7io5m2toypvKIJP0x9wN7LDb0DOxTZxizFuJI8ym+2AfZv
+	 QdLuj/LG2qUJZGUe2RXF7eIY3211mOqBcKiCoZPhtqvm1cmxKR06fMGeTqGcJYHiS17Yf
+	 18w5G56s24ZzlQIy+iBI6M4tA220gTRxdgKYBwhrSEv0U/d1yammeq2UoQRSeDzpis3yj
+	 G2z/K5duzD32do6jeWyfUWr8ksa1142PQPuhsF/3B60jLj6RpThAdWus4nB66F/J/p1yz
+	 p2gDItFA66Pe2qFof7kHsHNfA7AAY0HQGbi7HP2Uu2BpDUI8kDalj2Kg3k/ZsiDvk9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731049;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731056;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=IVtZclwtR0YbjXnV/aoTuqY12oO/zebvh34y0n39uiM=;
-	b=KCXTBC50l0ogUWpPsbL+4qhjrVd9XltYRx97REEq1uf2UGjQg+Zi0seqB6eWTvp08onb
-	 XSdkCzqDkZMvXh4iMX2vmx0pH+us0Tlt3maMGgM9bfRfYxJbeHyVaItcFVrRcDnuitW/P
-	 pmvWfWUw7f2Kkl6APbIwiT+JhnW6QsBH3KF1ZgLTiwaXMuFsjI3bT3ZIM9pyIvqsUmrOK
-	 KrutF1sXhZyegRXWdtLCpoDLjXPKTKyqVPmOGya+GoN4Swq1CuJy4imCoMUhZcYfqyjYP
-	 unR24v42qiTX7bxXfk5wg7kjuOQL08/Goc+UXMBkIpUWfoX//bLeP5kNYon5pPL+isg==
+	bh=zuAo+1w7ajN4Q4GLkt3qk8lAvRDCZRik+5htADtL8ZE=;
+	b=gVQCEyXzqcDmbg7ezLnbQHSHVfgmbbqJNqrqtWFb5fWyLygyp0U/2ZABNcgs/iGVi65Q
+	 TZuBFp5GMbk7PYdGj3EfcNVJACTIZ3/5IfVsJHuZ4+jGY5rfcjYy9eug3lfMlwwdwHs1z
+	 ZleeMjHAGm+P5pHJZBXlw6Wjq9DA8t8y5z+B/oNo872tey3QD8bPenWPmWj47Cx1KDdJ6
+	 VTJs3HCECKKOWcEB4zsLMH4hKe0m19W43tFzdZlFWFr/SBlvx0Q1n0CHEZR92MKtDjDhp
+	 eIaARu2HafpsL8XyFP7bUhLTAA532Ve+IcNtMWK7wioafgbyjm0YrAibUlLjKumizTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Jm/o2MYL";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cw9Vq0jO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A03DD606A31D;
-	Tue,  8 Dec 2026 11:57:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD2DD606A32F;
+	Tue,  8 Dec 2026 11:57:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jm/o2MYL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E2B11F00A04;
-	Tue,  8 Dec 2026 11:57:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cw9Vq0jO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAABB1F00A11;
+	Tue,  8 Dec 2026 11:57:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796731049;
-	bh=IVtZclwtR0YbjXnV/aoTuqY12oO/zebvh34y0n39uiM=;
+	s=k20260515; t=1796731056;
+	bh=zuAo+1w7ajN4Q4GLkt3qk8lAvRDCZRik+5htADtL8ZE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Jm/o2MYLHSs8pZElOGYCS3blq0ACwHrrkk+9Liu1Rj+mYIIK6SJiwArnGoPw07K5H
-	 W5TmPA/WtpF03TfaBm1HpwEwa6QAPHhIYjLIlgfBtkWeQrOQzWmHVlgJyMpwh5TMWk
-	 ex7UFl5ngc1FL44CiU2aHVr5cSDaYrcubSkpfhIYYFhUjB7GUUfYg2PsFK/khe2nM3
-	 K9z5NB13wXPq7ILRVhHDGjxjG1y0EtdqTevhGPzvxLRgJGwI7bD8FDw71QlaMCxNeN
-	 C8NVdC38Jj/UqW9h4g1/NfLXkmxDYvykZ6H6DwPmWDE17XBc+HZCivXS0v2IIrGrU1
-	 LhFc/pzumXy5g==
+	b=Cw9Vq0jOwZ5jt40cdRgb4sWYhtP3b/xVvQf/7SXxeg5MZctbFDHJGQQi3jbZpbwRu
+	 Iq5lXKZ4E1zqECE3r6rDJ3z5hqo3pJ26irpxjjgp+f/lpISXf0Ss2mRYokUkHVSLPB
+	 8GOBmQT06PyhNbB229iQgYmBMWyOZ3W0rDRjVbI+Y+fBzOjpWVc5lqDD+kwvUUXrqW
+	 GPmJip6wLoHr7GJjwUDxf92hVgrP0rvs7hh8UvHvHFXfXyUggPBApUdRJSTpAsAW/8
+	 GPlucDh2HU/BjS6Ab+ldVOIM9CVV7SAahI7snQHiPnnoRSZ51yB8T560X1hcRglhQn
+	 rlaFkk5tsWBPA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Sean Wang <sean.wang@mediatek.com>,
 	Marcel Holtmann <marcel@holtmann.org>,
 	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Chris Lu <chris.lu@mediatek.com>,
-	Arnaud Bonnet <abo@medichon.fr>,
-	linux-bluetooth@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH v2 6/8] Bluetooth: btmtkuart: Cache event code before hci_recv_frame()
-Date: Tue,  8 Dec 2026 11:55:57 +0000
-Message-ID: <20261208115641.3436920-7-lee@kernel.org>
+	"Pawel Zalewski (The Capable Hub)" <pzalewski@thegoodpenguin.co.uk>,
+	Hans de Goede <hansg@kernel.org>,
+	linux-bluetooth@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>
+Subject: [PATCH v2 7/8] Bluetooth: hci_bcm: Avoid dereferencing freed device in bcm_device_exists()
+Date: Tue,  8 Dec 2026 11:55:58 +0000
+Message-ID: <20261208115641.3436920-8-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261208115641.3436920-1-lee@kernel.org>
 References: <20261208115641.3436920-1-lee@kernel.org>
@@ -70,46 +66,113 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-btmtkuart_recv_event() dereferences hdr->evt (pointing into skb->data)
-after passing skb to hci_recv_frame().  Once queued to the HCI core,
-skb can be consumed and freed immediately on another CPU, resulting in a
-use-after-free.
+bcm_device_exists() is used to verify whether a cached bcm_device
+pointer is still present on bcm_device_list after platform or ACPI
+unbinding.  However, with CONFIG_PM enabled, it dereferences device->hu
+before scanning the list, causing a use-after-free whenever the
+underlying bcm_device has already been removed and freed.
 
-Save hdr->evt in a local variable before calling hci_recv_frame().
+Pass the live struct hci_uart pointer into bcm_device_exists() and check
+hu->serdev directly without dereferencing the untrusted device pointer.
 
-Fixes: 7237c4c9ec92 ("Bluetooth: mediatek: Add protocol support for MediaTek serial devices")
-Closes: https://sashiko.dev/#/bug/linux-4e83c7db-4df9-4f07-bb5d-ef11814dd8f4
+Fixes: 8a92056837fd ("Bluetooth: hci_bcm: Add (runtime)pm support to the serdev driver")
+Closes: https://sashiko.dev/#/bug/linux-047cc845-677e-473e-b1b6-9fc628888239
 Cc: stable@vger.kernel.org
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v1 => v2:
- - Rebase onto next-20261207 (no functional change)
+ - Collect Reviewed-by tag from Hans de Goede
 
- drivers/bluetooth/btmtkuart.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/bluetooth/hci_bcm.c | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/bluetooth/btmtkuart.c b/drivers/bluetooth/btmtkuart.c
-index e1f6b5f42f0f..85c142748663 100644
---- a/drivers/bluetooth/btmtkuart.c
-+++ b/drivers/bluetooth/btmtkuart.c
-@@ -211,6 +211,7 @@ static int btmtkuart_recv_event(struct hci_dev *hdev, struct sk_buff *skb)
+diff --git a/drivers/bluetooth/hci_bcm.c b/drivers/bluetooth/hci_bcm.c
+index 161bcb435476..39525ecff09f 100644
+--- a/drivers/bluetooth/hci_bcm.c
++++ b/drivers/bluetooth/hci_bcm.c
+@@ -226,13 +226,16 @@ static int bcm_set_baudrate(struct hci_uart *hu, unsigned int speed)
+ }
+ 
+ /* bcm_device_exists should be protected by bcm_device_lock */
+-static bool bcm_device_exists(struct bcm_device *device)
++static bool bcm_device_exists(struct hci_uart *hu, struct bcm_device *device)
  {
- 	struct btmtkuart_dev *bdev = hci_get_drvdata(hdev);
- 	struct hci_event_hdr *hdr = (void *)skb->data;
-+	u8 evt = hdr->evt;
+ 	struct list_head *p;
+ 
++	if (!device)
++		return false;
++
+ #ifdef CONFIG_PM
+ 	/* Devices using serdev always exist */
+-	if (device && device->hu && device->hu->serdev)
++	if (hu && hu->serdev)
+ 		return true;
+ #endif
+ 
+@@ -331,13 +334,14 @@ static irqreturn_t bcm_host_wake(int irq, void *data)
+ 	return IRQ_HANDLED;
+ }
+ 
+-static int bcm_request_irq(struct bcm_data *bcm)
++static int bcm_request_irq(struct hci_uart *hu)
+ {
++	struct bcm_data *bcm = hu->priv;
+ 	struct bcm_device *bdev = bcm->dev;
  	int err;
  
- 	/* When someone waits for the WMT event, the skb is being cloned
-@@ -228,7 +229,7 @@ static int btmtkuart_recv_event(struct hci_dev *hdev, struct sk_buff *skb)
- 	if (err < 0)
- 		goto err_free_skb;
- 
--	if (hdr->evt == HCI_EV_WMT) {
-+	if (evt == HCI_EV_WMT) {
- 		test_and_clear_wake_up_bit(BTMTKUART_TX_WAIT_VND_EVT,
- 				       &bdev->tx_state);
+ 	mutex_lock(&bcm_device_lock);
+-	if (!bcm_device_exists(bdev)) {
++	if (!bcm_device_exists(hu, bdev)) {
+ 		err = -ENODEV;
+ 		goto unlock;
  	}
+@@ -410,7 +414,7 @@ static int bcm_setup_sleep(struct hci_uart *hu)
+ 	return 0;
+ }
+ #else
+-static inline int bcm_request_irq(struct bcm_data *bcm) { return 0; }
++static inline int bcm_request_irq(struct hci_uart *hu) { return 0; }
+ static inline int bcm_setup_sleep(struct hci_uart *hu) { return 0; }
+ #endif
+ 
+@@ -536,7 +540,7 @@ static int bcm_close(struct hci_uart *hu)
+ 
+ 	if (hu->serdev) {
+ 		bdev = serdev_device_get_drvdata(hu->serdev);
+-	} else if (bcm_device_exists(bcm->dev)) {
++	} else if (bcm_device_exists(hu, bcm->dev)) {
+ 		bdev = bcm->dev;
+ #ifdef CONFIG_PM
+ 		bdev->hu = NULL;
+@@ -654,7 +658,7 @@ static int bcm_setup(struct hci_uart *hu)
+ 	if (hci_test_quirk(hu->hdev, HCI_QUIRK_INVALID_BDADDR))
+ 		hci_set_quirk(hu->hdev, HCI_QUIRK_USE_BDADDR_PROPERTY);
+ 
+-	if (!bcm_request_irq(bcm))
++	if (!bcm_request_irq(hu))
+ 		err = bcm_setup_sleep(hu);
+ 
+ 	return err;
+@@ -716,7 +720,7 @@ static int bcm_recv(struct hci_uart *hu, const void *data, int count)
+ 	} else if (!bcm->rx_skb) {
+ 		/* Delay auto-suspend when receiving completed packet */
+ 		mutex_lock(&bcm_device_lock);
+-		if (bcm->dev && bcm_device_exists(bcm->dev)) {
++		if (bcm_device_exists(hu, bcm->dev)) {
+ 			pm_runtime_get(bcm->dev->dev);
+ 			pm_runtime_put_autosuspend(bcm->dev->dev);
+ 		}
+@@ -747,7 +751,7 @@ static struct sk_buff *bcm_dequeue(struct hci_uart *hu)
+ 
+ 	mutex_lock(&bcm_device_lock);
+ 
+-	if (bcm_device_exists(bcm->dev)) {
++	if (bcm_device_exists(hu, bcm->dev)) {
+ 		bdev = bcm->dev;
+ 		pm_runtime_get_sync(bdev->dev);
+ 		/* Shall be resumed here */
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
