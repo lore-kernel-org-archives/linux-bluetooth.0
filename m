@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796768413;
-	b=4dUSX8Bd2W3DxJUefTTgsKAnIax0GJhZ8frvF28yN/R90KErRo+M9G0zQtvXTKonBzrX
-	 ko0RjNGTwh+2sQ0IfNc05HXtsQuap/kPv0xiP/DUtniyROyahh8KaHH7ziUefc9Exh0aG
-	 wQXDUJ8to7otms5p+SYcljnIQBxzNNMANc2dWVSksHKQNGPLnes0Z3P9oC13gP4PeDdPm
-	 WBnADIcCBRHIKbjWjQwgTccu1AvSeS0aqlRIgevyGV4Chm4hptVpdBVeTPlgzSxYhi0Fc
-	 3r1rMRM6mKhLstWaxHB5dhiRcrKCyg0Ke4x+XpeKAT1EckP6g363OwXiz8dp2w4+4QQ==
+	t=1796768415;
+	b=Jgbndux4yK7JCf4JEEQucetLxvGM4f0wEwAapNGE8AZ82VT8KIVJ9wLOTBVij8VUT1hw
+	 08Lt8UbApVUExNP53H0odSuUjh1+2zzdEB9VHM6e2fAWfSuYymOSnfoSzu0DqtKe7L0vj
+	 wNiHlLjDJkN3ucQwHcUrXcsQRkcaNmY7iYjOTevZ0L3gStzAC6mBoIBSxtNMfGRqlbTSY
+	 /1HJ3sJKrNBDgf//2lh1AGHjGj6FIugPRXTROslMvfayI3Y4sBxkbwEzJBPneRRVoYwwu
+	 8FyYDhm52TEVLNB/6eiPUf5UTrzVLb081sMlVBCyZAoj0wguUSDtHNq5WUugDPLiU+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796768413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796768415;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=Kq3oZH9DM1QpFYIxOR6GVXTyjGFQnsYZmMsJinXzBx8=;
-	b=faIblN5EUiw0fh61T1Ib40Vrjuf3Y8/7B5BWsOZtgpO3EMZNRpjrShC5X1mYOmTyFLxd
-	 eb+bT242Dl6yGynq6OMPetUFIachyoe8etbSwlppzL9Z6A4jr2YLJ2BFFcsYOks2tq4ar
-	 riMUFY7uAGgPO47A3O4Sw8gAMZe2KYBKKYPi2cYm082ZI00ve0REMVKlGOxGWuyZ4MW6C
-	 loAhP11ybRgzsQ5XGbTK2T+bBTA4/FfhlmWYZfso3T6vVEHT86rb2t+zxKdunXVYQLay/
-	 IkONFGrXyXOCDhivJ8IzTrtN0oK25Rm2PBONnn9kfkBMBDH+vD0EHZRVpdwkvjkeBvw==
+	bh=BMQcxSgLbsklhX8/+m40Uf3zvIquYa1JWf7GMViI63c=;
+	b=3SziprJB/b64P04lPsdGYANCYPy7rPt+G3uKuZbjV3/aMK1LUqAfWSLkhSzWnewVuvke
+	 gpgZxZ0U6rXzwNURfrrE2x6uKc2k1gEgdt9/dVqZEqS3dm9js3jvlXlP0wv/kU1e3+wma
+	 Fkm6yhRLHLXg14Bc8Yo3ZGaWxZy0So+555I8yjDK3Fb/MsSB+OcdG0uqLWVMEDljNd0D1
+	 8CyNjk9rfJkubYi1h6Hr2+NUB3KISmDtVaqR2cK6Z9PzIhWe5rxzDThUpEhV4+/b0IeKz
+	 lof0+zAyxt1sLy9oZRWzBePOHqB70avXM9gMMmrcPzT9029tRxbRp388Kc55NYlQVig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cYObgMgT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eBwpXn/X";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87D78606A685
-	for <linux-bluetooth@vger.kernel.org>; Tue,  8 Dec 2026 22:20:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A589606A334
+	for <linux-bluetooth@vger.kernel.org>; Tue,  8 Dec 2026 22:20:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cYObgMgT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65C571F00936;
-	Tue,  8 Dec 2026 22:20:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eBwpXn/X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBCDA1F00936;
+	Tue,  8 Dec 2026 22:20:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796768413;
-	bh=Kq3oZH9DM1QpFYIxOR6GVXTyjGFQnsYZmMsJinXzBx8=;
+	s=k20260515; t=1796768414;
+	bh=BMQcxSgLbsklhX8/+m40Uf3zvIquYa1JWf7GMViI63c=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=cYObgMgTQdFrSVPbSqXG7s59MufpmClHtXVGpU7emlRSaBb1tAzibb7kXXen37LqR
-	 1Jsy56PF9VtjVfMWjlS7QawIX5jqWDpkGOlnALIHPW42qIwXvZqQpbELHNa4Dv1icr
-	 Z/yqhAjxCIX7OXLJP64uEhw/URUGjXY3wl/U+7feBYXZa/5ev+WYE+zSciJap6t0ZH
-	 olcUolQpfFxmz7RyZic9dAmfYcXDmoUWpFewqIVmUP1KFmJdBywTN0w5arB/j75LUk
-	 RQeQJ73tqaYdvm+/qZQH9FHjWFqunJliAgLZTqaAEGAnoZuHoG3JiVtT5zJuzyu1XI
-	 LgE9OomrglYHw==
+	b=eBwpXn/X+DEcpbhEpk41RpH2c5er8sgezrxaebXY3jjSD+5KKYnf9iPK951R7XStB
+	 Y97wqLq5pnOpexRNRVA4V7u2l/p2kO3OkEJavzTup0ydyEDyBHUflgdbWSgCfh6QzL
+	 JzCb4OraF5Q8VIQtHsKy7+L3x1iXJOyNaDfUJMGNsIDh8e7MUGNqhUKZkL8W+1BNo4
+	 V6Ck1vWdKEWR7wlbG8Wyr2eKjEHsfTovVHGfuK6PxIE02tbot2P5akj/SwUhXAuzEA
+	 d5mf+TqDnB3QR160NapQkh0fF0K7fc7NXbQ3KXFmZVKSbXg0oHW+5vi/O0PzaJFOCI
+	 +MnQM/nJXX7zw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B3F3808236;
-	Tue,  8 Dec 2026 22:20:13 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3A463808236;
+	Tue,  8 Dec 2026 22:20:14 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
@@ -54,13 +54,15 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH BlueZ v2 1/3] device: Add btd_device_get_conn_params
+Subject: Re: [PATCH BlueZ v1 0/2] l2cap-tester: Add tests for changing LE
+ security
+ with SMP pending
 From: patchwork-bot+bluetooth@kernel.org
 Message-Id: 
- <179676841189.1486307.2169892325890043742.git-patchwork-notify@kernel.org>
-Date: Tue, 08 Dec 2026 22:20:11 +0000
-References: <20261208160110.2561649-1-luiz.dentz@gmail.com>
-In-Reply-To: <20261208160110.2561649-1-luiz.dentz@gmail.com>
+ <179676841340.1486307.6308000801626383093.git-patchwork-notify@kernel.org>
+Date: Tue, 08 Dec 2026 22:20:13 +0000
+References: <20261203181442.774979-1-luiz.dentz@gmail.com>
+In-Reply-To: <20261203181442.774979-1-luiz.dentz@gmail.com>
 To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 Cc: linux-bluetooth@vger.kernel.org
 
@@ -69,24 +71,21 @@ Hello:
 This series was applied to bluetooth/bluez.git (master)
 by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
 
-On Tue,  8 Dec 2026 11:01:08 -0500 you wrote:
+On Thu,  3 Dec 2026 13:14:40 -0500 you wrote:
 > From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 > 
-> Allow profiles to read the LE connection parameters tracked by the
-> bearer and add a conn_params_changed profile callback so they can react
-> to changes reported by MGMT_EV_CONN_SUBRATE.
-> 
-> Assisted-by: OpenCode:claude-opus-5.5
+> This adds emulator helpers to hold SMP while a security upgrade is
+> pending and to send LE credits from the peer, and l2cap-tester cases
+> using them to check that credits don't resume an LE CoC before the
+> upgrade completes and that data received meanwhile is not dropped.
 > 
 > [...]
 
 Here is the summary with links:
-  - [BlueZ,v2,1/3] device: Add btd_device_get_conn_params
-    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=ede096782431
-  - [BlueZ,v2,2/3] asha: Use btd_device_get_conn_params for connection interval
-    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=7eddaac985b3
-  - [BlueZ,v2,3/3] unit: Remove test-asha-conn
-    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=4c7132870da3
+  - [BlueZ,v1,1/2] emulator: Add helpers to hold SMP and send LE credits
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=4da565dbb921
+  - [BlueZ,v1,2/2] l2cap-tester: Add tests for changing LE security with SMP pending
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=aa32e7bd2c66
 
 You are awesome, thank you!
 -- 
