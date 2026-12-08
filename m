@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796766338;
-	b=bMyvpzulUVmRtLF15tq95we8UjkOWQ10kxbLDailX7x0PBN9uvQLxYj2Qp5Ob5J4eapd
-	 3Cdntx+sylYnkicL8p8243//dbPB2hQl3ZsJwMk0QGysp4DyQIIsaJksKokrXkT+c/MCF
-	 TEAMtvyTiUnBREuNHczvdUtOAxSTqzDK3ymjc/sgP69PT6cW9R6UUG/ulVa2qVTz17tlb
-	 eezGnh7Ap4/8wqWJ5ceGLlaQyvWcS7aMvY822x/485Lr+qjVCm2mP3jQsTH/BIotO7yqY
-	 ypwVAYOFlNe4vCNApoY+itvLu/5Tuy7rjy5op7pfk7ZwQBKcy3X7fah4xGSdZ2SbR8A==
+	t=1796766904;
+	b=2agXNr0nYgI9sWDydmOA99Rh3F72G5YD9iPqQBpW/UqcgYitf88ZLdyIvB/7/DYBCv5P
+	 FQ7/LOjxEFd+jd+Nokxrj5mvuJZKyYpahLevAl8eev/l4Y79DMqiYdRdnS/4P5/bGl0fr
+	 WX0VCLGSQYSbrPg5Fvk87pAeJs7t8hDQs3MnaV6UWTA6ACh0yPrXcTaZLmicnCrXinhgO
+	 j33Sxe4ViEQeLoJlVakReKmasEwyaoncZwv34iuqZ0vq6jIHzZoVtpHnHRtwnODMf+gng
+	 wbKWhYUaRHIncVoP9do7qzGeNQCx0VbqMJZh9HMc2Vg08eGPrtxD9n5wIzhSsZC+X2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796766338;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796766904;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
 	 Reply-To;
-	bh=p6nLq2nNCcF0v3iFKbuiMNDGK8yZVwhArF5BN6bjAdc=;
-	b=4f2QVeVQkybsftypB0G5XpCMasj/3IriZ6+uhHD1y0Hi36SE225ZZQLi5m4KWcBeuXH0
-	 R8rOap7hSJppcL9Zqe/FrhZyofZxv7viL++UyZ+vWPphdm9GKDbpVOnNYuQD/EySlfOn7
-	 LJ08Lv5RKgDJg3VJQMr06jaPeDYKmmD0gnExDeEIFZHybIHJvaskkwV0mHKCHNQMCuFY7
-	 i7Q3E6SVsA3qspbuXXAacxnUzqRLZnuXR253fhNXeVvmzLe9uTlxhscvBVriQCKNbGXKS
-	 +jzj/cpkenXKX3H/wN18IEdLNV4GQjsGejF7TrMLZW1jc/T6+TVnMWYUuguDsqWM/SA==
+	bh=xav00hF8v2v8T8v1nE7XXCj19Z8UZ32Kl1FP3C5Bomg=;
+	b=2Tn3PCvaHgu/LKB39B0xBOPvpvoDZKSErZysdcg/8EJbgUrDFcyaGQNtoj24W3kTEg1l
+	 fzESyXNRkydXjUiLAAj5u1yw+UCQzOuGOzFXt4LuLd2tEs6DZymTMjl2NT/xYDamE0Raw
+	 UqM3Koy+zjO8GDFeP3hhMna5Pd06+MpLWsu1iZy02PURZUIk5CMrTu91kiotzfqX9wOyA
+	 w6zWOUl99CaNB994y0lkA8uPPzQGuhrk+qc40tZjWGuALxkP6o03OpsIroFRzlDDOPUuV
+	 4wbsV5c6+I22riyJJX9FXLEnAsq5y8WgoUM27nfHJcjLrDv7acVOTC0URZ9IQE2b+og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lAoLEMTd;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JkYChkXa;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 046B3606A330
-	for <linux-bluetooth@vger.kernel.org>; Tue,  8 Dec 2026 21:45:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 046B3606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD30D606A31D
+	for <linux-bluetooth@vger.kernel.org>; Tue,  8 Dec 2026 21:55:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD30D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lAoLEMTd
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so376660c88.1
-        for <linux-bluetooth@vger.kernel.org>; Tue, 08 Dec 2026 13:45:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JkYChkXa
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-170135e43c7so309256c88.0
+        for <linux-bluetooth@vger.kernel.org>; Tue, 08 Dec 2026 13:55:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796766337; x=1797371137; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796766903; x=1797371703; darn=vger.kernel.org;
         h=reply-to:references:in-reply-to:subject:to:from:mime-version
          :content-type:date:message-id:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=p6nLq2nNCcF0v3iFKbuiMNDGK8yZVwhArF5BN6bjAdc=;
-        b=lAoLEMTdvK92vwS/L86diSo0KwMRfG4GEh0v20c69rg5BU1GaWqNtReAW8COIY77Ab
-         R5Dy6rsSF4G28/l0zx4aDbuHKs/zSV2WdLz3DdaVM2XWvIl0JXTV4lygKd+MFtksRAjJ
-         Xb4DVI02zpQkaq/ulqsoOYpSoCo2xQopcvD5RnB0oO3vbEcknBdbVvC4E89UMVLW2pwT
-         yxtr3qnCHFkij7Ts58kSrbogV1JWK3hgqHwnd+Z4rE0+siAhv4axAEpbxWCYX/DpLotu
-         QnuhTL/Fa6fjEFCAOcCgH1cUS9tHOa3GCm3m7J6+9PZEz82PX/8LgnYv2+vJtXNBdOi4
-         hWYw==
+        bh=xav00hF8v2v8T8v1nE7XXCj19Z8UZ32Kl1FP3C5Bomg=;
+        b=JkYChkXa238c6Dgj5NIY4jexsYuHDqIZmiy7rVwBFs1g4SyJxy8f07JiORBHIHg9yi
+         rpT7rMw5+n/G+V9RwWH63totIpmnkuy54Z5T5GL2pPHe5FQdulMZLF5DObkbmxvp95Kl
+         3LsCxCNyybX3CE0Z2ust6ScOUsJud8qDDnBIRm5VPsXJkd1pQbVAgQPqgtfD/Affj/YD
+         gNqq+4jGbxIBpnpvPCt/FRgw66+1gOJKPmsMFpVYvds8bi4G6/jMp0RCDJfuO7TS+Z8Z
+         93R5FXEMab5vAFmunyU4GUijiwXBZEskFXScVxG4af8lMH2NgSkxt6uUTkcGZjLukLeX
+         Cj4Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796766337; x=1797371137;
+        d=1e100.net; s=20260707; t=1796766903; x=1797371703;
         h=reply-to:references:in-reply-to:subject:to:from:mime-version
          :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=p6nLq2nNCcF0v3iFKbuiMNDGK8yZVwhArF5BN6bjAdc=;
-        b=G4G3PXt18qI09hPeDnKgyStX/RwA9K9AgRK0wi+TixdrOd90z6COudrskAVElEMCxp
-         37zN0j77o20Yn7FQNzY1lIIOSZmP7PCkhtjiJJ7w6ScaUbuieYLOCnlp3mQvmUaczjkc
-         tyPbzO/qJbDoRmllN6uknIbW8IIQxRp8VT1+dM6jJPBlHMSqPp1W7PGMYugz3mPzwgNE
-         sTht+y/7eYDMnIAq7mzBmy3wyZKzXKSYUn0N9YGUUyMLwFHY/KyfTui0OlwTvOQO4bpy
-         ApX22W0Q6V8NGs8t9ZW82f5pbQNpmoO84TZBLJ2M3GM61izDSevooAgidHGllIoRoybA
-         TcCg==
-X-Gm-Message-State: APuU4Z8L3S+fEmtD5F34x1i2Vp1LiqPxkiQekQBGhYLZK8MjW8OidyWW
-	aUXleG1dNr3ziyhJ3sqNEHpUUCCgIXrsfQjo5vN5y5Xes+0K6fgSJ+VwULAhLg==
-X-Gm-Gg: AZFdTZfqTfFULGaX2QfzgLAxIiOXSM8PKg4dTo768FSrDc5do+5jsEXhzXoNhXHuuO8
-	JxFic01hzA3XSdXv7JFuFlvjTDQv4TyZqZP53sPwwGketR1JUbDXPZwTNK12IOXIY0bJeQjbLRc
-	gaBQ52ypQOzG+PCv1eGBjTBY8dTCKfn3t6hHrWEboEKBoOqyONyvc0R6wtmMXYajQCKYUSR1VIM
-	ZsBIYaLHcp0R5FclN5foI0kZjXi6w4U+wxxgy/Q54zDcZf2rT3ejvWDa85UKWiWkBbSKN1pnHEQ
-	tXPKc3nPshVYHSEkqsk0TWII8W+6SwkQLl86JBNibwqDOr2EIDOwV4stwPkLAI4FvV9sqG+voiS
-	3XXKaesjxJNh5p+hotpaN0jrGiVeD8+/ub7kNnetNDa1cPNljQQwwnxCl1eFJP+19SETw3oEWeB
-	5Qwk9/o0mRc2FVCFvMAwGLwdhaSLHl0pMMlxYgkt2GWSy4aevVHfYLUUrrZgqa8/xUIH4V2PXRQ
-	sjtRnisYJxUtcguofXPVdDg6TpnycbPmEGbWkLCyGvtUPeZeWhzsMxvkek7vQ==
-X-Received: by 2002:a05:7022:b15a:10b0:199:4f68:7710 with SMTP id a92af1059eb24-1b5fe71388dmr383517c88.2.1796766336664;
-        Tue, 08 Dec 2026 13:45:36 -0800 (PST)
-Received: from [172.17.0.2] ([4.242.198.114])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef97905sm639022eec.16.2026.12.08.13.45.35
+        bh=xav00hF8v2v8T8v1nE7XXCj19Z8UZ32Kl1FP3C5Bomg=;
+        b=jcdn2CJ8Ddah4WLNH3vmJ/ISE4jpdF1VfJMgm/485JIo5lTLosQX45S43dVWGivYbo
+         3LiIlpG5/ZsumwTWzg72yqiPJdJ99KxwTvcKG7G6nk6YhyUdne+iNuzpD02Im/QCHCwj
+         C7ha4o01RWd0bZj5uv+vXFyCpcI7ZLsDaeLFC3G8iXh/mfjJWWVaE8p1v8qOvTfGFQAw
+         A/0J2vu+V0x9886m7ma+V9/z0TswiVB5epAS91UtOZbnAywd9N2y1/8rBzeUnL85EuZn
+         1qtMC2OONTopunTRaT4JJzxc38abluC8vD2KC5Smtcff6hBCr2q8uaZVnSumFCD/9lXl
+         tmjQ==
+X-Gm-Message-State: APuU4Z+AeUFFgoq+1rOb9rpCENIVvNOJIjZc2jnZ8buHWjmH0XiuMCpB
+	YsZwLnE+LcQtSFm2PGi25/03epUSBmkX77Xp2ShiauzeF9yAyG/Aqz5GYsY/9A==
+X-Gm-Gg: AZFdTZctneC/iO9UFSeGqlkeWhIAxbIIfsCb+sqvmjd/iZY8EjwsBOBjQodXUW5IZSY
+	sv+4krSsulLRLSeJK1hiSURlhyn0SjZ7Wgk0WL6ZOLxNbi/fuS8my/AOi7vQg4+dKz6kp55BryZ
+	3vD6PFFr16xhfLLCHDmIUdmROGALjP+Od9sbL2bKWnhpdox9HNi/I4ylU1fj8qOSeMVZO4oVQl7
+	MWs3GzMZ4jy2ef7Uip/cQbPGL+8SeT703xK+IyliMGkdK5g+9zq+P9EAfS62OwDg4BrrK8PJy2s
+	qEK29n4Y/3kyAltmhTkb6aOWj8u15ijdGbNTGYMMiNDfjChXKrIvbq4TIHtLFH0BCluD+XCILk9
+	uI4TAdNwl4qntlkSgMk2db/mVZBeztN38ApZq/fPT+L9CKyJA4Yr38Qw5QJLQQgct03zwN5KXro
+	CoXUjPCrQUI/nh1/sIz6+/pWvi+IgsQW3m/KseYyjxm5xF+B4PqfU7mNAJSjW4CjSjgt2LP8wM2
+	HTawqVENTgo6Nj02VLu/2CB3Th4MvMfk9PHi3QyogE/8guIcPqSQGphlQ418xg=
+X-Received: by 2002:a05:701a:8148:20b0:1b5:4dff:8b67 with SMTP id a92af1059eb24-1b5fe88155cmr401264c88.29.1796766902747;
+        Tue, 08 Dec 2026 13:55:02 -0800 (PST)
+Received: from [172.17.0.2] ([52.234.40.192])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe6b4e7bsm1324449c88.15.2026.12.08.13.55.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 13:45:36 -0800 (PST)
-Message-ID: <6b187a80.be2e0958.23fe2c.b625@mx.google.com>
-Date: Tue, 08 Dec 2026 13:45:36 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============7373370659482589167=="
+        Tue, 08 Dec 2026 13:55:02 -0800 (PST)
+Message-ID: <6b187cb6.8af4976c.341d6d.36be@mx.google.com>
+Date: Tue, 08 Dec 2026 13:55:02 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============6772257309874628841=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,13 +89,13 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, akolesnik@astralinux.ru
-Subject: RE: [BlueZ,1/2] gobex: Fix unicode header length for non-BMP chars
-In-Reply-To: <20261208153101.203238-1-akolesnik@astralinux.ru>
-References: <20261208153101.203238-1-akolesnik@astralinux.ru>
+To: linux-bluetooth@vger.kernel.org, simon.mikuda@streamunlimited.com
+Subject: RE: [BlueZ,v4,1/4] doc/org.bluez.MediaTransport: Add Mute property
+In-Reply-To: <20261208162039.2591293-1-simon.mikuda@streamunlimited.com>
+References: <20261208162039.2591293-1-simon.mikuda@streamunlimited.com>
 Reply-To: linux-bluetooth@vger.kernel.org
 
---===============7373370659482589167==
+--===============6772257309874628841==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -106,61 +106,31 @@ Dear submitter,
 
 Thank you for submitting the patches to the linux bluetooth mailing list.
 This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1235863/
+PW Link:https://patchwork.kernel.org/series/1236015/
 
 ---Test result---
 
 Test Summary:
-CheckPatch                    FAIL      0.78 seconds
-GitLint                       FAIL      0.51 seconds
-BuildEll                      PASS      19.44 seconds
-BluezMake                     PASS      293.19 seconds
-MakeCheck                     PASS      13.87 seconds
-MakeDistcheck                 PASS      144.04 seconds
-CheckValgrind                 PASS      354.67 seconds
-CheckSmatch                   PASS      280.17 seconds
-bluezmakeextell               PASS      99.20 seconds
-TestFunctional                PASS      1183.20 seconds
-IncrementalBuild              PASS      297.29 seconds
-ScanBuild                     PASS      1122.63 seconds
-
-Details
-##############################
-Test: CheckPatch - FAIL
-Desc: Run checkpatch.pl script
-Output:
-[BlueZ,1/2] gobex: Fix unicode header length for non-BMP chars
-WARNING:COMMIT_LOG_LONG_LINE: Prefer a maximum 75 chars per line (possible unwrapped commit description?)
-#123: 
-ERROR:gobex/gobex-header.c:130:g_obex_header_encode: assertion failed (utf16_len + 3 == header->hlen): (27 == 25)
-
-/home/runner/work/bluez/bluez/src/patch/15067509.patch total: 0 errors, 1 warnings, 24 lines checked
-
-NOTE: For some of the reported defects, checkpatch may be able to
-      mechanically convert to the typical style using --fix or --fix-inplace.
-
-/home/runner/work/bluez/bluez/src/patch/15067509.patch has style problems, please review.
-
-NOTE: Ignored message types: COMMIT_MESSAGE COMPLEX_MACRO CONST_STRUCT FILE_PATH_CHANGES MISSING_SIGN_OFF PREFER_PACKED SPDX_LICENSE_TAG SPLIT_STRING SSCANF_TO_KSTRTO
-
-NOTE: If any of the errors are false positives, please report
-      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+CheckPatch                    PASS      1.68 seconds
+GitLint                       PASS      0.86 seconds
+BuildEll                      PASS      20.78 seconds
+BluezMake                     PASS      314.90 seconds
+MakeCheck                     PASS      15.01 seconds
+MakeDistcheck                 PASS      149.09 seconds
+CheckValgrind                 PASS      362.12 seconds
+CheckSmatch                   PASS      325.26 seconds
+bluezmakeextell               PASS      106.49 seconds
+TestFunctional                PASS      1278.11 seconds
+IncrementalBuild              PASS      352.27 seconds
+ScanBuild                     PASS      1234.89 seconds
 
 
-##############################
-Test: GitLint - FAIL
-Desc: Run gitlint
-Output:
-[BlueZ,1/2] gobex: Fix unicode header length for non-BMP chars
 
-12: B1 Line exceeds max length (113>80): "ERROR:gobex/gobex-header.c:130:g_obex_header_encode: assertion failed (utf16_len + 3 == header->hlen): (27 == 25)"
-
-
-https://github.com/bluez/bluez/pull/3000
+https://github.com/bluez/bluez/pull/3003
 
 ---
 Regards,
 Linux Bluetooth
 
 
---===============7373370659482589167==--
+--===============6772257309874628841==--
