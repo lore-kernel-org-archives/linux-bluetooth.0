@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796746570;
-	b=Tk+lfhFNhDUWWx3iZO7Eanvih3sfNjbWxitjHqGDMLuh9fXxsYfF0FWc04Cbdr1y7BD5
-	 VNGZp7DLp9WXQpIB6DVUm9i/0vf7OcVbpIaWnnvzhWFnkZXV661oJpn2LN1RXicvJDWDr
-	 PwaSAbJ495/ds7nOf+s4aQK6ksPwBOl3ZK+bD08mFbiQAJrFrUsgTf4k5V6WIz6+7GtTL
-	 tvBi+sjWIOlx3bflFh70e9OM8qm+f71IuHx5OCWoP3pv411HQY4WFiv0qRA5Yqt0sj0Gh
-	 CBfp5jIb//qBKBdmfESXmmifkHYbQXvbHUgbTr+xfTLLmC0ctBCKD/Xl2/b1K+fpQ2A==
+	t=1796746715;
+	b=iWWLNivWbKFNQLSzW6yqKLmfM2ZDXcTHvJ/OyopUFNYLWM/EDKQaZIbGB+0sv5ojmDRs
+	 HDZDiUP2LtU37xqkRx6FI5z2of34H3yNA9MuO7JAOgYAdb+B/wh8/nIxsQwN60EGBZeIe
+	 TJFXB30L/sq1WG3nJHqs9wMYp6eOeSENDK/2bwXaeYOSCeJDDIdCstwOzx3KOxptxIIy5
+	 RZds3300ndOzCJc1UVD+oP1Pkh8JkAqfJKFINNQK3vpycpy9Y2x5LSTbyns14Ctq3ZjnG
+	 vhmgkMgDgC5d0CkDbh9KrqXerS5r1x88YkfSimb0JDftuaza6Ook6AWBYFX0fXZL79A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746570;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746715;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=pdBPxwxLgy1sPHUdnzSQ8eA4EzJinIfbMojSltIADGo=;
-	b=z1aumiMzmFTan40Q5dVw8sMneCY91tZ6aKPKCmoE4qmG85+l9rbB6GEmhEOQcJ7O3r/K
-	 zK6EAQhpBhnj0tQUs5WbpY2+5x/oNeK+jk9MtaQEpq/9gvFPqZrUctsvzxDL2l3lf1N+S
-	 xdKYta5fqV+b4A1Zz7OpqiPKhVo7ylhPPA5R1xSWKd82wn7KcST6X7rI+nFIvgCbIJfDw
-	 rbtzMrELUTet6edyh8w/VagGbfqfsbuKpPtmVCjtngBCcFRd3Aksb46wzGxrjeiRGZU99
-	 YbWThA3bmsCMlbR/dt4y61MhEVRX28tOGpZE+N0mntsGSV6UqDFFLQlP/0B9pdy4Rhw==
+	bh=q79Dod8dkSBKVwyhRUTVyWGHtLgS5QkTeIl10J+iIgI=;
+	b=eKolMyckfTLPdfRaESzTiTH997tZz9yr0ESdXUj8YNUMI15S2Gxos7hDtzsJuBh0BD2S
+	 l/QmPE9ArD+WYKA+ekgjYJu6gC0fwg5kD6aOPHPbDxVOnemCp35Ygm60Qu7GvK0i0k4yb
+	 N3G3Kg8LaZPwLEFDNaoV+0uq3I9+/XtB0I+hr0u0dtgq+iQy9+pRR7f+FrolFcyDMBZU5
+	 D/Sm4U2XeJEKVPZ0y3xqmZMxC/W+pOpr3wPmX8hr2P4TPM3LxI115I1ZsGEaqF5CtnHU7
+	 0+dNSGL5ORNop7UZV9mEWljfmenQXLMXoVCXpkTpTCE6qaGEDkvqPzJWZEP0eqM8GQg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CXlJPWcF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z2LNB+ru;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
+Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B81E606A336
-	for <linux-bluetooth@vger.kernel.org>; Tue,  8 Dec 2026 16:16:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B81E606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5735A606A32D
+	for <linux-bluetooth@vger.kernel.org>; Tue,  8 Dec 2026 16:18:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5735A606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CXlJPWcF
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b51871c5c4so8303257b3.1
-        for <linux-bluetooth@vger.kernel.org>; Tue, 08 Dec 2026 08:16:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796746569; cv=none;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z2LNB+ru
+Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b4f4095a7aso422367b3.0
+        for <linux-bluetooth@vger.kernel.org>; Tue, 08 Dec 2026 08:18:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796746714; cv=none;
         d=google.com; s=arc-20260327;
-        b=HzdaX7g5jtH0zOwgbO2lOi4+lq9vKTkibhMaiL3URzlhz/2HyeIGVnI0qW/I9pcxo1
-         RHpnSmYE///Z6VH+0f2Oo3WUdjLw4+wudpZ20uuq7JnjUiocD2MO1ux5gIbskPzkEiDY
-         2YqdTJUdluO62kirgKwZEzPlN2kK8iDia69er2hfEPCSP4w6SbfBwVd3TDPBKs4FLNKs
-         EXC0Z8OhNY6yonyRaXphF380MilMnhm/r1sI42HCvhsfheChETzOg+JirebxFjrtkKB8
-         OjDJ7abbQ4bGuJZk7KXMZVhxs5bf3q7t/NBX/9OWMUpEcIVS7XWoD6RnT05GYK+qiQx8
-         gVDQ==
+        b=VwW8WwiwENJ172eYkvho6ttVKiWxLB6QsJsxifO//lmLAVqYVc54WN4fioJ5XHW0E4
+         Sz9XD+cyMyjD7bPuJOnV82IXbZHqXJ/EYKciSN0Rd5HrIwtTXTd4VtI9ZHOThb6lqSl4
+         MqaQYzSYCIUFJXQcWMwxpVDip+tUYlpX2RocHrLlKsKPAMt/mwxsDLU/L6yCxSflv4sB
+         vQ1CWvoERpqIfu1IykfduM3HTa0iaw0GLjjRbCOQet/ytjxuKTwI8kxVdPEQ1FxvjYlx
+         FmztfZ9hQSQio7QPqNc0BpO8bBvnSlYhGUzLYKEsAn43AR/UBjEgPe6vfLxz5ab3UoCn
+         OyQg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=pdBPxwxLgy1sPHUdnzSQ8eA4EzJinIfbMojSltIADGo=;
-        fh=K6t3n2NiwvssPsUxub9j3W1E5mUGsVelP+rXuaTd6ok=;
-        b=M+/9zB77DYf0jQrrgRiqzEmkULdNq2ia8156nhSsM6Yuj337dR9cy5CePsZy506gFy
-         Bpnc+N7q0k9xwY7RYK7ZwcRWFEO27oseXcZhQId+zfWr9xQ3PRpIxJgNIaWyMbK3ljwV
-         vFSVA5npWpNJT/F9XWyh9PuSTb49RhPxcs4LEa8S8LnDIfni+j+MFoZAmnSBtRNA+Et4
-         zKwQ1Y1NPmb8UacKkjQEnZpF1jpj5xTO3M64FdInE/pGmVwiV2CoC2G9LpglxMt4dq/Y
-         l29G5rcHvOVJJxwexgDoZareHy1SD4UI/UQARQUwtlhRwwzNHv44KB8r6MsllIfkAoxG
-         R0KQ==;
+        bh=q79Dod8dkSBKVwyhRUTVyWGHtLgS5QkTeIl10J+iIgI=;
+        fh=0TRVjPNUGCcMZ+5WLG+uVaB6Me70KNh38EMv6b8jbxw=;
+        b=CG8fPDvIGr8Md9Nc+gCoQYwCCyrKXtnK8sGFELLInuXlN0nfgMV2z/BYE2c3bfVLEM
+         F182lA7CxniQjcg4n8ElgMRrZhypVBxEiPHqFqP1jVXR3JmY4707ATGm2pYhRH3+Kfno
+         lMojCCxTEWXDuBmHLUPZcFz4DOyOYrFwce3vstZHpRstSKs03jJBp6BSTw9Ya2D2MO0F
+         Cox5Eaj7RY0RUGII8BZ6Y6Yhcs5zIoBFJT2+B4UGipFBKj4dHmxP1Ldl8MoJgw+VDShQ
+         280GILTSFtwk9ZE/F/om4a50Ut/ulepkEUqB9MQI/2M6NoewUzCRXcXObI8lli9Qf+JS
+         vDTg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796746569; x=1797351369; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796746714; x=1797351514; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=pdBPxwxLgy1sPHUdnzSQ8eA4EzJinIfbMojSltIADGo=;
-        b=CXlJPWcFriitj9loEbAs7ULCqLImYVrqxWmX3WcsBRUvE2ZDP6V1k1cydTxTGzNJA8
-         JpciTWC98AhNHgaIQhum9CufDcTMtJo5LY12QBnNDq3ZdDUpynFTPsGmMKJ+Mj3L1ZP+
-         jPctOaXdXNdFfdMsC67g6SAKb/iB56H6JB9UhYMs+So6EQ2muwxiL4FtAjR9VfpsaDwX
-         CLqEw4bXKeyjcToFMtdwS6OM2igPWLjEqBpYOblPz2b/MKUvf0xeST4f7DU4UehGE46l
-         4Wye69vhUzHL/2vZMvBhmn7GdErkJWgVNgf7anSJsJ91X8uNx89BhPLyjgsvtPfLfMxq
-         Dmmw==
+        bh=q79Dod8dkSBKVwyhRUTVyWGHtLgS5QkTeIl10J+iIgI=;
+        b=Z2LNB+ruvA7gvo8KK32QFvcwwGeXInEqk8Xx/V/BbiWs5HPCsIWCnqoAB7dSYOekWF
+         oeSf81olfTxeJ/uED16PuINXiIUCxJSKsf3tlEw1hdyd+oC6hKByhJY36YtReKfqynqB
+         /LHG169G9Ez/Z6x0QsWy8xhJhA19OL2g5Cxzvgd1UA5GuYeucsndgQ+sOpvz6yDNNmEM
+         wdoeMRB6p9/q9hY6fOKjCpLfD4fZiVjPIjyQWcMtj5DzRVn+vXGMHZ+3nOi3iP/Hk9Jg
+         pd1/6tLQfg5IKmac3uQNJeEnIa3hLMZXg7VJVua10uJiBywmZCWaoeRt7HkiU5yCND2Z
+         j4wg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796746569; x=1797351369;
+        d=1e100.net; s=20260707; t=1796746714; x=1797351514;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pdBPxwxLgy1sPHUdnzSQ8eA4EzJinIfbMojSltIADGo=;
-        b=U0QFpI2nnAO+mWZfYtm9p9k1zMRcKujzsL6sUfbqq+DSD2J332VgVHcKLU9nmvuEza
-         fzjECtEGz1KkyvRh/TX8T3wvY6Rl39ZbSG3h52E/b9Jbv3kuvi1ZpB+zXu2Gh4JgfaWP
-         xCve0Zw9KWeD2KWGRwAHcVQkcVqE8ptmEilPcQsusZE0XSesrmS3LTMzgygVBUGQ5PUL
-         tzKREXZxVDLXcK6xzjoSCYMstgOzsGlWz9i9GnBp6CQS5aEbUysAMSXUjVIPw7gUQq4o
-         vKgmtpjo+fsw7Bl3kECZ2sIxXgMy8YnjZkrVyvS99oZXfIoRU8DOs9skH3CxLnSwUU8Z
-         yXBQ==
-X-Forwarded-Encrypted: i=1; AL+hErGnY8jWxiVPH/hrMn37nbR43Z2GarF8dFo4Ydmust4n7mW9HL352XZZuT8akSCVgSCSuHsH15HwDeiAiDxJPiE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE3NbHixHglMIoEjwPSP/g+kEP3CbThz/rLEHVGNE0ulUhJxo9w
-	JiZE3OXz6NLLbfCowJv0W1BD+5Lhq+9SbtTk2OsIX22/DrCnWt4bjXNQWC/TLHna+iwq0ItGFyK
-	Ob5VxDRogmVZjNqWk899BH9VDGs+aRdg=
-X-Gm-Gg: AZFdTZfxh2SpqJsIjAjSzo/TEDVbaVkrz8mnH9o+U+bEwfMHspSX/w7GQA0Mv2TRNmn
-	IYGNjLQAEyQOMyvFB8o/2Hws0vledirX0Wc0whaiRNWfRQrEQmxt4buOdOWfMtSpFNRA/IsKaRw
-	Wokg+tmEROLJKNfPxLn4IfoXrP6rzDhPJvbG/qDj1hxfxONiWnSnvQzuBx1Ag6XB5Hm2dbqN00d
-	rDJf8leOA4lrS8nHpDCYKHNxWrhIr99toyDQMuzUB3LYsRp3NJPL5WE1V7QmXWAMl513kmHey1d
-	3RnnMplLYHuQbVoP2bED1tCTpz3+DNekU+Wa0fhLqN85cefFgrc7o2kxVlMi+uXG8oabXB4WX/V
-	NCwjJvqcgtRWFBktFZkVDMzCg4BHPPD++2bHGocSAfikMdgQfB+vnfehtlhDqzwVVh/Cv8SL8KT
-	06cITbmLBl3oSZUDz3J7XMu0l+GQlDEOAzqIcSAjIAI/gKepa4s0F1Tlep
-X-Received: by 2002:a05:690c:6606:b0:8b3:b01:74c3 with SMTP id
- 00721157ae682-8b724e85348mr15554027b3.23.1796746569001; Tue, 08 Dec 2026
- 08:16:09 -0800 (PST)
+        bh=q79Dod8dkSBKVwyhRUTVyWGHtLgS5QkTeIl10J+iIgI=;
+        b=CEiR/RjHsuLB7fz8qCLp1pCv+ICoWytMpEWqXej1rLFqtFzhlkqwyhdVJ81UWAaw+9
+         Qv9NyaIPDFuk9jSwnfZ0E0KV7AQrYtZmHqxaYgS2tnbDH6Gi083u8sfIoTqwc4kpKWIw
+         miUtcaCQywjdO5fXBDx4uhY+XjVohJe1eXdoy8ZrcDfRBUKIhW/MTzZRAPVQsm4hrZZS
+         ffDq5X1OhiH5jjCgO5g9JQKF174wDfByxCQ0Xbu3OxqMLYPIEzR4oiK+hyBNDeyNPsO/
+         WfLXwrTo4bssR/ivoVEJ0KGYKnEXZKZUlVD4F2T5bDozXLygLaFPsYTAIgempQQBHiue
+         XoMg==
+X-Forwarded-Encrypted: i=1; AL+hErEcmfVR/0xCqbLpuivvnD1tdcA58lqAl3sb6+akcNTumdDi4BTq5PCZXnLr+e/bUuhn0UwPoh2L4dbWGc2yx8M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHXQuRkFc7q2+06+MS8PZ5suTpJp48Gx1xXFZ68PAVyL+Kw2dUW
+	Rl33rCvaLliJ0qUsQ8WkBcYBmDVGPX/6ecKGeyljlNL5AHXI4ON8mljpdcNZkLA4S2o7+fZW2EA
+	+1Ot14EkWtnO+EDoCvgRPYMBBXUOKGto=
+X-Gm-Gg: AZFdTZf5QY3m2GgCbEiJ4/x3tPhQHVfHCbXkxHU6EMlnOW27YwtvHj+MiVTAkihFqHb
+	SSjj5EUzmdpmeDiJrwSE+RdyBQNiMVdSIlXudxiUYCOW3nfF8w0DrdxmCTbvq7yb8qL/e45paU2
+	7BObOMPITc1ff934Tu/ab8b720FJYy6X7LDKhGV8n6ZVItjZ+POUfQAzdw2WmLGkp3ECNHztfAy
+	7sv5JUipEvmYG3w+UIH2yrqPaq1bsukFUevhBYq+5ToTkzEXLu22ZPto4AHEszykNPvrykJ+WEG
+	0UoqigHcCydztbC04IHv9muACV61ESDkgddmF8Dag/4EM4k63+CeXea1QoLqe7SFwFdv0tGTT+j
+	3nXm85wHrQtYiah8W+96ZgeOkKwYEiGqBHvsjSamC+tOsAmNizL0HedQA2BrxcqOPX1x2Qq4BgH
+	djknCOT8ZFCtjmSGuKckC50RzGRZMgUyYYdibUuuCM4ByUguif0p/t2Qdm
+X-Received: by 2002:a05:690c:dd1:b0:8b0:d785:b850 with SMTP id
+ 00721157ae682-8b660d70becmr72995017b3.29.1796746714221; Tue, 08 Dec 2026
+ 08:18:34 -0800 (PST)
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -105,83 +105,79 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208114537.148960-1-dev@deq.rocks>
-In-Reply-To: <20261208114537.148960-1-dev@deq.rocks>
+References: <20261208103451.2650992-1-hildawu@realtek.com>
+In-Reply-To: <20261208103451.2650992-1-hildawu@realtek.com>
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Date: Tue, 8 Dec 2026 11:15:56 -0500
-X-Gm-Features: Aa3M54qVgaP7F-kRKH7mq2703WFfacQm9_zct4LgRrkOeq_3XxhwKG8s3oPv0KY
-Message-ID: <CABBYNZKeaFbpbnMER7DhwRLEk3sAJ-7bME86JHPhtuZrEh19eQ@mail.gmail.com>
-Subject: Re: [PATCH v4 0/3] Bluetooth: hci_bcm4377: resume after ACPI S3 and ASPM
-To: Andre Eikmeyer <dev@deq.rocks>
-Cc: sven@kernel.org, marcel@holtmann.org, j@jannau.net, neal@gompa.dev, 
-	asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Raymond Berger <ray.berger@archive.org>
+Date: Tue, 8 Dec 2026 11:18:22 -0500
+X-Gm-Features: Aa3M54rcWqa_6RZIjV_uykW9hVnS1eKby1qAW4v1lRxH-mZioCRLwLVBjyLFjP8
+Message-ID: <CABBYNZKSdPKi0QRwMuW6_xv0eW=CLAeYTr1=yKYiR+KAJwb2hw@mail.gmail.com>
+Subject: Re: [PATCH v12 0/2] Bluetooth: btrtl: Add firmware format v3 support
+ and RTL8922D
+To: Hilda Wu <hildawu@realtek.com>
+Cc: marcel@holtmann.org, linux-bluetooth@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, alex_lu@realsil.com.cn, 
+	jason_mao@realsil.com.cn, zoey_zhou@realsil.com.cn, max.chou@realtek.com, 
+	kidman@realtek.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Andre,
+Hi Hilda,
 
-On Tue, Dec 8, 2026 at 6:45=E2=80=AFAM Andre Eikmeyer <dev@deq.rocks> wrote=
+On Tue, Dec 8, 2026 at 5:34=E2=80=AFAM Hilda Wu <hildawu@realtek.com> wrote=
 :
 >
-> After ACPI S3 the Bluetooth function of the BCM4377 comes back without
-> its firmware. Patch 2 probes it again after such a resume.
+> This series adds support for the new Realtek firmware format v3 and for
+> the first controller that uses it, the RTL8922D.
 >
-> When the previous controller is still being released, the re-probe
-> registers the new one under another index, which runs into the probe
-> return check fixed in patch 1. Patch 1 is a fix on its own and goes
-> first.
+> Format v3 replaces the flat epatch container with a section/subsection
+> layout that can carry several independently configurable images, selected
+> by key id and IC cut, each with its own register fixups and optional
+> per-image config file.  Patch 1 adds the parser and the downloader.  The
+> new code lives in btrtl_enh.c, which is linked into the same module as
+> btrtl_main.c, so the lifetime of the parsed image list follows the existi=
+ng
+> btrtl_device_info and no extra module or symbol_get() dependency is
+> introduced.  Support for the existing v1 and v2 firmware is unchanged.
 >
-> Because of a hardware erratum the driver keeps ASPM disabled on the
-> whole link to the Wi-Fi and Bluetooth chip for as long as it is bound,
-> which holds the CPU package at PC3. Patch 3 disables ASPM only while
-> the firmware boots and restores it once the firmware runs, also after
-> the re-probe from patch 2.
+> Patch 2 adds the RTL8922D id table entry, the matching quirks and the
+> MODULE_FIRMWARE() entries.  The firmware binary will be submitted to the
+> linux-firmware project separately.
 >
-> The Wi-Fi function of the same chip needs the same after S3 and goes to
-> linux-wireless in "wifi: brcmfmac: pcie: S3 suspend and resume on the
-> T2 Mac chips".
+> Both patches are needed for a working RTL8922D. Patch 2 depends only on
+> patch 1 and the series should be applied as a whole.
 >
-> Tested on MacBookAir9,1 and MacBookPro15,4.
+> btrtl.c is renamed to btrtl_main.c so that it and btrtl_enh.c can be
+> built as one composite object while keeping the module name btrtl.ko.
+> The CONFIG_BT_RTL option and the exported symbols are unchanged.
 >
-> Changes in v4:
-> - Rebase on bluetooth-next
-> - Patch 3: restore ASPM when the probe fails before the firmware runs,
->   keep Sven's Acked-by, the change only touches the error path
-> - Patch 3: the commit message says only that the package no longer
->   stops at PC3
-> - Add Raymond's Tested-by
+> v12 addresses the Sashiko review of v11; see the changelogs in patches 1
+> and 2.
 >
-> Changes in v3:
-> - Rebase on bluetooth-next
-> - Patch 1: shorter subject, add Sven's Reviewed-by from v1
-> - Patch 3: add Sven's Acked-by
+> Testing was done on RTL8922D over USB (0bda:a82d, chip id 55) with
+> rtl8922du_fw.bin; the boot log is included in patch 1.
 >
-> Changes in v2:
-> - Add patch 3, keep ASPM off only while the firmware boots
-> - Patches 1 and 2 are unchanged
+> Alex Lu (1):
+>   Bluetooth: btrtl: Add firmware format v3 support
 >
-> v3: https://lore.kernel.org/all/20261127132501.262651-1-dev@deq.rocks/
-> v2: https://lore.kernel.org/all/20261111120248.21062-1-dev@deq.rocks/
-> v1: https://lore.kernel.org/all/20261107154839.89941-1-dev@deq.rocks/
+> Hilda Wu (1):
+>   Bluetooth: btrtl: Add the support for RTL8922D
 >
-> Andre Eikmeyer (3):
->   Bluetooth: hci_bcm4377: check hci_register_dev() for a negative return
->   Bluetooth: hci_bcm4377: probe again after a resume through firmware
->   Bluetooth: hci_bcm4377: keep ASPM off only while the firmware boots
+>  drivers/bluetooth/Makefile                  |   2 +
+>  drivers/bluetooth/btrtl.h                   |  90 ++-
+>  drivers/bluetooth/btrtl_enh.c               | 799 ++++++++++++++++++++
+>  drivers/bluetooth/{btrtl.c =3D> btrtl_main.c} | 233 ++++--
+>  drivers/bluetooth/btusb_main.c              |  26 +-
+>  5 files changed, 1068 insertions(+), 82 deletions(-)
+>  create mode 100644 drivers/bluetooth/btrtl_enh.c
+>  rename drivers/bluetooth/{btrtl.c =3D> btrtl_main.c} (87%)
 >
->  drivers/bluetooth/hci_bcm4377.c | 103 ++++++++++++++++++++++++++++----
->  1 file changed, 92 insertions(+), 11 deletions(-)
->
->
-> base-commit: 37d36a7c7d904fe7f4151c575ddebe2111a7cad1
 > --
-> 2.56.1
+> 2.34.1
 
-Sashiko flagged several problems with this set:
+Sashiko flagged a few more issues:
 
-https://sashiko.dev/#/patchset/20261208114537.148960-1-dev%40deq.rocks
+https://sashiko.dev/#/patchset/20261208103451.2650992-1-hildawu%40realtek.c=
+om
 
 --=20
 Luiz Augusto von Dentz
