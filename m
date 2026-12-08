@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745758;
-	b=LBryJFMOL0PDzE4GjXU/4flWX5qzGk/HcM8WXnCDpUQL1kQd7LZzevkb/KSN9inPf+3k
-	 V0VwJIMAbAlOybxbQFfchpmMovwPubGd0mt4wDfOyOas0+lgyfzH9fZxKSBgmVp3i4i2o
-	 e/aPHlVWWMqGLfQ/EJmzHNFsY5K2BTsNPgpMZ+4qf5DDnrIQ7bFNyg6GxErYc3XjsG34O
-	 n9UCMySr1QpAmFJX8zcPtwPSNCyJfL9TBy8mWxDe/cLaFH3nLH48njgJ6Hk1X5JUsAYgk
-	 VsOO+w1mP891bapOSKaUFUMeovzldTT63BHHpY+cj/dcxQC12mQqFz7mCOKTeOh6Hmg==
+	t=1796745771;
+	b=4R0THhfIOOgMfDBpjpYnyex5dD6ogmJIJV/iUV5OYNLqh8iu8onr0z8CQe2jlLLQvXlO
+	 2/5QhzAV+O/ZtXP4UYtIHIColCrlXZvINNO8UxgV+UkEkAb/f5fc5VsSrRPa/tNhEElyT
+	 LUdzA0ynk/kXtrE8YiW0Ht4tLxbDjlpF9GkOnId107RsVv6lzRvGRlYGhobBmdV1jBask
+	 3QE8lm0l/eGOIWCOLZHjj69866JL7Y+1O7OPzf6wf2Wx3TxfMtHbgiDZtwfxOT1oR+3qR
+	 6A2J38KI1LwpTc97CIHMKVVjpe8UKHtqlPUV1lh3J1K4XoxQouVgqikFBwS4r3QodOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745758;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
-	 Content-Transfer-Encoding;
-	bh=Hn2wqBLMFiZBOTPPPI7e46mqC+BLSOVSs6Q3u04TdYc=;
-	b=ZZrCK38ttD2zKhj+g40+38vO+8EoEJJLOX4fG3pwnLmCFZOpB29T1uzdDaC9SOH/WfSr
-	 Qj6nLg0cIR77Nkee7POjGwzIxbE17dUbU838lmjJ5CEcNduyJxSVdk9dDS+ZoxVGKe9jd
-	 t7JKOSO70MPYaVNQCApDqO87P77ndgXyoEOo/bHPi5gbDoN/9dd+/cU3SsRm6h4Px6M7f
-	 5/sNC/nygBLV9rwbKRwJxq5lwg+hPrH0BU6CgIX6nThOVg91/4vYoyKZhaXX2+eC9snF2
-	 ytZBBlrJKc0jqbRtWlyEwG6L3jKSs9INoX+Uu7Yxtmkodsl9E2BVmvnsd+tihPfks/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745771;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=7KdDBr/ad5GXUrQTlZFmBsDPnqDR+ZLk1MZVxs4IPfk=;
+	b=q0oWMpo25RTAwNyLbzYEtVjB5v+cqjNFDHgH/SNsbVnHEGAX6OSj4FG1fK3hbFjX9egM
+	 NZ6EY+ISyCGnI5vIpYlegbxijk6/4wu2Y94YSpg1rj+wq97a6kAOp4X3ijk7/TmXNdKWB
+	 HOrOgHcmRf831Ht6kzREq2cWdZv6j1ARwdWlOL2qt7KJGmnU9cbXme6ccno8tL3dxPatB
+	 tZsYywgRREJMmgbs7Md+G40PvmzKBRacCENnawtxe1NEvVluohinMLiesfUEg52L/EWu7
+	 oUJ8zztnSbEF77ee+JZFi0hi+hripgpsVa5Xus8QxPLfakWEr8fA+ayw0BWNS5suyOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GEt1fe+F;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z0MKWs5b;
+	arc=none smtp.remote-ip=209.85.217.43
+Received: from mail-vs1-f43.google.com (mail-vs1-f43.google.com [209.85.217.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E41F606C578;
-	Tue,  8 Dec 2026 16:02:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C77606CFAF
+	for <linux-bluetooth@vger.kernel.org>; Tue,  8 Dec 2026 16:02:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9C77606CFAF
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GEt1fe+F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52F6E1F00A06;
-	Tue,  8 Dec 2026 16:02:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796745758;
-	bh=Hn2wqBLMFiZBOTPPPI7e46mqC+BLSOVSs6Q3u04TdYc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GEt1fe+FMRFmrDFi25IHqCklqppQAGz4fQq14gDyQKjUH9Di8o4lwH3JezToMiSeY
-	 /sYqGzo8EE4yJtnl7xQ2J4wn+Bf6bPMSP6gqLjFi6ENW7qXELpbW6QfYzJt5C9PWS2
-	 msbuBTfWw8+IuSQ80bQYyE5CrrfvVaz7NWEPyP3yleGM3IgTNPlcpBFmUYYnvRUIG5
-	 gHt9VwoGqUCamaSr0h/WdM220cRkT1WZ7trTEl1GAfxI7NTb6nL96L33XdM/ghVnsF
-	 0cjf6BOGs7povjt8mLhXnzXFUUFNRDiztnwG8xcIprWjtxozouPDKfqv7tiMKfHfKL
-	 Y1uPYMQjpQL7g==
-From: Leon Romanovsky <leon@kernel.org>
-To: Johannes Berg <johannes@sipsolutions.net>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Chris Lu <chris.lu@mediatek.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Johan Hovold <johan@kernel.org>,
-	Mans Rullgard <mans@mansr.com>,
-	Dan Williams <djbw@kernel.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Andrew Morton <akpm@osdl.org>,
-	Jeff Garzik <jeff@garzik.org>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-wireless@vger.kernel.org,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	linux-bluetooth@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@suse.de>,
-	linux-sound@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org
-Subject: [PATCH 16/19] driver core: Add a compatibility API for manual driver attachment
-Date: Tue,  8 Dec 2026 18:01:26 +0200
-Message-ID: <20261208-usb-fixes-v1-16-61674379a6f3@nvidia.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z0MKWs5b
+Received: by mail-vs1-f43.google.com with SMTP id ada2fe7eead31-7d2dbe5c4b0so1433071137.0
+        for <linux-bluetooth@vger.kernel.org>; Tue, 08 Dec 2026 08:02:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796745770; x=1797350570; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7KdDBr/ad5GXUrQTlZFmBsDPnqDR+ZLk1MZVxs4IPfk=;
+        b=z0MKWs5b/pr71h9mgxvPKpHgtzDKM/39FJvuXSx+kT0E60eFDWSzVFM789984ML68W
+         apL6sak23hjUT2Q7llwMEuusP3hYrJqbnHEb6N5hI0WEI0+xdaoWZZsm4OcjppBK8AmT
+         oTnNlHQs6A1ysN0MQO/6amt4Inmt7m/RGidzfLI4wAHL3CnRmNmqOCEIagOoBAO1wBm2
+         DWJpxTCScyNA0JnC/vEZd87lR3aq8X1W1N90CSdkBrBp0XGbl5Y1V50lKTcyp50PBzVE
+         IzHszCdVlZbLPr4rWNUH99EMNUx5G7Zmc5UKHtVSlOp7oI+oLDCO1gtLJEpIbnOKhLdR
+         LcJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796745770; x=1797350570;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=7KdDBr/ad5GXUrQTlZFmBsDPnqDR+ZLk1MZVxs4IPfk=;
+        b=Rj25N3su9UgBLl8oCSRTnuQmbtbLdTAJN4I73molvVl9pfeoMS1pmKVoXT4n0uQuSC
+         k0UWO+gQwaveaUA5LGcvOCLUjfl/Sf+8C2TF2EcmiqWF+gUaQmbGSrt1aS4Vj/tC4rQo
+         ObJfP8FaGL6Xx/61LxLPpzIbDZ0+P2CBUy2SbXnWVkHVwNswmulxJ5AK0vNX+JNJ8Ovm
+         sruGqOHVqnmhf2IDekdQzp6Iez9ocJvyDb5iRWWUSWgePWgJK99T5425V5Xeyvt4wlYi
+         TGMspcGAwNj3Q0fQLiLxGzaBNcVL7CUDUX/Xf9nJ0XpxPDIUEv/emxdKdYQ7atT67KL6
+         pi4Q==
+X-Gm-Message-State: AB4q+uGCNWDq1dNpVqGnLT0ZdOFqIS9V3QOc3FYvU8UdIUIu5DiJdxCT
+	ImvL4+8tTldVa15n8+1Ljrm9YlOR7/Op2Vs//KCLg+JcYbyhJLnI9Ls7k0jvu05F
+X-Gm-Gg: AZFdTZe/U0OlG5j3fvmjYbtAfyS0quik4qFrDJJK/4ghQ5pyVaU8v7CZJc8PjTfYN0u
+	IFvGZBlF+wqd9Xs1kCIhLDTdurTSK0AaFWGmcL+J+feyqjhA/keNUUnaS9zmxnRYHEjCNUIaYM9
+	5FoJhJleVobQK8f/AJTRvKym2ZQgIQYW2Shi0VoCekm/xIs0bMC1Jl272L/qqhiywTUaRC6W+Ta
+	L5uzsWoB2Jq+5YkgKJygSwTiu2JDDkPMcreXeN9pVHPWhW4xKPPPzCe5ijp08inMUnFr+jQrGIv
+	riEP46oZQSMnyCK/yUVG5AJtM9yyMwGqchH44lVib2Wp/shae6Kpc13QEUXJ4FTF9QeRPG/rcXi
+	Jzcy7zLgSZQaCswpeqU6pY7WSq4liDip51kapcCcftc1Sc37OeYw0pz5FskgQS68RVzHe2kVfgF
+	qGnGucnLQD/SQAda2OC16JOUBltjLIkdQUGRr+sJfcO90PP3SK8rg78Z4sCfekjnKV7A0HMyRn9
+	Xcu8IRLfDHOn+Bn91jTYMnZFigaymRUFbxJdgPQ85ufY1Hou67fREMa4hvW2f9V9TzzN1lv2x2Z
+	RK3pbqdC4RE9CjEuA1uBCglnnLRa9S1QdihOniEsF8faTuBKzOI/EufdcGYZfaQRZSV5cRuKgza
+	fbbwgsBlt1qlzmpCygWUVoRj5Tl5SUH7Tv6NN+hoM4Z+gd1LDw25yXsc=
+X-Received: by 2002:a05:6102:848c:20b0:7db:dd6:36c3 with SMTP id ada2fe7eead31-7db0dd63867mr4875166137.15.1796745769477;
+        Tue, 08 Dec 2026 08:02:49 -0800 (PST)
+Received: from lvondent-mobl5 ([72.188.211.115])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dae97bd767sm6685515137.10.2026.12.08.08.02.48
+        for <linux-bluetooth@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 08:02:49 -0800 (PST)
+From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+To: linux-bluetooth@vger.kernel.org
+Subject: [PATCH BlueZ v1 0/4] Fix CIS handling when disabling a shared CIS
+Date: Tue,  8 Dec 2026 11:02:36 -0500
+Message-ID: <20261208160240.2562975-1-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
-References: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -91,337 +92,31 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.17-dev-d2b70
 Content-Transfer-Encoding: 8bit
 
-From: Leon Romanovsky <leonro@nvidia.com>
+From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-Manual attachment can race normal probing and removal, releasing another
-probe's resources. Callers cannot always acquire the device mutex under
-subsystem locks.
+When both ASEs of a bidirectional CIS are disabled, the server
+terminates the CIS as soon as the Source ASE enters Disabling, before
+Receiver Stop Ready. On real controllers the client may then see the
+CIS disconnect before the Disabling notification, recreate the IO for
+the Sink ASE and have it marked as not connecting when the Source ASE
+enters Disabling, so on the next Enable no CIS is created and Receiver
+Start Ready is sent without one, stalling the stream.
 
-Add device_driver_attach_unrestricted() with a binding mutex shared by
-attachment, removal and deletion. Trylock it to reject competing
-transactions. Supplier-status reads must avoid sysfs lock inversion and
-private-state access after registration failure.
+Patch 1 keeps the CIS on the server until Receiver Stop Ready, patch 3
+makes the client keep a recreated IO in that case; each comes with a
+unit test.
 
-This compatibility API must not be used in any new code: it prevents use
-of the device trust authorization infrastructure. New code must use
-device_driver_attach().
+Luiz Augusto von Dentz (4):
+  shared/bap: Keep CIS until Receiver Stop Ready as server
+  unit/test-bap: Add test for disabling both ASEs of a shared CIS
+  shared/bap: Keep recreated IO connecting on Disabling as client
+  unit/test-bap: Add test for Enable after CIS loss on Disable
 
-Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
----
- drivers/base/base.h    |   3 ++
- drivers/base/core.c    |  32 +++++++++++---
- drivers/base/dd.c      | 117 +++++++++++++++++++++++++++++++++++++++++++------
- include/linux/device.h |   2 +
- 4 files changed, 134 insertions(+), 20 deletions(-)
-
-diff --git a/drivers/base/base.h b/drivers/base/base.h
-index 866b2beb6baa..61f49fc142f4 100644
---- a/drivers/base/base.h
-+++ b/drivers/base/base.h
-@@ -105,6 +105,7 @@ struct driver_private {
-  *			   dev_err_probe() for later retrieval via debugfs
-  * @device: pointer back to the struct device that this structure is
-  *	    associated with.
-+ * @driver_lock: serializes binding and removal, including compatibility attach
-  * @dead: This device is currently either in the process of or has been
-  *	  removed from the system. Any asynchronous events scheduled for this
-  *	  device should exit without taking any action.
-@@ -121,6 +122,8 @@ struct device_private {
- 	const struct device_driver *async_driver;
- 	char *deferred_probe_reason;
- 	struct device *device;
-+	/* Taken after the device mutex, except by compatibility attach. */
-+	struct mutex driver_lock;
- 	u8 dead:1;
- };
- #define to_device_private_parent(obj)	\
-diff --git a/drivers/base/core.c b/drivers/base/core.c
-index cbe05197d4a0..92d25bf4f863 100644
---- a/drivers/base/core.c
-+++ b/drivers/base/core.c
-@@ -1315,13 +1315,23 @@ static ssize_t waiting_for_supplier_show(struct device *dev,
- 					 const struct device_attribute *attr,
- 					 char *buf)
- {
-+	struct kernfs_node *kn;
-+	ssize_t ret = -ENODEV;
- 	bool val;
- 
-+	kn = sysfs_break_active_protection(&dev->kobj, &attr->attr);
-+	if (!kn)
-+		return -ENODEV;
-+
- 	device_lock(dev);
--	scoped_guard(mutex, &fwnode_link_lock)
--		val = !!fwnode_links_check_suppliers(dev->fwnode);
-+	if (dev_ready_to_probe(dev) && !dev->p->dead) {
-+		scoped_guard(mutex, &fwnode_link_lock)
-+			val = !!fwnode_links_check_suppliers(dev->fwnode);
-+		ret = sysfs_emit(buf, "%u\n", val);
-+	}
- 	device_unlock(dev);
--	return sysfs_emit(buf, "%u\n", val);
-+	sysfs_unbreak_active_protection(kn);
-+	return ret;
- }
- static const DEVICE_ATTR_RO(waiting_for_supplier);
- 
-@@ -3609,6 +3619,9 @@ static int device_private_init(struct device *dev)
- 	if (!dev->p)
- 		return -ENOMEM;
- 	dev->p->device = dev;
-+	mutex_init(&dev->p->driver_lock);
-+	/* Driver callbacks can bind or unbind child devices. */
-+	lockdep_set_novalidate_class(&dev->p->driver_lock);
- 	klist_init(&dev->p->klist_children, klist_children_get,
- 		   klist_children_put);
- 	INIT_LIST_HEAD(&dev->p->deferred_probe);
-@@ -3889,6 +3902,8 @@ EXPORT_SYMBOL_GPL(put_device);
- 
- bool kill_device(struct device *dev)
- {
-+	bool killed = false;
-+
- 	/*
- 	 * Require the device lock and set the "dead" flag to guarantee that
- 	 * the update behavior is consistent with the other bitfields near
-@@ -3898,10 +3913,13 @@ bool kill_device(struct device *dev)
- 	 */
- 	device_lock_assert(dev);
- 
--	if (dev->p->dead)
--		return false;
--	dev->p->dead = true;
--	return true;
-+	mutex_lock(&dev->p->driver_lock);
-+	if (!dev->p->dead) {
-+		dev->p->dead = true;
-+		killed = true;
-+	}
-+	mutex_unlock(&dev->p->driver_lock);
-+	return killed;
- }
- EXPORT_SYMBOL_GPL(kill_device);
- 
-diff --git a/drivers/base/dd.c b/drivers/base/dd.c
-index 52123251965d..6ac1486b9fbb 100644
---- a/drivers/base/dd.c
-+++ b/drivers/base/dd.c
-@@ -526,6 +526,21 @@ static void driver_sysfs_remove(struct device *dev)
- 	}
- }
- 
-+static int __device_bind_driver(struct device *dev)
-+{
-+	int ret;
-+
-+	ret = driver_sysfs_add(dev);
-+	if (ret) {
-+		bus_notify(dev, BUS_NOTIFY_DRIVER_NOT_BOUND);
-+		return ret;
-+	}
-+
-+	device_links_force_bind(dev);
-+	driver_bound(dev);
-+	return 0;
-+}
-+
- /**
-  * device_bind_driver - bind a driver to one device.
-  * @dev: device.
-@@ -545,16 +560,85 @@ int device_bind_driver(struct device *dev)
- {
- 	int ret;
- 
--	ret = driver_sysfs_add(dev);
--	if (!ret) {
--		device_links_force_bind(dev);
--		driver_bound(dev);
-+	mutex_lock(&dev->p->driver_lock);
-+	ret = __device_bind_driver(dev);
-+	mutex_unlock(&dev->p->driver_lock);
-+	return ret;
-+}
-+EXPORT_SYMBOL_GPL(device_bind_driver);
-+
-+/**
-+ * device_driver_attach_unrestricted - attach a driver using subsystem serialization
-+ * @drv: driver to attach
-+ * @dev: device to attach it to
-+ *
-+ * This compatibility API must not be used in any new code. It prevents
-+ * devices from using the device trust authorization infrastructure.
-+ * New code must use device_driver_attach().
-+ *
-+ * Callers must provide their subsystem's existing manual-binding
-+ * serialization. This function does not acquire device or parent locks.
-+ * Binding and removal are serialized separately; an overlapping transaction
-+ * returns -EBUSY instead of waiting under the caller's subsystem locks.
-+ * It calls the bus or driver probe callback and publishes the binding without
-+ * performing the normal driver-core DMA, pinctrl or power-domain setup.
-+ *
-+ * Return: 0 on success, -EAGAIN if registration or probing must be retried,
-+ * or another negative error before binding.
-+ */
-+int device_driver_attach_unrestricted(const struct device_driver *drv,
-+				      struct device *dev)
-+{
-+	int ret;
-+
-+	if (!device_is_registered(dev))
-+		return -ENODEV;
-+	if (!mutex_trylock(&dev->p->driver_lock))
-+		return -EBUSY;
-+	if (dev->p->dead) {
-+		ret = -ENODEV;
-+		goto unlock;
- 	}
-+	if (!dev_ready_to_probe(dev)) {
-+		ret = -EAGAIN;
-+		goto unlock;
-+	}
-+	if (dev->driver) {
-+		ret = -EBUSY;
-+		goto unlock;
-+	}
-+
-+	device_set_driver(dev, drv);
-+	if (dev->bus->probe)
-+		ret = dev->bus->probe(dev);
- 	else
--		bus_notify(dev, BUS_NOTIFY_DRIVER_NOT_BOUND);
-+		ret = drv->probe(dev);
-+	if (ret)
-+		goto clear_driver;
-+
-+	ret = __device_bind_driver(dev);
-+	if (ret)
-+		goto bus_remove;
-+
-+	mutex_unlock(&dev->p->driver_lock);
-+	return 0;
-+
-+bus_remove:
-+	if (dev->bus->remove)
-+		dev->bus->remove(dev);
-+	else
-+		drv->remove(dev);
-+clear_driver:
-+	devres_release_all(dev);
-+	device_set_driver(dev, NULL);
-+	dev_set_drvdata(dev, NULL);
-+	if (ret == -EPROBE_DEFER)
-+		ret = -EAGAIN;
-+unlock:
-+	mutex_unlock(&dev->p->driver_lock);
- 	return ret;
- }
--EXPORT_SYMBOL_GPL(device_bind_driver);
-+EXPORT_SYMBOL_GPL(device_driver_attach_unrestricted);
- 
- static atomic_t probe_count = ATOMIC_INIT(0);
- static DECLARE_WAIT_QUEUE_HEAD(probe_waitqueue);
-@@ -1035,15 +1119,15 @@ static int __device_attach_driver(struct device_driver *drv, void *_data)
-  * @dev: Device we will update driver info for
-  * @parent: Parent device. Needed if the device type requires parent lock
-  *
-- * This function will take the required locks for manipulating dev->drv.
-- * Normally this will just be the @dev lock, but when called for a USB
-- * interface, @parent lock will be held as well.
-+ * Take the device lock and binding lock, together with the parent lock
-+ * when the device type requires it.
-  */
- static void __device_driver_lock(struct device *dev, struct device *parent)
- {
- 	if (dev->type && dev->type->need_parent_lock && parent)
- 		device_lock(parent);
- 	device_lock(dev);
-+	mutex_lock(&dev->p->driver_lock);
- }
- 
- /*
-@@ -1051,12 +1135,12 @@ static void __device_driver_lock(struct device *dev, struct device *parent)
-  * @dev: Device we will update driver info for
-  * @parent: Parent device. Needed if the device type requires parent lock
-  *
-- * This function will release the required locks for manipulating dev->drv.
-- * Normally this will just be the @dev lock, but when called for a
-- * USB interface, @parent lock will be released as well.
-+ * Release the binding and device locks, together with the parent lock
-+ * when the device type requires it.
-  */
- static void __device_driver_unlock(struct device *dev, struct device *parent)
- {
-+	mutex_unlock(&dev->p->driver_lock);
- 	device_unlock(dev);
- 	if (dev->type && dev->type->need_parent_lock && parent)
- 		device_unlock(parent);
-@@ -1104,6 +1188,7 @@ static int __device_attach(struct device *dev, bool allow_async)
- 	bool async = false;
- 
- 	device_lock(dev);
-+	mutex_lock(&dev->p->driver_lock);
- 	if (dev->p->dead) {
- 		goto out_unlock;
- 	} else if (dev->driver) {
-@@ -1111,7 +1196,7 @@ static int __device_attach(struct device *dev, bool allow_async)
- 			ret = 1;
- 			goto out_unlock;
- 		}
--		ret = device_bind_driver(dev);
-+		ret = __device_bind_driver(dev);
- 		if (ret == 0)
- 			ret = 1;
- 		else {
-@@ -1149,6 +1234,7 @@ static int __device_attach(struct device *dev, bool allow_async)
- 			pm_runtime_put(dev->parent);
- 	}
- out_unlock:
-+	mutex_unlock(&dev->p->driver_lock);
- 	device_unlock(dev);
- 	if (async && !async_schedule_dev_nocall(__device_attach_async_helper, dev)) {
- 		put_device(dev);
-@@ -1285,11 +1371,13 @@ static int __driver_attach(struct device *dev, void *data)
- 		 */
- 		dev_dbg(dev, "probing driver %s asynchronously\n", drv->name);
- 		device_lock(dev);
-+		mutex_lock(&dev->p->driver_lock);
- 		if (!dev->driver && !dev->p->async_driver) {
- 			get_device(dev);
- 			dev->p->async_driver = drv;
- 			async = true;
- 		}
-+		mutex_unlock(&dev->p->driver_lock);
- 		device_unlock(dev);
- 		if (async)
- 			async_schedule_dev(__driver_attach_async_helper, dev);
-@@ -1374,6 +1462,9 @@ void device_release_driver_internal(struct device *dev,
- 				    const struct device_driver *drv,
- 				    struct device *parent)
- {
-+	if (!dev->p)
-+		return;
-+
- 	__device_driver_lock(dev, parent);
- 
- 	if (!drv || drv == dev->driver)
-diff --git a/include/linux/device.h b/include/linux/device.h
-index 429e39f647cf..5433b2609ab3 100644
---- a/include/linux/device.h
-+++ b/include/linux/device.h
-@@ -1314,6 +1314,8 @@ static inline void *dev_get_platdata(const struct device *dev)
-  */
- int __must_check device_driver_attach(const struct device_driver *drv,
- 				      struct device *dev);
-+int __must_check device_driver_attach_unrestricted(
-+	const struct device_driver *drv, struct device *dev);
- int __must_check device_bind_driver(struct device *dev);
- void device_release_driver(struct device *dev);
- int  __must_check device_attach(struct device *dev);
+ src/shared/bap.c |  12 ++-
+ unit/test-bap.c  | 198 ++++++++++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 206 insertions(+), 4 deletions(-)
 
 -- 
 2.56.1
