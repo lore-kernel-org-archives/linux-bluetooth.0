@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731056;
-	b=b1HXQNotQFcFXkSIqHz1jH7io5m2toypvKIJP0x9wN7LDb0DOxTZxizFuJI8ym+2AfZv
-	 QdLuj/LG2qUJZGUe2RXF7eIY3211mOqBcKiCoZPhtqvm1cmxKR06fMGeTqGcJYHiS17Yf
-	 18w5G56s24ZzlQIy+iBI6M4tA220gTRxdgKYBwhrSEv0U/d1yammeq2UoQRSeDzpis3yj
-	 G2z/K5duzD32do6jeWyfUWr8ksa1142PQPuhsF/3B60jLj6RpThAdWus4nB66F/J/p1yz
-	 p2gDItFA66Pe2qFof7kHsHNfA7AAY0HQGbi7HP2Uu2BpDUI8kDalj2Kg3k/ZsiDvk9w==
+	t=1796731064;
+	b=ZH19qxr/7UyVcAZwmE2Gvd8ljbJpzDAdCIr9gsD4RKxYFQQT2yubZV+kEUkpufdmh7Mf
+	 7+sqKiQMUTmHVMRlQAgyXW+ZyI82IbzglifjM61i2Xxi6Yu2y6ZhEIGRwjP4pkBXr+KjM
+	 GUiglzZGnHUeZN/qTLgFqz+7YK0YyJJM6aeHUgyiU3P8AY0JyjEGO9h8IFElml3Qyxa4Z
+	 ccI0xZE9sDVJiHulnVIta6WYkqkbZCDCg4bwkO2J/EbPcbPmD4HDo/Sh6ENUQlXY9ZFnv
+	 cV2P9NEJ9Xc+KnySaowpAEScjJJ2b+k5Qi59QNPx8D2IptfNY0aTqsavFnMvSYo6IGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731056;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731064;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=zuAo+1w7ajN4Q4GLkt3qk8lAvRDCZRik+5htADtL8ZE=;
-	b=gVQCEyXzqcDmbg7ezLnbQHSHVfgmbbqJNqrqtWFb5fWyLygyp0U/2ZABNcgs/iGVi65Q
-	 TZuBFp5GMbk7PYdGj3EfcNVJACTIZ3/5IfVsJHuZ4+jGY5rfcjYy9eug3lfMlwwdwHs1z
-	 ZleeMjHAGm+P5pHJZBXlw6Wjq9DA8t8y5z+B/oNo872tey3QD8bPenWPmWj47Cx1KDdJ6
-	 VTJs3HCECKKOWcEB4zsLMH4hKe0m19W43tFzdZlFWFr/SBlvx0Q1n0CHEZR92MKtDjDhp
-	 eIaARu2HafpsL8XyFP7bUhLTAA532Ve+IcNtMWK7wioafgbyjm0YrAibUlLjKumizTQ==
+	bh=tpIW2fsIQrJYrdmf1/ykZeI3OV0Qq69h00XIylVh2VY=;
+	b=g/8O75/o6SXagBA5dnAHrMCf2WboF4a3+FdKc1AOkET5Odx9R0mY99BaN1SW9WFY7shN
+	 fks+svJqQXNtv5U/NAMjIjp9pYsXQy9oAsG22ZfcuJYXGz7g/B2NKcgxBNBhGc/xoWL6Z
+	 cu3Epov/6nUenSDy8uBRHKwi3wkrnIedDJm6hGON+lgCKpjW2QxkiMEXtjSjQqdYXoEv/
+	 U1vpMUOnNUjaf+8g4I/EDSFsWTheMwMSCm5b04Xw6X/zx8dMl9qXqst52R7S1yDgX8P36
+	 vDuxLIv3ZOIjcZN/EoiaxS35xfnYgsd8pO6rSnqR5PlFhGYBot1bRTwSUdIk9JAoGgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cw9Vq0jO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjtDtFSM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD2DD606A32F;
-	Tue,  8 Dec 2026 11:57:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E874606A31D;
+	Tue,  8 Dec 2026 11:57:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cw9Vq0jO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAABB1F00A11;
-	Tue,  8 Dec 2026 11:57:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjtDtFSM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C16B1F00936;
+	Tue,  8 Dec 2026 11:57:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796731056;
-	bh=zuAo+1w7ajN4Q4GLkt3qk8lAvRDCZRik+5htADtL8ZE=;
+	s=k20260515; t=1796731063;
+	bh=tpIW2fsIQrJYrdmf1/ykZeI3OV0Qq69h00XIylVh2VY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Cw9Vq0jOwZ5jt40cdRgb4sWYhtP3b/xVvQf/7SXxeg5MZctbFDHJGQQi3jbZpbwRu
-	 Iq5lXKZ4E1zqECE3r6rDJ3z5hqo3pJ26irpxjjgp+f/lpISXf0Ss2mRYokUkHVSLPB
-	 8GOBmQT06PyhNbB229iQgYmBMWyOZ3W0rDRjVbI+Y+fBzOjpWVc5lqDD+kwvUUXrqW
-	 GPmJip6wLoHr7GJjwUDxf92hVgrP0rvs7hh8UvHvHFXfXyUggPBApUdRJSTpAsAW/8
-	 GPlucDh2HU/BjS6Ab+ldVOIM9CVV7SAahI7snQHiPnnoRSZ51yB8T560X1hcRglhQn
-	 rlaFkk5tsWBPA==
+	b=DjtDtFSMBnqOJi1gy7tz2a7Ok0pD5aKe7+yiLlB3VmmqAJD7qqDtuh9UjLYzjjF49
+	 hgPKi/v3SgMlGnS5SggvtfH8gK+09j5W7w87EEOipVX0/fg3egU4sr0mDIcvM+KwZ4
+	 HuVSukWoodY3o7vi0veniqcyL/Jr5W4s+0izau2mu9VdZuYEKrGdND0QY9SG4kkZib
+	 5OlHXS083lerz2S5vqeHTLU8thjmGbsWQpZisxWI2IJ/E3h3ptUV/MI236gvnc8Ngj
+	 kB+jGRiYqNG6oaspJ3v9tsnL3ZUOsBvKJ86N/iQAoqykkPsbYrEKpdU3blYHzHV8St
+	 Ru85s3AxBRL4w==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Bartosz Golaszewski <brgl@kernel.org>,
 	Marcel Holtmann <marcel@holtmann.org>,
 	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	"Pawel Zalewski (The Capable Hub)" <pzalewski@thegoodpenguin.co.uk>,
-	Hans de Goede <hansg@kernel.org>,
+	Ohad Ben-Cohen <ohad@bencohen.org>,
+	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
+	Venkata Lakshmi Narayana Gubba <gubbaven@codeaurora.org>,
+	linux-arm-msm@vger.kernel.org,
 	linux-bluetooth@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>
-Subject: [PATCH v2 7/8] Bluetooth: hci_bcm: Avoid dereferencing freed device in bcm_device_exists()
-Date: Tue,  8 Dec 2026 11:55:58 +0000
-Message-ID: <20261208115641.3436920-8-lee@kernel.org>
+	stable@vger.kernel.org
+Subject: [PATCH v2 8/8] Bluetooth: hci_qca: Cancel memdump work items in qca_close()
+Date: Tue,  8 Dec 2026 11:55:59 +0000
+Message-ID: <20261208115641.3436920-9-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261208115641.3436920-1-lee@kernel.org>
 References: <20261208115641.3436920-1-lee@kernel.org>
@@ -66,113 +68,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-bcm_device_exists() is used to verify whether a cached bcm_device
-pointer is still present on bcm_device_list after platform or ACPI
-unbinding.  However, with CONFIG_PM enabled, it dereferences device->hu
-before scanning the list, causing a use-after-free whenever the
-underlying bcm_device has already been removed and freed.
+qca->ctrl_memdump_timeout is a delayed_work queued on qca->workqueue
+whose pending timer (MEMDUMP_TIMEOUT) is not cancelled by
+destroy_workqueue(qca->workqueue).  If the timer fires after qca_close()
+destroys the workqueue and frees qca, it attempts to queue work onto a
+freed workqueue and triggers a use-after-free.
 
-Pass the live struct hci_uart pointer into bcm_device_exists() and check
-hu->serdev directly without dereferencing the untrusted device pointer.
+Cancel ctrl_memdump_evt first (so qca_controller_memdump() cannot re-arm
+the timeout) and then cancel_delayed_work_sync(&qca->ctrl_memdump_timeout)
+before destroying qca->workqueue and freeing qca.
 
-Fixes: 8a92056837fd ("Bluetooth: hci_bcm: Add (runtime)pm support to the serdev driver")
-Closes: https://sashiko.dev/#/bug/linux-047cc845-677e-473e-b1b6-9fc628888239
+Fixes: 7c2c3e63e1e9 ("Bluetooth: hci_qca: Bug fixes while collecting controller memory dump")
+Closes: https://sashiko.dev/#/bug/linux-b888e444-3309-4faa-8310-4c2228c7ee3b
 Cc: stable@vger.kernel.org
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v1 => v2:
- - Collect Reviewed-by tag from Hans de Goede
+ - Rebase onto next-20261207 (no functional change)
 
- drivers/bluetooth/hci_bcm.c | 22 +++++++++++++---------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ drivers/bluetooth/hci_qca.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/bluetooth/hci_bcm.c b/drivers/bluetooth/hci_bcm.c
-index 161bcb435476..39525ecff09f 100644
---- a/drivers/bluetooth/hci_bcm.c
-+++ b/drivers/bluetooth/hci_bcm.c
-@@ -226,13 +226,16 @@ static int bcm_set_baudrate(struct hci_uart *hu, unsigned int speed)
- }
+diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
+index 08a3498e712c..492db07b967b 100644
+--- a/drivers/bluetooth/hci_qca.c
++++ b/drivers/bluetooth/hci_qca.c
+@@ -735,6 +735,8 @@ static int qca_close(struct hci_uart *hu)
+ 	 */
+ 	timer_shutdown_sync(&qca->tx_idle_timer);
+ 	timer_shutdown_sync(&qca->wake_retrans_timer);
++	cancel_work_sync(&qca->ctrl_memdump_evt);
++	cancel_delayed_work_sync(&qca->ctrl_memdump_timeout);
+ 	destroy_workqueue(qca->workqueue);
+ 	qca->hu = NULL;
  
- /* bcm_device_exists should be protected by bcm_device_lock */
--static bool bcm_device_exists(struct bcm_device *device)
-+static bool bcm_device_exists(struct hci_uart *hu, struct bcm_device *device)
- {
- 	struct list_head *p;
- 
-+	if (!device)
-+		return false;
-+
- #ifdef CONFIG_PM
- 	/* Devices using serdev always exist */
--	if (device && device->hu && device->hu->serdev)
-+	if (hu && hu->serdev)
- 		return true;
- #endif
- 
-@@ -331,13 +334,14 @@ static irqreturn_t bcm_host_wake(int irq, void *data)
- 	return IRQ_HANDLED;
- }
- 
--static int bcm_request_irq(struct bcm_data *bcm)
-+static int bcm_request_irq(struct hci_uart *hu)
- {
-+	struct bcm_data *bcm = hu->priv;
- 	struct bcm_device *bdev = bcm->dev;
- 	int err;
- 
- 	mutex_lock(&bcm_device_lock);
--	if (!bcm_device_exists(bdev)) {
-+	if (!bcm_device_exists(hu, bdev)) {
- 		err = -ENODEV;
- 		goto unlock;
- 	}
-@@ -410,7 +414,7 @@ static int bcm_setup_sleep(struct hci_uart *hu)
- 	return 0;
- }
- #else
--static inline int bcm_request_irq(struct bcm_data *bcm) { return 0; }
-+static inline int bcm_request_irq(struct hci_uart *hu) { return 0; }
- static inline int bcm_setup_sleep(struct hci_uart *hu) { return 0; }
- #endif
- 
-@@ -536,7 +540,7 @@ static int bcm_close(struct hci_uart *hu)
- 
- 	if (hu->serdev) {
- 		bdev = serdev_device_get_drvdata(hu->serdev);
--	} else if (bcm_device_exists(bcm->dev)) {
-+	} else if (bcm_device_exists(hu, bcm->dev)) {
- 		bdev = bcm->dev;
- #ifdef CONFIG_PM
- 		bdev->hu = NULL;
-@@ -654,7 +658,7 @@ static int bcm_setup(struct hci_uart *hu)
- 	if (hci_test_quirk(hu->hdev, HCI_QUIRK_INVALID_BDADDR))
- 		hci_set_quirk(hu->hdev, HCI_QUIRK_USE_BDADDR_PROPERTY);
- 
--	if (!bcm_request_irq(bcm))
-+	if (!bcm_request_irq(hu))
- 		err = bcm_setup_sleep(hu);
- 
- 	return err;
-@@ -716,7 +720,7 @@ static int bcm_recv(struct hci_uart *hu, const void *data, int count)
- 	} else if (!bcm->rx_skb) {
- 		/* Delay auto-suspend when receiving completed packet */
- 		mutex_lock(&bcm_device_lock);
--		if (bcm->dev && bcm_device_exists(bcm->dev)) {
-+		if (bcm_device_exists(hu, bcm->dev)) {
- 			pm_runtime_get(bcm->dev->dev);
- 			pm_runtime_put_autosuspend(bcm->dev->dev);
- 		}
-@@ -747,7 +751,7 @@ static struct sk_buff *bcm_dequeue(struct hci_uart *hu)
- 
- 	mutex_lock(&bcm_device_lock);
- 
--	if (bcm_device_exists(bcm->dev)) {
-+	if (bcm_device_exists(hu, bcm->dev)) {
- 		bdev = bcm->dev;
- 		pm_runtime_get_sync(bdev->dev);
- 		/* Shall be resumed here */
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
