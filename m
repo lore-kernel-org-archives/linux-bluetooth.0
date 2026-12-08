@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747190;
-	b=MRKnqUCTVErBWtv7k+SHGq9nwR5PoU+NB0E1nIEGsyrc/7Gdvw9OqP4ecJQMtnrpPWHR
-	 HDx3h/gf3mjlR8a9mwLuIn8E5xzHORvknHEyMQWCT3iYytZbQPbMjOTOM/HLmrwrjf9m1
-	 H6g0hro3+YVFIHfIEahHTh/LlFOt5F+orgLKqctlw0EyebudFX18soDvRIEzy+eKSz378
-	 dWMaUzQ4JQdsjOTdK2Uq+GoMz4QOJpWN49FlsNm1d8NOSn77iqejc0DtoUlzHQqF4Rdk3
-	 xErQUJ3nXVjlcxhD4PbM9iOUaELqHtMYuIzfoMdWRUk/HMC9Xncr12tAz/YYUZ35/jw==
+	t=1796747194;
+	b=I9wcLfYJ81feY8oXTnlSrOlF4RiofEU/piExChOI2nrPKi1g3SF0o0fx4fguG1FV98os
+	 CF1VYiC3wNaC3EoExkGHUrsFjmUXEE5KQDySzdNM2BTJaQHV264O+dhVakxkHt/WWq38v
+	 NjyggxspBDkx/AkWplWNP6Iev4tsCYqJolAFED47Ra4n1QHrB6sjkaykvLZTqGtyZSelB
+	 uaeJHdFdlBGNNMo0Y7zLWykpZcTUw+BKBS1ISuKAf60VzKrAFOANFbEVgxPYigQaf1Mw3
+	 4/hPKVjUSzAgBJd2tBd19HuM7reGRfo3Vcd/SHHf+7p0MMBXoQQqssYQ00FteeBaD6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747190;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747194;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3Mc+pspz56B1x6j45mfo0+RHsH0hyLAtTzn6DwlsjR8=;
-	b=YreEETmPaCyDBiJFcE1JmuWA8/4C3UnVkPr7VYws/3cIkn0iW7xzl04CzDhTLpc2EPGh
-	 KlJ1K1gYwU/wacDtIpMch1Q1YpvQVp3LuOq2OeOn/2YLo1H26kD/Ao5eZ0QpShHYpH0xp
-	 uHmha1VDcKUZriBHbZ+Ql27y5mDi1HgpGYQytzpf570BgUmrPgTjSZQ8nENkRKMKD6Jj2
-	 mhgbE2nB9xuAFl1CJ8S3ODJx2eyJGSrTrjiTMOez6TeRzPHt0kZQGua2bPhvNKnI87Az1
-	 XCwZBvj+xvQWYOfuItuww16kdllXUXDXB1y4uSVapfqfHAFRqIHBu6lE22GtTAzGm7w==
+	bh=zwWv7FMCJ1W6+U9UGpMu2B1emtGCPMPnz8PxazK+mws=;
+	b=SlNcPsyf8fhz4+aCsi/3r57UoCzOILWgTswkfeOCc+vMT4Nai5Y81QHOyDma0U+6Xf+P
+	 iUyP6aheoBqbewczjiA4wHGIYSDpzu/EemzyDoPTbO1ryYNU9pVC22j1PGy8bHngKfQnm
+	 2E0oMnqMJQaoT4HQQ++3ksXIXropNWC88iuetOakA1SC78VNh0SFD0MHAzwkGOYrc7qPj
+	 oGUI44/Xf+kIjg/fGA8RMNs5zhC2LLdAuzZ9PF4/8MHugMJbIYJE8jdeLH1VFUEbYRrCo
+	 Z6tTOiKLUfdr6x9seEmoyj95bPO0mBOfPJjPUZEH7SYUg74S06HGrOJ2+Bx0WflcnWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YcCzio0W;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y4FJMMja;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA126606A69B
-	for <linux-bluetooth@vger.kernel.org>; Tue,  8 Dec 2026 16:26:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA126606A69B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1A97606A68F
+	for <linux-bluetooth@vger.kernel.org>; Tue,  8 Dec 2026 16:26:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1A97606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YcCzio0W
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38431138772so6697296eec.1
-        for <linux-bluetooth@vger.kernel.org>; Tue, 08 Dec 2026 08:26:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y4FJMMja
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3874cf7625cso6018121eec.0
+        for <linux-bluetooth@vger.kernel.org>; Tue, 08 Dec 2026 08:26:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796747185; x=1797351985; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796747186; x=1797351986; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3Mc+pspz56B1x6j45mfo0+RHsH0hyLAtTzn6DwlsjR8=;
-        b=YcCzio0WHrDmAskOtk9T9eUDUcuBrhMUrU9NFE/ag85I7Hla6zjAfYAP8hDOa2Mcbo
-         PzaM+SJyOnvxsqOuIKFfI2lppXpS2FkXPuD12Vg7fGvFB4sYsmk0KbMgjMZHrvGzDawK
-         +4edsPAerlZQ4Nn6N7zfrczfL49w0O7iSS7GoBMgrE7417yNm6nqOnG+UAPb7xkMtzBL
-         5WxZsnkUPNp6zdtIoKNKfsLIEEQwzXHbx5btQw/PyFlkK6nD7Km799IEALZguJzc8cZl
-         GB5q1Zd4BUpzcKLDj97C5VOn9JZ5H05wlXGqcHGaZRbTQmHivlgTHaPhJC9MJIRxU5cl
-         m13w==
+        bh=zwWv7FMCJ1W6+U9UGpMu2B1emtGCPMPnz8PxazK+mws=;
+        b=Y4FJMMjaBvuYLdCla7T1vLcNYFiWsbF5sJIOgevq16G+0gow7t6+y3+3Uq0WrYfSP6
+         4Xgtc4HcGYlkeZ/ShJzbg2s/lgf9FUxM7CZNji2J1iqzhnntt7PHS+NMKseAyc2vlbHd
+         eT0PumIQeeGETkvw8OpHGFc5jym2t2ULDmui+KkzYNlqOW386+i3skso0v7Decmo9a/0
+         zAC6QdpbiS/pd6keVBfFhxnyYrqhxh1Cx4VonsMws3ZIB1Jd2BUfwSchMOBJjbUS04s1
+         aAn1UaetbnkS+QFGkxWYIpHeOkHYj5hbov0OtAqzJvl/eyT8OfkRMJUW6WYhMfXBHPt/
+         9FKQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747185; x=1797351985;
+        d=1e100.net; s=20260707; t=1796747186; x=1797351986;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3Mc+pspz56B1x6j45mfo0+RHsH0hyLAtTzn6DwlsjR8=;
-        b=xhvMMHp6ctP4vm7LXD5KV3Tl31Gd2O9hJiibLqmcD0p1Vyen5YCQfbN4SgEy+xAPzU
-         nk3YwLH/4ok7Xl4ypvArCJ37aL8n/ZFSzCkk8UFjpjdPkgoaCPFFKvUKfIVjwKRRaweE
-         hgn1uOq1FQIYsm49WBdVWAJhsXPDeC/O70boce6pqi8m675Z7SB5uWurKEQ9ws0y03lU
-         9fRV6p0tmE1T80bXDYBLM15mdxsOCEBjy5B+khilje6wWrxVqEtDP0471wlDOTqUkhYV
-         sscsgT2lzQLgp2SxMWQjc6yd89M2179rz4IZGaIuy/I6efYweFPvYQKpuBopz0gw9FsK
-         JxAw==
-X-Gm-Message-State: AB4q+uEuygWS2mRmNDrGup3TImt/PmNzcghTlNsN2DEgGrKu0d3jhSIa
-	R/Ahjsos0XLvmz8lPs7baQX4iwQhN35FoP+vnSqhjpjeLE7smOTvU2ietQzpCbce
-X-Gm-Gg: AZFdTZfnaShv7vQAEdyWAhfLSnxRyZSuqHoPAKmWHnQnYiRCNY5la3UYXxe1as3o/68
-	17wAw6CUyseUOPgjVwNPe7fiDpScZIlt2lyfESg2XEOzycJd8oxsdGx6UX/EDl7fw4K1g5P/4tX
-	ji0o3et2xIt8ARFRHS+rFyVZ3/d0vwcREH64aGX93TR9/ONi7ewlw5ctJ7w292CCjn8GZtkQhXE
-	ztef5tgZfUdnBoL9DGl0AvaKbyAoeMzRLYpa7NwhgrJ69aBSe1vEdZM29f9pfqlfMjIlOjkKwZ2
-	bSbF8b0+8JT++IWyOH9VFehEhtFO/FvmZYWgZ9YQCg+clYZlKEBjAgc3fOKXvzrj8j/oFyHfg7O
-	O44Cr93lxcmm9jgXQKioTkQ6rj+8wzOTOCGz5Hnp2MoAWd/fqnl40MXpeQuG+Wy3msclrcuXJ0G
-	Xtx2eoKRcdpF6/ShHdlmLlwOLIXah8PHHs9R81MEFdKn8R1Fxwz/fwfKEIBSfzlGMN47TuoRQ+f
-	d7kHYkIYaid4eWRYB06pTLdPYQKo6VhyNW3EBNbYDVrw2Z2pXAhEXqJjGEGXOw471ewsFlyDDsB
-	/FcFSdt6WkzJ77cmccIiebmicMBJ2iSoG8FzZuzwFy20/GO2cG6TU3I5U8Y4dpgHIIxUsAwuWSN
-	IpttNylAXXxdrBJPWfvN7
-X-Received: by 2002:a05:7300:b08f:b0:387:4b48:637c with SMTP id 5a478bee46e88-389bc5ab929mr7727eec.8.1796747184500;
-        Tue, 08 Dec 2026 08:26:24 -0800 (PST)
+        bh=zwWv7FMCJ1W6+U9UGpMu2B1emtGCPMPnz8PxazK+mws=;
+        b=xr9iyv8Tjtx7Z2Fgyz4ZJ8lBPgGxfvb88xP5cNSjHc8VmfK3qAFMzecRVZPrL9y6RM
+         njv3bCR7axF8igUXL70kljfA+eJ7fUVy8U3am7pE6Yln/+C+8oXAifozz0ZqHBvzeB8s
+         Ua//gJ4BZtk6ejWdN91YWge6yqwoMwenU4YTam71cyam5pvu8u9tmw+z6WgTYji443aa
+         mza5mndeU3p/k4fuo/NvxLQRfc0rMHLt9PkAQn/fpEDFEqKsCflGcEETfEspZ5cjOPEC
+         32TAh66KiFoaI0aUUrV2Yubq+zcncgs2psWqwuBqlqb/TXzhNF8+JiS859CGJ5+3SWq8
+         WH4w==
+X-Gm-Message-State: AB4q+uGDMyeWlrK5tMTIwzbxqoaVQv3tGNI+72OMYjJsYYfvBIyXsliV
+	NHl590jBebNGKea5XoiA4XhoKctAx+Ss4Pm9rael1cVJp1S50gX2MJfUwNmnbXrz
+X-Gm-Gg: AZFdTZeZXAK9HlqCGqZhnkMQ37TQP7CdmBWr9D+gTT1PNcigBWiHWcuFkv7P2JdvA26
+	x/uLA8UxhtqkaUqGCNVx2DTKvb9JVqU25I3lGvTpH/MoC/yVyt9nU1CWBevZJv6LF6IX3OjoTOC
+	zjRyhxBc3IdK74T7DpvPYjX4nJNnGruaMACTxloHsNAy3DucSVIAkoTcnCmfaJ7ZQY0Ult03weg
+	7n65Pc4KU9oYsNijVVM+Q2eLcr8dwk07gkf1mpMUZAKiqi1ChDpjVWhwf9yyEhDOXrXHHsbQRuW
+	lelztCVeVLcFf0bTPWKRduTv1CtawqIkuNLlJ25p8EbZfw0oGgKF37HBdTdv812IOG1qNdg1O5y
+	8ehKofuedJYjFQyimqyIINXgvTeNmm0Ylhz9cXhyFZkEE7QKm/YDczJKqh7n3+rcv241EJAiE8j
+	EYB8AMnc15bgBsfkObcnJrFZ+4+uCQYKSk/DtirJtQFTgNxRriznygwaZsaAJLIbMqIwTexM/UC
+	5pwBv+08Mws50oZ4CXq8XS2/Ub3X+hcg18Lix7FSmYsxwhdwcIHNieMhDpZzIsil8RRdvo4pGqz
+	gZCezL7XmFH/YvDywUF4iqKsujknoe3xRWZpeNHCKEHZ+IhHEHHazW1yc2adGbZRFfHP66XzHAQ
+	=
+X-Received: by 2002:a05:693c:8642:20b0:36f:4981:da16 with SMTP id 5a478bee46e88-389bc59fad3mr8188eec.25.1796747185488;
+        Tue, 08 Dec 2026 08:26:25 -0800 (PST)
 Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207ac8csm60782010eec.2.2026.12.08.08.26.23
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207ac8csm60782010eec.2.2026.12.08.08.26.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 08:26:23 -0800 (PST)
+        Tue, 08 Dec 2026 08:26:24 -0800 (PST)
 From: Weihong Guan <weihong.guan@gmail.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
 	Weihong Guan <weihong.guan@gmail.com>
-Subject: [PATCH BlueZ v2 1/2] adapter: Record the flags a Set Device Flags request sent
-Date: Tue,  8 Dec 2026 16:26:02 +0000
-Message-ID: <20261208162603.1275131-2-weihong.guan@gmail.com>
+Subject: [PATCH BlueZ v2 2/2] device: Set Address Resolution on bonded devices
+Date: Tue,  8 Dec 2026 16:26:03 +0000
+Message-ID: <20261208162603.1275131-3-weihong.guan@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261204164201.865006-1-weihong.guan@gmail.com>
 References: <20261204164201.865006-1-weihong.guan@gmail.com>
@@ -99,173 +99,133 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Each completion of Set Device Flags recorded the device's pending flags
-as its current flags, and cleared the pending flags with them. When two
-requests are in flight, each sent with the flags pending before it, the
-second has replaced the pending flags by the time the first completes:
-the first completion then records the second's flags and clears them, and
-the second records none, although the kernel holds them.
+adapter_set_device_flags() sets DEVICE_FLAG_ADDRESS_RESOLUTION, with LL
+privacy and CentralAddressResolution on and the device having privacy,
+but only when another flag is being set: on Add Device's completion
+(devices on the auto-connect list), WakeAllowed and PAST. A bonded device
+with an IRK that is never added to the connect list, such as a GATT
+peripheral connected with Device1.Connect, never gets the flag. The
+kernel then keeps its IRK out of the controller's resolving list while
+scanning with the accept list, and once the device moves to a new RPA it
+can no longer be connected.
 
-Keep the flags each request sent with it, and record those when it
-completes. The callers' completions keep their failure handling.
+Set the flag, under the same conditions, when a persistent IRK is stored
+and for the devices loaded from storage. The latter after Load
+Connection Parameters, which frees the kernel's params for devices that
+aren't on the connect list, and the flag with them.
 
 Assisted-by: Claude:claude-opus-5.5
 ---
- src/adapter.c | 63 +++++++++++++++++++++++++++++++++++++++------------
- src/device.c  | 23 +------------------
- 2 files changed, 50 insertions(+), 36 deletions(-)
+ src/adapter.c | 11 +++++++++++
+ src/device.c  | 34 ++++++++++++++++++++++++++++++++--
+ src/device.h  |  1 +
+ 3 files changed, 44 insertions(+), 2 deletions(-)
 
 diff --git a/src/adapter.c b/src/adapter.c
-index 7bdabf9..5bd56a5 100644
+index 5bd56a5..39f51e4 100644
 --- a/src/adapter.c
 +++ b/src/adapter.c
-@@ -5991,22 +5991,12 @@ static void set_device_privacy_complete(uint8_t status, uint16_t length,
- 					 const void *param, void *user_data)
- {
- 	struct btd_device *dev = user_data;
--	const struct mgmt_rp_set_device_flags *rp = param;
- 
- 	if (status != MGMT_STATUS_SUCCESS) {
- 		error("Set device flags return status: %s",
- 					mgmt_errstr(status));
- 		btd_device_set_pending_flags(dev, 0);
--		return;
- 	}
--
--	if (length < sizeof(*rp)) {
--		error("Too small Set Device Flags complete event: %d", length);
--		return;
--	}
--
--	btd_device_flags_changed(dev, btd_device_get_supported_flags(dev),
--					btd_device_get_pending_flags(dev));
+@@ -4977,6 +4977,11 @@ static void probe_devices(void *user_data)
+ 	device_resolved_drivers(device_get_adapter(device), device);
  }
  
- static void add_device_complete(uint8_t status, uint16_t length,
-@@ -6112,10 +6102,44 @@ void adapter_auto_connect_add(struct btd_adapter *adapter,
- 	adapter->connect_list = g_slist_append(adapter->connect_list, device);
- }
- 
-+struct set_device_flags_data {
-+	struct btd_device *device;
-+	uint32_t flags;
-+	mgmt_request_func_t func;
-+	void *user_data;
-+};
-+
-+/* Record the flags this request sent, not the device's pending flags: a
-+ * later request may be in flight already and have replaced them, and the
-+ * first completion would then clear them for the later one.
-+ */
-+static void set_device_flags_complete(uint8_t status, uint16_t length,
-+					const void *param, void *user_data)
++static void set_addr_resolution(void *data, void *user_data)
 +{
-+	struct set_device_flags_data *data = user_data;
-+	const struct mgmt_rp_set_device_flags *rp = param;
-+
-+	if (status == MGMT_STATUS_SUCCESS) {
-+		if (length < sizeof(*rp)) {
-+			error("Too small Set Device Flags complete event: %d",
-+								length);
-+			return;
-+		}
-+
-+		btd_device_flags_changed(data->device,
-+				btd_device_get_supported_flags(data->device),
-+				data->flags);
-+	}
-+
-+	if (data->func)
-+		data->func(status, length, param, data->user_data);
++	device_set_addr_resolution(data);
 +}
 +
- int adapter_set_device_flags(struct btd_adapter *adapter,
- 				struct btd_device *device, uint32_t flags,
- 				mgmt_request_func_t func, void *user_data)
- {
-+	struct set_device_flags_data *data;
- 	struct mgmt_cp_set_device_flags cp;
- 	uint32_t current = btd_device_get_current_flags(device);
- 	uint32_t supported = btd_device_get_supported_flags(device);
-@@ -6152,12 +6176,23 @@ int adapter_set_device_flags(struct btd_adapter *adapter,
- 	cp.addr.type = bdaddr_type;
- 	cp.current_flags = cpu_to_le32(flags);
+ static bool load_bredr_defaults(struct btd_adapter *adapter,
+ 				struct mgmt_tlv_list *list,
+ 				struct btd_br_defaults *defaults)
+@@ -5414,6 +5419,10 @@ free:
+ 	g_slist_free_full(irks, g_free);
+ 	load_conn_params(adapter, params);
+ 	g_slist_free_full(params, g_free);
++	/* After Load Connection Parameters: it frees the kernel's params
++	 * for devices not on the connect list, and the flag with them.
++	 */
++	g_slist_foreach(added_devices, set_addr_resolution, NULL);
+ 	load_conn_subrate(adapter, subrates);
+ 	queue_destroy(subrates, free);
  
-+	data = new0(struct set_device_flags_data, 1);
-+	data->device = device;
-+	data->flags = flags;
-+	data->func = func;
-+	data->user_data = user_data;
-+
- 	id = mgmt_send(adapter->mgmt, MGMT_OP_SET_DEVICE_FLAGS, adapter->dev_id,
--			  sizeof(cp), &cp, func, user_data, NULL);
--	if (id != 0)
--		btd_device_set_pending_flags(device, flags);
-+			  sizeof(cp), &cp, set_device_flags_complete, data,
-+			  free);
-+	if (id == 0) {
-+		free(data);
-+		return -EBUSY;
-+	}
+@@ -9603,6 +9612,8 @@ static void new_irk_callback(uint16_t index, uint16_t length,
+ 	store_irk(adapter, &addr->bdaddr, addr->type, irk->val);
  
--	return id == 0 ? -EBUSY : 0;
-+	btd_device_set_pending_flags(device, flags);
+ 	btd_device_set_temporary(device, false);
 +
-+	return 0;
++	device_set_addr_resolution(device);
  }
  
- static void device_flags_changed_callback(uint16_t index, uint16_t length,
+ void btd_adapter_store_conn_param(struct btd_adapter *adapter,
 diff --git a/src/device.c b/src/device.c
-index 720b4af..7029769 100644
+index 7029769..90f9332 100644
 --- a/src/device.c
 +++ b/src/device.c
-@@ -1704,7 +1704,6 @@ static void device_set_wake_allowed_complete(struct btd_device *device)
- static void set_wake_allowed_complete(uint8_t status, uint16_t length,
- 					 const void *param, void *user_data)
- {
--	const struct mgmt_rp_set_device_flags *rp = param;
- 	struct btd_device *dev = user_data;
- 
- 	if (status != MGMT_STATUS_SUCCESS) {
-@@ -1718,15 +1717,7 @@ static void set_wake_allowed_complete(uint8_t status, uint16_t length,
- 		}
- 		dev->pending_wake_allowed = FALSE;
- 		dev->pending_flags = 0;
--		return;
--	}
--
--	if (length < sizeof(*rp)) {
--		error("Too small Set Device Flags complete event: %d", length);
--		return;
- 	}
--
--	btd_device_flags_changed(dev, dev->supported_flags, dev->pending_flags);
+@@ -1752,7 +1752,7 @@ void device_set_wake_allowed(struct btd_device *device, bool wake_allowed,
+ 					set_wake_allowed_complete, device);
  }
  
- void device_set_wake_allowed(struct btd_device *device, bool wake_allowed,
-@@ -1764,21 +1755,9 @@ void device_set_wake_allowed(struct btd_device *device, bool wake_allowed,
- static void set_past_complete(uint8_t status, uint16_t length,
+-static void set_past_complete(uint8_t status, uint16_t length,
++static void set_flags_complete(uint8_t status, uint16_t length,
  					 const void *param, void *user_data)
  {
--	const struct mgmt_rp_set_device_flags *rp = param;
--	struct btd_device *dev = user_data;
--
--	if (status != MGMT_STATUS_SUCCESS) {
-+	if (status != MGMT_STATUS_SUCCESS)
- 		error("Set device flags return status: %s",
- 					mgmt_errstr(status));
--		return;
--	}
--
--	if (length < sizeof(*rp)) {
--		error("Too small Set Device Flags complete event: %d", length);
--		return;
--	}
--
--	btd_device_flags_changed(dev, dev->supported_flags, dev->pending_flags);
+ 	if (status != MGMT_STATUS_SUCCESS)
+@@ -1784,12 +1784,42 @@ void device_set_past_support(struct btd_device *device, bool value)
+ 		flags &= ~DEVICE_FLAG_PAST;
+ 
+ 	err = adapter_set_device_flags(device->adapter, device, flags,
+-					set_past_complete, device);
++					set_flags_complete, device);
+ 
+ 	if (err)
+ 		error("Failed to set past support: %s", strerror(-err));
  }
  
- void device_set_past_support(struct btd_device *device, bool value)
++/* Set Address Resolution on a device with privacy, as
++ * adapter_set_device_flags() does when another flag is set: a device that
++ * is never added to the connect list would otherwise not get it, and the
++ * kernel then keeps its IRK out of the resolving list.
++ */
++void device_set_addr_resolution(struct btd_device *device)
++{
++	uint32_t flags;
++	int err;
++
++	if (!device || device->bdaddr_type == BDADDR_BREDR)
++		return;
++
++	if (!btd_adapter_has_settings(device->adapter,
++					MGMT_SETTING_LL_PRIVACY) ||
++			!btd_opts.defaults.le.addr_resolution ||
++			!device_get_privacy(device))
++		return;
++
++	flags = device->current_flags | device->pending_flags;
++	if (flags & DEVICE_FLAG_ADDRESS_RESOLUTION)
++		return;
++
++	err = adapter_set_device_flags(device->adapter, device,
++					flags | DEVICE_FLAG_ADDRESS_RESOLUTION,
++					set_flags_complete, device);
++	if (err)
++		error("Failed to set address resolution: %s", strerror(-err));
++}
++
+ static gboolean
+ dev_property_get_wake_allowed(const GDBusPropertyTable *property,
+ 			     DBusMessageIter *iter, void *data)
+diff --git a/src/device.h b/src/device.h
+index 4527c16..7eea33a 100644
+--- a/src/device.h
++++ b/src/device.h
+@@ -183,6 +183,7 @@ void device_set_wake_allowed(struct btd_device *device, bool wake_allowed,
+ 			     guint32 id);
+ 
+ void device_set_past_support(struct btd_device *device, bool value);
++void device_set_addr_resolution(struct btd_device *device);
+ 
+ void device_set_refresh_discovery(struct btd_device *dev, bool refresh);
+ 
 -- 
 2.47.3
 
