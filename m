@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745700;
-	b=41pRXy30YXXfphZ9VGHwvgPT5tYyWPnzl4DqvP6QcMRJDNGvMczHXpOdLy27cTYqXd/F
-	 MTaIg8manJ1gt2yn5U/7rNiiSlSSoiuypKH6ndLmdTSmZH283OV/nZfQ23ccHg4M0zq2W
-	 RaeBz1JAt2eqQNgsqv/Wpx5puarQlJ+k5umj8bNCNhAUDpH1wRLUiroNlFS+mcVogA/Z8
-	 2EZiArN9l9DLMQQD+Uy0ICfBPLe0kK8lVtLkR9yOSbTtaKpOS3J0bMcP0yHQHBGMqAw5E
-	 3KlEcZxIjxi+kywcfDjk2/QMFqULu5AppyYGm56WA4T5TIhHtCNbWbLuAH1G4SCje3g==
+	t=1796745698;
+	b=azZ6ICTSEp4Oh4R2trlWomMQHeByRKvdOap+LZ+qe2aCmW88o1lwU6D4lG4rQSq2qfhh
+	 RgkFHTe0PjgO9RIl3HwQIJSa/XvTf/MUz3XBoclScOhJOxjRFCvPf6zNiCZK8a9tuuRcJ
+	 GR5ISjSVqsDsiECfILlGUvYPgiJZnsZQjAUFX4MdEzXowhIBRaNdMarK0VFafyxv2z8uA
+	 f93OcPYiBeaBee8MF8IQa32cmHqadYXlfiz2qjScn8mdiwF7jgxz5tWi7i+s0bHKbSkV1
+	 voTHBxItzF6NJVo5nC5EyUudfiGLkPJZDzh2HZrtFqO8nSEjvn5feaK1+hWnPKjyWkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745700;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745698;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
+	 MIME-Version:Content-Type:X-Change-ID:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=nB5li0bL+EJpaY45hJlCLVnL0iVGwmPT96n3vb0fRdU=;
-	b=dQ7uRb8R4PS6SsSm/WrDaj+jxSfBG7+o2SnMkSZh8sn+gveOrsn+mw4Bjzu+H6ryC6Sw
-	 W25Bu9bCQnij4Q2771Fx/HIyMDMwmQeCKGJqZK3zVfkuy2IqvT7csDUlRREJSiz6Zb00n
-	 VmUYnRX33nUe4mhPiaFUM1+ujltvRwQPJ5jkwIZD5TiQC8HKT2fVT60IHyQXi5xxVGdiZ
-	 elusViPaGj5hVT+TcgCZ8eyna2GA+2yQb9CJMlbnP9wBAkLwDcUeuBEN78Jcbvb3F088s
-	 dJSNXjkQDaYp3kA3k9BOhDzE3NW1d1UnG7ubhrwx1E0tvp2yCsqKxkQ6Pzs7SCMC77Q==
+	bh=zmc3jm7HkMG9Qezh71+fFEO4UjvZZRfOMMVCYjPtPlg=;
+	b=yuFZKfG+Y/sELN8sBI0SRVd06m2un9mVneKjAjByHsAUVyWzhqwzMRutSj3oEgP9oRPc
+	 ze/smi4ZfWaC5UE5kMQPVaMlad72qZU5T0oeaAzfcplupDCi3rPzhGNxFidMFLGexxxFU
+	 NMOwP+XqCmtzhfrtGXzOE1KtBfyDCpBEZxiKcaBN0sXoD7HCUkgXTh9m/kILPuqm8ddtQ
+	 g1IjHYnrNe8kEpezE0H32kkPSHft5MXJPhfqYHWW3KF7qgyyH0h68Fb1WVdpP8TD9Itx5
+	 mplXt/XnzVEd/QkFXffC9yG5IYYgK2qIu0df6QLoWv4KI7UnbbGgzPOV2PnA+nu9oZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oAnfWPCR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kGDQ82tO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5752606A682;
-	Tue,  8 Dec 2026 16:01:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 056CB606A31D;
+	Tue,  8 Dec 2026 16:01:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oAnfWPCR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF40D1F00A07;
-	Tue,  8 Dec 2026 16:01:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kGDQ82tO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C48101F0092B;
+	Tue,  8 Dec 2026 16:01:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796745700;
-	bh=nB5li0bL+EJpaY45hJlCLVnL0iVGwmPT96n3vb0fRdU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oAnfWPCR3JNITr8cvUJXdPxaHbWI5IcvMY+oTJQRbNhn5HuF926YNUSgV1wTFN1BC
-	 jXKJvqfwL9sXfIRv1JMsojKkk7YEfslW9P6MTzF8HFp5MzVXm4v4RgisNWWanyssCg
-	 kX6WHjRkcc6T5tuOqI3e1/vdguVRNfFVw2Kv6cBjYem4DLSrtiHM9gLaVZwJ1gpQwo
-	 aU5zxgvdeEfCaDrcvFYbXSbdA+/qSrcqZrq7PdxUvcK2tGrTZHVqdqDvsRf+WubMeE
-	 uxvVwecnaQTR+NsZARALVdZgBTuWPUgMtC3fWZbwyErZt7fctySWhPJP3b0+3owIRg
-	 14ho2mrKqOvIg==
+	s=k20260515; t=1796745697;
+	bh=zmc3jm7HkMG9Qezh71+fFEO4UjvZZRfOMMVCYjPtPlg=;
+	h=From:To:Cc:Subject:Date;
+	b=kGDQ82tOfOU8RKTZskhAGvpWnBuiJCURCR9N7Z6GpzW7+/kdbIoza/PoV/aiPf0BQ
+	 3Z1sK8KKCit3D6KV4IRCmHspTLflml6ccNWYkgcCsvHWTS/SFJm3yBxUxB8YTUAmC1
+	 hSVZClbgBT6eAxQAT0/RMUhgZNsL6dbESPuYXiqHi6fUH2uukESEsQh3vBv8i9fSeC
+	 aDn8forWAmzhvUItQ4X/md7KYrJ1NbDC8B/40vG7ESWsdnS9J2F/HkFimc4V3kQshn
+	 bgR5zBeDalIeQzlcibebnxK+hJRlgs/bsEK1rNISFaS5rpmPv1ZphZCt6F9FzNvWCE
+	 L+gcQuBrtIG5A==
 From: Leon Romanovsky <leon@kernel.org>
 To: Johannes Berg <johannes@sipsolutions.net>,
 	Marcel Holtmann <marcel@holtmann.org>,
@@ -75,13 +75,12 @@ Cc: linux-wireless@vger.kernel.org,
 	linux-acpi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org
-Subject: [PATCH 01/19] wifi: mac80211_hwsim: lock device for manual driver binding
-Date: Tue,  8 Dec 2026 18:01:11 +0200
-Message-ID: <20261208-usb-fixes-v1-1-61674379a6f3@nvidia.com>
+	linux-input@vger.kernel.org,
+	Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH 00/19] USB and other fixes from device trust series
+Date: Tue,  8 Dec 2026 18:01:10 +0200
+Message-ID: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
-References: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -92,36 +91,106 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261208-usb-fixes-a47f5a040967
 X-Mailer: b4 0.17-dev-d2b70
 Content-Transfer-Encoding: 8bit
 
-From: Leon Romanovsky <leonro@nvidia.com>
+This is subset of the fixes collected and two changes
+during development of driver trust functionality in
+driver core [1].
 
-The documented API contract for device_bind_driver() requires the device
-lock. mac80211_hwsim uses it for a newly created class device with no bus,
-so no automatic driver-core path can bind the device concurrently and the
-missing lock was safe.
+Thanks
+
+[1] https://lore.kernel.org/driver-core/20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com/
+
+Cc: linux-wireless@vger.kernel.org
+Cc: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Cc: linux-bluetooth@vger.kernel.org
+Cc: linux-usb@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@suse.de>
+Cc: linux-sound@vger.kernel.org
+Cc: linux-acpi@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: driver-core@lists.linux.dev
+Cc: linux-input@vger.kernel.org
+To: Johannes Berg <johannes@sipsolutions.net>
+To: Marcel Holtmann <marcel@holtmann.org>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+To: Chris Lu <chris.lu@mediatek.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Johan Hovold <johan@kernel.org>
+To: Mans Rullgard <mans@mansr.com>
+To: Dan Williams <djbw@kernel.org>
+To: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+To: Alexander Duyck <alexander.h.duyck@linux.intel.com>
+To: Bart Van Assche <bvanassche@acm.org>
+To: Lukas Wunner <lukas@wunner.de>
+To: Alan Stern <stern@rowland.harvard.edu>
+To: Jaroslav Kysela <perex@perex.cz>
+To: Takashi Iwai <tiwai@suse.com>
+To: Cornelia Huck <cornelia.huck@de.ibm.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+To: Andrew Morton <akpm@osdl.org>
+To: Jeff Garzik <jeff@garzik.org>
+To: Nipun Gupta <nipun.gupta@amd.com>
+To: Nikhil Agarwal <nikhil.agarwal@amd.com>
+To: Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>
+To: Danilo Krummrich <dakr@kernel.org>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- drivers/net/wireless/virtual/mac80211_hwsim_main.c | 2 ++
- 1 file changed, 2 insertions(+)
+Leon Romanovsky (19):
+      wifi: mac80211_hwsim: lock device for manual driver binding
+      Bluetooth: btusb: Fix MediaTek ISO claim locking
+      USB: Lock interfaces during manual driver binding
+      USB: serial: Register USB drivers with their owning module
+      USB: Reject claims of DT-disabled interfaces
+      USB: Reject usbfs connect requests for unregistered interfaces
+      USB: Release interface claims according to binding state
+      USB: Reject claims after interface registration failure
+      ALSA: usb-audio: Release interface claims when probe fails
+      USB: Pin modules for unregistered interface claims
+      USB: Add helpers to release unpublished interface claims
+      USB: Unwind interface claims after registration or binding failure
+      PNP: Attach card devices through the driver core
+      cdx: Propagate DMA configuration errors
+      driver core: Report deferred probes through sysfs drivers_probe
+      driver core: Add a compatibility API for manual driver attachment
+      Input: gameport - use the compatibility driver attachment API
+      Input: serio - use the compatibility driver attachment API
+      USB: Drain usbfs when a device is unregistered
 
-diff --git a/drivers/net/wireless/virtual/mac80211_hwsim_main.c b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-index 49ec2948c68a..0ff5e97fcb91 100644
---- a/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-+++ b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-@@ -5769,7 +5769,9 @@ static int mac80211_hwsim_new_radio(struct genl_info *info,
- 		goto failed_drvdata;
- 	}
- 	data->dev->driver = &mac80211_hwsim_driver.driver;
-+	device_lock(data->dev);
- 	err = device_bind_driver(data->dev);
-+	device_unlock(data->dev);
- 	if (err != 0) {
- 		pr_debug("mac80211_hwsim: device_bind_driver failed (%d)\n",
- 		       err);
+ Documentation/ABI/testing/sysfs-bus-drivers-probe  |  14 +++
+ MAINTAINERS                                        |   1 +
+ drivers/base/base.h                                |   3 +
+ drivers/base/bus.c                                 |   9 +-
+ drivers/base/core.c                                |  32 ++++--
+ drivers/base/dd.c                                  | 117 ++++++++++++++++++---
+ drivers/bluetooth/btusb_main.c                     |  55 ++++++----
+ drivers/cdx/cdx.c                                  |   2 +-
+ drivers/input/gameport/gameport.c                  |  22 +---
+ drivers/input/serio/serio.c                        |  29 ++---
+ drivers/net/wireless/virtual/mac80211_hwsim_main.c |   2 +
+ drivers/pnp/card.c                                 |  12 +--
+ drivers/usb/core/devio.c                           |  12 ++-
+ drivers/usb/core/driver.c                          |  98 +++++++++++++----
+ drivers/usb/core/hub.c                             |   3 +
+ drivers/usb/core/message.c                         |  57 +++++++++-
+ drivers/usb/core/usb.h                             |   5 +
+ drivers/usb/serial/usb-serial.c                    |   4 +-
+ include/linux/device.h                             |   2 +
+ include/linux/usb.h                                |   2 +
+ include/linux/usb/serial.h                         |   4 +-
+ sound/usb/card.c                                   |   7 ++
+ 22 files changed, 379 insertions(+), 113 deletions(-)
+---
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma.git linus
+change-id: 20261208-usb-fixes-a47f5a040967
 
--- 
-2.56.1
+Best regards,
+--  
+Leon Romanovsky <leonro@nvidia.com>
 
