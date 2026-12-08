@@ -1,57 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=37.230.196.243
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743470;
-	b=30C4+LROfOr4ndXpEMuR4s71M5zq4erk2EN57if0+3Kfo60fcOA3xOjU09+rQzKkePx8
-	 gXifqMRVEOjUlCti+ZQiCFJoMKUva09UIS/tkAJeBMbvgl6bxepSnVc+6+p1qTaPV/yLf
-	 bXUFMYQlXd962BNFw9yomYG9w7fKi3xQkJqaupTWW8Z638i4djdJwnp8RRThPVKQHK6JD
-	 ++7z1DvmGyDQDAq7l9BMtXwPcJJw/SUKdK3Ci35hVzw1JmBoL43OXZkt3atIIfjPTJOJs
-	 SoGK3qraDImCzNEivW/D+ay9b6ATXyCdnMAM6hxv10uoqXF5AXLgDad2trjq2RXK31A==
+	t=1796743875;
+	b=OWD+wDhpWfcC1y1bIWG9wYtrG7YQUI/oFRFVexWIAYimBk5L89Ke4c7J16Gdqmm3nBvg
+	 ZphNZFOw8zPH+jHKsFR0se6rgOEyKIVhmp/yQUdsGNTjtPjJ4PucKnwjM5aS9Ip89Rt5t
+	 IDe0ZhwS/hFf9VZCGGXGqCrC65YI7GXDsLFiQCzGOQdy+ysm+GMDycvdywfmp/Uwvo5lN
+	 8AR9YtLWWhWD3eIDrTotJSrS4TfBzKJ6E3tRrvZ+JbQxC9J+9Smlq2uJAz4yxhNPMRZYE
+	 7ZLFPgH335ZYQrxOVbxa6IGfR4rUfhtv72nFv/clO0gdsn9l14LEiroVaTpoxMW4atg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743470;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mtas3SJD+q/snEz7cRmnl0PCC2ztTKKwdKEg7o1GrL4=;
-	b=Q5U5ojGgLyDL5tQdcw2DycjguUNjWxrkg0qn8HlyTqBR8Fv65T1gxva/kMpPZQunTlLg
-	 QYhghfjdQOSlauKC0un0SSg7AruTv9NfYPALLOZqV2bjBs3o10T+HU+iFaW+qvuhM+OVl
-	 Ydr+9K5f/2URjChgBymPUa6n6aq0iaj6w59RvxiZZwkVCB0/tczR6rj6xMbzAtTsiemKc
-	 aiY+s2H1qC7kKG1n4NjJUnbsulgEMg5H5DwXipXtf6590hQZzS32UckWki7/HhQ8JhiIU
-	 LsHOpHkJdtVWXsTeHYnxn7LbjHL8MR4h1sVq0aXQlnZD13IKNq29W58jx3NYrzUjOaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743875;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-KSMG-AntiPhishing:X-KSMG-AntiSpam-Auth:
+	 X-KSMG-AntiSpam-Envelope-From:X-KSMG-AntiSpam-Info:
+	 X-KSMG-AntiSpam-Interceptor-Info:X-KSMG-AntiSpam-Lua-Profiles:
+	 X-KSMG-AntiSpam-Method:X-KSMG-AntiSpam-Rate:X-KSMG-AntiSpam-Status:
+	 X-KSMG-AntiSpam-Version:X-KSMG-AntiVirus:X-KSMG-AntiVirus-Status:
+	 X-KSMG-LinksScanning:X-KSMG-Message-Action:X-KSMG-Rule-ID;
+	bh=20iezZqsIqEpbevVRws4ueEdIWFel4Gi35pnsS77tZI=;
+	b=3dR3vFqsTVx8OJue3yI/NvHcEJQOn6rG4DHT2bYowO5bJczKfwZx7ndzrtDmpMrTT1xA
+	 vFX5xzLXn89Kg8R/8iEqPY4kyn1RmPupDhZCPEcjdHpFZir8Aw+2hSQ8Q38xCbnHwT9T9
+	 bHWyqfMFB6YJ69DDsgRvYRlVupJfTcJtiO81fymUkZfYQ3CBwRNt34x1XzKnnmmCRp6mQ
+	 cMTD2giWMQvok+RvqbPptHUS7FYQ4g/6d9NfKFh8nc2Y8Ak6i6aflC7zlR2IGNKTS7Yzx
+	 CNKY5UB2Pgi2xncY1Wq9M7/txs21mfjD2n2IBOgvH7poM+rnxIHYCtCYx9QebBjq0hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvtrO+ar;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=astralinux.ru;
+	spf=pass smtp.mailfrom=astralinux.ru;
+	dkim=pass header.d=astralinux.ru header.i=@astralinux.ru header.a=rsa-sha256 header.s=mail header.b=M6GKfupJ;
+	arc=none smtp.remote-ip=37.230.196.243
+Received: from mail-gw01.astralinux.ru (mail-gw01.astralinux.ru [37.230.196.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7C355606A31D;
-	Tue,  8 Dec 2026 15:24:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20806606A330
+	for <linux-bluetooth@vger.kernel.org>; Tue,  8 Dec 2026 15:31:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20806606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=astralinux.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=astralinux.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvtrO+ar
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4AC861F0092B;
-	Tue,  8 Dec 2026 15:24:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796743470;
-	bh=mtas3SJD+q/snEz7cRmnl0PCC2ztTKKwdKEg7o1GrL4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hvtrO+arS0kt+6vAqMDszJAp6AwKkKXKMTFKxo6A+iLvwIJTe1sU3RXd910hiiRod
-	 HBIAZ1sPRsFHB/LiDK97Uv0+lU+OwT6JwhyIkHVY3K34gRxXb8nPEWN1p9reoZsHwz
-	 kUuSeQiABp0x6FU5xe9VBKnaU7cHd41MxcPFjjQBkRi9oLX7LfAtqA+aU5rdRkSdRQ
-	 pxHtPQ17ePzjxxWAicMSDvYWOOw+CvNW0B5c33NbH9gNfWwWYxWEr8ovK7PdSjK69a
-	 laAWmpHVt+tWe+vrB7RMs6AZjHRbpHTvZducwSZNbjEMszO9yeVHN5rdEeG8eKcaRI
-	 OvN2LJtM2TuLA==
-Date: Tue, 8 Dec 2026 16:24:26 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Michael McAllister <me@michaelmcallister.org>
-Cc: marcel@holtmann.org, luiz.dentz@gmail.com, enderaoelyther@gmail.com, 
-	linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	lumag@kernel.org, markus.probst@posteo.de, mka@chromium.org, 
-	phone-devel@vger.kernel.org, quic_bgodavar@quicinc.com, shuai.zhang@oss.qualcomm.com, 
-	zhaojinming@uniontech.com
-Subject: Re: [PATCH v4 0/4] Bluetooth: qca: Power off WCN3950 safely
-Message-ID: <rmj4fkw5vfcm2zjuy2xaqhakapuazt76fikdjwtcmarrf32rzc@2dcqqxp5ffvx>
-References: <179484638195.54009.1916641645532262287.wcn3950-poweroff-v3-0@michaelmcallister.org>
- <hvwqozj3r7n7igxw5qogu7xxya4fkhqanb334sroj37ufzdizu@qarvtlkkulmj>
- <179571958163.81221.3368253997777320112.wcn3950-poweroff-v4-0@michaelmcallister.org>
+	dkim=pass (2048-bit key, unprotected) header.d=astralinux.ru header.i=@astralinux.ru header.a=rsa-sha256 header.s=mail header.b=M6GKfupJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=astralinux.ru;
+	s=mail; t=1796743871;
+	bh=i02LT14L4O2Czv0W144xEU+pEvV5w2+NXoDLToO7R1s=;
+	h=From:To:Subject:Date:From;
+	b=M6GKfupJ/XqafTJH/rvEaswDytXSmF2Fz7qdXCRePyjfH7RgU01fTCyIywaF9Can/
+	 rJy/+dRBXRrt7s5vbfO0qX+0/M721SCNONGSd9pRUz2hZz8jrs0gsyT1abevFpqS8H
+	 ocAwsWUBA3V3OzorLVg/ZbIwHI7UfkBv9NSyV6IDij4qYmQ/nOS2nAv3wxIDNGzGqc
+	 /NZNu4+zdRWsn8hHo8gwgi77vCoXef01XfdQdRHyHT+JOpEtNuvJc94w7u04ST+d3e
+	 R25rMd78tmz6y1EuuiCrXDE1D7cMVhw+C4Lotj76NEaBcLf3CfpEZ01OeBCRhUFDCl
+	 sdqgW1MBjRJXA==
+Received: from gca-sc-a-srv-ksmg01.astralinux.ru (localhost [127.0.0.1])
+	by mail-gw01.astralinux.ru (Postfix) with ESMTP id 9C18825BBB
+	for <linux-bluetooth@vger.kernel.org>; Tue,  8 Dec 2026 18:31:11 +0300 (MSK)
+Received: from mail.astralinux.ru (unknown [10.205.207.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail-gw01.astralinux.ru (Postfix) with ESMTPS
+	for <linux-bluetooth@vger.kernel.org>; Tue,  8 Dec 2026 18:31:11 +0300 (MSK)
+Received: from 401ffc8846f1.devsec.astralinux.ru (unknown [10.203.69.54])
+	by mail.astralinux.ru (Postfix) with ESMTPA id 4jkNGl0bwhzmYl
+	for <linux-bluetooth@vger.kernel.org>; Tue, 08 Dec 2026 18:31:11 +0300 (MSK)
+From: Andrey Kolesnik <akolesnik@astralinux.ru>
+To: linux-bluetooth@vger.kernel.org
+Subject: [PATCH BlueZ 1/2] gobex: Fix unicode header length for non-BMP chars
+Date: Tue,  8 Dec 2026 15:31:01 +0000
+Message-Id: <20261208153101.203238-1-akolesnik@astralinux.ru>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -61,30 +75,70 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179571958163.81221.3368253997777320112.wcn3950-poweroff-v4-0@michaelmcallister.org>
+Content-Transfer-Encoding: 8bit
+X-KSMG-AntiPhishing: NotDetected
+X-KSMG-AntiSpam-Auth: dkim=none
+X-KSMG-AntiSpam-Envelope-From: akolesnik@astralinux.ru
+X-KSMG-AntiSpam-Info: LuaCore: 137 0.3.137 b38bf689564ab3736c649271a1585df5cebd87d6, {date_rfc_vio_soft_silent}, {Tracking_internal2}, {Tracking_from_domain_doesnt_match_to}, d41d8cd98f00b204e9800998ecf8427e.com:7.1.1;astralinux.ru:7.1.1;127.0.0.199:7.1.2;mail.astralinux.ru:7.1.1, FromAlignment: s
+X-KSMG-AntiSpam-Interceptor-Info: scan successful
+X-KSMG-AntiSpam-Lua-Profiles: 208265 [Dec 08 2026]
+X-KSMG-AntiSpam-Method: none
+X-KSMG-AntiSpam-Rate: 0
+X-KSMG-AntiSpam-Status: not_detected
+X-KSMG-AntiSpam-Version: 6.1.1.29
+X-KSMG-AntiVirus: Kaspersky Secure Mail Gateway, version 2.1.0.7854, bases: 2026/12/08 14:00:00 #29059452
+X-KSMG-AntiVirus-Status: NotDetected, skipped
+X-KSMG-LinksScanning: NotDetected
+X-KSMG-Message-Action: skipped
+X-KSMG-Rule-ID: 1
 
-On Thu, Nov 26, 2026 at 06:59:41PM +0000, Michael McAllister wrote:
-> Hi,
-> 
-> On my Moto G10, turning Bluetooth off leaves its four regulator votes
-> enabled. This series adds the missing WCN3950 power-off handling and fixes
-> the UART teardown ordering needed to send the pulse safely.
-> 
-> I've split the unregister/TX fix out as requested and rebased these four
-> patches onto the current Bluetooth tree, including Zhao's flush and close
-> changes. This series depends on that standalone fix.
-> 
-> Tested as a module backport on my Moto G10 running 7.2.9: six Bluetooth
-> off/on cycles and driver unbind/rebind with Bluetooth both off and on.
-> The four regulator votes dropped to zero on every power-off, and Bluetooth
-> came back on each time. One firmware download needed a retry and recovered;
-> the original driver also needed retries in the same six-cycle test.
+g_obex_header_new_unicode() calculated the encoded header length
+assuming that every character takes two bytes in UTF-16. Characters
+outside the Basic Multilingual Plane, e.g. emoji, are encoded as
+surrogate pairs and take four bytes, so the stored length was too small.
 
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+g_obex_header_encode() then compares it with the real encoded length
+and the assertion aborts the process, e.g. when sending a file whose
+name contains an emoji:
 
-Please send new iterations as separate threads, not replies to previous
-ones.
+ERROR:gobex/gobex-header.c:130:g_obex_header_encode: assertion failed (utf16_len + 3 == header->hlen): (27 == 25)
 
-Bart
+Compute the length with utf8_to_utf16(), the same helper which is used
+when encoding the header, so both values always match.
+---
+ gobex/gobex-header.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/gobex/gobex-header.c b/gobex/gobex-header.c
+index 334d83ff4..012e03efd 100644
+--- a/gobex/gobex-header.c
++++ b/gobex/gobex-header.c
+@@ -408,6 +408,8 @@ gboolean g_obex_header_get_uint32(GObexHeader *header, guint32 *val)
+ GObexHeader *g_obex_header_new_unicode(guint8 id, const char *str)
+ {
+ 	GObexHeader *header;
++	gunichar2 *utf16;
++	glong utf16_len;
+ 	gsize len;
+ 
+ 	g_obex_debug(G_OBEX_DEBUG_HEADER, "header 0x%02x", G_OBEX_HDR_ENC(id));
+@@ -421,8 +423,15 @@ GObexHeader *g_obex_header_new_unicode(guint8 id, const char *str)
+ 
+ 	len = g_utf8_strlen(str, -1);
+ 
++	/* Characters outside the BMP take two UTF-16 code units, so the
++	 * encoded length has to be computed the same way as on encoding.
++	 * Invalid UTF-8 is rejected later by g_obex_header_encode().
++	 */
++	utf16_len = utf8_to_utf16(&utf16, str);
++	g_free(utf16);
++
+ 	header->vlen = len;
+-	header->hlen = len == 0 ? 3 : 3 + ((len + 1) * 2);
++	header->hlen = 3 + MAX(utf16_len, 0);
+ 	header->v.string = g_strdup(str);
+ 
+ 	g_obex_debug(G_OBEX_DEBUG_HEADER, "%s", header->v.string);
+-- 
+2.47.3
+
