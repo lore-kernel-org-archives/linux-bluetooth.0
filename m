@@ -1,62 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731064;
-	b=ZH19qxr/7UyVcAZwmE2Gvd8ljbJpzDAdCIr9gsD4RKxYFQQT2yubZV+kEUkpufdmh7Mf
-	 7+sqKiQMUTmHVMRlQAgyXW+ZyI82IbzglifjM61i2Xxi6Yu2y6ZhEIGRwjP4pkBXr+KjM
-	 GUiglzZGnHUeZN/qTLgFqz+7YK0YyJJM6aeHUgyiU3P8AY0JyjEGO9h8IFElml3Qyxa4Z
-	 ccI0xZE9sDVJiHulnVIta6WYkqkbZCDCg4bwkO2J/EbPcbPmD4HDo/Sh6ENUQlXY9ZFnv
-	 cV2P9NEJ9Xc+KnySaowpAEScjJJ2b+k5Qi59QNPx8D2IptfNY0aTqsavFnMvSYo6IGg==
+	t=1796733261;
+	b=uKyy3tyCYm676DUXKkrizESNTYYGuHPndgik3YJcQMgzjTOQCeracgLhDN4s70Cy3SqY
+	 heRcbkfsf9azQJ738cMQdUn7YTDal/zURmptzwdD9VsX5Zles7uyySky9oHVci217Dxvz
+	 TxYr+x8H2kewtTwfgCGKOwmK1+oW7DBcAr8ZP6S2ndJTL0/kcjHQColV1qvmKKzD1Fnq4
+	 9OvoaNEEqzPynMLNqrpkmEvm3WkEJbQ7wcWkF3vNz1f+0Y2L52xVnJYvUGwUbTzU06Vo3
+	 F4gbOklvDKmDTMdxglAOiMJLEuzUIJnqfE+EBYVDSjDNcSpsDzLZc8Pe1JzJxKFd6Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731064;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=tpIW2fsIQrJYrdmf1/ykZeI3OV0Qq69h00XIylVh2VY=;
-	b=g/8O75/o6SXagBA5dnAHrMCf2WboF4a3+FdKc1AOkET5Odx9R0mY99BaN1SW9WFY7shN
-	 fks+svJqQXNtv5U/NAMjIjp9pYsXQy9oAsG22ZfcuJYXGz7g/B2NKcgxBNBhGc/xoWL6Z
-	 cu3Epov/6nUenSDy8uBRHKwi3wkrnIedDJm6hGON+lgCKpjW2QxkiMEXtjSjQqdYXoEv/
-	 U1vpMUOnNUjaf+8g4I/EDSFsWTheMwMSCm5b04Xw6X/zx8dMl9qXqst52R7S1yDgX8P36
-	 vDuxLIv3ZOIjcZN/EoiaxS35xfnYgsd8pO6rSnqR5PlFhGYBot1bRTwSUdIk9JAoGgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733261;
+	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
+	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
+	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
+	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
+	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
+	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
+	 Message-ID:Content-Type:Content-Transfer-Encoding:X-Bugzilla-URL:
+	 Auto-Submitted:MIME-Version;
+	bh=s/Nvof1qe0BFh5T1z2537wC5FfUlboipZmAGgc6ABAI=;
+	b=thh3s0w7sosCAecmC2j02kErKOT03XBpWKsTIncw+24rLYSArKn/RugGtXjsDQ6HoIbY
+	 PaG5se5A3ZSYx/V7CCmfYZVJevUyU5JyYB04PWgDgtirgkFBbF5gR2I1B2vLB1Ae/1VT2
+	 YU1pvzFygsGuBwcWom+D7ymcxkyxx099H9GyoWWk/+RCZ/NR3VkXUnyMSOag7tL5eu6xB
+	 113dtckluOotGtI5v30njcepUx3ZFNpgGpaKPvn9xkXPxAi3s8rnUPVCfwjQzeoNj9ZW+
+	 C17oEcTc0oQHQCdFe24fYyonqLWycFflL4qLUEzeWMoEAsNtHdRUtYJLPVX2Q9KCLjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjtDtFSM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KP+T0bRY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E874606A31D;
-	Tue,  8 Dec 2026 11:57:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A994606A31D
+	for <linux-bluetooth@vger.kernel.org>; Tue,  8 Dec 2026 12:34:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjtDtFSM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C16B1F00936;
-	Tue,  8 Dec 2026 11:57:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KP+T0bRY
+Received: by smtp.kernel.org (Postfix) with ESMTPS id E286E1F00A06
+	for <linux-bluetooth@vger.kernel.org>; Tue,  8 Dec 2026 12:34:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796731063;
-	bh=tpIW2fsIQrJYrdmf1/ykZeI3OV0Qq69h00XIylVh2VY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DjtDtFSMBnqOJi1gy7tz2a7Ok0pD5aKe7+yiLlB3VmmqAJD7qqDtuh9UjLYzjjF49
-	 hgPKi/v3SgMlGnS5SggvtfH8gK+09j5W7w87EEOipVX0/fg3egU4sr0mDIcvM+KwZ4
-	 HuVSukWoodY3o7vi0veniqcyL/Jr5W4s+0izau2mu9VdZuYEKrGdND0QY9SG4kkZib
-	 5OlHXS083lerz2S5vqeHTLU8thjmGbsWQpZisxWI2IJ/E3h3ptUV/MI236gvnc8Ngj
-	 kB+jGRiYqNG6oaspJ3v9tsnL3ZUOsBvKJ86N/iQAoqykkPsbYrEKpdU3blYHzHV8St
-	 Ru85s3AxBRL4w==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Ohad Ben-Cohen <ohad@bencohen.org>,
-	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
-	Venkata Lakshmi Narayana Gubba <gubbaven@codeaurora.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 8/8] Bluetooth: hci_qca: Cancel memdump work items in qca_close()
-Date: Tue,  8 Dec 2026 11:55:59 +0000
-Message-ID: <20261208115641.3436920-9-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261208115641.3436920-1-lee@kernel.org>
-References: <20261208115641.3436920-1-lee@kernel.org>
+	s=k20260515; t=1796733260;
+	bh=s/Nvof1qe0BFh5T1z2537wC5FfUlboipZmAGgc6ABAI=;
+	h=From:To:Subject:Date;
+	b=KP+T0bRY1gkxAISuUgmoiBgNRUuWxBRq3ZokC5OVHvd8hIwY68ueMGoxSqrTYfjDV
+	 nvStmd2espfGeelHhCw7Ds75CxTKguUjQf3Qjqz6WITgyTD3DO4zeXUfzAWOEMnnga
+	 icC10qzSxJqIvKdpXodsVW+/cyTk5DRRV4zDj2BHXIDwU5/bH0m7LM3YxCXdkrEFyG
+	 naZGO5EcLaLi2LEKFPQj5b3s72xwiu74Yow5BD9HzM0jKZyP9Jh5ZHXWTRmcsz3c+F
+	 ddBsiDdh5rD3Rlw56F27+y144NU/gvd1LrqZFRS4qn7Wq14cCxNQZVVLArKe10r3pA
+	 JLcnDejmmC/CA==
+Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
+	id DFB42240040C; Tue,  8 Dec 2026 12:34:20 +0000 (UTC)
+From: bugzilla-daemon@kernel.org
+To: linux-bluetooth@vger.kernel.org
+Subject: [Bug 222401] New: btusb: MediaTek MT7925U (0e8d:7925) selects wrong
+ bulk OUT endpoint (0x01 instead of 0x02), breaking all ACL TX / SDP / A2DP
+Date: Tue, 08 Dec 2026 12:34:20 +0000
+X-Bugzilla-Reason: AssignedTo
+X-Bugzilla-Type: new
+X-Bugzilla-Watch-Reason: None
+X-Bugzilla-Product: Drivers
+X-Bugzilla-Component: Bluetooth
+X-Bugzilla-Version: 2.5
+X-Bugzilla-Keywords: 
+X-Bugzilla-Severity: normal
+X-Bugzilla-Who: 2960163011@qq.com
+X-Bugzilla-Status: NEW
+X-Bugzilla-Resolution: 
+X-Bugzilla-Priority: P3
+X-Bugzilla-Assigned-To: linux-bluetooth@vger.kernel.org
+X-Bugzilla-Flags: 
+X-Bugzilla-Changed-Fields: bug_id short_desc product version
+ cf_kernel_version rep_platform op_sys bug_status bug_severity priority
+ component assigned_to reporter cf_regression
+Message-ID: <bug-222401-62941@https.bugzilla.kernel.org/>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Bugzilla-URL: https://bugzilla.kernel.org/
+Auto-Submitted: auto-generated
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -66,43 +83,154 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-qca->ctrl_memdump_timeout is a delayed_work queued on qca->workqueue
-whose pending timer (MEMDUMP_TIMEOUT) is not cancelled by
-destroy_workqueue(qca->workqueue).  If the timer fires after qca_close()
-destroys the workqueue and frees qca, it attempts to queue work onto a
-freed workqueue and triggers a use-after-free.
+https://bugzilla.kernel.org/show_bug.cgi?id=3D222401
 
-Cancel ctrl_memdump_evt first (so qca_controller_memdump() cannot re-arm
-the timeout) and then cancel_delayed_work_sync(&qca->ctrl_memdump_timeout)
-before destroying qca->workqueue and freeing qca.
+            Bug ID: 222401
+           Summary: btusb: MediaTek MT7925U (0e8d:7925) selects wrong bulk
+                    OUT endpoint (0x01 instead of 0x02), breaking all ACL
+                    TX / SDP / A2DP
+           Product: Drivers
+           Version: 2.5
+    Kernel Version: 7.0.14 (Ubuntu 7.0.0-44-generic)
+          Hardware: All
+                OS: Linux
+            Status: NEW
+          Severity: normal
+          Priority: P3
+         Component: Bluetooth
+          Assignee: linux-bluetooth@vger.kernel.org
+          Reporter: 2960163011@qq.com
+        Regression: No
 
-Fixes: 7c2c3e63e1e9 ("Bluetooth: hci_qca: Bug fixes while collecting controller memory dump")
-Closes: https://sashiko.dev/#/bug/linux-b888e444-3309-4faa-8310-4c2228c7ee3b
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+### Summary
+On an external USB MediaTek MT7925U Wi-Fi 7 / Bluetooth 5.4 combo adapter
+(`0e8d:7925`), `btusb_probe()` binds `data->bulk_tx_ep` to Bulk OUT endpoint
+`0x01` instead of `0x02`. Because HCI commands and events (EP 0 / INT IN
+`0x81`) still work, scanning, RSSI, ACL link establishment, and SSP pairing
+appear to work, but all outgoing ACL packets (L2CAP / SDP / A2DP) are sent =
+to
+`0x01` and receive zero replies (`RX acl: 0`), causing every profile connec=
+tion
+and SDP query to time out.
 
-v1 => v2:
- - Rebase onto next-20261207 (no functional change)
+### Environment
+- Distribution: Ubuntu 24.04.4 LTS
+- Stock kernel tested: `7.0.0-44-generic` (Ubuntu HWE 7.0, upstream base
+`7.0.14`, with `usb_find_common_endpoints()` in `btusb_probe`) =E2=80=94 al=
+so present
+in `6.17.0-14-generic`
+- Bluetooth firmware:
+`/lib/firmware/mediatek/BT_RAM_CODE_MT7925_1_1_hdr.bin.zst` (Build Time:
+`20251210093205`)
+- BlueZ: `5.72`
+- Hardware: External USB Wi-Fi/BT dongle `0e8d:7925` (`MediaTek Inc.
+Wireless_Device`), Wi-Fi handled by `mt7925u` (Interface 3), BT handled by
+`btusb` / `btmtk` (Interfaces 0=E2=80=932)
 
- drivers/bluetooth/hci_qca.c | 2 ++
- 1 file changed, 2 insertions(+)
+### USB Descriptors (`lsusb -v -d 0e8d:7925`, Interface 0)
+Interface 0 exposes **two** Bulk OUT endpoints, with `EP 1 OUT (0x01)` list=
+ed
+*before* `EP 2 OUT (0x02)`:
 
-diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-index 08a3498e712c..492db07b967b 100644
---- a/drivers/bluetooth/hci_qca.c
-+++ b/drivers/bluetooth/hci_qca.c
-@@ -735,6 +735,8 @@ static int qca_close(struct hci_uart *hu)
- 	 */
- 	timer_shutdown_sync(&qca->tx_idle_timer);
- 	timer_shutdown_sync(&qca->wake_retrans_timer);
-+	cancel_work_sync(&qca->ctrl_memdump_evt);
-+	cancel_delayed_work_sync(&qca->ctrl_memdump_timeout);
- 	destroy_workqueue(qca->workqueue);
- 	qca->hu = NULL;
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
+    Interface Descriptor:
+      bInterfaceNumber        0
+      bAlternateSetting       0
+      bNumEndpoints           5
+      bInterfaceClass       224 Wireless
+      bInterfaceSubClass      1 Radio Frequency
+      bInterfaceProtocol      1 Bluetooth
+      Endpoint Descriptor:
+        bEndpointAddress     0x81  EP 1 IN   (Interrupt, 16/64 bytes)
+      Endpoint Descriptor:
+        bEndpointAddress     0x01  EP 1 OUT  (Bulk, 512/1024 bytes)  <--
+grabbed by btusb_probe()
+      Endpoint Descriptor:
+        bEndpointAddress     0x82  EP 2 IN   (Bulk, 512/1024 bytes)  <-- AC=
+L RX
+      Endpoint Descriptor:
+        bEndpointAddress     0x02  EP 2 OUT  (Bulk, 512/1024 bytes)  <-- ac=
+tual
+ACL TX, ignored
+      Endpoint Descriptor:
+        bEndpointAddress     0x8f  EP 15 IN  (Interrupt, 2 bytes)
 
+### Symptoms Before Patch
+1. `bluetoothctl scan on`, `hcitool rssi` (`-11`), and `bluetoothctl pair`
+succeed at the HCI command/event level (`Connected: yes`).
+2. SDP service discovery always hangs for ~40s and fails:
+   - `bluetoothd`: `src/device.c:search_cb() <MAC>: error updating services:
+Connection timed out (110)`
+   - `bluetoothctl connect`: `Failed to connect: org.bluez.Error.Failed
+br-connection-timeout`
+   - Device has zero cached UUIDs (`Audio Sink` never resolved).
+3. `hciconfig -a` shows zero received ACL packets despite outgoing ACL
+attempts:
+   `RX bytes:3821 acl:0 sco:0 events:323 errors:0`
+   `TX bytes:46831 acl:4 sco:0 commands:285 errors:0`
+
+### Root Cause
+Both the manual endpoint loop in upstream `v7.0.14` `btusb_probe()` and
+`usb_find_common_endpoints()` (commit `5c31aaa05624`, backported in Ubuntu
+`7.0.0-44-generic`) unconditionally pick the **first** Bulk OUT endpoint
+(`0x01`) for `data->bulk_tx_ep`, ignoring `0x02`. On MT7925U (`0e8d:7925`),=
+ ACL
+TX must use `EP 2 OUT (0x02)` (matching `EP 2 IN (0x82)`).
+
+### Verification / Workaround Patch
+Tested against `v7.0.14` `drivers/bluetooth/btusb.c` built for
+`7.0.0-44-generic` by selecting Bulk OUT endpoint `0x02` for `0e8d:7925`:
+
+```diff
+--- a/drivers/bluetooth/btusb.c
++++ b/drivers/bluetooth/btusb.c
+@@ -4091,6 +4091,28 @@ static int btusb_probe(struct usb_interface *intf,
+                }
+        }
+
++       /* MediaTek MT7925U (0e8d:7925) exposes bulk OUT EP 0x01 before
++        * standard ACL bulk OUT EP 0x02; prefer EP 0x02 for ACL TX.
++        */
++       if (id->driver_info & BTUSB_MEDIATEK) {
++               struct usb_device *udev =3D interface_to_usbdev(intf);
++
++               if (le16_to_cpu(udev->descriptor.idVendor) =3D=3D 0x0e8d &&
++                   le16_to_cpu(udev->descriptor.idProduct) =3D=3D 0x7925) {
++                       for (i =3D 0; i <
+intf->cur_altsetting->desc.bNumEndpoints; i++) {
++                               ep_desc =3D
+&intf->cur_altsetting->endpoint[i].desc;
++                               if (usb_endpoint_is_bulk_out(ep_desc) &&
++                                   ep_desc->bEndpointAddress =3D=3D 0x02) {
++                                       data->bulk_tx_ep =3D ep_desc;
++                                       break;
++                               }
++                       }
++               }
++       }
++
+        if (!data->intr_ep || !data->bulk_tx_ep || !data->bulk_rx_ep) {
+```
+
+### Results After Patch
+- Pairing and SDP service discovery complete in ~1 second with all UUIDs
+(`Audio Sink`, `A/V Remote Control`, `Handsfree`) resolved.
+- `hciconfig -a` immediately shows bidirectional ACL traffic with zero erro=
+rs:
+  `RX bytes:7663 acl:72 sco:0 events:518 errors:0`
+  `TX bytes:132116 acl:196 sco:0 commands:286 errors:0`
+- A2DP audio (`LDAC` and `SBC-XQ`) streams normally via PipeWire/WirePlumbe=
+r on
+both USB 3.0 (`5000M`) and USB 2.0 (`480M`) ports.
+
+Note: On newer trees using `usb_find_common_endpoints()`, the same quirk or=
+ a
+MediaTek endpoint-selection check after `usb_find_common_endpoints()` would=
+ be
+needed (potentially also checking whether other `BTUSB_MEDIATEK` USB varian=
+ts
+expose `EP 1 OUT` before `EP 2 OUT`).
+
+--=20
+You are receiving this mail because:
+You are the assignee for the bug.=
