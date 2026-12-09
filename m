@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=37.230.196.243
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796813956;
-	b=kLos6NfjSKQEsD8Yi+X9xE693FKJ8sCUcy/lQ7/E7Vij19a6UU1Dpz35N2+F45CW6Hl0
-	 Ng/fLknmm6wJtWL1ZiZYgyFE9Ktmqf5KAYJ+xXcTRwCb0yL1UzwcGpC/vGlDBXtY8RW7l
-	 edKRqFeoQTrRIJASgOLaUIQ079vpTwDj5M1C8jxLnx7rsuhOYt7BI8YX6OehxmTV8Pg1G
-	 IgEvW8dqyYwhwdbCWfN603+wW18v6gvJKLL9+JiPBtoCiVFJs/N/ZLo/odmBJTVwb85iD
-	 YATuDlUxDwSWzb+Ruf0xyHMyU+OHGczfVeGLnEsz/VvjmqUw92v4fLZUteZR9YQr2/A==
+	b=Lni29DJdAqMmxrjdjjwUxUayVecO/n/YT1aN1fXDxntKk/BUoPyARZwT9JJUGdG3Mc5u
+	 /rQGCibh/Ti/aGoBKDGIupD9i5attTMRJi5s4pQpaJdHWBoFsI2nzNhroeNfjmGuvZ3WE
+	 YtLY65RsdqnUt+rFXoxy/A0raacjuEyDrKLDalBcgcA6LtnwMo5J5rv7wPx/6irvd6umy
+	 or0l7NhScr2T7uOoOYU37aFbDTJhR2AvbZzQfrPL8HEw1aQ6tbI1fKTRgyDACyfLCSUDg
+	 OO5L7oPdrF9x6xHbdM8GCdtDgtBXL/P1QRkM9vNg5eGGBbelYxFCXUD7kT1YNtDFIsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796813956;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:
@@ -16,40 +16,40 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-KSMG-AntiSpam-Method:X-KSMG-AntiSpam-Rate:X-KSMG-AntiSpam-Status:
 	 X-KSMG-AntiSpam-Version:X-KSMG-AntiVirus:X-KSMG-AntiVirus-Status:
 	 X-KSMG-LinksScanning:X-KSMG-Message-Action:X-KSMG-Rule-ID;
-	bh=HwnHbyXgGygNhw0X+CYe1E3m1+4QTcZN+9fsjesJJ/U=;
-	b=VXlk6vjzPvOEoiVTDFA4tejuzrUftl43Lzi3Hn8yKU60akkt68V4j28coP8VrDqqApGK
-	 2J0WAAx+km5rdSi/3obkrNHDNHYnWle6njnfslhPD/QSBqeJeHhQ9lqLU0eiFl4yTX40+
-	 rWkZ9FnUvwM/tT7lh3FDFjWcbwjpAdvFNdSRylRxx6odAmQ4dzUmcv2pN9VXxGsBykXMQ
-	 On+fS4uk+EhK7zmBxrUSyblkiLhy524GzQUIb2Lvs8wDkcK68UOfj+QXyUNUsJPGuijFn
-	 iqvMoK+3CulMdv8YPl0eMU7WY+Gl2lnvVT8YYxVwBhTZi+rG/XlWWoTkYlnjTCuQJoQ==
+	bh=7uHuPpRtFX83fqBfi6/M5crxYirzQoZ1KDaGwGEnj8Q=;
+	b=GoyL235BZzP6Lv44WNjvhbqQsL1AHM7LkaUv6wF0Ct3R4CX3JuakFp43/56PDOlAmlS+
+	 PYqo8PinBRl1JeajZ+dZEmhTo2hpLTbj0OzyC0aa1glLVMfoBfE/Puznht/tMcxP2zs2x
+	 B851agSbJ99t8p3hTZ9/us99ScHBHDEUssIHn8dhK+VB9CRq1XW/4GWZHIr3oFq886jHM
+	 Srtfhaua21R6wKJyQmQGPyYzqBqAiueI8Zi6rNcYWsHbuS9OJOL5t+PcEwH1RCYzvRnvt
+	 n8vqkwgJSVuD6mqswBP9n3wo+JWEw1sWouoqVpbFQhFFGHoyGZkF5lEDQ6rwb8zQnvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=astralinux.ru;
 	spf=pass smtp.mailfrom=astralinux.ru;
-	dkim=pass header.d=astralinux.ru header.i=@astralinux.ru header.a=rsa-sha256 header.s=mail header.b=F17O60Fi;
+	dkim=pass header.d=astralinux.ru header.i=@astralinux.ru header.a=rsa-sha256 header.s=mail header.b=KeB6jkJ4;
 	arc=none smtp.remote-ip=37.230.196.243
 Received: from mail-gw01.astralinux.ru (mail-gw01.astralinux.ru [37.230.196.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EF37606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EF94606A330
 	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 10:59:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EF37606A32D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EF94606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=astralinux.ru
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=astralinux.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=astralinux.ru header.i=@astralinux.ru header.a=rsa-sha256 header.s=mail header.b=F17O60Fi
+	dkim=pass (2048-bit key) header.d=astralinux.ru header.i=@astralinux.ru header.a=rsa-sha256 header.s=mail header.b=KeB6jkJ4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=astralinux.ru;
 	s=mail; t=1796813945;
-	bh=G3kMQczo0r7UnujfAzOhSR/+z3zh/xXY/WAXDKm2WT0=;
+	bh=GE3xf5OTPcKUXYYPCdODQxRg7ZI/4QTc4DjejObqKLE=;
 	h=From:To:Subject:Date:In-Reply-To:References:From;
-	b=F17O60FiFd4vZGCmSBcd8uCE9H47CgZsngr5+ram4HUs+8M0SKAnMRgL4b/TKlwlP
-	 iQLoD0xKST6eDlWI27v2h0QubtDhTL6PrBGrTNSZYpXEnhJ6/deoNTBThuPx0CXXOP
-	 Yx8kWMkFgfmyFa17zEwCam7Evw/fl7imm0Q6NUMH2tn502nOPoYpyBZ1RzjEVYWMTp
-	 E1djCsbThXd0uNFBArh+7wpdcYL4YI8PoJAvAnh6qxLCa1wQogAqUSLXZzj7PKjHxY
-	 2KVCUSh48PWvbgdsnA7S5ZQoFpo4686bN/9IyTNjMwjPPjXhFDHlmt/WOZo2mGldaL
-	 1be7QlaVcPEug==
+	b=KeB6jkJ4mxJqgfakvDrIJk2Cctgf/7TTFRPD+fxJUVKV0CN6OpSP1fk4B5Tdo4zS9
+	 A5c014X+/BK+PQj9YWxBghD7HFnryaxoNSNt5zIwD8GY1jwGC9Gb1EOeFAtFGvowkY
+	 xiP7paEfgZlzW5J2HL/WImpRRgpVKfo8eR7Tllk0RKrL1tu35jbfpzbBIuZIcuQmAq
+	 j0fdu7ln358Wiq9xHuAMeAUsmADAtsAPP7l0CHOoOtk0/fqBTxWpDGasuMumADCf3X
+	 qCrRAvNNnkE2YXW4DRXI2KCiLbB0o7iII+y++U5ZgMPPZMLKxm91CeG128PneAo1j1
+	 IlKjqNVBfj2cg==
 Received: from gca-sc-a-srv-ksmg01.astralinux.ru (localhost [127.0.0.1])
-	by mail-gw01.astralinux.ru (Postfix) with ESMTP id F1BBD26431
+	by mail-gw01.astralinux.ru (Postfix) with ESMTP id DF99D263FB
 	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 13:59:05 +0300 (MSK)
 Received: from mail.astralinux.ru (unknown [10.205.207.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
@@ -58,13 +58,13 @@ Received: from mail.astralinux.ru (unknown [10.205.207.5])
 	by mail-gw01.astralinux.ru (Postfix) with ESMTPS
 	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 13:59:05 +0300 (MSK)
 Received: from 401ffc8846f1.devsec.astralinux.ru (unknown [10.203.69.54])
-	by mail.astralinux.ru (Postfix) with ESMTPA id 4jktBK2yYVzwNQ
+	by mail.astralinux.ru (Postfix) with ESMTPA id 4jktBK29cwzwNP
 	for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 13:59:05 +0300 (MSK)
 From: Andrey Kolesnik <akolesnik@astralinux.ru>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v2 2/2] unit/test-gobex-header: Add non-BMP name test
-Date: Wed,  9 Dec 2026 10:59:00 +0000
-Message-Id: <20261209105900.203365-3-akolesnik@astralinux.ru>
+Subject: [PATCH BlueZ v2 1/2] gobex: Fix unicode header length for non-BMP chars
+Date: Wed,  9 Dec 2026 10:58:59 +0000
+Message-Id: <20261209105900.203365-2-akolesnik@astralinux.ru>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261209105900.203365-1-akolesnik@astralinux.ru>
 References: <20261209105900.203365-1-akolesnik@astralinux.ru>
@@ -94,65 +94,55 @@ X-KSMG-LinksScanning: NotDetected
 X-KSMG-Message-Action: skipped
 X-KSMG-Rule-ID: 1
 
-Add a test encoding a name header with a character outside the Basic
-Multilingual Plane, which is encoded as a UTF-16 surrogate pair, and
-check both the header length and the encoded data.
+g_obex_header_new_unicode() calculated the encoded header length
+assuming that every character takes two bytes in UTF-16. Characters
+outside the Basic Multilingual Plane, e.g. emoji, are encoded as
+surrogate pairs and take four bytes, so the stored length was too small.
+
+g_obex_header_encode() then compares it with the real encoded length
+and the assertion aborts the process, e.g. when sending a file whose
+name contains an emoji:
+
+  gobex/gobex-header.c:129:g_obex_header_encode: assertion failed (utf16_len + 3 == header->hlen): (27 == 25)
+
+Compute the length with utf8_to_utf16(), the same helper which is used
+when encoding the header, so both values always match.
 ---
-v2: Resend as separate emails
+v2: Resend as separate emails, fix commit message line length
 
- unit/test-gobex-header.c | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ gobex/gobex-header.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/unit/test-gobex-header.c b/unit/test-gobex-header.c
-index 941e18d47..4026d0a2b 100644
---- a/unit/test-gobex-header.c
-+++ b/unit/test-gobex-header.c
-@@ -27,6 +27,9 @@ static uint8_t hdr_name_ascii[] = { G_OBEX_HDR_NAME, 0x00, 0x0b,
- static uint8_t hdr_name_umlaut[] = { G_OBEX_HDR_NAME, 0x00, 0x0b,
- 				0x00, 0xe5, 0x00, 0xe4, 0x00, 0xf6,
- 				0x00, 0x00 };
-+static uint8_t hdr_name_non_bmp[] = { G_OBEX_HDR_NAME, 0x00, 0x09,
-+				0xd8, 0x3d, 0xde, 0x00,
-+				0x00, 0x00 };
- static uint8_t hdr_body[] = { G_OBEX_HDR_BODY, 0x00, 0x07, 1, 2, 3, 4 };
- static uint8_t hdr_actionid[] = { G_OBEX_HDR_ACTION, 0xab };
- 
-@@ -94,6 +97,26 @@ static void test_header_name_umlaut(void)
- 	g_obex_header_free(header);
- }
- 
-+static void test_header_name_non_bmp(void)
-+{
-+	GObexHeader *header;
-+	uint8_t buf[1024];
-+	size_t len;
-+
-+	/* U+1F600 is encoded as a UTF-16 surrogate pair */
-+	header = g_obex_header_new_unicode(G_OBEX_HDR_NAME, "\xf0\x9f\x98\x80");
-+
-+	g_assert(header != NULL);
-+	g_assert_cmpuint(g_obex_header_get_length(header), ==,
-+						sizeof(hdr_name_non_bmp));
-+
-+	len = g_obex_header_encode(header, buf, sizeof(buf));
-+
-+	assert_memequal(hdr_name_non_bmp, sizeof(hdr_name_non_bmp), buf, len);
-+
-+	g_obex_header_free(header);
-+}
-+
- static void test_header_bytes(void)
+diff --git a/gobex/gobex-header.c b/gobex/gobex-header.c
+index d999598eb..89466632d 100644
+--- a/gobex/gobex-header.c
++++ b/gobex/gobex-header.c
+@@ -407,6 +407,8 @@ gboolean g_obex_header_get_uint32(GObexHeader *header, guint32 *val)
+ GObexHeader *g_obex_header_new_unicode(guint8 id, const char *str)
  {
  	GObexHeader *header;
-@@ -552,6 +575,8 @@ int main(int argc, char *argv[])
- 						test_header_name_ascii);
- 	g_test_add_func("/gobex/test_header_name_umlaut",
- 						test_header_name_umlaut);
-+	g_test_add_func("/gobex/test_header_name_non_bmp",
-+						test_header_name_non_bmp);
- 	g_test_add_func("/gobex/test_header_bytes", test_header_bytes);
- 	g_test_add_func("/gobex/test_header_uint8", test_header_uint8);
- 	g_test_add_func("/gobex/test_header_uint32", test_header_uint32);
++	gunichar2 *utf16;
++	glong utf16_len;
+ 	gsize len;
+ 
+ 	g_obex_debug(G_OBEX_DEBUG_HEADER, "header 0x%02x", G_OBEX_HDR_ENC(id));
+@@ -420,8 +422,15 @@ GObexHeader *g_obex_header_new_unicode(guint8 id, const char *str)
+ 
+ 	len = g_utf8_strlen(str, -1);
+ 
++	/* Characters outside the BMP take two UTF-16 code units, so the
++	 * encoded length has to be computed the same way as on encoding.
++	 * Invalid UTF-8 is rejected later by g_obex_header_encode().
++	 */
++	utf16_len = utf8_to_utf16(&utf16, str);
++	g_free(utf16);
++
+ 	header->vlen = len;
+-	header->hlen = len == 0 ? 3 : 3 + ((len + 1) * 2);
++	header->hlen = 3 + MAX(utf16_len, 0);
+ 	header->v.string = g_strdup(str);
+ 
+ 	g_obex_debug(G_OBEX_DEBUG_HEADER, "%s", header->v.string);
 -- 
 2.47.3
 
