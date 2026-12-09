@@ -1,92 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796845172;
-	b=2X/Pst8EOkGydHX5H6f1tBWkFhThYNjUkewzCGmfXUobn5XG7hcoVsCEK+9pluz5UDG+
-	 8rBfYB+D/jVUMl7D3NvXJnGUwjGpn13WJF1b0vdcnlv9Mao4RaDEaYsG/VmEN2DlSEjR+
-	 ehDlToJ5+ETin59kgZOsbWxGALjhC1aPpTlHYi5irm+PYnMUbBR3MOjAZtazcxPrdtP2H
-	 PvMmE1AVgdPi7lZqvHJ1kCG9D3cwliJ6jgwUlDR6jPm62KPpZH3YBJuNUfRtShO4Nbd88
-	 4nSekLME9tFOJx5rejUmWOfCOITVWx5EpxVUOPBxEzg3FK+me/mYXWEeteicenAfQ+A==
+	t=1796845331;
+	b=s/IVKced3VradgXJjfLR7F9Ro3I/DHlBWvpy5JqwPz5UjodupMjfd4/AxPn9inVD37lL
+	 avFbrbWpjk+nOgwU+tE/FedzbOWBT6CEXcdBJ4XaE4YV8K/eeDT/7JoQ8To+wrDRAwBjM
+	 YVLVDT+27cA/I7qE8SM2ZchoRRwEANt0PwMtihASoziKYVxVFLsasqpgEWTJpQI7UOOW4
+	 8qbGzt0ymto/4azdrhRoZe1yhlQXCQB6BwGKOTpcamptKvFDJstLujtAS09m8Fsam6Wlk
+	 +5vAh4LdtSUwaHMKb8rYft1ceMQKFmJDvcz21Y5TDuZB/dXlQmRSpX/lydaZ0SfWnfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796845172;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796845331;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2uE2YcjW9Qn0i8wBTbKeow0OHly2xR0jxS3i5CSSDKs=;
-	b=C2lSrcZ1Fib7nvNIItWFsrXE/YbbhuRbAw7EeiR9kgwiCvQsd2cG90jvXU8GYURmAcO/
-	 qCjOp0RvZ9M4S0Y7Kg2g/ZcdtYmYB1YE3d+Sl6hCCbGY9S1//lHXVMc3MXTUa4OCe1am/
-	 6LYB/kd+Yr4th7lELjbAmQcwiurlOvzRBeeMfDHABZwHnvCEuaVoI3dZVoZ6XOzUzCi6H
-	 AaRGvuPMFJZEPndCg6jpu6M/ooDuF12Wiqq3AbFPJbvympv/pMiZEM4vT7NWbF2skTJgG
-	 iirre5u+GkHu5M1u6+oXUqvbqWgu0pvY3oVAItTxfMw6BKNchjaUDx1LFrZn1rHxC5Q==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=/0MITS0/9VAafvyd3gjgUDWo3R8NxdxiX6eX0YcjiQk=;
+	b=CGxvoU8Q1TiKCN+CaSwEuAS/35at/c7yNmiVKLCueyfG1q4xxTaLUCUE8tJPsn+djArN
+	 Lyq5M6FMcOa8jxj3D9+7G1zbfIcHc3XGugYulC4ckB6Wa5H4LG5RkVoWxEc6O6J9klCv8
+	 L9YmyAPi5M8M39blxflTZcoDmRh2A3RyhDMlVUJ0zTcnG5ktDKEsKIrsNPsVQ65M4X/2B
+	 nzR1cVW2s4e0QkRR/kymTizz71vXS91Mf2QHjl0eWl17rpnU8GFEJxZGzn83+hk4/v4VQ
+	 CW68uBqDHlp+kG04g608Ch2lcc6QlE3qNaIP6XIIuLlChisx+I40Mnb/OyjRoqNJjTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nlEP6foC;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I+JMKxtc;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90957606A684
-	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 19:39:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90957606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1278606A31A
+	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 19:42:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1278606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nlEP6foC
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb995ade6cso1367435e9.2
-        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 11:39:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I+JMKxtc
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8dc85e3adb1so671324b3a.0
+        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 11:42:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796845170; x=1797449970; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2uE2YcjW9Qn0i8wBTbKeow0OHly2xR0jxS3i5CSSDKs=;
-        b=nlEP6foCuiGYgrYQcMkOPufC1cIlHPlMb4Gj5jMJt/r7iCri5LcYWzUS9uqZ4B4GXF
-         CnQmIYcM6zb3bAhe5hJHOkkNL8mNIKCEgEY439btJhOk3ySugs5ZK62WWcKSc3ADE3fQ
-         4d06PunOYO+ZJ8MM54Bcji78VuqrFgFrY5S+fbhkccZQZMqIQ3Rm1uOgUZFyD2ABUJw9
-         48F5IsZxXDnsjash2i2HG9YVKw6RiDBThN7f1Cnmuu716rbj431X4+3yBvY4ZlF6cqow
-         JA3axy82ecLQAXLomZF24li2T0l9UjkYud76KEoes8+LhVJgFP9fjpeWTa55gBiwGGUK
-         ryVg==
+        d=gmail.com; s=20260707; t=1796845330; x=1797450130; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=/0MITS0/9VAafvyd3gjgUDWo3R8NxdxiX6eX0YcjiQk=;
+        b=I+JMKxtc1/LP2dbb9RhCmiVWtsoNKtxNJLa0Xxv57hUEBwZNVpL1q/948a9zbWs49C
+         ZKwv0rGvZBs1LHP/GKcFc9XN7C6OxrhgwAy/Itj/HTscocnfndwat/noG201fJCIHiOq
+         SRhUTaPbRATCGgSCPbklu18lztwGDf4ZkiVb36gBBJEhAeEav+Yv3GcDLN6qHCAEgLFc
+         MG06CIxuJ0dN4E3iT6hR7Cy1bsfpmdSIzaJ6GF/ap9fVTTJNNLnQ52HEpDzzrF4+F46+
+         rQCUQJPAkSDbb7h2nStZcK2cLiW0DQVq9yldnVRl8t/VuXgn5v8xE3PRHoWY56kMG3rX
+         lvLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796845170; x=1797449970;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2uE2YcjW9Qn0i8wBTbKeow0OHly2xR0jxS3i5CSSDKs=;
-        b=omPDB+PBsoFxMBU8zUMxsMT84/J5P1O7gUHxMIiS5kUUXT9T5Q6asTcZcNmvo3djzQ
-         LZDlJM8jTM8FfeWcC3i/J8FXLRwM7yF6hFkvOMAm9L4Z0TECebuYby3cmiVqpSoe+Glw
-         /ALdVQEvLYFO7/epgXPYCroB7cBLwB6jYzzASrFlL5+aiV4hV03ITE7KDfunNlmQ1RLW
-         w+VIiM47+oAPUCFPXdk98JdrVJRZC25T4YRYESgBx47l47Yykp10gD9YQbL2rlerzuwp
-         0EZlsw1nPN0gS5EKSHOL+NIosx0owHBmpJycpfL/9yqB36o/sQaKlgEJsGL3voILa3jd
-         RjMg==
-X-Gm-Message-State: APuU4Z8h8EWZ8nrPavkBxVDpDZRZyr95s2CZLpYrbT5w1iwF2ZZPo6zq
-	UzPHW+aeJ0MAfXparU78dHGmmqla6kB+HeNVjP6xpHaY+rqEgiixeqdepvcl/80yfPo=
-X-Gm-Gg: AZFdTZco2af6t6NZdbdxqLGwDzVWfOuDO/gff0t1EMmqTyOgkyN/Yda1QuPnj7zJkxh
-	EaaLQsCoum0sU7ewmlAgHHnS5h7HM+GuoGwD56kpHnWAtqV8UapGZ+Ik5fJDMjt4oiakM2p1c7r
-	FUoeqcFGfYvqSodCJLyEtd+7BNgZsqdBqWdn+7rKafl78VvgE8z+37QrC41YzTJwwYTU43pGX0C
-	1I/jDZ6NQO7vvCXXmTwBv4muA4OMZP57+hPFm9IB10u5A7LB6wcLVaOlwZNuVAn4akgzfKOlbQM
-	ArV1myaCOr6FO4oJzsLo/sGkw6EA8eevfiSZXw7xb8ajjHonNIGEEME9VNhIpzdq6zJkBf7Wo81
-	hrIEwj4We0hZTAtw0x13w9s64OXR3sPx9U/roULoKLSZpCh7Qy6uWAtpdB3bm2hsP1BLrKhnQgX
-	ILjSMlPgALEIX3xLLVGq4HaJfKXfc1CiJZKt7Vh+TqTmbP2ajGJRm6LCL0EwWf6ttV4ZS+iWCjC
-	YdBxxRftFnrvEuDFHLhlsYcE9G1U6baUA73HYz5VPZn99fJwJVctJgmGOv0NS3/jaCKOt+VIrL5
-	dHLEpTOjF3eQWOOfGY3Tz574Fumd1S/X1ylwosrVXFgM1Qhep+co/6OV/6sPYYvx/eoIwrB/VQ=
-	=
-X-Received: by 2002:a05:600c:a211:b0:4bb:b39d:d447 with SMTP id 5b1f17b1804b1-4bc11ef00camr27912455e9.1.1796845169663;
-        Wed, 09 Dec 2026 11:39:29 -0800 (PST)
-Received: from localhost.localdomain (mail.stadtwerke-dachau.de. [37.156.81.18])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc19ff53e7sm9740255e9.14.2026.12.09.11.39.28
+        d=1e100.net; s=20260707; t=1796845330; x=1797450130;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=/0MITS0/9VAafvyd3gjgUDWo3R8NxdxiX6eX0YcjiQk=;
+        b=2Nk6cc4Oci/lU0+2bGhbp6d28IvsJRRlfHMElv53jvNQ6r2nH5RISjQsC2QZKhdYx3
+         Wf/2UPEUG7pA1THQnnPN7/zzBSseSg4QZRVQcxZ6Lg8XrF3K1dMElEiD9DwLsnxrEq4z
+         UcH8TXEpVidx2aUktVmQ6M2tu0r4Uzaf9Jk5a+LxaMWaY5v4gkg7jyGqZKg1J76tAnyV
+         tHXP+sjpTK5RnnWekSJmJif/RduAfr9Z6H5JnaKt35cq/P0TSLQ8rUmXZNoAN0n35oTc
+         LiaFOrbiJ1BU9ItS6guplxm3cTBAa6N5LKUJXawe6nCTrgpDg1WzV8ECblrmgs/gDrzj
+         I8mw==
+X-Gm-Message-State: AB4q+uEvAaS9v8GFmEmNUZjJVgvvQYYaCPZmhJPN2FPt2ZCZSJY9+rxD
+	LMbdGcpsUOH+o2LOh2/xIYcEIswZlTiXWKGZIGNpPPLNFFEDxm3/Je3rzbFXxg==
+X-Gm-Gg: AZFdTZcLV0Z/T/+wUgLB17mxGHXRmdg9oRRIwbvwhW+MQbtELFaz4Edz+Foyz3yMI6g
+	SDxtX/M+lw+eXspVWL5ePvZUYC9F1FyFhRJ2JAoYVqG/kBMzN5jIlX3x/rkvfkov65inOl4jHX6
+	eoIzuJmZqVQbYagg+F9b2VbVZbd/18/vFQ7SanXgNUKXq1C689C1ydVYGng85KXtYyKHC1brmY0
+	CCdPkWUIWU7/1L5mBEhMeP62wapRQd6DsH2cEdkYM0Gj0fAAja3bmovMdVbG00bZru8ZDJzSE+q
+	piUeUujVvBSezrcJj0uhkqIStyR8NH6Hgf2tmARcptvdZ46X5OFwRApx+aiki+jxBZzoTZAhJeg
+	Alo6YoqpPTNBkdmhIqVrzSx8TWibTV1IfIY1uU7MJ3onQMZYlqZ8QLp8xd0Xpgs6ovFE61hp+4Y
+	oPnXM21k+Hcx6dNTCYg0Bwy+BKiyw07WmN2LiLH7F6NZ/FwSCJEhhiFrts30ZL+DzrUhAJn8Y+t
+	L87xL6h4m11tIW1VzoCT5IDtIXqNXYYvW5BLiTWYlRuDKmNYXnZ2artBhj/p5lcKOFGqKzXdVMj
+	E1UbMMTOHhv7cPgMac+lo2sx3bwYJqLh7bNILDj5
+X-Received: by 2002:a05:6a00:21c6:b0:8b5:f313:9f54 with SMTP id d2e1a72fcca58-8e50089264fmr3908552b3a.56.1796845329401;
+        Wed, 09 Dec 2026 11:42:09 -0800 (PST)
+Received: from [172.17.0.2] (ec2-3-42-157-168.us-west-2.compute.amazonaws.com. [3.42.157.168])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fb1d26a8sm2312020b3a.16.2026.12.09.11.42.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 11:39:29 -0800 (PST)
-From: Roland Schober <rolandschober1968@gmail.com>
-To: linux-bluetooth@vger.kernel.org
-Cc: Roland Schober <rolandschober1968@gmail.com>
-Subject: [RFC PATCH v9 5/5] Bluetooth: MGMT: Add PAwR subevent data and response reports
-Date: Wed,  9 Dec 2026 20:39:08 +0100
-Message-ID: <20261209193908.90002-6-rolandschober1968@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261209193908.90002-1-rolandschober1968@gmail.com>
-References: <20261209193908.90002-1-rolandschober1968@gmail.com>
+        Wed, 09 Dec 2026 11:42:08 -0800 (PST)
+Message-ID: <6b19af10.7679313f.37ece.3f13@mx.google.com>
+Date: Wed, 09 Dec 2026 11:42:08 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============7762615296609756017=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -96,662 +89,211 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, rolandschober1968@gmail.com
+Subject: RE: Periodic advertising and PAwR over MGMT
+In-Reply-To: <20261209125631.602766-2-rolandschober1968@gmail.com>
+References: <20261209125631.602766-2-rolandschober1968@gmail.com>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-Complete the advertiser side of Periodic Advertising with Responses
-(PAwR) over MGMT:
+--===============7762615296609756017==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-  PA Subevent Data Request event    the controller asks for the data
-                                    of a range of subevents
-  Set PA Subevent Data command      user space answers with that data
-  PA Response Report event          the responses received in the
-                                    response slots of a subevent
+This is automated email and please do not reply to this email!
 
-The LE events behind the two MGMT events are enabled if the controller
-supports the PAwR advertiser feature. They are forwarded for the
-instance which has subevents on the advertising set of the event,
-whether its advertising is enabled or not: the train goes on while
-advertising is paused. A response report which is longer than an HCI
-event can be is dropped.
+Dear submitter,
 
-Set PA Subevent Data is checked before it is sent: 1 to 15 subevents
-which one HCI command takes, each of them a subevent of the instance
-and named once, with its response slots within those of the instance.
-What was asked for is not tracked: the controller refuses data for a
-subevent it has not requested.
+Thank you for submitting the patches to the linux bluetooth mailing list.
+This is a CI test results with your patch series:
+PW Link:https://patchwork.kernel.org/series/1237016/
 
-The command is queued with hci_cmd_sync_queue(), as the other commands
-are. Sent on its own with hci_send_cmd(), its Command Complete would
-end the wait of a queued command which waits for an event, such as
-LE Create Connection. The controller wants the data within its lead
-time, a few tens of milliseconds before the subevent, so behind such
-a command the data can be late: the controller then refuses it, the
-command fails and the subevent is sent without data.
+---Test result---
 
-A suspended host cannot answer the two LE events, and periodic
-advertising is not paused with the other advertising. On a controller
-with the PAwR advertiser feature the two events are masked while it is
-suspended and unmasked on resume, so the data requests of a train do
-not wake the host, whether the train ran before or is started while
-the controller is suspended. The train goes on: a controller should
-send the subevents without data then (Core Vol 6 Part B 4.4.2.12.2),
-which lets the devices synchronized to it stay so. If the command
-which masks or unmasks the events fails, the state is kept as it was,
-and the next suspend or resume tries again. Closing the controller
-ends the masking as well: a controller which is closed while suspended
-is not resumed, and would come up with the events masked.
+Test Summary:
+CheckPatch                    FAIL      4.88 seconds
+GitLint                       PASS      2.14 seconds
+BuildEll                      PASS      13.34 seconds
+BluezMake                     PASS      206.76 seconds
+MakeCheck                     PASS      12.75 seconds
+MakeDistcheck                 PASS      104.72 seconds
+CheckValgrind                 PASS      257.92 seconds
+CheckSmatch                   WARNING   191.27 seconds
+bluezmakeextell               PASS      66.37 seconds
+TestFunctional                FAIL      961.19 seconds
+IncrementalBuild              PASS      357.68 seconds
+ScanBuild                     PASS      724.07 seconds
 
-Assisted-by: Claude:claude-fable-5-2
-Signed-off-by: Roland Schober <rolandschober1968@gmail.com>
+Details
+##############################
+Test: CheckPatch - FAIL
+Desc: Run checkpatch.pl script
+Output:
+[RFC,BlueZ,v8,14/14] iso-tester: Add BIG tests with MGMT advertising
+WARNING:MACRO_ARG_UNUSED: Argument 'name' is not used in function-like macro
+#210: FILE: tools/iso-tester.c:978:
++#define test_iso_timeout(name, type, data, setup, func, num, reason, timeout) \
+ 	do { \
+ 		struct test_data *user; \
+ 		user = new0(struct test_data, 1); \
+
+WARNING:MACRO_ARG_UNUSED: Argument 'data' is not used in function-like macro
+#210: FILE: tools/iso-tester.c:978:
++#define test_iso_timeout(name, type, data, setup, func, num, reason, timeout) \
+ 	do { \
+ 		struct test_data *user; \
+ 		user = new0(struct test_data, 1); \
+
+WARNING:MACRO_ARG_UNUSED: Argument 'setup' is not used in function-like macro
+#210: FILE: tools/iso-tester.c:978:
++#define test_iso_timeout(name, type, data, setup, func, num, reason, timeout) \
+ 	do { \
+ 		struct test_data *user; \
+ 		user = new0(struct test_data, 1); \
+
+WARNING:MACRO_ARG_UNUSED: Argument 'func' is not used in function-like macro
+#210: FILE: tools/iso-tester.c:978:
++#define test_iso_timeout(name, type, data, setup, func, num, reason, timeout) \
+ 	do { \
+ 		struct test_data *user; \
+ 		user = new0(struct test_data, 1); \
+
+WARNING:MACRO_ARG_UNUSED: Argument 'num' is not used in function-like macro
+#210: FILE: tools/iso-tester.c:978:
++#define test_iso_timeout(name, type, data, setup, func, num, reason, timeout) \
+ 	do { \
+ 		struct test_data *user; \
+ 		user = new0(struct test_data, 1); \
+
+WARNING:MACRO_ARG_UNUSED: Argument 'reason' is not used in function-like macro
+#210: FILE: tools/iso-tester.c:978:
++#define test_iso_timeout(name, type, data, setup, func, num, reason, timeout) \
+ 	do { \
+ 		struct test_data *user; \
+ 		user = new0(struct test_data, 1); \
+
+WARNING:MACRO_ARG_UNUSED: Argument 'timeout' is not used in function-like macro
+#210: FILE: tools/iso-tester.c:978:
++#define test_iso_timeout(name, type, data, setup, func, num, reason, timeout) \
+ 	do { \
+ 		struct test_data *user; \
+ 		user = new0(struct test_data, 1); \
+
+/home/runner/work/bluez/bluez/src/patch/15070820.patch total: 0 errors, 7 warnings, 596 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+/home/runner/work/bluez/bluez/src/patch/15070820.patch has style problems, please review.
+
+NOTE: Ignored message types: COMMIT_MESSAGE COMPLEX_MACRO CONST_STRUCT FILE_PATH_CHANGES MISSING_SIGN_OFF PREFER_PACKED SPDX_LICENSE_TAG SPLIT_STRING SSCANF_TO_KSTRTO
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+
+
+##############################
+Test: CheckSmatch - WARNING
+Desc: Run smatch tool with source
+Output:
+monitor/packet.c:2293:26: warning: Variable length array is used.monitor/packet.c: note: in included file:monitor/bt.h:4304:52: warning: array of flexible structuresmonitor/bt.h:4292:40: warning: array of flexible structuresemulator/btdev.c: note: in included file:./monitor/bt.h:3048:52: warning: array of flexible structuresemulator/btdev.c: note: in included file:./monitor/bt.h:3048:52: warning: array of flexible structuresemulator/btdev.c: note: in included file:./monitor/bt.h:3048:52: warning: array of flexible structuresemulator/btdev.c: note: in included file:./monitor/bt.h:3048:52: warning: array of flexible structuresemulator/btdev.c: note: in included file:./monitor/bt.h:3048:52: warning: array of flexible structures
+##############################
+Test: TestFunctional - FAIL
+Desc: Run test-functional
+Output:
+FAIL functional.test_bap::test_bap_broadcast_earbuds_transport_created[hosts9-vm3]: AssertionError: Failed to acquire: org.bluez.Error.Failed
+FAIL functional.test_bap::test_bap_broadcast_earbuds_transport_created[hosts9-vm3]: failed on teardown with "pytest_bluezenv.plugin.CoredumpWarning: Core dump: test-bluezenv-hosts9.0-bluetoothd-1796844206-118.core
+        /usr/bin/gdb: warning: Couldn't determine a path for the index cache directory.
+        [New LWP 118]
+        [Thread debugging using libthread_db enabled]
+        Using host libthread_db library "/usr/lib/x86_64-linux-gnu/libthread_db.so.1".
+        Core was generated by `/home/runner/work/bluez/bluez/src/src/src/bluetoothd --nodetach -f /run/bluetoo'.
+        Program terminated with signal SIGABRT, Aborted.
+        #0  __pthread_kill_implementation (threadid=<optimized out>, signo=6, no_tid=0) at ./nptl/pthread_kill.c:44
+
+        warning: 44	./nptl/pthread_kill.c: No such file or directory
+
+        Thread 1 (Thread 0x7f3d200e1900 (LWP 118)):
+        #0  __pthread_kill_implementation (threadid=<optimized out>, signo=6, no_tid=0) at ./nptl/pthread_kill.c:44
+                tid = <optimized out>
+                ret = 0
+                pd = <optimized out>
+                old_mask = {__val = {0}}
+                ret = <optimized out>
+        #1  __pthread_kill_internal (threadid=<optimized out>, signo=6) at ./nptl/pthread_kill.c:89
+        No locals.
+        #2  __GI___pthread_kill (threadid=<optimized out>, signo=signo@entry=6) at ./nptl/pthread_kill.c:100
+        No locals.
+        #3  0x00007f3d2083cb7e in __GI_raise (sig=sig@entry=6) at ../sysdeps/posix/raise.c:26
+                ret = <optimized out>
+        #4  0x00007f3d2081f8ec in __GI_abort () at ./stdlib/abort.c:77
+                act = {__sigaction_handler = {sa_handler = 0x0, sa_sigaction = 0x0}, sa_mask = {__val = {0 <repeats 16 times>}}, sa_flags = 0, sa_restorer = 0x0}
+        #5  0x00007f3d21447a0f in __sanitizer::Abort () at ../../../../src/libsanitizer/sanitizer_common/sanitizer_posix_libcdep.cpp:165
+        No locals.
+        #6  0x00007f3d2156dc2d in __sanitizer::Die () at ../../../../src/libsanitizer/sanitizer_common/sanitizer_termination.cpp:58
+        No locals.
+        #7  0x00007f3d2154293c in __asan::ScopedInErrorReport::~ScopedInErrorReport (this=0x7ffee0b5a156) at ../../../../src/libsanitizer/asan/asan_report.cpp:221
+                buffer_copy = {buffer_ = {<__sanitizer::InternalMmapVectorNoCtor<char, false>> = {data_ = 0x7f3d1fb03000 '=' <repeats 65 times>, "\n==118==ERROR: AddressSanitizer: heap-use-after-free on address 0x7bbd1f5e67e4 at pc 0x562f978f1533 bp 0x7ffee0b5add0 sp 0x7ffee0b5adc0"..., capacity_bytes_ = 4096, size_ = 3753}, <No data fields>}}
+                buffer_copy = <optimized out>
+                l = <optimized out>
+        #8  0x00007f3d21541e02 in __asan::ReportGenericError (pc=94762406188339, bp=140732668423632, sp=sp@entry=140732668423616, addr=addr@entry=136052205316068, is_write=is_write@entry=false, access_size=4, fatal=true, exp=<optimized out>) at ../../../../src/libsanitizer/asan/asan_report.cpp:536
+                in_report = {error_report_lock_ = {<No data fields>}, static current_error_ = {kind = __asan::kErrorKindGeneric, {Base = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, DeadlySignal = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, signal = {siginfo = 0x7c4d00000002, context = 0x7bbd1f5e67e4, addr = 0, pc = 0, sp = 7335804143120, bp = 136052205316068, is_memory_access = 68, write_flag = __sanitizer::SignalContext::Unknown, is_true_faulting_addr = 160}}, DoubleFree = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, second_free_stack = 0x7c4d00000002, addr_description = {addr = 136052205316068, alloc_tid = 0, free_tid = 0, alloc_stack_id = 1552, free_stack_id = 1708, chunk_access = {bad_addr = 136052205316068, offset = 68, chunk_begin = 136052205316000, chunk_size = 88, user_requested_alignment = 8, access_type = 2, alloc_type = 1}}}, NewDeleteTypeMismatch = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, free_stack = 0x7c4d00000002, addr_description = {addr = 136052205316068, alloc_tid = 0, free_tid = 0, alloc_stack_id = 1552, free_stack_id = 1708, chunk_access = {bad_addr = 136052205316068, offset = 68, chunk_begin = 136052205316000, chunk_size = 88, user_requested_alignment = 8, access_type = 2, alloc_type = 1}}, delete_size = 136670680581120, delete_alignment = 136052205290784}, FreeNotMalloced = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, free_stack = 0x7c4d00000002, addr_description = {data = {kind = 526280676, {shadow = {addr = 0, kind = __asan::kShadowKindLow, shadow_byte = 0 '\000'}, heap = {addr = 0, alloc_tid = 0, free_tid = 7335804143120, alloc_stack_id = 526280676, free_stack_id = 31677, chunk_access = {bad_addr = 68, offset = 136052205316000, chunk_begin = 88, chunk_size = 4294926344, user_requested_alignment = 1024, access_type = 0, alloc_type = 0}}, stack = {addr = 0, tid = 0, offset = 7335804143120, frame_pc = 136052205316068, access_size = 68, frame_descr = 0x7bbd1f5e67a0 "\254\006"}, global = {addr = 0, static kMaxGlobals = 4, globals = {{beg = 0, size = 7335804143120, size_with_redzone = 136052205316068, name = 0x44 <error: Cannot access memory at address 0x44>, module_name = 0x7bbd1f5e67a0 "\254\006", has_dynamic_init = 88, gcc_location = 0xffff6008, odr_indicator = 136670680581120}, {beg = 136052205290784, size = 0, size_with_redzone = 0, name = 0xf67a3ca1e00 <error: Cannot access memory at address 0xf67a3ca1e00>, module_name = 0x7ffee0b5a640 "\360", has_dynamic_init = 139900525276508, gcc_location = 0x7ffee0b5a640, odr_indicator = 139900525277246}, {beg = 5, size = 6455663360, size_with_redzone = 136601961103688, name = 0xec3a595f80c99b00 <error: Cannot access memory at address 0xec3a595f80c99b00>, module_name = 0x2 <error: Cannot access memory at address 0x2>, has_dynamic_init = 139900525226350, gcc_location = 0x7ffee0b5a650, odr_indicator = 139900525282005}, {beg = 137220436394224, size = 140732668421728, size_with_redzone = 140732668421760, name = 0x7f3d211aed6a <_dbus_connection_unlock+106> "H\211\303H\205\300u\336H\213E\350dH+\004%(", module_name = 0x0, has_dynamic_init = 17022016008317672192, gcc_location = 0x7c5d1f5e0040, odr_indicator = 1}}, reg_sites = {3770001088, 32766, 555428485, 32573}, access_size = 140732668421824, size = 51 '3'}, wild = {addr = 0, access_size = 0}}}}}, AllocTypeMismatch = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, dealloc_stack = 0x7c4d00000002, alloc_type = 526280676, dealloc_type = 31677, addr_description = {data = {kind = __asan::kAddressKindWild, {shadow = {addr = 0, kind = (unknown: 0x10), shadow_byte = 6 '\006'}, heap = {addr = 0, alloc_tid = 7335804143120, free_tid = 136052205316068, alloc_stack_id = 68, free_stack_id = 0, chunk_access = {bad_addr = 136052205316000, offset = 88, chunk_begin = 4294926344, chunk_size = 136670680581120, user_requested_alignment = 1312, access_type = 0, alloc_type = 0}}, stack = {addr = 0, tid = 7335804143120, offset = 136052205316068, frame_pc = 68, access_size = 136052205316000, frame_descr = 0x58 <error: Cannot access memory at address 0x58>}, global = {addr = 0, static kMaxGlobals = 4, globals = {{beg = 7335804143120, size = 136052205316068, size_with_redzone = 68, name = 0x7bbd1f5e67a0 "\254\006", module_name = 0x58 <error: Cannot access memory at address 0x58>, has_dynamic_init = 4294926344, gcc_location = 0x7c4d1f5e0400, odr_indicator = 136052205290784}, {beg = 0, size = 0, size_with_redzone = 16937803980288, name = 0x7ffee0b5a640 "\360", module_name = 0x7f3d211ced5c "\205\300\017\204\214", has_dynamic_init = 140732668421696, gcc_location = 0x7f3d211cf03e, odr_indicator = 5}, {beg = 6455663360, size = 136601961103688, size_with_redzone = 17022016008317672192, name = 0x2 <error: Cannot access memory at address 0x2>, module_name = 0x7f3d211c296e <dbus_message_unref+46> "\203\370\001tmH\213]\370\311\303\017\037\200", has_dynamic_init = 140732668421712, gcc_location = 0x7f3d211d02d5 <_dbus_list_pop_first_link+21>, odr_indicator = 137220436394224}, {beg = 140732668421728, size = 140732668421760, size_with_redzone = 139900525145450, name = 0x0, module_name = 0xec3a595f80c99b00 <error: Cannot access memory at address 0xec3a595f80c99b00>, has_dynamic_init = 136739400056896, gcc_location = 0x1, odr_indicator = 140732668421824}}, reg_sites = {555428485, 32573, 3770001088, 32766}, access_size = 94762406188339, size = 208 '\320'}, wild = {addr = 0, access_size = 7335804143120}}}}}, MallocUsableSizeNotOwned = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, stack = 0x7c4d00000002, addr_description = {data = {kind = 526280676, {shadow = {addr = 0, kind = __asan::kShadowKindLow, shadow_byte = 0 '\000'}, heap = {addr = 0, alloc_tid = 0, free_tid = 7335804143120, alloc_stack_id = 526280676, free_stack_id = 31677, chunk_access = {bad_addr = 68, offset = 136052205316000, chunk_begin = 88, chunk_size = 4294926344, user_requested_alignment = 1024, access_type = 0, alloc_type = 0}}, stack = {addr = 0, tid = 0, offset = 7335804143120, frame_pc = 136052205316068, access_size = 68, frame_descr = 0x7bbd1f5e67a0 "\254\006"}, global = {addr = 0, static kMaxGlobals = 4, globals = {{beg = 0, size = 7335804143120, size_with_redzone = 136052205316068, name = 0x44 <error: Cannot access memory at address 0x44>, module_name = 0x7bbd1f5e67a0 "\254\006", has_dynamic_init = 88, gcc_location = 0xffff6008, odr_indicator = 136670680581120}, {beg = 136052205290784, size = 0, size_with_redzone = 0, name = 0xf67a3ca1e00 <error: Cannot access memory at address 0xf67a3ca1e00>, module_name = 0x7ffee0b5a640 "\360", has_dynamic_init = 139900525276508, gcc_location = 0x7ffee0b5a640, odr_indicator = 139900525277246}, {beg = 5, size = 6455663360, size_with_redzone = 136601961103688, name = 0xec3a595f80c99b00 <error: Cannot access memory at address 0xec3a595f80c99b00>, module_name = 0x2 <error: Cannot access memory at address 0x2>, has_dynamic_init = 139900525226350, gcc_location = 0x7ffee0b5a650, odr_indicator = 139900525282005}, {beg = 137220436394224, size = 140732668421728, size_with_redzone = 140732668421760, name = 0x7f3d211aed6a <_dbus_connection_unlock+106> "H\211\303H\205\300u\336H\213E\350dH+\004%(", module_name = 0x0, has_dynamic_init = 17022016008317672192, gcc_location = 0x7c5d1f5e0040, odr_indicator = 1}}, reg_sites = {3770001088, 32766, 555428485, 32573}, access_size = 140732668421824, size = 51 '3'}, wild = {addr = 0, access_size = 0}}}}}, SanitizerGetAllocatedSizeNotOwned = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, stack = 0x7c4d00000002, addr_description = {data = {kind = 526280676, {shadow = {addr = 0, kind = __asan::kShadowKindLow, shadow_byte = 0 '\000'}, heap = {addr = 0, alloc_tid = 0, free_tid = 7335804143120, alloc_stack_id = 526280676, free_stack_id = 31677, chunk_access = {bad_addr = 68, offset = 136052205316000, chunk_begin = 88, chunk_size = 4294926344, user_requested_alignment = 1024, access_type = 0, alloc_type = 0}}, stack = {addr = 0, tid = 0, offset = 7335804143120, frame_pc = 136052205316068, access_size = 68, frame_descr = 0x7bbd1f5e67a0 "\254\006"}, global = {addr = 0, static kMaxGlobals = 4, globals = {{beg = 0, size = 7335804143120, size_with_redzone = 136052205316068, name = 0x44 <error: Cannot access memory at address 0x44>, module_name = 0x7bbd1f5e67a0 "\254\006", has_dynamic_init = 88, gcc_location = 0xffff6008, odr_indicator = 136670680581120}, {beg = 136052205290784, size = 0, size_with_redzone = 0, name = 0xf67a3ca1e00 <error: Cannot access memory at address 0xf67a3ca1e00>, module_name = 0x7ffee0b5a640 "\360", has_dynamic_init = 139900525276508, gcc_location = 0x7ffee0b5a640, odr_indicator = 139900525277246}, {beg = 5, size = 6455663360, size_with_redzone = 136601961103688, name = 0xec3a595f80c99b00 <error: Cannot access memory at address 0xec3a595f80c99b00>, module_name = 0x2 <error: Cannot access memory at address 0x2>, has_dynamic_init = 139900525226350, gcc_location = 0x7ffee0b5a650, odr_indicator = 139900525282005}, {beg = 137220436394224, size = 140732668421728, size_with_redzone = 140732668421760, name = 0x7f3d211aed6a <_dbus_connection_unlock+106> "H\211\303H\205\300u\336H\213E\350dH+\004%(", module_name = 0x0, has_dynamic_init = 17022016008317672192, gcc_location = 0x7c5d1f5e0040, odr_indicator = 1}}, reg_sites = {3770001088, 32766, 555428485, 32573}, access_size = 140732668421824, size = 51 '3'}, wild = {addr = 0, access_size = 0}}}}}, CallocOverflow = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, stack = 0x7c4d00000002, count = 136052205316068, size = 0}, ReallocArrayOverflow = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, stack = 0x7c4d00000002, count = 136052205316068, size = 0}, PvallocOverflow = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, stack = 0x7c4d00000002, size = 136052205316068}, InvalidAllocationAlignment = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, stack = 0x7c4d00000002, alignment = 136052205316068}, InvalidAlignedAllocAlignment = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, stack = 0x7c4d00000002, size = 136052205316068, alignment = 0}, InvalidPosixMemalignAlignment = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, stack = 0x7c4d00000002, alignment = 136052205316068}, AllocationSizeTooBig = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, stack = 0x7c4d00000002, user_size = 136052205316068, total_size = 0, max_size = 0}, RssLimitExceeded = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, stack = 0x7c4d00000002}, OutOfMemory = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, stack = 0x7c4d00000002, requested_size = 136052205316068}, StringFunctionMemoryRangesOverlap = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, stack = 0x7c4d00000002, length1 = 136052205316068, length2 = 0, addr1_description = {data = {kind = __asan::kAddressKindWild, {shadow = {addr = 7335804143120, kind = (unknown: 0xe4), shadow_byte = 103 'g'}, heap = {addr = 7335804143120, alloc_tid = 136052205316068, free_tid = 68, alloc_stack_id = 526280608, free_stack_id = 31677, chunk_access = {bad_addr = 88, offset = 4294926344, chunk_begin = 136670680581120, chunk_size = 136052205290784, user_requested_alignment = 0, access_type = 0, alloc_type = 0}}, stack = {addr = 7335804143120, tid = 136052205316068, offset = 68, frame_pc = 136052205316000, access_size = 88, frame_descr = 0xffff6008 <error: Cannot access memory at address 0xffff6008>}, global = {addr = 7335804143120, static kMaxGlobals = 4, globals = {{beg = 136052205316068, size = 68, size_with_redzone = 136052205316000, name = 0x58 <error: Cannot access memory at address 0x58>, module_name = 0xffff6008 <error: Cannot access memory at address 0xffff6008>, has_dynamic_init = 136670680581120, gcc_location = 0x7bbd1f5e0520, odr_indicator = 0}, {beg = 0, size = 16937803980288, size_with_redzone = 140732668421696, name = 0x7f3d211ced5c "\205\300\017\204\214", module_name = 0x7ffee0b5a640 "\360", has_dynamic_init = 139900525277246, gcc_location = 0x5, odr_indicator = 6455663360}, {beg = 136601961103688, size = 17022016008317672192, size_with_redzone = 2, name = 0x7f3d211c296e <dbus_message_unref+46> "\203\370\001tmH\213]\370\311\303\017\037\200", module_name = 0x7ffee0b5a650 "\200\246\265\340\376\177", has_dynamic_init = 139900525282005, gcc_location = 0x7ccd1f5e00f0, odr_indicator = 140732668421728}, {beg = 140732668421760, size = 139900525145450, size_with_redzone = 0, name = 0xec3a595f80c99b00 <error: Cannot access memory at address 0xec3a595f80c99b00>, module_name = 0x7c5d1f5e0040 "\031", has_dynamic_init = 1, gcc_location = 0x7ffee0b5a6c0, odr_indicator = 139900525161093}}, reg_sites = {3770001088, 32766, 2542736691, 22063}, access_size = 140732668423632, size = 192 '\300'}, wild = {addr = 7335804143120, access_size = 136052205316068}}}}, addr2_description = {data = {kind = __asan::kAddressKindGlobal, {shadow = {addr = 139900529268631, kind = __asan::kShadowKindLow, shadow_byte = 253 '\375'}, heap = {addr = 139900529268631, alloc_tid = 140732668443904, free_tid = 94762409824304, alloc_stack_id = 526257984, free_stack_id = 31789, chunk_access = {bad_addr = 136601961106752, offset = 94762410085519, chunk_begin = 4294967298, chunk_size = 136532715372545, user_requested_alignment = 3232, access_type = 2, alloc_type = 2}}, stack = {addr = 139900529268631, tid = 140732668443904, offset = 94762409824304, frame_pc = 136533241630528, access_size = 136601961106752, frame_descr = 0x562f97ca8c8f <bt_bap_stream_release+383> "\213D$\bH\203\304([]A^A_\303f\220H\203\304(1\300[]A^A_\303H\211\317\350K\n\300\377H\211\312H\211\336H\211L$\bH\215=\271l{"}, global = {addr = 139900529268631, static kMaxGlobals = 4, globals = {{beg = 140732668443904, size = 94762409824304, size_with_redzone = 136533241630528, name = 0x7c3d1f5e0d40 "\001", module_name = 0x562f97ca8c8f <bt_bap_stream_release+383> "\213D$\bH\203\304([]A^A_\303f\220H\203\304(1\300[]A^A_\303H\211\317\350K\n\300\377H\211\312H\211\336H\211L$\bH\215=\271l{", has_dynamic_init = 4294967298, gcc_location = 0x7c2d00000001, odr_indicator = 140732668423328}, {beg = 135708608001952, size = 135639888606800, size_with_redzone = 135708608001952, name = 0x0, module_name = 0x562f97c69030 <stream_state_changed> "\363\017\036\372H\203\354(H\211\370I\211\360H\205\377\017\204#\001", has_dynamic_init = 136533241630528, gcc_location = 0x7ffee0b5acd0, odr_indicator = 0}, {beg = 17022016008317672192, size = 135639888612640, size_with_redzone = 3, name = 0x1 <error: Cannot access memory at address 0x1>, module_name = 0x7ffee0b5ad00 "\220\323\216\227/V", has_dynamic_init = 136601961106752, gcc_location = 0xec3a595f80c99b00, odr_indicator = 136533241630528}, {beg = 140732668423456, size = 94762406171536, size_with_redzone = 17022016008317672192, name = 0x7c2d1f5e0f40 "\324\006", module_name = 0x7c2d1f5e0f40 "\324\006", has_dynamic_init = 94762406171536, gcc_location = 0x562f97c96bc4 <stream_set_state+292>, odr_indicator = 136533241630528}}, reg_sites = {526257472, 31805, 526389264, 31597}, access_size = 94762409841140, size = 64 '@'}, wild = {addr = 139900529268631, access_size = 140732668443904}}}}, function = 0x7c2d1f5e0f40 "\324\006"}, StringFunctionSizeOverflow = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, stack = 0x7c4d00000002, addr_description = {data = {kind = 526280676, {shadow = {addr = 0, kind = __asan::kShadowKindLow, shadow_byte = 0 '\000'}, heap = {addr = 0, alloc_tid = 0, free_tid = 7335804143120, alloc_stack_id = 526280676, free_stack_id = 31677, chunk_access = {bad_addr = 68, offset = 136052205316000, chunk_begin = 88, chunk_size = 4294926344, user_requested_alignment = 1024, access_type = 0, alloc_type = 0}}, stack = {addr = 0, tid = 0, offset = 7335804143120, frame_pc = 136052205316068, access_size = 68, frame_descr = 0x7bbd1f5e67a0 "\254\006"}, global = {addr = 0, static kMaxGlobals = 4, globals = {{beg = 0, size = 7335804143120, size_with_redzone = 136052205316068, name = 0x44 <error: Cannot access memory at address 0x44>, module_name = 0x7bbd1f5e67a0 "\254\006", has_dynamic_init = 88, gcc_location = 0xffff6008, odr_indicator = 136670680581120}, {beg = 136052205290784, size = 0, size_with_redzone = 0, name = 0xf67a3ca1e00 <error: Cannot access memory at address 0xf67a3ca1e00>, module_name = 0x7ffee0b5a640 "\360", has_dynamic_init = 139900525276508, gcc_location = 0x7ffee0b5a640, odr_indicator = 139900525277246}, {beg = 5, size = 6455663360, size_with_redzone = 136601961103688, name = 0xec3a595f80c99b00 <error: Cannot access memory at address 0xec3a595f80c99b00>, module_name = 0x2 <error: Cannot access memory at address 0x2>, has_dynamic_init = 139900525226350, gcc_location = 0x7ffee0b5a650, odr_indicator = 139900525282005}, {beg = 137220436394224, size = 140732668421728, size_with_redzone = 140732668421760, name = 0x7f3d211aed6a <_dbus_connection_unlock+106> "H\211\303H\205\300u\336H\213E\350dH+\004%(", module_name = 0x0, has_dynamic_init = 17022016008317672192, gcc_location = 0x7c5d1f5e0040, odr_indicator = 1}}, reg_sites = {3770001088, 32766, 555428485, 32573}, access_size = 140732668421824, size = 51 '3'}, wild = {addr = 0, access_size = 0}}}}, size = 140732668423632}, BadParamsToAnnotateContiguousContainer = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, stack = 0x7c4d00000002, beg = 136052205316068, end = 0, old_mid = 0, new_mid = 7335804143120}, BadParamsToAnnotateDoubleEndedContiguousContainer = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, stack = 0x7c4d00000002, storage_beg = 136052205316068, storage_end = 0, old_container_beg = 0, old_container_end = 7335804143120, new_container_beg = 136052205316068, new_container_end = 68}, BadParamsToCopyContiguousContainerAnnotations = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, stack = 0x7c4d00000002, old_storage_beg = 136052205316068, old_storage_end = 0, new_storage_beg = 0, new_storage_end = 7335804143120}, ODRViolation = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, global1 = {beg = 136670154326018, size = 136052205316068, size_with_redzone = 0, name = 0x0, module_name = 0x6ac00000610 <error: Cannot access memory at address 0x6ac00000610>, has_dynamic_init = 136052205316068, gcc_location = 0x44, odr_indicator = 136052205316000}, global2 = {beg = 88, size = 4294926344, size_with_redzone = 136670680581120, name = 0x7bbd1f5e0520 "\003", module_name = 0x0, has_dynamic_init = 0, gcc_location = 0xf67a3ca1e00, odr_indicator = 140732668421696}, stack_id1 = 555543900, stack_id2 = 32573}, InvalidPointerPair = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, pc = 136670154326018, bp = 136052205316068, sp = 0, addr1_description = {data = {kind = __asan::kAddressKindWild, {shadow = {addr = 7335804143120, kind = (unknown: 0xe4), shadow_byte = 103 'g'}, heap = {addr = 7335804143120, alloc_tid = 136052205316068, free_tid = 68, alloc_stack_id = 526280608, free_stack_id = 31677, chunk_access = {bad_addr = 88, offset = 4294926344, chunk_begin = 136670680581120, chunk_size = 136052205290784, user_requested_alignment = 0, access_type = 0, alloc_type = 0}}, stack = {addr = 7335804143120, tid = 136052205316068, offset = 68, frame_pc = 136052205316000, access_size = 88, frame_descr = 0xffff6008 <error: Cannot access memory at address 0xffff6008>}, global = {addr = 7335804143120, static kMaxGlobals = 4, globals = {{beg = 136052205316068, size = 68, size_with_redzone = 136052205316000, name = 0x58 <error: Cannot access memory at address 0x58>, module_name = 0xffff6008 <error: Cannot access memory at address 0xffff6008>, has_dynamic_init = 136670680581120, gcc_location = 0x7bbd1f5e0520, odr_indicator = 0}, {beg = 0, size = 16937803980288, size_with_redzone = 140732668421696, name = 0x7f3d211ced5c "\205\300\017\204\214", module_name = 0x7ffee0b5a640 "\360", has_dynamic_init = 139900525277246, gcc_location = 0x5, odr_indicator = 6455663360}, {beg = 136601961103688, size = 17022016008317672192, size_with_redzone = 2, name = 0x7f3d211c296e <dbus_message_unref+46> "\203\370\001tmH\213]\370\311\303\017\037\200", module_name = 0x7ffee0b5a650 "\200\246\265\340\376\177", has_dynamic_init = 139900525282005, gcc_location = 0x7ccd1f5e00f0, odr_indicator = 140732668421728}, {beg = 140732668421760, size = 139900525145450, size_with_redzone = 0, name = 0xec3a595f80c99b00 <error: Cannot access memory at address 0xec3a595f80c99b00>, module_name = 0x7c5d1f5e0040 "\031", has_dynamic_init = 1, gcc_location = 0x7ffee0b5a6c0, odr_indicator = 139900525161093}}, reg_sites = {3770001088, 32766, 2542736691, 22063}, access_size = 140732668423632, size = 192 '\300'}, wild = {addr = 7335804143120, access_size = 136052205316068}}}}, addr2_description = {data = {kind = __asan::kAddressKindGlobal, {shadow = {addr = 139900529268631, kind = __asan::kShadowKindLow, shadow_byte = 253 '\375'}, heap = {addr = 139900529268631, alloc_tid = 140732668443904, free_tid = 94762409824304, alloc_stack_id = 526257984, free_stack_id = 31789, chunk_access = {bad_addr = 136601961106752, offset = 94762410085519, chunk_begin = 4294967298, chunk_size = 136532715372545, user_requested_alignment = 3232, access_type = 2, alloc_type = 2}}, stack = {addr = 139900529268631, tid = 140732668443904, offset = 94762409824304, frame_pc = 136533241630528, access_size = 136601961106752, frame_descr = 0x562f97ca8c8f <bt_bap_stream_release+383> "\213D$\bH\203\304([]A^A_\303f\220H\203\304(1\300[]A^A_\303H\211\317\350K\n\300\377H\211\312H\211\336H\211L$\bH\215=\271l{"}, global = {addr = 139900529268631, static kMaxGlobals = 4, globals = {{beg = 140732668443904, size = 94762409824304, size_with_redzone = 136533241630528, name = 0x7c3d1f5e0d40 "\001", module_name = 0x562f97ca8c8f <bt_bap_stream_release+383> "\213D$\bH\203\304([]A^A_\303f\220H\203\304(1\300[]A^A_\303H\211\317\350K\n\300\377H\211\312H\211\336H\211L$\bH\215=\271l{", has_dynamic_init = 4294967298, gcc_location = 0x7c2d00000001, odr_indicator = 140732668423328}, {beg = 135708608001952, size = 135639888606800, size_with_redzone = 135708608001952, name = 0x0, module_name = 0x562f97c69030 <stream_state_changed> "\363\017\036\372H\203\354(H\211\370I\211\360H\205\377\017\204#\001", has_dynamic_init = 136533241630528, gcc_location = 0x7ffee0b5acd0, odr_indicator = 0}, {beg = 17022016008317672192, size = 135639888612640, size_with_redzone = 3, name = 0x1 <error: Cannot access memory at address 0x1>, module_name = 0x7ffee0b5ad00 "\220\323\216\227/V", has_dynamic_init = 136601961106752, gcc_location = 0xec3a595f80c99b00, odr_indicator = 136533241630528}, {beg = 140732668423456, size = 94762406171536, size_with_redzone = 17022016008317672192, name = 0x7c2d1f5e0f40 "\324\006", module_name = 0x7c2d1f5e0f40 "\324\006", has_dynamic_init = 94762406171536, gcc_location = 0x562f97c96bc4 <stream_set_state+292>, odr_indicator = 136533241630528}}, reg_sites = {526257472, 31805, 526389264, 31597}, access_size = 94762409841140, size = 64 '@'}, wild = {addr = 139900529268631, access_size = 140732668443904}}}}}, Generic = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, addr_description = {data = {kind = __asan::kAddressKindHeap, {shadow = {addr = 136052205316068, kind = __asan::kShadowKindLow, shadow_byte = 0 '\000'}, heap = {addr = 136052205316068, alloc_tid = 0, free_tid = 0, alloc_stack_id = 1552, free_stack_id = 1708, chunk_access = {bad_addr = 136052205316068, offset = 68, chunk_begin = 136052205316000, chunk_size = 88, user_requested_alignment = 8, access_type = 2, alloc_type = 1}}, stack = {addr = 136052205316068, tid = 0, offset = 0, frame_pc = 7335804143120, access_size = 136052205316068, frame_descr = 0x44 <error: Cannot access memory at address 0x44>}, global = {addr = 136052205316068, static kMaxGlobals = 4, globals = {{beg = 0, size = 0, size_with_redzone = 7335804143120, name = 0x7bbd1f5e67e4 "", module_name = 0x44 <error: Cannot access memory at address 0x44>, has_dynamic_init = 136052205316000, gcc_location = 0x58, odr_indicator = 4294926344}, {beg = 136670680581120, size = 136052205290784, size_with_redzone = 0, name = 0x0, module_name = 0xf67a3ca1e00 <error: Cannot access memory at address 0xf67a3ca1e00>, has_dynamic_init = 140732668421696, gcc_location = 0x7f3d211ced5c, odr_indicator = 140732668421696}, {beg = 139900525277246, size = 5, size_with_redzone = 6455663360, name = 0x7c3d1f5e0148 "@\003^\037]|", module_name = 0xec3a595f80c99b00 <error: Cannot access memory at address 0xec3a595f80c99b00>, has_dynamic_init = 2, gcc_location = 0x7f3d211c296e <dbus_message_unref+46>, odr_indicator = 140732668421712}, {beg = 139900525282005, size = 137220436394224, size_with_redzone = 140732668421728, name = 0x7ffee0b5a680 "\300\246\265\340\376\177", module_name = 0x7f3d211aed6a <_dbus_connection_unlock+106> "H\211\303H\205\300u\336H\213E\350dH+\004%(", has_dynamic_init = 0, gcc_location = 0xec3a595f80c99b00, odr_indicator = 136739400056896}}, reg_sites = {1, 0, 3770001088, 32766}, access_size = 139900525161093, size = 192 '\300'}, wild = {addr = 136052205316068, access_size = 0}}}}, pc = 94762406188339, bp = 140732668423632, sp = 140732668423616, access_size = 4, bug_descr = 0x7f3d2159d797 "heap-use-after-free", is_write = false, shadow_val = 253 '\375'}}}, halt_on_error_ = true}
+                error = {<__asan::ErrorBase> = {scariness = {score = 45, descr = "4-byte-read-heap-use-after-free\000\000\000\000\000\001\000\000\000\000\000\000\000\300\241\265\340\376\177\000\000\213%V!=\177", '\000' <repeats 11 times>, "\233\311\200_Y:\354`", '\000' <repeats 15 times>, " \242\265\340\376\177\000\00021V!=\177\000\000\200\204\310\243g\017\000\000\000\233\311\200_Y:\354\000\000\000\000={\000\000\364\273\215!=\177\000\000\320\006\000\000g\017\000\000\000m\220\037=\177\000\000\240\242\265\340\376\177\000\000\002\000\000\000\000\000\000\000\300?^!=\177\000\000\000\026`\037m{\000\000p\242\265\340\376\177\000\0008\027E!"...}, tid = 0}, addr_description = {data = {kind = __asan::kAddressKindHeap, {shadow = {addr = 136052205316068, kind = __asan::kShadowKindLow, shadow_byte = 0 '\000'}, heap = {addr = 136052205316068, alloc_tid = 0, free_tid = 0, alloc_stack_id = 1552, free_stack_id = 1708, chunk_access = {bad_addr = 136052205316068, offset = 68, chunk_begin = 136052205316000, chunk_size = 88, user_requested_alignment = 8, access_type = 2, alloc_type = 1}}, stack = {addr = 136052205316068, tid = 0, offset = 0, frame_pc = 7335804143120, access_size = 136052205316068, frame_descr = 0x44 <error: Cannot access memory at address 0x44>}, global = {addr = 136052205316068, static kMaxGlobals = 4, globals = {{beg = 0, size = 0, size_with_redzone = 7335804143120, name = 0x7bbd1f5e67e4 "", module_name = 0x44 <error: Cannot access memory at address 0x44>, has_dynamic_init = 136052205316000, gcc_location = 0x58, odr_indicator = 4294926344}, {beg = 136670680581120, size = 136052205290784, size_with_redzone = 0, name = 0x0, module_name = 0xf67a3ca1e00 <error: Cannot access memory at address 0xf67a3ca1e00>, has_dynamic_init = 140732668421696, gcc_location = 0x7f3d211ced5c, odr_indicator = 140732668421696}, {beg = 139900525277246, size = 5, size_with_redzone = 6455663360, name = 0x7c3d1f5e0148 "@\003^\037]|", module_name = 0xec3a595f80c99b00 <error: Cannot access memory at address 0xec3a595f80c99b00>, has_dynamic_init = 2, gcc_location = 0x7f3d211c296e <dbus_message_unref+46>, odr_indicator = 140732668421712}, {beg = 139900525282005, size = 137220436394224, size_with_redzone = 140732668421728, name = 0x7ffee0b5a680 "\300\246\265\340\376\177", module_name = 0x7f3d211aed6a <_dbus_connection_unlock+106> "H\211\303H\205\300u\336H\213E\350dH+\004%(", has_dynamic_init = 0, gcc_location = 0xec3a595f80c99b00, odr_indicator = 136739400056896}}, reg_sites = {1, 0, 3770001088, 32766}, access_size = 139900525161093, size = 192 '\300'}, wild = {addr = 136052205316068, access_size = 0}}}}, pc = 94762406188339, bp = 140732668423632, sp = 140732668423616, access_size = 4, bug_descr = 0x7f3d2159d797 "heap-use-after-free", is_write = false, shadow_val = 253 '\375'}
+        #9  0x00007f3d21541f8d in __asan::ReportGenericError (pc=<optimized out>, bp=bp@entry=140732668423632, sp=sp@entry=140732668423616, addr=addr@entry=136052205316068, is_write=is_write@entry=false, access_size=access_size@entry=4, exp=<optimized out>, fatal=true) at ../../../../src/libsanitizer/asan/asan_report.cpp:536
+                in_report = <optimized out>
+                error = <optimized out>
+                enable_fp = <optimized out>
+        #10 0x00007f3d215432e9 in __asan::__asan_report_load4 (addr=addr@entry=136052205316068) at ../../../../src/libsanitizer/asan/asan_rtl.cpp:130
+                bp = 140732668423632
+                pc = <optimized out>
+                local_stack = 135983485858352
+                sp = 140732668423616
+        #11 0x0000562f978f1533 in transport_bap_resume (transport=0x7bbd1f5e67a0, owner=0x7b6d1f601010) at profiles/audio/transport.c:2232
+                bap = 0x7bbd1f5e6820
+                id = <optimized out>
+        #12 0x0000562f978ed98e in acquire (conn=<optimized out>, msg=0x7c3d1f5e0c40, data=0x7bbd1f5e67a0) at profiles/audio/transport.c:912
+                transport = <optimized out>
+                owner = 0x7b6d1f601010
+                req = 0x7b5d1f60d3d0
+                id = <optimized out>
+        #13 acquire (conn=<optimized out>, msg=0x7c3d1f5e0c40, data=0x7bbd1f5e67a0) at profiles/audio/transport.c:887
+                transport = 0x7bbd1f5e67a0
+                owner = <optimized out>
+                req = 0x0
+                id = <optimized out>
+        #14 0x0000562f97bc1861 in process_message (connection=0x7c5d1f5e0040, message=0x7c3d1f5e0c40, method=0x562f97eb9060 <transport_methods>, iface_user_data=<optimized out>) at gdbus/object.c:293
+                reply = <optimized out>
+        #15 0x00007f3d211b60f4 in dbus_connection_dispatch () from /usr/lib/x86_64-linux-gnu/libdbus-1.so.3
+        No symbol table info available.
+        #16 0x0000562f97bb0b98 in message_dispatch (data=0x7c5d1f5e0040) at gdbus/mainloop.c:59
+                conn = 0x7c5d1f5e0040
+        #17 0x00007f3d2124db9b in ?? () from /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+        No symbol table info available.
+        #18 0x00007f3d2124f1d7 in ?? () from /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+        No symbol table info available.
+        #19 0x00007f3d2124f577 in g_main_loop_run () from /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+        No symbol table info available.
+        #20 0x0000562f97d4a859 in mainloop_run () at src/shared/mainloop-glib.c:65
+        No locals.
+        #21 0x0000562f97d4b18b in mainloop_run_with_signal (func=func@entry=0x562f97b93920 <signal_callback>, user_data=user_data@entry=0x0) at src/shared/mainloop-notify.c:196
+                data = 0x7b6d1f5e3670
+                io = 0x7b7d1f5f9a10
+                ret = <optimized out>
+        #22 0x0000562f978bd680 in main (argc=<optimized out>, argv=<optimized out>) at src/main.c:1817
+                context = <optimized out>
+                err = <optimized out>
+                sdp_mtu = 0
+                sdp_flags = <optimized out>
+                gdbus_flags = <optimized out>
+                __func__ = "main""
+
+
+https://github.com/bluez/bluez/pull/3010
+
 ---
- include/net/bluetooth/hci_core.h |   6 +
- include/net/bluetooth/hci_sync.h |   3 +
- include/net/bluetooth/mgmt.h     |  49 +++++++
- net/bluetooth/hci_event.c        |  98 ++++++++++++++
- net/bluetooth/hci_sync.c         |  84 ++++++++++++
- net/bluetooth/mgmt.c             | 213 +++++++++++++++++++++++++++++++
- 6 files changed, 453 insertions(+)
+Regards,
+Linux Bluetooth
 
-diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
-index cadebf3708dc..12312f5e3bad 100644
---- a/include/net/bluetooth/hci_core.h
-+++ b/include/net/bluetooth/hci_core.h
-@@ -580,6 +580,7 @@ struct hci_dev {
- 	bool			discovery_paused;
- 	int			advertising_old_state;
- 	bool			advertising_paused;
-+	bool			pawr_events_paused;
- 
- 	struct notifier_block	suspend_notifier;
- 	enum suspended_state	suspend_state_next;
-@@ -2728,6 +2729,11 @@ void mgmt_adv_monitor_device_lost(struct hci_dev *hdev, u16 handle,
- 				  bdaddr_t *bdaddr, u8 addr_type);
- void mgmt_conn_subrate_notify(struct hci_dev *hdev, struct hci_conn *conn,
- 			      u8 status);
-+void mgmt_pa_subevent_data_request(struct hci_dev *hdev, u8 instance,
-+				   u8 subevent_start, u8 subevent_data_count);
-+void mgmt_pa_response_report(struct hci_dev *hdev, u8 instance, u8 subevent,
-+			     u8 tx_status, u8 num_responses,
-+			     const void *responses, u16 len);
- 
- int hci_abort_conn(struct hci_conn *conn, u8 reason);
- void hci_le_conn_update(struct hci_conn *conn, u16 min, u16 max, u16 latency,
-diff --git a/include/net/bluetooth/hci_sync.h b/include/net/bluetooth/hci_sync.h
-index 28bb73d9b269..3d894f9ac314 100644
---- a/include/net/bluetooth/hci_sync.h
-+++ b/include/net/bluetooth/hci_sync.h
-@@ -122,6 +122,9 @@ int hci_disable_per_advertising_sync(struct hci_dev *hdev, u8 instance);
- int hci_set_per_adv_instance_params_sync(struct hci_dev *hdev, u8 instance);
- int hci_enable_per_adv_instance_sync(struct hci_dev *hdev, u8 instance);
- int hci_set_per_adv_data_sync(struct hci_dev *hdev, u8 instance);
-+int hci_set_per_adv_subevent_data_sync(struct hci_dev *hdev, u8 handle,
-+				       u8 num_subevents, const void *subevents,
-+				       u8 len);
- 
- int hci_remove_advertising_sync(struct hci_dev *hdev, struct sock *sk,
- 				u8 instance, bool force);
-diff --git a/include/net/bluetooth/mgmt.h b/include/net/bluetooth/mgmt.h
-index 46916727f35b..913c77bb328d 100644
---- a/include/net/bluetooth/mgmt.h
-+++ b/include/net/bluetooth/mgmt.h
-@@ -955,6 +955,28 @@ struct mgmt_rp_add_periodic_adv_data {
- 	__u8	instance;
- } __packed;
- 
-+struct mgmt_pa_subevent_data {
-+	__u8	subevent;
-+	__u8	response_slot_start;
-+	__u8	response_slot_count;
-+	__u8	data_len;
-+	__u8	data[] __counted_by(data_len);
-+} __packed;
-+
-+/* The answer to MGMT_EV_PA_SUBEVENT_DATA_REQUEST: num_subevents entries of
-+ * struct mgmt_pa_subevent_data.
-+ */
-+#define MGMT_OP_SET_PA_SUBEVENT_DATA	0x005F
-+struct mgmt_cp_set_pa_subevent_data {
-+	__u8	instance;
-+	__u8	num_subevents;
-+	__u8	subevents[];
-+} __packed;
-+#define MGMT_SET_PA_SUBEVENT_DATA_SIZE	2
-+struct mgmt_rp_set_pa_subevent_data {
-+	__u8	instance;
-+} __packed;
-+
- #define MGMT_EV_CMD_COMPLETE		0x0001
- struct mgmt_ev_cmd_complete {
- 	__le16	opcode;
-@@ -1279,3 +1301,30 @@ struct mgmt_ev_security_level_changed {
- 	__u8	tlv_length;
- 	__u8	tlv_data[] __counted_by(tlv_length);
- } __packed;
-+
-+#define MGMT_EV_PA_SUBEVENT_DATA_REQUEST	0x0035
-+struct mgmt_ev_pa_subevent_data_request {
-+	__u8	instance;
-+	__u8	subevent_start;
-+	__u8	subevent_data_count;
-+} __packed;
-+
-+struct mgmt_pa_response {
-+	__s8	tx_power;
-+	__s8	rssi;
-+	__u8	cte_type;
-+	__u8	response_slot;
-+	__u8	data_status;
-+	__u8	data_len;
-+	__u8	data[] __counted_by(data_len);
-+} __packed;
-+
-+/* num_responses entries of struct mgmt_pa_response */
-+#define MGMT_EV_PA_RESPONSE_REPORT		0x0036
-+struct mgmt_ev_pa_response_report {
-+	__u8	instance;
-+	__u8	subevent;
-+	__u8	tx_status;
-+	__u8	num_responses;
-+	__u8	responses[];
-+} __packed;
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index 98070f5e8285..7ce2cd513c8a 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -8182,6 +8182,95 @@ static void hci_le_big_info_adv_report_evt(struct hci_dev *hdev, void *data,
- 	hci_dev_unlock(hdev);
- }
- 
-+/* The instance with Periodic Advertising with Responses on the set identified
-+ * by handle. It is not looked up by its advertising, as hci_le_ext_adv_owner()
-+ * does: its train goes on while the advertising is paused.
-+ */
-+static struct adv_info *hci_le_pawr_adv_owner(struct hci_dev *hdev, u8 handle)
-+{
-+	struct adv_info *adv;
-+
-+	list_for_each_entry(adv, &hdev->adv_instances, list) {
-+		if (adv->handle == handle && adv->periodic &&
-+		    adv->per_adv.num_subevents)
-+			return adv;
-+	}
-+
-+	return NULL;
-+}
-+
-+static void hci_le_per_adv_subevent_data_req_evt(struct hci_dev *hdev,
-+						 void *data,
-+						 struct sk_buff *skb)
-+{
-+	struct hci_evt_le_per_adv_subevent_data_req *ev = data;
-+	struct adv_info *adv;
-+
-+	bt_dev_dbg(hdev, "handle 0x%2.2x start %u count %u", ev->handle,
-+		   ev->subevent_start, ev->subevent_data_count);
-+
-+	hci_dev_lock(hdev);
-+
-+	adv = hci_le_pawr_adv_owner(hdev, ev->handle);
-+	if (adv)
-+		mgmt_pa_subevent_data_request(hdev, adv->instance,
-+					      ev->subevent_start,
-+					      ev->subevent_data_count);
-+
-+	hci_dev_unlock(hdev);
-+}
-+
-+static void hci_le_per_adv_response_report_evt(struct hci_dev *hdev,
-+					       void *data, struct sk_buff *skb)
-+{
-+	struct hci_evt_le_per_adv_response_report *ev = data;
-+	struct hci_le_per_adv_response *rsp;
-+	struct adv_info *adv;
-+	void *responses = skb->data;
-+	unsigned int len = skb->len;
-+	u8 i;
-+
-+	bt_dev_dbg(hdev, "handle 0x%2.2x subevent %u num %u", ev->handle,
-+		   ev->subevent, ev->num_responses);
-+
-+	/* The responses go to user space as they are: check that they are
-+	 * all there.
-+	 */
-+	for (i = 0; i < ev->num_responses; i++) {
-+		rsp = hci_le_ev_skb_pull(hdev, skb,
-+					 HCI_EVT_LE_PER_ADV_RESPONSE_REPORT,
-+					 sizeof(*rsp));
-+		if (!rsp)
-+			return;
-+
-+		if (!hci_le_ev_skb_pull(hdev, skb,
-+					HCI_EVT_LE_PER_ADV_RESPONSE_REPORT,
-+					rsp->data_len))
-+			return;
-+	}
-+
-+	len -= skb->len;
-+
-+	/* An HCI event has no more than 255 octets of parameters, which not
-+	 * every transport makes sure of: the length of the MGMT event would
-+	 * not hold much more.
-+	 */
-+	if (len > HCI_MAX_EVENT_SIZE) {
-+		bt_dev_err(hdev, "PA response report too long: %u", len);
-+		return;
-+	}
-+
-+	hci_dev_lock(hdev);
-+
-+	adv = hci_le_pawr_adv_owner(hdev, ev->handle);
-+	if (adv)
-+		mgmt_pa_response_report(hdev, adv->instance, ev->subevent,
-+					ev->tx_status, ev->num_responses,
-+					responses, len);
-+
-+	hci_dev_unlock(hdev);
-+}
-+
- static void hci_le_read_all_remote_features_evt(struct hci_dev *hdev,
- 						void *data, struct sk_buff *skb)
- {
-@@ -8491,6 +8580,15 @@ static const struct hci_le_ev {
- 		     hci_le_big_info_adv_report_evt,
- 		     sizeof(struct hci_evt_le_big_info_adv_report),
- 		     HCI_MAX_LE_SUBEVT_PLEN),
-+	/* [0x27 = HCI_EVT_LE_PER_ADV_SUBEVENT_DATA_REQ] */
-+	HCI_LE_EV(HCI_EVT_LE_PER_ADV_SUBEVENT_DATA_REQ,
-+		  hci_le_per_adv_subevent_data_req_evt,
-+		  sizeof(struct hci_evt_le_per_adv_subevent_data_req)),
-+	/* [0x28 = HCI_EVT_LE_PER_ADV_RESPONSE_REPORT] */
-+	HCI_LE_EV_VL(HCI_EVT_LE_PER_ADV_RESPONSE_REPORT,
-+		     hci_le_per_adv_response_report_evt,
-+		     sizeof(struct hci_evt_le_per_adv_response_report),
-+		     HCI_MAX_LE_SUBEVT_PLEN),
- 	/* [0x2b = HCI_EVT_LE_ALL_REMOTE_FEATURES_COMPLETE] */
- 	HCI_LE_EV_VL(HCI_EVT_LE_ALL_REMOTE_FEATURES_COMPLETE,
- 		     hci_le_read_all_remote_features_evt,
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index 0eaddf28a96c..720ddf04ead6 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -2060,6 +2060,29 @@ int hci_set_per_adv_instance_params_sync(struct hci_dev *hdev, u8 instance)
- 				     sizeof(cp), &cp, HCI_CMD_TIMEOUT);
- }
- 
-+/* The answer to LE Periodic Advertising Subevent Data Request: the data of
-+ * num_subevents subevents of the train on the advertising set handle, as
-+ * entries of struct hci_le_per_adv_subevent_data, len octets in all.
-+ */
-+int hci_set_per_adv_subevent_data_sync(struct hci_dev *hdev, u8 handle,
-+				       u8 num_subevents, const void *subevents,
-+				       u8 len)
-+{
-+	DEFINE_RAW_FLEX(struct hci_cp_le_set_per_adv_subevent_data, cp,
-+			subevents, HCI_MAX_PER_ADV_SUBEVENT_DATA_LEN);
-+
-+	if (len > HCI_MAX_PER_ADV_SUBEVENT_DATA_LEN)
-+		return -EINVAL;
-+
-+	cp->handle = handle;
-+	cp->num_subevents = num_subevents;
-+	memcpy(cp->subevents, subevents, len);
-+
-+	return __hci_cmd_sync_status(hdev, HCI_OP_LE_SET_PER_ADV_SUBEVENT_DATA,
-+				     struct_size(cp, subevents, len), cp,
-+				     HCI_CMD_TIMEOUT);
-+}
-+
- /* Enable the periodic advertising of an instance made periodic over MGMT,
-  * once its advertising set is enabled. If that fails the set is disabled
-  * again: the instance is not advertised without its train.
-@@ -5196,6 +5219,14 @@ static int hci_le_set_event_mask_sync(struct hci_dev *hdev)
- 	if (ll_ext_feature_capable(hdev))
- 		events[5] |= BIT(2);
- 
-+	/* Not while suspended: a train with responses goes on, and the host
-+	 * cannot answer its events.
-+	 */
-+	if (pawr_adv_capable(hdev) && !hdev->pawr_events_paused) {
-+		events[4] |= 0x40;	/* LE PA Subevent Data Request */
-+		events[4] |= 0x80;	/* LE PA Response Report */
-+	}
-+
- 	if (le_cs_capable(hdev)) {
- 		/* Channel Sounding events */
- 		events[5] |= 0x08;	/* LE CS Read Remote Supported Cap Complete event */
-@@ -6512,6 +6543,11 @@ int hci_dev_close_sync(struct hci_dev *hdev)
- 		hci_dev_clear_flag(hdev, HCI_LIMITED_DISCOVERABLE);
- 	}
- 
-+	/* No resume follows a suspend if the controller is closed meanwhile,
-+	 * and its events are set up again when it is opened.
-+	 */
-+	hdev->pawr_events_paused = false;
-+
- 	if (hci_dev_test_and_clear_flag(hdev, HCI_SERVICE_CACHE))
- 		cancel_delayed_work(&hdev->service_cache);
- 
-@@ -7465,6 +7501,48 @@ static int hci_pause_scan_sync(struct hci_dev *hdev)
- 	return 0;
- }
- 
-+/* Periodic advertising is not paused with the other advertising. A train with
-+ * responses then asks for the data of its subevents all the time, which wakes
-+ * a suspended host if the controller can do that: mask the events of
-+ * Periodic Advertising with Responses until the host resumes. The controller
-+ * should send the subevents without data meanwhile, so the devices which are
-+ * synchronized to the train can stay so. The events are masked whether or
-+ * not there is such a train, so that one which starts while the host is
-+ * suspended does not ask either.
-+ */
-+static int hci_pause_pawr_events_sync(struct hci_dev *hdev)
-+{
-+	int err;
-+
-+	if (!pawr_adv_capable(hdev) || hdev->pawr_events_paused)
-+		return 0;
-+
-+	hdev->pawr_events_paused = true;
-+
-+	err = hci_le_set_event_mask_sync(hdev);
-+	if (err)
-+		hdev->pawr_events_paused = false;
-+
-+	return err;
-+}
-+
-+static int hci_resume_pawr_events_sync(struct hci_dev *hdev)
-+{
-+	int err;
-+
-+	if (!hdev->pawr_events_paused)
-+		return 0;
-+
-+	hdev->pawr_events_paused = false;
-+
-+	/* Still masked then: the next resume tries again */
-+	err = hci_le_set_event_mask_sync(hdev);
-+	if (err)
-+		hdev->pawr_events_paused = true;
-+
-+	return err;
-+}
-+
- /* This function performs the HCI suspend procedures in the follow order:
-  *
-  * Pause discovery (active scanning/inquiry)
-@@ -7495,6 +7573,9 @@ int hci_suspend_sync(struct hci_dev *hdev)
- 	/* Pause other advertisements */
- 	hci_pause_advertising_sync(hdev);
- 
-+	/* Keep a train with responses from waking the host */
-+	hci_pause_pawr_events_sync(hdev);
-+
- 	/* Suspend monitor filters */
- 	hci_suspend_monitor_sync(hdev);
- 
-@@ -7609,6 +7690,9 @@ int hci_resume_sync(struct hci_dev *hdev)
- 	/* Restore event mask */
- 	hci_set_event_mask_sync(hdev);
- 
-+	/* Let a train with responses ask for its data again */
-+	hci_resume_pawr_events_sync(hdev);
-+
- 	/* Clear any event filters and restore scan state */
- 	hci_clear_event_filter_sync(hdev);
- 
-diff --git a/net/bluetooth/mgmt.c b/net/bluetooth/mgmt.c
-index 646a0f38632f..f60220fe886d 100644
---- a/net/bluetooth/mgmt.c
-+++ b/net/bluetooth/mgmt.c
-@@ -132,6 +132,7 @@ static const u16 mgmt_commands[] = {
- 	MGMT_OP_HCI_CMD_SYNC,
- 	MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
- 	MGMT_OP_ADD_PERIODIC_ADV_DATA,
-+	MGMT_OP_SET_PA_SUBEVENT_DATA,
- };
- 
- static const u16 mgmt_events[] = {
-@@ -180,6 +181,8 @@ static const u16 mgmt_events[] = {
- 	MGMT_EV_ADV_MONITOR_DEVICE_FOUND,
- 	MGMT_EV_ADV_MONITOR_DEVICE_LOST,
- 	MGMT_EV_SECURITY_LEVEL_CHANGED,
-+	MGMT_EV_PA_SUBEVENT_DATA_REQUEST,
-+	MGMT_EV_PA_RESPONSE_REPORT,
- };
- 
- static const u16 mgmt_untrusted_commands[] = {
-@@ -10343,6 +10346,173 @@ static int add_periodic_adv_data(struct sock *sk, struct hci_dev *hdev,
- 	return err;
- }
- 
-+/* Check the answer to a subevent data request against the instance: len
-+ * octets with num_subevents entries of struct mgmt_pa_subevent_data, which one
-+ * LE Set Periodic Advertising Subevent Data command has to take. Each subevent
-+ * is one of the instance and named once, and its response slots are within
-+ * those of the instance.
-+ */
-+static int pa_subevent_data_check(struct adv_info *adv,
-+				  struct mgmt_cp_set_pa_subevent_data *cp,
-+				  u16 len)
-+{
-+	DECLARE_BITMAP(seen, 0x80) = { };
-+	struct mgmt_pa_subevent_data *subevent;
-+	u8 *ptr = cp->subevents;
-+	u8 i;
-+
-+	if (!adv || !adv->periodic || !adv->per_adv.num_subevents)
-+		return -EINVAL;
-+
-+	if (!cp->num_subevents || cp->num_subevents > 0x0f ||
-+	    len > HCI_MAX_PER_ADV_SUBEVENT_DATA_LEN)
-+		return -EINVAL;
-+
-+	for (i = 0; i < cp->num_subevents; i++) {
-+		subevent = (void *)ptr;
-+
-+		if (len < sizeof(*subevent) ||
-+		    len - sizeof(*subevent) < subevent->data_len)
-+			return -EINVAL;
-+
-+		if (subevent->subevent >= adv->per_adv.num_subevents ||
-+		    subevent->response_slot_start +
-+		    subevent->response_slot_count >
-+		    adv->per_adv.num_response_slots ||
-+		    __test_and_set_bit(subevent->subevent, seen))
-+			return -EINVAL;
-+
-+		ptr += sizeof(*subevent) + subevent->data_len;
-+		len -= sizeof(*subevent) + subevent->data_len;
-+	}
-+
-+	return len ? -EINVAL : 0;
-+}
-+
-+static void set_pa_subevent_data_complete(struct hci_dev *hdev, void *data,
-+					  int err)
-+{
-+	struct mgmt_pending_cmd *cmd = data;
-+	struct mgmt_cp_set_pa_subevent_data *cp = cmd->param;
-+	struct mgmt_rp_set_pa_subevent_data rp;
-+
-+	bt_dev_dbg(hdev, "err %d", err);
-+
-+	if (err) {
-+		mgmt_cmd_status(cmd->sk, hdev->id, cmd->opcode,
-+				mgmt_status(err));
-+	} else {
-+		rp.instance = cp->instance;
-+		mgmt_cmd_complete(cmd->sk, hdev->id, cmd->opcode,
-+				  MGMT_STATUS_SUCCESS, &rp, sizeof(rp));
-+	}
-+
-+	mgmt_pending_free(cmd);
-+}
-+
-+static int set_pa_subevent_data_sync(struct hci_dev *hdev, void *data)
-+{
-+	struct mgmt_pending_cmd *cmd = data;
-+	struct mgmt_cp_set_pa_subevent_data *cp = cmd->param;
-+	u16 len = cmd->param_len - sizeof(*cp);
-+	struct adv_info *adv;
-+	u8 handle = 0;
-+	int err;
-+
-+	BUILD_BUG_ON(sizeof(struct mgmt_pa_subevent_data) !=
-+		     sizeof(struct hci_le_per_adv_subevent_data));
-+
-+	hci_dev_lock(hdev);
-+
-+	/* The instance may have changed since the command was queued */
-+	adv = hci_find_adv_instance(hdev, cp->instance);
-+	err = pa_subevent_data_check(adv, cp, len);
-+	if (!err)
-+		handle = adv->handle;
-+
-+	hci_dev_unlock(hdev);
-+
-+	if (err)
-+		return err;
-+
-+	/* struct mgmt_pa_subevent_data has the layout of the HCI one */
-+	return hci_set_per_adv_subevent_data_sync(hdev, handle,
-+						  cp->num_subevents,
-+						  cp->subevents, len);
-+}
-+
-+static int set_pa_subevent_data(struct sock *sk, struct hci_dev *hdev,
-+				void *data, u16 data_len)
-+{
-+	struct mgmt_cp_set_pa_subevent_data *cp = data;
-+	struct mgmt_pending_cmd *cmd;
-+	u8 status;
-+	int err;
-+
-+	bt_dev_dbg(hdev, "sock %p", sk);
-+
-+	status = mgmt_le_support(hdev);
-+	if (status)
-+		return mgmt_cmd_status(sk, hdev->id,
-+				       MGMT_OP_SET_PA_SUBEVENT_DATA, status);
-+
-+	if (!ext_adv_capable(hdev) || !pawr_adv_capable(hdev))
-+		return mgmt_cmd_status(sk, hdev->id,
-+				       MGMT_OP_SET_PA_SUBEVENT_DATA,
-+				       MGMT_STATUS_NOT_SUPPORTED);
-+
-+	hci_dev_lock(hdev);
-+
-+	if (!hdev_is_powered(hdev)) {
-+		err = mgmt_cmd_status(sk, hdev->id,
-+				      MGMT_OP_SET_PA_SUBEVENT_DATA,
-+				      MGMT_STATUS_REJECTED);
-+		goto unlock;
-+	}
-+
-+	if (adv_busy(hdev)) {
-+		err = mgmt_cmd_status(sk, hdev->id,
-+				      MGMT_OP_SET_PA_SUBEVENT_DATA,
-+				      MGMT_STATUS_BUSY);
-+		goto unlock;
-+	}
-+
-+	/* One HCI command takes it all, or nothing is sent */
-+	err = pa_subevent_data_check(hci_find_adv_instance(hdev, cp->instance),
-+				     cp, data_len - sizeof(*cp));
-+	if (err) {
-+		err = mgmt_cmd_status(sk, hdev->id,
-+				      MGMT_OP_SET_PA_SUBEVENT_DATA,
-+				      mgmt_status(err));
-+		goto unlock;
-+	}
-+
-+	cmd = mgmt_pending_new(sk, MGMT_OP_SET_PA_SUBEVENT_DATA, hdev, data,
-+			       data_len);
-+	if (!cmd) {
-+		err = -ENOMEM;
-+		goto unlock;
-+	}
-+
-+	/* The command has to go through the command queue: sent on its own,
-+	 * its Command Complete would end the wait of a queued command which
-+	 * waits for an event, see hci_req_cmd_complete(). The controller wants
-+	 * the data within its lead time, though, a few tens of milliseconds
-+	 * before the subevent: behind a command which waits that long, such as
-+	 * creating a connection, the data is late and the controller refuses
-+	 * it.
-+	 */
-+	err = hci_cmd_sync_queue(hdev, set_pa_subevent_data_sync, cmd,
-+				 set_pa_subevent_data_complete);
-+	if (err < 0)
-+		mgmt_pending_free(cmd);
-+
-+unlock:
-+	hci_dev_unlock(hdev);
-+
-+	return err;
-+}
-+
- static void remove_advertising_complete(struct hci_dev *hdev, void *data,
- 					int err)
- {
-@@ -10608,6 +10778,8 @@ static const struct hci_mgmt_handler mgmt_handlers[] = {
- 						HCI_MGMT_VAR_LEN },
- 	{ add_periodic_adv_data,   MGMT_ADD_PERIODIC_ADV_DATA_SIZE,
- 						HCI_MGMT_VAR_LEN },
-+	{ set_pa_subevent_data,    MGMT_SET_PA_SUBEVENT_DATA_SIZE,
-+						HCI_MGMT_VAR_LEN },
- };
- 
- void mgmt_index_added(struct hci_dev *hdev)
-@@ -11464,6 +11636,47 @@ void mgmt_adv_monitor_device_lost(struct hci_dev *hdev, u16 handle,
- 		   NULL);
- }
- 
-+void mgmt_pa_subevent_data_request(struct hci_dev *hdev, u8 instance,
-+				   u8 subevent_start, u8 subevent_data_count)
-+{
-+	struct mgmt_ev_pa_subevent_data_request ev;
-+
-+	ev.instance = instance;
-+	ev.subevent_start = subevent_start;
-+	ev.subevent_data_count = subevent_data_count;
-+
-+	mgmt_event(MGMT_EV_PA_SUBEVENT_DATA_REQUEST, hdev, &ev, sizeof(ev),
-+		   NULL);
-+}
-+
-+/* responses: num_responses entries of struct hci_le_per_adv_response, which
-+ * has the layout of struct mgmt_pa_response, len octets in total.
-+ */
-+void mgmt_pa_response_report(struct hci_dev *hdev, u8 instance, u8 subevent,
-+			     u8 tx_status, u8 num_responses,
-+			     const void *responses, u16 len)
-+{
-+	struct mgmt_ev_pa_response_report *ev;
-+	struct sk_buff *skb;
-+
-+	BUILD_BUG_ON(sizeof(struct mgmt_pa_response) !=
-+		     sizeof(struct hci_le_per_adv_response));
-+
-+	skb = mgmt_alloc_skb(hdev, MGMT_EV_PA_RESPONSE_REPORT,
-+			     sizeof(*ev) + len);
-+	if (!skb)
-+		return;
-+
-+	ev = skb_put(skb, sizeof(*ev));
-+	ev->instance = instance;
-+	ev->subevent = subevent;
-+	ev->tx_status = tx_status;
-+	ev->num_responses = num_responses;
-+	skb_put_data(skb, responses, len);
-+
-+	mgmt_event_skb(skb, NULL);
-+}
-+
- static void mgmt_send_adv_monitor_device_found(struct hci_dev *hdev,
- 					       struct sk_buff *skb,
- 					       struct sock *skip_sk,
--- 
-2.47.3
 
+--===============7762615296609756017==--
