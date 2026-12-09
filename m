@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849452;
-	b=Q7BerVMo6tOmkp1wnhQfafHgG4DOLjV3A/ec3yjFhVRl1rO3ehOjjmuYGAhJ3vPEFzZK
-	 9vwwn/RNeWqUP6h3adGLmymviO9NqlbUrYS8pylDlMkTWIr4Wv3Ry9dsrA+GyD7J5mcVP
-	 ZHfdECVrJD+uoDrijH02nyqp75pi407OecUyPgzXZpWwiPNmRlNDb7PL1WtE016vpc0HV
-	 QXGpTdL7k4knGRkX3rDx/LF4kPdeDzzsYYXN0YFPBJdYBx0XYmG+USFh8LtasaVIZLL41
-	 VoLVjJtpFMUcGtpNX4VQnY3recUKocIUz5Tpy1Mursah3a2rT0iEWRMwr9I5BqtvSrg==
+	t=1796849453;
+	b=S8eENObxS6hv7XFjs+PXlV39Gj7YK1KL8ZFPEX5GadWZa0CbUifoo3uD8urXxi7C7Ynq
+	 cn1CNSsCel2A0LZLVMWdFUvFlKs1z+zEShNwuQFIjbh2pvWgJUt4DHiqYN/KZ3uVL91Mo
+	 VlKT+7HiWiwVY+iJ1CqdFRkVo2KBk5xj0IsjLRE6TlRTE91eyIb8G1vNYJIozY5jExwKr
+	 luTAGHe+kETfkElWgjUwWNJB458iAYH6Qv4Oe42DHGkdEl/xg14oRQXzt7862KugMzBas
+	 95LPd7zgW1xjoJ2l6/7lKkfxTDNDP1slBgIVfT/+m9zbTHUM2Gebcg6GQirePwaxrHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849452;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849453;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=391STNIeDkuX4TdiUCTrUt3106ALe+fJKkZL/WGkc9k=;
-	b=yrA9PEKvZIt+7/I4y8C6uRIXgDDVkFgkxnSPNxc6eMeVRikzTfhHgvY9Ry9LQYp/2a4B
-	 CDd1IOk/5fmU8CsFAzm1AN5YdpTtTpcvwfOtA9UjUPatn2zvOcUUCw36EXZ7Kn/xc76mz
-	 /f+QB0vu1GKnRjicDxtxmPSsoh5fBlLJ3OUURmy8+pxh4+s/TNINUNl9ZK195Qki86U23
-	 U725isXGwMWR9TNB7fTY6g8gkzx61o+QCg8YeRDbGF2/K17fiMQTw4nDS1uHxqVf/45Ts
-	 QswEe7FNAnKXxLSg65sBFxpc55rlOWb/L8YaXvImupqKRGkYNqtWi0RQCoA33X8S3zQ==
+	bh=LxFZVKgKyRWmJ24YkAhibuQOxHv5o/ymyv/lwXjr1DA=;
+	b=4DOLdtSfA3zy1wz32LxcaKgbJFVz7nv6+i8B/2bUeUVhjOduW573VTWVyhvKq5mAJUxS
+	 JpkrcJ5ec0kSfK1MqlipSiG++D+2+h861/thW2Zi7SuvII/J68i/VNOonQ4yA6xqpqxRo
+	 KAxkR0lEqozImI8/q0PBc2Zy9YjYAw9VfyurFwZIlvpvY6xipqK6h+bD+9WP3dVmjrIRI
+	 3ikAIL5saWFsIjwHUzs2fw4vSWTrz7++grKwEJV070Clzl8sUzF1Sdl+/jYUpj4dvah++
+	 hbcZJxRvVkaJXXsgscHneYc0cETMX0H60sIHjeRcbfDK9Sb8VJY9D9Hup11bs3YITYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="VuYU/UOJ";
-	arc=none smtp.remote-ip=209.85.217.48
-Received: from mail-vs1-f48.google.com (mail-vs1-f48.google.com [209.85.217.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dHmJewxZ;
+	arc=none smtp.remote-ip=209.85.217.44
+Received: from mail-vs1-f44.google.com (mail-vs1-f44.google.com [209.85.217.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AAAD606A329
-	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 20:50:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AAAD606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AF11606A32A
+	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 20:50:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AF11606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VuYU/UOJ
-Received: by mail-vs1-f48.google.com with SMTP id ada2fe7eead31-7cc2bb73cd9so431743137.3
-        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 12:50:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dHmJewxZ
+Received: by mail-vs1-f44.google.com with SMTP id ada2fe7eead31-7db1ef651e3so815255137.2
+        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 12:50:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796849450; x=1797454250; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796849452; x=1797454252; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=391STNIeDkuX4TdiUCTrUt3106ALe+fJKkZL/WGkc9k=;
-        b=VuYU/UOJV6uFJIqG2S6hemdTqz39mlI8emoL+UACf0x6NIM+nVw108MDeSLIq5vGv1
-         ix0KHBEWEsNWy5DbO0xmFVbr8oh4JvyrQEkOzHtbH+7uvGs6RkykxmiYFu/UGYLmlmxs
-         rzcXgI24IdwXeEJK5pbr8ut0X/H7CxzeWnSez0GQWaZ0XfZR4UqD5jwI5TQdR/MuHkSz
-         6uqsHTBt/SToTMVwaODwB53VznALQO0xleftMSJBlwlMVcZzIcaQtFXg9xxBLNGCWOVN
-         5IW6pvSPA55hLNrmueopFR7/TatNIWl0bUtDST77v52EtqMARRtMDNhxY6jO7eNoaq8M
-         H7qQ==
+        bh=LxFZVKgKyRWmJ24YkAhibuQOxHv5o/ymyv/lwXjr1DA=;
+        b=dHmJewxZTeQ9m9BUtyx2X1wV9wRNA1GouYJr9bp/1Dahh42HUbErq4YRsDECM2L832
+         RmHAthGvK3fUTqtL+vV55XfRLfKe9xXADphsDn1wTXFwlDaQO2Hr5EOSn5kcMOnHKlIY
+         dFc0RepKZrY0jQiHgJyYuEVHvJGBJRraa2dV+6qe53ApNNzfWHZddTmdyg0pFsHeG1nB
+         uY4lnOp8qAP1s4EXQxL1UIizzsl1d72e6qRMRsxeEojwnkUpwcB5kkaGgxs0LpdFXPNs
+         11wn6NVVvwtBpEB4+rY29alfB7I+9IKAYcYQdE/EncztpsjM8KU6PjC5TPemXfiqg3sf
+         XWOA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796849450; x=1797454250;
+        d=1e100.net; s=20260707; t=1796849452; x=1797454252;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=391STNIeDkuX4TdiUCTrUt3106ALe+fJKkZL/WGkc9k=;
-        b=jQ2ebubgm0yx+i4hV3r/aQtrmDtIVStLnwxwBXDUU6vjOvaJMWYA/opIpn/+gnUpYo
-         4b7TylNhsn1i7j+Yx/uId7B2WEcGNQcOWbNv+9qzuDvG6IoGOLprcFA+a3fE2Qik3zgH
-         jCBmK6HkLZgmMdZ+usLop+jkMLwrgW6TeVSjAJu/8dZ5D0UO943wsEcp2rXLHKssD7pQ
-         kda7ph08wXBy2nCCBKc4P/cHlrPOS8dTnXtsUQIdoyrMwjFFgRxW8LCiUvKdMRd1UGKx
-         BtMpfEYNkUrbNAzv2bS62tSmneMoNgX/cvAy5En29OIIKCJCVYnWIf3VUsJXtBjzzpSa
-         S/vw==
-X-Gm-Message-State: AB4q+uFHsCvxT2VkVLC/SoLTMlFbm0JLQP6jWsBv3ur3QuaYEMNbGMM/
-	yQPBxlBxBFKWk/ahcpGJheC+rbBCycneIrUi0Mm0hgNDzoJwGBoiSDDqoje2jA==
-X-Gm-Gg: AZFdTZcaLLd9nLtqo/uFZdESHK6E69XcqExoA1Ci+Ehlixhv9JRiiiRI/OFeYRgAKYh
-	ZC0V11qAwbq2v1Vxyj07vP4MCP1fp5vvbZlmW2kL61mcRrq8B68x20zcFFu+ihEA/jXbF29mYFI
-	h8sU3GMl5nPPmOoq9p0XXRGuxJmntIkPFKEJgkyyqNGXMbafi2uEQyVSDPWaZ0zRHd8PcyUXwR0
-	G+F9+8AAz2ZYsHsUJVj6FTKVYxupVyJudfEAEltmFF2cjelN0lBT8moe5JiMem05+wPZPnMtBEv
-	slkLyCJ3CXzyiIWJ5D61oJT9Rcikid49T4wkMZuO32BfYQCXDbmRBi7mswgOzkaeAwt4tCHKmpA
-	sutZuZ+MsblWCUCQwBDQZjulzABKj7U8xwNSpSMAEm2/+NKAXCizB/VZCL7Xbgo4WslFh44+kC/
-	2zU8ZRLdXF7ntA7DYjpMpI6niE8BBlMFNBG8r9g0MymPwujAdpmULKVat8/sPQzpyHiRrnzC5DV
-	daAYLtyOg8RxC1ijTsfeffuypnEsTQEqLlJiePOCIopb60teQ2pJxDGgXQGvXmS9JVSk/YRM3sP
-	p7J2wSZYL/YlDmKBgDlX/s84rXoF169XmcPeS/hlsOJNHJ2hORI1g+YZMwjZEQ+PVWbolW96uLE
-	Sf4+zlsddbk/mBau7mRajNeYeNOFsv8aRlR79nAuoJD4GMpZSQfMkUBI=
-X-Received: by 2002:a05:6102:b12:b0:7db:2399:bf17 with SMTP id ada2fe7eead31-7db48e982e7mr1803451137.10.1796849450060;
-        Wed, 09 Dec 2026 12:50:50 -0800 (PST)
+        bh=LxFZVKgKyRWmJ24YkAhibuQOxHv5o/ymyv/lwXjr1DA=;
+        b=b0q9XFta9510WviZK/Ngb+skKz+ZXUZ1yVSp7X3EUvgWgQYJq2S7RhIO6AVvVomtcm
+         /flxl1KC6xz8Nqrsz6wOdHn/wxdhrvvzy2kWMQW7UKf7Pn5HUW99L6O9t4k0l+PO1Klk
+         SFhrnmU4bcPqnVMM5mE6G1jLvw1v9qqlispM4U3ip6kT+Wm6LZkUV0AbWLpuze9AlNaS
+         cvCuA/tnFITOyT4VYStIcCF6FOExqLkPvwVPP+m+qF+8Ls8cmGom8LtdDrx/kpyw+1Qo
+         xDKjMl5Yodo/63RKxwdeXuORRG802vmLFSqD9eOwtQLSt0DT2SFngP5KHXUPp+vXLbX2
+         bsQA==
+X-Gm-Message-State: AB4q+uGDf+QK6pqAmWBMAXVB4KatYwiLA/oLmGc9mj12OOcdeql9abGS
+	wwzfbpFOkpgZq04XjDgkttROgH0MuD5isyCxV0Tr6mJ5tLDb8jknk90F6IX+Aw==
+X-Gm-Gg: AZFdTZfKkKvai8hAzczaJTcbbKyZhia1lFsOz1OJv8CAHikhZ+ACLjaFpP8er3gL8PG
+	IZemIvOPCKDQQjb0jft8MeFOnBI/plNCLBtvkWgqHkHUUuaocXRNqh8IdTZSrT6/dg4XYN4sogr
+	O9JGts+O6D0KIR9C2dmUYARMFqlV46Pps2ViEW8Wo6/LL4OJ710ba9pFxieXBqRYNbK7SDY5ROt
+	Vm9aJg2x30QgFdArMX5ANTUpzsIP36P84Fp5sIEe8iiiOpGzw9i6OIlV7ujDx2pxXbHaVCZ9Oll
+	E1CWFyqGndUm/vzPZOmnbDCuypzHDBWRaQPkE11D/7oRWhYsuhbumpTjQ+2PM8mYgE8AEJtYsiB
+	mrQ437mNviKMlNS9W2LA+Pfg7TfRxl4mAb4+nW9yiuJcEDf/pkYgmzJtZFtaTaEqlqKTP3JNBhV
+	ntOZEkzuoUhqIwGqsz5nJnWcq0ZhOy3V2p3OO3zsOFUB9VlUGbSYxssOymW288kfZRc8tS+2T3o
+	XllR2K6HwWxrj8fpoIV5DpjvfWFcTmuU2Qya+a4obwKVkOg1GmBkxXemuTR3Uwqc4yVNqWzJPc7
+	qOmxBlNgE1BpKeEnI6dCWLjvddJkJndrAkxH/B4RT+jr5IWTCQSTR0RrzeJMmX3A6/YmtsUKfoy
+	Nq+vjBD9Ws35mW7w79v0vj7/oCcCeNIMHyRGLgemtPpxrkemAM9F3jBo=
+X-Received: by 2002:a05:6102:5241:b0:7db:320c:653c with SMTP id ada2fe7eead31-7db48fd3848mr2033003137.21.1796849451919;
+        Wed, 09 Dec 2026 12:50:51 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db484bc0ebsm1364615137.5.2026.12.09.12.50.49
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db484bc0ebsm1364615137.5.2026.12.09.12.50.51
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:50:49 -0800 (PST)
+        Wed, 09 Dec 2026 12:50:51 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v1 03/17] doc/functional-obex: Document Object Push test cases
-Date: Wed,  9 Dec 2026 15:50:23 -0500
-Message-ID: <20261209205037.3312681-4-luiz.dentz@gmail.com>
+Subject: [PATCH BlueZ v1 05/17] doc/functional-bap: Document discovery and disconnection test cases
+Date: Wed,  9 Dec 2026 15:50:25 -0500
+Message-ID: <20261209205037.3312681-6-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261209205037.3312681-1-luiz.dentz@gmail.com>
 References: <20261209205037.3312681-1-luiz.dentz@gmail.com>
@@ -100,90 +100,111 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-Describe sending and receiving a file with OPP, so both the client and
-the server side are covered on each host.
+Describe discovering an acceptor and its audio services, the link
+dropped by either side and reconnected without pairing again, and one
+member of a coordinated set disconnecting and coming back.
 
 Assisted-by: OpenCode:claude-opus-5.5
 ---
- doc/functional-obex.rst | 68 +++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 68 insertions(+)
+ doc/functional-bap.rst | 78 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 78 insertions(+)
 
-diff --git a/doc/functional-obex.rst b/doc/functional-obex.rst
-index 6cca30978b42..349c84cdcc72 100644
---- a/doc/functional-obex.rst
-+++ b/doc/functional-obex.rst
-@@ -88,3 +88,71 @@ test_obexctl_list
- :Expected:
- 	1. ``Connection successful``.
- 	2. ``ls`` prints ``Type: file``, ``Name: test`` and ``Size: 4``.
+diff --git a/doc/functional-bap.rst b/doc/functional-bap.rst
+index 133ca07daf0f..ca00b41ea290 100644
+--- a/doc/functional-bap.rst
++++ b/doc/functional-bap.rst
+@@ -157,6 +157,61 @@ test_bap_unicast_reconfigure_metadata[empty|media]
+ 	streams; it does not exercise microphone streams or simultaneous
+ 	playback and capture.
+ 
++test_bap_unicast_discover
++-------------------------
 +
-+OBJECT PUSH
-+===========
-+
-+Two hosts paired over BR/EDR, both running `obexd`, one sending a file
-+to the other with the Object Push Profile (OPP):
-+
-+.. code-block::
-+
-+	+------------------------+                 +------------------------+
-+	| host0                  |     BR/EDR      | host1                  |
-+	| OPP client             | --------------> | OPP server             |
-+	| bluetoothd, obexd      |                 | bluetoothd,            |
-+	| bluetoothctl -a auto   |                 | obexd --auto-accept    |
-+	| obexctl                |    OBEX OPP     | bluetoothctl -a auto   |
-+	|                        | ==============> | files in /run/obex     |
-+	+------------------------+                 +------------------------+
-+
-+	--> connection is initiated by      ==> files are transferred towards
-+
-+The hosts are paired with `bluetoothctl`, as in test_gap_pair_remove,
-+see **functional-gap(7)**, whose ``auto`` agent also authorizes the OPP
-+service on the server. The server runs `obexd` with ``--auto-accept``,
-+so the objects pushed to it are stored in ``/run/obex`` without an OBEX
-+agent.
-+
-+The client is driven through **obexctl(1)**, which can be reproduced
-+manually with:
-+
-+.. code-block::
-+
-+	host1$ obexd --auto-accept --root=/run/obex
-+	host0$ obexctl
-+	[obex]# connect <host1 bdaddr> 00001105-0000-1000-8000-00805f9b34fb
-+	[obex]# send <file>
-+
-+test_obexctl_opp_send
-+---------------------
-+
-+:Setup: As above.
++:Setup: As above, before pairing.
 +
 +:Steps:
-+	1. Write a file of 1 MiB of random data on host0.
-+	2. host0: ``connect <host1 bdaddr>
-+	   00001105-0000-1000-8000-00805f9b34fb``.
-+	3. host0: ``send <file>``.
++	1. Start `bluetoothctl` with the scripts on both hosts.
++	2. Acceptor: ``advertise on``.
++	3. Initiator: ``scan on``, then ``info <acceptor bdaddr>`` once
++	   the acceptor is found.
++	4. Initiator: ``pair <acceptor bdaddr>``, then
++	   ``info <acceptor bdaddr>`` once the services are resolved.
 +
 +:Expected:
-+	1. ``Connection successful``.
-+	2. ``Attempting to send <file>``, then
-+	   ``Transfer <path> Status: complete``.
-+	3. The file stored in ``/run/obex`` on host1 has the same length
-+	   and SHA-256 digest as the one sent.
++	1. ``Device <acceptor bdaddr>`` is reported on the initiator, and
++	   ``info`` reports it neither paired nor connected.
++	2. ``Pairing successful`` and ``ServicesResolved: yes``, then
++	   ``info`` reports ``Bonded: yes`` and lists Published Audio
++	   Capabilities (``00001850-0000-1000-8000-00805f9b34fb``) and
++	   Audio Stream Control (``0000184e-0000-1000-8000-00805f9b34fb``)
++	   in the UUIDs.
 +
-+test_obexctl_opp_receive
-+------------------------
++test_bap_unicast_disconnect_acceptor
++------------------------------------
 +
-+:Setup: As above, with the roles swapped: host1 is the OPP client,
-+	running obexctl, and host0 the server, running `obexd` with
-+	``--auto-accept``.
++:Setup: As above, with the transports already created.
 +
-+:Steps: As for test_obexctl_opp_send, from host1 to host0.
++:Steps:
++	1. Acceptor: ``disconnect <initiator bdaddr>``.
++	2. Initiator: ``connect <acceptor bdaddr>``, the acceptor still
++	   advertising.
 +
-+:Expected: As for test_obexctl_opp_send, with the file stored on host0.
++:Expected:
++	1. ``Connected: no`` is reported on both hosts, and the
++	   transports are removed on both of them.
++	2. ``Connection successful`` on the initiator, the acceptor is
++	   still bonded, and one transport per location is created again on
++	   both hosts, without pairing again.
 +
-+:Notes: Covers the same transfer in the opposite direction, so that both
-+	the client and the server side of OPP are exercised on the host
-+	initiating the pairing and on the one accepting it.
++:Notes: The disconnection is initiated by the acceptor, as when a
++	headset is turned off or moves out of range, unlike the release of
++	the streams by the initiator covered by the tests above.
++
++test_bap_unicast_disconnect_initiator
++-------------------------------------
++
++:Setup: As above, with the transports already created.
++
++:Steps:
++	1. Initiator: ``disconnect <acceptor bdaddr>``.
++	2. Initiator: ``connect <acceptor bdaddr>``, the acceptor still
++	   advertising.
++
++:Expected: As for test_bap_unicast_disconnect_acceptor.
++
+ DUPLEX UNICAST
+ ==============
+ 
+@@ -805,6 +860,29 @@ test_bap_unicast_set_transport_acquire
+ 	transports of both members have to be acquired: acquiring only
+ 	one leaves the group incomplete and no CIS is created at all.
+ 
++test_bap_unicast_set_disconnect
++-------------------------------
++
++:Setup: As above, with the transports already created.
++
++:Steps:
++	1. Right member: ``disconnect <initiator bdaddr>``.
++	2. Initiator: ``transport.list``.
++	3. Initiator: ``connect <right member bdaddr>``, the right member
++	   still advertising.
++
++:Expected:
++	1. ``Connected: no`` is reported on the initiator for the right
++	   member only, and its transport is removed.
++	2. The transport of the left member is still listed.
++	3. ``Connection successful``, its transport is created again, and
++	   ``info <right member bdaddr>`` still reports it as part of the
++	   set with ``Sets.Key``.
++
++:Notes: Checks a member of a coordinated set can leave and come back
++	without the rest of the set being affected, as when one earbud is
++	put back in its case.
++
+ TRUE WIRELESS BROADCAST ASSISTANT
+ =================================
+ 
 -- 
 2.56.1
 
