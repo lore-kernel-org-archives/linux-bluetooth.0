@@ -1,72 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796784337;
-	b=Z8gOyvQPuBC1w+xnqHC5CS/HXszOMVkDhcY18NGbq/qqEYRi0D0i52QePZcXCUV6NuTj
-	 ++wEbhyh11xWOhPJqOwmxQonuCm4LnA+DooCY09BXFGnhedIoGxPH+snoefkUnoilw0Lt
-	 nhH7K070pIaG4up/nicW9zaqaHbZC72Ajsdrn3pyvIah0ZUO/tWXMIKTCuZnFSajS0fyO
-	 HWii3644v/TiWgJ6vuAwAmGiVB+rKTOOjpmLLwPsQg3EWpnZhOSwPowE1aK3mWq0VCTwj
-	 +V+9X9e7D0be2UW1mJ5OEFnR17oVGYPvz2dHg9nE5qc8TB3VM/aT74LIVCFNdPIFNUg==
+	t=1796786646;
+	b=YWIRE6VXFCtwz2BveKOFGpU6Z/r5hNGk30elD3EKcizvJz3/j+w+h23VRrbY5g1vsQcK
+	 WnFNv5Z8ebdOlZK1TSW8gGow/hx+u/ZXwGjmo38TvSO6PWhMzDN1+QmsuCGP9xjc2i8SW
+	 0mIaIOtVbpIKQlMF4FrGHaOkTxSrHRn0i4YabJkl38EOH43ntUH+5Nl8B17EqlqrF3r7j
+	 ZVCJRhhI41+ma7Qf5Qo2jEud3NBb7hM/o3LUngeWoA2YRZy3KwrRGbLVhjLd8UlZhCyUJ
+	 TkDH+aiAywJvCbuXjiqWvSdeEU8D2DMGPn8ELBWOXB6xhRCD57GasaOliq3GynyZhNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796784337;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=0H8I0uuVgk0mbnncv6/nYSb9gDCA0fL+Y66rxEhhxnk=;
-	b=YVWcYNqHDQbpN6QKadQSZN70GfAByJ7LWXT+IJbCrJSk0clK/WFoLkD6cIXxwNBn7Tku
-	 +PKRSgEwnJWcgfqKxE4ppW6o/TZPnkA3/eJ7Cv4pZOyhuc8p0WI+1527E/GnuG1wtxIND
-	 TKEs9ZsNCP2XSUVqQw64lQMar95giE1tm/aAHSPRCsTlyi2qVnFyHrK7p7jR6PjQwVvRz
-	 76IptfsHWMSLbnAjaTka4lK65C0FLNGB897H47a6VLBRFPtJHKHzf1iA660K0jJ9yLr+I
-	 v5SwJtNHZd5FK3AfsNKS0iaq81pgGsjh3fdsFzWEoFSepm/XkMj04Cb+Lw+JREaHmcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796786646;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Z+3Mv9oEwvZWt/2Aq+G+IABAExtzPuPbip7Ns+q9ZPw=;
+	b=FooRUjBvthyRKLmJFGC1PI3gz3efX0fw0PEFGdhng2EWCeuD9dEsCxLDSeWrjBo08nYS
+	 E+BIps+y4xA8rj3Q/T+s6EY8V31uNZHl20lIt3NUzR8Zh4hudrE4zmMVppcQkWbZiPKCH
+	 vK0l9nIpEbQY6zbqu1uZrEacD4ppE5VsKdkGH4KUAv6gSFcY+bBVtzXTjmDOXnEW9Og+f
+	 Hb2FQgjsWxxWDhlcq2UFFGwZ0ixe1llJhCmoO57jbPSZqPstFu/V4ZE9ZW/MHDYjPrRzb
+	 3lBg3wI3BUwkyR88Xuy5dknspbd3z2l2wCimHqpd1cNEPVCQmhuFM7sPw7pT6Vi1VMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--apusaka.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="RHcx/1tu";
-	arc=none smtp.remote-ip=209.85.216.69
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E673606A32F
-	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 02:45:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E673606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--apusaka.bounces.google.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b="SqC/XM89";
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 28B3B606A31D;
+	Wed,  9 Dec 2026 03:24:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28B3B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RHcx/1tu
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b4b76a2b95so533003a91.1
-        for <linux-bluetooth@vger.kernel.org>; Tue, 08 Dec 2026 18:45:37 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=SqC/XM89
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796784337; x=1797389137; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0H8I0uuVgk0mbnncv6/nYSb9gDCA0fL+Y66rxEhhxnk=;
-        b=RHcx/1tucAPQU0nuu2h/tnvjmY6+LXCU25isk0GptK+kDi/5+ZD4qru2eIHivJUcpc
-         ANyyDuB0doqJBv3cM3UWQKguPDH28Wn7Q1hruOTDZUx3r14ZfVRPLKWnfX79Rgf6lho9
-         inQJ4qZkoD/fOqdENDG7gIoakZCDqNXkN1o51Cscrz2U/Mj2arKh6bCjmp/uMpFIVsJX
-         A4s5ENH7OfP7Oi6QQ2wmrOAABBFk8/TnWBBgS1Nzgu6fBFL/pOIAPHIa2toRP0WiBLho
-         kiSYI1d8aI9cI78vRZ5OtInfclrwdCJn/0UZUBlSMOaRwHSIG15HuMkg5gt9wdvn1F0t
-         xTZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796784337; x=1797389137;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0H8I0uuVgk0mbnncv6/nYSb9gDCA0fL+Y66rxEhhxnk=;
-        b=mvQniWL2rknKpESLDByzoX2dc6uKYqXZ6eJ1vfFELsZvcLYU2GpmAYk1ekrqslqt7I
-         f4Ar9YSv3XWhlq5+4UwM8O5edZeVgQpc7b54xec1GHch6Pn/La2jr8AY3O76CO4Rdpe3
-         Sn5t1uLw0fKWdK6FUWQPGLbyFlzQwTHT2IYtn928vKZhDu0Q6ogax7JOVggTcKZV8pRA
-         tH6ArTB0EwWCE8/9nmuJlNcRvd0v7k3KIZwdqwnItA2P8agDnuAUJ2zRMX8bQXeMlMFx
-         /OqyWESeqUxmCAyv7U2+cJPwnZ+Y/HxErPC1op2E6TTDiC0OgWw8YlBfrpMXZHBkmQfl
-         GSPw==
-X-Gm-Message-State: AB4q+uF2cLDW3sc645swN7MRb3vUfa9c6DXHQWO1INohzxABnI4HciOE
-	ARnD20ooiHmRXjlCr5DhDWV7ityshcdzVDCNHBTbDAaTlCasu+8VruiehgIKM8ABQC0c8tuXKaG
-	n1SfNp/+EjoD/q9zvUm8OiXnzstGIdFMvTXrT39Kwb/lYY6EPZIMErssIBlh2OzrLPoekxy2Wwv
-	W1a1fRGKfvBi8IP02icX7QDdBgerQhxs/EyvbZ/UBoovQ6VHb8B1K6xA==
-X-Received: from pjzp21.prod.google.com ([2002:a17:90b:115:b0:3b3:b1f6:b019])
- (user=apusaka job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4fc5:b0:3ad:aa1a:312e
- with SMTP id 98e67ed59e1d1-3b86f17bb27mr2089285a91.3.1796784336381; Tue, 08
- Dec 2026 18:45:36 -0800 (PST)
-Date: Wed,  9 Dec 2026 02:45:25 +0000
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=Z+3Mv9oEwvZWt/2Aq+G+I
+	ABAExtzPuPbip7Ns+q9ZPw=; b=SqC/XM89C9OgJsSdvR4zkMUKrqIckPxbRJ4Ss
+	pLTyt0eFJmlAcEeOXLqW+WMegTBTOLj8g3Gjfa73wdB7PLGG3BPUNDIIeSzk6fVd
+	GlLYDAPgTEh39PK1m/+v1cWcCxprkBwckzHFwEDgWjEH2Dv/wJ3XO863xwXzW+Wm
+	yTKlSY=
+Received: from [127.0.1.1] (unknown [114.214.183.134])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgBXzTHGyRhrO4xBAQ--.149S2;
+	Wed, 09 Dec 2026 11:23:50 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: Marcel Holtmann <marcel@holtmann.org>,
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+ linux-bluetooth@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] Bluetooth: hci_qca: add WCN7861
+Date: Wed, 09 Dec 2026 11:23:50 +0800
+Message-ID: <179678663006.2882865.11928220831810406634@mail.ustc.edu.cn>
+In-Reply-To:
+ <CAFEp6-20w7jL2tsL26Z9712vHJoWeCMZMB44PZBbJ2Zu_=pTyQ@mail.gmail.com>
+References: <20261205015945.1695359-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261205015945.1695359-3-xiaqinghuan@mail.ustc.edu.cn>
+ <CAFEp6-20w7jL2tsL26Z9712vHJoWeCMZMB44PZBbJ2Zu_=pTyQ@mail.gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -75,38 +68,39 @@ List-Subscribe: <mailto:linux-bluetooth+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209024525.3378545-1-apusaka@google.com>
-Subject: [PATCH BlueZ RESEND] shared/ad: Return NULL instead of false in bt_ad_has_data
-From: Archie Pusaka <apusaka@google.com>
-To: linux-bluetooth@vger.kernel.org
-Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>, James Y Knight <jyknight@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+X-CM-TRANSID:3pYKCgBXzTHGyRhrO4xBAQ--.149S2
+X-Coremail-Antispam: 1UD129KBjvdXoW7Jr4DXF15KF1UGFW3JFW8Zwb_yoW3Awb_ua
+	n8uwnxCw4UGF43Ja17Kr1Sgr47KayrWryUXrWrZr42yrWFgw1qgFWvkFy3Jr48JrW8Zasr
+	W3s8tF10k3429jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbsxYjsxI4VWxJwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
+	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMc
+	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY
+	1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8Jw
+	C20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAF
+	wI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjx
+	v20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2
+	jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0x
+	ZFpf9x07j1rWrUUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREPB2sXQaNxMAAys1
 
-From: James Y Knight <jyknight@google.com>
+Hi Loic,
 
-bt_ad_has_data() returns a pointer, but its NULL-ad check returns
-false. In C23, false is no longer a valid null pointer constant and
-cannot be implicitly converted to a pointer type, which breaks the
-build. Return NULL instead.
----
- src/shared/ad.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+You are right -- v5 does exactly that:
+- the driver patch is gone, and the binding lists WCN7861 as a pair with
+  WCN7850 as fallback: compatible = "qcom,wcn7861-bt", "qcom,wcn7850-bt".
+  The driver reaches WCN7850 through the fallback, and the image names
+  come from firmware-name.
+- WCN7861 stays first only because it names the part: firmware images and
+  PMU rails are board-specific, so the name keeps a future board from
+  loading WCN7850 blobs. Against unmodified upstream schemas the bare
+  string matches no schema; with the pair our board DTS validates cleanly.
+- Do you agree with dropping the WCN7861 entry from the driver in v5, or
+  would you rather keep a single entry? Both are fine on our side.
 
-diff --git a/src/shared/ad.c b/src/shared/ad.c
-index 236e71950..c772d4b51 100644
---- a/src/shared/ad.c
-+++ b/src/shared/ad.c
-@@ -1245,7 +1245,7 @@ struct bt_ad_data *bt_ad_has_data(struct bt_ad *ad,
- 					const struct bt_ad_data *data)
- {
- 	if (!ad)
--		return false;
-+		return NULL;
- 
- 	return queue_find(ad->data, data_match, data);
- }
--- 
-2.56.1.987.g2ec0ab4260-goog
+Drafted with an LLM assistant; I verified every claim, decisions mine.
 
