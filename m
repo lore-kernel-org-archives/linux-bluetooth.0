@@ -1,74 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796809647;
-	b=qb7wyVfxRF1wzZK9I7T2fuoBWHDVK4b33odJLKZqFxLMkDwm1IH4O95VkL+hngTHY972
-	 HCLajEN71/wYhlgpCFd0FcvC+bbVKULE3xEKLMLQGMf6bjCU3/4k38OaGAQovhjzCcmVG
-	 +fej0ghedEeY4jz0G2PtmSXWkxGnhHrv015uuSSagvWbuAhFqwk7bMTaQhG5gQfClJ5ia
-	 9Af48WhyvPpesffOwe3qUNvK1PHL37qXrqbKuGG0vjjq74KkW9LoLpJR3rFffZnOQYyZN
-	 oYZpIhsMUV6qT7O6/3m/GQFCWut8cun33oAztqICaS9USF1y8DAgZ9W/ZtuFYCvYjhw==
+	t=1796810398;
+	b=1GTu/NNK5JBq30V3aW6q+/RkQwCo8FlQo7j9RNN6dsaeTLPdmEN55e37+sk+o9fhGMRt
+	 33z/7W0sGM4bmqF4+a3ZKEHYYIzrs/kpHEQXpQdGyog4BNjkb4czd5z+6iX2+ANfMZHpO
+	 6WMGnbSa7P5NZzDFee/EOZpSyUV02qs7uVvxrxOJfj7mw3cDwf61suxJ57ZSwoRugKJqS
+	 MN2YqGc2FlO/Xb/grqe0BS0BvCV0vULa26qnnk3AVnbO9nxQwWKYyrT1/3QqGqYPgkTiQ
+	 cD/gXOf7NCiQzR8wzN8Aem09gWZp/I3bB90XIUg0g1xrTdEcs71rsoxxDbr2zuNU4tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796809647;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ULctKnMEHH8PaAqxt28u6QkG1gE5NSW1h4sZ7+m510s=;
-	b=JuDCJlysbE5Sn1VBhkSMioZ995VR6n+mmIuxw5tgnsuO6epFYwXXv06SPM4gKumSww7C
-	 Ebf9iTvG7sdBugI3cDzg4DJz9lblhsPR574Y3M+NehvtXXcuxzuTWbJNGZIugQ0Yqdy6m
-	 rhMMiiCRLd/4PJbWQ7+QD8pX9I6/9bNZEknCcGEN/7HtyJ66BUffBG5Aw20c60z6b33Xy
-	 fdVawcEbm01NX3AOAF3Yt7UZstAk4Hf7j4BbhfifLUIDY1LfRMlDp2oclTFI14fHHUJ/w
-	 iXXqtnA77V21g4VxgnhwRs1k3AFMoTWVsZTdCXUFziLJsVua1xKCUQjWSq4rry1gKrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810398;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Content-Language:To:Cc:From:Subject:
+	 Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=S9Nu+P0H6IbOIFbO+wASejPtY2WdA//uzs28ZRDp4RM=;
+	b=4BDw1Xw+UPXGVRBFf1qfXC9ddcDeqiZnIQOeeasct80ivynz2TKIzaK1qCCajv1tyxQZ
+	 MJ27ok9Lv3xGsuNvjsxteIyxWoZU4iBol4cIW+5VkD0zVbQjejTqWYdXuta54A2snKrjz
+	 hYsrjy+sOxUo6O38i1Rz06Ui/kcLfs+a+b2iUPTYyJiDODjSSEH1RHYT8uJgdUqmfhbuC
+	 QwAp5bKrvIw3kejCPrIMiMVtnKVWxOHp9v7bd/SlDKLrli5FQKHY4uZPNG70JP7j38lW2
+	 hr3neMSw3PBcd84KoPTxKpeCvlmI4hR1cUkneO/44tEeL0GPlg7S6+4B0NWWn2gltDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Dh1fhiVK;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Xkqu3uDX;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="OV/ELeh2";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4608F606A32D;
-	Wed,  9 Dec 2026 09:47:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4608F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D10B606A32D
+	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 09:59:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D10B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Dh1fhiVK
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B99lG2712659951, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796809636; bh=ULctKnMEHH8PaAqxt28u6QkG1gE5NSW1h4sZ7+m510s=;
-	h=From:To:CC:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	b=Dh1fhiVKppCZwpIx8hPoNEZMz3Zvqj4PkSwliSLTZ30DqQNOGDhnOuEW1dVCSAV3j
-	 0K6zqK70AEZoAvIaAKgYRsTDWh0IsyN9a37H7q5pwm6THc1enS9o2eQmShsBFJjpUE
-	 JpgoBTpMdl+rj8aaiuwd24xPZk+n7O/u+RQTY8LWmcqf/AiY+rIdsqqCx3H5XbPedk
-	 VG1W11f3LkExEQdQJuECixna+mXas70QAInU4jG2XNM7njyMrQxaKMiQUTQ0A0GrOq
-	 0lfUF6KJLKF3IV/CLDJsjwFoQa+GnByOCHymnc8qe3Sy+K9n+eX+Q6PUo2EuNxK+YD
-	 ECZrxxGDBGpcg==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B99lG2712659951
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Wed, 9 Dec 2026 17:47:16 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 9 Dec 2026 17:47:16 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS06.realtek.com.tw (10.21.1.56) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 9 Dec 2026 17:47:15 +0800
-Received: from localhost.localhost (172.24.54.48) by
- RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Wed, 9 Dec 2026 17:47:15 +0800
-From: Hilda Wu <hildawu@realtek.com>
-To: <marcel@holtmann.org>
-CC: <luiz.dentz@gmail.com>, <linux-bluetooth@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <alex_lu@realsil.com.cn>,
-	<jason_mao@realsil.com.cn>, <zoey_zhou@realsil.com.cn>,
-	<max.chou@realtek.com>, <kidman@realtek.com>
-Subject: [PATCH v13 0/2] Bluetooth: btrtl: Add firmware format v3 support and RTL8922D
-Date: Wed, 9 Dec 2026 17:47:13 +0800
-Message-ID: <20261209094715.3018258-1-hildawu@realtek.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Xkqu3uDX;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OV/ELeh2
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97aaUJ709110
+	for <linux-bluetooth@vger.kernel.org>; Wed, 9 Dec 2026 09:59:57 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=S9Nu+P0H6IbOIFbO+wASej
+	PtY2WdA//uzs28ZRDp4RM=; b=Xkqu3uDXvnNG9WrEDrayLqGB9WVpOGYd9AoLaU
+	2zK7QG3HVm7TujxBzTI5LMXJyZi7mbok1gmUe+7ApNGZkrucIKvVLLk/AI4v+vEJ
+	z1tT5E9TJ0rySsaU8EhStX9t4lnxmN3x3d9UHnkGUge3lE11FUer7cpOfBQF5Gzd
+	eFSez2ukDUh5eNb7cJZtsQJrik5fFIOF2KO+4a/7FJ6kpmiz5egIQpvBqBWpnTqx
+	Yk2uScRhMz2p5H/rypc8HMYU9JEcdF/mLWCeKs+eCAppC1iKLQgF19+EG5a5GXU+
+	VMiJ2WfhxspIPC1cmgKSVruViQqYMuEZFRXnR2TpvDsMf+xg==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerh92rx9-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 09:59:56 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b434b96117so176036a91.0
+        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 01:59:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796810396; x=1797415196; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=S9Nu+P0H6IbOIFbO+wASejPtY2WdA//uzs28ZRDp4RM=;
+        b=OV/ELeh2c2yWuJUtAZxb+09YF9HxcSTzHQRe90PvxFFq2R/h83g4SsAnKamhTwzWbk
+         iR/yrwdeB7kKugqsFO2zoJrDyHh/SukYk/kmY9kZg+Zd9mv7FwJlN22gI/+mpWzH4POV
+         ksTZTqtZc5mOfg0YXwSSkjMXS+zATCGXHyDBmsHo7wZLy9BDBcD6lm06c7Yan374EQAQ
+         X5/eFrERvjR7lC9CqK28HY4SS29QT9TNi3rFNJrYD/L9LMzP7tQirzD0J4o/4cfs9o6N
+         0b2N0/EIvrLGBWHnbhsvYPSTWVdQ/PxpMM6eHHjZhX7nS54AGDNhI5JYzn0rBortcwmD
+         LOMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796810396; x=1797415196;
+        h=content-transfer-encoding:content-type:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=S9Nu+P0H6IbOIFbO+wASejPtY2WdA//uzs28ZRDp4RM=;
+        b=GJaX8DM/PPHimaYivVUmWiSQ+W3aY5ZrNjQolQV1amQTahgkAmaL0SckAdm0VdE0Ut
+         KfhQtcR210Axo0DzeCaeTEm0j85zov9l2d3mqvCteiVA7fBSnVa8gTPTkOd4boXSDCEK
+         tdpLMrXXLiRfH+XnX7O+dyrfUeoFjesiW2FxDJsl8A1qYCiCaBCMxc1uhljZiiVLkcCD
+         n5zlzUzglvU4FT087oxcLmbWFW/q7TJCON8DSoHhFbLRTUkIzds0OGWM3J9o3Rboh6WG
+         OXljQtrbCUjOpLxcRB+iAXqMmO+Xkgb/b4ZHAcdCV2vJZWAUvubT0VRdFpUqCFsfubau
+         9kKQ==
+X-Forwarded-Encrypted: i=1; AL+hErGX9zz8znR3V3FPAyLCsgVMDBHbCELR/k9lFrQuSyCvYkMLidDjCM5v0P+Cbg+ez+PlU8GBvhG76D+Qsusm2dE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGodCpaH+rweaGE4GyE4bg+BYQrjAf6NBnCh+PBTWuvf3XRwlxx
+	jhMkXmQ6h5TiIGqjjw2fb5Tx7EQy+46bTiTGM9/aiQYhpltUFW1kkda4QIW2oQcoaTAOUf7fFCg
+	Bs/b34rmJEKOMmAPLhLA/GvjgEpTnVInAWCHSxGShler7cPPH/4lPddBfK5kDkg9lIZ3R1feiBW
+	6aMtA=
+X-Gm-Gg: AZFdTZdH+DEPjhrjyCQb1LydZs49mz7NnExi5gwehjCXtinKtzk0CMmDDgxNML4uleO
+	UWgwqAinxTg+yKrc6OQDoJR6JBSparGryqVm52ifRwhqGsYqyxsPxlLS66W/b8G4bbdLXUcuKKg
+	QZLEZvjYoN3JJ/t3NpdB1rmzM+BTAxQjFkZ+uqfj++NFQAQZJBJhNrvDkpRHHZ8jpZxWGax85pp
+	SeUOOCNdYoIBPeHzaNDMngogFdNOVpfXastXNvkDWjBnuLMknTPsjm6fiyyOvZVWUV2wXYQDVwt
+	GLLLbKh3GWYpF2PIejWtvY02V6gEKd8GLYEvST3fjHfFWPH80husJPWOoKCFBbaW00hhS+CDfLX
+	SV/RSP2L6SOUVZIyFgkPz7gqy0iKYAtjetIWfskWU55IG0ZxDbKyeNmpvzGWh+D3CEZBSvpyt
+X-Received: by 2002:a17:90b:57cb:b0:3b4:e3e:642 with SMTP id 98e67ed59e1d1-3b86fca2b1amr3832747a91.0.1796810395610;
+        Wed, 09 Dec 2026 01:59:55 -0800 (PST)
+X-Received: by 2002:a17:90b:57cb:b0:3b4:e3e:642 with SMTP id 98e67ed59e1d1-3b86fca2b1amr3832724a91.0.1796810395144;
+        Wed, 09 Dec 2026 01:59:55 -0800 (PST)
+Received: from [10.231.195.100] ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b884cbb83dsm1450372a91.13.2026.12.09.01.59.52
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 01:59:54 -0800 (PST)
+Message-ID: <d571fe16-cc17-408d-aba0-c3be3bbb6588@oss.qualcomm.com>
+Date: Wed, 9 Dec 2026 17:59:50 +0800
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -78,57 +113,81 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: Marcel Holtmann <marcel@holtmann.org>,
+        Luiz Augusto von Dentz <luiz.dentz@gmail.com>, kiran.k@intel.com
+Cc: Marton Toth <marton@martontoth.dev>,
+        Thomas Zeitlhofer <thomas.zeitlhofer+lkml@ze-it.at>,
+        BlueZ <linux-bluetooth@vger.kernel.org>
+From: Zijun Hu <zijun.hu@oss.qualcomm.com>
+Subject: Bluetooth: HFP broken on two Intel btusb controllers
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=U5sHnuru c=1 sm=1 tr=0 ts=6b19269d cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=VwQbUJbxAAAA:8 a=ag1SF4gXAAAA:8 a=tPOasLZnW0fWrStHp5UA:9 a=QEXdDO2ut3YA:10
+ a=iS9zxrgQBfv6-_F4QbHw:22 a=Yupwre4RP9_Eg_Bd0iYG:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzNiBTYWx0ZWRfX6Ug1++i9DNOx
+ Mtvuzb2fPiGzcAWwAZeAtIAVQzk8wpoiL69ourDpF9B/M1Z2XEFmJbqBPq082smAhVOH2nbXEI+
+ h1D9IcxPHZr3gPdd5NHTwJOChrPc71kWXxUK9C6WYb8bQ4d3HOazMJMFWxjlG4nFXSBt0FuTnS0
+ vo1Nkot8wlERKup/Br7rkXYVZOOsAIFL5DaIZzeEhycCIJAB23jLY5DllgmdmcRQD8BOJiyHizZ
+ IWlQ/cDWFh0OM++VBUGcdGacpM2372FcvhQc1lUSKKJs8iQKGK2qgExpi8aMRhCKgv+PDbxUt+W
+ mNWlZkaUeTI5a9977LPgudz1A8xRFmx1W42CEaX67i2wQIFOUL/Zm3RAE738U3ZvW0K4+vht5zo
+ ZXFbQQ2stTmC6WS/lEAr7Lviod/n6wCSZ2oFm/lAjUyKz15+pM3hznytbsAamQ4KaQjlwS/JseW
+ xmiH0Xlln3z8gxrTsDA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzNiBTYWx0ZWRfXx06cltgavSo/
+ 6kZN7Vq7OgV9oexyM48HsjLRdKXO8nlPT2J9AUfMm+4vL3CuFJ2pZpeUL1/PxA2zvbVBKyWs+uk
+ 9tBNm99XGDzMG8xxy8DROLWjqX9ecKk=
+X-Proofpoint-ORIG-GUID: MRCQnjST1N96XEEvkkD_k0YLQSl8UKOt
+X-Proofpoint-GUID: MRCQnjST1N96XEEvkkD_k0YLQSl8UKOt
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 phishscore=0 suspectscore=0 bulkscore=0 malwarescore=0
+ priorityscore=1501 impostorscore=0 adultscore=0 spamscore=0
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090036
 
-This series adds support for the new Realtek firmware format v3 and for
-the first controller that uses it, the RTL8922D.
+Hi Marcel, Luiz, Kiran,
 
-Format v3 replaces the flat epatch container with a section/subsection
-layout that can carry several independently configurable images, selected
-by key id and IC cut, each with its own register fixups and optional
-per-image config file.  Patch 1 adds the parser and the downloader.  The
-new code lives in btrtl_enh.c, which is linked into the same module as
-btrtl_main.c, so the lifetime of the parsed image list follows the existing
-btrtl_device_info and no extra module or symbol_get() dependency is
-introduced.  Support for the existing v1 and v2 firmware is unchanged.
+HFP/HSP is reported broken on the two Intel btusb controllers below,
+which looks like a controller firmware bug. Could you please help to
+take a look and suggest how to fix it?
 
-Patch 2 adds the RTL8922D id table entry, the matching quirks and the
-MODULE_FIRMWARE() entries.  The firmware binary will be submitted to the
-linux-firmware project separately.
+  8087:0a2b, reported by Thomas
+  8087:0aa7 (Wireless-AC 3168), reported by Marton
 
-Both patches are needed for a working RTL8922D. Patch 2 depends only on
-patch 1 and the series should be applied as a whole.
+Related discussion links:
 
-btrtl.c is renamed to btrtl_main.c so that it and btrtl_enh.c can be
-built as one composite object while keeping the module name btrtl.ko.
-The CONFIG_BT_RTL option and the exported symbols are unchanged.
+  https://lore.kernel.org/all/20261125143828.554045091@linuxfoundation.org/
+  https://lore.kernel.org/all/axFfOf7RbS51mN8S@x1.ze-it.at/
+  https://lore.kernel.org/all/1796755965.e9e408db17dc@martontoth.dev/
+  https://lore.kernel.org/all/1796806466.fc93883136dc@martontoth.dev/
 
-v13 addresses the Sashiko review of v12: it rejects out-of-range 64-bit
-section and image lengths in the v3 parser, avoids a signed shift in the
-firmware version, reports the firmware version also when another driver
-has already downloaded the firmware, and moves the explanation of the
-RTL8922D changes into the commit message of patch 2.  See the changelogs
-in patches 1 and 2.
+History:
 
-Testing was done on RTL8922D over USB (0bda:a82d, chip id 55) with
-rtl8922du_fw.bin; the boot log is included in patch 1.
+  - HCI_Enhanced_Setup_Synchronous_Connection was introduced in Core
+    spec v4.1, which states below, and it remains unchanged up to the
+    latest spec v7.0:
 
-Alex Lu (1):
-  Bluetooth: btrtl: Add firmware format v3 support
+      "The Host shall set the Input_Transport_Unit_Size and
+       Output_Transport_Unit_Size to be equal. For HCI Host transport
+       the Host shall set them to 0."
 
-Hilda Wu (1):
-  Bluetooth: btrtl: Add the support for RTL8922D
+  - v5.16: commit b2af264ad3af ("Bluetooth: Add support for
+    HCI_Enhanced_Setup_Synchronous_Connection command") set
+    [Input|Output]_Transport_Unit_Size to 1 for transparent and 16 for
+    CVSD, for HCI data path. mSBC was added later with 1.
 
- drivers/bluetooth/Makefile                  |   2 +
- drivers/bluetooth/btrtl.h                   |  89 ++-
- drivers/bluetooth/btrtl_enh.c               | 819 ++++++++++++++++++++
- drivers/bluetooth/{btrtl.c => btrtl_main.c} | 233 ++++--
- drivers/bluetooth/btusb_main.c              |  26 +-
- 5 files changed, 1087 insertions(+), 82 deletions(-)
- create mode 100644 drivers/bluetooth/btrtl_enh.c
- rename drivers/bluetooth/{btrtl.c => btrtl_main.c} (87%)
+  - v7.4-rc: commit 3efdadae3a25 ("Bluetooth: hci_conn: Fix SCO/eSCO
+    Transport_Unit_Size for HCI data path") set them to 0 for HCI data
+    path as the spec requires.
 
--- 
-2.34.1
-
+  - Now the two controllers reject
+    HCI_Enhanced_Setup_Synchronous_Connection with Invalid HCI Command
+    Parameters (0x12).
