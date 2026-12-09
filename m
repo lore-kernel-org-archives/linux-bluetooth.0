@@ -1,88 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849449;
-	b=h+SZ8NIOfXtfFkPIURisUWMWZfISFNSCLtehFtn5olRoIBoYSwxCNLdXrCmBf5Y/oAws
-	 LnyV8D7rwgzPIararipPHlOwXB57v74wdsPW2Yt0VNz73HIfmn+HNyIVikEqtEkne1jtl
-	 xQ00CuQ5gNRU3HqULBGUpkjANxSekfpFiIioT9uhvqZMA8rheR2udhaa/nWmSaMYOlXWh
-	 D3lVWvGUO01Ut7UzttCmno8FO6SR2oaYaUGZiBYcKdauRA1IZRRRZ4V/H1O29jEHH9Dop
-	 f8tPtR3grZxdWqTwOA2EXeIuwZBie6zAy5Gn1EJGZJRXbQtqtSKRg2YCuTF/2ezUTeg==
+	t=1796849450;
+	b=oKPn2VUco6tpuCuePdX5Dkq3ajuEHY1k1DCcQfoADeNycrSvEp1Jt3+/QWT5uMCg3G0O
+	 vSiQgiCF2QgXYArFHlMPtKa2jb9/4xG4/V88pdSWwStvczDLmMre9Yn7XUNA2OFy7ubLw
+	 JG2Rs4k/GySISak6FmgYBMzcDAUUMWWfwqOD8nK8HL85dyCKKIKtg18FbdWv7qA6krWzX
+	 skMi0QuWxkEzqgryqPihUOwXDdGzc6C8aB2MxVjbtCgCUbcic0KTFcSNcgGHHbI1V393L
+	 IMhSjQA9AimLVrM+CfQuVznDkNkxA5/84eikee04o09ZOql1N3oCjqo90XwpZqRZaBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849449;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849450;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ZtSZ3F0yBs3MI5tNNl2I9aHfvkyrDpZ3CgT4Gx4GwZ4=;
-	b=CUBARRp9gRmZOaOCbr/Za6bey+X85Vvx4sioLBIrw5IXVxCt2hWk61WHR8ymecYwy8HC
-	 +/PKvSJVQRcFkcoo+IAPYZGRBPbuAAAJsi+U65iDhQc9/+B0Yao3BDj9T/8+9fVkk3sNH
-	 VPpu5VrXoi/uyGvBTCeeX9yNAblFyULhT/yHwaMfeBG3ppk8z8Q1H/C9VVxChoxlmAs0+
-	 cG+tQN0XQmIR59E4WwALJJWEA8anK7h+kO62eb0+HytRx9ZiSZh2KG3TlphgEO+ZQF0Z+
-	 Q9Zpv/IPTy2+9NGjiKYEStmcZvHB5NzOUE1Szbs45gMTF1JCNLa9qL5JUUjftkYaFZA==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/VzdQW70cW9McwnEhMdthYpXSK6z0seQocPmdKKuiOg=;
+	b=n+ChZyQHnIgK0mNmUCDlxKGU/tYcFHfzaKsd6V1huGgsq8PsUx2g6ZnTyFoM3zD/Tue0
+	 22c6rZZ6cVB6kNhBPIx3mVD4gt5UzXU6fLOAgBgzjdS85wyIuti9gqVUbHNhYPilEJgc/
+	 hs9YI07HodiWxntNpa+RZq9NgOGSV87QPk5KaVW/HCbOKO0Pn5SGFlPt443FY6nnfSA0W
+	 +qUCLKtju8HS0hWhuheUbl4iA1ouXvJHNtIhKMOodXUPDfSPzD3yTi0vc8Bvf0DAIyVfS
+	 NTIA1TFQYf2x5Mlqk19dIqT0lMQpPET9KiDw6njJG1t8VXC1rDYngckNvsXI963f0rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PLYD763B;
-	arc=none smtp.remote-ip=209.85.222.53
-Received: from mail-ua1-f53.google.com (mail-ua1-f53.google.com [209.85.222.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RnwqvXUk;
+	arc=none smtp.remote-ip=209.85.222.42
+Received: from mail-ua1-f42.google.com (mail-ua1-f42.google.com [209.85.222.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DFF8606A33E
-	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 20:50:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DFF8606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90FCC606A31D
+	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 20:50:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90FCC606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PLYD763B
-Received: by mail-ua1-f53.google.com with SMTP id a1e0cc1a2514c-99b49d6a5caso407534241.2
-        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 12:50:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RnwqvXUk
+Received: by mail-ua1-f42.google.com with SMTP id a1e0cc1a2514c-9906034086cso363323241.1
+        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 12:50:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796849447; x=1797454247; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZtSZ3F0yBs3MI5tNNl2I9aHfvkyrDpZ3CgT4Gx4GwZ4=;
-        b=PLYD763Bd63stPHzioLnRnguPoNgMFaSt1PhuruxfdhLUoA8OWfPP8ld/v2Pzt1qgj
-         lBkfCPRTpBmiFqgZYy3QdUELDuZ/twRC05nwaJoFUkAAnnxgjlB9WpcnC5LzZmshQR/n
-         mj4L46yaJUm7dviAni1zuSM6D0mtNEmugujd15o7l5sbZ8V+y2wF16ZT0S5Fi9SXz0gX
-         MX+Ws3U5P//3ExwBJuSnSYpGALlcNhGV7OZbAmIQGrHoGalZF2r29LYePKSYRbZv6rSf
-         n50bLOERMXXfdYWSutjZyT1AI0vbrkaHqrtz6xrGwimmU36fpC5YrpuhVdNqmCdXPFIG
-         w2DQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796849447; x=1797454247;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=gmail.com; s=20260707; t=1796849448; x=1797454248; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=ZtSZ3F0yBs3MI5tNNl2I9aHfvkyrDpZ3CgT4Gx4GwZ4=;
-        b=EpCZeutV/rN9DRV7/gdqsovEjLcgGhVOv5R1AFx/Gw9OGO8rOFKMCcZ+cRzX3q7GzK
-         1DRRWDggnNhC1cug+8WCNn3JjzCJ1b63HN7BZNacCy581kwDlOub0JXl1z60L/lXKwsM
-         6RmoWITbqOUrat/4bOCJWW+1s4qsK+a4PHMVsiIEwGX02rHitxKy/yov1Wf8LVoxwsFF
-         HK+iZaUUvanY0wHVc9YR5gRMdeY+oTD/JZRlU5y5nMVsObh+/8ZxO40r/Hu0og9ArlKb
-         ENNBve1kt8FkVmuPiRfBmWnHCI1qlr8YkoCfkpS0AWmN2fLBXN/gnFj8kIFUuWUjnAp1
-         Q86w==
-X-Gm-Message-State: AB4q+uFnRoHWYqDwI6s+b6CIOsf6KoPR/ltLMJIqk1sfwqEWIFtiboTZ
-	POgy1FP+EYAmw5K0CqBstZ64Y9retMWF0ygfbEGiIyHH8xNpfNDwWJEI9qqswA==
-X-Gm-Gg: AZFdTZerVNVejf7DZg+0eNIZwVj6YnF5TEP4t4LHOfxJ5B50z26Er77mNY72RS3HmPv
-	FaWptMU/yehvudoDUPGl9HaeanasRgzpNzULo9KSyBLmp+/kbnbLvQJc5CmvaqMrbOZDIWZGsIl
-	s4cCRK4yhG8ZcgpvwRLxPmIMpgDcZbksZCSSM2qAarEDlF+VVR43Bu4I5W0zcY9loSxR7GRw1e8
-	+VCuvbbIXEs9wE0eTIGZL9u0of1dknr6CQ3cWOLzKMivr6KjOFygSnmZ/EJLVkyWDwuuSXxFPYg
-	GwzujRqEL6hMMB0vYxXUKRjlMM+Vv5PzpoEASmKj90w9v8IzuxLxwk38vICXgwVciLvyxnhQCkj
-	jDaYPprrwFG/O6h71hhzpMwbktIx9w1kYLKe9WKKU6uSLojLxx11flf58zwNvxerITXjEUAbO2l
-	/NDjNnpdY8T+G0QjhBivAyEzQSvCjizIzJUudR1SrTkx/fP3OmNunKNlZ3jrOZSEwGU8pOnksMO
-	F5aeZ1gSrNZAXZ543K9UjKYBtg4LDYr+WujJoYFcaDK7GpkInzCJAx5Pa1w0MQpfz64ksQ2FNnO
-	Y8oeD5clllngwMxwpzw8MSb1OcbnF2kTPllujJJW135b/Wa2Ju0JHRjPLj2XotstefgMt7PNx1R
-	WjaR6ccrY1BQr0uf3OC0hcyWQ1/J7hcwUTBN1scCB8c5Jd4AgaQ81Y1k=
-X-Received: by 2002:a05:6102:50ab:b0:7db:1519:6c31 with SMTP id ada2fe7eead31-7db48f46345mr1587927137.21.1796849447117;
-        Wed, 09 Dec 2026 12:50:47 -0800 (PST)
+        bh=/VzdQW70cW9McwnEhMdthYpXSK6z0seQocPmdKKuiOg=;
+        b=RnwqvXUkkFdOQK8NBv+FO9ildVjEDIxdsv6Q5F07Vld23xlvEwztwWpGC17RJOJnkO
+         wBX6rgaLgJEE0rF0te8/LQjPQWweDLkqjEXKuoIZoCCpEPR3Xz50eIlOzT4gcHipnP5B
+         Q6pSymls97GTlWtZeyEgw5NeW76sTWdWJhywr+fa+U2DFWar4UdthTR3fUVs7XZPM8fv
+         SoN/Jig5SSBo2zxA5xIWSH6mjMFdTKQYghFjVp7qcYZKj4yuvyvWTy3EakTwprQ/jRtj
+         qhWGFA7UlXUCzWV9EGiPAUEiDd4smeLZMoZn3QkRWEGNvqfyRaRM+6J+Y5nUff7+7V9A
+         2MYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796849448; x=1797454248;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=/VzdQW70cW9McwnEhMdthYpXSK6z0seQocPmdKKuiOg=;
+        b=cWud3O9+mOB+yAQZl7XMON+osRTuGzUa5aAsh1sok80fENC8CC3VtwaBEHXPRAwkHa
+         uyFCV/zaesRB7V/ZZrz2uUtIDI6XcdEoEbTExGZrAUY+WraRU9qVOEVVokqSMwbq9OML
+         Hrq1WCiDRtY31GxNXDy6ged4yKcXjth/PPouyuBHBGkDFIWkFrFZ8k8Fsk0iq3sFfIlH
+         XeQ/lM/Yms8cBwUDYcUpGhikJ2tvyRXMBN5xQdhoM4ZzA+VU1V1JsAGApLYp2ue5rDTa
+         64Y9fGoSZD8yE5yJLydB2tFHZDwOBRJ74NjyvUfZj9OBhzMpALRY3CcRg0b9WhJjDBCk
+         lCnQ==
+X-Gm-Message-State: AB4q+uEQjLGETz/GIRnGAa15b7qrlid/1FHXoBN8ky+YXSmY1JUiVSBD
+	67ZGb4s8Up/yMGPN2YAHmOmhAqwVyqQAHK+HlYErmWTeGURdkhFPIF6Rk3QeKA==
+X-Gm-Gg: AZFdTZc8VrLCrYd2G2zQTY7gqN2wgXFeLtPPUR9xYeIUunUK0xGuiMc/GTYbar5X+/C
+	ioSF0wdGCSCecO7ioESOzJM2Kr1sCj6HbH3TFlyo7SiYAQU6VGJ9x5iks6FdVmg/PnUOSia6UFV
+	sfuRKVRH7h10gWbYjDRVXKTbALwFORVl76736zX2o2lquzzg0PehBmD7Ks2bu8cFLWmvdYCy5SC
+	xO4j3dV+c/COn/ShBWGxlAzQCDEvv7zskv5jbu+KGIt13eP+adeipa1Wp94kg1zKUvCGcQ3J9AV
+	cilr5qqzydRXUHep4Ud4iNCzmCAMWPvkrYzV8ry9fmb9vUgUz9gcUZVxGLVCi9xzrJUv9z6hMfK
+	k7yVpDaA1HbX0jYJ29mO4ohG5vkj7eLdkGxU4bp0xL4kNLWxyEyQ7YQWdWwqLYU4XqYSYbpqRDq
+	bo8/W4K3F50+qLDAAL5PHLckiafEhchtOSGAZXzB0fVbnBwN3AMQ3EMgT2WK4oLkewyhjUkBA1e
+	Izbatm3mq1OG1vIEQOZhntkUBfWqblDFj1UvHaXEHHAG5JLmrdApJxxPSQTI7N1DSH/CuGb4zX/
+	fpU6n7TXnn5LAGVi0kRQ/67G1jHNBWBfJMa7KZael/bm31GGvbubEaGDBHdKwmJeYlWXZvre+od
+	HXNWXPplef0xRvS+Q3Sv9nBcJ+xyvCKbsbHAX7hHdTAQufumAU1HLX9U=
+X-Received: by 2002:a05:6102:160d:b0:7db:1890:ba6b with SMTP id ada2fe7eead31-7db48f409bcmr1550272137.13.1796849448445;
+        Wed, 09 Dec 2026 12:50:48 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db484bc0ebsm1364615137.5.2026.12.09.12.50.46
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db484bc0ebsm1364615137.5.2026.12.09.12.50.47
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:50:46 -0800 (PST)
+        Wed, 09 Dec 2026 12:50:47 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v1 00/17] test: functional: Add GAP, OPP, HoG and LE Audio tests
-Date: Wed,  9 Dec 2026 15:50:20 -0500
-Message-ID: <20261209205037.3312681-1-luiz.dentz@gmail.com>
+Subject: [PATCH BlueZ v1 01/17] doc/functional-gap: Document GAP test cases
+Date: Wed,  9 Dec 2026 15:50:21 -0500
+Message-ID: <20261209205037.3312681-2-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261209205037.3312681-1-luiz.dentz@gmail.com>
+References: <20261209205037.3312681-1-luiz.dentz@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -96,94 +100,292 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-This adds functional test cases for GAP procedures over BR/EDR, Object
-Push, HoG mice and discovery, BAP discovery and disconnection, SMONO
-(audio configurations 8(i) and 8(ii)), broadcast audio configurations
-13 and 14 with the 48_4_2 preset and a unicast stream alongside a HoG
-device, and lists all the test cases in doc/test-functional.rst.
+Describe the test cases of test/functional/test_gap.py, covering the
+identity and power of the adapter, discovery, discoverability, pairing
+and RFCOMM transfer, including across an adapter power cycle.
 
-The tests are driven through bluetoothctl, obexctl and rctest only, so
-each step is a command that can be reproduced manually, using the
-scripts added to client/scripts. They are documented first in
-doc/functional-*.rst.
-
-The tests uncovered:
-
- - an emulator bug reporting devices with only Page Scan enabled in
-   inquiry results, fixed in patch 6;
- - an obexd crash when the RFCOMM socket cannot take more data during
-   an OPP transfer, fixed in patch 8;
- - a broadcast sink reporting a transmit MTU, as the QoS used to
-   synchronize to a BIG was set as transmit QoS, fixed in patch 12.
-
-Dependencies, kernel:
-
- - "Bluetooth: MGMT: Fix discoverable timeout not disabling Inquiry
-   Scan": without it test_gap_discoverable_timeout is reported as
-   expected to fail.
- - "Bluetooth: ISO: Fix BIS receive QoS overwritten by the listener's"
-   and "Bluetooth: ISO: Report the QoS of a broadcast from its BIGInfo":
-   without them test_bap_broadcast_ac13_transport_acquire fails, as a
-   broadcast sink reports the QoS it was set up with rather than the
-   one of the broadcast, and a receive MTU of 0.
-
-Luiz Augusto von Dentz (17):
-  doc/functional-gap: Document GAP test cases
-  doc/functional-testing: Reference functional-gap
-  doc/functional-obex: Document Object Push test cases
-  doc/functional-hog: Document mouse and discovery test cases
-  doc/functional-bap: Document discovery and disconnection test cases
-  emulator: Report only devices with Inquiry Scan enabled
-  test: functional: add GAP tests
-  gobex: Fix crash when the transport cannot take more data
-  test: functional: add Object Push tests
-  test: functional: add HoG mouse and discovery tests
-  test: functional: add BAP discovery and disconnection tests
-  shared/bap: Fix QoS direction when synchronizing to a BIG
-  doc/functional-bap: Document SMONO and broadcast AC 13/14 test cases
-  test: functional: add SMONO and broadcast AC 13/14 tests
-  doc/functional-bap: Document unicast with HID test case
-  test: functional: add unicast with HID test
-  doc/test-functional: List the test cases
-
- Makefile.am                                |   1 +
- client/scripts/bap-smono-8i.bt             |  41 ++
- client/scripts/bap-smono-8ii-left.bt       |  42 ++
- client/scripts/bap-smono-8ii-right.bt      |  26 ++
- client/scripts/bap-smono-initiator.bt      |  43 ++
- client/scripts/broadcast-source-ac13.bt    |  40 ++
- client/scripts/broadcast-source-ac14.bt    |  31 ++
- client/scripts/gap-discoverable-timeout.bt |   7 +
- client/scripts/gap-discoverable.bt         |   7 +
- client/scripts/gap-identity.bt             |   7 +
- client/scripts/hog-mouse.bt                |  39 ++
- doc/functional-bap.rst                     | 315 ++++++++++++-
- doc/functional-gap.rst                     | 257 +++++++++++
- doc/functional-hog.rst                     |  67 +++
- doc/functional-obex.rst                    |  68 +++
- doc/functional-testing.rst                 |   1 +
- doc/test-functional.rst                    | 217 +++++++++
- emulator/btdev.c                           |   2 +-
- gobex/gobex.c                              |  16 +-
- src/shared/bap.c                           |   3 +-
- test/functional/test_bap.py                | 494 +++++++++++++++++++--
- test/functional/test_gap.py                | 356 +++++++++++++++
- test/functional/test_hog.py                |  71 +++
- test/functional/test_obex.py               | 128 ++++++
- 24 files changed, 2222 insertions(+), 57 deletions(-)
- create mode 100644 client/scripts/bap-smono-8i.bt
- create mode 100644 client/scripts/bap-smono-8ii-left.bt
- create mode 100644 client/scripts/bap-smono-8ii-right.bt
- create mode 100644 client/scripts/bap-smono-initiator.bt
- create mode 100644 client/scripts/broadcast-source-ac13.bt
- create mode 100644 client/scripts/broadcast-source-ac14.bt
- create mode 100644 client/scripts/gap-discoverable-timeout.bt
- create mode 100644 client/scripts/gap-discoverable.bt
- create mode 100644 client/scripts/gap-identity.bt
- create mode 100644 client/scripts/hog-mouse.bt
+Assisted-by: OpenCode:claude-opus-5.5
+---
+ Makefile.am            |   1 +
+ doc/functional-gap.rst | 257 +++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 258 insertions(+)
  create mode 100644 doc/functional-gap.rst
- create mode 100644 test/functional/test_gap.py
 
+diff --git a/Makefile.am b/Makefile.am
+index 0a6472d7c75b..e7950b69d3eb 100644
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -503,6 +503,7 @@ EXTRA_DIST += doc/assigned-numbers.rst doc/supported-features.txt \
+ 				doc/functional-avrcp.rst \
+ 				doc/functional-bap.rst \
+ 				doc/functional-bearer.rst \
++				doc/functional-gap.rst \
+ 				doc/functional-hog.rst \
+ 				doc/functional-mpris-proxy.rst \
+ 				doc/functional-obex.rst \
+diff --git a/doc/functional-gap.rst b/doc/functional-gap.rst
+new file mode 100644
+index 000000000000..28ff371adfd3
+--- /dev/null
++++ b/doc/functional-gap.rst
+@@ -0,0 +1,257 @@
++==============
++functional-gap
++==============
++
++DESCRIPTION
++===========
++
++GAP functional tests, `test/functional/test_gap.py`, driven through
++**bluetoothctl(1)**, covering the identity and power of the controller,
++discovery, discoverability and pairing over BR/EDR, and RFCOMM data
++transfer over a paired link with **rctest(1)**. See
++**functional-testing(7)** for the conventions used here, and
++**test-functional(1)** for how to run the suite.
++
++SETUP
++=====
++
++Up to two hosts, both running **bluetoothd(8)** and `bluetoothctl`,
++started with ``-a auto`` so pairing and service authorization are
++accepted without prompting:
++
++.. code-block::
++
++	+------------------------+                 +------------------------+
++	| host0                  |      BR/EDR     | host1                  |
++	| bluetoothctl -a auto   | --------------> | bluetoothctl -a auto   |
++	| scan-bredr.bt          |                 | gap-discoverable.bt    |
++	| rctest -s              |   RFCOMM ch 23  | rctest -d              |
++	|                        | ==============> |                        |
++	+------------------------+                 +------------------------+
++
++	--> connection is initiated by      ==> data flows towards
++
++`bluetoothctl` is started with ``--init-script`` and one of the
++following scripts from `client/scripts`, which can be used the same way
++to reproduce a test manually:
++
++``client/scripts/gap-identity.bt``
++	Shows the controller and sets its alias with
++	``system-alias bluez-functional``.
++
++``client/scripts/power-on-off.bt``
++	Powers the controller on, then off.
++
++``client/scripts/gap-discoverable.bt``
++	Makes the controller pairable and discoverable.
++
++``client/scripts/gap-discoverable-timeout.bt``
++	Makes the controller discoverable with a 3 seconds
++	``discoverable-timeout``.
++
++``client/scripts/scan-bredr.bt``
++	Starts a BR/EDR discovery.
++
++For example, to pair two hosts manually:
++
++.. code-block::
++
++	host1$ bluetoothctl -a auto --init-script client/scripts/gap-discoverable.bt
++	host0$ bluetoothctl -a auto --init-script client/scripts/scan-bredr.bt
++	[bluetoothctl]> pair <host1 bdaddr>
++
++The RFCOMM tests run **rctest(1)** from `tools` on both hosts once
++paired, on channel 23:
++
++.. code-block::
++
++	host1$ rctest -d -P 23 -b 1024
++	host0$ rctest -s -P 23 -b 1024 -N <frames> <host1 bdaddr>
++
++host1 reports each read with ``Received <n> bytes``, and ``Disconnect``
++once the channel is closed.
++
++TEST CASES
++==========
++
++test_gap_adapter_identity
++-------------------------
++
++:Setup: One host, running `bluetoothctl` with
++	``client/scripts/gap-identity.bt``.
++
++	.. code-block::
++
++		+--------------------------+
++		| host0                    |
++		| bluetoothd, bluetoothctl |
++		+--------------------------+
++
++:Steps:
++	1. ``show``.
++	2. ``system-alias bluez-functional``.
++	3. ``show``.
++
++:Expected:
++	1. ``Controller <bdaddr>``, with the address of the controller of
++	   the host, and a ``Name:`` line.
++	2. ``Changing bluez-functional succeeded`` and
++	   ``Controller <bdaddr> Alias: bluez-functional``.
++	3. ``Alias: bluez-functional``.
++
++:Notes: The commands of a script are run without waiting for the
++	previous ones to complete, so the alias is only shown once its
++	change has been reported.
++
++test_gap_adapter_power
++----------------------
++
++:Setup: As above, with ``client/scripts/power-on-off.bt``.
++
++:Steps:
++	1. ``power on``.
++	2. ``power off``, after which the script quits.
++	3. ``show``, from a new `bluetoothctl`.
++	4. ``power on``, then ``show``.
++
++:Expected:
++	1. ``Changing power on succeeded``.
++	2. ``Changing power off succeeded``.
++	3. ``Powered: no`` and ``PowerState: off``.
++	4. ``Powered: yes`` and ``PowerState: on``.
++
++test_gap_discovery
++------------------
++
++:Setup: Two hosts, as in `SETUP`_, host1 with
++	``client/scripts/gap-discoverable.bt`` and host0 with
++	``client/scripts/scan-bredr.bt``.
++
++:Steps:
++	1. host1 runs its script.
++	2. host0 runs its script.
++	3. host0: ``scan off``.
++	4. host0: ``info <host1 bdaddr>``.
++
++:Expected:
++	1. ``Changing pairable on succeeded`` and
++	   ``Controller <host1 bdaddr> Discoverable: yes``.
++	2. ``Controller <host0 bdaddr> Discovering: yes``, then
++	   ``Device <host1 bdaddr>``.
++	3. ``Controller <host0 bdaddr> Discovering: no``.
++	4. ``Device <host1 bdaddr> (public)`` with ``Paired: no``.
++
++test_gap_discoverable_timeout
++-----------------------------
++
++:Setup: As above, with ``client/scripts/gap-discoverable-timeout.bt``
++	on host1.
++
++:Steps:
++	1. host1 runs its script.
++	2. host0 runs its script and finds host1, then ``scan off``.
++	3. Wait for the timeout of host1 to expire.
++	4. host0: ``remove <host1 bdaddr>``, then ``scan bredr`` for 5
++	   seconds.
++
++:Expected:
++	1. ``Changing discoverable-timeout 3 succeeded`` and
++	   ``Controller <host1 bdaddr> Discoverable: yes``.
++	2. ``Device <host1 bdaddr>`` on host0.
++	3. ``Controller <host1 bdaddr> Discoverable: no`` within 10
++	   seconds.
++	4. ``Device has been removed``, and host1 is not reported again:
++	   ``info <host1 bdaddr>`` reports
++	   ``Device <host1 bdaddr> not available``.
++
++:Notes: Expected to fail with kernels which, once the timeout expires,
++	clear the discoverable setting without disabling Inquiry Scan on
++	the controller, as host1 is then still found.
++
++test_gap_discoverable_power_cycle
++---------------------------------
++
++:Setup: As for test_gap_discovery.
++
++:Steps:
++	1. Both hosts run their scripts, and host0 finds host1, then
++	   ``scan off`` and ``remove <host1 bdaddr>``.
++	2. host1: ``power off``.
++	3. host0: ``scan bredr`` for 5 seconds, then ``scan off``.
++	4. host1: ``power on`` and ``discoverable on``.
++	5. host0: ``scan bredr``.
++
++:Expected:
++	1. ``Device <host1 bdaddr>`` on host0.
++	2. ``Controller <host1 bdaddr> Powered: no``.
++	3. host1 is not reported while it is powered off:
++	   ``info <host1 bdaddr>`` reports
++	   ``Device <host1 bdaddr> not available``.
++	4. ``Controller <host1 bdaddr> Powered: yes`` and
++	   ``Discoverable: yes``.
++	5. ``Device <host1 bdaddr>`` on host0.
++
++:Notes: Turning the controller off is done with ``power off``, i.e.
++	through the mgmt interface rather than **rfkill(8)**, as the
++	emulated controllers cannot be blocked.
++
++test_gap_pair_remove
++--------------------
++
++:Setup: As for test_gap_discovery.
++
++:Steps:
++	1. Both hosts run their scripts, and host0 finds host1.
++	2. host0: ``pair <host1 bdaddr>``.
++	3. host0: ``info <host1 bdaddr>``; host1: ``info <host0 bdaddr>``.
++	4. host0: ``remove <host1 bdaddr>``.
++
++:Expected:
++	1. ``Device <host1 bdaddr>`` on host0.
++	2. ``Pairing successful`` on host0, the passkey being confirmed by
++	   the ``auto`` agent of both hosts.
++	3. ``Paired: yes`` and ``Bonded: yes`` on host0, and ``Paired: yes``
++	   on host1.
++	4. ``Device has been removed`` and ``[DEL] Device <host1 bdaddr>``
++	   on host0.
++
++test_gap_rfcomm_transfer
++------------------------
++
++:Setup: As above, with the hosts paired as in test_gap_pair_remove.
++
++:Steps:
++	1. host1: ``rctest -d -P 23 -b 1024``.
++	2. host0: ``rctest -s -P 23 -b 1024 -N 128 <host1 bdaddr>``,
++	   sending 128 KiB.
++
++:Expected:
++	1. host0 reports ``Connected`` and ``Done``.
++	2. host1 reports ``Received <n> bytes`` adding up to 128 KiB, then
++	   ``Disconnect``.
++
++test_gap_rfcomm_power_cycle
++---------------------------
++
++:Setup: As above, with the hosts paired.
++
++:Steps:
++	1. host1: ``rctest -d -P 23 -b 1024``.
++	2. host0: ``rctest -n -P 23 <host1 bdaddr>``, keeping the channel
++	   open without sending, then ``info <host1 bdaddr>``.
++	3. host0: ``power off`` in `bluetoothctl`.
++	4. host0: ``power on``, then ``info <host1 bdaddr>``.
++	5. host0: ``rctest -s -P 23 -b 1024 -N 16 <host1 bdaddr>``,
++	   sending 16 KiB.
++
++:Expected:
++	1. ``Connected: yes`` for host1.
++	2. ``Controller <host0 bdaddr> Powered: no``, the `rctest` of
++	   host0 exits as the channel is closed, host1 reports
++	   ``Disconnect`` and ``Device <host0 bdaddr> Connected: no``.
++	3. ``Paired: yes`` for host1.
++	4. host1 reports ``Received <n> bytes`` adding up to 16 KiB, then
++	   ``Disconnect``.
++
++:Notes: As for test_gap_discoverable_power_cycle, the controller is
++	turned off with ``power off`` rather than **rfkill(8)**.
 -- 
 2.56.1
 
