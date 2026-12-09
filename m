@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849458;
-	b=ZPOlBru8tkr+aYFWYMnFKUC5fYGFYHnCJraiDzAWpL7K8hhTjOCs1E3k24a9PlBlLqGz
-	 v5v0e3KK+iJ2Gu2BlZ5CGYMzbWqJrSy79VAPuzmQgfQJUxdTYZD7f15aAngkZ+/7EL6h2
-	 4vhkPLRyhSHIc1X5TLRr4H7w3+0EkrQw1cM64ZFZ7Qsc7d4HdIZ5Gbmyu1RYHUZst4/qQ
-	 gGLO0pCvKzS430RHG5efH9m6BMYGYUSglvgxarDHzWehlNEpwRk6IxnHAjZeMu44DnVGG
-	 0TtlfQDkqIh83lxFzuw7bkoOXH90jh6dQLHsX3XH0MuCBRaUZAEL9wgwuKgcnwADzCg==
+	t=1796849459;
+	b=EX0SxXJFuGOQZo9UMQ9+PE5jZpGDEmr/z9Wn0GdKtTPgpg/f0KOJOmJ3Mln//QSIS1le
+	 cG92ojbKFY02yutbEE5oFE+D5+/93ADga68d1oEhttXiFsLlwl7ARQWnCIrdJKKhDwOIc
+	 WnNHyhNG3C6pxqDWrNsTs4ojtB29+xqIWPM7doebuPhQTUs7qP+m3thwe8mRsvFbfoquj
+	 gonmGxH87Omrn6jndhH9JcCugzfNH9lZSuDFbMSQ58g5Rtzc0JJkbAB7E/wbljoFr6vGg
+	 M1tytNkAbS55O8RW+OgBdCbC31huzciEa+DverQJvjVR+rFWqL3tjTXef8hYm/4W8Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849458;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849459;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=LFiA5s+3Y61hk9xKPvU9aMSkBT4fjngVkbXzgyZzdYU=;
-	b=Eu/ezD9VGuj1WMmIsGlcWrumIW89V9f3DrN+ag521HbUzIjapOLVdY4PwjnkGqFfq6Jc
-	 Z5Jt9M2EaPeyxWkoqG93C9HOQMZzsJld7Nkk+BDJENfDVtQT0R1ntygMVDASVRAf8VxiI
-	 16Unp0Ax6pQ8xhLzW/XFe8Rs5+wvzwEmhZrUtvi68g9uGG5Hc5TErMgyUznczI8hwS1u8
-	 Y1EAJ1RbLY0SlpywdmiRIoyEqIg4HLuX0NTizZz/5NKeYAKv4z0dxN1exeE5icU8dgxuY
-	 jpKmUQbsV3nk65PqHLi7H0ANA80RBJp8Sk24Gokx4Zbi6+Y6Leyurhbf6LTaNmm29aw==
+	bh=080CjSC/gNem+YCx/OnPO0ismgi/PbDcw0SOTQhtSdQ=;
+	b=N48fwwo10LU9nfeKJvfwE9toe6B0SLtt43qFG0TjsrKsOGluA6FKqr4Ndx70Sio95I3+
+	 i/XLo9K5VGq4UQdJhtW/cpk/85BWlC11if5ImpE6Cv5GeDdA4uEhZw4G/dWU9G9Zk02Yo
+	 7s0IbrlLScwf0bp1Y1E0BxIl8sih5JNhi39BlPVpfgvk9c9X0+zz75a4bpIBsCaI7dhHN
+	 mTIDXgzxYmmU+o7XuVgxFlNuNI5XpaCfOr6zdcpDcKPPkmkobm1EyopOblaQlg6fUZT8l
+	 42bss3t2JL6doNTIBPNxrQ8JhsK0EQJqQxzCIJxP2vnsRPbJGqbzJrf0VAbqv7nCBRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ptpI5ta2;
-	arc=none smtp.remote-ip=209.85.217.48
-Received: from mail-vs1-f48.google.com (mail-vs1-f48.google.com [209.85.217.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TATX5gR6;
+	arc=none smtp.remote-ip=209.85.217.43
+Received: from mail-vs1-f43.google.com (mail-vs1-f43.google.com [209.85.217.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D9C2606A329
-	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 20:50:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D9C2606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E504E606A325
+	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 20:50:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E504E606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ptpI5ta2
-Received: by mail-vs1-f48.google.com with SMTP id ada2fe7eead31-7777fa8f1ccso472016137.3
-        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 12:50:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TATX5gR6
+Received: by mail-vs1-f43.google.com with SMTP id ada2fe7eead31-7cc2bb73cd9so431788137.3
+        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 12:50:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796849457; x=1797454257; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796849458; x=1797454258; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=LFiA5s+3Y61hk9xKPvU9aMSkBT4fjngVkbXzgyZzdYU=;
-        b=ptpI5ta2HGQuaE7VBhXXCxn5iZT989NMwG+aUrQJZA25hHUxrf7wouS0Wcxs2knu7u
-         6fK8V+/2yy4+V0iM6Lkosdu2XpvxCfZT9OgTjZtifXdSmGVv7y80QrmsIT1h6Y7/EGMW
-         CyHshal1To5UMbYLEvmf9QY56F/pJetrMllrt3jBtll85KAuG0eqHFcADBkTskhqJ38K
-         FayBc8lWTpQVVMktpf+S9FOl5AsQT9rzS0wMQXn4zsqNSvV0F/kl/UIPJjW8yqd3ZarJ
-         5QgLP4BMcLg+4DCZgNIntYrA4HQLUKHygALifRCPbWHJ9LNeVX1RdOADTJViUQ5OTaXD
-         vPlA==
+        bh=080CjSC/gNem+YCx/OnPO0ismgi/PbDcw0SOTQhtSdQ=;
+        b=TATX5gR6LzEUe+4vQbdk/V8ZEYcG5IDoUxSsdBxA3CGQxpzJZXE2++VZvuSb6tEbnz
+         ij05Hqxfwp5OMwPsReWGvvIMpLNxo7JYKV4cymVOQ5ZE0tys+qQlTnMfkjEB6VLAQ/eT
+         NRE0RJKQ0JGYy5dYUiCVF5fQy0SXP0RmTFDXJEmc0T67ohq/9S7ZCHnMy16AAwPEu3Xx
+         MHENPlK/uYrg+wUTUWX/1faKRi/2u7gVxbKh6jR3h+ZNUW4Ou9ttrzm6mH73V7BjtWc8
+         r790+prPh4SZmB/7gyqyb0pLnBivyKYjKqELOgfofP7F8RiRf6+VEe8IJLbe12ta0swY
+         TybQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796849457; x=1797454257;
+        d=1e100.net; s=20260707; t=1796849458; x=1797454258;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=LFiA5s+3Y61hk9xKPvU9aMSkBT4fjngVkbXzgyZzdYU=;
-        b=rfzezrwmH+5k07ZA2j2X4CaUKi2p2Sw0xXo30Dhkm9oXhq6L9M9WCK/m3+BK5cOfhj
-         AI4k5Ga8KOsWf6y6GSasKJEeJ1LS8PP/oSpfaQ64t5Vz2G2LWAxspa/epyWWEhxVaSwe
-         W0CesnHgcNzg8P0YqQfeX7KhAnF9IlpVE0FjFq7OACO7Eu4bqdePeuy21ABRDDiVMZ5G
-         77Z4LHQTVQabSFcI3oh1DyJOBpBu9zK/ftBV1oT4laTZBKlNHzhqeAZZxOvPNINaC7/x
-         xhjl2HFOYxsM0v4+YytS82381kM/6K/OI2M7h5s/S6po1lGR5gSPItdEnnwXETjK4eLF
-         cdgw==
-X-Gm-Message-State: AB4q+uFsB/smdybTXZvQsjOMGrWV4WZwOC8KaOGKa3ctABo7TdEIdZJF
-	1FclSrpqAQvzsdbCKo5JBGnnKhIYjLjh/LqhjZsWVz3mKW0jPepuIl1Q9YcQOA==
-X-Gm-Gg: AZFdTZe/c3YCAT+Oo7yrFqch25mG5ec4jYJyA6j3XJ/0FG0dGMkWPLsOogVASlaBbqc
-	YT+kTeg2mHCrkSuGbe9TYXCQ7utZ8oZOVgM10CU4rj7Vx/k8Na0tYpEQVCF6nJ4p/62rYy9AEpv
-	ubS45UpM1ami3Q2eoXTx0PL3gSLQhGnY5W2ResoMSlipAXWRtJzA3yRejMoLfGREZ6ZXGSlAwvw
-	DbhmEnQr3w9LkNoisMRAAPA6m0Cv7CCc4SJO2UYAyT5aHbkz0HaLWILqOFvZUYcIVsbwiGyC6dm
-	Ba7aJhx1vb7m4G4Z16PXe9vSLcliGTdgmautcXBeHREIWrKX4twxZ6BvrHrUSmtyEwyPQ9EVxyZ
-	hchjN7YfWfIpr24jiqagCZLwSnBbWmo56Xj3UlWJM6+zInYVCUQIvRPVxMqN/RRDe/xfOhCkiLU
-	CnjSNR8E2nEwHyKSXKgzzMggCzn/nEIzKeCnJyz3rHuOpqF1xJZH4fC38ubHhQejC5/MXFGZWwt
-	59Pv4lSdyJlNFYNWEMrL20wU8NdAoZM0EIrjGXqC1SDmZYFHyU516Z4kKgHJ2GCgCNU1z4ug0Zk
-	kC2EQCCUzQkLaCjBJN2rSR6ziE2VNxRkY5f4/pFE9CLFvGmL3thlyZXQ9XjHTDqNAJm0mIm10JH
-	XQPP09lcRvpjMkceeojwVXc47w1gcGBZ8deiRRfg61wfUmhn3DrG/1rkKQCMqYBqcvlsiUDNh3j
-	pc
-X-Received: by 2002:a05:6102:6a93:b0:7db:1778:fb53 with SMTP id ada2fe7eead31-7db48fdb7ecmr1744802137.32.1796849456980;
-        Wed, 09 Dec 2026 12:50:56 -0800 (PST)
+        bh=080CjSC/gNem+YCx/OnPO0ismgi/PbDcw0SOTQhtSdQ=;
+        b=E+JYlHBBZH1svyEkjtEXmiXIiqoAKO5HG5+KfXBJ+r7Qm+pZRHetiU1WqPZxJcSZ5i
+         +JVQZdiiT5SdYuUvCWVYXxoWb+WkyO42MlH/YYfSSsRrzo9bh4fmsoPj8ygS79abqsgD
+         SwkLmrxtg+TMIYgN0DFCZ4CT5Cgr3T6dHtYhgrDmwSYVbGN49MAmuTwltkdUIqfipFEw
+         NQ3olmu8TDaMA8TqG3RavRec2p/7+s8pIih43yh7LOrYMeJ66MPYXpHZAZBGJdUdRwWP
+         G83N7DTIj9dtXxnFwUCW3Ur9yMVA+xu4Tbcnl1VPHoztfvbbChPWaAdmae5WeoDFEe/T
+         G2oA==
+X-Gm-Message-State: AB4q+uHfG3smjNoBIOouER3967xDebhP7o1qMcoGDlVD6tbVyY3DML7l
+	bjo+F7DNXiVUcnbljJB1Hje2EpFrW8h8I8wf8NFF4lQXOhR72K6p7UT1RVV/Gw==
+X-Gm-Gg: AZFdTZfRfJdA0T9lY7ks8QDFxrmhJ/wuhI4ZNrRY+cz6r/RVZ9BtxRQEgP/uw4FlfSO
+	Fr+nSfF92TPU966dh9zbQhJr8lOznAQ9jzytC3k1GvO2gPDOTVklGpK2EC4giDE6p3Y7fNjcz9i
+	zFSqdYKNiHdJBg+2DDmfAgoHnTYBfnQnjIlLOTb09S9BNXcUQPT4ujVTXvKWNr6xUs0GA03ZUuD
+	NXUVhxbnFQ0eXZVh95v3cBtxD/V++g0XuMzcw9DZZeIIQ4dAgamf5pFj0lQY0D173TFXLIT0Z1H
+	kh04nvklpkxzsjx42PzlhJt8CD7LHGsk8igbs/FpOo9xYiJ7YLJA6rlDkZk+GIcn3+hq+dCwKKW
+	S6RPMMzvi3SRrM8uYMq409J8nUc0uZAfih02BhGMEQTOp2ckC0xoy6m0Ow2vv56BPjsq6YPNkm4
+	FhefW9BMrKEEvbV3XvEI47huxpsXP9twh8Ru7y9mGClpwNI2xOOUagq/zyFD/x3zhAf/VRrjIYP
+	52ZsQ3fFgpIz8EgRVmDbgeKgFa+ZSk+ImIMkWyZDboR9cO43tmLii+mgNVQ7ixdQKdQrkPYw91F
+	0ptlir7refxrDc17tPvHYag6qXz2Z/eI38jzD2TTvc82BnPipHH3inxphNh63phLXktaZOqEViY
+	EYt1C5WRruGGkXAHSLWwOUece9IuWuyRwmSkOAEeWxNWGYikxo/IlLBU=
+X-Received: by 2002:a05:6102:512c:b0:7d0:6db8:dc33 with SMTP id ada2fe7eead31-7db48adececmr1852769137.2.1796849457789;
+        Wed, 09 Dec 2026 12:50:57 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db484bc0ebsm1364615137.5.2026.12.09.12.50.55
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db484bc0ebsm1364615137.5.2026.12.09.12.50.57
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:50:56 -0800 (PST)
+        Wed, 09 Dec 2026 12:50:57 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v1 09/17] test: functional: add Object Push tests
-Date: Wed,  9 Dec 2026 15:50:29 -0500
-Message-ID: <20261209205037.3312681-10-luiz.dentz@gmail.com>
+Subject: [PATCH BlueZ v1 10/17] test: functional: add HoG mouse and discovery tests
+Date: Wed,  9 Dec 2026 15:50:30 -0500
+Message-ID: <20261209205037.3312681-11-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261209205037.3312681-1-luiz.dentz@gmail.com>
 References: <20261209205037.3312681-1-luiz.dentz@gmail.com>
@@ -101,165 +100,142 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-This adds test_obexctl_opp_send and test_obexctl_opp_receive, pushing a
-1 MiB file with obexctl to a host running obexd with --auto-accept, in
-both directions, after pairing with bluetoothctl.
+This adds test_hog_mouse, with the HID device registered by the new
+hog-mouse.bt script notifying mouse reports, and test_hog_discovery,
+checking keyboard reports are still received while the HID host scans
+for a third host.
 
 Assisted-by: OpenCode:claude-opus-5.5
 ---
- test/functional/test_obex.py | 128 +++++++++++++++++++++++++++++++++++
- 1 file changed, 128 insertions(+)
+ client/scripts/hog-mouse.bt | 39 ++++++++++++++++++++
+ test/functional/test_hog.py | 71 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 110 insertions(+)
+ create mode 100644 client/scripts/hog-mouse.bt
 
-diff --git a/test/functional/test_obex.py b/test/functional/test_obex.py
-index 2153510c351b..5c5b85ab0be7 100644
---- a/test/functional/test_obex.py
-+++ b/test/functional/test_obex.py
-@@ -12,6 +12,7 @@ import subprocess
- import tempfile
- import time
- import logging
-+import hashlib
- import json
- import dbus
- import threading
-@@ -38,6 +39,8 @@ from pytest_bluezenv import (
-     utils,
- )
- 
-+from .test_gap import pair_hosts
-+
- pytestmark = [pytest.mark.vm]
- 
- log = logging.getLogger(__name__)
-@@ -273,3 +276,128 @@ def test_obexctl_list(obex_hosts, obexctl):
-     obexctl.expect(f"Type: file")
-     obexctl.expect(f"Name: test")
-     obexctl.expect(f"Size: 4")
-+
-+
+diff --git a/client/scripts/hog-mouse.bt b/client/scripts/hog-mouse.bt
+new file mode 100644
+index 000000000000..4b8ed563434a
+--- /dev/null
++++ b/client/scripts/hog-mouse.bt
+@@ -0,0 +1,39 @@
 +#
-+# Object Push tests, with obexctl
++# Register a HID Service (HIDS) acting as a HID over GATT (HoG) mouse
++# without Shorter Connection Interval (SCI) support.
 +#
++gatt.register-service 0x1812
++# Primary
++yes
++#
++# HID Information: bcdHID 1.11, bCountryCode 0x00,
++# Flags: NormallyConnectable
++gatt.register-characteristic 0x2a4a read
++0x11 0x01 0x00 0x02
++#
++# Report Map: mouse with Report ID 1, 3 buttons and relative
++# X, Y and wheel, 8 bits each
++gatt.register-characteristic 0x2a4b read
++0x05 0x01 0x09 0x02 0xa1 0x01 0x85 0x01 0x09 0x01 0xa1 0x00 0x05 0x09 0x19 0x01 0x29 0x03 0x15 0x00 0x25 0x01 0x95 0x03 0x75 0x01 0x81 0x02 0x95 0x01 0x75 0x05 0x81 0x01 0x05 0x01 0x09 0x30 0x09 0x31 0x09 0x38 0x15 0x81 0x25 0x7f 0x75 0x08 0x95 0x03 0x81 0x06 0xc0 0xc0
++#
++# Report: Input Report ID 1
++gatt.register-characteristic 0x2a4d read,notify
++0x00 0x00 0x00 0x00
++# Report Reference: Report ID 1, Input
++gatt.register-descriptor 0x2908 read
++0x01 0x01
++#
++# Protocol Mode: Report Protocol Mode
++gatt.register-characteristic 0x2a4e read,write-without-response
++0x01
++#
++# HID Control Point
++gatt.register-characteristic 0x2a4c write-without-response
++0x00
++#
++gatt.register-application
++#
++# Advertise as a mouse with HIDS
++advertise.uuids 0x1812
++advertise.appearance 0x03c2
++power on
+diff --git a/test/functional/test_hog.py b/test/functional/test_hog.py
+index 0fb5208c6281..05734d2f7e43 100644
+--- a/test/functional/test_hog.py
++++ b/test/functional/test_hog.py
+@@ -283,3 +283,74 @@ def test_hog(hosts, init_script, flags, sci):
+     ctl.send("gatt.select-attribute 2c39\n")
+     notify(device, LOCAL_SCI_MODE, SCI_FAST_MODE)
+     assert expect_notification(ctl) == SCI_FAST_MODE
 +
-+OPP_UUID = "00001105-0000-1000-8000-00805f9b34fb"
 +
-+OPP_SIZE = 1024 * 1024
++# Mouse Input Reports: Buttons, then relative X, Y and Wheel
++MOUSE_REPORTS = [
++    "00 10 00 00",  # move right
++    "00 00 10 00",  # move down
++    "01 00 00 00",  # left button pressed
++    "00 00 00 00",  # released
++    "00 00 00 01",  # wheel up
++]
 +
 +
-+class ObexdAutoAccept(Obexd):
++def hog_connect(host0, host1, init_script):
 +    """
-+    obexd accepting the objects pushed to it without an OBEX agent, so
-+    they are stored in /run/obex
++    host1 registers the HID Service with the given script, and host0 pairs
++    with it and enables the notifications of its Input Report
 +    """
++    device = spawn_bluetoothctl(host1, init_script)
++    expect(device, "Application registered")
 +
-+    @mainloop_wrap
-+    def setup(self, impl):
-+        self.log = logging.getLogger(self.name)
++    ctl = spawn_bluetoothctl(host0)
++    pair_le(host0, ctl, host1, device)
 +
-+        self.path = Path("/run/obex")
-+        self.path.mkdir()
++    enable_notifications(ctl, device, "2a4d", LOCAL_REPORT)
 +
-+        cmd = [
-+            self.exe,
-+            "--nodetach",
-+            "--auto-accept",
-+            f"--root={self.path}",
-+            "-d",
-+            "*",
-+        ]
-+        self.log.info("Start obexd: {}".format(utils.quoted(cmd)))
-+
-+        self.log_stream = LogStream("obexd")
-+        self.job = subprocess.Popen(
-+            cmd,
-+            stdin=subprocess.DEVNULL,
-+            stdout=self.log_stream.stream,
-+            stderr=subprocess.STDOUT,
-+        )
-+
-+        self.log.info("Wait for obexd...")
-+        bus = utils.get_dbus()
-+        adapter = dbus.Interface(
-+            bus.get_object("org.bluez", "/org/bluez/hci0"),
-+            "org.freedesktop.DBus.Properties",
-+        )
-+
-+        def cond():
-+            uuids = [str(uuid) for uuid in adapter.Get("org.bluez.Adapter1", "UUIDs")]
-+            return OPP_UUID in uuids
-+
-+        wait_until(cond)
-+
-+        self.log.info("Obexd ready")
++    return ctl, device
 +
 +
-+def write_random_file(name, size):
-+    """Write a file of random data, returning its path and digest."""
-+    path = Path(tempfile.gettempdir()) / name
-+    data = os.urandom(size)
-+    path.write_bytes(data)
-+    return str(path), hashlib.sha256(data).hexdigest()
-+
-+
-+def file_digest(path):
-+    """Return the length and digest of a file, None if it does not exist."""
-+    try:
-+        data = Path(path).read_bytes()
-+    except FileNotFoundError:
-+        return None
-+
-+    return len(data), hashlib.sha256(data).hexdigest()
-+
-+
-+opp_host_config = host_config(
-+    [ObexdAutoAccept(), Pexpect()],
-+    [ObexdAutoAccept(), Pexpect()],
++@host_config(
++    [Bluetoothd(conf=HOG_CONF), Pexpect()],
++    [Bluetoothd(conf=HOG_CONF), Pexpect()],
 +)
++def test_hog_mouse(hosts):
++    host0, host1 = hosts
++
++    ctl, device = hog_connect(host0, host1, "hog-mouse.bt")
++
++    ctl.send(f"info {host1.bdaddr.upper()}\n")
++    expect(ctl, r"\tAppearance: 0x03c2", timeout=REPLY_TIMEOUT)
++
++    for report in MOUSE_REPORTS:
++        notify(device, LOCAL_REPORT, report)
++        assert expect_notification(ctl) == report
 +
 +
-+@pytest.fixture
-+def opp_hosts(hosts):
-+    """
-+    host0 and host1 paired over BR/EDR with bluetoothctl, whose auto agent
-+    authorizes the OPP service on either of them
-+    """
-+    return hosts, pair_hosts(hosts)
++@host_config(
++    [Bluetoothd(conf=HOG_CONF), Pexpect()],
++    [Bluetoothd(conf=HOG_CONF), Pexpect()],
++    [Bluetoothd(conf=HOG_CONF), Pexpect()],
++)
++def test_hog_discovery(hosts):
++    host0, host1, host2 = hosts
 +
++    ctl, device = hog_connect(host0, host1, "hog-device.bt")
 +
-+def opp_send(client, server):
-+    """Push a file from client to server with obexctl."""
-+    name = "opp-test.bin"
-+    path, digest = client.call(write_random_file, name, OPP_SIZE)
++    other = spawn_bluetoothctl(host2, "advertise-peripheral.bt")
++    expect(other, "Advertising object registered")
 +
-+    obexctl = client.pexpect.spawn([find_exe("tools", "obexctl")])
-+    obexctl.expect("Client /org/bluez/obex")
++    ctl.send("scan on\n")
++    expect(ctl, f"Controller {host0.bdaddr.upper()} Discovering: yes")
++    expect(ctl, f"Device {host2.bdaddr.upper()}")
 +
-+    obexctl.send(f"connect {server.bdaddr.upper()} {OPP_UUID}\n")
-+    obexctl.expect("Connection successful")
++    for report in REPORTS:
++        notify(device, LOCAL_REPORT, report)
++        assert expect_notification(ctl) == report
 +
-+    obexctl.send(f"send {path}\n")
-+    obexctl.expect(f"Attempting to send {path}")
-+    obexctl.expect(r"Transfer \S+ Status: complete")
++    ctl.send("scan off\n")
++    expect(ctl, f"Controller {host0.bdaddr.upper()} Discovering: no")
 +
-+    wait_until(
-+        lambda: server.call(file_digest, f"/run/obex/{name}") == (OPP_SIZE, digest)
-+    )
-+
-+    obexctl.close()
-+
-+
-+@opp_host_config
-+def test_obexctl_opp_send(opp_hosts):
-+    (host0, host1), _ = opp_hosts
-+
-+    opp_send(host0, host1)
-+
-+
-+@opp_host_config
-+def test_obexctl_opp_receive(opp_hosts):
-+    (host0, host1), _ = opp_hosts
-+
-+    opp_send(host1, host0)
++    ctl.send(f"info {host1.bdaddr.upper()}\n")
++    expect(ctl, r"\tConnected: yes", timeout=REPLY_TIMEOUT)
 -- 
 2.56.1
 
