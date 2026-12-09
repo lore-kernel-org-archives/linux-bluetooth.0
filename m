@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796807103;
-	b=oAWEhXv3LbfbkOyCT+fAql6G7OiTMBTwXLmPMSBWH+7cxRp8z4sOQVw/I1WnPytKTtdN
-	 nhmkDCNq1nxAIsKm61DbnpH9m42Ae54P1Tn+RR4xs5//69fr7XWgSLlhlsFUOxtMsDl5T
-	 grO3/qvtEcp8tS7Fmk1+A+LX3T/aaYlqv1U3zs2FwxEJ23gk3da12gqwjW6iELtbvVHS6
-	 9S7FTKnGc6vEC9bUX8Yq0cTHk77rKtbjl2paWGfj+dvmdMFPFCMoEK9s+s9FGBfl8SFFy
-	 4xUeCl8Mu71UGvlvGWskqNTDBqwE8VFFttvwz6emZ36XO9WJVdAsWeucPijIOthAARQ==
+	t=1796807104;
+	b=a1BYfFa++iCqHduj+fffj1od/gU1tALI5H9Yy8qsu93/+oHojHi7AHbhzBvdHEk9SDvZ
+	 4nlTEVsIrMZtL2KicA1ztSrYYRfwE2r7fqlkGoc46nMEVmS9ceqTW84xciXq3yjPT1t64
+	 T1XjUOzsipacv/SvcaZGJnWLDejLmMLHejfVAck1C0wQxu17h516ZZEaqbK5DkeqUutBY
+	 K/P/mprF5tlcbS0+h2tuCEcETcgbh5P2v0YGRYzn1Ej0oPIpLYlV3wEgaBD37vEoBscaZ
+	 b73Tpnpx71AjZkMS9zPDRMV3PUrX7K1Ni47RNhmZuNJyXHEabor5qsmVfen1hBtJG5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796807103;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796807104;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=kubRkhm0m/C509e3jFutg79S8V4q3DZ3veA8BC3VikM=;
-	b=FU3sTnO5/MOY41q0OyFSbj9v13ph0Knav3k0e1fPmTk9SCbaeuivKbXF0ZtLYweHxN/h
-	 I8+kURs4IlUJx1iiBAG/4wDfiOka0N3hcegvKmm/v0BhyeLn2o2DgnRbctWc5g6kCumrJ
-	 GnilTiZVXxyzsnBBlwwdKJKnuulioIV0RRqlhrEctGSHfiDgIJ08PH8+EhLInd5DlRi9M
-	 TB3QiclnnSciEPXMbrdNKWeaWtJWDSLn5bZlP7sy1wyjworJWueoiezy2dtDkvzi86oLQ
-	 gJyyf/LDdDANuV8vdIJ9ZgyZdCCAcweie4Bl8nmlMrnDrvIT9FTYYTY/ZV6zH6oTnFQ==
+	bh=Wghr28XFlvvWobArINzTn03V0o4wBxrZ8LZXQHVnNM0=;
+	b=0vMUz/gUac1x7bGrosMuIg0bIOzQ1KsZ/Krm77q5JSmdz48HsiBz2oaqdAJNzCMOoTmo
+	 9qBSjOxsJ4UjM0R8ThqNwKadi0QZis1cJo5FnQjYvogyD2x6Vxnzjljw1ZZemPZgUVdDK
+	 V7d5GhZhiyiyBVVfnN/My0u8hvbqu+LVfxXZw5JWOUPcSJt+6BesPwK2WUI8PSsBu0ED+
+	 tqp934xkKsgAny97h6sZHwXA4HKnyMM71Qy5RvBe6CeAfT1y5BY/RTllV/eI/QZExNpov
+	 4WmUltDOG7cX/AlszofUCSvq7Sn1jbKcLlNnobwcaWU7CxliyI+zBbOQxgUs7dPgjIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M1vBaKdX;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NILzVpge;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72CB5606A334
-	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 09:05:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72CB5606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73517606A31D
+	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 09:05:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73517606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M1vBaKdX
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a56e05568aso1584495e9.1
-        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 01:05:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NILzVpge
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a440c9e13aso95443f8f.3
+        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 01:05:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796807102; x=1797411902; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796807103; x=1797411903; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kubRkhm0m/C509e3jFutg79S8V4q3DZ3veA8BC3VikM=;
-        b=M1vBaKdXdwRwrCdcZ04jRtKfHR+OfjrDa1oOLi9nHxfKhFeBdfdUVoJKHFA2ta0Q+c
-         siArOSSwQ0eLlKd6z652Uex/oZ0nMdAlsFWA5eRhyT+eDi03hZ4SLdGa+wj8a4+S6YjO
-         5s38OboiaWS+FPQNo1KNwwoPLgidzl19ss0DcOLUGosBHW219wO//fCWhGA7g1sv7il+
-         5aYyJAjV0BLaf0KjezGU6vGGAoxP+Dlg2KnFjTTAzZUP/Q2VYHDo4/xQxDxrjSc6GjjS
-         KJ5qEfQCtPOMUPji72S6a+L+JaGR6eteGsxwDv0FJ1acjLm0vfWbDtjFtjpwD8HgPTJD
-         RquA==
+        bh=Wghr28XFlvvWobArINzTn03V0o4wBxrZ8LZXQHVnNM0=;
+        b=NILzVpgelc6O0cgOkcboeW0f+Az6H1igD7eGsBhXdtpOEEUCKmZEtixLqGaPcwV9U7
+         vbb/yfETJZVPllLQZHAG5cHVuWzTnMyCRUEGWQ+nvgDDqMewcRLJt4cO/5c5VizKCdLv
+         1J8k08P+EJNazh95KQV98DTqk7qbJ8zVB7IvktMluwkgO1ahEqUz51cUw0Ug3xK1XPko
+         OOL6Fk9Fv/wEcEdWQ8hV4weP0KBNybSMRhDZdEhUUF3O12oP3U+QCTRdXrkLrlVpFjkm
+         +7Cw7gB/9vFDoWUq7Xal5wv/Z6Yz869hx4YfUHZDMMVFiFDAGHhbbiVOqZ6zPw5ihtNz
+         njRg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796807102; x=1797411902;
+        d=1e100.net; s=20260707; t=1796807103; x=1797411903;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kubRkhm0m/C509e3jFutg79S8V4q3DZ3veA8BC3VikM=;
-        b=J5OtKGEWK3SbLFFtqt0yIsSOtJMrYKKbN0i/ZGHwZvHzcPoLO7buwQvFXV/r0F2AoA
-         WCmaO+g6JflmhgT0WY/F3z6YhWRPZtBMVW3i57nczUPAusZWc2Rk0BRGAeXECQJFdILD
-         ieYutTr8mPN8+tH513uTUgOcdn48tPrkywdMlFhc8b0K7avoXPx6GGOcUqMAqi/M3bjZ
-         E0uGN92NhxErtYffDjTO6dao2B/YC4ijsdmepIpOQo/e4NU+R09dLfkJ3iYx/dpWLIGW
-         vmHZ0XayK2gCGjfvl//tn+szPen2CqSQIwayeEBKKeIZn0Xtxbp9p6nVz43QqUAtOfgH
-         7rAw==
-X-Gm-Message-State: AB4q+uGfX/xDRGJzmPmW7lH+2DuEJ3noZCqpIPJaUNJU7juCOspJ5JH+
-	RzVAUmTy8Zmm1Iie2MzaJRbtShwnvCtPePdHe+jEaNyA9xA3VyQm5mTcQzXZQBNEI6c=
-X-Gm-Gg: AZFdTZdDh0zd8hQD0ot9uawuzUUHxDNGPjqCF+2VXL44Rlw7aASsvV8pOFp/DoQht/r
-	Benjap+69oG/duCDY+BZwF47yRfmhYZdt9AnQbD7qt9VUiHipvjUaCICW1hWK2SowSlkfYf542u
-	B/f75oDp8nG6ZRo3AulicGeNmx4Pf49U1kZYCe03nAA/COFNlhTCTemU29rMNtlMCSdzVy1aXET
-	KUeXN1pkVImyXblTpnU8XQnpj8tZSS3O/0Y2YQHsG78LqTcaAR9e5HMBfJ32Qf5gBP3ERP4OlaN
-	/dgzBYkBcfuqoSl09jmciE0IMTq8SCC3iYGO3YIXPK3hLDa2Khmp5c+dgGjOXgMwMWWE4qj920g
-	tsCsMn6p8Mn6pGGKT3WDE5XWU6jPaIcpfdA1kDL/35cUEKulOajBkuVjwbrZmTEryJdnovoy4+5
-	ZbBMSCa+dX4RnDzr8npwAA4Akmg1VHGvwQpcuD5wNDge201CctNfJK8x06AQbdmI555U3yUkXHW
-	xqwgM5xUHmRzta7CUNUMjGoWxVxla/tKHoJhHJXzCfCl/5pmvOIC3ku6b1aBQrLNInufpQe+FEO
-	ArSPD0RBQR596hgmcMYLRCLvjSI5gYSVqO8=
-X-Received: by 2002:a05:6000:4914:b0:4a8:eed3:770 with SMTP id ffacd0b85a97d-4e0f789368emr1094957f8f.4.1796807101755;
-        Wed, 09 Dec 2026 01:05:01 -0800 (PST)
+        bh=Wghr28XFlvvWobArINzTn03V0o4wBxrZ8LZXQHVnNM0=;
+        b=KsH4x8yU4Y7HkCjgb6T4YfMPJCcPgvdPVnYW3RjEqg9Lqhs47DvaMpI0cFB+IPzCdE
+         5eJuMKDTP7/cipywPbm/sB2zs+5TfjCDKuSB0sQB1RqwPy5NKbNbNHBAMPWKAjAJE+I4
+         zn45iSWbHfVm6KQm0TiwGH5CXy4zUd0F6E4FTsx/BnMTe1zCmtKStD0fpHEnE0E+OKSx
+         fkDs20BcW1Gr2ONFKxgvMDUU27I8qhp73gOxyvzBWmnhhZUAhWMn/Eb1GdgopbBp5v78
+         hFgdRV3yN40CbDNuBqKMjfpI4V0kirEXFfkXtFSO+ZbJjWW0EiT3kLQdTEDuT10mfJ7x
+         ahAA==
+X-Gm-Message-State: AB4q+uE06/nUpseZIUjB4ink3TS4pvO/PsHJnKPuQxgrpvsTdE8GpJsQ
+	AGTKKc6L8bbqOn3lxerVufh92mKZOB9yZoghvAniqrVnZ44meqsGgKjAC3o5dQxQ8AY=
+X-Gm-Gg: AZFdTZccjJyCfgOKc4QHXzweOSnG9tcPZwIvakMJABmySjcSidatMgnrP+jU1xyDf18
+	nExwAs6Ue3dfFoCPe7aX0DsFCCW2KN497mUl2AAo/rr3s5inMOHUv/Vj2t2GtSZvQOlNrS0Edov
+	Hfyy4hWf9medL6/GAHNumm6psq49+7asnycseLY45rheKQrZG35cxnb9O2wPbfPA/4rHWjVrjn9
+	kE0n/6oHAgLCWhd1mT5NGpIpurvefOmaS7c/v1TJpFcDrlhbtAmT0oPxNOn0XFKwKpryqz9t9fN
+	hKIDEMlVbibvzTepoCt15idAPys2GolpaVbYOaEPVtXlw/0bZ9IbBQPYLq6CfQKZtnHesjsQGMw
+	zd3K6Qjqoli+OCbPquyT2u2LQWoobXlOXekbhlN6hSTE4BXoE9D0GtaSG9jBZENk34JaOpo97Ie
+	NKGacslp4Uyg9XQeu4C3+WR0Gm9UIXmeeK7mEc+JZiAih2atdHcui7wYrXVrvLfgb0eBSmxUxfE
+	90+HtI7bYqwO9oqmoSRVVBJsyxnUJOcU5rEbAfXqf3ZhCiwFln9Cs4ct0D45skimgsNhYEoQw/W
+	qUrgwSHmjOXZocoRaHioCw3UsrY8pVueRTQ=
+X-Received: by 2002:a05:6000:605:b0:48e:5d5e:c27b with SMTP id ffacd0b85a97d-4e04e0acb95mr3798986f8f.6.1796807102294;
+        Wed, 09 Dec 2026 01:05:02 -0800 (PST)
 Received: from schinder.corp.hoffmann-group.com ([2003:8:2:4::5])
         by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02885b26bsm4719519f8f.28.2026.12.09.01.05.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 01:05:01 -0800 (PST)
+        Wed, 09 Dec 2026 01:05:02 -0800 (PST)
 From: Roland Schober <rolandschober1968@gmail.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: Roland Schober <rolandschober1968@gmail.com>
-Subject: [RFC PATCH BlueZ v6 02/14] lib/mgmt: Add periodic advertising and PAwR definitions
-Date: Wed,  9 Dec 2026 10:04:37 +0100
-Message-ID: <20261209090449.175073-3-rolandschober1968@gmail.com>
+Subject: [RFC PATCH BlueZ v6 03/14] monitor: Decode PA and PAwR MGMT commands and events
+Date: Wed,  9 Dec 2026 10:04:38 +0100
+Message-ID: <20261209090449.175073-4-rolandschober1968@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261209090449.175073-1-rolandschober1968@gmail.com>
 References: <20261209090449.175073-1-rolandschober1968@gmail.com>
@@ -97,126 +97,307 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add the MGMT commands and events for periodic advertising and Periodic
-Advertising with Responses (PAwR):
+Decode Add Periodic Advertising Parameters, Add Periodic Advertising
+Data, Set Periodic Advertising Subevent Data and the events Periodic
+Advertising Subevent Data Request and Periodic Advertising Response
+Report. A train with responses, a request for the data of two
+subevents, the answer to it and a response:
 
- - Add Periodic Advertising Parameters (0x005d)
- - Add Periodic Advertising Data (0x005e)
- - Set Periodic Advertising Subevent Data (0x005f)
- - Periodic Advertising Subevent Data Request event (0x0035)
- - Periodic Advertising Response Report event (0x0036)
+@ MGMT Command: Add Periodic.. (0x005d) plen 10  {0x0001} [hci0] 2.872447
+        Instance: 1
+        Min interval: 318.75 msec (0x00ff)
+        Max interval: 318.75 msec (0x00ff)
+        Num subevents: 5
+        Subevent interval: 60.00 msec (0x30)
+        Response slot delay: 10.00 msec (0x08)
+        Response slot spacing: 10.000 msec (0x50)
+        Num response slots: 5
+@ MGMT Event: Periodic Advert.. (0x0035) plen 3  {0x0001} [hci0] 3.329062
+        Instance: 1
+        Subevent start: 4 (0x04)
+        Subevent data count: 2 (0x02)
+@ MGMT Command: Set Periodic.. (0x005f) plen 22  {0x0001} [hci0] 3.330232
+        Instance: 1
+        Num subevents: 2
+        Entry 0
+          Subevent: 4 (0x04)
+          Response slot start: 0
+          Response slot count: 5
+          Data length: 6
+          Data[6]:
+        05 ff 59 00 04 03                                ..Y...
+        Company: Nordic Semiconductor ASA (89)
+          Data[2]:
+        04 03                                            ..
+        Entry 1
+          Subevent: 0 (0x00)
+          Response slot start: 0
+          Response slot count: 5
+          Data length: 6
+          Data[6]:
+        05 ff 59 00 00 04                                ..Y...
+        Company: Nordic Semiconductor ASA (89)
+          Data[2]:
+        00 04                                            ..
+@ MGMT Event: Periodic Adver.. (0x0036) plen 16  {0x0001} [hci0] 4.776838
+        Instance: 1
+        Subevent: 0 (0x00)
+        TX status: Subevent was transmitted (0x00)
+        Num responses: 1
+        Entry 0
+          TX power: not available (0x7f)
+          RSSI: -59 dBm (0xc5)
+          CTE type: 0xff
+          Response slot: 0 (0x00)
+          Data status: Complete (0x00)
+          Data length: 6
+          Data[6]:
+        05 ff 59 00 00 18                                ..Y...
+        Company: Nordic Semiconductor ASA (89)
+          Data[2]:
+        00 18                                            ..
 
 Assisted-by: Claude:claude-fable-5-2
 ---
- lib/bluetooth/mgmt.h | 74 ++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 74 insertions(+)
+ monitor/packet.c | 204 +++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 204 insertions(+)
 
-diff --git a/lib/bluetooth/mgmt.h b/lib/bluetooth/mgmt.h
-index af71be828..450d20afb 100644
---- a/lib/bluetooth/mgmt.h
-+++ b/lib/bluetooth/mgmt.h
-@@ -838,6 +838,49 @@ struct mgmt_cp_load_conn_subrate {
- 	struct mgmt_conn_subrate params[];
- } __packed;
+diff --git a/monitor/packet.c b/monitor/packet.c
+index eddf8706a..1ecbe8050 100644
+--- a/monitor/packet.c
++++ b/monitor/packet.c
+@@ -18436,6 +18436,99 @@ static void mgmt_hci_cmd_sync_rsp(const void *data, uint16_t size)
+ 	print_hex_field("Response", data, size);
+ }
  
-+#define MGMT_OP_ADD_PERIODIC_ADV_PARAMS	0x005D
-+struct mgmt_cp_add_periodic_adv_params {
-+	uint8_t  instance;
-+	uint16_t min_interval;
-+	uint16_t max_interval;
-+	uint8_t  num_subevents;
-+	uint8_t  subevent_interval;
-+	uint8_t  response_slot_delay;
-+	uint8_t  response_slot_spacing;
-+	uint8_t  num_response_slots;
-+} __packed;
-+struct mgmt_rp_add_periodic_adv_params {
-+	uint8_t  instance;
-+} __packed;
++static void mgmt_add_periodic_adv_params_cmd(const void *data, uint16_t size)
++{
++	const struct mgmt_cp_add_periodic_adv_params *cp = data;
++	uint16_t min_interval = le16_to_cpu(cp->min_interval);
++	uint16_t max_interval = le16_to_cpu(cp->max_interval);
 +
-+#define MGMT_OP_ADD_PERIODIC_ADV_DATA	0x005E
-+struct mgmt_cp_add_periodic_adv_data {
-+	uint8_t  instance;
-+	uint8_t  data_len;
-+	uint8_t  data[];
-+} __packed;
-+struct mgmt_rp_add_periodic_adv_data {
-+	uint8_t  instance;
-+} __packed;
++	print_field("Instance: %u", cp->instance);
++	print_field("Min interval: %.2f msec (0x%4.4x)", min_interval * 1.25,
++								min_interval);
++	print_field("Max interval: %.2f msec (0x%4.4x)", max_interval * 1.25,
++								max_interval);
++	print_field("Num subevents: %u", cp->num_subevents);
++	print_field("Subevent interval: %.2f msec (0x%2.2x)",
++			cp->subevent_interval * 1.25, cp->subevent_interval);
++	print_field("Response slot delay: %.2f msec (0x%2.2x)",
++			cp->response_slot_delay * 1.25,
++			cp->response_slot_delay);
++	print_field("Response slot spacing: %.3f msec (0x%2.2x)",
++			cp->response_slot_spacing * 0.125,
++			cp->response_slot_spacing);
++	print_field("Num response slots: %u", cp->num_response_slots);
++}
 +
-+struct mgmt_pa_subevent_data {
-+	uint8_t  subevent;
-+	uint8_t  response_slot_start;
-+	uint8_t  response_slot_count;
-+	uint8_t  data_len;
-+	uint8_t  data[];
-+} __packed;
++static void mgmt_instance_rsp(const void *data, uint16_t size)
++{
++	uint8_t instance = get_u8(data);
 +
-+#define MGMT_OP_SET_PA_SUBEVENT_DATA	0x005F
-+struct mgmt_cp_set_pa_subevent_data {
-+	uint8_t  instance;
-+	uint8_t  num_subevents;
-+	uint8_t  subevents[];
-+} __packed;
-+struct mgmt_rp_set_pa_subevent_data {
-+	uint8_t  instance;
-+} __packed;
++	print_field("Instance: %u", instance);
++}
 +
- #define MGMT_EV_CMD_COMPLETE		0x0001
- struct mgmt_ev_cmd_complete {
++static void mgmt_add_periodic_adv_data_cmd(const void *data, uint16_t size)
++{
++	struct iovec iov = { .iov_base = (void *) data, .iov_len = size };
++	const struct mgmt_cp_add_periodic_adv_data *cp;
++
++	cp = util_iov_pull_mem(&iov, sizeof(*cp));
++	if (!cp)
++		return;
++
++	print_field("Instance: %u", cp->instance);
++	print_field("Data length: %u", cp->data_len);
++
++	if (iov.iov_len != cp->data_len) {
++		print_text(COLOR_ERROR, "  invalid packet size");
++		print_hex_field("  Data", iov.iov_base, iov.iov_len);
++		return;
++	}
++
++	print_eir("Data", cp->data, cp->data_len, true);
++}
++
++static void mgmt_set_pa_subevent_data_cmd(const void *data, uint16_t size)
++{
++	struct iovec iov = { .iov_base = (void *) data, .iov_len = size };
++	const struct mgmt_cp_set_pa_subevent_data *cp;
++	const struct mgmt_pa_subevent_data *se;
++	uint8_t i;
++
++	cp = util_iov_pull_mem(&iov, sizeof(*cp));
++	if (!cp)
++		return;
++
++	print_field("Instance: %u", cp->instance);
++	print_field("Num subevents: %u", cp->num_subevents);
++
++	for (i = 0; i < cp->num_subevents; i++) {
++		se = util_iov_pull_mem(&iov, sizeof(*se));
++		if (!se)
++			break;
++
++		print_field("Entry %u", i);
++		print_field("  Subevent: %u (0x%2.2x)", se->subevent,
++							se->subevent);
++		print_field("  Response slot start: %u",
++						se->response_slot_start);
++		print_field("  Response slot count: %u",
++						se->response_slot_count);
++		print_field("  Data length: %u", se->data_len);
++
++		if (!util_iov_pull(&iov, se->data_len))
++			break;
++
++		print_eir("  Data", se->data, se->data_len, true);
++	}
++
++	/* Fewer entries than announced, or octets after the last one */
++	if (i < cp->num_subevents || iov.iov_len) {
++		print_text(COLOR_ERROR, "  invalid packet size");
++		if (iov.iov_len)
++			print_hex_field("  Data", iov.iov_base, iov.iov_len);
++	}
++}
++
+ struct mgmt_data {
  	uint16_t opcode;
-@@ -1156,6 +1199,32 @@ struct mgmt_ev_security_level_changed {
- 	uint8_t	tlv_data[];
- } __packed;
- 
-+#define MGMT_EV_PA_SUBEVENT_DATA_REQUEST	0x0035
-+struct mgmt_ev_pa_subevent_data_request {
-+	uint8_t  instance;
-+	uint8_t  subevent_start;
-+	uint8_t  subevent_data_count;
-+} __packed;
-+
-+struct mgmt_pa_response {
-+	int8_t   tx_power;
-+	int8_t   rssi;
-+	uint8_t  cte_type;
-+	uint8_t  response_slot;
-+	uint8_t  data_status;
-+	uint8_t  data_len;
-+	uint8_t  data[];
-+} __packed;
-+
-+#define MGMT_EV_PA_RESPONSE_REPORT		0x0036
-+struct mgmt_ev_pa_response_report {
-+	uint8_t  instance;
-+	uint8_t  subevent;
-+	uint8_t  tx_status;
-+	uint8_t  num_responses;
-+	uint8_t  responses[];
-+} __packed;
-+
- static const char *mgmt_op[] = {
- 	"<0x0000>",
- 	"Read Version",
-@@ -1250,6 +1319,9 @@ static const char *mgmt_op[] = {
- 	"Mesh Send Cancel",
- 	"HCI Cmd Sync",
- 	"Load Connection Subrate",
-+	"Add Periodic Advertising Parameters",
-+	"Add Periodic Advertising Data",
-+	"Set Periodic Advertising Subevent Data",
+ 	const char *str;
+@@ -18719,6 +18812,15 @@ static const struct mgmt_data mgmt_command_table[] = {
+ 	{ 0x005C, "Load Connection Subrate",
+ 				mgmt_load_conn_subrate_cmd, 2, false,
+ 				mgmt_null_rsp, 0, true },
++	{ 0x005D, "Add Periodic Advertising Parameters",
++				mgmt_add_periodic_adv_params_cmd, 10, true,
++				mgmt_instance_rsp, 1, true },
++	{ 0x005E, "Add Periodic Advertising Data",
++				mgmt_add_periodic_adv_data_cmd, 2, false,
++				mgmt_instance_rsp, 1, true },
++	{ 0x005F, "Set Periodic Advertising Subevent Data",
++				mgmt_set_pa_subevent_data_cmd, 2, false,
++				mgmt_instance_rsp, 1, true },
+ 	{ }
  };
  
- static const char *mgmt_ev[] = {
-@@ -1306,6 +1378,8 @@ static const char *mgmt_ev[] = {
- 	"Mesh Packet Complete",
- 	"Connection Subrate",
- 	"Security Level Changed",
-+	"Periodic Advertising Subevent Data Request",
-+	"Periodic Advertising Response Report",
+@@ -19383,6 +19485,104 @@ static void mgmt_security_level_changed_evt(const void *data, uint16_t size)
+ 	mgmt_tlv_list_free(tlv_list);
+ }
+ 
++static void mgmt_pa_subevent_data_request_evt(const void *data,
++							uint16_t size)
++{
++	const struct mgmt_ev_pa_subevent_data_request *ev = data;
++
++	print_field("Instance: %u", ev->instance);
++	print_field("Subevent start: %u (0x%2.2x)", ev->subevent_start,
++							ev->subevent_start);
++	print_field("Subevent data count: %u (0x%2.2x)",
++			ev->subevent_data_count, ev->subevent_data_count);
++}
++
++static void mgmt_pa_response_report_evt(const void *data, uint16_t size)
++{
++	struct iovec iov = { .iov_base = (void *) data, .iov_len = size };
++	const struct mgmt_ev_pa_response_report *ev;
++	const struct mgmt_pa_response *rsp;
++	const char *str;
++	uint8_t i;
++
++	ev = util_iov_pull_mem(&iov, sizeof(*ev));
++	if (!ev)
++		return;
++
++	print_field("Instance: %u", ev->instance);
++	print_field("Subevent: %u (0x%2.2x)", ev->subevent, ev->subevent);
++
++	switch (ev->tx_status) {
++	case 0x00:
++		str = "Subevent was transmitted";
++		break;
++	case 0x01:
++		str = "Subevent was not transmitted";
++		break;
++	default:
++		str = "Reserved";
++		break;
++	}
++
++	print_field("TX status: %s (0x%2.2x)", str, ev->tx_status);
++	print_field("Num responses: %u", ev->num_responses);
++
++	for (i = 0; i < ev->num_responses; i++) {
++		rsp = util_iov_pull_mem(&iov, sizeof(*rsp));
++		if (!rsp)
++			break;
++
++		print_field("Entry %u", i);
++
++		if (rsp->tx_power == 0x7f)
++			print_field("  TX power: not available (0x7f)");
++		else
++			print_field("  TX power: %d dBm (0x%2.2x)",
++					rsp->tx_power, (uint8_t) rsp->tx_power);
++
++		if (rsp->rssi == 0x7f)
++			print_field("  RSSI: not available (0x7f)");
++		else
++			print_field("  RSSI: %d dBm (0x%2.2x)", rsp->rssi,
++							(uint8_t) rsp->rssi);
++
++		print_field("  CTE type: 0x%2.2x", rsp->cte_type);
++		print_field("  Response slot: %u (0x%2.2x)",
++				rsp->response_slot, rsp->response_slot);
++
++		switch (rsp->data_status) {
++		case 0x00:
++			str = "Complete";
++			break;
++		case 0x01:
++			str = "Incomplete, more data to come";
++			break;
++		case 0xff:
++			str = "Failed to receive the response";
++			break;
++		default:
++			str = "Reserved";
++			break;
++		}
++
++		print_field("  Data status: %s (0x%2.2x)", str,
++							rsp->data_status);
++		print_field("  Data length: %u", rsp->data_len);
++
++		if (!util_iov_pull(&iov, rsp->data_len))
++			break;
++
++		print_eir("  Data", rsp->data, rsp->data_len, true);
++	}
++
++	/* Fewer responses than announced, or octets after the last one */
++	if (i < ev->num_responses || iov.iov_len) {
++		print_text(COLOR_ERROR, "  invalid packet size");
++		if (iov.iov_len)
++			print_hex_field("  Data", iov.iov_base, iov.iov_len);
++	}
++}
++
+ static const struct mgmt_data mgmt_event_table[] = {
+ 	{ 0x0001, "Command Complete",
+ 			mgmt_command_complete_evt, 3, false },
+@@ -19484,6 +19684,10 @@ static const struct mgmt_data mgmt_event_table[] = {
+ 			mgmt_conn_subrate_evt, 18, true },
+ 	{ 0x0034, "Security Level Changed",
+ 			mgmt_security_level_changed_evt, 8, false },
++	{ 0x0035, "Periodic Advertising Subevent Data Request",
++			mgmt_pa_subevent_data_request_evt, 3, true },
++	{ 0x0036, "Periodic Advertising Response Report",
++			mgmt_pa_response_report_evt, 4, false },
+ 	{ }
  };
  
- static const char *mgmt_status[] = {
 -- 
 2.47.3
 
