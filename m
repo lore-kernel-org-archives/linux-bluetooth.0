@@ -1,91 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821020;
-	b=DJMA5XqEwuca0Mo3XuK1VYpPzG991wDCcxo0nA4yyf/aooWanj/DiXs1afQoCpTvu3Lb
-	 R6JsCar77uKs7AOaoEl5/CZVmperYuP6IDjjQ9qjwAVBxhrmo/cUtw4fzgvQXmYX9QQHe
-	 uz0Z7GpFke8c0rglZ7BQqqtQKlldEF1x0WjDoLXVJuNEhUtIjkib8dIes6NBgf60KTfis
-	 4ihIFZgKeA4Z/3VG/gSZ4Pgn2LaBJC8vau9TLUls5S05rxcuXIOPORPXKoP6YFfpkq8Ua
-	 /UHXXAFBwYYT75a7mIsQWbsINjun7IW5U1FzXrUT84MRRgIrQHlBzJg8rpmHXAjcMpQ==
+	t=1796822982;
+	b=rCk6RoCG9iqY3WBRlYolgTa0edOFo83d3yqUCLHjt7tm2ahJOC9kM36TmpDi2lC2NVWo
+	 T6foCItHUQ4k5QiTL0uyJjy40tanoFL6HGTzr0oSVmRlPjM4DyLGhGbBUWaTZaLwTKTaC
+	 jzhSSzcHjSbxO5DStF1bfopqXSrpF6n12LsBBcaBsBBluMCFk/gKGKDzlI9T4XzHRx/Rq
+	 odqT9MB19E0GwvT7uWmrCPx4G5mfarR5DgeXaqw/hkyAlibi7umCV3ad+Jy0HsbpiDHAx
+	 9ssaoMn5b0v+GCebtVVP2SFUBZ/Ow7QjVEy281WjJaoXNDqnAzqj6+DPQFOSdVtKMMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821020;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=rId+4cJCfXseve84eOnV/RbN8YGCywP6MIAYDCqIY0s=;
-	b=mWORTtB/qCYNW8F7ByazPJ8zdBYKBThWlEYcBekUdYADLBG5q/qo8OPaTn13jK6ky86x
-	 nzle3+tg74B/jnCEKxKkeOKQPXEnObeS9IuZGenAdXS/tpWKFukjPoCG1cXmUNAlX5FFB
-	 EeEpwQ/vpg+WsMv/SeJ1i+10zD7erg5P4eoJyw4gdajJ3jW+yrjTr55JTWZMMJsKJQ54i
-	 CjyEDOVzji+nmYRPHJRh2ZcMDuZ8r4FgZwhDWVE60L9gxEZArkb0MNKXZMPqqEZK09+bp
-	 80MI7r3tFC/ljW+8I31wCEV6Ay/COSUBPPppDZMxzsQ8Pj/JUom6kl2nnV2t5Y/goGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796822982;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=8JxicTl6PHuiwOlFw7pYv7osJIUHee6MKe12lJJpckE=;
+	b=c9JHUJt7XmXqcVnP05dpZ9YV0+3QlFvs9k/N1rXQmlT7lljzHeTRbGhSTZLMXfR8iBQJ
+	 4E/ClCSvLIs2ogoZPCbGjzPS3J2BMpX5M4QOECqYLFA230cI+w8Y45+wt/mAseASRNfyw
+	 VCUQF6T3vV3C5y16WITNttfeYeqA0hupVdXgsolt6e4u5jChKd0P/tlxkhhdFFmqku65E
+	 RRWMw/zog/Jd2evG8b1LLueRmyqETmiBu3mHQHz21e5HWWArpYiUoaT0UxVD4TGkh+70M
+	 R7I3xf37kVMGzpfGdXSgw8GH266CRi/ZGVCIDCgtyniTSqy8tOOR4ukoRYNBqEQSH7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QwC4HRhK;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=c5uhmCJD;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=be+4tE7w;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BE72606A31D
-	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 12:56:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BE72606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C8A6606A32D
+	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 13:29:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C8A6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QwC4HRhK
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a35df85cc8so63853f8f.0
-        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 04:56:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=c5uhmCJD;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=be+4tE7w
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AT5SP010062
+	for <linux-bluetooth@vger.kernel.org>; Wed, 9 Dec 2026 13:29:41 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=8JxicTl6PHuiwOlFw7pYv7
+	osJIUHee6MKe12lJJpckE=; b=c5uhmCJDshgRDqpkwtnHghoqwcfuy6G2xpd15s
+	YECeCPjG/UdQ0XuGq2t/41sb9/lHC/zUIRWaD0lNUSaeFjuT7oDyeQw9cc4aEdgd
+	UsZGGsHS6FWrGjW/3NpET48/VEMBCMN6ZNSq6S9MkPN8+UsVsF/jZO0TrN2G6qPk
+	G4RJV0Gsjzk3NM02iQGEDIIlB5Ko38mdXKIbAQ7rz31fMbpZKAAAW+rU9TVhtq2u
+	T2X9ULXUyxq9Kik5FLb1FZCRsjy5tCz+hhsVe5nqkiWYbCOR06tcalI1RC0RSIy+
+	ec0ZylOtxZeq1KD0HXECLMhzy0lQqBKXZbiG1ZY9VGPpi2mw==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf5918mae-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 13:29:41 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55d53d0bd3dso14835041cf.1
+        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 05:29:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796821017; x=1797425817; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rId+4cJCfXseve84eOnV/RbN8YGCywP6MIAYDCqIY0s=;
-        b=QwC4HRhKoWH/rf3qGJKhBHFTYjVkBNwj+rS7KV6KiNYAucorTdG8HvanVV5Mwew5OY
-         vVvfUF4EzL/SxO0P00C2RZ39zb+77tpRtItZ0NxCV90/p7mRFUrwyUcKVfI6dstJh08o
-         sx+MsYBrL7fRiDwswIwRcqzzmEg4JIJIuF4ygEZWvuJxBz8QGpm/J8+iHrqu9K3RoDuk
-         FpIyKajZybjsVjLzZVRcn7ORPPC1hFBhAxiv6dBdXBJoVG+78/Ma15o+461rjbk8+tZO
-         jYl99IMVVyuQqJdMN8LZGkvBD+/XVXymj/mBN8yQ4yB9Jrg0hTGZMbvmqUL5gjUADgA1
-         8HTA==
+        d=oss.qualcomm.com; s=google; t=1796822980; x=1797427780; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=8JxicTl6PHuiwOlFw7pYv7osJIUHee6MKe12lJJpckE=;
+        b=be+4tE7wN8SNH1kcm3ygyIIZlrBgUBhuJJPXIEyNuhu/LIFnkhao07XEPm2eVpQqOx
+         kas4GUHN18hXQZLgFzZavXX2gz2/OJfw8g9c258Jf1YlQKYG6CWDlphNobZPaBrm7CPl
+         8KRXzJu3OJWFh9hDJbnk58zKcz8Ua77/URMd3yJckCib0pXUbDD3KR2SFo/ELqdOmIqt
+         CiZAv9daUEJqbXqXeioXmxhzIhXZ/paM0HIo1HynD3+ur7ge+8K3+oAHOXf2e/7NSmje
+         ZQcgvjsTzLpxO/imNBV9+vAusLoq9x6hatTshHqDXKJ75q8uvZIgdJCnfyqvFPxvaQZO
+         mnmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796821017; x=1797425817;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rId+4cJCfXseve84eOnV/RbN8YGCywP6MIAYDCqIY0s=;
-        b=oHVsLXuuYN5JzAquU0lMM1yoVqxnd7apqO8KKDMfnvSXMgoVLPWsWjNZcRXbHrqVFN
-         lkZ4tc3M04wtRMuGNClT/3wl7Ozb8HqTQEclapdXzUci18Kd997hUWCozsXVX2WAw2b5
-         YrmSEHgKwc9gwReGZijtU4F1ap6ok2qZHuD+9CJ9bopmcHd4/ffMdDKbuGFNaj/0QfdW
-         wluQbOOLzkPNnIQh8gBCQBVxXa2Juzom2f1FoD79HK0xMgkdOv2qvYdDQo3xu3HY+dCv
-         e9IQkCsL4rmClbqVF/u/Jx3NbiNIIX8Bd6vJ+R6sSUBCZSjdCxwWrb/MhncT5bSgioSV
-         K/wg==
-X-Gm-Message-State: AB4q+uFlQZPChW+8QWNxPTOCuVAHZsD/ob9e3djVvadL5l+sYetZdkR4
-	lci9Mz4FrmbdAHt3wBDInsq+3lDW9xucQ5g1HJnIf2mTahrpdnEquS4gWbijDnCFNGKreg==
-X-Gm-Gg: AZFdTZfn1xZowH3MPVJhy7eZM0TNcd7RJo51ebH66uqNl8Uk/XvSTwS5r0T4S793BD0
-	BepLQkkMANosopOIrZN2SGs+IVvXJbRIvvAHzBaRymcgBdeecqqU2Oc+e38m0z2rwn6bTsQ2Eym
-	+T+o8Z9w41aaMfPv8q4BFcvOkTpSnnSe5Qgpz/1RBe4MS9UBKLl6NxIELsdoTCSQQwFzg/QOozK
-	Oai+RkvSNjGnPPWDA/Bea3N4IojDbztEprvA+pJP0vzh2Yzc28cJGgJq4LxnHzEkS1OIvrK3e8E
-	fm3CL6cke0jbyHNzKYLOVU4wasU+OuP0YLxLPRQ4d5cmVqsvzVk/ZfAwpAoqj3VsBgZTDDKUehb
-	gTaMV1GNuS2vHbLHOEVx8vGmw0Q+0d1yxd4R5/6+47D/qggFVSnLJbJobyO9Px2uBbYUT0WAS1N
-	blYV9D4CyBQDw01zAAB7cRFHSr3j8XhRYX0HJLY4O6Gp1dVfVfj6ZAfNAbtRCgTrW6TZWyWZC+a
-	DW0S3ReKDWc7vBdTE+Uve890Y9FzIJSwZNdAGfVjIiornBDYpin+ifjY7EQfiZHksvtUSOlgkXi
-	JUIziFokWuQH7pOxlTtHUU7f+NOKnfdOyJD2qNNmMNOCneQhgN0v
-X-Received: by 2002:a05:6000:981:b0:491:2367:1dca with SMTP id ffacd0b85a97d-4e0f7b74323mr2341782f8f.3.1796821015826;
-        Wed, 09 Dec 2026 04:56:55 -0800 (PST)
-Received: from localhost.localdomain ([2a01:599:c22:9fef:ea71:3360:4de9:2d77])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a0584cfsm6575952f8f.54.2026.12.09.04.56.54
+        d=1e100.net; s=20260707; t=1796822980; x=1797427780;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=8JxicTl6PHuiwOlFw7pYv7osJIUHee6MKe12lJJpckE=;
+        b=Uu6AVQfb2Mtb4EerLQXRHJfQiNowZAwg53FLnx9n04MXndKsGABbsG/rKg73EyysiD
+         7rK2XFn4dNw0HLDRLfWFshq2BSAgS79cM8w+ihjuwjm5dFebAoZgMgVGoD4Pyxpo2/nR
+         id40FLkYak9/5kxi6y9xjAue2TYUgxGBeLPBqj+VL5MN8S+tM1UlUOxDV7QnYcqUFdWI
+         WSjmkZvEDNfMWfdVtDZHuwAI53UD6mysZv1O95VyAb3iBTqVadj6hXR+B92bS3E1yeZf
+         o8y/tCTUgUol8Y1H6PdLakXtrbrr5sGqXLtkBaVCQd0Gm40GI46DD96mz7gyqsEIfc92
+         82oA==
+X-Forwarded-Encrypted: i=1; AL+hErEEKjYq3scvIlypOBLu0/ELdQ9BU1Tc6Xm1t5Cetl+vib9rYg/0QIe9zBnLsh3pNQWqLiRzGTwFd58YX2GZolw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+dkVY2F8HbLqu13A5OS3W5NHU6bPul8GOlv3GcQAX7kELLGX3n
+	416rvIlLBe9HMAWa1XwQSISZB4u2y9t4vCj1q0c0gPvZI+zMQR5Oqf6cIvwEyOZ6X5i1OfeHS5G
+	M5Fq0zFhFcDo31Uq4jYs/iHEre7LiOJb6nqIadDdN3RjICu4qFxIU0pV7yCalIIttfzZJ6GE=
+X-Gm-Gg: AZFdTZdchiWSKZugYtUbx6TCYu+sD1aQgxwaRns0c4+cpMrA21X+lMTMVNW3C5ck2UT
+	wsGtNEpYJbn0B9ag7MhAdb5EkAoMDWfEdOQmMQO9oRtNoqfQThvNAwVsHx3cFtA9hMp+HVsLRN7
+	J1UJel64M4vIOYbull+cj7oMU0HkBXIO3O0ErcC3ynTKlBEvsatmLdmY0/tnHVtyeIw70PnrNK/
+	voOyVg+O+7pycNzc9VKW6Q7dP37z6lq5P4r/4Cuhybn7FmTQGtDmdibY98bXGSogzsox02ZVVr5
+	AvBtqG6R5DmG5LC78elq9dNYSyzxEc1p1PWfEaAYrtNCzQg6emy36BZd4amIpeV48N06X98c7ZH
+	lVF4Aky/rVew1UIA+rhJeLLgG+dvxMWjoKcxvN4jQdVtRaKlOtbv0bAKPPVLCy2NvSNCt/RTGoP
+	lQkARcokpjOO5pPRjan5WD+HZbsx2/e449TI5Ahccgpu0Vz5mI46C7JILZWnzo9Ur7rEKITXpBS
+	jcF+rpRAutL0ojuL3x31hsh7dX/
+X-Received: by 2002:a05:622a:1ba3:b0:531:2eb:be76 with SMTP id d75a77b69052e-55e67b4281amr83482411cf.22.1796822979947;
+        Wed, 09 Dec 2026 05:29:39 -0800 (PST)
+X-Received: by 2002:a05:622a:1ba3:b0:531:2eb:be76 with SMTP id d75a77b69052e-55e67b4281amr83481581cf.22.1796822979183;
+        Wed, 09 Dec 2026 05:29:39 -0800 (PST)
+Received: from QCOM-eG0v1AUPpu.na.qualcomm.com ([2a01:e0a:830:450:34e1:94a5:f7e3:6faa])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0f23d5b5sm46110225e9.4.2026.12.09.05.29.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 04:56:55 -0800 (PST)
-From: Roland Schober <rolandschober1968@gmail.com>
-To: linux-bluetooth@vger.kernel.org
-Cc: Roland Schober <rolandschober1968@gmail.com>
-Subject: [RFC PATCH BlueZ v8 13/14] mgmt-tester: Add periodic advertising and PAwR tests
-Date: Wed,  9 Dec 2026 13:56:30 +0100
-Message-ID: <20261209125631.602766-14-rolandschober1968@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261209125631.602766-1-rolandschober1968@gmail.com>
-References: <20261209125631.602766-1-rolandschober1968@gmail.com>
+        Wed, 09 Dec 2026 05:29:38 -0800 (PST)
+From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Subject: [PATCH v16 0/2] Support for block device NVMEM providers
+Date: Wed, 09 Dec 2026 14:29:34 +0100
+Message-Id: <20261209-block-as-nvmem-v16-0-da95d4f75e18@oss.qualcomm.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -95,2923 +115,276 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAL5XGWsC/33TzW6cMBDA8VeJOJdoZvydU94j6sHGMw1qdmmXB
+ DWK9t1j7wUkr3tBwhI/zPjP17DyZeZ1eHr4Gi68zeu8nMsN2h8Pw/Qaz794nHNZGAjIgiY/prd
+ l+j3GdTxvJz6NOinw7FOOIQ7loT8XlvnfTXz5We5f5/V9uXzeXrBhXe1SG44w2phJsTMYID4v6
+ /r49yO+Tcvp9FguQxU32hUDrlGoKEnQcc4GleaOonbFQrsXVRRP1qMYiFGZjqKPSmgUXRRtHBL
+ bRDTZjmIOClKjmKIEw1BGLSIBOoo9KNTuxRZFgMpM8pS1zR3F7YoDbBRXFCXsCQwLRN9R/FFRj
+ eLrF/nIipJMOvROOhwUBY0S6hc5Csp4dDlJR0HYGQ+2zQ5qMWyCTxRNGV7P2fNFQNM6tV/xJdz
+ JafGuN2HcA0aE9rixFiw6Uiz5wX8cdXCoHTLWhoMV4RJxUIp6zh4x0p0jx1qxiuBEi5C2U88xR
+ 6f9MbF2rBLHRCAg4d4/db1evwE+iYHRlAQAAA==
+X-Change-ID: 20260428-block-as-nvmem-4b308e8bda9a
+To: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+        Johannes Berg <johannes@sipsolutions.net>,
+        Jeff Johnson <jjohnson@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Marcel Holtmann <marcel@holtmann.org>,
+        Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+        Balakrishna Godavarthi <quic_bgodavar@quicinc.com>,
+        Rocky Liao <quic_rjliao@quicinc.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+        Simon Horman <horms@kernel.org>,
+        Srinivas Kandagatla <srini@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
+        Heiner Kallweit <hkallweit1@gmail.com>,
+        Russell King <linux@armlinux.org.uk>,
+        Saravana Kannan <saravanak@kernel.org>,
+        Christian Marangi <ansuelsmth@gmail.com>,
+        Eric Dumazet <edumazet@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Eric Dumazet <edumazet@kernel.org>
+Cc: linux-mmc@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-block@vger.kernel.org, linux-wireless@vger.kernel.org,
+        ath10k@lists.infradead.org, linux-bluetooth@vger.kernel.org,
+        netdev@vger.kernel.org, daniel@makrotopia.org,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Christoph Hellwig <hch@lst.de>
+X-Mailer: b4 0.14.2
+X-Proofpoint-GUID: 6HB3APTWz8ffYYudxeuK54aGvlOJPcRb
+X-Proofpoint-ORIG-GUID: 6HB3APTWz8ffYYudxeuK54aGvlOJPcRb
+X-Authority-Analysis: v=2.4 cv=B4MsQ+tM c=1 sm=1 tr=0 ts=6b1957c5 cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=VwQbUJbxAAAA:8
+ a=VT4XjZGOAAAA:8 a=EUspDBNiAAAA:8 a=VRkJMNUitmP5O9H-TA4A:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=kacYvNCVWA4VmyqE58fU:22 a=6CpsfURP9XNmmWg3j1mJ:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfX0fN/vDWFkP5z
+ /eYhjXbJEn8NZKDmTBSsBqjl7UyxYKfNEeJF7PbC5PJRv+TZUawGRX/MzoYxM3LCxZFcDYisTt+
+ aaZjnh63FTBydBGGidI+Riw+L4U26Ow=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfX/nLBsIY3Y44L
+ 2XK4PU1J6YfrTrO6wg7DwsmdgxAAj91/A01fuRfZJ2yvhUkuQ8D52hIKv1EvIfOXBPTb5phtF2b
+ fc9HJq8pi1cJgMSWI0Hwi7mn49MUQu7Hv6CaAoL8VQUkcjFWFUSFdyEx681edeorOTGl6vWMQdQ
+ 3SffgsP/5TRbuMT3GAXEu3ehKRmNzRv6ovILLowTx5YgX9x4DjYLYs9qDVMvbpuMLEF4t9t2Uz0
+ zCyQAdhwrf31w2ym629GWBDu3sX0eD6r+OrOZZRvA28O7GtXXrJUtPXBpBo94BksW4lc2CpKoIi
+ xixmdEVxpgb9gwvfV3E6YjqMtPqk9uK+NzotfSghzYXB+YViWVmF702NzcxWUEGtpvcTRxHVpSj
+ Dnt7yITyjAbWn4ICfknN3WTN07H8+iY5tzHlS3nUZfjvaJ3kTO/2gmMCgZX8yCHL9sL32S1s7FM
+ vcLfI0w9sxpGnao2ApA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 suspectscore=0 phishscore=0 adultscore=0 impostorscore=0
+ spamscore=0 lowpriorityscore=0 malwarescore=0 clxscore=1015
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090050
 
-Add tests for Add Periodic Advertising Parameters, Add Periodic
-Advertising Data, Set Periodic Advertising Subevent Data and the
-Periodic Advertising Subevent Data Request event:
+On embedded devices, it is common for factory provisioning to store
+device-specific information, such as Ethernet or WiFi MAC addresses,
+in a dedicated area of an eMMC partition. This avoids the need for
+and additional EEPROM/OTP and leverages the persistence of eMMC.
 
- - the HCI commands sent for plain periodic advertising and for
-   Periodic Advertising with Responses, on a second instance as well,
-   which gets an advertising SID of its own;
- - Add Extended Advertising Data, which enables the advertising set
-   and then its train, also after one which was refused;
- - parameters and states which are refused, an instance with a
-   timeout among them, Add Extended Advertising Parameters for a
-   periodic instance, and controllers without the features;
- - an instance which waits for its data: it is not advertised by Set
-   Advertising off or on resume, a command for another instance does
-   not end its wait, and commands queued behind its parameters do not
-   replace it;
- - Remove Advertising, Set Powered off and Set Low Energy off with a
-   train running, where periodic advertising has to be disabled before
-   the advertising set is removed, and the first two after a command
-   for the instance was refused;
- - Set Advertising on a controller with one advertising set, which is
-   Busy while a periodic instance uses the set;
- - Set Connectable on such a controller while the periodic instance
-   waits for its data: the train still starts;
- - suspend with a train, and a train set up while suspended: the two
-   events are masked, and the data requests come again after resume;
- - subevent data sent before the controller asked for it, in answer to
-   its request, in two commands at once and twice for one subevent;
- - subevent data the kernel refuses: a subevent or a response slot the
-   train does not have, a subevent named twice and more entries than
-   the HCI command takes.
+One example is the Arduino UNO-Q, where the WiFi MAC address and the
+Bluetooth Device address are stored in the eMMC Boot1 partition.
 
-Assisted-by: Claude:claude-fable-5-2
+Until now, accessing this information required a custom bootloader
+to read the data and inject it into the Device Tree before handing
+control over to the kernel. This approach is fragile and leads to
+device-specific workarounds.
+
+Rather than adding a new NVMEM provider specifically to the eMMC
+subsystem, the new support operates at the block layer, allowing any
+block device to behave like other non-volatile memories such as EEPROM
+or OTP.
+
+This series builds on earlier work by Daniel Golle that enables block
+devices to act as NVMEM providers:
+https://lore.kernel.org/all/6061aa4201030b9bb2f8d03ef32a564fdb786ed1.1709667858.git.daniel@makrotopia.org/
+
+Note that this is currently limited to MMC-backed block devices, as
+only the MMC core associates a firmware node with the block device
+(add_disk_fwnode). This can be easily extended in the future to
+support additional block drivers.
+
+Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 ---
- tools/mgmt-tester.c | 2832 +++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 2832 insertions(+)
+Changes in v16:
+- block/blk-nvmem: read with bdev_rw_virt() instead of through the page
+  cache, which needs locks and a stable block size we cannot guarantee
+  (sashiko)
+- block/blk-nvmem: refuse a block device whose start or size is not
+  aligned to its logical block size
+- block/bdev: bdev_is_nvmem() becomes bdev_overlaps_nvmem(), an NVMEM on
+  a partition now also blocks an exclusive claim on the disk (sashiko)
+- block/bdev: test the overlap again after the get in bdev_open(), the
+  partition table may have been rescanned in between (sashiko)
+- block/blk-nvmem: refuse to register when the disk is already claimed
+  exclusively (sashiko)
+- block/genhd: register the whole disk NVMEM before bdev_add() instead of
+  taking disk->open_mutex, which could deadlock add_disk() (sashiko)
+- block/genhd, block/partitions: attach only the device tree node, not
+  the firmware node, so that the layout device can claim it (sashiko)
+- Link to v15: https://lore.kernel.org/r/20261207-block-as-nvmem-v15-0-3beab20f0f95@oss.qualcomm.com
 
-diff --git a/tools/mgmt-tester.c b/tools/mgmt-tester.c
-index acf40b8a2..5ddda720f 100644
---- a/tools/mgmt-tester.c
-+++ b/tools/mgmt-tester.c
-@@ -18,6 +18,7 @@
- #include <sys/ioctl.h>
- #include <sys/stat.h>
- #include <sys/types.h>
-+#include <sys/wait.h>
- #include <fcntl.h>
- #include <errno.h>
- #include <unistd.h>
-@@ -37,6 +38,7 @@
- #include "emulator/btdev.h"
- 
- #include "src/shared/util.h"
-+#include "src/shared/io.h"
- #include "src/shared/tester.h"
- #include "src/shared/mgmt.h"
- #include "src/shared/queue.h"
-@@ -8228,6 +8230,1748 @@ static void setup_command_generic(const void *test_data)
- 	}
- }
- 
-+/* Periodic advertising and Periodic Advertising with Responses over MGMT */
-+static const uint8_t pa_ext_adv_params[] = {
-+	0x01, /* instance */
-+	0x80, 0x00, 0x00, 0x00, /* flags: secondary channel LE 1M */
-+	0x00, 0x00, /* duration */
-+	0x00, 0x00, /* timeout */
-+	0x00, 0x00, 0x00, 0x00, /* min_interval */
-+	0x00, 0x00, 0x00, 0x00, /* max_interval */
-+	0x7f, /* tx_power */
-+};
-+
-+static const uint8_t pa_ext_adv_params_2[] = {
-+	0x02, /* instance */
-+	0x80, 0x00, 0x00, 0x00, /* flags: secondary channel LE 1M */
-+	0x00, 0x00, /* duration */
-+	0x00, 0x00, /* timeout */
-+	0x00, 0x00, 0x00, 0x00, /* min_interval */
-+	0x00, 0x00, 0x00, 0x00, /* max_interval */
-+	0x7f, /* tx_power */
-+};
-+
-+static const uint8_t pa_ext_adv_params_conn[] = {
-+	0x01, /* instance */
-+	0x81, 0x00, 0x00, 0x00, /* flags: connectable, LE 1M */
-+	0x00, 0x00, /* duration */
-+	0x00, 0x00, /* timeout */
-+	0x00, 0x00, 0x00, 0x00, /* min_interval */
-+	0x00, 0x00, 0x00, 0x00, /* max_interval */
-+	0x7f, /* tx_power */
-+};
-+
-+static const uint8_t pa_ext_adv_params_legacy[] = {
-+	0x01, /* instance */
-+	0x00, 0x00, 0x00, 0x00, /* flags: none, legacy PDUs */
-+	0x00, 0x00, /* duration */
-+	0x00, 0x00, /* timeout */
-+	0x00, 0x00, 0x00, 0x00, /* min_interval */
-+	0x00, 0x00, 0x00, 0x00, /* max_interval */
-+	0x7f, /* tx_power */
-+};
-+
-+static const uint8_t pa_ext_adv_data[] = {
-+	0x01, /* instance */
-+	0x04, /* Ad data len */
-+	0x00, /* Scan response data len */
-+	0x03, /* Section length */
-+	0x19, /* GAP Appearance */
-+	0x01,
-+	0x23,
-+};
-+
-+static const uint8_t pa_ext_adv_data_2[] = {
-+	0x02, /* instance */
-+	0x04, /* Ad data len */
-+	0x00, /* Scan response data len */
-+	0x03, /* Section length */
-+	0x19, /* GAP Appearance */
-+	0x01,
-+	0x23,
-+};
-+
-+static const uint8_t pa_instance_1[] = { 0x01 };
-+static const uint8_t pa_instance_2[] = { 0x02 };
-+static const uint8_t pa_instance_all[] = { 0x00 };
-+
-+static const uint8_t pa_params[] = {
-+	0x01, /* instance */
-+	0x50, 0x00, /* min_interval: 100 ms */
-+	0x50, 0x00, /* max_interval */
-+	0x00, /* num_subevents */
-+	0x00, /* subevent_interval */
-+	0x00, /* response_slot_delay */
-+	0x00, /* response_slot_spacing */
-+	0x00, /* num_response_slots */
-+};
-+
-+static const uint8_t pa_params_2[] = {
-+	0x02, /* instance */
-+	0x50, 0x00, /* min_interval: 100 ms */
-+	0x50, 0x00, /* max_interval */
-+	0x00, 0x00, 0x00, 0x00, 0x00,
-+};
-+
-+static const uint8_t pa_params_short[] = {
-+	0x01, /* instance */
-+	0x05, 0x00, /* min_interval: below 7.5 ms */
-+	0x50, 0x00, /* max_interval */
-+	0x00, 0x00, 0x00, 0x00, 0x00,
-+};
-+
-+static const uint8_t pa_params_min_max[] = {
-+	0x01, /* instance */
-+	0x51, 0x00, /* min_interval: above the maximum */
-+	0x50, 0x00, /* max_interval */
-+	0x00, 0x00, 0x00, 0x00, 0x00,
-+};
-+
-+/* An interval which leaves time to answer a data request, also on a slow
-+ * machine: the controller asks again with every interval.
-+ */
-+static const uint8_t pawr_params[] = {
-+	0x01, /* instance */
-+	0x40, 0x01, /* min_interval: 400 ms */
-+	0x40, 0x01, /* max_interval */
-+	0x05, /* num_subevents */
-+	0x06, /* subevent_interval: 7.5 ms */
-+	0x02, /* response_slot_delay: 2.5 ms */
-+	0x08, /* response_slot_spacing: 1 ms */
-+	0x05, /* num_response_slots */
-+};
-+
-+/* The first data request comes after one interval: time to send data which
-+ * was not asked for
-+ */
-+static const uint8_t pawr_params_slow[] = {
-+	0x01, /* instance */
-+	0x40, 0x06, /* min_interval: 2 s */
-+	0x40, 0x06, /* max_interval */
-+	0x05, /* num_subevents */
-+	0x06, /* subevent_interval: 7.5 ms */
-+	0x02, /* response_slot_delay: 2.5 ms */
-+	0x08, /* response_slot_spacing: 1 ms */
-+	0x05, /* num_response_slots */
-+};
-+
-+/* The interval has room for the subevents: only their number is wrong */
-+static const uint8_t pawr_params_subevents[] = {
-+	0x01, /* instance */
-+	0x00, 0x04, /* min_interval: 1.28 s */
-+	0x00, 0x04, /* max_interval */
-+	0x81, /* num_subevents: more than 128 */
-+	0x06, 0x02, 0x08, 0x05,
-+};
-+
-+/* The command may be longer: fields can be added to it later */
-+static const uint8_t pa_params_long[] = {
-+	0x01, /* instance */
-+	0x50, 0x00, /* min_interval: 100 ms */
-+	0x50, 0x00, /* max_interval */
-+	0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, /* not known to the kernel */
-+};
-+
-+static const uint8_t pa_params_pawr_values[] = {
-+	0x01, /* instance */
-+	0x40, 0x01, /* min_interval: 400 ms */
-+	0x40, 0x01, /* max_interval */
-+	0x00, /* num_subevents: none */
-+	0x06, /* subevent_interval */
-+	0x00, 0x00, 0x00,
-+};
-+
-+static const uint8_t pawr_params_subevent_interval[] = {
-+	0x01, /* instance */
-+	0x40, 0x01, /* min_interval: 400 ms */
-+	0x40, 0x01, /* max_interval */
-+	0x05, /* num_subevents */
-+	0x05, /* subevent_interval: below 7.5 ms */
-+	0x02, 0x08, 0x05,
-+};
-+
-+static const uint8_t pawr_params_subevents_interval[] = {
-+	0x01, /* instance */
-+	0x40, 0x01, /* min_interval: 400 ms */
-+	0x40, 0x01, /* max_interval */
-+	0x05, /* num_subevents */
-+	0x41, /* subevent_interval: five of them take 406.25 ms */
-+	0x02, 0x08, 0x05,
-+};
-+
-+static const uint8_t pawr_params_slot_delay[] = {
-+	0x01, /* instance */
-+	0x40, 0x01, /* min_interval: 400 ms */
-+	0x40, 0x01, /* max_interval */
-+	0x05, /* num_subevents */
-+	0x06, /* subevent_interval: 7.5 ms */
-+	0x00, /* response_slot_delay: none */
-+	0x08, /* response_slot_spacing: 1 ms */
-+	0x05, /* num_response_slots */
-+};
-+
-+static const uint8_t pawr_params_slots[] = {
-+	0x01, /* instance */
-+	0x40, 0x01, /* min_interval: 400 ms */
-+	0x40, 0x01, /* max_interval */
-+	0x05, /* num_subevents */
-+	0x06, /* subevent_interval: 7.5 ms */
-+	0x02, /* response_slot_delay: 2.5 ms */
-+	0x09, /* response_slot_spacing: five slots take 5.625 ms */
-+	0x05, /* num_response_slots */
-+};
-+
-+/* More subevents than one Set PA Subevent Data command can have entries */
-+static const uint8_t pawr_params_16[] = {
-+	0x01, /* instance */
-+	0x40, 0x06, /* min_interval: 2 s */
-+	0x40, 0x06, /* max_interval */
-+	0x10, /* num_subevents */
-+	0x06, /* subevent_interval: 7.5 ms */
-+	0x02, /* response_slot_delay: 2.5 ms */
-+	0x08, /* response_slot_spacing: 1 ms */
-+	0x05, /* num_response_slots */
-+};
-+
-+static const uint8_t pa_ext_adv_params_scan[] = {
-+	0x01, /* instance */
-+	0x80, 0x00, 0x01, 0x00, /* flags: LE 1M, scannable */
-+	0x00, 0x00, /* duration */
-+	0x00, 0x00, /* timeout */
-+	0x00, 0x00, 0x00, 0x00, /* min_interval */
-+	0x00, 0x00, 0x00, 0x00, /* max_interval */
-+	0x7f, /* tx_power */
-+};
-+
-+static const uint8_t pa_ext_adv_data_scan_rsp[] = {
-+	0x01, /* instance */
-+	0x04, /* Ad data len */
-+	0x04, /* Scan response data len */
-+	0x03, 0x19, 0x01, 0x23, /* GAP Appearance */
-+	0x03, 0x19, 0x01, 0x23,
-+};
-+
-+static const uint8_t pa_add_advertising[] = {
-+	0x01, /* instance */
-+	0x00, 0x00, 0x00, 0x00, /* flags */
-+	0x00, 0x00, /* duration */
-+	0x00, 0x00, /* timeout */
-+	0x00, /* adv data len */
-+	0x00, /* scan rsp len */
-+};
-+
-+static const uint8_t hci_pa_params[] = {
-+	0x01, /* handle */
-+	0x50, 0x00, /* min_interval */
-+	0x50, 0x00, /* max_interval */
-+	0x00, 0x00, /* properties */
-+};
-+
-+static const uint8_t hci_pa_params_2[] = {
-+	0x02, /* handle */
-+	0x50, 0x00, /* min_interval */
-+	0x50, 0x00, /* max_interval */
-+	0x00, 0x00, /* properties */
-+};
-+
-+static const uint8_t hci_pa_params_v2[] = {
-+	0x01, /* handle */
-+	0x40, 0x01, /* min_interval */
-+	0x40, 0x01, /* max_interval */
-+	0x00, 0x00, /* properties */
-+	0x05, /* num_subevents */
-+	0x06, /* subevent_interval */
-+	0x02, /* response_slot_delay */
-+	0x08, /* response_slot_spacing */
-+	0x05, /* num_response_slots */
-+};
-+
-+static const uint8_t hci_pa_enable[] = { 0x01, 0x01 };
-+static const uint8_t hci_pa_disable[] = { 0x00, 0x01 };
-+static const uint8_t hci_pa_remove_set[] = { 0x01 };
-+
-+static const uint8_t pa_data[] = {
-+	0x01, /* instance */
-+	0x04, /* data_len */
-+	0x03, 0xff, 0x59, 0x00, /* Manufacturer data */
-+};
-+
-+static const uint8_t pa_data_len[] = {
-+	0x01, /* instance */
-+	0x05, /* data_len: one more than there is */
-+	0x03, 0xff, 0x59, 0x00,
-+};
-+
-+static const uint8_t hci_pa_data[] = {
-+	0x01, /* handle */
-+	0x03, /* operation: complete */
-+	0x04, /* data_len */
-+	0x03, 0xff, 0x59, 0x00,
-+};
-+
-+static const uint8_t pa_subevent_data_0[] = {
-+	0x01, /* instance */
-+	0x01, /* num_subevents */
-+	0x00, /* subevent */
-+	0x00, /* response_slot_start */
-+	0x05, /* response_slot_count */
-+	0x04, /* data_len */
-+	0x03, 0xff, 0x59, 0x00,
-+};
-+
-+static const uint8_t pa_subevent_data_1[] = {
-+	0x01, /* instance */
-+	0x01, /* num_subevents */
-+	0x01, /* subevent */
-+	0x00, /* response_slot_start */
-+	0x05, /* response_slot_count */
-+	0x04, /* data_len */
-+	0x03, 0xff, 0x59, 0x01,
-+};
-+
-+static const uint8_t pa_subevent_data_5[] = {
-+	0x01, /* instance */
-+	0x01, /* num_subevents */
-+	0x05, /* subevent */
-+	0x00, /* response_slot_start */
-+	0x05, /* response_slot_count */
-+	0x04, /* data_len */
-+	0x03, 0xff, 0x59, 0x05,
-+};
-+
-+static const uint8_t pa_subevent_data_slots[] = {
-+	0x01, /* instance */
-+	0x01, /* num_subevents */
-+	0x00, /* subevent */
-+	0x01, /* response_slot_start */
-+	0x05, /* response_slot_count: one beyond the last slot */
-+	0x04, /* data_len */
-+	0x03, 0xff, 0x59, 0x00,
-+};
-+
-+static const uint8_t pa_subevent_data_same[] = {
-+	0x01, /* instance */
-+	0x02, /* num_subevents */
-+	0x00, 0x00, 0x05, /* subevent 0 */
-+	0x04, /* data_len */
-+	0x03, 0xff, 0x59, 0x00,
-+	0x00, 0x00, 0x05, /* subevent 0 again */
-+	0x04, /* data_len */
-+	0x03, 0xff, 0x59, 0x01,
-+};
-+
-+/* One entry more than the HCI command can have. Without data, as the
-+ * command has no room for 16 entries with data either.
-+ */
-+static const uint8_t pa_subevent_data_16[] = {
-+	0x01, /* instance */
-+	0x10, /* num_subevents */
-+	0x00, 0x00, 0x05, 0x00,
-+	0x01, 0x00, 0x05, 0x00,
-+	0x02, 0x00, 0x05, 0x00,
-+	0x03, 0x00, 0x05, 0x00,
-+	0x04, 0x00, 0x05, 0x00,
-+	0x05, 0x00, 0x05, 0x00,
-+	0x06, 0x00, 0x05, 0x00,
-+	0x07, 0x00, 0x05, 0x00,
-+	0x08, 0x00, 0x05, 0x00,
-+	0x09, 0x00, 0x05, 0x00,
-+	0x0a, 0x00, 0x05, 0x00,
-+	0x0b, 0x00, 0x05, 0x00,
-+	0x0c, 0x00, 0x05, 0x00,
-+	0x0d, 0x00, 0x05, 0x00,
-+	0x0e, 0x00, 0x05, 0x00,
-+	0x0f, 0x00, 0x05, 0x00,
-+};
-+
-+static const uint8_t hci_pa_subevent_data_0[] = {
-+	0x01, /* handle */
-+	0x01, /* num_subevents */
-+	0x00, /* subevent */
-+	0x00, /* response_slot_start */
-+	0x05, /* response_slot_count */
-+	0x04, /* data_len */
-+	0x03, 0xff, 0x59, 0x00,
-+};
-+
-+static const uint8_t pa_subevent_data_none[] = {
-+	0x01, /* instance */
-+	0x00, /* num_subevents */
-+};
-+
-+static const uint8_t pa_subevent_data_short[] = {
-+	0x01, /* instance */
-+	0x01, /* num_subevents */
-+	0x00, 0x00, 0x05,
-+	0x05, /* data_len: one more than there is */
-+	0x03, 0xff, 0x59, 0x00,
-+};
-+
-+static const uint8_t pa_subevent_data_long[] = {
-+	0x01, /* instance */
-+	0x01, /* num_subevents */
-+	0x00, 0x00, 0x05,
-+	0x04, /* data_len */
-+	0x03, 0xff, 0x59, 0x00,
-+	0x00, /* an octet after the last entry */
-+};
-+
-+static const struct setup_mgmt_cmd pa_setup_instance[] = {
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_PARAMS,
-+		.send_param = pa_ext_adv_params,
-+		.send_len = sizeof(pa_ext_adv_params),
-+	},
-+};
-+
-+static const struct setup_mgmt_cmd pa_setup_instance_conn[] = {
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_PARAMS,
-+		.send_param = pa_ext_adv_params_conn,
-+		.send_len = sizeof(pa_ext_adv_params_conn),
-+	},
-+};
-+
-+static const struct setup_mgmt_cmd pa_setup_instance_legacy[] = {
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_PARAMS,
-+		.send_param = pa_ext_adv_params_legacy,
-+		.send_len = sizeof(pa_ext_adv_params_legacy),
-+	},
-+};
-+
-+static const struct setup_mgmt_cmd pa_setup_instances[] = {
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_PARAMS,
-+		.send_param = pa_ext_adv_params,
-+		.send_len = sizeof(pa_ext_adv_params),
-+	},
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_PARAMS,
-+		.send_param = pa_ext_adv_params_2,
-+		.send_len = sizeof(pa_ext_adv_params_2),
-+	},
-+};
-+
-+static const struct setup_mgmt_cmd pa_setup_periodic[] = {
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_PARAMS,
-+		.send_param = pa_ext_adv_params,
-+		.send_len = sizeof(pa_ext_adv_params),
-+	},
-+	{
-+		.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+		.send_param = pa_params,
-+		.send_len = sizeof(pa_params),
-+	},
-+};
-+
-+static const struct setup_mgmt_cmd pa_setup_train[] = {
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_PARAMS,
-+		.send_param = pa_ext_adv_params,
-+		.send_len = sizeof(pa_ext_adv_params),
-+	},
-+	{
-+		.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+		.send_param = pa_params,
-+		.send_len = sizeof(pa_params),
-+	},
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_DATA,
-+		.send_param = pa_ext_adv_data,
-+		.send_len = sizeof(pa_ext_adv_data),
-+	},
-+};
-+
-+/* Instance 1 advertises, instance 2 has the periodic advertising train */
-+static const struct setup_mgmt_cmd pa_setup_trains[] = {
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_PARAMS,
-+		.send_param = pa_ext_adv_params,
-+		.send_len = sizeof(pa_ext_adv_params),
-+	},
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_DATA,
-+		.send_param = pa_ext_adv_data,
-+		.send_len = sizeof(pa_ext_adv_data),
-+	},
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_PARAMS,
-+		.send_param = pa_ext_adv_params_2,
-+		.send_len = sizeof(pa_ext_adv_params_2),
-+	},
-+	{
-+		.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+		.send_param = pa_params_2,
-+		.send_len = sizeof(pa_params_2),
-+	},
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_DATA,
-+		.send_param = pa_ext_adv_data_2,
-+		.send_len = sizeof(pa_ext_adv_data_2),
-+	},
-+};
-+
-+static const struct setup_mgmt_cmd pawr_setup_periodic[] = {
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_PARAMS,
-+		.send_param = pa_ext_adv_params,
-+		.send_len = sizeof(pa_ext_adv_params),
-+	},
-+	{
-+		.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+		.send_param = pawr_params,
-+		.send_len = sizeof(pawr_params),
-+	},
-+};
-+
-+static const struct setup_mgmt_cmd pawr_setup_train[] = {
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_PARAMS,
-+		.send_param = pa_ext_adv_params,
-+		.send_len = sizeof(pa_ext_adv_params),
-+	},
-+	{
-+		.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+		.send_param = pawr_params,
-+		.send_len = sizeof(pawr_params),
-+	},
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_DATA,
-+		.send_param = pa_ext_adv_data,
-+		.send_len = sizeof(pa_ext_adv_data),
-+	},
-+};
-+
-+static const struct setup_mgmt_cmd pawr_setup_train_slow[] = {
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_PARAMS,
-+		.send_param = pa_ext_adv_params,
-+		.send_len = sizeof(pa_ext_adv_params),
-+	},
-+	{
-+		.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+		.send_param = pawr_params_slow,
-+		.send_len = sizeof(pawr_params_slow),
-+	},
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_DATA,
-+		.send_param = pa_ext_adv_data,
-+		.send_len = sizeof(pa_ext_adv_data),
-+	},
-+};
-+
-+static const struct setup_mgmt_cmd pawr_setup_train_16[] = {
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_PARAMS,
-+		.send_param = pa_ext_adv_params,
-+		.send_len = sizeof(pa_ext_adv_params),
-+	},
-+	{
-+		.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+		.send_param = pawr_params_16,
-+		.send_len = sizeof(pawr_params_16),
-+	},
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_DATA,
-+		.send_param = pa_ext_adv_data,
-+		.send_len = sizeof(pa_ext_adv_data),
-+	},
-+};
-+
-+/* Instance 1 advertises and has no train */
-+static const struct setup_mgmt_cmd pa_setup_advertising[] = {
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_PARAMS,
-+		.send_param = pa_ext_adv_params,
-+		.send_len = sizeof(pa_ext_adv_params),
-+	},
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_DATA,
-+		.send_param = pa_ext_adv_data,
-+		.send_len = sizeof(pa_ext_adv_data),
-+	},
-+};
-+
-+static const struct setup_mgmt_cmd pa_setup_instance_scan[] = {
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_PARAMS,
-+		.send_param = pa_ext_adv_params_scan,
-+		.send_len = sizeof(pa_ext_adv_params_scan),
-+	},
-+};
-+
-+/* The extended advertising parameters are set again for a periodic instance.
-+ * The second instance gets an advertising SID of its own.
-+ */
-+static const uint8_t hci_pa_ext_adv_params[] = {
-+	0x01, /* handle */
-+	0x00, 0x00, /* properties: not connectable, not scannable */
-+	0x00, 0x08, 0x00, /* min_interval */
-+	0x00, 0x08, 0x00, /* max_interval */
-+	0x07, /* channel_map */
-+	0x00, /* own_addr_type */
-+	0x00, /* peer_addr_type */
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* peer_addr */
-+	0x00, /* filter_policy */
-+	0x00, /* tx_power: what the controller selected before */
-+	0x01, /* primary_phy */
-+	0x00, /* secondary_max_skip */
-+	0x01, /* secondary_phy */
-+	0x00, /* sid */
-+	0x00, /* notif_enable */
-+};
-+
-+static const uint8_t hci_pa_ext_adv_params_2[] = {
-+	0x02, /* handle */
-+	0x00, 0x00, /* properties: not connectable, not scannable */
-+	0x00, 0x08, 0x00, /* min_interval */
-+	0x00, 0x08, 0x00, /* max_interval */
-+	0x07, /* channel_map */
-+	0x00, /* own_addr_type */
-+	0x00, /* peer_addr_type */
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* peer_addr */
-+	0x00, /* filter_policy */
-+	0x00, /* tx_power: what the controller selected before */
-+	0x01, /* primary_phy */
-+	0x00, /* secondary_max_skip */
-+	0x01, /* secondary_phy */
-+	0x01, /* sid: instance 1 has 0 */
-+	0x00, /* notif_enable */
-+};
-+
-+/* The train is not enabled yet: Add Extended Advertising Data does that */
-+static const struct hci_cmd_data pa_params_hci_cmds[] = {
-+	{
-+		.opcode = BT_HCI_CMD_LE_SET_EXT_ADV_PARAMS,
-+		.len = sizeof(hci_pa_ext_adv_params),
-+		.param = hci_pa_ext_adv_params,
-+	},
-+	{
-+		.opcode = BT_HCI_CMD_LE_SET_PA_PARAMS,
-+		.len = sizeof(hci_pa_params),
-+		.param = hci_pa_params,
-+	},
-+	{},
-+};
-+
-+static const struct hci_cmd_data pa_params_2_hci_cmds[] = {
-+	{
-+		.opcode = BT_HCI_CMD_LE_SET_EXT_ADV_PARAMS,
-+		.len = sizeof(hci_pa_ext_adv_params_2),
-+		.param = hci_pa_ext_adv_params_2,
-+	},
-+	{
-+		.opcode = BT_HCI_CMD_LE_SET_PA_PARAMS,
-+		.len = sizeof(hci_pa_params_2),
-+		.param = hci_pa_params_2,
-+	},
-+	{},
-+};
-+
-+static const struct hci_cmd_data pawr_params_hci_cmds[] = {
-+	{
-+		.opcode = BT_HCI_CMD_LE_SET_EXT_ADV_PARAMS,
-+		.len = sizeof(hci_pa_ext_adv_params),
-+		.param = hci_pa_ext_adv_params,
-+	},
-+	{
-+		.opcode = BT_HCI_CMD_LE_SET_PA_PARAMS_V2,
-+		.len = sizeof(hci_pa_params_v2),
-+		.param = hci_pa_params_v2,
-+	},
-+	{},
-+};
-+
-+static const uint8_t hci_pa_ext_adv_enable[] = {
-+	0x01, /* enable */
-+	0x01, /* num_of_sets */
-+	0x01, /* handle */
-+	0x00, 0x00, /* duration */
-+	0x00, /* max_events */
-+};
-+
-+/* Add Extended Advertising Data enables the set and its train */
-+static const struct hci_cmd_data pa_start_hci_cmds[] = {
-+	{
-+		.opcode = BT_HCI_CMD_LE_SET_EXT_ADV_ENABLE,
-+		.len = sizeof(hci_pa_ext_adv_enable),
-+		.param = hci_pa_ext_adv_enable,
-+	},
-+	{
-+		.opcode = BT_HCI_CMD_LE_SET_PA_ENABLE,
-+		.len = sizeof(hci_pa_enable),
-+		.param = hci_pa_enable,
-+	},
-+	{},
-+};
-+
-+/* Both commands have to be sent. Their order is not checked here: the
-+ * emulator refuses to remove a set with periodic advertising enabled, which
-+ * fails the command.
-+ */
-+static const struct hci_cmd_data pa_remove_hci_cmds[] = {
-+	{
-+		.opcode = BT_HCI_CMD_LE_SET_PA_ENABLE,
-+		.len = sizeof(hci_pa_disable),
-+		.param = hci_pa_disable,
-+	},
-+	{
-+		.opcode = BT_HCI_CMD_LE_REMOVE_ADV_SET,
-+		.len = sizeof(hci_pa_remove_set),
-+		.param = hci_pa_remove_set,
-+	},
-+	{},
-+};
-+
-+static const uint8_t hci_pa_disable_0[] = { 0x00, 0x00 };
-+static const uint8_t hci_pa_remove_set_0[] = { 0x00 };
-+
-+/* The same for instance 1 of a controller with a single advertising set */
-+static const struct hci_cmd_data pa_remove_1_set_hci_cmds[] = {
-+	{
-+		.opcode = BT_HCI_CMD_LE_SET_PA_ENABLE,
-+		.len = sizeof(hci_pa_disable_0),
-+		.param = hci_pa_disable_0,
-+	},
-+	{
-+		.opcode = BT_HCI_CMD_LE_REMOVE_ADV_SET,
-+		.len = sizeof(hci_pa_remove_set_0),
-+		.param = hci_pa_remove_set_0,
-+	},
-+	{},
-+};
-+
-+static const uint8_t hci_pa_disable_2[] = { 0x00, 0x02 };
-+
-+static const struct hci_cmd_data pa_remove_all_hci_cmds[] = {
-+	{
-+		.opcode = BT_HCI_CMD_LE_SET_PA_ENABLE,
-+		.len = sizeof(hci_pa_disable_2),
-+		.param = hci_pa_disable_2,
-+	},
-+	{
-+		.opcode = BT_HCI_CMD_LE_CLEAR_ADV_SETS,
-+		.len = 0,
-+	},
-+	{},
-+};
-+
-+static const struct generic_data pa_params_success = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_instance,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_instance),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pa_params,
-+	.send_len = sizeof(pa_params),
-+	.expect_status = MGMT_STATUS_SUCCESS,
-+	.expect_param = pa_instance_1,
-+	.expect_len = sizeof(pa_instance_1),
-+	.expect_hci_list = pa_params_hci_cmds,
-+};
-+
-+static const struct generic_data pa_params_success_2 = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_instances,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_instances),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pa_params_2,
-+	.send_len = sizeof(pa_params_2),
-+	.expect_status = MGMT_STATUS_SUCCESS,
-+	.expect_param = pa_instance_2,
-+	.expect_len = sizeof(pa_instance_2),
-+	.expect_hci_list = pa_params_2_hci_cmds,
-+};
-+
-+static const struct generic_data pa_params_not_powered = {
-+	.setup_settings = settings_le,
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pa_params,
-+	.send_len = sizeof(pa_params),
-+	.expect_status = MGMT_STATUS_REJECTED,
-+};
-+
-+static const struct generic_data pa_params_no_instance = {
-+	.setup_settings = settings_powered_le,
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pa_params,
-+	.send_len = sizeof(pa_params),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+static const struct generic_data pa_params_connectable = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_instance_conn,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_instance_conn),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pa_params,
-+	.send_len = sizeof(pa_params),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+static const struct generic_data pa_params_legacy = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_instance_legacy,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_instance_legacy),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pa_params,
-+	.send_len = sizeof(pa_params),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+static const struct generic_data pa_params_short_interval = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_instance,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_instance),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pa_params_short,
-+	.send_len = sizeof(pa_params_short),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+static const struct generic_data pa_params_min_above_max = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_instance,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_instance),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pa_params_min_max,
-+	.send_len = sizeof(pa_params_min_max),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+/* For a controller without the feature, with or without an instance */
-+static const struct generic_data pa_params_not_supported = {
-+	.setup_settings = settings_powered_le,
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pa_params,
-+	.send_len = sizeof(pa_params),
-+	.expect_status = MGMT_STATUS_NOT_SUPPORTED,
-+};
-+
-+static const struct generic_data pawr_params_not_supported = {
-+	.setup_settings = settings_powered_le,
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pawr_params,
-+	.send_len = sizeof(pawr_params),
-+	.expect_status = MGMT_STATUS_NOT_SUPPORTED,
-+};
-+
-+static const struct generic_data pawr_params_success = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_instance,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_instance),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pawr_params,
-+	.send_len = sizeof(pawr_params),
-+	.expect_status = MGMT_STATUS_SUCCESS,
-+	.expect_param = pa_instance_1,
-+	.expect_len = sizeof(pa_instance_1),
-+	.expect_hci_list = pawr_params_hci_cmds,
-+};
-+
-+static const struct generic_data pawr_params_too_many_subevents = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_instance,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_instance),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pawr_params_subevents,
-+	.send_len = sizeof(pawr_params_subevents),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+static const struct generic_data pa_params_long_success = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_instance,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_instance),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pa_params_long,
-+	.send_len = sizeof(pa_params_long),
-+	.expect_status = MGMT_STATUS_SUCCESS,
-+	.expect_param = pa_instance_1,
-+	.expect_len = sizeof(pa_instance_1),
-+	.expect_hci_list = pa_params_hci_cmds,
-+};
-+
-+/* The parameters can be changed until the instance is advertised: here a
-+ * train without subevents becomes one with subevents.
-+ */
-+static const struct generic_data pa_params_again = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_periodic,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_periodic),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pawr_params,
-+	.send_len = sizeof(pawr_params),
-+	.expect_status = MGMT_STATUS_SUCCESS,
-+	.expect_param = pa_instance_1,
-+	.expect_len = sizeof(pa_instance_1),
-+	.expect_hci_list = pawr_params_hci_cmds,
-+};
-+
-+static const struct generic_data pa_params_scannable = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_instance_scan,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_instance_scan),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pa_params,
-+	.send_len = sizeof(pa_params),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+static const struct generic_data pa_params_advertising = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_advertising,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_advertising),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pa_params,
-+	.send_len = sizeof(pa_params),
-+	.expect_status = MGMT_STATUS_BUSY,
-+};
-+
-+static const struct generic_data pa_params_train_running = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_train,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_train),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pa_params,
-+	.send_len = sizeof(pa_params),
-+	.expect_status = MGMT_STATUS_BUSY,
-+};
-+
-+static const struct generic_data pa_params_pawr_values_no_subevents = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_instance,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_instance),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pa_params_pawr_values,
-+	.send_len = sizeof(pa_params_pawr_values),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+static const struct generic_data pawr_params_short_subevent_interval = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_instance,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_instance),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pawr_params_subevent_interval,
-+	.send_len = sizeof(pawr_params_subevent_interval),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+static const struct generic_data pawr_params_subevents_beyond_interval = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_instance,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_instance),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pawr_params_subevents_interval,
-+	.send_len = sizeof(pawr_params_subevents_interval),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+static const struct generic_data pawr_params_no_slot_delay = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_instance,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_instance),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pawr_params_slot_delay,
-+	.send_len = sizeof(pawr_params_slot_delay),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+static const struct generic_data pawr_params_slots_beyond_subevent = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_instance,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_instance),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pawr_params_slots,
-+	.send_len = sizeof(pawr_params_slots),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+/* Add Extended Advertising Data starts the advertising and then the train */
-+static const struct generic_data pa_start_success = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_periodic,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_periodic),
-+	.send_opcode = MGMT_OP_ADD_EXT_ADV_DATA,
-+	.send_param = pa_ext_adv_data,
-+	.send_len = sizeof(pa_ext_adv_data),
-+	.expect_status = MGMT_STATUS_SUCCESS,
-+	.expect_param = pa_instance_1,
-+	.expect_len = sizeof(pa_instance_1),
-+	.expect_hci_list = pa_start_hci_cmds,
-+};
-+
-+/* The instance is still periodic and waits for its data: the train starts */
-+static const struct generic_data pa_queued_behind_params = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_instance,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_instance),
-+	.send_opcode = MGMT_OP_ADD_EXT_ADV_DATA,
-+	.send_param = pa_ext_adv_data,
-+	.send_len = sizeof(pa_ext_adv_data),
-+	.expect_status = MGMT_STATUS_SUCCESS,
-+	.expect_param = pa_instance_1,
-+	.expect_len = sizeof(pa_instance_1),
-+	.expect_hci_list = pa_start_hci_cmds,
-+};
-+
-+/* A suspended host is not asked for subevent data either if the train was
-+ * set up while it was suspended.
-+ */
-+static const struct generic_data pawr_suspended_setup = {
-+	.setup_settings = settings_powered_le,
-+};
-+
-+/* A periodic instance is not scannable */
-+static const struct generic_data pa_start_scan_rsp = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_periodic,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_periodic),
-+	.send_opcode = MGMT_OP_ADD_EXT_ADV_DATA,
-+	.send_param = pa_ext_adv_data_scan_rsp,
-+	.send_len = sizeof(pa_ext_adv_data_scan_rsp),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+/* A periodic instance cannot be set up again: it has to be removed first */
-+static const struct generic_data pa_ext_adv_params_periodic = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_periodic,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_periodic),
-+	.send_opcode = MGMT_OP_ADD_EXT_ADV_PARAMS,
-+	.send_param = pa_ext_adv_params,
-+	.send_len = sizeof(pa_ext_adv_params),
-+	.expect_status = MGMT_STATUS_BUSY,
-+};
-+
-+static const struct generic_data pa_ext_adv_params_train_running = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_train,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_train),
-+	.send_opcode = MGMT_OP_ADD_EXT_ADV_PARAMS,
-+	.send_param = pa_ext_adv_params,
-+	.send_len = sizeof(pa_ext_adv_params),
-+	.expect_status = MGMT_STATUS_BUSY,
-+};
-+
-+static const struct generic_data pa_add_advertising_train_running = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_train,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_train),
-+	.send_opcode = MGMT_OP_ADD_ADVERTISING,
-+	.send_param = pa_add_advertising,
-+	.send_len = sizeof(pa_add_advertising),
-+	.expect_status = MGMT_STATUS_BUSY,
-+};
-+
-+/* For a controller without the feature, with or without an instance */
-+static const struct generic_data pa_data_not_supported = {
-+	.setup_settings = settings_powered_le,
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_DATA,
-+	.send_param = pa_data,
-+	.send_len = sizeof(pa_data),
-+	.expect_status = MGMT_STATUS_NOT_SUPPORTED,
-+};
-+
-+static const struct generic_data pa_data_success = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_periodic,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_periodic),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_DATA,
-+	.send_param = pa_data,
-+	.send_len = sizeof(pa_data),
-+	.expect_status = MGMT_STATUS_SUCCESS,
-+	.expect_param = pa_instance_1,
-+	.expect_len = sizeof(pa_instance_1),
-+	.expect_hci_command = BT_HCI_CMD_LE_SET_PA_DATA,
-+	.expect_hci_param = hci_pa_data,
-+	.expect_hci_len = sizeof(hci_pa_data),
-+};
-+
-+/* The data can be changed while the train runs */
-+static const struct generic_data pa_data_success_running = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_train,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_train),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_DATA,
-+	.send_param = pa_data,
-+	.send_len = sizeof(pa_data),
-+	.expect_status = MGMT_STATUS_SUCCESS,
-+	.expect_param = pa_instance_1,
-+	.expect_len = sizeof(pa_instance_1),
-+	.expect_hci_command = BT_HCI_CMD_LE_SET_PA_DATA,
-+	.expect_hci_param = hci_pa_data,
-+	.expect_hci_len = sizeof(hci_pa_data),
-+};
-+
-+static const struct generic_data pa_data_not_periodic = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_instance,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_instance),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_DATA,
-+	.send_param = pa_data,
-+	.send_len = sizeof(pa_data),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+static const struct generic_data pa_data_invalid_len = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_periodic,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_periodic),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_DATA,
-+	.send_param = pa_data_len,
-+	.send_len = sizeof(pa_data_len),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+static const uint8_t pa_data_structure[] = {
-+	0x01, /* instance */
-+	0x04, /* data_len */
-+	0x04, 0xff, 0x59, 0x00, /* one octet more than there is */
-+};
-+
-+static const struct generic_data pa_data_invalid_structure = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_periodic,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_periodic),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_DATA,
-+	.send_param = pa_data_structure,
-+	.send_len = sizeof(pa_data_structure),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+static const struct generic_data pa_data_subevents = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pawr_setup_periodic,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pawr_setup_periodic),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_DATA,
-+	.send_param = pa_data,
-+	.send_len = sizeof(pa_data),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+static const struct generic_data pa_remove_success = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_train,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_train),
-+	.send_opcode = MGMT_OP_REMOVE_ADVERTISING,
-+	.send_param = pa_instance_1,
-+	.send_len = sizeof(pa_instance_1),
-+	.expect_status = MGMT_STATUS_SUCCESS,
-+	.expect_param = pa_instance_1,
-+	.expect_len = sizeof(pa_instance_1),
-+	.expect_alt_ev = MGMT_EV_ADVERTISING_REMOVED,
-+	.expect_alt_ev_param = pa_instance_1,
-+	.expect_alt_ev_len = sizeof(pa_instance_1),
-+	.expect_hci_list = pa_remove_hci_cmds,
-+};
-+
-+/* Global advertising cannot take the set of a periodic instance: the
-+ * controller refuses legacy advertising on a set with a train.
-+ */
-+static const struct generic_data pawr_1_set_adv_on = {
-+	.setup_adv_sets = 1,
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pawr_setup_train,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pawr_setup_train),
-+	.send_opcode = MGMT_OP_SET_ADVERTISING,
-+	.send_param = set_adv_on_param,
-+	.send_len = sizeof(set_adv_on_param),
-+	.expect_status = MGMT_STATUS_BUSY,
-+};
-+
-+/* The same before the train is started */
-+static const struct generic_data pawr_1_set_pending_adv_on = {
-+	.setup_adv_sets = 1,
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pawr_setup_periodic,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pawr_setup_periodic),
-+	.send_opcode = MGMT_OP_SET_ADVERTISING,
-+	.send_param = set_adv_on_param,
-+	.send_len = sizeof(set_adv_on_param),
-+	.expect_status = MGMT_STATUS_BUSY,
-+};
-+
-+static const struct setup_mgmt_cmd pawr_setup_periodic_connectable[] = {
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_PARAMS,
-+		.send_param = pa_ext_adv_params,
-+		.send_len = sizeof(pa_ext_adv_params),
-+	},
-+	{
-+		.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+		.send_param = pawr_params,
-+		.send_len = sizeof(pawr_params),
-+	},
-+	{
-+		.send_opcode = MGMT_OP_SET_CONNECTABLE,
-+		.send_param = set_connectable_on_param,
-+		.send_len = sizeof(set_connectable_on_param),
-+	},
-+};
-+
-+/* Set Connectable sets up advertising again while there are instances. It
-+ * leaves the only set of the controller alone while the periodic instance
-+ * which uses it waits for its data: the train starts.
-+ */
-+static const struct generic_data pawr_1_set_connectable_pending = {
-+	.setup_adv_sets = 1,
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pawr_setup_periodic_connectable,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pawr_setup_periodic_connectable),
-+	.send_opcode = MGMT_OP_ADD_EXT_ADV_DATA,
-+	.send_param = pa_ext_adv_data,
-+	.send_len = sizeof(pa_ext_adv_data),
-+	.expect_status = MGMT_STATUS_SUCCESS,
-+	.expect_param = pa_instance_1,
-+	.expect_len = sizeof(pa_instance_1),
-+};
-+
-+/* The instance and its train are still there: both can be removed */
-+static const struct generic_data pa_1_set_queued_adv_on = {
-+	.setup_adv_sets = 1,
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_instance,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_instance),
-+	.send_opcode = MGMT_OP_REMOVE_ADVERTISING,
-+	.send_param = pa_instance_1,
-+	.send_len = sizeof(pa_instance_1),
-+	.expect_status = MGMT_STATUS_SUCCESS,
-+	.expect_param = pa_instance_1,
-+	.expect_len = sizeof(pa_instance_1),
-+	.expect_alt_ev = MGMT_EV_ADVERTISING_REMOVED,
-+	.expect_alt_ev_param = pa_instance_1,
-+	.expect_alt_ev_len = sizeof(pa_instance_1),
-+	.expect_hci_list = pa_remove_1_set_hci_cmds,
-+};
-+
-+static const struct generic_data pawr_remove_success = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pawr_setup_train,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pawr_setup_train),
-+	.send_opcode = MGMT_OP_REMOVE_ADVERTISING,
-+	.send_param = pa_instance_1,
-+	.send_len = sizeof(pa_instance_1),
-+	.expect_status = MGMT_STATUS_SUCCESS,
-+	.expect_param = pa_instance_1,
-+	.expect_len = sizeof(pa_instance_1),
-+	.expect_alt_ev = MGMT_EV_ADVERTISING_REMOVED,
-+	.expect_alt_ev_param = pa_instance_1,
-+	.expect_alt_ev_len = sizeof(pa_instance_1),
-+	.expect_hci_list = pa_remove_hci_cmds,
-+};
-+
-+/* An instance with a timeout cannot have a train: when the timeout ends the
-+ * controller stops only the advertising of the set.
-+ */
-+static const uint8_t pa_ext_adv_params_timeout[] = {
-+	0x01, /* instance */
-+	0x80, 0x20, 0x00, 0x00, /* flags: secondary channel LE 1M, timeout */
-+	0x00, 0x00, /* duration */
-+	0x01, 0x00, /* timeout */
-+	0x00, 0x00, 0x00, 0x00, /* min_interval */
-+	0x00, 0x00, 0x00, 0x00, /* max_interval */
-+	0x7f, /* tx_power */
-+};
-+
-+static const struct setup_mgmt_cmd pa_setup_instance_timeout[] = {
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_PARAMS,
-+		.send_param = pa_ext_adv_params_timeout,
-+		.send_len = sizeof(pa_ext_adv_params_timeout),
-+	},
-+};
-+
-+static const struct generic_data pa_params_timeout = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_instance_timeout,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_instance_timeout),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pa_params,
-+	.send_len = sizeof(pa_params),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+/* What follows the known parameters has to be 0 */
-+static const uint8_t pa_params_long_set[] = {
-+	0x01, /* instance */
-+	0x50, 0x00, /* min_interval: 100 ms */
-+	0x50, 0x00, /* max_interval */
-+	0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x01, /* not known to the kernel */
-+};
-+
-+static const struct generic_data pa_params_long_set_invalid = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_instance,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_instance),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pa_params_long_set,
-+	.send_len = sizeof(pa_params_long_set),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+/* A periodic instance which waits for its data is not advertised when Set
-+ * Advertising is switched off.
-+ */
-+static const struct generic_data pa_pending_adv_off = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_periodic,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_periodic),
-+	.send_opcode = MGMT_OP_SET_ADVERTISING,
-+	.send_param = set_adv_off_param,
-+	.send_len = sizeof(set_adv_off_param),
-+	.expect_status = MGMT_STATUS_SUCCESS,
-+	.expect_ignore_param = true,
-+	.expect_settings_unset = MGMT_SETTING_ADVERTISING,
-+};
-+
-+/* Instance 1 advertises, instance 2 is periodic and waits for its data */
-+static const struct setup_mgmt_cmd pa_setup_adv_and_pending[] = {
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_PARAMS,
-+		.send_param = pa_ext_adv_params,
-+		.send_len = sizeof(pa_ext_adv_params),
-+	},
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_DATA,
-+		.send_param = pa_ext_adv_data,
-+		.send_len = sizeof(pa_ext_adv_data),
-+	},
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_PARAMS,
-+		.send_param = pa_ext_adv_params_2,
-+		.send_len = sizeof(pa_ext_adv_params_2),
-+	},
-+	{
-+		.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+		.send_param = pa_params_2,
-+		.send_len = sizeof(pa_params_2),
-+	},
-+};
-+
-+static const struct generic_data pa_pending_resume = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_adv_and_pending,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_adv_and_pending),
-+	.send_opcode = MGMT_OP_REMOVE_ADVERTISING,
-+	.send_param = pa_instance_2,
-+	.send_len = sizeof(pa_instance_2),
-+	.expect_status = MGMT_STATUS_SUCCESS,
-+	.expect_param = pa_instance_2,
-+	.expect_len = sizeof(pa_instance_2),
-+};
-+
-+/* The instance and its train are still there: both can be removed */
-+static const struct generic_data pa_queued_params = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_instance,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_instance),
-+	.send_opcode = MGMT_OP_REMOVE_ADVERTISING,
-+	.send_param = pa_instance_1,
-+	.send_len = sizeof(pa_instance_1),
-+	.expect_status = MGMT_STATUS_SUCCESS,
-+	.expect_param = pa_instance_1,
-+	.expect_len = sizeof(pa_instance_1),
-+	.expect_alt_ev = MGMT_EV_ADVERTISING_REMOVED,
-+	.expect_alt_ev_param = pa_instance_1,
-+	.expect_alt_ev_len = sizeof(pa_instance_1),
-+	.expect_hci_list = pa_remove_hci_cmds,
-+};
-+
-+static const struct generic_data pa_remove_all_success = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_trains,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_trains),
-+	.send_opcode = MGMT_OP_REMOVE_ADVERTISING,
-+	.send_param = pa_instance_all,
-+	.send_len = sizeof(pa_instance_all),
-+	.expect_status = MGMT_STATUS_SUCCESS,
-+	.expect_param = pa_instance_all,
-+	.expect_len = sizeof(pa_instance_all),
-+	.expect_hci_list = pa_remove_all_hci_cmds,
-+};
-+
-+/* The emulator refuses LE Clear Advertising Sets while periodic advertising
-+ * is enabled, which fails Set Powered. The instance goes with the advertising
-+ * sets, as any instance does.
-+ */
-+static const struct generic_data pawr_power_off = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pawr_setup_train,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pawr_setup_train),
-+	.send_opcode = MGMT_OP_SET_POWERED,
-+	.send_param = set_powered_off_param,
-+	.send_len = sizeof(set_powered_off_param),
-+	.expect_status = MGMT_STATUS_SUCCESS,
-+	.expect_ignore_param = true,
-+	.expect_alt_ev = MGMT_EV_ADVERTISING_REMOVED,
-+	.expect_alt_ev_param = pa_instance_1,
-+	.expect_alt_ev_len = sizeof(pa_instance_1),
-+};
-+
-+/* Add Extended Advertising Data was refused before, and the periodic instance
-+ * has no train yet: nothing of it may stand in the way of LE Clear
-+ * Advertising Sets.
-+ */
-+static const struct generic_data pa_refused_power_off = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_periodic,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_periodic),
-+	.send_opcode = MGMT_OP_SET_POWERED,
-+	.send_param = set_powered_off_param,
-+	.send_len = sizeof(set_powered_off_param),
-+	.expect_status = MGMT_STATUS_SUCCESS,
-+	.expect_ignore_param = true,
-+};
-+
-+/* A periodic instance is kept when Add Extended Advertising Data is refused,
-+ * and can be started with the next one.
-+ */
-+static const struct generic_data pa_refused_start = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_periodic,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_periodic),
-+	.send_opcode = MGMT_OP_ADD_EXT_ADV_DATA,
-+	.send_param = pa_ext_adv_data,
-+	.send_len = sizeof(pa_ext_adv_data),
-+	.expect_status = MGMT_STATUS_SUCCESS,
-+	.expect_param = pa_instance_1,
-+	.expect_len = sizeof(pa_instance_1),
-+	.expect_hci_list = pa_start_hci_cmds,
-+};
-+
-+static const char pa_settings_le_off[] = { 0x81, 0x00, 0x00, 0x00 };
-+
-+/* Set Low Energy off forgets the instances: the train has to be disabled
-+ * before that, or no later power off can clear the advertising sets.
-+ */
-+static const struct generic_data pa_le_off = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_train,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_train),
-+	.send_opcode = MGMT_OP_SET_LE,
-+	.send_param = set_le_off_param,
-+	.send_len = sizeof(set_le_off_param),
-+	.expect_status = MGMT_STATUS_SUCCESS,
-+	.expect_param = pa_settings_le_off,
-+	.expect_len = sizeof(pa_settings_le_off),
-+	.expect_alt_ev = MGMT_EV_ADVERTISING_REMOVED,
-+	.expect_alt_ev_param = pa_instance_1,
-+	.expect_alt_ev_len = sizeof(pa_instance_1),
-+	.expect_hci_command = BT_HCI_CMD_LE_SET_PA_ENABLE,
-+	.expect_hci_param = hci_pa_disable,
-+	.expect_hci_len = sizeof(hci_pa_disable),
-+};
-+
-+/* An instance with a running train is kept when the command is refused */
-+static const struct generic_data pa_refused_remove = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_train,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_train),
-+	.send_opcode = MGMT_OP_REMOVE_ADVERTISING,
-+	.send_param = pa_instance_1,
-+	.send_len = sizeof(pa_instance_1),
-+	.expect_status = MGMT_STATUS_SUCCESS,
-+	.expect_param = pa_instance_1,
-+	.expect_len = sizeof(pa_instance_1),
-+	.expect_alt_ev = MGMT_EV_ADVERTISING_REMOVED,
-+	.expect_alt_ev_param = pa_instance_1,
-+	.expect_alt_ev_len = sizeof(pa_instance_1),
-+	.expect_hci_list = pa_remove_hci_cmds,
-+};
-+
-+static const struct generic_data pa_subevent_data_no_subevents = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_train,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_train),
-+	.send_opcode = MGMT_OP_SET_PA_SUBEVENT_DATA,
-+	.send_param = pa_subevent_data_0,
-+	.send_len = sizeof(pa_subevent_data_0),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+static const struct generic_data pa_subevent_data_not_supported = {
-+	.setup_settings = settings_powered_le,
-+	.send_opcode = MGMT_OP_SET_PA_SUBEVENT_DATA,
-+	.send_param = pa_subevent_data_0,
-+	.send_len = sizeof(pa_subevent_data_0),
-+	.expect_status = MGMT_STATUS_NOT_SUPPORTED,
-+};
-+
-+static const struct generic_data pa_subevent_data_not_powered = {
-+	.setup_settings = settings_le,
-+	.send_opcode = MGMT_OP_SET_PA_SUBEVENT_DATA,
-+	.send_param = pa_subevent_data_0,
-+	.send_len = sizeof(pa_subevent_data_0),
-+	.expect_status = MGMT_STATUS_REJECTED,
-+};
-+
-+static const struct generic_data pa_subevent_data_no_entries = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pawr_setup_train,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pawr_setup_train),
-+	.send_opcode = MGMT_OP_SET_PA_SUBEVENT_DATA,
-+	.send_param = pa_subevent_data_none,
-+	.send_len = sizeof(pa_subevent_data_none),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+static const struct generic_data pa_subevent_data_short_entry = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pawr_setup_train,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pawr_setup_train),
-+	.send_opcode = MGMT_OP_SET_PA_SUBEVENT_DATA,
-+	.send_param = pa_subevent_data_short,
-+	.send_len = sizeof(pa_subevent_data_short),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+static const struct generic_data pa_subevent_data_trailing = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pawr_setup_train,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pawr_setup_train),
-+	.send_opcode = MGMT_OP_SET_PA_SUBEVENT_DATA,
-+	.send_param = pa_subevent_data_long,
-+	.send_len = sizeof(pa_subevent_data_long),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+/* The train has subevents 0 to 4 */
-+static const struct generic_data pa_subevent_data_no_such_subevent = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pawr_setup_train,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pawr_setup_train),
-+	.send_opcode = MGMT_OP_SET_PA_SUBEVENT_DATA,
-+	.send_param = pa_subevent_data_5,
-+	.send_len = sizeof(pa_subevent_data_5),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+/* The train has response slots 0 to 4 */
-+static const struct generic_data pa_subevent_data_no_such_slot = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pawr_setup_train,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pawr_setup_train),
-+	.send_opcode = MGMT_OP_SET_PA_SUBEVENT_DATA,
-+	.send_param = pa_subevent_data_slots,
-+	.send_len = sizeof(pa_subevent_data_slots),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+static const struct generic_data pa_subevent_data_subevent_twice = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pawr_setup_train,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pawr_setup_train),
-+	.send_opcode = MGMT_OP_SET_PA_SUBEVENT_DATA,
-+	.send_param = pa_subevent_data_same,
-+	.send_len = sizeof(pa_subevent_data_same),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+/* The train has 16 subevents, the HCI command takes 15 entries */
-+static const struct generic_data pa_subevent_data_too_many = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pawr_setup_train_16,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pawr_setup_train_16),
-+	.send_opcode = MGMT_OP_SET_PA_SUBEVENT_DATA,
-+	.send_param = pa_subevent_data_16,
-+	.send_len = sizeof(pa_subevent_data_16),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+/* The controller refuses data it has not asked for yet */
-+static const struct generic_data pa_subevent_data_no_request = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pawr_setup_train_slow,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pawr_setup_train_slow),
-+	.send_opcode = MGMT_OP_SET_PA_SUBEVENT_DATA,
-+	.send_param = pa_subevent_data_0,
-+	.send_len = sizeof(pa_subevent_data_0),
-+	.expect_status = MGMT_STATUS_BUSY,
-+	.expect_hci_command = BT_HCI_CMD_LE_SET_PA_SUBEVENT_DATA,
-+	.expect_hci_param = hci_pa_subevent_data_0,
-+	.expect_hci_len = sizeof(hci_pa_subevent_data_0),
-+};
-+
-+/* What a test sends when the controller asks for subevent data, and the
-+ * status it expects for each command.
-+ */
-+struct pawr_answer {
-+	const void *param;
-+	uint16_t len;
-+	uint8_t status;
-+};
-+
-+static const uint8_t pawr_data_request_all[] = {
-+	0x01, /* instance */
-+	0x00, /* subevent_start */
-+	0x05, /* subevent_data_count */
-+};
-+
-+static const struct pawr_answer pawr_answers_one[] = {
-+	{ pa_subevent_data_0, sizeof(pa_subevent_data_0),
-+						MGMT_STATUS_SUCCESS },
-+	{ }
-+};
-+
-+/* Both commands are out before the controller answers the first */
-+static const struct pawr_answer pawr_answers_two[] = {
-+	{ pa_subevent_data_0, sizeof(pa_subevent_data_0),
-+						MGMT_STATUS_SUCCESS },
-+	{ pa_subevent_data_1, sizeof(pa_subevent_data_1),
-+						MGMT_STATUS_SUCCESS },
-+	{ }
-+};
-+
-+/* The controller takes the data of a subevent once */
-+static const struct pawr_answer pawr_answers_twice[] = {
-+	{ pa_subevent_data_0, sizeof(pa_subevent_data_0),
-+						MGMT_STATUS_SUCCESS },
-+	{ pa_subevent_data_0, sizeof(pa_subevent_data_0),
-+						MGMT_STATUS_BUSY },
-+	{ pa_subevent_data_1, sizeof(pa_subevent_data_1),
-+						MGMT_STATUS_SUCCESS },
-+	{ }
-+};
-+
-+/* The train has subevents 0 to 4. The kernel refuses the first command
-+ * and the second one still gets through.
-+ */
-+static const struct pawr_answer pawr_answers_refused[] = {
-+	{ pa_subevent_data_5, sizeof(pa_subevent_data_5),
-+						MGMT_STATUS_INVALID_PARAMS },
-+	{ pa_subevent_data_0, sizeof(pa_subevent_data_0),
-+						MGMT_STATUS_SUCCESS },
-+	{ }
-+};
-+
-+static const struct generic_data pawr_data_request = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pawr_setup_train,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pawr_setup_train),
-+};
-+
-+static const struct generic_data pawr_answer_success = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pawr_setup_train,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pawr_setup_train),
-+	.expect_hci_command = BT_HCI_CMD_LE_SET_PA_SUBEVENT_DATA,
-+	.expect_hci_param = hci_pa_subevent_data_0,
-+	.expect_hci_len = sizeof(hci_pa_subevent_data_0),
-+	.send_param = pawr_answers_one,
-+};
-+
-+static const struct generic_data pawr_answer_two = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pawr_setup_train,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pawr_setup_train),
-+	.send_param = pawr_answers_two,
-+};
-+
-+/* The second answer has to be out before the controller asks again: the
-+ * slow train leaves 2 s for it
-+ */
-+static const struct generic_data pawr_answer_twice = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pawr_setup_train_slow,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pawr_setup_train_slow),
-+	.send_param = pawr_answers_twice,
-+};
-+
-+static const struct generic_data pawr_answer_refused = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pawr_setup_train,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pawr_setup_train),
-+	.send_param = pawr_answers_refused,
-+};
-+
-+static void pawr_answer_callback(uint8_t status, uint16_t length,
-+					const void *param, void *user_data)
-+{
-+	struct test_data *data = tester_get_data();
-+	const struct pawr_answer *answer = user_data;
-+
-+	tester_print("Set PA Subevent Data: %s (0x%02x)",
-+					mgmt_errstr(status), status);
-+
-+	if (status != answer->status) {
-+		tester_warn("Expected status 0x%02x", answer->status);
-+		tester_test_failed();
-+		return;
-+	}
-+
-+	if (status == MGMT_STATUS_SUCCESS &&
-+			(length != sizeof(pa_instance_1) ||
-+			memcmp(param, pa_instance_1, length))) {
-+		tester_warn("Unexpected return parameters");
-+		tester_test_failed();
-+		return;
-+	}
-+
-+	test_condition_complete(data);
-+}
-+
-+static void pawr_data_request_callback(uint16_t index, uint16_t length,
-+					const void *param, void *user_data)
-+{
-+	struct test_data *data = tester_get_data();
-+	const struct generic_data *test = data->test_data;
-+	const struct pawr_answer *answer = test->send_param;
-+
-+	/* Only the first request of the train is answered */
-+	if (!data->mgmt_alt_ev_id)
-+		return;
-+
-+	mgmt_unregister(data->mgmt_alt, data->mgmt_alt_ev_id);
-+	data->mgmt_alt_ev_id = 0;
-+
-+	if (length != sizeof(pawr_data_request_all) ||
-+			memcmp(param, pawr_data_request_all, length)) {
-+		tester_warn("Unexpected data request:");
-+		util_hexdump('>', param, length, print_debug, "");
-+		tester_test_failed();
-+		return;
-+	}
-+
-+	for (; answer && answer->param; answer++) {
-+		test_add_condition(data);
-+
-+		/* Not mgmt_send(), which waits for the reply to the first
-+		 * command before it sends the second.
-+		 */
-+		mgmt_send_nowait(data->mgmt, MGMT_OP_SET_PA_SUBEVENT_DATA,
-+					data->mgmt_index, answer->len,
-+					answer->param, pawr_answer_callback,
-+					(void *) answer, NULL);
-+	}
-+
-+	test_condition_complete(data);
-+}
-+
-+/* Wait for the first data request of the train and answer it */
-+static void test_pawr_answer(const void *test_data)
-+{
-+	struct test_data *data = tester_get_data();
-+	const struct generic_data *test = data->test_data;
-+
-+	if (test->expect_hci_command) {
-+		hciemu_add_central_post_command_hook(data->hciemu,
-+						command_hci_callback, data);
-+		test_add_condition(data);
-+	}
-+
-+	data->mgmt_alt_ev_id = mgmt_register(data->mgmt_alt,
-+					MGMT_EV_PA_SUBEVENT_DATA_REQUEST,
-+					data->mgmt_index,
-+					pawr_data_request_callback,
-+					NULL, NULL);
-+	test_add_condition(data);
-+}
-+
- static const uint8_t add_advertising_param_empty[] = {
- 	0x01,			/* adv instance */
- 	0x00, 0x00, 0x00, 0x00,	/* flags: none */
-@@ -12710,6 +14454,676 @@ static void test_command_generic(const void *test_data)
- 	test_add_condition(data);
- }
- 
-+static void pa_refused_data_callback(uint8_t status, uint16_t length,
-+					const void *param, void *user_data)
-+{
-+	struct test_data *data = tester_get_data();
-+
-+	tester_print("Add Extended Advertising Data: %s (0x%02x)",
-+					mgmt_errstr(status), status);
-+
-+	if (status != MGMT_STATUS_INVALID_PARAMS) {
-+		tester_warn("Expected status 0x%02x",
-+					MGMT_STATUS_INVALID_PARAMS);
-+		tester_test_failed();
-+		return;
-+	}
-+
-+	test_command_generic(data->test_data);
-+	test_condition_complete(data);
-+}
-+
-+/* Send Add Extended Advertising Data with scan response data, which the
-+ * kernel refuses for a periodic instance, before the command of the test.
-+ */
-+static void test_pa_refused_data(const void *test_data)
-+{
-+	struct test_data *data = tester_get_data();
-+
-+	mgmt_send(data->mgmt, MGMT_OP_ADD_EXT_ADV_DATA, data->mgmt_index,
-+				sizeof(pa_ext_adv_data_scan_rsp),
-+				pa_ext_adv_data_scan_rsp,
-+				pa_refused_data_callback, NULL, NULL);
-+	test_add_condition(data);
-+}
-+
-+/* The set of a periodic instance which still waits for its data is left
-+ * alone, and without Set Advertising handle 0x00 is not enabled. The user
-+ * data is the handle of the instance, with PA_QUIET_GLOBAL if handle 0x00
-+ * may be enabled.
-+ */
-+#define PA_QUIET_GLOBAL	0x100
-+
-+static bool pa_quiet_params_hook(const void *data, uint16_t len,
-+							void *user_data)
-+{
-+	const struct bt_hci_cmd_le_set_ext_adv_params *cp = data;
-+	uint8_t handle = PTR_TO_UINT(user_data);
-+
-+	if (len >= sizeof(*cp) && cp->handle == handle) {
-+		tester_warn("Parameters set for handle 0x%02x", handle);
-+		tester_test_failed();
-+	}
-+
-+	return true;
-+}
-+
-+static bool pa_quiet_enable_hook(const void *data, uint16_t len,
-+							void *user_data)
-+{
-+	const struct bt_hci_cmd_le_set_ext_adv_enable *cp = data;
-+	const struct bt_hci_cmd_ext_adv_set *set = data + sizeof(*cp);
-+	unsigned int quiet = PTR_TO_UINT(user_data);
-+	uint8_t handle = quiet;
-+
-+	if (len < sizeof(*cp) + sizeof(*set) || !cp->enable)
-+		return true;
-+
-+	if (set->handle == handle) {
-+		tester_warn("Handle 0x%02x enabled", handle);
-+		tester_test_failed();
-+	} else if (!set->handle && !(quiet & PA_QUIET_GLOBAL)) {
-+		tester_warn("Handle 0x00 enabled without Set Advertising");
-+		tester_test_failed();
-+	}
-+
-+	return true;
-+}
-+
-+static void pa_quiet_add_hooks(struct test_data *data, unsigned int quiet)
-+{
-+	hciemu_add_hook(data->hciemu, HCIEMU_HOOK_PRE_CMD,
-+					BT_HCI_CMD_LE_SET_EXT_ADV_PARAMS,
-+					pa_quiet_params_hook,
-+					UINT_TO_PTR(quiet));
-+	hciemu_add_hook(data->hciemu, HCIEMU_HOOK_PRE_CMD,
-+					BT_HCI_CMD_LE_SET_EXT_ADV_ENABLE,
-+					pa_quiet_enable_hook,
-+					UINT_TO_PTR(quiet));
-+}
-+
-+static void pa_quiet_adv_on_callback(uint8_t status, uint16_t length,
-+					const void *param, void *user_data)
-+{
-+	struct test_data *data = tester_get_data();
-+
-+	tester_print("Set Advertising on: %s (0x%02x)", mgmt_errstr(status),
-+								status);
-+
-+	if (status != MGMT_STATUS_SUCCESS) {
-+		tester_test_failed();
-+		return;
-+	}
-+
-+	test_command_generic(data->test_data);
-+	test_condition_complete(data);
-+}
-+
-+/* Set Advertising on, then the command of the test (Set Advertising off):
-+ * the kernel advertises the instances again then.
-+ */
-+static void pa_quiet_adv_toggle(struct test_data *data)
-+{
-+	pa_quiet_add_hooks(data, 0x01 | PA_QUIET_GLOBAL);
-+
-+	mgmt_send(data->mgmt, MGMT_OP_SET_ADVERTISING, data->mgmt_index,
-+				sizeof(set_adv_on_param), set_adv_on_param,
-+				pa_quiet_adv_on_callback, NULL, NULL);
-+	test_add_condition(data);
-+}
-+
-+/* Set Advertising on, then off, with instance 1 waiting for its data */
-+static void test_pa_pending_adv_toggle(const void *test_data)
-+{
-+	pa_quiet_adv_toggle(tester_get_data());
-+}
-+
-+static bool pa_force_suspend(struct test_data *data, bool enable)
-+{
-+	struct vhci *vhci = hciemu_get_vhci(data->hciemu);
-+
-+	tester_print("%s via force_suspend", enable ? "Suspend" : "Resume");
-+
-+	if (vhci_set_force_suspend(vhci, enable)) {
-+		tester_warn("Unable to set force_suspend");
-+		tester_test_failed();
-+		return false;
-+	}
-+
-+	return true;
-+}
-+
-+/* The command of the test while advertising is paused */
-+static void test_pa_paused_command(const void *test_data)
-+{
-+	struct test_data *data = tester_get_data();
-+
-+	if (!pa_force_suspend(data, true))
-+		return;
-+
-+	test_command_generic(test_data);
-+}
-+
-+/* Pause and resume advertising: instance 2, which waits for its data, is not
-+ * advertised then.
-+ */
-+static void test_pa_pending_resume(const void *test_data)
-+{
-+	struct test_data *data = tester_get_data();
-+
-+	pa_quiet_add_hooks(data, 0x02);
-+
-+	if (!pa_force_suspend(data, true) || !pa_force_suspend(data, false))
-+		return;
-+
-+	test_command_generic(test_data);
-+}
-+
-+/* A second MGMT socket for commands which have to reach the kernel while it
-+ * waits for the controller: a command written to it is handled before the
-+ * write returns, where one sent through the mainloop is not.
-+ */
-+static struct io *pa_raw_io;
-+static uint16_t pa_raw_opcode;
-+static unsigned int pa_raw_replies;
-+static bool pa_raw_busy;
-+
-+static bool pa_raw_send(uint16_t opcode, uint16_t index, const void *param,
-+								uint16_t len)
-+{
-+	uint8_t buf[MGMT_HDR_SIZE + 32];
-+	struct mgmt_hdr *hdr = (void *) buf;
-+
-+	if (!pa_raw_io || len > sizeof(buf) - MGMT_HDR_SIZE)
-+		return false;
-+
-+	hdr->opcode = cpu_to_le16(opcode);
-+	hdr->index = cpu_to_le16(index);
-+	hdr->len = cpu_to_le16(len);
-+	memcpy(buf + MGMT_HDR_SIZE, param, len);
-+
-+	if (write(io_get_fd(pa_raw_io), buf, MGMT_HDR_SIZE + len) !=
-+							MGMT_HDR_SIZE + len)
-+		return false;
-+
-+	pa_raw_replies++;
-+
-+	return true;
-+}
-+
-+/* The answers to the queued commands, of which the one to the last has to be
-+ * Busy, then the command of the test
-+ */
-+static bool pa_raw_read(struct io *io, void *user_data)
-+{
-+	struct test_data *data = tester_get_data();
-+	uint8_t buf[512];
-+	const struct mgmt_hdr *hdr = (void *) buf;
-+	const struct mgmt_ev_cmd_status *ev = (void *) (buf + MGMT_HDR_SIZE);
-+	uint16_t event;
-+	ssize_t len;
-+
-+	len = read(io_get_fd(io), buf, sizeof(buf));
-+	if (len < (ssize_t) (MGMT_HDR_SIZE + sizeof(*ev)))
-+		return true;
-+
-+	event = le16_to_cpu(hdr->opcode);
-+	if (event != MGMT_EV_CMD_COMPLETE && event != MGMT_EV_CMD_STATUS)
-+		return true;
-+
-+	tester_print("%s: %s (0x%02x)", mgmt_opstr(le16_to_cpu(ev->opcode)),
-+					mgmt_errstr(ev->status), ev->status);
-+
-+	if (le16_to_cpu(ev->opcode) == pa_raw_opcode)
-+		pa_raw_busy = ev->status == MGMT_STATUS_BUSY;
-+
-+	if (--pa_raw_replies)
-+		return true;
-+
-+	if (!pa_raw_busy) {
-+		tester_warn("Expected status 0x%02x for %s", MGMT_STATUS_BUSY,
-+						mgmt_opstr(pa_raw_opcode));
-+		tester_test_failed();
-+	} else {
-+		test_command_generic(data->test_data);
-+		test_condition_complete(data);
-+	}
-+
-+	pa_raw_io = NULL;
-+	io_destroy(io);
-+
-+	return false;
-+}
-+
-+static bool pa_raw_open(uint16_t opcode)
-+{
-+	struct sockaddr_hci addr;
-+	int fd;
-+
-+	fd = socket(PF_BLUETOOTH, SOCK_RAW | SOCK_CLOEXEC | SOCK_NONBLOCK,
-+								BTPROTO_HCI);
-+	if (fd < 0)
-+		return false;
-+
-+	memset(&addr, 0, sizeof(addr));
-+	addr.hci_family = AF_BLUETOOTH;
-+	addr.hci_dev = HCI_DEV_NONE;
-+	addr.hci_channel = HCI_CHANNEL_CONTROL;
-+
-+	if (bind(fd, (struct sockaddr *) &addr, sizeof(addr)) < 0) {
-+		close(fd);
-+		return false;
-+	}
-+
-+	pa_raw_io = io_new(fd);
-+	if (!pa_raw_io) {
-+		close(fd);
-+		return false;
-+	}
-+
-+	io_set_close_on_destroy(pa_raw_io, true);
-+	io_set_read_handler(pa_raw_io, pa_raw_read, NULL, NULL);
-+	pa_raw_opcode = opcode;
-+	pa_raw_replies = 0;
-+	pa_raw_busy = false;
-+
-+	return true;
-+}
-+
-+/* The kernel waits for the answer to Write Local Name: the commands are
-+ * queued behind Set Local Name, in this order.
-+ */
-+static bool pa_queued_adv_on_hook(const void *data, uint16_t len,
-+							void *user_data)
-+{
-+	struct test_data *test = tester_get_data();
-+
-+	if (!pa_raw_send(MGMT_OP_ADD_PERIODIC_ADV_PARAMS, test->mgmt_index,
-+					pa_params, sizeof(pa_params)) ||
-+			!pa_raw_send(MGMT_OP_ADD_EXT_ADV_DATA,
-+					test->mgmt_index, pa_ext_adv_data,
-+					sizeof(pa_ext_adv_data)) ||
-+			!pa_raw_send(MGMT_OP_SET_ADVERTISING, test->mgmt_index,
-+					set_adv_on_param,
-+					sizeof(set_adv_on_param))) {
-+		tester_warn("Unable to queue the commands");
-+		tester_test_failed();
-+	}
-+
-+	return true;
-+}
-+
-+/* Queue Set Advertising behind the commands which make instance 1 periodic
-+ * and start its train, on a controller with a single advertising set: it is
-+ * checked again when its turn has come.
-+ */
-+static void test_pa_queued_adv_on(const void *test_data)
-+{
-+	struct test_data *data = tester_get_data();
-+
-+	if (!pa_raw_open(MGMT_OP_SET_ADVERTISING)) {
-+		tester_warn("Unable to open a second MGMT socket");
-+		tester_test_failed();
-+		return;
-+	}
-+
-+	hciemu_add_hook(data->hciemu, HCIEMU_HOOK_PRE_CMD,
-+					BT_HCI_CMD_WRITE_LOCAL_NAME,
-+					pa_queued_adv_on_hook, NULL);
-+
-+	mgmt_send_nowait(data->mgmt, MGMT_OP_SET_LOCAL_NAME, data->mgmt_index,
-+				sizeof(set_adv_set_local_name_param),
-+				set_adv_set_local_name_param, NULL, NULL, NULL);
-+	test_add_condition(data);
-+}
-+
-+static const uint8_t pa_add_advertising_1m[] = {
-+	0x01,			/* adv instance */
-+	0x80, 0x00, 0x00, 0x00,	/* flags: secondary channel LE 1M */
-+	0x00, 0x00,		/* duration: default */
-+	0x00, 0x00,		/* timeout: none */
-+	0x00,			/* adv data len */
-+	0x00,			/* scan rsp len */
-+};
-+
-+static bool pa_raw_with_data;
-+static bool pa_raw_timeout;
-+
-+static bool pa_queued_behind_params_hook(const void *data, uint16_t len,
-+							void *user_data)
-+{
-+	struct test_data *test = tester_get_data();
-+	bool ok;
-+
-+	ok = pa_raw_send(MGMT_OP_ADD_PERIODIC_ADV_PARAMS, test->mgmt_index,
-+						pa_params, sizeof(pa_params));
-+
-+	if (pa_raw_with_data)
-+		ok = ok && pa_raw_send(MGMT_OP_ADD_EXT_ADV_DATA,
-+					test->mgmt_index, pa_ext_adv_data,
-+					sizeof(pa_ext_adv_data));
-+
-+	if (pa_raw_opcode == MGMT_OP_ADD_ADVERTISING)
-+		ok = ok && pa_raw_send(MGMT_OP_ADD_ADVERTISING,
-+					test->mgmt_index, pa_add_advertising_1m,
-+					sizeof(pa_add_advertising_1m));
-+	else if (pa_raw_timeout)
-+		ok = ok && pa_raw_send(MGMT_OP_ADD_EXT_ADV_PARAMS,
-+					test->mgmt_index,
-+					pa_ext_adv_params_timeout,
-+					sizeof(pa_ext_adv_params_timeout));
-+	else
-+		ok = ok && pa_raw_send(MGMT_OP_ADD_EXT_ADV_PARAMS,
-+					test->mgmt_index, pa_ext_adv_params,
-+					sizeof(pa_ext_adv_params));
-+
-+	if (!ok) {
-+		tester_warn("Unable to queue the commands");
-+		tester_test_failed();
-+	}
-+
-+	return true;
-+}
-+
-+/* Queue a command which sets up instance 1 again behind Add Periodic
-+ * Advertising Parameters for it, and behind Add Extended Advertising Data if
-+ * the train is to run: the instance is periodic when the turn of the command
-+ * has come, which is refused then and leaves the instance.
-+ */
-+static void pa_queue_behind_params(uint16_t opcode, bool with_data,
-+								bool timeout)
-+{
-+	struct test_data *data = tester_get_data();
-+
-+	if (!pa_raw_open(opcode)) {
-+		tester_warn("Unable to open a second MGMT socket");
-+		tester_test_failed();
-+		return;
-+	}
-+
-+	pa_raw_with_data = with_data;
-+	pa_raw_timeout = timeout;
-+
-+	hciemu_add_hook(data->hciemu, HCIEMU_HOOK_PRE_CMD,
-+					BT_HCI_CMD_WRITE_LOCAL_NAME,
-+					pa_queued_behind_params_hook, NULL);
-+
-+	mgmt_send_nowait(data->mgmt, MGMT_OP_SET_LOCAL_NAME, data->mgmt_index,
-+				sizeof(set_adv_set_local_name_param),
-+				set_adv_set_local_name_param, NULL, NULL, NULL);
-+	test_add_condition(data);
-+}
-+
-+static void test_pa_queued_params(const void *test_data)
-+{
-+	pa_queue_behind_params(MGMT_OP_ADD_EXT_ADV_PARAMS, true, false);
-+}
-+
-+static void test_pa_queued_ext_params(const void *test_data)
-+{
-+	pa_queue_behind_params(MGMT_OP_ADD_EXT_ADV_PARAMS, false, false);
-+}
-+
-+/* The command which follows Add Periodic Advertising Parameters does not
-+ * change the instance before it is refused either: it would give the instance
-+ * a timeout, which a periodic instance cannot have.
-+ */
-+static void test_pa_queued_ext_params_timeout(const void *test_data)
-+{
-+	pa_queue_behind_params(MGMT_OP_ADD_EXT_ADV_PARAMS, false, true);
-+}
-+
-+static void test_pa_queued_add_adv(const void *test_data)
-+{
-+	pa_queue_behind_params(MGMT_OP_ADD_ADVERTISING, false, false);
-+}
-+
-+static bool pa_drop_cmd_hook(const void *data, uint16_t len, void *user_data)
-+{
-+	return false;
-+}
-+
-+static void pa_failed_data_callback(uint8_t status, uint16_t length,
-+					const void *param, void *user_data)
-+{
-+	struct test_data *data = tester_get_data();
-+
-+	tester_print("Add Extended Advertising Data: %s (0x%02x)",
-+					mgmt_errstr(status), status);
-+
-+	if (status == MGMT_STATUS_SUCCESS) {
-+		tester_warn("Expected an error");
-+		tester_test_failed();
-+		return;
-+	}
-+
-+	test_command_generic(data->test_data);
-+	test_condition_complete(data);
-+}
-+
-+/* The controller does not answer LE Set Extended Advertising Data, so Add
-+ * Extended Advertising Data fails: the instance which waited for its data is
-+ * removed, as one which is not periodic.
-+ */
-+static void test_pa_failed_data(const void *test_data)
-+{
-+	struct test_data *data = tester_get_data();
-+
-+	hciemu_add_hook(data->hciemu, HCIEMU_HOOK_PRE_CMD,
-+					BT_HCI_CMD_LE_SET_EXT_ADV_DATA,
-+					pa_drop_cmd_hook, NULL);
-+
-+	mgmt_send(data->mgmt, MGMT_OP_ADD_EXT_ADV_DATA, data->mgmt_index,
-+				sizeof(pa_ext_adv_data), pa_ext_adv_data,
-+				pa_failed_data_callback, NULL, NULL);
-+	test_add_condition(data);
-+}
-+
-+static const struct generic_data pa_failed_data = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_periodic,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_periodic),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pa_params,
-+	.send_len = sizeof(pa_params),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+static pid_t pa_reset_pid;
-+
-+static void pa_reset_done(void *user_data)
-+{
-+	struct test_data *data = tester_get_data();
-+	int status;
-+
-+	if (waitpid(pa_reset_pid, &status, WNOHANG) != pa_reset_pid ||
-+			!WIFEXITED(status) || WEXITSTATUS(status)) {
-+		tester_warn("Unable to reset the controller");
-+		tester_test_failed();
-+		return;
-+	}
-+
-+	test_command_generic(data->test_data);
-+}
-+
-+/* Reset the controller as hciconfig does, which closes and opens it without
-+ * powering it off. The ioctl waits for the controller, which is emulated in
-+ * this process: another one calls it.
-+ */
-+static void test_pa_reset(const void *test_data)
-+{
-+	struct test_data *data = tester_get_data();
-+	int fd;
-+
-+	pa_reset_pid = fork();
-+	if (pa_reset_pid < 0) {
-+		tester_warn("Unable to fork");
-+		tester_test_failed();
-+		return;
-+	}
-+
-+	if (!pa_reset_pid) {
-+		fd = socket(PF_BLUETOOTH, SOCK_RAW | SOCK_CLOEXEC, BTPROTO_HCI);
-+		if (fd < 0 || ioctl(fd, HCIDEVRESET, data->mgmt_index) < 0)
-+			_exit(EXIT_FAILURE);
-+
-+		_exit(EXIT_SUCCESS);
-+	}
-+
-+	tester_wait(2, pa_reset_done, NULL);
-+}
-+
-+/* The controller has lost the train with the reset, so the instance is gone
-+ * as well: there is none to set the parameters for.
-+ */
-+static const struct generic_data pa_reset_train = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_train,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_train),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pa_params,
-+	.send_len = sizeof(pa_params),
-+	.expect_status = MGMT_STATUS_INVALID_PARAMS,
-+};
-+
-+static void pawr_suspended_request(uint16_t index, uint16_t length,
-+					const void *param, void *user_data)
-+{
-+	tester_warn("Subevent data request while suspended");
-+	tester_test_failed();
-+}
-+
-+static void pawr_suspended_resume(void *user_data)
-+{
-+	struct test_data *data = tester_get_data();
-+
-+	mgmt_unregister(data->mgmt_alt, data->mgmt_alt_ev_id);
-+	data->mgmt_alt_ev_id = 0;
-+
-+	if (pa_force_suspend(data, false))
-+		tester_test_passed();
-+}
-+
-+static void pawr_suspended_data_callback(uint8_t status, uint16_t length,
-+					const void *param, void *user_data)
-+{
-+	tester_print("Add Extended Advertising Data: %s (0x%02x)",
-+					mgmt_errstr(status), status);
-+
-+	if (status != MGMT_STATUS_SUCCESS) {
-+		tester_test_failed();
-+		return;
-+	}
-+
-+	tester_wait(2, pawr_suspended_resume, NULL);
-+}
-+
-+/* Suspend, set up a train with responses, and resume some periodic
-+ * advertising intervals later: the host has not been asked for subevent data
-+ * meanwhile. The wake reason does not tell, as the answers to the commands
-+ * count as unexpected events already.
-+ */
-+static void test_pawr_suspended_setup(const void *test_data)
-+{
-+	struct test_data *data = tester_get_data();
-+
-+	if (!pa_force_suspend(data, true))
-+		return;
-+
-+	data->mgmt_alt_ev_id = mgmt_register(data->mgmt_alt,
-+					MGMT_EV_PA_SUBEVENT_DATA_REQUEST,
-+					data->mgmt_index,
-+					pawr_suspended_request, NULL, NULL);
-+
-+	mgmt_send(data->mgmt, MGMT_OP_ADD_EXT_ADV_PARAMS, data->mgmt_index,
-+				sizeof(pa_ext_adv_params), pa_ext_adv_params,
-+				NULL, NULL, NULL);
-+	mgmt_send(data->mgmt, MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+				data->mgmt_index, sizeof(pawr_params),
-+				pawr_params, NULL, NULL, NULL);
-+	mgmt_send(data->mgmt, MGMT_OP_ADD_EXT_ADV_DATA, data->mgmt_index,
-+				sizeof(pa_ext_adv_data), pa_ext_adv_data,
-+				pawr_suspended_data_callback, NULL, NULL);
-+}
-+
-+static void pawr_cycle_data_callback(uint8_t status, uint16_t length,
-+					const void *param, void *user_data)
-+{
-+	struct test_data *data = tester_get_data();
-+
-+	tester_print("Add Extended Advertising Data: %s (0x%02x)",
-+					mgmt_errstr(status), status);
-+
-+	if (status != MGMT_STATUS_SUCCESS) {
-+		tester_test_failed();
-+		return;
-+	}
-+
-+	test_pawr_answer(data->test_data);
-+}
-+
-+static void pawr_cycle_on_callback(uint8_t status, uint16_t length,
-+					const void *param, void *user_data)
-+{
-+	struct test_data *data = tester_get_data();
-+
-+	tester_print("Set Powered on: %s (0x%02x)", mgmt_errstr(status),
-+									status);
-+
-+	if (status != MGMT_STATUS_SUCCESS) {
-+		tester_test_failed();
-+		return;
-+	}
-+
-+	mgmt_send(data->mgmt, MGMT_OP_ADD_EXT_ADV_PARAMS, data->mgmt_index,
-+				sizeof(pa_ext_adv_params), pa_ext_adv_params,
-+				NULL, NULL, NULL);
-+	mgmt_send(data->mgmt, MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+				data->mgmt_index, sizeof(pawr_params),
-+				pawr_params, NULL, NULL, NULL);
-+	mgmt_send(data->mgmt, MGMT_OP_ADD_EXT_ADV_DATA, data->mgmt_index,
-+				sizeof(pa_ext_adv_data), pa_ext_adv_data,
-+				pawr_cycle_data_callback, NULL, NULL);
-+}
-+
-+static void pawr_cycle_off_callback(uint8_t status, uint16_t length,
-+					const void *param, void *user_data)
-+{
-+	struct test_data *data = tester_get_data();
-+	static const uint8_t on[] = { 0x01 };
-+
-+	tester_print("Set Powered off: %s (0x%02x)", mgmt_errstr(status),
-+									status);
-+
-+	if (status != MGMT_STATUS_SUCCESS) {
-+		tester_test_failed();
-+		return;
-+	}
-+
-+	if (!pa_force_suspend(data, false))
-+		return;
-+
-+	mgmt_send(data->mgmt, MGMT_OP_SET_POWERED, data->mgmt_index,
-+				sizeof(on), on, pawr_cycle_on_callback,
-+				NULL, NULL);
-+}
-+
-+/* Power the controller off while the host is suspended, resume, and power it
-+ * on: a train with responses which is set up then asks for its data.
-+ */
-+static void test_pawr_suspended_power_cycle(const void *test_data)
-+{
-+	struct test_data *data = tester_get_data();
-+	static const uint8_t off[] = { 0x00 };
-+
-+	if (!pa_force_suspend(data, true))
-+		return;
-+
-+	mgmt_send(data->mgmt, MGMT_OP_SET_POWERED, data->mgmt_index,
-+				sizeof(off), off, pawr_cycle_off_callback,
-+				NULL, NULL);
-+}
-+
- static void test_command_rfkill_blocked(const void *test_data)
- {
- 	struct test_data *data = tester_get_data();
-@@ -13927,6 +16341,100 @@ static const uint8_t resume_state_param_non_bt_wake[] = {
- 	0x00
- };
- 
-+/* A suspended host is not asked for subevent data, and the train is back after
-+ * the resume.
-+ */
-+static const struct generic_data pawr_suspend_resume = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pawr_setup_train,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pawr_setup_train),
-+	.expect_alt_ev = MGMT_EV_CONTROLLER_RESUME,
-+	.expect_alt_ev_param = resume_state_param_non_bt_wake,
-+	.expect_alt_ev_len = sizeof(resume_state_param_non_bt_wake),
-+};
-+
-+static void pawr_resume(void *user_data)
-+{
-+	pa_force_suspend(tester_get_data(), false);
-+}
-+
-+/* Suspend for some periodic advertising intervals, then resume: the controller
-+ * has not asked for subevent data meanwhile, which would be an unexpected wake
-+ * reason.
-+ */
-+static void test_pawr_suspend_resume(const void *test_data)
-+{
-+	struct test_data *data = tester_get_data();
-+
-+	test_command_generic(test_data);
-+
-+	if (!pa_force_suspend(data, true))
-+		return;
-+
-+	tester_wait(2, pawr_resume, NULL);
-+}
-+
-+static void pawr_resume_request(void *user_data)
-+{
-+	struct test_data *data = tester_get_data();
-+
-+	if (!pa_force_suspend(data, false))
-+		return;
-+
-+	test_pawr_answer(data->test_data);
-+}
-+
-+/* The train asks for subevent data again once the host has resumed */
-+static void test_pawr_resume_request(const void *test_data)
-+{
-+	if (!pa_force_suspend(tester_get_data(), true))
-+		return;
-+
-+	tester_wait(1, pawr_resume_request, NULL);
-+}
-+
-+static const uint8_t pa_add_advertising_2[] = {
-+	0x02,			/* adv instance */
-+	0x00, 0x00, 0x00, 0x00,	/* flags: none */
-+	0x00, 0x00,		/* duration: default */
-+	0x00, 0x00,		/* timeout: none */
-+	0x00,			/* adv data len */
-+	0x00,			/* scan rsp len */
-+};
-+
-+static const struct setup_mgmt_cmd pa_setup_periodic_other[] = {
-+	{
-+		.send_opcode = MGMT_OP_ADD_EXT_ADV_PARAMS,
-+		.send_param = pa_ext_adv_params,
-+		.send_len = sizeof(pa_ext_adv_params),
-+	},
-+	{
-+		.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+		.send_param = pa_params,
-+		.send_len = sizeof(pa_params),
-+	},
-+	{
-+		.send_opcode = MGMT_OP_ADD_ADVERTISING,
-+		.send_param = pa_add_advertising_2,
-+		.send_len = sizeof(pa_add_advertising_2),
-+	},
-+};
-+
-+/* A periodic instance which waits for its data is not done because another
-+ * instance has been added: its parameters can still be set.
-+ */
-+static const struct generic_data pa_params_after_other = {
-+	.setup_settings = settings_powered_le,
-+	.setup_mgmt_cmd_arr = pa_setup_periodic_other,
-+	.setup_mgmt_cmd_arr_size = ARRAY_SIZE(pa_setup_periodic_other),
-+	.send_opcode = MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
-+	.send_param = pawr_params,
-+	.send_len = sizeof(pawr_params),
-+	.expect_status = MGMT_STATUS_SUCCESS,
-+	.expect_param = pa_instance_1,
-+	.expect_len = sizeof(pa_instance_1),
-+};
-+
- static const struct generic_data suspend_resume_success_1 = {
- 	.setup_settings = settings_powered,
- 	.expect_alt_ev = MGMT_EV_CONTROLLER_SUSPEND,
-@@ -16279,6 +18787,330 @@ int main(int argc, char *argv[])
- 				setup_add_ext_adv_on_off,
- 				test_command_generic);
- 
-+	test_bredrle52("Add Periodic Adv Params - Success",
-+				&pa_params_success,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52("Add Periodic Adv Params - Success (2nd instance)",
-+				&pa_params_success_2,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52("Add Periodic Adv Params - Not powered",
-+				&pa_params_not_powered,
-+				NULL, test_command_generic);
-+
-+	test_bredrle52("Add Periodic Adv Params - No instance",
-+				&pa_params_no_instance,
-+				NULL, test_command_generic);
-+
-+	test_bredrle52("Add Periodic Adv Params - Connectable",
-+				&pa_params_connectable,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52("Add Periodic Adv Params - Legacy PDUs",
-+				&pa_params_legacy,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52("Add Periodic Adv Params - Interval too short",
-+				&pa_params_short_interval,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52("Add Periodic Adv Params - Min above max interval",
-+				&pa_params_min_above_max,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle50("Add Periodic Adv Params - Not supported (5.0)",
-+				&pa_params_not_supported,
-+				NULL, test_command_generic);
-+
-+	test_bredrle52("Add Periodic Adv Params - PAwR not supported (5.2)",
-+				&pawr_params_not_supported,
-+				NULL, test_command_generic);
-+
-+	test_bredrle60("Add Periodic Adv Params - PAwR Success",
-+				&pawr_params_success,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle60("Add Periodic Adv Params - PAwR too many subevents",
-+				&pawr_params_too_many_subevents,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52("Add Periodic Adv Params - Longer command",
-+				&pa_params_long_success,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52("Add Periodic Adv Params - Longer command, not zero",
-+				&pa_params_long_set_invalid,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52_full("Add Periodic Adv Params - Advertising paused",
-+				&pa_params_advertising,
-+				setup_command_generic, test_pa_paused_command,
-+				10);
-+
-+	test_bredrle52_full("Add Ext Adv Params - Queued behind periodic",
-+				&pa_queued_params,
-+				setup_command_generic, test_pa_queued_params,
-+				10);
-+
-+	test_bredrle52_full("Set Advertising - Off with pending periodic",
-+				&pa_pending_adv_off,
-+				setup_command_generic,
-+				test_pa_pending_adv_toggle, 10);
-+
-+	test_bredrle52_full("Resume - Pending periodic instance",
-+				&pa_pending_resume,
-+				setup_command_generic, test_pa_pending_resume,
-+				10);
-+
-+	test_bredrle60("Add Periodic Adv Params - Again before the data",
-+				&pa_params_again,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52("Add Periodic Adv Params - Scannable",
-+				&pa_params_scannable,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52("Add Periodic Adv Params - Instance advertising",
-+				&pa_params_advertising,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52("Add Periodic Adv Params - Train running",
-+				&pa_params_train_running,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle60("Add Periodic Adv Params - PAwR values, no subevents",
-+				&pa_params_pawr_values_no_subevents,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle60("Add Periodic Adv Params - Subevent interval too short",
-+				&pawr_params_short_subevent_interval,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle60("Add Periodic Adv Params - Subevents beyond interval",
-+				&pawr_params_subevents_beyond_interval,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle60("Add Periodic Adv Params - No response slot delay",
-+				&pawr_params_no_slot_delay,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle60("Add Periodic Adv Params - Slots beyond the subevent",
-+				&pawr_params_slots_beyond_subevent,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52("Add Ext Adv Data - Periodic Success",
-+				&pa_start_success,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52("Add Ext Adv Data - Periodic with scan response",
-+				&pa_start_scan_rsp,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52("Add Ext Adv Data - Periodic after a refused one",
-+				&pa_refused_start,
-+				setup_command_generic, test_pa_refused_data);
-+
-+	test_bredrle52("Add Ext Adv Params - Periodic instance",
-+				&pa_ext_adv_params_periodic,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52("Add Ext Adv Params - Periodic train running",
-+				&pa_ext_adv_params_train_running,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52("Add Advertising - Periodic train running",
-+				&pa_add_advertising_train_running,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle50("Add Periodic Adv Data - Not supported (5.0)",
-+				&pa_data_not_supported,
-+				NULL, test_command_generic);
-+
-+	test_bredrle52("Add Periodic Adv Data - Success",
-+				&pa_data_success,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52("Add Periodic Adv Data - Success (train running)",
-+				&pa_data_success_running,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52("Add Periodic Adv Data - Not periodic",
-+				&pa_data_not_periodic,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52("Add Periodic Adv Data - Invalid length",
-+				&pa_data_invalid_len,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52("Add Periodic Adv Data - Invalid structure",
-+				&pa_data_invalid_structure,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle60("Add Periodic Adv Data - Instance with subevents",
-+				&pa_data_subevents,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52("Remove Advertising - Periodic Success",
-+				&pa_remove_success,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52("Remove Advertising - Periodic Success (All)",
-+				&pa_remove_all_success,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle60("Remove Advertising - PAwR Success",
-+				&pawr_remove_success,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52("Remove Advertising - Periodic after a refused command",
-+				&pa_refused_remove,
-+				setup_command_generic, test_pa_refused_data);
-+
-+	test_bredrle52("Add Periodic Adv Params - Instance with a timeout",
-+				&pa_params_timeout,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52_full(
-+			"Add Ext Adv Params - Queued behind periodic params",
-+				&pa_queued_behind_params,
-+				setup_command_generic,
-+				test_pa_queued_ext_params, 10);
-+
-+	test_bredrle52_full("Add Advertising - Queued behind periodic params",
-+				&pa_queued_behind_params,
-+				setup_command_generic,
-+				test_pa_queued_add_adv, 10);
-+
-+	test_bredrle60_full("Resume - PAwR set up while suspended",
-+				&pawr_suspended_setup,
-+				NULL, test_pawr_suspended_setup, 10);
-+
-+	test_bredrle52_full(
-+			"Add Ext Adv Params - Timeout behind periodic params",
-+				&pa_queued_behind_params,
-+				setup_command_generic,
-+				test_pa_queued_ext_params_timeout, 10);
-+
-+	test_bredrle52_full("Add Ext Adv Data - Periodic, command fails",
-+				&pa_failed_data,
-+				setup_command_generic, test_pa_failed_data,
-+				10);
-+
-+	test_bredrle52_full("Reset - Periodic train",
-+				&pa_reset_train,
-+				setup_command_generic, test_pa_reset, 10);
-+
-+	test_bredrle60_full("Resume - PAwR after power off while suspended",
-+				&pawr_suspended_setup,
-+				NULL, test_pawr_suspended_power_cycle, 10);
-+
-+	test_bredrle60("Set Advertising - On with single-set PAwR train",
-+				&pawr_1_set_adv_on,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle60("Set Advertising - On with single-set PAwR pending",
-+				&pawr_1_set_pending_adv_on,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle60("Set Connectable - On with single-set PAwR pending",
-+				&pawr_1_set_connectable_pending,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52_full("Set Advertising - On single-set queued periodic",
-+				&pa_1_set_queued_adv_on,
-+				setup_command_generic, test_pa_queued_adv_on,
-+				10);
-+
-+	test_bredrle60_full("Resume - PAwR events masked",
-+				&pawr_suspend_resume,
-+				setup_command_generic,
-+				test_pawr_suspend_resume, 10);
-+
-+	test_bredrle60_full("Resume - PAwR data request",
-+				&pawr_data_request,
-+				setup_command_generic,
-+				test_pawr_resume_request, 10);
-+
-+	test_bredrle60("Set Powered - Off with PAwR train",
-+				&pawr_power_off,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle60("Add Periodic Adv Params - After another instance",
-+				&pa_params_after_other,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52("Set Low Energy - Off with periodic train",
-+				&pa_le_off,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52("Set Powered - Off after a refused periodic start",
-+				&pa_refused_power_off,
-+				setup_command_generic, test_pa_refused_data);
-+
-+	test_bredrle60("Set PA Subevent Data - No subevents",
-+				&pa_subevent_data_no_subevents,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle52("Set PA Subevent Data - Not supported (5.2)",
-+				&pa_subevent_data_not_supported,
-+				NULL, test_command_generic);
-+
-+	test_bredrle60("Set PA Subevent Data - Not powered",
-+				&pa_subevent_data_not_powered,
-+				NULL, test_command_generic);
-+
-+	test_bredrle60("Set PA Subevent Data - No entries",
-+				&pa_subevent_data_no_entries,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle60("Set PA Subevent Data - Entry beyond the packet",
-+				&pa_subevent_data_short_entry,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle60("Set PA Subevent Data - Octets after the entries",
-+				&pa_subevent_data_trailing,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle60("Set PA Subevent Data - No such subevent",
-+				&pa_subevent_data_no_such_subevent,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle60("Set PA Subevent Data - No such response slot",
-+				&pa_subevent_data_no_such_slot,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle60("Set PA Subevent Data - Subevent twice",
-+				&pa_subevent_data_subevent_twice,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle60("Set PA Subevent Data - Too many entries",
-+				&pa_subevent_data_too_many,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle60("Set PA Subevent Data - No request",
-+				&pa_subevent_data_no_request,
-+				setup_command_generic, test_command_generic);
-+
-+	test_bredrle60("PA Subevent Data Request - Success",
-+				&pawr_data_request,
-+				setup_command_generic, test_pawr_answer);
-+
-+	test_bredrle60("Set PA Subevent Data - Success",
-+				&pawr_answer_success,
-+				setup_command_generic, test_pawr_answer);
-+
-+	test_bredrle60("Set PA Subevent Data - Success (two commands)",
-+				&pawr_answer_two,
-+				setup_command_generic, test_pawr_answer);
-+
-+	test_bredrle60_full("Set PA Subevent Data - Sent twice",
-+				&pawr_answer_twice,
-+				setup_command_generic, test_pawr_answer, 5);
-+
-+	test_bredrle60("Set PA Subevent Data - Success after a refused one",
-+				&pawr_answer_refused,
-+				setup_command_generic, test_pawr_answer);
- 
- 	/* MGMT_OP_SET_DEVICE_ID
- 	 * Using Bluetooth SIG for source.
+Changes in v15:
+- block/blk-nvmem: initialize the block size of the block device before
+  reading through its page cache. A block device that was never opened
+  still has the block size its inode was created with, which does not
+  necessarily divide the size of the device, and the read of the last
+  block failed with -EIO after running past the end of it (sashiko)
+- block/genhd: unregister the NVMEM device of the whole disk once the
+  disk is marked dead, instead of before the freeze. nvmem_unregister()
+  could otherwise wait for a reader that is itself waiting for an
+  unfreeze that only happens after disk->open_mutex is released (sashiko)
+- block/bdev: test bd_nvmem under disk->open_mutex, the lock it is
+  published under, rather than before claiming the block device, so that
+  an exclusive opener cannot race the NVMEM registration. bd_nvmem is now
+  only ever accessed under that mutex, so the READ_ONCE()/WRITE_ONCE()
+  pairs are gone (sashiko)
+- block/blk-nvmem: flag the firmware node of the block device as
+  initialized without a driver while it provides NVMEM cells. The block
+  device owns that node but never binds a driver to it, which left
+  fw_devlink waiting for one on behalf of the cell consumers (sashiko)
+- Link to v14: https://lore.kernel.org/r/20261201-block-as-nvmem-v14-0-3a07f4ff246c@oss.qualcomm.com
+
+Changes in v14:
+- block/blk-nvmem: read through the block device page cache instead of
+  opening the device, so that a read never takes disk->open_mutex. This
+  also drops the per-read BLK_OPEN_EXCL open, whose only purpose was to
+  keep other exclusive openers away (moved to bdev_open).
+- block/blk-nvmem: with that out of the way, register and unregister the
+  NVMEM device synchronously again. The v13 ordered workqueue is gone,
+  and so is the window in which the NVMEM device outlived the block
+  device it is a child of (sashiko)
+- block/bdev: refuse exclusive openers of a block device that provides
+  NVMEM cells, which is what the per-read exclusive open was really
+  meant to achieve. Plain openers are unaffected (Christoph)
+- Link to v13: https://lore.kernel.org/r/20261123-block-as-nvmem-v13-0-96ffe1f59332@oss.qualcomm.com
+
+Changes in v13:
+- block/blk-nvmem: defer the NVMEM registration and removal to an ordered
+  workqueue, fixing the self-deadlock on disk->open_mutex when a layout
+  driver reads the device from nvmem_register(), and the ABBA deadlock
+  between disk->open_mutex and nvmem->srcu in nvmem_unregister() (sashiko)
+- block/blk-nvmem: use bdev_fput() to yield the exclusive claim
+  synchronously instead of deferring it through fput() (sashiko)
+- block/blk-nvmem: sample the block device size when queuing the
+  registration, so that the validated value is the one handed to the
+  NVMEM core
+- Link to v12: https://lore.kernel.org/r/20261102-block-as-nvmem-v12-0-f4a2a681087d@oss.qualcomm.com
+
+Changes in v12:
+- Simplify the series and remove consumer changes (BT/Net) that will be
+  submitted separately.
+- Link to v11: https://lore.kernel.org/r/20261015-block-as-nvmem-v11-0-f890ac74f87d@oss.qualcomm.com
+
+Changes in v11:
+- Rebase on linux-next + resend
+- Link to v10: https://lore.kernel.org/r/20260806-block-as-nvmem-v10-0-be598b2a5606@oss.qualcomm.com
+
+Changes in v10:
+- block/blk-nvmem: simplify read error handling (Christoph)
+- block/blk-nvmem: verify dev_t wasn't reassigned before reading (sashiko)
+- block/blk-nvmem: drop __free() cleanup for explicit of_node_put() (Christoph)
+- block/blk-nvmem: init static nvmem_config fields at declaration (Christoph)
+- block/partitions/of: fix fwnode ref leak on skip/abort/error paths (sashiko)
+- Link to v9: https://lore.kernel.org/r/20260730-block-as-nvmem-v9-0-f72935817dbf@oss.qualcomm.com
+
+Changes in v9:
+- Add nvmem support for partition blocks, not only disk (Christoph)
+- Prevent concurrent exclusive access to the block device on read (Christoph)
+- Add comment about nvmem being a side channel for block device access (Christoph)
+- Link to v8: https://lore.kernel.org/r/20260703-block-as-nvmem-v8-0-98ae32bfc49a@oss.qualcomm.com
+
+Changes in v8:
+- block: Fix bdev->bd_nvmem on registering failure (sashiko)
+- net: of_net: of_get_nvmem_eui48() now also rejects all-ones cells (sashiko)
+- Bluetooth: mgmt: account for HCI_QUIRK_USE_BDADDR_NVMEM in
+  is_configured() and get_missing_options() (sashiko)
+- Reword blk-nvmem KCONFIG help text to satisfy checkpatch
+- Link to v7: https://lore.kernel.org/r/20260701-block-as-nvmem-v7-0-3fe8205ef0a8@oss.qualcomm.com
+
+Changes in v7:
+- Rework bindings/dts so that the eMMC boot partition can be a nvmem fixed-layout
+  and not a child of fixed-partition. (Rob)
+- Add Support for fixed-layout as the nvmem device node itself
+- Remove "block: partitions: of: Skip child nodes without reg property"
+  This is no more required in this series and will be submitted separately (Rob)
+- Add missing linux/cleanup.h and linux/device.h includes (Bartosz)
+- simplify nvmem_register() error path using dev_err_probe() (Bartosz)
+- nvmem_device forward declaration to blk_types.h (Bartosz)
+- Add hci_dev_get_bd_addr_from_nvmem() kernel-doc for return value (Piotr)
+- Link to v6: https://lore.kernel.org/r/20260629-block-as-nvmem-v6-0-f02513dcd46d@oss.qualcomm.com
+
+Changes in v6:
+- blk_nvmem_add() returns int, error properly propagated (Bartosz)
+- Redundant if (bdev->bd_nvmem) guard removed in blk_nvmem_del() (Bartosz)
+- Size guard changed from UINT_MAX → INT_MAX to avoid signed overflow in config.size (sashiko)
+- BLK_OPEN_RESTRICT_WRITES removed from blk_nvmem_reg_read() (sashiko)
+- Link to v5: https://lore.kernel.org/r/20260612-block-as-nvmem-v5-0-95e0b30fff90@oss.qualcomm.com
+
+Changes in v5:
+- Fixed ath10k binding issue + extended commit message (Krzysztof)
+- Moved blk-nvmem handling to block core instead of a class_interface
+  This allows correct/robust integration with block device life cycle (Bartosz).
+- block: partitions: of: Skip child nodes without reg property (sashiko)
+- Link to v4: https://lore.kernel.org/r/20260609-block-as-nvmem-v4-0-45712e6b22c6@oss.qualcomm.com
+
+Changes in v4:
+- Fix squash issue (dts commit incorrectly squashed) (Konrad)
+- Use devres for nvmem resources (Bartosz)
+- use __free() destructor helper when possible (Bartosz)
+- Fix value return checking for bdev_file_open_by_dev
+- Link to v3: https://lore.kernel.org/r/20260608-block-as-nvmem-v3-0-82681f50aa35@oss.qualcomm.com
+
+Changes in v3:
+- Fixed missing 'fixed-partitions' compatible in partition (Rob)
+- Fixed clashing nvmem cells, document calibration along mac (Sashiko)
+- Remove workaround to handle dangling nvmem references after
+  unregistering, this is a generic nvmem framework issue handled
+  in Bartosz's series:
+   https://lore.kernel.org/all/20260429-nvmem-unbind-v3-0-2a694f95395b@oss.qualcomm.com/
+- Validate mac (is_valid_ether_addr) before copying to output buffer
+- Link to v2: https://lore.kernel.org/r/20260507-block-as-nvmem-v2-0-bf17edd5134e@oss.qualcomm.com
+
+Changes in v2:
+- Fix example nvmem-layout cells to use compatible = "mac-base"
+- Squash WiFi MAC and Bluetooth BD address consumer patches into the nvmem layout patch
+- Fix possible use-after-free in blk-nvmem: bnv (nvmem priv) linked to nvmem lifetime
+- Simplify nvmem-cell-names from items: - const: to plain const:
+- Factor out common NVMEM EUI-48 retrieval logic
+- Reorder changes
+- Link to v1: https://lore.kernel.org/r/20260428-block-as-nvmem-v1-0-6ad23e75190a@oss.qualcomm.com
+
+---
+Loic Poulain (2):
+      block: partitions: of: Attach partition fwnode to the block device
+      block: implement NVMEM provider
+
+ MAINTAINERS               |   1 +
+ block/Kconfig             |  11 +++
+ block/Makefile            |   1 +
+ block/bdev.c              |  12 ++++
+ block/blk-nvmem.c         | 175 ++++++++++++++++++++++++++++++++++++++++++++++
+ block/blk.h               |  14 ++++
+ block/genhd.c             |  13 +++-
+ block/partitions/check.h  |   1 +
+ block/partitions/core.c   |  27 ++++++-
+ block/partitions/of.c     |   3 +
+ include/linux/blk_types.h |   4 ++
+ 11 files changed, 256 insertions(+), 6 deletions(-)
+---
+base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
+change-id: 20260428-block-as-nvmem-4b308e8bda9a
+
+Best regards,
 -- 
-2.47.3
+Loic Poulain <loic.poulain@oss.qualcomm.com>
 
