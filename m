@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849460;
-	b=NxrZG6m2h5z2rIfLWxLVAoD5Qprnaf/S44xNDgJUeoJ0O0Dpoe7oOBq+Ht6niCCKUL7M
-	 V/cOrWlyB9Y7K3dzR9w1dsVeKw7ToLakRRV8jBVpJtq1DI7KPDRuxoi/n7ty4XbKJ/umR
-	 aD5AE7VhtqQmCiWXvlP3IJZWnz8gePiBxcN3f2/6JTn6huRPx8LEh+bvmIRqX88ZvwH8B
-	 EYi2hVZAqxACDh1PeRMgCMwzlQoDACtam7g3Br4fZPi1wOmy+OwcWnehgl/xA0lN49xw2
-	 CCDQzqt7a+ZWVUtFop6EqE6OCi7bT/JgBTmZ9bgtjVjStrojlR+VccKM8WMCd65YmLw==
+	t=1796849461;
+	b=4mKtwxlFrSPMrx0Uen3XeuBl4t4lVVg9CnDJwtJ/0nBNHKLvczuezjrvrLOd8CU1sSbX
+	 8ydqBn3q7YZk2ATMyfkB3ikNsVy2rVoq2vjn2FRoSayWjwz86BUWY4D4puBfrdYOisNUQ
+	 eSvcxVpnmJxd+c/zftafvofmvBx9w7+LxRGWK8dr3/H/nqbbz55lPVcjD57KEHgmZPfSJ
+	 iCqrWYoFC/P3CmfERpmStMFctSoLCsL2AXCuZ3vFG2W76tskqvq0x39AZsWGtdep/j9Ac
+	 nhZRFw+xpy23DOb0JkgnvX7NYloD1Wb9v9p37VkszOv3pU/C9/mPfDBPLEJQoWForOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849460;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849461;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=SNUf3ag/8GqkXjdf8Ylt1v982dcYgDxD7ts6nreUkwM=;
-	b=3YOefXTe/hYaMciGVEJu6AT0sRgwSN7w7NNPRkDnaFew/0XWjd4h+Rd6+r3iilAcixKG
-	 +qbLTcf3eyymIudESx/+Gfcgl3NRiCHK6HAcfwsM5riDa6TnUPvNLAptE1eRcf8fYL7Jx
-	 z65i989XRCcaJXrzVQCVz9Qpg+LZ5MJieLB0YEcYwjkb8j8YOCc6HPjWy1PdxTvrqG+Ky
-	 kMgRhEtLoIgotO3jLt06UKTKPZffvy9Xz5WZJrtOFjf96RNif8FwBvFgaQHbX0ueeF0nA
-	 ut22GhZT2h0FCD7GIxWz4HLiTlJ2iL5GxBrsLmcy4SVlKaG8KE3RNxcaReaJsA0kUDA==
+	bh=90nSzoCY3fQWupKhIsgnHrTC8XNxl2JBBCvrk70Eof0=;
+	b=1zr5Eyf0F2UmoIS/Cw0ghP/FxUINgztlBUGX9nrM4lkjfsefQI1pfLHYvoAcfKKROtrZ
+	 FXU3za9fYtBFkLrZYM6bC2G+qfksXkNhytGEIH30CbIrWqKI71ILeAwvyHlOYbam0EMxJ
+	 xc3hSUj645L0KoV6syOhJFkGpRcKu80H94bkXcQYB/NKYwDZG2IQoot25WRgUpzc6UnsV
+	 4DNO8ach92SY1UCoYXnfTRP8BiF9alB0pofWH8vHCXuC8tqN7R+kNAyxDM6z8Xu5VAHXi
+	 Aznsxh6xzSsrmZ2yJUAT5qPC7ZqhfdWs6PrF/NGkFNOwN7d7Wkb0vLKv521ycZKWCHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mzEmmYuk;
-	arc=none smtp.remote-ip=209.85.217.41
-Received: from mail-vs1-f41.google.com (mail-vs1-f41.google.com [209.85.217.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CJx47vEk;
+	arc=none smtp.remote-ip=209.85.217.46
+Received: from mail-vs1-f46.google.com (mail-vs1-f46.google.com [209.85.217.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13CE2606A31D
-	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 20:50:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13CE2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E80C1606A327
+	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 20:51:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E80C1606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mzEmmYuk
-Received: by mail-vs1-f41.google.com with SMTP id ada2fe7eead31-7d2bf046d7fso669785137.3
-        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 12:50:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CJx47vEk
+Received: by mail-vs1-f46.google.com with SMTP id ada2fe7eead31-7db1ef651e3so815342137.2
+        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 12:51:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796849459; x=1797454259; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796849460; x=1797454260; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=SNUf3ag/8GqkXjdf8Ylt1v982dcYgDxD7ts6nreUkwM=;
-        b=mzEmmYukUDZ9v0Lv/Vtdaf+eEi26O0zFPkq9grTS+EfKAAMgSwhpN0611HDaPuWjrI
-         m/6j1GUcqs8u/5Ln0RYEI3zpcpA81trgOlh6csmfwTZN5E5uyY33pRx9w0t21QEw50ZG
-         fOsIK3sCX+2YN6eTmTLxASP8VMpwKkifL8ndkqPIFdlb99zqiFz85eejR0M/qnJimgkE
-         1muBmrK40at9t0eIsC5HtqYX07O9BpLD2O3zZ24PCmjwXFOXQC0Tabsj1lyuE9R+Ulof
-         jNvwjpgOl/j/lZxQhEuPtKdanIHu47Opfk4S1kyu5SbV8DdMCRGWKTY16gzK2iEPgytv
-         A7Bg==
+        bh=90nSzoCY3fQWupKhIsgnHrTC8XNxl2JBBCvrk70Eof0=;
+        b=CJx47vEk2Nzb61JmhcWa7/3TN0sTfkdQ7nL1EywCe2AAvve1z72nGSpXz3WWjRrxuX
+         YRqOR6XL/YFWfXJxr5ljkNFudmdc9pEiGuqjZp2SLRBfzkb91UAizvnZ8Oy6Fvk0HjQC
+         QqhDo7o2x9kQLGdFsJFQHdB/NfbvsJWKpzRGKiJUfJaGiz0LEijr9+FNAlgynHV4KmpI
+         5XSwDGH873xHZzfDJBrSnEcspcK3zFZ+nlQFfwbuQcRJf+BF9RraeY/GtRT00pQmcwFl
+         +Ku9fbpxTy1BmrxkpHEjL1RLXSL9mBpgsRwkYusxjwQsQ2EdYAX30ETOepanl+NIGUf6
+         vnDg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796849459; x=1797454259;
+        d=1e100.net; s=20260707; t=1796849460; x=1797454260;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=SNUf3ag/8GqkXjdf8Ylt1v982dcYgDxD7ts6nreUkwM=;
-        b=ALgSaqBKydrFGbd352fA2WQxQ4VdjUmMn8+RB7j19GIev/QnymzGBbyRSLVLd9ftFI
-         AcA+e0q052Q0mLEYe2XgR1FmtCFQc6+dfIRKo4owh55ZO+ejnL6QI2cWGXBoQIM8t7Jm
-         JwuMs5ndl7iycSrkp1BSsN4D5FyKHJnQBw1EJhvnSgLiMipjUQi5TFiNDHE97Tx9XMCO
-         oE333lzmxGDZYjTo5R/47P5t0bVGPWwSiAtSG8G++hrew6bxMUN5dXNJExppLY1PhkxL
-         uV/sMFTa2cIYkItD7FcMgQc+81auARKvNC2i+IOyBFeOJbLPUTv02+vEnAMqljM0zUiq
-         OVbg==
-X-Gm-Message-State: AB4q+uHqgC8bM2QVyeGyFqzbQClh66JJbeZljr/gEfCI6kU+kd4D49gU
-	3X9m/qlhF/zOevMyIiq/8/5QMCg5wFzlGYPJpUzt3yl8eyOaH858Ts1o6SMhMQ==
-X-Gm-Gg: AZFdTZfY8v5H1VeZLeE0sAY4UmTyWqddKSCbRWrrWApVNoycW5ys9NLDcnHOrmlWmc6
-	lJTLTwPrNGgC6HJsNgF126NCpMOB/OFSQn2Ws3PlQGenOn8J2wojJnzA7pSTVUqEtDz6ZSE7x6x
-	13llw45u1e78nlEsvPCgYjQTF0pYqNtjA7l+7ep6QeKCYAubENN4KRMfPMwrVzlVpSSd+ggN3pl
-	LzDeBR5P9KyNbsyh1tccLYTxu9APciV0UuvUc7DBVjDLaECgqc3lnPDzNApcb3IaukJm010VHgQ
-	AQLnwyNuBwwGNI5zWljvHygfxFfTqy5I/Gi9ol5EwljW68lJ7dJ6z+WoVNrWmvdZtbIlBC1+7gz
-	8kLXCwJfSnAxisnauHPmWWCaOzfqXcowDhCXpYJNeODgNqNTtvM2wa/cKS7v68kq8n1ZhY7Obg/
-	J0Iu6D74yysEk1vxxVsim5RdH3MH/SD/ahb2r9MZgaHO4wHvvohF9ESZhD7Pgv6IFNHl07KbIPY
-	7cKmA0FK1Xbw0T2sXJcA/hR5WTwTssemCfl7G56tC0nIBt0fUDJ304xXP8I0yR9yB9QXuc72ROI
-	PoqHvXDtKKgFCBX9SjHMvk5iqlZQZYMow6tSBcZ8oExODWEm2TMci5d4QO68mZaYWmaBm9M6aYB
-	eWOkS0h5ROg7cTyvVYML8zsag5WH5MhkZGbTjyysnJpcFXiVdXu6/asNSR/qgHOi9v4xOp97sXy
-	Ut
-X-Received: by 2002:a05:6102:4423:b0:7da:fdc1:9af6 with SMTP id ada2fe7eead31-7db4900125fmr1862465137.25.1796849458946;
-        Wed, 09 Dec 2026 12:50:58 -0800 (PST)
+        bh=90nSzoCY3fQWupKhIsgnHrTC8XNxl2JBBCvrk70Eof0=;
+        b=rujyqW95hKvfr6w5iSPIcas6ruGNLWYUNw/F3UMlEUnyw9H3oa5gQwI1ELDZFjljrq
+         Vd33Zt45J/o2QQ/dNPjuClZpvguJWQgK4IweXYLCtz370KtghFGxdAWlOZlTN7cG3App
+         PuCqZb2wOHuWmudofeww9nQg7W4cSj0s1PHHWQrO3WfoHqUEnJ84mJ/98JhNWogVw3dF
+         AXCVCCxRLXiXJ1/EHpola9GItqn87Oam6EbdkxEI03Kk40XWMDr/2T1prAQFhIivHmDG
+         IALeqb9samIBq0eX1XeHqmUYikUhOwgI4QP6VuH1a61NWVGl1p4SQYS1krG0QV4eoFmr
+         Y1SQ==
+X-Gm-Message-State: AB4q+uF8GZCOmQYNv2kuK7kO9BBziupgyu9l4ZkxrJ4rKtyMfzht+leN
+	Pui6tfwPOMvyogR3oQw3xz1LRqGcDQ6+ytviXCLmPW1ALHRRFL+ErNxSxPbsoQ==
+X-Gm-Gg: AZFdTZd8XVoqbzEih533zSz6vVaNwbzwOHcPmU+WWX/ZaI7DKWoKhgvOpf6QzUkVdXj
+	9+5sf99KMRFWWB/rEABulSBAjDtxoMHWgYB0dufyf1HCG9q1K4BD2PW1IzOJHyJJ3pwM8PbcFcv
+	MfUlgYtVXE9oUPypf+Ly+9bzQr8pcAM4tR36LakwHTrKdfIN7eIH8uQAHC9pWZRvsXyJBVLLHen
+	O72IKR7Gg2ztWMfNRoYdCLPY9uyojcerYaY/MyksCr1/bGuTHH9fb+wRRwtht5STFsxSgdKzZ9T
+	1f8hQSHGATBI+7WSa2IpzGM3AL6kMTXsQyFtdYjo8sg+IKLNjEzOOwKQ5Cr/Pqd1JvlVRnz3nrH
+	FPxy3xp312+9au6rQjgWmb/X+7bjV5YaBKAYaP8qpr8SCVR1g1Y1zxExVIRw4iSX8ZRXocHkhQL
+	Jxay70GzujeC+gqRCEjG4NCr8Yqt+UzQIBBMbk1udHRzsaTaPyjoKLzMD8mZtFl5+uGXx8jxkUx
+	qUgJyRs9Nm7FSejJrJsF5rWGK1Vf8x63iZJBlkv6/XNo8y10NXqfa698BdFmvz8IsOXGnuyzVtv
+	Crjzj5hbM6eWRzkkIyIALL/92Wh7rAgOwXgcTG4llQTWYFGkYEBy9Gm1ls/1P/fBM37HmWhEcas
+	V6ClTn+f8dMt62+7ELB8UY7uUQcaFUxb3gR0DdoaD/NtWxMirl4UZY4M=
+X-Received: by 2002:a05:6102:50ab:b0:7db:38fb:9f38 with SMTP id ada2fe7eead31-7db48f3fe26mr1861666137.10.1796849459849;
+        Wed, 09 Dec 2026 12:50:59 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db484bc0ebsm1364615137.5.2026.12.09.12.50.58
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db484bc0ebsm1364615137.5.2026.12.09.12.50.59
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:50:58 -0800 (PST)
+        Wed, 09 Dec 2026 12:50:59 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v1 11/17] test: functional: add BAP discovery and disconnection tests
-Date: Wed,  9 Dec 2026 15:50:31 -0500
-Message-ID: <20261209205037.3312681-12-luiz.dentz@gmail.com>
+Subject: [PATCH BlueZ v1 12/17] shared/bap: Fix QoS direction when synchronizing to a BIG
+Date: Wed,  9 Dec 2026 15:50:32 -0500
+Message-ID: <20261209205037.3312681-13-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261209205037.3312681-1-luiz.dentz@gmail.com>
 References: <20261209205037.3312681-1-luiz.dentz@gmail.com>
@@ -101,151 +100,31 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-This adds test_bap_unicast_discover, checking the audio services of the
-acceptor once paired, test_bap_unicast_disconnect_acceptor and
-test_bap_unicast_disconnect_initiator, reconnecting after either side
-disconnects, and test_bap_unicast_set_disconnect, with one member of a
-coordinated set leaving and coming back.
+bt_bap_qos_to_iso_qos() is used to set the QoS of a broadcast sink
+before synchronizing to a BIG, but it set it as transmit QoS, so the
+BIS sockets of the sink, which only receives, reported a transmit MTU.
 
+Set it as receive QoS, matching bt_bap_iso_qos_to_bap_qos().
+
+Fixes: 6a03579d170e ("shared/bap: Add APIs to convert iso_qos to bap_qos")
 Assisted-by: OpenCode:claude-opus-5.5
 ---
- test/functional/test_bap.py | 116 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 116 insertions(+)
+ src/shared/bap.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/test/functional/test_bap.py b/test/functional/test_bap.py
-index c22e5c134964..447c616ce114 100644
---- a/test/functional/test_bap.py
-+++ b/test/functional/test_bap.py
-@@ -583,6 +583,96 @@ def test_bap_unicast_reconfigure_metadata(unicast_hosts, metadata):
-     )
- 
- 
-+PACS_UUID = "00001850-0000-1000-8000-00805f9b34fb"
-+ASCS_UUID = "0000184e-0000-1000-8000-00805f9b34fb"
-+
-+
-+def info(ctl, host, patterns):
-+    """
-+    Expect each of the given patterns in the info of host, listing it
-+    again for each of them as an expect discards what it skips
-+    """
-+    for pattern in patterns:
-+        ctl.send(f"info {host.bdaddr.upper()}\n")
-+        expect_all(ctl, [rf"Device {host.bdaddr.upper()} \("])
-+        expect_all(ctl, [pattern])
-+
-+
-+@unicast_host_config
-+def test_bap_unicast_discover(hosts):
-+    host0, host1 = hosts
-+
-+    initiator = start_bluetoothctl(host0, "bap-source-lc3.bt")
-+    acceptor = start_bluetoothctl(host1, "bap-sink-lc3.bt")
-+
-+    acceptor.send("advertise on\n")
-+    acceptor.expect("Advertising object registered", timeout=REPLY_TIMEOUT)
-+
-+    initiator.send("scan on\n")
-+    initiator.expect(f"Device {host1.bdaddr.upper()}")
-+    info(initiator, host1, [r"\tPaired: no", r"\tConnected: no"])
-+
-+    initiator.send(f"pair {host1.bdaddr.upper()}\n")
-+    pair_wait(
-+        initiator,
-+        acceptor,
-+        [PAIRED, f"Device {host1.bdaddr.upper()} ServicesResolved: yes"],
-+    )
-+    initiator.send("scan off\n")
-+
-+    info(
-+        initiator,
-+        host1,
-+        [
-+            r"\tBonded: yes",
-+            rf"UUID: .*\({PACS_UUID}\)",
-+            rf"UUID: .*\({ASCS_UUID}\)",
-+        ],
-+    )
-+
-+
-+def disconnect_reconnect(host0, host1, initiator, acceptor, by_acceptor):
-+    """
-+    Disconnect from either side, then have the initiator connect again
-+    and check the transports are created again without pairing.
-+    """
-+    expect_transports(initiator, configured=True)
-+    expect_transports(acceptor)
-+
-+    if by_acceptor:
-+        acceptor.send(f"disconnect {host0.bdaddr.upper()}\n")
-+    else:
-+        initiator.send(f"disconnect {host1.bdaddr.upper()}\n")
-+
-+    expect_all(
-+        initiator,
-+        [
-+            f"Device {host1.bdaddr.upper()} Connected: no",
-+            r"DEL[^\r\n]*\] Transport /org/bluez/\S+/fd0",
-+            r"DEL[^\r\n]*\] Transport /org/bluez/\S+/fd1",
-+        ],
-+    )
-+    expect_all(acceptor, [f"Device {host0.bdaddr.upper()} Connected: no"])
-+
-+    initiator.send(f"connect {host1.bdaddr.upper()}\n")
-+    expect_all(initiator, ["Connection successful"])
-+
-+    expect_transports(initiator, configured=True)
-+    expect_transports(acceptor)
-+
-+    info(initiator, host1, [r"\tBonded: yes"])
-+
-+
-+@unicast_host_config
-+def test_bap_unicast_disconnect_acceptor(unicast_hosts):
-+    disconnect_reconnect(*unicast_hosts, by_acceptor=True)
-+
-+
-+@unicast_host_config
-+def test_bap_unicast_disconnect_initiator(unicast_hosts):
-+    disconnect_reconnect(*unicast_hosts, by_acceptor=False)
-+
-+
- # The initiator runs in testing mode, so its transports can be
- # desynchronized and each direction enabled on its own
- duplex_host_config = host_config(
-@@ -1311,6 +1401,32 @@ def test_bap_unicast_set_transport_acquire(set_hosts):
-     )
- 
- 
-+@set_host_config
-+def test_bap_unicast_set_disconnect(set_hosts):
-+    host0, host1, host2, initiator, left, right, transports = set_hosts
-+
-+    right.send(f"disconnect {host0.bdaddr.upper()}\n")
-+    expect_all(
-+        initiator,
-+        [
-+            f"Device {host2.bdaddr.upper()} Connected: no",
-+            r"DEL[^\r\n]*\] " + TRANSPORT.format(dev_addr(host2)),
-+        ],
-+    )
-+
-+    # The other member keeps its transport
-+    assert list_transports(initiator, (host1, host2)) == [transports[0], None]
-+
-+    initiator.send(f"connect {host2.bdaddr.upper()}\n")
-+    expect_all(
-+        initiator,
-+        ["Connection successful", CONFIGURED + TRANSPORT.format(dev_addr(host2))],
-+    )
-+
-+    # The member that came back is still part of the set
-+    info(initiator, host2, [rf"\tSets.Key: /org/bluez/hci0/{SET_PATH}"])
-+
-+
- def discover_set(source_host, source, left_host, right_host):
-     """
-     Scan until both members of the set have been found.
+diff --git a/src/shared/bap.c b/src/shared/bap.c
+index 4e9be6b5c74f..649fac2dc16f 100644
+--- a/src/shared/bap.c
++++ b/src/shared/bap.c
+@@ -8663,6 +8663,7 @@ void bt_bap_qos_to_iso_qos(struct bt_bap_qos *bap_qos,
+ 	iso_qos->bcast.sync_cte_type = bap_qos->bcast.sync_cte_type;
+ 	iso_qos->bcast.mse = bap_qos->bcast.mse;
+ 	iso_qos->bcast.timeout = bap_qos->bcast.timeout;
+-	memcpy(&iso_qos->bcast.out, &bap_qos->bcast.io_qos,
++	/* Used to synchronize to a BIG, which is only received from */
++	memcpy(&iso_qos->bcast.in, &bap_qos->bcast.io_qos,
+ 			sizeof(struct bt_iso_io_qos));
+ }
 -- 
 2.56.1
 
