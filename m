@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796807007;
-	b=DKChctkoDnl9pSy1wKVV6yBw0+6KSnSxDMleNE7mzPmOGgZFBgqt9qaDYxlwGnxmJCgd
-	 SX93F4cEBbPdBifoOJH9zRAnakCj9dcLphcMLtRCymj5I1YST137M4vaEGviiIv/HJm4r
-	 585/AK08CGzk+/+dbLy+6LIqnDxIeXMn/YNpt2l+TGFjF6HJ9wr8NUQ7tIOgmrsxGVfmQ
-	 1X7LfOUZK8ydKap4eyjiIxqdcMgSEWc3CzG/1H3dJyyAKwjJpfj0u5eKTMt5JMNjG2CEU
-	 bqpZcY+ZSEORwSSAEutrE3ExN8yfHLYYtjDCgP0uzkF4eJf6Js9sRAQaCPROWo801aA==
+	t=1796807103;
+	b=aIGaIH6NrWbajnKituX+nAgjeeCqThFErkApVCqyT8psbIaqhyeo4K03SE/dL0kLc6kK
+	 7dvgbVBn0cqH7QK1b1mvvpfRNddSIpVLpkhULqXqu0RP7bVza1PpfwpwlvILFoYKzp1Co
+	 +FxJ+OglgzUu5qIHL0Qe5P6NAzukc3A2OIMh8bPXD4VQRjaNZXOnxKIqqT+lv4O0ZupFl
+	 QP3Ev4woTVU7rKbnbToUUOBOTAXZQl5gEQ6tuYvPrRrwlGLFCi28hVF6f82UFujqRiwtF
+	 WZSPVn5UCfzUQu7lZn/+zwMBwLx2aOlxsMyXWErxugKrUYQ6O+qO9ZuATdn/NIehO1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796807007;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796807103;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=nNN+PPqGLDQ6jDxqiIWXAX/5N5jn2WOZxFh/CoeCzx8=;
-	b=WrKSQUMLO+O11viveydSFKWXgAg3mqCQ8bKSxEyaSZvwfkJZyhJ+6KHOX4F6vfmsCeAl
-	 b22lvhJuoCoBfSYb97R+JX2yMCW4e7I3MYDcSalNv7AHqo5eZYaZFqhFk3FM7UlCMouLJ
-	 tBVBhsNPkRFjOclwq6PkwvmvvT1yJi3uv8pi7NxhoS39MThcCP+oUBQ2+nEdGgQCOEIr2
-	 ik6LA2XlzwNcg0Tb+Ti2MGEndCSYjzZgi5MADuQ+CO1oFDyfIjNgKyFg0Jj68/nA8MLLQ
-	 xvKV3ACpjVAntCKFZeWyASpZ5aQLK7zZ9wdWRlchDtTNI2YU453ZVyWGcQecabNX9+g==
+	bh=T9KbocjHYmAUVBJ0C8H7oLDHRY0E90He0KAz1bmW/R8=;
+	b=m9yKhu9xZwq4XKmQBh9IveQv++S++trtdEBmyZtd2GTTFyV/8goRkqxPyqTWJ9J0/63H
+	 RE6l78bC+G3COIDmQACoTFk21sTjG/8jvADzfEPPVLYgARQ9+Kc/ZP6WMjcbfi7Ynjj7V
+	 5gOY6CW3g7HuVGPI4iELMf0m/Ezv3DpbJJnq6UmCmUdEJB2hPMOunC1NQeEjD+uLE7KUf
+	 UfeFtguuwrUnUvLGJ3m7PWPeLH6hgk3+LwyUtel1VxRmTRac+138+phdNe0X5N9pOATU0
+	 +enFqEDR1s4hDUjDIlgPYzMQ5/BWsBRQPyC+u5H0MtFF8ZMWSnqOcHtjYVDA5Yua4SA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w8CY2IKw;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mueMdM3O;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31382606A338
-	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 09:03:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31382606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2E21606A32D
+	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 09:05:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2E21606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w8CY2IKw
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb66245c51so539795e9.0
-        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 01:03:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mueMdM3O
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a35df85cc8so39824f8f.0
+        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 01:05:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796807006; x=1797411806; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796807101; x=1797411901; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nNN+PPqGLDQ6jDxqiIWXAX/5N5jn2WOZxFh/CoeCzx8=;
-        b=w8CY2IKwhjelSIEkPkYI4KHo2peKpiT1/J0/WlNZ+o3cIr7+3/pF+1EqOyttCWA9Jb
-         VqM3P5QXxX8gyOMA/lEfFH2dA75cJkreHHyeCltEDrMiBv/WzYaTnHrTrrqJNdVua7Do
-         XrT05bNGItzAqflKzel3OEuVC0ojn07IJNYulbbd3DfH1QfzHHiqIvdYRANBBBRUSP6C
-         93kTsSS2NFhPxItJz05dT88BnpmSqWlVXc6Tjy32QXCJLGQSXlzDE2G5Hj16DKkmbMY4
-         HBp37BAUw1mreF8YNfHtnnkEp/mArTimigVjhWah0RcBQ9uJ85Oa8vm9pNa+RR6Sahqa
-         8b5w==
+        bh=T9KbocjHYmAUVBJ0C8H7oLDHRY0E90He0KAz1bmW/R8=;
+        b=mueMdM3OT+yYdbAtmNlJWrrTtfKX3RJIOUcwLzRJOCqKGM07Nd0WonNRGyctySvSWR
+         zk8DYG/veq1MPtY89yRaNknHvStp76LHE1CMhS4W4D93Y+LghQ0SdGvS1eYyna5jBE9I
+         n6t7IhTW4h6Okgn07gXEWfpOFAO4ZPQ5azG/JRffnL0Fp0i4vUVHwaP0Rr9HHRf+QiQs
+         nXyzSpceAlCQd/0OA2uZeH6Gp/ZZGZ9qenQYSPpW3NzTzrPpeNkGfgHwyOZ1AUxjs5uN
+         znfX4u2JTNJK/HwZVp9VvtcZ4NQgkJvQNs+Lp5HIWh/1rjBVAyDineU/7Jpp97m+FOXa
+         edtw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796807006; x=1797411806;
+        d=1e100.net; s=20260707; t=1796807101; x=1797411901;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nNN+PPqGLDQ6jDxqiIWXAX/5N5jn2WOZxFh/CoeCzx8=;
-        b=Pao0Dm1mFsW95ky5HaPs1UTUT2tnzUyy5p4Lu2tlAw56BunARPh0zpOaZQBtccXcc1
-         21ItlXumRiufy3ZqFaSiHcq6o/eCHo/5mqKER8RbORtciLKDk0dcArhChIrR8F3Yz0sG
-         HFWZ2L1wwXuRXlPlrdftgMy5wWvrjsGOqhlYxTOVrsdQ5KGVbUXRh8WQ/yQcbECDiYZk
-         7Ql2RrCSpk9GVsXWnHGChrYW7DAZtXobtQjgS0kHgQ8UabqUOsiCAdV1rUy0L3SCVEuh
-         C4tKrKxsKTLtQKEDJrqdXf7qTnBVNHygKjLXX6CFI4UkJrPZEIglO2M/3ICyG1xDFJ0N
-         tH+g==
-X-Gm-Message-State: APuU4Z8vF3Yq7NjCtPRAGVl1DoIOk6Ey/PdUAHksTIpXOHgh0+RxebSI
-	jOydAzpN4cSvwLneE6jz44k1GL8pGY0nyT4LJe/DMjjsS7lZrhhRpXIlatsOhTBG/u8=
-X-Gm-Gg: AZFdTZe2JAqlc+iBapjvFn764SUqwlIja8j0yKbOj2CeYRtTVYQ2dnwPGw8uMl02s1c
-	c6jHP9B+k0UzLZEPNfzf6Lj/Ff3vRTvrsKzwavvhuzcUcU/Sr/i2UTk96e9AeuqJ64yZNWTUN6x
-	1EE8G1UTXlYwUkWV6m5udlxvoymbzG5Ys3hBF6/N6I5VRMPT8cuzJGdEk1qbJSGTgaeLgozKX5D
-	wBsZEjbWxlAo2gd9no1sPmy4+DXcLljuxWBRmmY7xjj+Rh+0ES7dOKme4KwBvycqELAIPa1ejPf
-	fgN+3Ua+qn2E8yRuNAX6H28gXTS6jmH505Q/nBHtoY0SkzZ6oS5KHxH471HgGqSQOsrOjBG+eJD
-	HlHrvqSq6vVL0NLskak2M52zxpDGyqNLlB2TDJ8qqL568HgLND8SZ2ii7BQ7djP0VeP1ZQhAlB5
-	J6fSq9SdLYS6eV5GE+1+fCC8KhxHx13ByZ73OGtJI+VJqvK8X9cuK8cPU40Q2Pl+UU0E/VeBCB4
-	3qcI8x9nmJ3InMqC9sI5RKwUYzsRXHQgMDv9Pqr7LT9xt/c6lPCfE0Wl5+uFHTVfQQuibdBVfA4
-	SUaUV9CbFToUfoFkr2QuLXWm4MzAFxdPcGmvUuwCu6CYPYP7iPsXkSEF
-X-Received: by 2002:a05:600c:870b:b0:4bb:6c01:de9c with SMTP id 5b1f17b1804b1-4bc11eec37dmr10070485e9.2.1796807005239;
-        Wed, 09 Dec 2026 01:03:25 -0800 (PST)
+        bh=T9KbocjHYmAUVBJ0C8H7oLDHRY0E90He0KAz1bmW/R8=;
+        b=VdlLxRGlcqwqZFid6xsDduU6rK0GDYkzBE2y9etTgJrR/tBJksyiUfRFXQBLHTtGvZ
+         kioQCwQoyIGfdLjVRIFN/7Cjp+6t4XkxuWWXm6awSJ/gGFrEaED0DooWTZbV0PML3/ZM
+         Bhb59qSviAPfr8aRA2eYZrFATUuJTkYNR7z5k6LzbXg7cWWRZc2wQmfxCWobWebWHS4c
+         Vo0huymPQ5nz0HDlhQxzRJiqCtjcijJ9fcN32+szI6A3b6/fK7uBW0c8FjW/o06hz1gv
+         aqcQyJFXwXkKaEDc/sOFF5tlkQQEsRXqCsB+r+Q8Cp1B11LyNGlhMogOyK9gkukg7YHd
+         tDoA==
+X-Gm-Message-State: AB4q+uG/+x7hj5fNsVon4LKLqotN5M7bT9J3/qfH5EoA5TgHMf6VHh8H
+	+5/vqrxVqn+M+RPHqYys+Z+Ku45pyE14aI3TX2pCGEJHHwr1ewW8oHalPDnArtOyg4k=
+X-Gm-Gg: AZFdTZeKfBwbRJJhgzvhBuZtK2FKnhkpKVuwkqCgZBjDG/4rvyNNtAZstpXWptx2QCB
+	eau2dPxYwYVZBgNqlCxraI1mzBm1mn2NhdeTVmRg8MuGqM0r9QjWlSMM5meFdmprbZY1Nbh24cm
+	afw4tX7phlXKxYFojpDMVWhBISeA4wL6aaQw2AV3T3GvDd/6VPi5R/lQHBatPHpX2gynaywIlmd
+	paKKdDt/5ftjWFeGt8xk0SY8XP9lHXIsyRpRRkUxR6T9RZsPFtdZ4FyYEZhGywpA8Vu30QxElS0
+	6ISRj8aSyeUrrz7QiMYVvCeUIUnMqjFgmBay5nqIvbw5D7RE5jW+ZMpA5Lm2ViKvstIz0o6T9d4
+	pXask+PIl8dgcQO+ZtGWaNzcVedI34/hu4ynsjeLOfDztNipl/Gmw+cxDcOdP8It8KIRKiOgiae
+	+ZwXUhv6fFiU42XPqoms7EOCHJ27QBxjPnOB2LDfvWIjqySdfXszhSkYY2DKLxc+ulJa5lhaSXG
+	u29RbavnxLbYvxK5Zi+icTAD+HOspfrD3TX1hnIjQtDTsiM3mWiPysFak8ybF3m9eQahjWP45cd
+	fWsvomFmv0h4U6YzKoL64u5o/rZBg46nRLM=
+X-Received: by 2002:a05:6000:290b:b0:4ab:cb33:9b87 with SMTP id ffacd0b85a97d-4e0f87feeb6mr1111719f8f.5.1796807100707;
+        Wed, 09 Dec 2026 01:05:00 -0800 (PST)
 Received: from schinder.corp.hoffmann-group.com ([2003:8:2:4::5])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11dacf82sm17823305e9.12.2026.12.09.01.03.24
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02885b26bsm4719519f8f.28.2026.12.09.01.05.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 01:03:24 -0800 (PST)
+        Wed, 09 Dec 2026 01:05:00 -0800 (PST)
 From: Roland Schober <rolandschober1968@gmail.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: Roland Schober <rolandschober1968@gmail.com>
-Subject: [RFC PATCH v5 0/6] Bluetooth: Periodic advertising and PAwR over MGMT
-Date: Wed,  9 Dec 2026 10:03:04 +0100
-Message-ID: <20261209090310.174832-1-rolandschober1968@gmail.com>
+Subject: [RFC PATCH BlueZ v6 00/14] Periodic advertising and PAwR over MGMT
+Date: Wed,  9 Dec 2026 10:04:35 +0100
+Message-ID: <20261209090449.175073-1-rolandschober1968@gmail.com>
 X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
@@ -93,253 +93,235 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Luiz,
+This is the user space side of the kernel RFC
+"[RFC PATCH v5 0/6] Bluetooth: Periodic advertising and PAwR over
+MGMT": a MGMT interface for periodic advertising and for the
+advertiser side of Periodic Advertising with Responses (PAwR), with
+emulator support and tests.
 
-v5 of the RFC for periodic advertising and the advertiser side of
-Periodic Advertising with Responses (PAwR) over MGMT. It answers the
-13 findings of Sashiko on v4. Nine of them need an instance with a
-timeout and periodic advertising, so v5 no longer allows that
-combination and drops the patch which kept such an instance (3/7 of
-v4). The series has 6 patches. The commands, the events and their
-parameters are those of v4.
-
-What user space can notice, compared with v4:
+v6 follows v5 of the kernel series, which answers the findings of
+Sashiko on its v4. The commands, the events and their parameters are
+those of v5; patches 1 and 13 change, patch 14 is new, patches 2 to
+12 are the same. What is different for user space:
 
  - Add Periodic Advertising Parameters fails with Invalid Parameters
-   for an instance which has a timeout. A train has no duration in
-   the controller; user space which wants one removes the instance.
-   v4 kept the instance and its train when the advertising timed
-   out, without Advertising Removed.
- - Remove Advertising fails with Busy for the instance of a BIG, and
-   for instance 0 while one of the instances is that of a BIG. The
-   set is removed when the BIG is terminated.
+   for an instance which has a timeout. In v5 such an instance and
+   its train stayed when the advertising timed out, without
+   Advertising Removed; most of the findings were about that state.
+ - Remove Advertising fails with Busy for the instance of a
+   Broadcast Isochronous Group, and for instance 0 as long as there
+   is one. The instance is removed when the group is terminated.
  - An instance which waits for Add Extended Advertising Data stays
-   when Add Extended Advertising Parameters or Add Advertising for
-   another instance fails, also when that command was sent before
-   the reply to Add Periodic Advertising Parameters.
+   when a command for another instance fails, also when that command
+   was sent before the reply to Add Periodic Advertising Parameters.
  - A PAwR train which is set up while the controller is suspended
-   sends no events until resume, like one set up before.
+   sends no events until resume.
 
-Three things I decided; tell me if you want them otherwise:
+Patch 1 documents the three commands and two events in
+doc/mgmt-protocol.rst; it is the place to comment on the interface.
+Patch 2 adds the definitions, patch 3 the btmon decoding.
 
- - No timeout on a periodic instance. The other way, keeping the
-   instance after LE Advertising Set Terminated, needs a state which
-   every user of the instance list has to know: seven of the
-   findings were about it. A timeout can be added later without a
-   change to the commands, as it is refused now.
- - Remove Advertising is Busy for the instance of a BIG. With patch
-   2 the removal disables periodic advertising first, so without the
-   check the command would take the train from under a running BIG,
-   which the controller refused so far. It is in patch 2, which has
-   the Fixes tag; two iso-tester cases show it.
- - Set Advertising on is Busy while the set with handle 0x00 has a
-   train, also when the train belongs to a BIG (the question of v4).
-   The controller refuses the command either way.
+Patches 4 and 5 fix how btmgmt reads a byte array, which the new
+commands use: the length with empty entries, and negative values.
+Patch 6 adds three btmgmt commands: pa-params sends Add Periodic
+Advertising Parameters, pa-data sends Add Periodic Advertising Data,
+pawr-serve answers the subevent data requests and prints the response
+reports.
 
-Sashiko:
+Plain periodic advertising:
 
-As for v4, I first wrote a tester case for each finding and changed
-the kernel only where the case failed.
+  btmgmt add-ext-adv-params -P 1M 1
+  btmgmt pa-params 1 0x50 0x50
+  btmgmt pa-data 1 0x05 0xff 0x59 0x00 0x01 0x02
+  btmgmt add-ext-adv-data 1
 
- - "adv set removal disables PA while BIG is still active" (patch
-   2): confirmed for Remove Advertising and fixed as above. For
-   power off and Set LE off it is the order master has:
-   hci_power_off_sync() clears the advertising sets before the BIG
-   is terminated. Master fails the power off there, patch 2 lets it
-   pass. Not changed here.
- - The seven findings on "Keep a periodic instance after its
-   timeout" (patch 3), and two on Add Periodic Advertising
-   Parameters which need a timeout (LE Advertising Set Terminated
-   against the enabling of the train on handle 0x00, and the
-   rollback against an instance which was replaced): gone with the
-   patch. A case shows that the timeout is refused.
- - "pipelined adv commands clobber and delete pending PA instance"
-   (patch 4): confirmed by two cases, fixed.
-   add_ext_adv_params_complete() and add_adv_complete() no longer
-   remove a periodic instance for the failure of another command.
- - "pending periodic adv enabled without train" (patch 4): I could
-   not stage it; fixed from reading. hci_start_ext_adv_sync() and
-   hci_enable_advertising_sync() leave the set of an instance alone
-   which waits for its data.
- - "PAwR suspend event masking races with queued PAwR setup" (patch
-   6): confirmed by a case, fixed. Enabling a train while suspended
-   masks the events first.
+A PAwR train with 5 subevents of 5 response slots:
 
-What a review may raise again, and why it is not changed:
+  btmgmt add-ext-adv-params -P 1M 1
+  btmgmt pa-params 1 0xff 0xff 5 0x30 8 0x50 5
+  btmgmt pawr-serve 1 5 5 &
+  btmgmt add-ext-adv-data 1
 
- - "The subevents should be checked against the maximum interval":
-   Core Vol 4 Part E 7.8.61 asks for the minimum: "Num_Subevents x
-   Subevent_Interval shall be less than or equal to
-   Periodic_Advertising_Interval_Min". The comment quotes it.
- - "With one subevent, or one response slot, the range checks of the
-   subevent interval and the slot spacing refuse valid values": the
-   controller ignores those two values then (7.8.61), but nothing
-   says the host may send values outside their range.
- - "A periodic instance is advertised without its train after power
-   off and on": with extended advertising, power off removes every
-   instance (LE Clear Advertising Sets) and sends Advertising
-   Removed. A case shows it.
- - With no current instance and instances in the list,
-   hci_update_connectable_sync() and reenable_adv_sync() enable
-   handle 0x00 without Set Advertising. That is so on master.
- - pawr_scan_capable() in patch 1 has no user yet; it is for the
-   scanner side.
- - The SID of a BIG which belongs to another instance, see the known
-   limits.
+Patches 7 to 12 are the emulator:
 
-The interface (patches 4 to 6):
+ - Patch 7 adds the PAwR HCI definitions to bt.h. They are the ones of
+   my btmon series "monitor: Decode Periodic Advertising with
+   Responses", which is not applied yet; the patch is dropped here
+   when that series is in.
+ - Patch 8 gives the handlers which patches 10 to 12 extend a check
+   of the command length.
+ - Patch 9 keeps the advertising set when the duration of its
+   advertising ends. The emulator freed it, also with periodic
+   advertising enabled on it.
+ - Patch 10 makes the emulator refuse to remove an advertising set
+   while periodic advertising is enabled on it, as a controller does.
+   The kernel needs "Bluetooth: hci_sync: Disable PA before removing
+   an advertising set" for this, which is patch 2 of the kernel RFC.
+   Without it the broadcast cases of test/functional/test_bap.py
+   fail.
+ - Patch 11 adds the PAwR advertiser to controllers of version 6.0 and
+   later: the parameters [v2], the subevent data requests once per
+   periodic advertising interval, and the subevent data command, which
+   refuses data that was not asked for. Nothing is transmitted: the
+   responder side and the response reports are not emulated yet.
+ - Patch 12 makes the emulator refuse LE Set Extended Advertising
+   Parameters which would make a set with periodic advertising
+   enabled connectable, scannable, legacy or anonymous (Core Vol 4
+   Part E 7.8.53). The Set Advertising cases need it.
 
-  Add Periodic Advertising Parameters (0x005d)
-      Makes an instance created with Add Extended Advertising Parameters
-      periodic, before Add Extended Advertising Data enables it and
-      starts the train. With a number of subevents it is PAwR, without
-      it is plain periodic advertising.
-  Add Periodic Advertising Data (0x005e)
-      The data of a plain periodic advertising train.
-  Periodic Advertising Subevent Data Request event (0x0035)
-      The controller asks for the data of a range of subevents.
-  Set Periodic Advertising Subevent Data (0x005f)
-      The answer: the data of one or more subevents, in one HCI command.
-  Periodic Advertising Response Report event (0x0036)
-      The responses received in the response slots of a subevent.
+Patch 13 adds 73 mgmt-tester cases. They need v5 of the kernel series;
+on a kernel without it they fail. Patch 14 adds two iso-tester cases
+for Remove Advertising with a BIG; they need patch 2 of the kernel
+series.
 
-The parameters and the entries are those of the HCI commands and
-events, in their units; the advertising handle is replaced by the
-instance.
+Also tested with the kernel RFC in QEMU against the Nordic SoftDevice
+Controller on a simulated nRF52 (BabbleSim), with Zephyr's
+periodic_sync_rsp sample as the responder. That run covers what the
+emulator does not: a synchronised responder and its response reports.
 
-Not in this series:
+The D-Bus API is not part of this RFC; it follows when the MGMT
+interface is agreed. For PAwR I expect bluetoothd to keep the data of
+each subevent and to answer the data requests itself, since a D-Bus
+round trip per request does not fit the controller's lead time.
 
- - a bit which tells user space that the controller supports
-   periodic advertising and the PAwR advertiser, a properties field
-   (TxPower in the train), a MGMT status for Too Late;
- - splitting an answer over several HCI commands, and tracking which
-   subevents the controller asked for: the controller refuses data
-   for a subevent it has not requested;
- - periodic advertising data of more than one HCI command (252 octets);
- - a timeout for a periodic instance;
- - Periodic Advertising Sync Transfer over MGMT (the tests send
-   LE Periodic Advertising Set Info Transfer with HCI Cmd Sync);
- - connecting to a synchronised device through a subevent
-   (LE Extended Create Connection [v2]);
- - the scanner side.
-
-Known limits, not solved here:
-
- - On a controller with a single set, directed advertising removes
-   the set with handle 0x00, and with it the train of instance 1.
- - MGMT and ISO broadcast share the instance numbers. A BIG can take
-   an instance over which MGMT made periodic (it becomes plain
-   periodic advertising). Old: an instance with a timeout which MGMT
-   added and a BIG took over is freed under the BIG when the timeout
-   ends.
- - Old: power off and Set LE off clear the advertising sets before a
-   BIG is terminated, see above.
- - Old: when the advertising SID of a BIG is the one of another
-   instance, hci_start_per_adv_sync() goes on with that instance but
-   keeps the instance number of its caller for the commands. With
-   patch 5 such a BIG fails with -EINVAL where it ran without its
-   BASE before. The pending mark is cleared on the instance found by
-   SID.
- - Set Periodic Advertising Subevent Data waits in the queue like any
-   command, also behind an entry which waits for an event (connection
-   setup). The answers are then all sent when the queue is free, too
-   late for their subevents, and each one the controller refuses logs
-   an error. I found no way to send a command past such an entry.
- - The instances are not reset when the controller is closed without
-   being powered off, so an instance can be marked for a set the
-   controller no longer has. Old, but periodic_enabled is one more
-   mark of that kind; patch 2 does not let it stop the removal.
- - Old gaps which Sashiko touched and which are not changed:
-   add_ext_adv_params_complete() sends no reply when the instance is
-   gone, and set_adv_sync() ignores the result of enabling global
-   advertising.
- - Seen while writing the cases, old: after an HCI command has timed
-   out, the command timer cancels whichever request is pending when
-   it fires (hci_cmd_timeout() calls hci_cmd_sync_cancel_sync()).
-   The command after the one which timed out can then fail with
-   -ETIMEDOUT, or the late answer is taken for the next request
-   ("Invalid response length"). I can send a case for it if that is
-   of use.
- - MGMT_REVISION is not changed.
-
-Patch 2 replaces the fix I sent on its own after v1 ("Bluetooth:
-hci_sync: Disable PA before removing an advertising set"): that one
-can be dropped. It stands on its own and has a Fixes tag; a backport
-needs adv_instance_list_copy() (d7e77168da34). Patch 3 changes
-add_adv_complete() for every instance, not only for periodic ones;
-it has no Fixes tag and can be sent on its own if you prefer that.
-
-Tested in two ways.
-
-With the BlueZ emulator: the BlueZ series (v6) has 73 mgmt-tester
-cases for the series (77 in v5: the 8 cases for an instance whose
-advertising has timed out are gone, 4 are new) and 2 iso-tester
-cases. mgmt-tester passes 603 of 603. The other testers pass: iso
-215, l2cap 154, sco 30, ioctl 28, rfcomm 13, mesh 10, 6lowpan 9, smp
-8, userchan 4, bnep 1. No KASAN or lockdep reports.
-
-With a real controller, in QEMU: the Nordic SoftDevice Controller on a
-simulated nRF52 (BabbleSim), with Zephyr's periodic_sync_rsp sample as
-the responder. Plain periodic advertising: the train starts, its data
-is set and changed while it runs, the instance is removed. PAwR: the
-train starts, the responder is connected and synchronised by PAST,
-and the responses arrive; of 91 data requests in 8 s, 86 are answered
-in time and 5 are late, behind the commands which set up and close
-the connection. Suspend is tested with the emulator only.
-
-The Bluetooth code builds with W=1 without warnings, every patch
-builds on its own. I could not run sparse, a 32-bit build or an LLVM
-build here.
-
-The BlueZ side (doc/mgmt-protocol.rst, btmon decoding, btmgmt
-commands, emulator and tests) is posted as
-"[RFC PATCH BlueZ v6 00/14] Periodic advertising and PAwR over MGMT".
+v6:
+ - doc/mgmt-protocol.rst: a timeout is refused for a periodic
+   instance; Remove Advertising and the instance of a BIG.
+ - mgmt-tester: 73 cases, 77 before. The 8 cases for an instance
+   whose advertising has timed out are gone. New cases: the timeout
+   is refused, Add Extended Advertising Parameters and Add
+   Advertising sent before the reply to Add Periodic Advertising
+   Parameters, and a PAwR train set up while suspended. The case
+   "Add Ext Adv Params - Queued behind periodic" no longer holds the
+   command queue by dropping an HCI command: after the command
+   timeout the kernel cancels whichever request is pending, which
+   made the case depend on timing. It now sends the second command
+   on a second MGMT socket while the first is in the queue.
+ - iso-tester: two cases for Remove Advertising with a BIG (new
+   patch 14).
+ - Patches 2 to 12: no change.
 
 v5:
- - The 13 findings of Sashiko on v4. An instance with a timeout
-   cannot be made periodic; "Bluetooth: hci_event: Keep a periodic
-   instance after its timeout" is dropped. Remove Advertising is
-   Busy for the instance of a BIG (patch 2). Patches 1, 3 and 5 are
-   those of v4 (there 1, 4 and 6). Rebased.
+ - doc/mgmt-protocol.rst: Set Advertising is Busy on a controller
+   with one advertising set and a train; Busy for Add Periodic
+   Advertising Parameters unless the instance waits for its data; an
+   instance which waits for its data is not advertised; no PAwR
+   events while suspended.
+ - Emulator: refuse legacy parameters for a set with a train (new
+   patch 12).
+ - mgmt-tester: 77 cases, 61 before. New cases for an instance which
+   waits for its data (Set Advertising off, resume, a command for
+   another instance, commands queued behind its parameters, a longer
+   command which is not 0, advertising paused), for an instance whose
+   advertising has timed out (Set Advertising off, Set Connectable
+   with and without Set Advertising, a failed restart, Set Powered
+   off), for Set Advertising on a controller with one advertising
+   set, and for suspend and resume with a PAwR train.
+ - Patches 2 to 11: no change.
 
-v4: "[RFC PATCH v4 0/7] Bluetooth: Periodic advertising and PAwR over
-MGMT"
- - The 14 findings of Sashiko on v3; Set Advertising is Busy on a
-   single set with a train; the PAwR events are masked while
-   suspended; new patch 4.
+v4:
+ - doc/mgmt-protocol.rst: the changes listed above. Also: Add Extended
+   Advertising Data takes no scan response for a periodic instance and
+   keeps such an instance when it is refused; Add Periodic Advertising
+   Parameters can be sent again before Add Extended Advertising Data,
+   may be longer than its parameters, wants 0 for the PAwR values of a
+   train without subevents, and fails with Busy for the instance of a
+   broadcast (BIG); Busy while Global Advertising uses the advertising
+   set of the instance; Not Supported for Add Periodic Advertising
+   Data and Set Periodic Advertising Subevent Data; Add Periodic
+   Advertising Data refuses an AD structure which does not end within
+   the data.
+ - mgmt-tester: 61 cases, 33 before. The expected HCI commands follow
+   the new order: Add Periodic Advertising Parameters sends the
+   extended and the periodic advertising parameters, Add Extended
+   Advertising Data enables the set and then the train. New cases for
+   each new check, for the second instance with a SID of its own, for
+   the timeout (the instance stays, the requests go on, the
+   advertising is started again, Remove Advertising ends the train),
+   for Set Powered off and Set Low Energy off with a train, for
+   Remove Advertising and Set Powered off after a refused command,
+   and for periodic advertising data with a broken AD structure.
+ - Patches 2 to 11: no change.
+ - Rebased.
 
-v3: "[RFC PATCH v3 0/6] Bluetooth: Periodic advertising and PAwR over
-MGMT"
- - Periodic advertising is enabled by Add Extended Advertising Data;
-   an instance with a train is kept when its timeout ends; Set
-   Periodic Advertising Subevent Data is queued; checks in the
-   kernel; the 23 findings of Sashiko on v2.
+v3:
+ - Emulator: check the length of LE Set Periodic Advertising
+   Parameters [v2] (Copilot), and of the commands whose handlers the
+   series extends (new patch 8). The handlers were then fed truncated,
+   extended and random commands under AddressSanitizer.
+ - btmgmt pawr-serve: tell the shell that the command stays running,
+   so that the lines of a script after it are run (Copilot). Print a
+   response report which has no responses.
+ - btmgmt: refuse negative values in a byte array (new patch 5).
+ - Emulator: LE Set Periodic Advertising Enable checks its handle. It
+   is refused for a set which does not exist, and for a set other than
+   the one with the parameters.
+ - Emulator: keep the advertising set when the duration of its
+   advertising ends (new patch 9). With the check above, a train on a
+   set which was freed that way could not be disabled any more.
+ - doc/mgmt-protocol.rst: subevent data which was not requested fails
+   with Busy.
+ - mgmt-tester: new case for an instance with a timeout and a train.
+ - mgmt-tester: the "Sent twice" case uses an interval of 2 s, so the
+   second answer is out before the next request. The "too many
+   subevents" case breaks no other rule than the number.
+ - Rebased.
 
-v2: "[RFC PATCH v2 0/6] Bluetooth: Periodic advertising and PAwR over
-MGMT"
- - New patch 3 for an instance with a timeout and a train (replaced
-   in v3), patch 2 with the message of the fix sent on its own,
-   rebased.
+v2:
+ - btmgmt pawr-serve: do not write beyond the command buffer, send
+   data which does not fit one command in several, check the arguments
+   before the running configuration is changed, and replace an earlier
+   pawr-serve instead of answering twice. Copilot found these four.
+ - btmgmt: refuse numbers out of range, take the data from all
+   remaining arguments, size the buffer which prints a response for
+   the largest data length. Add patch 4 and the commands to
+   doc/bluetoothctl-mgmt.rst.
+ - Emulator: a refused LE Set Periodic Advertising Enable leaves the
+   train as it is (Copilot). Check the response slot spacing against
+   the subevent interval, refuse a command which names a subevent
+   twice, and forget the subevents of a set which is removed.
+ - Emulator: answer Command Disallowed for subevent data before the
+   first request, for a second command for one subevent and for a
+   subevent the train does not have, as the Core Specification lists
+   it. v1 answered Too Early and Too Late, which are for data that
+   misses its subevent in time; the patch with their definitions is
+   dropped.
+ - mgmt-tester: send the two commands of the "two commands" test
+   without waiting for the first reply (Copilot), use a periodic
+   advertising interval of 400 ms, which leaves time to answer, and
+   add a case for a subevent the train does not have.
+ - doc/mgmt-protocol.rst: a command takes the data of up to 15
+   subevents.
+ - The trace in the commit message of patch 3 is a complete excerpt.
+ - Shorter subjects for patches 1, 3, 7 and 8 (now 1, 3, 10 and 11).
+ - Rebased.
 
-v1: "[RFC PATCH 0/5] Bluetooth: Periodic advertising and PAwR over
-MGMT"
+Roland Schober (14):
+  doc/mgmt: Add PA and PAwR commands and events
+  lib/mgmt: Add periodic advertising and PAwR definitions
+  monitor: Decode PA and PAwR MGMT commands and events
+  client/mgmt: Fix length of byte arrays with empty entries
+  client/mgmt: Refuse negative values in byte arrays
+  client/mgmt: Add pa-params, pa-data and pawr-serve commands
+  monitor: Add PAwR HCI definitions
+  emulator/btdev: Check the length of PA commands
+  emulator/btdev: Keep the advertising set after a timeout
+  emulator/btdev: Keep advertising sets with PA enabled
+  emulator/btdev: Add PAwR advertiser
+  emulator/btdev: Keep the set of a train non-legacy
+  mgmt-tester: Add periodic advertising and PAwR tests
+  iso-tester: Add Remove Advertising tests for a BIG
 
-Roland Schober (6):
-  Bluetooth: hci: Add Periodic Advertising with Responses definitions
-  Bluetooth: hci_sync: Disable PA before removing an advertising set
-  Bluetooth: MGMT: End an advertising command for its instance only
-  Bluetooth: MGMT: Add Add Periodic Advertising Parameters command
-  Bluetooth: MGMT: Add Add Periodic Advertising Data command
-  Bluetooth: MGMT: Add PAwR subevent data and response reports
-
- include/net/bluetooth/hci.h      |  59 +++
- include/net/bluetooth/hci_core.h |  27 +
- include/net/bluetooth/hci_sync.h |   7 +
- include/net/bluetooth/mgmt.h     |  92 ++++
- net/bluetooth/hci_event.c        |  91 ++++
- net/bluetooth/hci_sync.c         | 326 +++++++++++-
- net/bluetooth/mgmt.c             | 871 ++++++++++++++++++++++++++++++-
- 7 files changed, 1425 insertions(+), 48 deletions(-)
+ client/mgmt.c             |  384 +++++-
+ doc/bluetoothctl-mgmt.rst |   51 +
+ doc/mgmt-protocol.rst     |  277 ++++
+ emulator/btdev.c          |  348 ++++-
+ lib/bluetooth/mgmt.h      |   74 ++
+ monitor/bt.h              |  174 +++
+ monitor/packet.c          |  204 +++
+ tools/iso-tester.c        |   60 +
+ tools/mgmt-tester.c       | 2555 +++++++++++++++++++++++++++++++++++++
+ 9 files changed, 4118 insertions(+), 9 deletions(-)
 
 -- 
 2.47.3
