@@ -1,89 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849457;
-	b=nqGNlgeaUZi6t481oNh7W8S8f/Jo10HcxngpVG1ozn/PD0QPCClPpSrW+Y+wl8yx9j0T
-	 R7za4/0asCskP0s4EwgRvcfchbF5kj096B2vRZtwhWSgUCkBMkbZbD19OsPgSySEDbArC
-	 pHtoDEczre36StrgJG7aZVyRdu62kbQS3Juq1ucwpR2O4h9v1/4TZdaBOSjo2ZFb2WRVG
-	 jnkEbbE7/JgSvgtIMFBtznZJ0nVNsWttK7bjJHzsueHETkpSKTeHOm8nsqEEMlJDAmcgt
-	 +Tpo/tiQr7s/uYmsJEx2R8ODNxef9h1dFM48yDjoB18q87P1Nma0a07aZdjdgVwIaTg==
+	t=1796849458;
+	b=ZPOlBru8tkr+aYFWYMnFKUC5fYGFYHnCJraiDzAWpL7K8hhTjOCs1E3k24a9PlBlLqGz
+	 v5v0e3KK+iJ2Gu2BlZ5CGYMzbWqJrSy79VAPuzmQgfQJUxdTYZD7f15aAngkZ+/7EL6h2
+	 4vhkPLRyhSHIc1X5TLRr4H7w3+0EkrQw1cM64ZFZ7Qsc7d4HdIZ5Gbmyu1RYHUZst4/qQ
+	 gGLO0pCvKzS430RHG5efH9m6BMYGYUSglvgxarDHzWehlNEpwRk6IxnHAjZeMu44DnVGG
+	 0TtlfQDkqIh83lxFzuw7bkoOXH90jh6dQLHsX3XH0MuCBRaUZAEL9wgwuKgcnwADzCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849457;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849458;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=mN5XIHtLO9CdaBNC0bevuxV6KSzIwRuwVwfqru7cLag=;
-	b=chJ0c9CilK/SjZz6aEXx25ySJuzJTs/wPiiMIRM08wtsZd1wUakPKLsyTNfIgv88IWoV
-	 +oiy25Ca8BJvP0HQSL5jzP+X/L4dylYD7zzodXsL9v5lyYIM6Q5vaERUfKAZ4dwE1S4Cp
-	 Ed0drKNmP31eo3uvuJgwQyi7wcFpC1VSNwD6WJI9fp+Q2hToBuFPq1DPTFgwWRw2hlrmt
-	 XIMktm/Muwg8ip21tG0AQ0ODALKO3BWUS3S2fzkAJpKZePjCL0HDTdcbDzgLqtDxyDJDO
-	 Dcv9Pwvn/0yYNDHo+bpAE2T6nZ7OpjFRFn20ZDYPKzFcOWfd+LH0SevVTxPRtrjr7tw==
+	bh=LFiA5s+3Y61hk9xKPvU9aMSkBT4fjngVkbXzgyZzdYU=;
+	b=Eu/ezD9VGuj1WMmIsGlcWrumIW89V9f3DrN+ag521HbUzIjapOLVdY4PwjnkGqFfq6Jc
+	 Z5Jt9M2EaPeyxWkoqG93C9HOQMZzsJld7Nkk+BDJENfDVtQT0R1ntygMVDASVRAf8VxiI
+	 16Unp0Ax6pQ8xhLzW/XFe8Rs5+wvzwEmhZrUtvi68g9uGG5Hc5TErMgyUznczI8hwS1u8
+	 Y1EAJ1RbLY0SlpywdmiRIoyEqIg4HLuX0NTizZz/5NKeYAKv4z0dxN1exeE5icU8dgxuY
+	 jpKmUQbsV3nk65PqHLi7H0ANA80RBJp8Sk24Gokx4Zbi6+Y6Leyurhbf6LTaNmm29aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qfImKj98;
-	arc=none smtp.remote-ip=209.85.222.51
-Received: from mail-ua1-f51.google.com (mail-ua1-f51.google.com [209.85.222.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ptpI5ta2;
+	arc=none smtp.remote-ip=209.85.217.48
+Received: from mail-vs1-f48.google.com (mail-vs1-f48.google.com [209.85.217.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA39C606A33C
-	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 20:50:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA39C606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D9C2606A329
+	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 20:50:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D9C2606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qfImKj98
-Received: by mail-ua1-f51.google.com with SMTP id a1e0cc1a2514c-9905d61449cso398237241.0
-        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 12:50:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ptpI5ta2
+Received: by mail-vs1-f48.google.com with SMTP id ada2fe7eead31-7777fa8f1ccso472016137.3
+        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 12:50:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796849454; x=1797454254; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796849457; x=1797454257; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=mN5XIHtLO9CdaBNC0bevuxV6KSzIwRuwVwfqru7cLag=;
-        b=qfImKj985qF4LqirGiNJCG6nqWwNHVWcIXFOxOeym232t3KYUlEjSCjSgaehhASB/H
-         JeaxqpAPLfsBDBhR9k0seRA6C8femat2pzl+Qz1HaXAwh19eWae6dL8OvDoAH/kV086P
-         uO2I+dGjztdeUxHEZD9LIcNvi+a+Cue1Il2fKLXYrpLWSJqNlOpfZYqCSql/axBr2cPg
-         DGuWyzHsDn39SGX0fZ6NzCnla1q8VP0UJ3LozE9qBjl3RbUgfsyVkoNKNj37pSRvp6/k
-         jf8o8Aq/vJB4VsHk1pvYAbccytunVsnyH1rdO5rPLIud0Tc5+2DE74qLLhPSdyJwNMZH
-         /D2w==
+        bh=LFiA5s+3Y61hk9xKPvU9aMSkBT4fjngVkbXzgyZzdYU=;
+        b=ptpI5ta2HGQuaE7VBhXXCxn5iZT989NMwG+aUrQJZA25hHUxrf7wouS0Wcxs2knu7u
+         6fK8V+/2yy4+V0iM6Lkosdu2XpvxCfZT9OgTjZtifXdSmGVv7y80QrmsIT1h6Y7/EGMW
+         CyHshal1To5UMbYLEvmf9QY56F/pJetrMllrt3jBtll85KAuG0eqHFcADBkTskhqJ38K
+         FayBc8lWTpQVVMktpf+S9FOl5AsQT9rzS0wMQXn4zsqNSvV0F/kl/UIPJjW8yqd3ZarJ
+         5QgLP4BMcLg+4DCZgNIntYrA4HQLUKHygALifRCPbWHJ9LNeVX1RdOADTJViUQ5OTaXD
+         vPlA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796849454; x=1797454254;
+        d=1e100.net; s=20260707; t=1796849457; x=1797454257;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=mN5XIHtLO9CdaBNC0bevuxV6KSzIwRuwVwfqru7cLag=;
-        b=eP3dZueudobw1XcBeP+tr6a9NxTDfqYqGvCTHLExreTGgCmM8EuWN7tUc/Yszv74jl
-         Llyj+J6mfNuiO5X/Hn9PR2wkblSL/hgZ64eq7ScOEDIA8ZVj9dMkYV8vnsKfjOf4KYCK
-         ufc8zg0ct/+MExcOWaVjFLzfn56B9+UybNeoBC/ZL7lW0Yl6IjYzjxaXEx2tteMTUGuf
-         zaKCo7Zow9OPT56G/SkH9C37FSZJeTnGlrQaPLoVdpZ/SbuSrfDBI/lWnTRy667LGhAe
-         YUorJfVidbWa71SgAM0V1Sk4cDBbp13kG6yZCBA6V+CAxHaL3DV8/0RE0p5OMdOX5vEl
-         v1cA==
-X-Gm-Message-State: AB4q+uFfpHHY6FswqtDrWlfYd8ShLnIR8O/cUmtkwb9y69VnsMcIJI5R
-	DFT+G5YJn3IQqEZNlaPakh3MQEqRl9r/RCC76LDBy+nbBLZgdK1asKnTj87oLQ==
-X-Gm-Gg: AZFdTZdr+9HELfFS5Lc1CqxJBVd2OtBPPhAytXGvKfCCM8P3X8ZBEdPtLTbHZwb5nmt
-	mBEqgkfUQ4KpWT25iEnZFTPRqE/XWGKBCYqtd6Ivia/V4NEwAJZ2ml3ra3OaFsEGXTwYYerRFMn
-	TMNkGKooHblyxDoWo7BwfZg1I7jbAJG+C9wW2RHng9fDlkMBtUR9E3OYmOdviHzO5RBnCREMgYu
-	dfnT7FoFbjrp50a7FIuEkY19A/K+N+7lyCrRX1Zn5T2lRg6Rxb3URN5n/x3TTWpxV21DvSw+41u
-	2akIJtwhX8DqHiXbdwipAl73/bV8KbIYEQJNw7i7PkOqoA4w8MnAidN33W5uCYcif8+udVU4pb2
-	u4qhNUz1mUGtfYb4ycukmDWV+jSgo5Dn8lwvbP33XhXYyy1r2eHgTo+KpkbrDMa/DmE11/tbsxh
-	cWyzOxwTsgLqKyN5fKnUQmE9+h1hhv5S9P/K6YFLdbhDHi4QRHE6F932ohF2QgW8ZJxCvlgIHjO
-	ShDkNBXepZKmIRb8n8a1JAZ9Vry5+jfW6n1iLW1rMeD7r3EXv92aAfJx/aIkK+dAENDOApJe9L5
-	5uDB5sFF0FfR0ccZ8FPbR5LGQ50uEN1AKr1A4VZsr20uA/rgUiUR63BH/AT/ta67o+IASsXtsMN
-	4WO5Tyv8AvhZ2Ks5vCZwnQSb707DcC5rIH/+jFjDlJyELOkKCXbHpak4=
-X-Received: by 2002:a05:6102:418d:b0:7cb:bb33:8412 with SMTP id ada2fe7eead31-7db48e68aa8mr1602853137.10.1796849454449;
-        Wed, 09 Dec 2026 12:50:54 -0800 (PST)
+        bh=LFiA5s+3Y61hk9xKPvU9aMSkBT4fjngVkbXzgyZzdYU=;
+        b=rfzezrwmH+5k07ZA2j2X4CaUKi2p2Sw0xXo30Dhkm9oXhq6L9M9WCK/m3+BK5cOfhj
+         AI4k5Ga8KOsWf6y6GSasKJEeJ1LS8PP/oSpfaQ64t5Vz2G2LWAxspa/epyWWEhxVaSwe
+         W0CesnHgcNzg8P0YqQfeX7KhAnF9IlpVE0FjFq7OACO7Eu4bqdePeuy21ABRDDiVMZ5G
+         77Z4LHQTVQabSFcI3oh1DyJOBpBu9zK/ftBV1oT4laTZBKlNHzhqeAZZxOvPNINaC7/x
+         xhjl2HFOYxsM0v4+YytS82381kM/6K/OI2M7h5s/S6po1lGR5gSPItdEnnwXETjK4eLF
+         cdgw==
+X-Gm-Message-State: AB4q+uFsB/smdybTXZvQsjOMGrWV4WZwOC8KaOGKa3ctABo7TdEIdZJF
+	1FclSrpqAQvzsdbCKo5JBGnnKhIYjLjh/LqhjZsWVz3mKW0jPepuIl1Q9YcQOA==
+X-Gm-Gg: AZFdTZe/c3YCAT+Oo7yrFqch25mG5ec4jYJyA6j3XJ/0FG0dGMkWPLsOogVASlaBbqc
+	YT+kTeg2mHCrkSuGbe9TYXCQ7utZ8oZOVgM10CU4rj7Vx/k8Na0tYpEQVCF6nJ4p/62rYy9AEpv
+	ubS45UpM1ami3Q2eoXTx0PL3gSLQhGnY5W2ResoMSlipAXWRtJzA3yRejMoLfGREZ6ZXGSlAwvw
+	DbhmEnQr3w9LkNoisMRAAPA6m0Cv7CCc4SJO2UYAyT5aHbkz0HaLWILqOFvZUYcIVsbwiGyC6dm
+	Ba7aJhx1vb7m4G4Z16PXe9vSLcliGTdgmautcXBeHREIWrKX4twxZ6BvrHrUSmtyEwyPQ9EVxyZ
+	hchjN7YfWfIpr24jiqagCZLwSnBbWmo56Xj3UlWJM6+zInYVCUQIvRPVxMqN/RRDe/xfOhCkiLU
+	CnjSNR8E2nEwHyKSXKgzzMggCzn/nEIzKeCnJyz3rHuOpqF1xJZH4fC38ubHhQejC5/MXFGZWwt
+	59Pv4lSdyJlNFYNWEMrL20wU8NdAoZM0EIrjGXqC1SDmZYFHyU516Z4kKgHJ2GCgCNU1z4ug0Zk
+	kC2EQCCUzQkLaCjBJN2rSR6ziE2VNxRkY5f4/pFE9CLFvGmL3thlyZXQ9XjHTDqNAJm0mIm10JH
+	XQPP09lcRvpjMkceeojwVXc47w1gcGBZ8deiRRfg61wfUmhn3DrG/1rkKQCMqYBqcvlsiUDNh3j
+	pc
+X-Received: by 2002:a05:6102:6a93:b0:7db:1778:fb53 with SMTP id ada2fe7eead31-7db48fdb7ecmr1744802137.32.1796849456980;
+        Wed, 09 Dec 2026 12:50:56 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db484bc0ebsm1364615137.5.2026.12.09.12.50.52
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db484bc0ebsm1364615137.5.2026.12.09.12.50.55
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:50:53 -0800 (PST)
+        Wed, 09 Dec 2026 12:50:56 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v1 07/17] test: functional: add GAP tests
-Date: Wed,  9 Dec 2026 15:50:27 -0500
-Message-ID: <20261209205037.3312681-8-luiz.dentz@gmail.com>
+Subject: [PATCH BlueZ v1 09/17] test: functional: add Object Push tests
+Date: Wed,  9 Dec 2026 15:50:29 -0500
+Message-ID: <20261209205037.3312681-10-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261209205037.3312681-1-luiz.dentz@gmail.com>
 References: <20261209205037.3312681-1-luiz.dentz@gmail.com>
@@ -100,428 +101,165 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-This adds test_gap.py, covering the identity and power of the
-controller, discovery, discoverability, pairing and RFCOMM transfer
-over BR/EDR, including across a power cycle, with bluetoothctl and
-rctest, and the gap-*.bt scripts used to reproduce them manually.
-
-test_gap_discoverable_timeout is marked as expected to fail when the
-discoverable host is still found once its timeout expires, as the
-kernel clears the setting without disabling Inquiry Scan.
+This adds test_obexctl_opp_send and test_obexctl_opp_receive, pushing a
+1 MiB file with obexctl to a host running obexd with --auto-accept, in
+both directions, after pairing with bluetoothctl.
 
 Assisted-by: OpenCode:claude-opus-5.5
 ---
- client/scripts/gap-discoverable-timeout.bt |   7 +
- client/scripts/gap-discoverable.bt         |   7 +
- client/scripts/gap-identity.bt             |   7 +
- test/functional/test_gap.py                | 356 +++++++++++++++++++++
- 4 files changed, 377 insertions(+)
- create mode 100644 client/scripts/gap-discoverable-timeout.bt
- create mode 100644 client/scripts/gap-discoverable.bt
- create mode 100644 client/scripts/gap-identity.bt
- create mode 100644 test/functional/test_gap.py
+ test/functional/test_obex.py | 128 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 128 insertions(+)
 
-diff --git a/client/scripts/gap-discoverable-timeout.bt b/client/scripts/gap-discoverable-timeout.bt
-new file mode 100644
-index 000000000000..241a10bca7b0
---- /dev/null
-+++ b/client/scripts/gap-discoverable-timeout.bt
-@@ -0,0 +1,7 @@
+diff --git a/test/functional/test_obex.py b/test/functional/test_obex.py
+index 2153510c351b..5c5b85ab0be7 100644
+--- a/test/functional/test_obex.py
++++ b/test/functional/test_obex.py
+@@ -12,6 +12,7 @@ import subprocess
+ import tempfile
+ import time
+ import logging
++import hashlib
+ import json
+ import dbus
+ import threading
+@@ -38,6 +39,8 @@ from pytest_bluezenv import (
+     utils,
+ )
+ 
++from .test_gap import pair_hosts
++
+ pytestmark = [pytest.mark.vm]
+ 
+ log = logging.getLogger(__name__)
+@@ -273,3 +276,128 @@ def test_obexctl_list(obex_hosts, obexctl):
+     obexctl.expect(f"Type: file")
+     obexctl.expect(f"Name: test")
+     obexctl.expect(f"Size: 4")
++
++
 +#
-+# Make the controller discoverable over BR/EDR for 3 seconds only:
-+# Discoverable is set back to no once the timeout expires.
++# Object Push tests, with obexctl
 +#
-+power on
-+discoverable-timeout 3
-+discoverable on
-diff --git a/client/scripts/gap-discoverable.bt b/client/scripts/gap-discoverable.bt
-new file mode 100644
-index 000000000000..62be45a07efd
---- /dev/null
-+++ b/client/scripts/gap-discoverable.bt
-@@ -0,0 +1,7 @@
-+#
-+# Make the controller pairable and discoverable over BR/EDR, to be
-+# discovered and paired by a remote device, e.g. with scan-bredr.bt.
-+#
-+power on
-+pairable on
-+discoverable on
-diff --git a/client/scripts/gap-identity.bt b/client/scripts/gap-identity.bt
-new file mode 100644
-index 000000000000..ee55fc9346fe
---- /dev/null
-+++ b/client/scripts/gap-identity.bt
-@@ -0,0 +1,7 @@
-+#
-+# Show the identity of the controller, then change its alias, which is
-+# reported with [CHG] Controller <bdaddr> Alias once changed.
-+#
-+power on
-+show
-+system-alias bluez-functional
-diff --git a/test/functional/test_gap.py b/test/functional/test_gap.py
-new file mode 100644
-index 000000000000..f51f44bf405d
---- /dev/null
-+++ b/test/functional/test_gap.py
-@@ -0,0 +1,356 @@
-+# -*- coding: utf-8; mode: python; eval: (blacken-mode); -*-
-+# SPDX-License-Identifier: GPL-2.0-or-later
-+"""
-+Tests for GAP procedures over BR/EDR using bluetoothctl in VM instances,
-+and for RFCOMM data transfer with rctest
-+"""
 +
-+import time
++OPP_UUID = "00001105-0000-1000-8000-00805f9b34fb"
 +
-+import pytest
-+
-+from pytest_bluezenv import Bluetoothd, Pexpect, find_exe, host_config
-+from pytest_bluezenv.utils import bluez_src_dir
-+
-+pytestmark = [pytest.mark.vm]
-+
-+# Reported when an operation cannot complete, so a test does not have to
-+# wait for its timeout to know it is not going to
-+FAILURES = [
-+    r"(Failed to \w+[^\r\n]*)",
-+    r"(Device \S+ not available)",
-+]
-+
-+# What a command reports is printed as it runs, unlike what the peers
-+# report over the air, so waiting the default timeout for it only makes
-+# a failure slower
-+REPLY_TIMEOUT = 5
-+
-+# How long a host that is expected not to be found is scanned for
-+ABSENT_TIMEOUT = 5
-+
-+RFCOMM_CHANNEL = 23
-+RFCOMM_FRAME = 1024
++OPP_SIZE = 1024 * 1024
 +
 +
-+def script(name):
-+    src = bluez_src_dir()
-+    if src is None:
-+        pytest.skip("BlueZ source directory not known")
++class ObexdAutoAccept(Obexd):
++    """
++    obexd accepting the objects pushed to it without an OBEX agent, so
++    they are stored in /run/obex
++    """
 +
-+    path = src / "client" / "scripts" / name
-+    if not path.exists():
-+        pytest.skip(f"{path} not found")
++    @mainloop_wrap
++    def setup(self, impl):
++        self.log = logging.getLogger(self.name)
 +
-+    return str(path)
++        self.path = Path("/run/obex")
++        self.path.mkdir()
++
++        cmd = [
++            self.exe,
++            "--nodetach",
++            "--auto-accept",
++            f"--root={self.path}",
++            "-d",
++            "*",
++        ]
++        self.log.info("Start obexd: {}".format(utils.quoted(cmd)))
++
++        self.log_stream = LogStream("obexd")
++        self.job = subprocess.Popen(
++            cmd,
++            stdin=subprocess.DEVNULL,
++            stdout=self.log_stream.stream,
++            stderr=subprocess.STDOUT,
++        )
++
++        self.log.info("Wait for obexd...")
++        bus = utils.get_dbus()
++        adapter = dbus.Interface(
++            bus.get_object("org.bluez", "/org/bluez/hci0"),
++            "org.freedesktop.DBus.Properties",
++        )
++
++        def cond():
++            uuids = [str(uuid) for uuid in adapter.Get("org.bluez.Adapter1", "UUIDs")]
++            return OPP_UUID in uuids
++
++        wait_until(cond)
++
++        self.log.info("Obexd ready")
 +
 +
-+def spawn_bluetoothctl(host, init_script=None):
-+    exe = find_exe("client", "bluetoothctl")
-+    # Accept pairing and authorize services without prompting
-+    args = [exe, "-a", "auto:NoInputNoOutput"]
-+    if init_script:
-+        args += ["--init-script", script(init_script)]
-+    return host.pexpect.spawn(args)
++def write_random_file(name, size):
++    """Write a file of random data, returning its path and digest."""
++    path = Path(tempfile.gettempdir()) / name
++    data = os.urandom(size)
++    path.write_bytes(data)
++    return str(path), hashlib.sha256(data).hexdigest()
 +
 +
-+def spawn_rctest(host, *args):
++def file_digest(path):
++    """Return the length and digest of a file, None if it does not exist."""
 +    try:
-+        exe = find_exe("tools", "rctest")
++        data = Path(path).read_bytes()
 +    except FileNotFoundError:
-+        pytest.skip("rctest not found")
++        return None
 +
-+    return host.pexpect.spawn([exe, "-P", str(RFCOMM_CHANNEL)] + list(args))
-+
-+
-+def expect(ctl, patterns, **kwargs):
-+    """
-+    Expect one of the patterns, failing as soon as one of the failures
-+    shows up. Return the index of the pattern matched and its groups.
-+    """
-+    if isinstance(patterns, str):
-+        patterns = [patterns]
-+
-+    idx, m = ctl.expect(FAILURES + list(patterns), **kwargs)
-+    if idx < len(FAILURES):
-+        raise AssertionError(m[0].decode("utf-8") if m else "failed")
-+
-+    return idx - len(FAILURES), m
++    return len(data), hashlib.sha256(data).hexdigest()
 +
 +
-+def expect_absent(ctl, host):
-+    """
-+    Fail if a device object for host is created within ABSENT_TIMEOUT,
-+    i.e. if it has been discovered.
-+    """
-+    time.sleep(ABSENT_TIMEOUT)
-+
-+    ctl.send(f"info {addr(host)}\n")
-+    idx, _ = ctl.expect(
-+        [f"Device {addr(host)} not available", rf"Device {addr(host)} \("],
-+        timeout=REPLY_TIMEOUT,
-+    )
-+    assert idx == 0, f"{addr(host)} discovered"
-+
-+
-+def addr(host):
-+    return host.bdaddr.upper()
-+
-+
-+def new_device(host):
-+    return rf"NEW[^\r\n]*\] Device {addr(host)}"
-+
-+
-+def discoverable(host, init_script="gap-discoverable.bt"):
-+    ctl = spawn_bluetoothctl(host, init_script)
-+    expect(ctl, f"Controller {addr(host)} Discoverable: yes")
-+    return ctl
-+
-+
-+def scan(host):
-+    ctl = spawn_bluetoothctl(host, "scan-bredr.bt")
-+    expect(ctl, f"Controller {addr(host)} Discovering: yes")
-+    return ctl
-+
-+
-+def scan_off(host, ctl):
-+    ctl.send("scan off\n")
-+    expect(ctl, f"Controller {addr(host)} Discovering: no", timeout=REPLY_TIMEOUT)
-+
-+
-+def remove(ctl, host):
-+    ctl.send(f"remove {addr(host)}\n")
-+    expect(ctl, "Device has been removed", timeout=REPLY_TIMEOUT)
-+
-+
-+def info(ctl, host, keys):
-+    """Return the values of the given keys reported by info."""
-+    ctl.send(f"info {addr(host)}\n")
-+    expect(ctl, rf"Device {addr(host)} \(", timeout=REPLY_TIMEOUT)
-+
-+    values = {}
-+    for key in keys:
-+        _, m = expect(ctl, rf"\t{key}: (\S+)", timeout=REPLY_TIMEOUT)
-+        values[key] = m[0].decode("utf-8")
-+
-+    return values
-+
-+
-+def power(host, ctl, value):
-+    ctl.send(f"power {value}\n")
-+    expect(ctl, f"Changing power {value} succeeded", timeout=REPLY_TIMEOUT)
-+
-+
-+def pair(host0, ctl0, host1):
-+    ctl0.send(f"pair {addr(host1)}\n")
-+    expect(ctl0, "Pairing successful")
-+
-+
-+gap_host_config = host_config(
-+    [Bluetoothd(), Pexpect()],
-+    [Bluetoothd(), Pexpect()],
++opp_host_config = host_config(
++    [ObexdAutoAccept(), Pexpect()],
++    [ObexdAutoAccept(), Pexpect()],
 +)
-+
-+single_host_config = host_config([Bluetoothd(), Pexpect()], reuse=True)
-+
-+
-+def pair_hosts(hosts):
-+    """
-+    Pair host0 and host1 over BR/EDR with bluetoothctl, returning the
-+    bluetoothctl of each
-+    """
-+    host0, host1 = hosts
-+
-+    ctl1 = discoverable(host1)
-+    ctl0 = scan(host0)
-+    expect(ctl0, new_device(host1))
-+    scan_off(host0, ctl0)
-+
-+    pair(host0, ctl0, host1)
-+
-+    return ctl0, ctl1
 +
 +
 +@pytest.fixture
-+def paired_ctls(hosts):
++def opp_hosts(hosts):
 +    """
-+    host0 and host1 paired over BR/EDR, with the bluetoothctl of each
++    host0 and host1 paired over BR/EDR with bluetoothctl, whose auto agent
++    authorizes the OPP service on either of them
 +    """
-+    return pair_hosts(hosts)
++    return hosts, pair_hosts(hosts)
 +
 +
-+@single_host_config
-+def test_gap_adapter_identity(hosts):
-+    (host,) = hosts
++def opp_send(client, server):
++    """Push a file from client to server with obexctl."""
++    name = "opp-test.bin"
++    path, digest = client.call(write_random_file, name, OPP_SIZE)
 +
-+    ctl = spawn_bluetoothctl(host, "gap-identity.bt")
-+    expect(ctl, rf"Controller {addr(host)} \(")
-+    expect(ctl, r"\tName: \S+")
-+    expect(ctl, "Changing bluez-functional succeeded")
-+    expect(ctl, f"Controller {addr(host)} Alias: bluez-functional")
++    obexctl = client.pexpect.spawn([find_exe("tools", "obexctl")])
++    obexctl.expect("Client /org/bluez/obex")
 +
-+    ctl.send("show\n")
-+    expect(ctl, rf"Controller {addr(host)} \(", timeout=REPLY_TIMEOUT)
-+    expect(ctl, r"\tAlias: bluez-functional", timeout=REPLY_TIMEOUT)
++    obexctl.send(f"connect {server.bdaddr.upper()} {OPP_UUID}\n")
++    obexctl.expect("Connection successful")
 +
++    obexctl.send(f"send {path}\n")
++    obexctl.expect(f"Attempting to send {path}")
++    obexctl.expect(r"Transfer \S+ Status: complete")
 +
-+@single_host_config
-+def test_gap_adapter_power(hosts):
-+    (host,) = hosts
-+
-+    ctl = spawn_bluetoothctl(host, "power-on-off.bt")
-+    expect(ctl, "Changing power on succeeded")
-+    expect(ctl, "Changing power off succeeded")
-+
-+    ctl = spawn_bluetoothctl(host)
-+    ctl.send("show\n")
-+    expect(ctl, r"\tPowered: no", timeout=REPLY_TIMEOUT)
-+    expect(ctl, r"\tPowerState: off", timeout=REPLY_TIMEOUT)
-+
-+    power(host, ctl, "on")
-+    ctl.send("show\n")
-+    expect(ctl, r"\tPowered: yes", timeout=REPLY_TIMEOUT)
-+    expect(ctl, r"\tPowerState: on", timeout=REPLY_TIMEOUT)
-+
-+
-+@gap_host_config
-+def test_gap_discovery(hosts):
-+    host0, host1 = hosts
-+
-+    discoverable(host1)
-+    ctl0 = scan(host0)
-+    expect(ctl0, new_device(host1))
-+    scan_off(host0, ctl0)
-+
-+    assert info(ctl0, host1, ["Paired"]) == {"Paired": "no"}
-+
-+
-+@gap_host_config
-+def test_gap_discoverable_timeout(hosts):
-+    host0, host1 = hosts
-+
-+    ctl1 = spawn_bluetoothctl(host1, "gap-discoverable-timeout.bt")
-+    expect(ctl1, "Changing discoverable-timeout 3 succeeded")
-+    expect(ctl1, f"Controller {addr(host1)} Discoverable: yes")
-+
-+    ctl0 = scan(host0)
-+    expect(ctl0, new_device(host1))
-+    scan_off(host0, ctl0)
-+
-+    expect(ctl1, f"Controller {addr(host1)} Discoverable: no", timeout=10)
-+
-+    remove(ctl0, host1)
-+    ctl0.send("scan bredr\n")
-+    expect(ctl0, f"Controller {addr(host0)} Discovering: yes", timeout=REPLY_TIMEOUT)
-+    try:
-+        expect_absent(ctl0, host1)
-+    except AssertionError:
-+        # The kernel clears the discoverable setting once the timeout
-+        # expires, but may leave Inquiry Scan enabled on the controller
-+        pytest.xfail("kernel does not disable Inquiry Scan on timeout")
-+    scan_off(host0, ctl0)
-+
-+
-+@gap_host_config
-+def test_gap_discoverable_power_cycle(hosts):
-+    host0, host1 = hosts
-+
-+    ctl1 = discoverable(host1)
-+    ctl0 = scan(host0)
-+    expect(ctl0, new_device(host1))
-+    scan_off(host0, ctl0)
-+    remove(ctl0, host1)
-+
-+    power(host1, ctl1, "off")
-+    expect(ctl1, f"Controller {addr(host1)} Powered: no")
-+
-+    ctl0.send("scan bredr\n")
-+    expect(ctl0, f"Controller {addr(host0)} Discovering: yes", timeout=REPLY_TIMEOUT)
-+    expect_absent(ctl0, host1)
-+    scan_off(host0, ctl0)
-+
-+    power(host1, ctl1, "on")
-+    ctl1.send("discoverable on\n")
-+    expect(ctl1, f"Controller {addr(host1)} Discoverable: yes")
-+
-+    ctl0.send("scan bredr\n")
-+    expect(ctl0, new_device(host1))
-+
-+
-+@gap_host_config
-+def test_gap_pair_remove(hosts, paired_ctls):
-+    host0, host1 = hosts
-+    ctl0, ctl1 = paired_ctls
-+
-+    assert info(ctl0, host1, ["Paired", "Bonded"]) == {
-+        "Paired": "yes",
-+        "Bonded": "yes",
-+    }
-+    # host1 may only report it once host0 has completed pairing
-+    expect(ctl1, f"Device {addr(host0)} Paired: yes")
-+
-+    remove(ctl0, host1)
-+    expect(ctl0, rf"DEL[^\r\n]*\] Device {addr(host1)}")
-+
-+
-+def rfcomm_receive(rctest, size):
-+    """Sum what rctest -d reports as received until disconnected."""
-+    total = 0
-+
-+    while True:
-+        idx, m = rctest.expect([r"Received (\d+) bytes", r"Disconnect"])
-+        if idx == 1:
-+            return total
-+        total += int(m[0])
-+
-+    return total
-+
-+
-+@gap_host_config
-+def test_gap_rfcomm_transfer(hosts, paired_ctls):
-+    host0, host1 = hosts
-+
-+    frames = 128
-+
-+    server = spawn_rctest(host1, "-d", "-b", str(RFCOMM_FRAME))
-+    server.expect(f"Waiting for connection on channel {RFCOMM_CHANNEL}")
-+
-+    client = spawn_rctest(
-+        host0, "-s", "-b", str(RFCOMM_FRAME), "-N", str(frames), addr(host1)
++    wait_until(
++        lambda: server.call(file_digest, f"/run/obex/{name}") == (OPP_SIZE, digest)
 +    )
-+    client.expect("Connected")
-+    client.expect("Done")
 +
-+    assert rfcomm_receive(server, frames * RFCOMM_FRAME) == frames * RFCOMM_FRAME
++    obexctl.close()
 +
 +
-+@gap_host_config
-+def test_gap_rfcomm_power_cycle(hosts, paired_ctls):
-+    host0, host1 = hosts
-+    ctl0, ctl1 = paired_ctls
++@opp_host_config
++def test_obexctl_opp_send(opp_hosts):
++    (host0, host1), _ = opp_hosts
 +
-+    frames = 16
++    opp_send(host0, host1)
 +
-+    server = spawn_rctest(host1, "-d", "-b", str(RFCOMM_FRAME))
-+    server.expect(f"Waiting for connection on channel {RFCOMM_CHANNEL}")
 +
-+    client = spawn_rctest(host0, "-n", addr(host1))
-+    client.expect("Connected")
-+    assert info(ctl0, host1, ["Connected"]) == {"Connected": "yes"}
++@opp_host_config
++def test_obexctl_opp_receive(opp_hosts):
++    (host0, host1), _ = opp_hosts
 +
-+    power(host0, ctl0, "off")
-+    expect(ctl0, f"Controller {addr(host0)} Powered: no")
-+    client.expect("Exit")
-+    server.expect("Disconnect")
-+    expect(ctl1, f"Device {addr(host0)} Connected: no")
-+
-+    power(host0, ctl0, "on")
-+    assert info(ctl0, host1, ["Paired"]) == {"Paired": "yes"}
-+
-+    client = spawn_rctest(
-+        host0, "-s", "-b", str(RFCOMM_FRAME), "-N", str(frames), addr(host1)
-+    )
-+    client.expect("Connected")
-+    client.expect("Done")
-+
-+    assert rfcomm_receive(server, frames * RFCOMM_FRAME) == frames * RFCOMM_FRAME
++    opp_send(host1, host0)
 -- 
 2.56.1
 
