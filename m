@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796816540;
-	b=KrMhq63ovWeNZpUfMBoqhR+leCA9GV2aTO0ItRwN2/pMgXC/0w65Hcxvf44b3pGGugWs
-	 G3mSYGZPkXLq6unfCDj3hUb09WQ+eB3mGJquQnp5JCDyLDC0TyQT1Ywz2IyXbaXqlPY70
-	 A2dArkooT5M/ZBBhAhWUTnKU733nrVFTMCQlB1++hqixIpMX2Vn5GFpe0yH6FbvW5YIaY
-	 4LupI88upWhyCoFIVDrYCDD3liKffu5xOLKNW4wVj5+Nxvewfu/aHOfHTkj3R7r8QXBLs
-	 FL2xNAtiQfUQxDjwoSUavPyVu6tAW1s2T9TtAGvi2D8+XzMPu9WqSLgZmyzmGGw3svA==
+	t=1796816541;
+	b=CkFvIVq/nINH6WMIXnQoR8rCcOsC4oQgE6UCwJWRvAQX97ZGfXJfSgIWtw2TVwUkOYUI
+	 ZeZkDGtU5uEXNekBdgSETewcqAbFQXafA4UbVVjPhMrrvw7vlggtv6C7HJOJQejiqXhU8
+	 VsCfFNM0OWeDVEM1sfoe+HapIhgbsNl0B7lplbZOIYH6PtIGnwUA8hDPgL6uccMylRrA1
+	 40f3MtkKXTWyBaDEOJx5PnJIlAalzvP8JRGupvhyIXeDRwlE27MrNVpvhXkPTUc5haFIJ
+	 /X2xnU3Dihe3VzwEMwYCaSuLOV6tnk2z/9C0PFFHOJg75d/i4D9ILlUrAASDsoeKJHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796816540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816541;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=a6Du3nZGIwO/caC3UD53XmBftHS8TmOa6KjQIfF/jZ4=;
-	b=Jhex7gRHomnWW3vgUT83EqXbQSJ2NgGWbpwx9OGHA6bWw1f4UN/q3+Zytqv3K01jO8OV
-	 6xF7GYCWUSVWUhcJfrBm2mXRsKzqqezOyHg9Wx2P4sczZlZAfQmgxNtj7WLzs827xo0N4
-	 MkLmM8oBQMdKStp/O+y6R3EM3bnFHP6wPkxbcGvhaT4r73Rq1ZJpCt3Ay5Cg78bLWyh1p
-	 gN0Zzzqi7YuTbt7YiC4eI9VpB77EwMqdYEnXkUblAcsqYG8603V0RvI/nv4B6dEi6iUCe
-	 ksuAuyVk6OPEVvG0lphf9b9vZa8USNgBzqusmDzDlHP2EfZF5edrK3Py2i4vejhtSfQ==
+	bh=uKsehLGjZgDrwO99NQRogc0w4J4ZvwY6/1TiWMAtkJ0=;
+	b=xKn/P3xmhV4urVZjwi46AAJZRouPYXWxlEivFPp4JjolOjsOLLX5qRwDmvLnRIl6uRfi
+	 /55V41lP+j1nyd6LJve8d/gC7KwyKe/zf8xgWKsrMXnnFfA3rshGpJW3NIYcrcmqftAts
+	 hcrW6DKq/bXfyQ5HOUDCsAJx0f9wJSKwXyDDjLd5WZgHeDV2YdjBKSOF/OXKKpMM/h7p/
+	 +0lykifm++7pYzx4pVqpsw8qP1nfNxPFY8VenoEVtnjy40gWgXhTPVD5Fe1wL8YJP8cUQ
+	 FFLLior1ZV97UPg7Jcq/ZF0auHWgr664QKwigltzqpbjPW567D7W5cAUoGcuULpY0EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WS+TM6pS;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0YCvQZPB;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E89AC606A32D
-	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 11:42:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E89AC606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDC34606A31D
+	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 11:42:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDC34606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WS+TM6pS
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb6756bb1cso894275e9.2
-        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 03:42:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0YCvQZPB
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb66245c51so654235e9.0
+        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 03:42:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796816538; x=1797421338; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796816539; x=1797421339; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=a6Du3nZGIwO/caC3UD53XmBftHS8TmOa6KjQIfF/jZ4=;
-        b=WS+TM6pS1zWC/uASqHkeyHQb+YtFatuyusq6kxXyQBrAvgFROBAQj6R8LXAEG/Ouln
-         whtuxNa0LGwQO1W+hl+20nk1RTMC2P6GVc4RvmmaAJ9sN5u7Tvr7i5lFWGYj6fr05ygA
-         PkzjlSgRV6GdXpY+lZqRcOT1TpmOMmkQenyc8P6H6A1haN6y/mEj0h+0IeK3JgC2lT2I
-         sk4v1u5iH9AngPQX5STPTAforcPsOuzEwYtGxpz+hvV0dkXEJPrPwK6tBneF9nBFAwYq
-         nfP2GPW9SprDLoXrMe80tDq/m4fF9tKqVOJhtW/ipmGctyN5foJ6g6XCZ85WAYi+gyO+
-         IpNg==
+        bh=uKsehLGjZgDrwO99NQRogc0w4J4ZvwY6/1TiWMAtkJ0=;
+        b=0YCvQZPBMuWjmJhwWewnAgFMNnyY5JdgFWN/aBwcjP7+a7Rt/D0HeNghMBLble5Pkb
+         ybfvHXWHxFhZLAL+EnDRn1cLW89UApIn33OISy8XrObBoaqB7IARgwcmmWFHrbirl5t6
+         RkTKdADszL3flJUw1m8JSs9jIsvv+/WUHRq0o0FlQpQentJshYOe0/PbkN0lLAaae0/s
+         GnbsPOhFcZ6zHxLMjE2NzoHYLzL1Qhj2XG8r9uZD/vPBbmEvwlyXO8kZvtXzJC32gZWQ
+         PltC4ykcGcwAxTzp2curUwA5zpbagJf7dgUA7Po4PTfA7yjFCUxX0LBRtNyLJC3dnsuN
+         /JdQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796816538; x=1797421338;
+        d=1e100.net; s=20260707; t=1796816539; x=1797421339;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=a6Du3nZGIwO/caC3UD53XmBftHS8TmOa6KjQIfF/jZ4=;
-        b=dCm5d7x60qZxddZ2ywK14uNGunqdt4qE+TetrqmLnhmEu12R0yT/vpdEoz3EHla1uM
-         UYkwai9mrIVniEYrcT6XALo+FRTK9LnU1uxhoHH4cXbD6rbY6mSSj5wVsxGaWonHkvnO
-         VZMb9bwSN/u+JPT9YGtgmDmvx6bth+JMBmG0M0l8spLbx0/qHBLK1pO8um14GfUYV990
-         SsrPUazGJc3jrycRzlRyjVyjEONFTMTVSRedyQ1UOBMRw3s2enmzFpSEyMABIvyyk9wQ
-         /CmI57MPE0Md4DeRvFQpvgTsSUcwgQd3rjLcm4PK3VVLGP+JiCyLOvU+dBrSKxYRXKwU
-         U1pg==
-X-Gm-Message-State: APuU4Z+WoPjoRBE08fe1B82mLaMdnYvsPyQv746baQBAeCprbfJ9wSzm
-	o6d1U7VVIqPG+wQGd8rc9XY/yqFdQifFC6mwcMlk3yJWJJ+7FhV9QKw8W0G1vHSM
-X-Gm-Gg: AZFdTZeoqr6kBJ8qsJiOQ6p/2lyjgsvXFasKynYBlxRlw6g6Ja/es+X3eCu22h+7HHW
-	Kb1EDr/7vQ5sCvsR2qM3438730pYbaSQKa8uwa3hfAgSeU5+lHfoae7uUz924ob+ggM2tSLYKvc
-	I872ZpY+AJLN9E0GE/DBoPydP20Fcf2pf0ksv44dqKn1aPvWhbo80lNzNoK+gQ28gR4Iw5Xqkid
-	NDMIqMOuTjXE3pt61QDqKiaQAO9yhfXeSVP+fvBevTWw+AiTurVB8U0JXGVvdgdBSUve6e9YrcZ
-	XwsA3ji9T+eBm33UZUL6wy0AbS9VGdDQdW8eVF+jjNpafKmLKN91dR+UPA6rXD2KhB1f1+KqJLa
-	gf09PvOYv0auOmOamODE5sc90i7LYWT2hL4JdReeJ4RJg3/dbQ+xR2494cfgSTFGpLQ0YGDzTY2
-	Ph6HIjvD64MTbds8JZPbcJCKyLUtW8T7RlYo4ijr6K6msWb8HAyv4IfzWinS7uCXta67HAkBg2D
-	Cv1rdW0nmdbixGE4b9IRDVbE+vjUDv1DEx7fbFCFqUk4kyx/oCUq4GpAlr2AV4y4xYNUq09rwND
-	0AtFKFvRiYBSEIiT42GodSoJDpMtOz9P5dJE+e6Yv8rdAx0Ok9TLsw==
-X-Received: by 2002:a05:600d:10:b0:4bb:bec2:33ee with SMTP id 5b1f17b1804b1-4bc11ede5a4mr13497295e9.1.1796816538287;
-        Wed, 09 Dec 2026 03:42:18 -0800 (PST)
+        bh=uKsehLGjZgDrwO99NQRogc0w4J4ZvwY6/1TiWMAtkJ0=;
+        b=XeFn9AvCwH3uT4RdPhfRjxsv+BKn5YTijyou7yKqRAVGlfyps3kiFEP0JrFw2+h2xR
+         yGF5Yph8L3XLfPS0pCdRuzCWeebB39AZdUYDcxHyi/F1AH03yBlqtFS2SRaACV/QXnQz
+         9wIK07iixhX+F8SUWp7YX3YrEzYmES9wIAZRO5gXUx3IJHgWkduv/Y0AXjkP2hnZlqBY
+         ETKifudpFiJLptwXd8fT6tozWUGetTnO3b8XV89scLNkdbajzyES0D+aKR5SbfngpgWj
+         xcaz3kuH9SQ+1lTaDx9mBcX1Kx91UhTk85FMkUBXYhU9hjOUIDyQ6nunk/YxaxLuomie
+         xgAA==
+X-Gm-Message-State: APuU4Z8xEx/A6EAZQa7aaX4p8Lesluo76AsRb6CsESwRhHQPyrpCiuu9
+	isv0KSmHWF74OXMkWz8j1fB/FDNSjFcSNe2bHIHc7flOWg8yjIiZC0T2cRMdkIny
+X-Gm-Gg: AZFdTZdcYVDm9sIGGXQoBZ05I0WEuQJbJ6gWSGLnNwRdxW+qvaZyk/nKZ7bXJvJrrlZ
+	R2gQofO+pTgAe0wbF11GYZ9W950PWgWp+2oU8Uo6nfXE/gWIlh+o0cOKuiH1xhBe+hp0Jsjf7KG
+	3hRtNRB/NfhWQ9NG0WTYoN07Y1CSlJw6vc3HX+DU3l7v14c/RqngWA94/LdbqMVJ1d7L3fcpmux
+	bBOhQQv/gvbsqkJPNM4WkBoEqIEnKF3ljeamnETJKe9UGjPC6wFbBNHk0baNvZyE09/UhjaWC0B
+	eaYKdUkKXbvLciRym8WArGpcdciNIrSQQwCvUdNR6NtqegwshrGN6j9rJZQBfMOU4ytRUkVO29f
+	Z/ViI3iqfAD6Sjemfq189SXBybb4G0h+ybDJPPLn/iqaaEofXabS/vPijvqbkwiyZHE8pkk6PMj
+	fnCt8enGDYSrjchP0W6N9hlrqBgX/+wkCuCUiTFRsF5y7r+rVWlUnXDA4vC2KfwBk9ZbefyBJfU
+	JGcgAOvujJtam0B+cKPNRQGDpwi7zgcFrV6lLCMoNfUpA2tPdQUfZWtyyULECEOTxuIP32LDrED
+	4psrldD8v7DVomq4OdKsBsDPWG131Z9ig3iwtXscFOP98MKCevJwqw==
+X-Received: by 2002:a05:600c:870b:b0:4bb:6c01:de9c with SMTP id 5b1f17b1804b1-4bc11eec37dmr17531795e9.2.1796816539315;
+        Wed, 09 Dec 2026 03:42:19 -0800 (PST)
 Received: from localhost.localdomain ([2a01:599:c21:9035:1c71:6374:8d37:f532])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0f2468cfsm44566875e9.5.2026.12.09.03.42.17
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0f2468cfsm44566875e9.5.2026.12.09.03.42.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 03:42:17 -0800 (PST)
+        Wed, 09 Dec 2026 03:42:19 -0800 (PST)
 From: Roland Schober <rolandschober1968@gmail.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: Roland Schober <rolandschober1968@gmail.com>
-Subject: [RFC PATCH BlueZ v7 10/14] emulator/btdev: Keep advertising sets with PA enabled
-Date: Wed,  9 Dec 2026 12:41:53 +0100
-Message-ID: <20261209114157.419428-11-rolandschober1968@gmail.com>
+Subject: [RFC PATCH BlueZ v7 11/14] emulator/btdev: Add PAwR advertiser
+Date: Wed,  9 Dec 2026 12:41:54 +0100
+Message-ID: <20261209114157.419428-12-rolandschober1968@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261209114157.419428-1-rolandschober1968@gmail.com>
 References: <20261209114157.419428-1-rolandschober1968@gmail.com>
@@ -97,79 +97,423 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-LE Remove Advertising Set and LE Clear Advertising Sets are answered
-with Command Disallowed while periodic advertising is enabled on the
-set, as the specification says.
+Add the advertiser side of Periodic Advertising with Responses to
+controllers of version 6.0 and later:
 
-The set is the one named in LE Set Periodic Advertising Parameters.
-LE Set Periodic Advertising Enable took any handle so far: it is now
-answered with Unknown Advertising Identifier for a set which does not
-exist, and with Command Disallowed for a set other than the one with
-the parameters.
+ - the PAwR Advertiser feature;
+ - LE Set Periodic Advertising Parameters [v2], which checks the
+   subevent parameters against each other and against the interval;
+ - LE Periodic Advertising Subevent Data Request, sent once per
+   periodic advertising interval for all subevents while the train is
+   enabled;
+ - LE Set Periodic Advertising Subevent Data, which takes the data of
+   a subevent once per request. Data which was not asked for is
+   refused with Command Disallowed: before the first request, a second
+   time for one subevent, and for a subevent the train does not have.
+
+LE Set Periodic Advertising Data is refused for a set with subevents.
+Nothing is transmitted and no responses are reported, so the command
+never answers Too Late or Too Early.
 
 Assisted-by: Claude:claude-fable-5-2
 ---
- emulator/btdev.c | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+ emulator/btdev.c | 299 ++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 298 insertions(+), 1 deletion(-)
 
 diff --git a/emulator/btdev.c b/emulator/btdev.c
-index fc5cfb1ba..5ea22acbf 100644
+index 5ea22acbf..31fee28b0 100644
 --- a/emulator/btdev.c
 +++ b/emulator/btdev.c
-@@ -268,6 +268,7 @@ struct btdev {
- 	uint16_t le_pa_max_interval;
+@@ -269,6 +269,11 @@ struct btdev {
  	uint8_t  le_pa_data_len;
  	uint8_t  le_pa_data[MAX_PA_DATA_LEN];
-+	uint8_t  le_pa_handle;
+ 	uint8_t  le_pa_handle;
++	uint8_t  le_pa_num_subevents;
++	uint8_t  le_pa_num_rsp_slots;
++	bool     le_pa_data_requested;
++	uint8_t  le_pa_subevents[16];	/* Subevents which wait for data */
++	unsigned int le_pa_subevent_id;
  	uint8_t  le_ltk[16];
  	uint8_t  hdt_def_mic_len;
  	uint8_t  hdt_def_format;
-@@ -5990,7 +5991,8 @@ static int cmd_remove_adv_set(struct btdev *dev, const void *data,
- 		return 0;
+@@ -696,6 +701,11 @@ static void btdev_reset(struct btdev *btdev)
+ 		btdev->inquiry_id = 0;
  	}
  
--	if (ext_adv->enable) {
-+	if (ext_adv->enable || (dev->le_pa_enable &&
-+				dev->le_pa_handle == cmd->handle)) {
- 		status = BT_HCI_ERR_COMMAND_DISALLOWED;
- 		cmd_complete(dev, BT_HCI_CMD_LE_REMOVE_ADV_SET, &status,
- 						sizeof(status));
-@@ -6012,6 +6014,13 @@ static int cmd_clear_adv_sets(struct btdev *dev, const void *data,
- 	const struct queue_entry *entry;
- 	uint8_t status = BT_HCI_ERR_SUCCESS;
++	if (btdev->le_pa_subevent_id > 0) {
++		timeout_remove(btdev->le_pa_subevent_id);
++		btdev->le_pa_subevent_id = 0;
++	}
++
+ 	queue_remove_all(btdev->conns, NULL, NULL, conn_remove);
+ 	queue_remove_all(btdev->le_ext_adv, NULL, NULL, le_ext_adv_free);
+ 	queue_remove_all(btdev->le_per_adv, NULL, NULL, free);
+@@ -6002,6 +6012,10 @@ static int cmd_remove_adv_set(struct btdev *dev, const void *data,
+ 	queue_remove(dev->le_ext_adv, ext_adv);
+ 	free(ext_adv);
  
++	/* The subevents go with their set */
++	if (dev->le_pa_handle == cmd->handle)
++		dev->le_pa_num_subevents = 0;
++
+ 	cmd_complete(dev, BT_HCI_CMD_LE_REMOVE_ADV_SET, &status,
+ 							sizeof(status));
+ 
+@@ -6034,6 +6048,7 @@ static int cmd_clear_adv_sets(struct btdev *dev, const void *data,
+ 	}
+ 
+ 	queue_remove_all(dev->le_ext_adv, NULL, NULL, le_ext_adv_free);
++	dev->le_pa_num_subevents = 0;
+ 
+ 	cmd_complete(dev, BT_HCI_CMD_LE_CLEAR_ADV_SETS, &status,
+ 							sizeof(status));
+@@ -6058,6 +6073,7 @@ static int cmd_set_pa_params(struct btdev *dev, const void *data,
+ 		dev->le_pa_min_interval = cmd->min_interval;
+ 		dev->le_pa_max_interval = cmd->max_interval;
+ 		dev->le_pa_handle = cmd->handle;
++		dev->le_pa_num_subevents = 0;
+ 	}
+ 
+ 	cmd_complete(dev, BT_HCI_CMD_LE_SET_PA_PARAMS, &status,
+@@ -6065,6 +6081,244 @@ static int cmd_set_pa_params(struct btdev *dev, const void *data,
+ 	return 0;
+ }
+ 
++/*
++ * The intervals and the response slot delay are in units of 1.25 ms, the
++ * response slot spacing in units of 0.125 ms.
++ */
++static bool pa_params_v2_valid(const struct bt_hci_cmd_le_set_pa_params_v2 *cmd)
++{
++	uint16_t min_interval = le16_to_cpu(cmd->min_interval);
++	uint16_t max_interval = le16_to_cpu(cmd->max_interval);
++	uint16_t subevent_interval = cmd->subevent_interval;
++
++	if (min_interval < 0x0006 || min_interval > max_interval ||
++						cmd->num_subevents > 0x80)
++		return false;
++
++	/* Without subevents the other parameters are ignored */
++	if (!cmd->num_subevents)
++		return true;
++
++	/* With a single subevent the response slots are checked against
++	 * Periodic_Advertising_Interval_Max in place of Subevent_Interval,
++	 * whichever interval the controller selects (Core Specification,
++	 * Vol 4, Part E, 7.8.61). Nothing is sent in the slots here.
++	 */
++	if (cmd->num_subevents == 1)
++		subevent_interval = max_interval;
++	else if (subevent_interval < 0x06 ||
++			cmd->num_subevents * subevent_interval > min_interval)
++		return false;
++
++	if (!cmd->num_response_slots)
++		return true;
++
++	/* The response slots follow the packet and end with the subevent */
++	if (!cmd->response_slot_delay ||
++			cmd->response_slot_delay >= subevent_interval)
++		return false;
++
++	if (cmd->num_response_slots > 1 &&
++			(cmd->response_slot_spacing < 0x02 ||
++			cmd->response_slot_spacing * cmd->num_response_slots >
++			10 * (subevent_interval - cmd->response_slot_delay)))
++		return false;
++
++	return true;
++}
++
++static int cmd_set_pa_params_v2(struct btdev *dev, const void *data,
++							uint8_t len)
++{
++	const struct bt_hci_cmd_le_set_pa_params_v2 *cmd = data;
++	struct bt_hci_rsp_le_set_pa_params_v2 rsp;
++
++	if (len != sizeof(*cmd))
++		return -EINVAL;
++
++	memset(&rsp, 0, sizeof(rsp));
++	rsp.handle = cmd->handle;
++
++	if (!queue_find(dev->le_ext_adv, match_ext_adv_handle,
++					UINT_TO_PTR(cmd->handle))) {
++		rsp.status = BT_HCI_ERR_UNKNOWN_ADVERTISING_ID;
++		goto done;
++	}
++
 +	if (dev->le_pa_enable) {
++		rsp.status = BT_HCI_ERR_COMMAND_DISALLOWED;
++		goto done;
++	}
++
++	if (!pa_params_v2_valid(cmd)) {
++		rsp.status = BT_HCI_ERR_INVALID_PARAMETERS;
++		goto done;
++	}
++
++	dev->le_pa_properties = le16_to_cpu(cmd->properties);
++	dev->le_pa_min_interval = cmd->min_interval;
++	dev->le_pa_max_interval = cmd->max_interval;
++	dev->le_pa_handle = cmd->handle;
++	dev->le_pa_num_subevents = cmd->num_subevents;
++	dev->le_pa_num_rsp_slots = cmd->num_response_slots;
++
++done:
++	cmd_complete(dev, BT_HCI_CMD_LE_SET_PA_PARAMS_V2, &rsp, sizeof(rsp));
++
++	return 0;
++}
++
++static int cmd_set_pa_subevent_data(struct btdev *dev, const void *data,
++							uint8_t len)
++{
++	struct iovec iov = { .iov_base = (void *) data, .iov_len = len };
++	const struct bt_hci_cmd_le_set_pa_subevent_data *cmd;
++	const struct bt_hci_le_pa_subevent_data *se;
++	struct bt_hci_rsp_le_set_pa_subevent_data rsp;
++	uint8_t seen[sizeof(dev->le_pa_subevents)] = {};
++	uint8_t i;
++
++	memset(&rsp, 0, sizeof(rsp));
++
++	cmd = util_iov_pull_mem(&iov, sizeof(*cmd));
++	if (!cmd)
++		return -EINVAL;
++
++	rsp.handle = cmd->handle;
++
++	if (!queue_find(dev->le_ext_adv, match_ext_adv_handle,
++					UINT_TO_PTR(cmd->handle))) {
++		rsp.status = BT_HCI_ERR_UNKNOWN_ADVERTISING_ID;
++		goto done;
++	}
++
++	/* Only a running train with subevents asks for data */
++	if (!dev->le_pa_enable || dev->le_pa_handle != cmd->handle ||
++						!dev->le_pa_num_subevents) {
++		rsp.status = BT_HCI_ERR_COMMAND_DISALLOWED;
++		goto done;
++	}
++
++	if (!cmd->num_subevents || cmd->num_subevents > 0x0f) {
++		rsp.status = BT_HCI_ERR_INVALID_PARAMETERS;
++		goto done;
++	}
++
++	for (i = 0; i < cmd->num_subevents; i++) {
++		se = util_iov_pull_mem(&iov, sizeof(*se));
++		if (!se || !util_iov_pull(&iov, se->data_len)) {
++			rsp.status = BT_HCI_ERR_INVALID_PARAMETERS;
++			goto done;
++		}
++
++		/* Outside of the subevents which are asked for */
++		if (se->subevent >= dev->le_pa_num_subevents) {
++			rsp.status = BT_HCI_ERR_COMMAND_DISALLOWED;
++			goto done;
++		}
++
++		if (se->response_slot_start + se->response_slot_count >
++						dev->le_pa_num_rsp_slots) {
++			rsp.status = BT_HCI_ERR_INVALID_PARAMETERS;
++			goto done;
++		}
++
++		/* A subevent is named once */
++		if (seen[se->subevent / 8] & BIT(se->subevent % 8)) {
++			rsp.status = BT_HCI_ERR_INVALID_PARAMETERS;
++			goto done;
++		}
++
++		seen[se->subevent / 8] |= BIT(se->subevent % 8);
++	}
++
++	if (iov.iov_len) {
++		rsp.status = BT_HCI_ERR_INVALID_PARAMETERS;
++		goto done;
++	}
++
++	/* Data is taken once for each subevent asked for: not before the
++	 * first request, and not a second time in one periodic advertising
++	 * event.
++	 */
++	iov.iov_base = (void *) cmd->subevents;
++	iov.iov_len = len - sizeof(*cmd);
++
++	for (i = 0; i < cmd->num_subevents; i++) {
++		se = util_iov_pull_mem(&iov, sizeof(*se));
++		util_iov_pull(&iov, se->data_len);
++
++		if (!dev->le_pa_data_requested ||
++				!(dev->le_pa_subevents[se->subevent / 8] &
++						BIT(se->subevent % 8))) {
++			rsp.status = BT_HCI_ERR_COMMAND_DISALLOWED;
++			goto done;
++		}
++	}
++
++	iov.iov_base = (void *) cmd->subevents;
++	iov.iov_len = len - sizeof(*cmd);
++
++	for (i = 0; i < cmd->num_subevents; i++) {
++		se = util_iov_pull_mem(&iov, sizeof(*se));
++		util_iov_pull(&iov, se->data_len);
++
++		dev->le_pa_subevents[se->subevent / 8] &=
++						~BIT(se->subevent % 8);
++	}
++
++done:
++	cmd_complete(dev, BT_HCI_CMD_LE_SET_PA_SUBEVENT_DATA, &rsp,
++							sizeof(rsp));
++
++	return 0;
++}
++
++/* Ask the host for the data of all subevents, once per periodic advertising
++ * interval. A subevent which got no data in the last interval is asked for
++ * again like the others: no data is too late here.
++ */
++static bool pa_subevent_data_request(void *user_data)
++{
++	struct btdev *dev = user_data;
++	struct bt_hci_evt_le_pa_subevent_data_request ev;
++	uint8_t start = 0;
++
++	if (!dev->le_pa_enable || !dev->le_pa_num_subevents) {
++		dev->le_pa_subevent_id = 0;
++		return false;
++	}
++
++	/* LE Periodic Advertising Subevent Data Request event */
++	if (!(dev->le_event_mask[4] & 0x40))
++		return true;
++
++	/* Ask for no more than one command can answer, 15 subevents */
++	while (start < dev->le_pa_num_subevents) {
++		uint8_t count = dev->le_pa_num_subevents - start;
++		uint8_t i;
++
++		if (count > 0x0f)
++			count = 0x0f;
++
++		for (i = start; i < start + count; i++)
++			dev->le_pa_subevents[i / 8] |= BIT(i % 8);
++
++		dev->le_pa_data_requested = true;
++
++		ev.handle = dev->le_pa_handle;
++		ev.subevent_start = start;
++		ev.subevent_data_count = count;
++
++		le_meta_event(dev, BT_HCI_EVT_LE_PA_SUBEVENT_DATA_REQUEST,
++							&ev, sizeof(ev));
++
++		start += count;
++	}
++
++	return true;
++}
++
+ static int cmd_set_pa_data(struct btdev *dev, const void *data,
+ 							uint8_t len)
+ {
+@@ -6077,6 +6331,14 @@ static int cmd_set_pa_data(struct btdev *dev, const void *data,
+ 
+ 	data_len = cmd->data_len;
+ 
++	/* A train with subevents carries its data in the subevents */
++	if (dev->le_pa_num_subevents && dev->le_pa_handle == cmd->handle) {
 +		status = BT_HCI_ERR_COMMAND_DISALLOWED;
-+		cmd_complete(dev, BT_HCI_CMD_LE_CLEAR_ADV_SETS, &status,
++		cmd_complete(dev, BT_HCI_CMD_LE_SET_PA_DATA, &status,
 +							sizeof(status));
 +		return 0;
 +	}
 +
- 	for (entry = queue_get_entries(dev->le_ext_adv); entry;
- 							entry = entry->next) {
- 		struct le_ext_adv *ext_adv = entry->data;
-@@ -6048,6 +6057,7 @@ static int cmd_set_pa_params(struct btdev *dev, const void *data,
- 		dev->le_pa_properties = le16_to_cpu(cmd->properties);
- 		dev->le_pa_min_interval = cmd->min_interval;
- 		dev->le_pa_max_interval = cmd->max_interval;
-+		dev->le_pa_handle = cmd->handle;
+ 	if (data_len > MAX_PA_DATA_LEN)
+ 		data_len = MAX_PA_DATA_LEN;
+ 
+@@ -6283,6 +6545,28 @@ static bool match_remote(const void *data, const void *match_data)
+ 	return pa->remote == remote;
+ }
+ 
++/* Start, or stop, asking the host for subevent data */
++static void pa_subevent_restart(struct btdev *dev)
++{
++	if (dev->le_pa_subevent_id > 0) {
++		timeout_remove(dev->le_pa_subevent_id);
++		dev->le_pa_subevent_id = 0;
++	}
++
++	dev->le_pa_data_requested = false;
++	memset(dev->le_pa_subevents, 0, sizeof(dev->le_pa_subevents));
++
++	if (dev->le_pa_enable && dev->le_pa_num_subevents) {
++		/* The interval is in units of 1.25 ms */
++		unsigned int msec = le16_to_cpu(dev->le_pa_min_interval) *
++								5 / 4;
++
++		dev->le_pa_subevent_id = timeout_add(msec,
++						pa_subevent_data_request,
++						dev, NULL);
++	}
++}
++
+ static int cmd_set_pa_enable(struct btdev *dev, const void *data, uint8_t len)
+ {
+ 	const struct bt_hci_cmd_le_set_pa_enable *cmd = data;
+@@ -6307,6 +6591,10 @@ static int cmd_set_pa_enable(struct btdev *dev, const void *data, uint8_t len)
+ 	cmd_complete(dev, BT_HCI_CMD_LE_SET_PA_ENABLE, &status,
+ 							sizeof(status));
+ 
++	/* A command which is refused leaves the train as it is */
++	if (status == BT_HCI_ERR_SUCCESS)
++		pa_subevent_restart(dev);
++
+ 	for (i = 0; i < MAX_BTDEV_ENTRIES; i++) {
+ 		struct btdev *remote = btdev_list[i];
+ 
+@@ -8385,7 +8673,10 @@ done:
+ 	CMD(BT_HCI_CMD_LE_READ_ALL_REMOTE_FEATURES, \
+ 			cmd_le_read_all_remote_features, NULL), \
+ 	CMD(BT_HCI_CMD_LE_SET_HOST_FEATURE_V2, \
+-			cmd_set_host_feature_v2, NULL)
++			cmd_set_host_feature_v2, NULL), \
++	CMD(BT_HCI_CMD_LE_SET_PA_PARAMS_V2, cmd_set_pa_params_v2, NULL), \
++	CMD(BT_HCI_CMD_LE_SET_PA_SUBEVENT_DATA, cmd_set_pa_subevent_data, \
++			NULL)
+ 
+ static const struct btdev_cmd cmd_le_6_0[] = {
+ 	CMD_COMMON_ALL,
+@@ -8405,6 +8696,8 @@ static void set_le_60_commands(struct btdev *btdev)
+ 	btdev->commands[47] |= BIT(2);	/* LE Read All Local Features */
+ 	btdev->commands[47] |= BIT(3);	/* LE Read All Remote Features */
+ 	btdev->commands[47] |= BIT(4);	/* LE Set Host Feature V2 */
++	btdev->commands[46] |= BIT(5);	/* LE Set PA Subevent Data */
++	btdev->commands[47] |= BIT(1);	/* LE Set PA Parameters v2 */
+ 	btdev->cmds = cmd_le_6_0;
+ }
+ 
+@@ -9182,6 +9475,7 @@ static void set_bredrle_features(struct btdev *btdev)
+ 
+ 	if (btdev->type >= BTDEV_TYPE_BREDRLE60) {
+ 		btdev->version = 0x0e;
++		btdev->le_features[5] |= BIT(3); /* PAwR Advertiser */
+ 		btdev->le_features[7] |= BIT(7); /* LL Extended Features */
  	}
  
- 	cmd_complete(dev, BT_HCI_CMD_LE_SET_PA_PARAMS, &status,
-@@ -6282,7 +6292,12 @@ static int cmd_set_pa_enable(struct btdev *dev, const void *data, uint8_t len)
- 	if (len != sizeof(*cmd))
- 		return -EINVAL;
+@@ -9404,6 +9698,9 @@ void btdev_destroy(struct btdev *btdev)
+ 	if (btdev->inquiry_id > 0)
+ 		timeout_remove(btdev->inquiry_id);
  
--	if (dev->le_pa_enable == cmd->enable) {
-+	if (!queue_find(dev->le_ext_adv, match_ext_adv_handle,
-+					UINT_TO_PTR(cmd->handle))) {
-+		status = BT_HCI_ERR_UNKNOWN_ADVERTISING_ID;
-+	} else if (cmd->handle != dev->le_pa_handle ||
-+					dev->le_pa_enable == cmd->enable) {
-+		/* There is one train, on the set which has the parameters */
- 		status = BT_HCI_ERR_COMMAND_DISALLOWED;
- 	} else {
- 		dev->le_pa_enable = cmd->enable;
++	if (btdev->le_pa_subevent_id > 0)
++		timeout_remove(btdev->le_pa_subevent_id);
++
+ 	bt_crypto_unref(btdev->crypto);
+ 	del_btdev(btdev);
+ 
 -- 
 2.47.3
 
