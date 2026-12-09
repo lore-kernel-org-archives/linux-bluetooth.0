@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796807106;
-	b=Ea5vzr9+pB3APwU+q/rGJualxo2FwqNe4PIMaNkDsNDYgZjDtwUUKLj1GVhPhYzMrlTh
-	 p5Oy7iPH1z2xxXfPwexGoQ5cZ4xVOJcstA3g2Fhdd4Pyjz4nyaXHIZzOoBXMwG80/E0kp
-	 wXv1YpzH8AB/Rm1Ym9Wr1koqU1YM0g78kk47xABY0A42gGA/sdXny2si9zEZXakiKGpB5
-	 JludVCy5cBernde8/tvE4YHF0TMqjovqGdraFdyc56XQnvaZZTnYR1+0NR7QGiITs0fG0
-	 v8ITzBhZuJaDGewkK1M8KjA6QMGgkrE0+iQBWHISJZdMhOY/MTxuI51lpZZR/sHiE9A==
+	b=UkQoUyTjfMaONk2vkwjy+ZZ26nsLOucLA5mE3gSu5ZEeYuvHvsA13rSihW7ZNGHSp2yI
+	 yKxE3cXd+wYVOSCKe2KhbHTLERMBcvYD9uwTLUBglfna1Ij8emByY2mTWtkF5LD250+lF
+	 ibzW1gW1GYT78BXwK9GTTwTfhikyFIus+KcSAmHKTnCQZFvkyHNQK9mVy4FWNrDKqoGXQ
+	 Fkk5/F2pKLmcd9dbkIlv4xbrzRlAHkEh/wz+zSOXSgUhFDRV++Hf1Ycil938OL9eQocp8
+	 GW1WhCWvEj785q9xVJBTuyI4aWe+9/VrYqBI9WMq1j0oV8zqPme9LPjqpgjD5UCde5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796807106;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=s+dBRdjlEnIMwZH6aWBxNiFW860tdtJpJVSQotNHwwE=;
-	b=Y34pM45ha3+WHQ2nIe306oL5ehzC2BTH345JEFY5bDrEPQALoqs6lusagmRp3O+EPY5k
-	 YMsMvGHjLDGL6/zbryYDeMLGVmngPCoRINl9tt5rHuGtEpyXK8nnPtuEQVtjQh6pQOfcF
-	 BYgLv8nXjSC9Jpj1RnNT4y5OZKNTRllKw6GkWqaZS42Kzd02Wk+Tpt2p+1jh4PCWjfTUh
-	 XlIu2lCLDD08JvA2lgk/V8Q/Jtlqk9Az1MBu0ZE4dnt6U23uZ7tTm085NnkCYDCzXk3vP
-	 2vzkn9XIgh/ubdJEnRUNgmy6RaOFUzh57cc28rVxPvK4DKtrhjGBvx66FVbHE/Vehpw==
+	bh=3XpJVpJNOjqdPWC8gaK9OgyOya3yC08eihcM/BQj6C8=;
+	b=2V04AtsFtUwJ/vfJeETHwlIT5c3qx8RoMEK99jbYmUQ0r4YrMvsjT/B2GN6Ti2HbJYGf
+	 C79F3C+ETOKdZQ0o79YhmvSbp0AqGLopf81eqjwwyq4t8yvSehYooPZR45ijsrIpnfHO7
+	 4Z1zHrZSBzfXcPn6UKFBHCb6//MnESUivnEMRzs12+o6GkxXthHEI2/kmlWx51sBSzWT2
+	 nOG+0CpzuGSn1fkH8r2HxjGtUA/ws2wE0tEEVJl/nd/gyXttRIgKZWo2zvIePssjg2IGj
+	 zggKo3NJCfmR22uktab2PMhA754bFf5svR2M9LW+sPIC+raVaTfOdhkNPHZiJlWUWdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Hag94h5;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="fv5n6/3H";
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE07F606A338
-	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 09:05:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE07F606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6862F606A33F
+	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 09:05:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6862F606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Hag94h5
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-48ff6bd58b8so38798f8f.2
-        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 01:05:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fv5n6/3H
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-490b7266f7bso89109f8f.0
+        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 01:05:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796807104; x=1797411904; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796807105; x=1797411905; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=s+dBRdjlEnIMwZH6aWBxNiFW860tdtJpJVSQotNHwwE=;
-        b=0Hag94h5LuWwBx/aiyRzFo+5U6SfjGhCL+JTZSX1gUkfm7HEWhNLGxIIKZLm8HdG42
-         8EHRPm5S2ncHdMJlVQZ77MOyplcyYiIKdOWPHGK6KK9U9spAozmtU1Tz+D0xvanCWJcX
-         XQabaisqZhAgk50+fLNsDQgzymUiUR9z53euwXSruQPgQcO0plP6G4VEoT3NwiFCPJph
-         k19sPF3/aeOnGbWJl4VqO3V8xFS9+JJDzLvPTqB5BLNjpkmJeRkZuLdM8fPLS105GPKg
-         uzws9ljZ+b2mbhRkCx1jmk/8KJk1Y6qjzUF5esSdmcKJ/9KqyBwGXCURFANYzvyjufAD
-         6RaA==
+        bh=3XpJVpJNOjqdPWC8gaK9OgyOya3yC08eihcM/BQj6C8=;
+        b=fv5n6/3Hh+FZJd19D6SplXo11WE+dA7jSuLFBAd6NOTVGs8D0i+AJicBEHUB5FbUw9
+         xHnELJjlk4ED0HCxm6Dx3gsgSMnKtWWWRMCTrWeh+l2Tez25/C0iNFs8fWJERn1edAEm
+         0k9ZJaFbck9fB1KRrRfRQ7bUftWoe3QcjStMQ1qoOUwL0FOG55U/kfBnR4Ki+Yfm8XPL
+         42nt3i2VTGQXE71l0Z329/dg2vox+zaiXTMfhF1adFc0GovhcK7noeSh0fVSm+/b8VnS
+         7o7YuibeT0zeZD/hJWXh5rrbzaQ8yl94Ix1M749dPFFo5Ay2USD0m9uoyTdzv7JdlU4R
+         XwsA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796807104; x=1797411904;
+        d=1e100.net; s=20260707; t=1796807105; x=1797411905;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=s+dBRdjlEnIMwZH6aWBxNiFW860tdtJpJVSQotNHwwE=;
-        b=D40ZmvGlikfrd7VuFK9ovneTjsK622DhYjQGLNZzNzwGClEHJDdSywxSt0qlWOKMRR
-         cw3Ws9io4zniz8eO+cPnhHImySxJxUvPrPDy10tPtypXseHxEm15G6nF3aLdSMejcIfQ
-         rA9pjEMqBKX0cUyge2exSNvrId6n2JMYOqRNAmceS8mkNp9Jiax5nhim+DBO15Ehm47J
-         8A3mO1U968KIbforeq6D/Vx0zA4z9CgFF8OlhIbu3OWifOv0UmlKjMq+ebutWkTS4khq
-         uZei6rftbHnUByN4zCpvLi3XkrQuLdJFkCkf0/kYxU0RvImRwfRwRqEphugAmgdinQO+
-         z7DQ==
-X-Gm-Message-State: AB4q+uFLM+Dog5XBZTfxNeLYPhQxPuMbcCV9WqfkoYl68Z4KDr1Dr6uq
-	jr3zXYDNf9KU4vhd4X83dVutAuqj3lZYi+3tibXr61aqVB76+dhyfsy5uzv3WuLAI+A=
-X-Gm-Gg: AZFdTZdB/SiWZnNfvkleDZPmmoflsY6rQ6g9KmPKUgfCaavgh3kq2LEdwxBx086tH/S
-	Qj+HbQITEiRTefTLXq1ukkSeYmOaVi8zUf/YqVqt2Xuv5bAc9OJ3IGQKm98MRCCzQzRFH2mP8GT
-	r7r4E8HqEfpTZhIgRJifcgW4cLkTYoiFgEoUGgUdeemTLvT66pbM5VRQ9A6C/j+qIk7lVIkconG
-	20egeu0sSjjsHqBywxSm0PYr8k/S3a6KZJOt4zmO7Jcetrh0rEd12UGzjxBH492LRtoFJC4G1/d
-	ii+PxGyOEWvyRPxjNFoRNVBHPO9Qcw1dC/+9KG9njpC8rdDpzoPgNArO2meinFqvk1TybcG89Fj
-	YsJ21GO5xwPHcxYqf7ePj74sFNaa8kMQCXI6W7sHkaZP8atFD/R58Qr7haqIJDjgulBTOsN6xGn
-	1Cjpj9mkCcDC5UL/hcqLieBlnwRzyt+Fx3ujrlObGdKottMkfV6s61ml0KQ+V2Q63xxoo+bBaSW
-	ADN23hWObGArHoadzZu0QRitzaRcrxXvLWsasPZqGud5sB5az+lbJ7F3n+nq+dfkn/wI3nhQdnN
-	hIVo6VDR6gxqUuBemDQMeb41JYnWghXnfbeC
-X-Received: by 2002:a05:6000:260a:b0:48e:eb:56a5 with SMTP id ffacd0b85a97d-4e0f813d134mr1193743f8f.4.1796807104208;
+        bh=3XpJVpJNOjqdPWC8gaK9OgyOya3yC08eihcM/BQj6C8=;
+        b=xwlrQhAcI84KyVYncYzRyW4a6kwDJ0fkQyntQSGh1xhAEnUlcUv2CSuvsPloPhOSst
+         gj1JRgez06v0j+BuvoQxy98ODQ47aT1xn+b92UYWnLJKY56ZVdBcNaOgw7v3x2MedNrM
+         Ike8XJ2x/PWsSAKBdL7oh4iI+g30DP6MjiefqpKDz2K0ibexjGk9IGFrsXlpsiGnL0iU
+         jQ5wpBdVS1Z2fM4JQVntKLy8Tb3EFbGVZPk5f3B6V8qA2Yrm/PlZDFxhPfpyZZ7aEiCU
+         9sLpyNbUqS4h4lgJd+C1WXSEex8ymkbSvFKbKd96B8I0vKm1zSnbdSfy4sI59Ssdcb2J
+         vzHA==
+X-Gm-Message-State: AB4q+uGdKabnE+MLJx/KQDvHYLCVq4VOYZa62M2sJSWaPeHp3GErIEhi
+	GUnG9LhMMH+lvjliDCad1jTrS2b1/SkzgPxlq9gUdyyoe1ur5m8e5qfYGthEJEjSpQ4=
+X-Gm-Gg: AZFdTZcPwNFp1lf9ERMMSfSP2fhxhF1vOwgm4qGpvhPhhRpLyBPUpG+zLSqSBKan7oY
+	Vxvoz/rlaQB8kn7BMeGKWOK2v5PW8xXX5VE8dISu7EfrV3qBty93EpJMZAzVVz/S0TBT0LtgSv5
+	rkVSdmWZE3anbmofXN+YO3LUBJWeRFwAo9JWzhR14CplxatzZVQ69iC8lyk8kQPuX5EU7Q4Qs8w
+	zS5nktpbpch6zWqEmurIJTunBYFJV3VCJAd4nV+T8TkzKYqjMuq5QntVok7GSwITolM75LYvcTp
+	uAfGEvsvV8uCHGr64x/OumRdzxG8eUDutStmXh6K08y9SwlNSXQHSaaFQTwxk5OxTNBQip4UKaW
+	u2bGaqXGYsPaphYGXO8wAAD/65YLiAvwHnyEbO0PbDyU7fYNiXqsHzZ1JEdL3tTXtMFq+hFobiX
+	kBfKJWv0wDO4p0tQiJft/Xix5IuN0R86CiVI2hgoNO/t8C6PRaoY4a5AsEjFTrSwffDA2Xgyw1B
+	z00HS6YP3lECMSiROS+s3VETDM1maMo0BrcL5CEJNsjT/l0oInnA99YaRzyKdtd0ZzeqpDtHj/Z
+	o1RMhmNslIjnPcSq9BGAZTbJzrZ6y1eFYbs=
+X-Received: by 2002:a05:6000:4558:b0:4e0:f861:2ad2 with SMTP id ffacd0b85a97d-4e0f8706e79mr684697f8f.4.1796807104807;
         Wed, 09 Dec 2026 01:05:04 -0800 (PST)
 Received: from schinder.corp.hoffmann-group.com ([2003:8:2:4::5])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02885b26bsm4719519f8f.28.2026.12.09.01.05.03
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02885b26bsm4719519f8f.28.2026.12.09.01.05.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 01:05:03 -0800 (PST)
+        Wed, 09 Dec 2026 01:05:04 -0800 (PST)
 From: Roland Schober <rolandschober1968@gmail.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: Roland Schober <rolandschober1968@gmail.com>
-Subject: [RFC PATCH BlueZ v6 06/14] client/mgmt: Add pa-params, pa-data and pawr-serve commands
-Date: Wed,  9 Dec 2026 10:04:41 +0100
-Message-ID: <20261209090449.175073-7-rolandschober1968@gmail.com>
+Subject: [RFC PATCH BlueZ v6 07/14] monitor: Add PAwR HCI definitions
+Date: Wed,  9 Dec 2026 10:04:42 +0100
+Message-ID: <20261209090449.175073-8-rolandschober1968@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261209090449.175073-1-rolandschober1968@gmail.com>
 References: <20261209090449.175073-1-rolandschober1968@gmail.com>
@@ -97,478 +97,207 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-pa-params adds periodic advertising to an instance created with
-add-ext-adv-params, with the parameters of Periodic Advertising with
-Responses if subevents are given. pa-data sets the data of a periodic
-advertising train.
-
-pawr-serve answers the subevent data requests of an instance, with
-the data given or with manufacturer data which carries the subevent
-and a counter, and prints the response reports. Data which does not
-fit into one command is sent in several. It runs until the shell is
-quit or another pawr-serve replaces it.
+Add the commands and events of Periodic Advertising with Responses to
+bt.h, for the emulator. They are those of "monitor: Decode Periodic
+Advertising with Responses", which adds the decoding.
 
 Assisted-by: Claude:claude-fable-5-2
 ---
- client/mgmt.c             | 375 ++++++++++++++++++++++++++++++++++++++
- doc/bluetoothctl-mgmt.rst |  51 ++++++
- 2 files changed, 426 insertions(+)
+ monitor/bt.h | 174 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 174 insertions(+)
 
-diff --git a/client/mgmt.c b/client/mgmt.c
-index fa5abec9e..1b1c2cf0a 100644
---- a/client/mgmt.c
-+++ b/client/mgmt.c
-@@ -2505,6 +2505,367 @@ static void cmd_hci_cmd(int argc, char **argv)
- 	}
- }
+diff --git a/monitor/bt.h b/monitor/bt.h
+index 59bc90ccd..1231f3e84 100644
+--- a/monitor/bt.h
++++ b/monitor/bt.h
+@@ -3032,6 +3032,90 @@ struct bt_hci_rsp_le_read_iso_link_quality {
+ 	uint32_t duplicated_packets;
+ } __packed;
  
-+static void pa_params_rsp(uint8_t status, uint16_t len, const void *param,
-+							void *user_data)
-+{
-+	const struct mgmt_rp_add_periodic_adv_params *rp = param;
-+
-+	if (status != 0) {
-+		error("Add Periodic Advertising Parameters failed with status "
-+				"0x%02x (%s)", status, mgmt_errstr(status));
-+		return bt_shell_noninteractive_quit(EXIT_FAILURE);
-+	}
-+
-+	if (len < sizeof(*rp)) {
-+		error("Too small (%u bytes) reply", len);
-+		return bt_shell_noninteractive_quit(EXIT_FAILURE);
-+	}
-+
-+	print("Periodic advertising set on instance %u", rp->instance);
-+
-+	bt_shell_noninteractive_quit(EXIT_SUCCESS);
-+}
-+
-+/* A number for a field of a command: all of the argument, in its range */
-+static bool parse_num(const char *str, unsigned long max, unsigned long *val)
-+{
-+	char *endptr = NULL;
-+
-+	*val = strtoul(str, &endptr, 0);
-+	if (!endptr || endptr == str || *endptr != '\0' || *val > max) {
-+		error("Invalid value %s (0-%lu)", str, max);
-+		return false;
-+	}
-+
-+	return true;
-+}
-+
-+/* The data of a command: the octets of all the arguments which are left */
-+static bool parse_data(int argc, char **argv, uint8_t *data, long size,
-+								long *len)
-+{
-+	int i;
-+
-+	*len = 0;
-+
-+	for (i = 0; i < argc; i++) {
-+		long n = size - *len;
-+
-+		if (!str2bytearray(argv[i], data + *len, &n))
-+			return false;
-+
-+		*len += n;
-+	}
-+
-+	return true;
-+}
-+
-+static void cmd_pa_params(int argc, char **argv)
-+{
-+	struct mgmt_cp_add_periodic_adv_params cp;
-+	unsigned long val[8];
-+	uint16_t index;
-+	int i;
-+
-+	if (argc != 4 && argc != 9) {
-+		error("Either none or all five PAwR parameters");
-+		return bt_shell_noninteractive_quit(EXIT_FAILURE);
-+	}
-+
-+	/* The two intervals have 16 bits, the other parameters 8 */
-+	for (i = 1; i < argc; i++) {
-+		if (!parse_num(argv[i], i == 2 || i == 3 ? UINT16_MAX :
-+						UINT8_MAX, &val[i - 1]))
-+			return bt_shell_noninteractive_quit(EXIT_FAILURE);
-+	}
-+
-+	memset(&cp, 0, sizeof(cp));
-+	cp.instance = val[0];
-+	cp.min_interval = cpu_to_le16(val[1]);
-+	cp.max_interval = cpu_to_le16(val[2]);
-+
-+	if (argc > 4) {
-+		cp.num_subevents = val[3];
-+		cp.subevent_interval = val[4];
-+		cp.response_slot_delay = val[5];
-+		cp.response_slot_spacing = val[6];
-+		cp.num_response_slots = val[7];
-+	}
-+
-+	index = mgmt_index;
-+	if (index == MGMT_INDEX_NONE)
-+		index = 0;
-+
-+	if (mgmt_send(mgmt, MGMT_OP_ADD_PERIODIC_ADV_PARAMS, index,
-+			sizeof(cp), &cp, pa_params_rsp, NULL, NULL) == 0) {
-+		error("Unable to send Add Periodic Advertising Parameters");
-+		return bt_shell_noninteractive_quit(EXIT_FAILURE);
-+	}
-+}
-+
-+static void pa_data_rsp(uint8_t status, uint16_t len, const void *param,
-+							void *user_data)
-+{
-+	const struct mgmt_rp_add_periodic_adv_data *rp = param;
-+
-+	if (status != 0) {
-+		error("Add Periodic Advertising Data failed with status "
-+				"0x%02x (%s)", status, mgmt_errstr(status));
-+		return bt_shell_noninteractive_quit(EXIT_FAILURE);
-+	}
-+
-+	if (len < sizeof(*rp)) {
-+		error("Too small (%u bytes) reply", len);
-+		return bt_shell_noninteractive_quit(EXIT_FAILURE);
-+	}
-+
-+	print("Periodic advertising data set on instance %u", rp->instance);
-+
-+	bt_shell_noninteractive_quit(EXIT_SUCCESS);
-+}
-+
-+static void cmd_pa_data(int argc, char **argv)
-+{
-+	uint8_t buf[sizeof(struct mgmt_cp_add_periodic_adv_data) + 252];
-+	struct mgmt_cp_add_periodic_adv_data *cp = (void *) buf;
-+	unsigned long instance;
-+	long data_len;
-+	uint16_t index;
-+
-+	memset(buf, 0, sizeof(buf));
-+
-+	if (!parse_num(argv[1], UINT8_MAX, &instance) ||
-+			!parse_data(argc - 2, argv + 2, cp->data, 252,
-+								&data_len))
-+		return bt_shell_noninteractive_quit(EXIT_FAILURE);
-+
-+	cp->instance = instance;
-+	cp->data_len = data_len;
-+
-+	index = mgmt_index;
-+	if (index == MGMT_INDEX_NONE)
-+		index = 0;
-+
-+	if (mgmt_send(mgmt, MGMT_OP_ADD_PERIODIC_ADV_DATA, index,
-+			sizeof(*cp) + data_len, cp, pa_data_rsp, NULL,
-+			NULL) == 0) {
-+		error("Unable to send Add Periodic Advertising Data");
-+		return bt_shell_noninteractive_quit(EXIT_FAILURE);
-+	}
-+}
-+
-+/*
-+ * One command has room for 255 octets of parameters and for 15 subevents,
-+ * like the HCI command the kernel makes of it.
-+ */
-+#define PAWR_CMD_SIZE		255
-+#define PAWR_CMD_SUBEVENTS	15
-+#define PAWR_DATA_SIZE		(PAWR_CMD_SIZE - \
-+				sizeof(struct mgmt_cp_set_pa_subevent_data) - \
-+				sizeof(struct mgmt_pa_subevent_data))
-+
-+/* What pawr-serve answers the subevent data requests with */
-+static struct {
-+	uint8_t instance;
-+	uint8_t num_subevents;
-+	uint8_t num_response_slots;
-+	bool has_data;
-+	uint8_t data[PAWR_DATA_SIZE];
-+	long data_len;
-+	uint8_t counter;
-+	unsigned int request_id;
-+	unsigned int report_id;
-+} pawr;
-+
-+static void pawr_data_rsp(uint8_t status, uint16_t len, const void *param,
-+							void *user_data)
-+{
-+	if (status != 0)
-+		error("Set Periodic Advertising Subevent Data failed with "
-+			"status 0x%02x (%s)", status, mgmt_errstr(status));
-+}
-+
-+/*
-+ * Not mgmt_send(): it holds a command back until the one before it has its
-+ * reply, and the commands which answer one request cannot wait that long.
-+ */
-+static void pawr_send_data(uint16_t index, const void *buf, size_t len)
-+{
-+	if (mgmt_send_nowait(mgmt, MGMT_OP_SET_PA_SUBEVENT_DATA, index, len,
-+				buf, pawr_data_rsp, NULL, NULL) == 0)
-+		error("Unable to send Set Periodic Advertising Subevent Data");
-+}
-+
-+static void pawr_data_request(uint16_t index, uint16_t len, const void *param,
-+							void *user_data)
-+{
-+	const struct mgmt_ev_pa_subevent_data_request *ev = param;
-+	uint8_t buf[PAWR_CMD_SIZE];
-+	struct mgmt_cp_set_pa_subevent_data *cp = (void *) buf;
-+	size_t pos = sizeof(*cp);
-+	uint8_t i;
-+
-+	if (len < sizeof(*ev)) {
-+		error("Too small (%u bytes) pa_subevent_data_request event",
-+									len);
-+		return;
-+	}
-+
-+	if (ev->instance != pawr.instance)
-+		return;
-+
-+	print("hci%u pa_subevent_data_request: instance %u start %u count %u",
-+			index, ev->instance, ev->subevent_start,
-+			ev->subevent_data_count);
-+
-+	cp->instance = ev->instance;
-+	cp->num_subevents = 0;
-+
-+	for (i = 0; i < ev->subevent_data_count; i++) {
-+		struct mgmt_pa_subevent_data *subevent;
-+		uint8_t data[sizeof(pawr.data)];
-+		uint8_t data_len = pawr.data_len;
-+		uint8_t nr = (ev->subevent_start + i) % pawr.num_subevents;
-+
-+		/* Without data from the command line: manufacturer data
-+		 * with the subevent and a counter.
-+		 */
-+		if (pawr.has_data) {
-+			memcpy(data, pawr.data, data_len);
-+		} else {
-+			data[0] = 0x05;
-+			data[1] = 0xff;
-+			data[2] = 0x59;
-+			data[3] = 0x00;
-+			data[4] = nr;
-+			data[5] = pawr.counter++;
-+			data_len = 6;
-+		}
-+
-+		/* The command is full: send it and go on with a new one */
-+		if (pos + sizeof(*subevent) + data_len > sizeof(buf) ||
-+				cp->num_subevents == PAWR_CMD_SUBEVENTS) {
-+			pawr_send_data(index, buf, pos);
-+			pos = sizeof(*cp);
-+			cp->num_subevents = 0;
-+		}
-+
-+		subevent = (void *) (buf + pos);
-+		subevent->subevent = nr;
-+		subevent->response_slot_start = 0;
-+		subevent->response_slot_count = pawr.num_response_slots;
-+		subevent->data_len = data_len;
-+		memcpy(subevent->data, data, data_len);
-+
-+		pos += sizeof(*subevent) + data_len;
-+		cp->num_subevents++;
-+	}
-+
-+	if (cp->num_subevents)
-+		pawr_send_data(index, buf, pos);
-+}
-+
-+static void pawr_response_report(uint16_t index, uint16_t len,
-+					const void *param, void *user_data)
-+{
-+	const struct mgmt_ev_pa_response_report *ev = param;
-+	const uint8_t *ptr;
-+	uint8_t i;
-+
-+	if (len < sizeof(*ev)) {
-+		error("Too small (%u bytes) pa_response_report event", len);
-+		return;
-+	}
-+
-+	if (ev->instance != pawr.instance)
-+		return;
-+
-+	ptr = ev->responses;
-+	len -= sizeof(*ev);
-+
-+	if (!ev->num_responses)
-+		print("hci%u pa_response_report: instance %u subevent %u "
-+			"tx_status %u, no responses", index, ev->instance,
-+			ev->subevent, ev->tx_status);
-+
-+	for (i = 0; i < ev->num_responses; i++) {
-+		const struct mgmt_pa_response *rsp = (const void *) ptr;
-+		char str[2 * UINT8_MAX + 1];
-+		uint8_t j;
-+
-+		if (len < sizeof(*rsp) || len < sizeof(*rsp) + rsp->data_len) {
-+			error("Truncated pa_response_report event");
-+			return;
-+		}
-+
-+		for (j = 0; j < rsp->data_len; j++)
-+			sprintf(str + 2 * j, "%02x", rsp->data[j]);
-+		str[2 * rsp->data_len] = '\0';
-+
-+		print("hci%u pa_response_report: instance %u subevent %u "
-+			"tx_status %u slot %u rssi %d status 0x%02x data %s",
-+			index, ev->instance, ev->subevent, ev->tx_status,
-+			rsp->response_slot, rsp->rssi, rsp->data_status, str);
-+
-+		ptr += sizeof(*rsp) + rsp->data_len;
-+		len -= sizeof(*rsp) + rsp->data_len;
-+	}
-+}
-+
-+/* Runs until the shell is quit or another pawr-serve replaces it */
-+static void cmd_pawr_serve(int argc, char **argv)
-+{
-+	unsigned long instance, num_subevents, num_response_slots;
-+	uint8_t data[sizeof(pawr.data)];
-+	long data_len;
-+	uint16_t index;
-+
-+	if (!parse_num(argv[1], UINT8_MAX, &instance) ||
-+			!parse_num(argv[2], 128, &num_subevents) ||
-+			!parse_num(argv[3], UINT8_MAX, &num_response_slots) ||
-+			!parse_data(argc - 4, argv + 4, data, sizeof(data),
-+								&data_len))
-+		return bt_shell_noninteractive_quit(EXIT_FAILURE);
-+
-+	if (!num_subevents) {
-+		error("Invalid number of subevents");
-+		return bt_shell_noninteractive_quit(EXIT_FAILURE);
-+	}
-+
-+	/* A second pawr-serve replaces the first */
-+	if (pawr.request_id)
-+		mgmt_unregister(mgmt, pawr.request_id);
-+
-+	if (pawr.report_id)
-+		mgmt_unregister(mgmt, pawr.report_id);
-+
-+	memset(&pawr, 0, sizeof(pawr));
-+	pawr.instance = instance;
-+	pawr.num_subevents = num_subevents;
-+	pawr.num_response_slots = num_response_slots;
-+	pawr.has_data = argc > 4;
-+	pawr.data_len = data_len;
-+	memcpy(pawr.data, data, data_len);
-+
-+	index = mgmt_index;
-+	if (index == MGMT_INDEX_NONE)
-+		index = 0;
-+
-+	pawr.request_id = mgmt_register(mgmt, MGMT_EV_PA_SUBEVENT_DATA_REQUEST,
-+					index, pawr_data_request, NULL, NULL);
-+	pawr.report_id = mgmt_register(mgmt, MGMT_EV_PA_RESPONSE_REPORT, index,
-+					pawr_response_report, NULL, NULL);
-+	if (!pawr.request_id || !pawr.report_id) {
-+		error("Unable to register for the PAwR events");
-+		return bt_shell_noninteractive_quit(EXIT_FAILURE);
-+	}
-+
-+	print("Serving subevent data of instance %u", pawr.instance);
-+
-+	/* The command stays running: a script goes on with its next line */
-+	bt_shell_noninteractive_quit(-EINPROGRESS);
-+}
-+
- /* Wrapper to get the index and opcode to the response callback */
- struct command_data {
- 	uint16_t id;
-@@ -6355,6 +6716,20 @@ static const struct bt_shell_menu mgmt_menu = {
- 		cmd_conn_subrate,	"Load Connection Subrate"	},
- 	{ "hci-cmd",		"<opcode> [event] [timeout] [param...]",
- 		cmd_hci_cmd,	"Send HCI Command and wait for Event"	},
-+	{ "pa-params",		"<instance> <min_interval> <max_interval> "
-+				"[num_subevents] [subevent_interval] "
-+				"[response_slot_delay] [response_slot_spacing] "
-+				"[num_response_slots]",
-+		cmd_pa_params,
-+			"Add periodic advertising to an instance, with "
-+			"responses if it has subevents"			},
-+	{ "pa-data",		"<instance> [data...]",
-+		cmd_pa_data,
-+			"Set the periodic advertising data of an instance" },
-+	{ "pawr-serve",		"<instance> <num_subevents> "
-+				"<num_response_slots> [data...]",
-+		cmd_pawr_serve,
-+			"Answer subevent data requests, print responses" },
- 	{} },
- };
++#define BT_HCI_CMD_LE_SET_PA_SUBEVENT_DATA	0x2082
++#define BT_HCI_BIT_LE_SET_PA_SUBEVENT_DATA	BT_HCI_CMD_BIT(46, 5)
++struct bt_hci_le_pa_subevent_data {
++	uint8_t  subevent;
++	uint8_t  response_slot_start;
++	uint8_t  response_slot_count;
++	uint8_t  data_len;
++	uint8_t  data[];
++} __packed;
++
++struct bt_hci_cmd_le_set_pa_subevent_data {
++	uint8_t  handle;
++	uint8_t  num_subevents;
++	struct bt_hci_le_pa_subevent_data subevents[];
++} __packed;
++
++struct bt_hci_rsp_le_set_pa_subevent_data {
++	uint8_t  status;
++	uint8_t  handle;
++} __packed;
++
++#define BT_HCI_CMD_LE_SET_PA_RESPONSE_DATA	0x2083
++#define BT_HCI_BIT_LE_SET_PA_RESPONSE_DATA	BT_HCI_CMD_BIT(46, 6)
++struct bt_hci_cmd_le_set_pa_response_data {
++	uint16_t sync_handle;
++	uint16_t request_event;
++	uint8_t  request_subevent;
++	uint8_t  response_subevent;
++	uint8_t  response_slot;
++	uint8_t  data_len;
++	uint8_t  data[];
++} __packed;
++
++struct bt_hci_rsp_le_set_pa_response_data {
++	uint8_t  status;
++	uint16_t sync_handle;
++} __packed;
++
++#define BT_HCI_CMD_LE_SET_PA_SYNC_SUBEVENT	0x2084
++#define BT_HCI_BIT_LE_SET_PA_SYNC_SUBEVENT	BT_HCI_CMD_BIT(46, 7)
++struct bt_hci_cmd_le_set_pa_sync_subevent {
++	uint16_t sync_handle;
++	uint16_t properties;
++	uint8_t  num_subevents;
++	uint8_t  subevents[];
++} __packed;
++
++struct bt_hci_rsp_le_set_pa_sync_subevent {
++	uint8_t  status;
++	uint16_t sync_handle;
++} __packed;
++
++#define BT_HCI_CMD_LE_EXT_CREATE_CONN_V2	0x2085
++#define BT_HCI_BIT_LE_EXT_CREATE_CONN_V2	BT_HCI_CMD_BIT(47, 0)
++struct bt_hci_cmd_le_ext_create_conn_v2 {
++	uint8_t  adv_handle;
++	uint8_t  subevent;
++	uint8_t  filter_policy;
++	uint8_t  own_addr_type;
++	uint8_t  peer_addr_type;
++	uint8_t  peer_addr[6];
++	uint8_t  phys;
++	uint8_t  data[];
++} __packed;
++
++#define BT_HCI_CMD_LE_SET_PA_PARAMS_V2		0x2086
++#define BT_HCI_BIT_LE_SET_PA_PARAMS_V2		BT_HCI_CMD_BIT(47, 1)
++struct bt_hci_cmd_le_set_pa_params_v2 {
++	uint8_t  handle;
++	uint16_t min_interval;
++	uint16_t max_interval;
++	uint16_t properties;
++	uint8_t  num_subevents;
++	uint8_t  subevent_interval;
++	uint8_t  response_slot_delay;
++	uint8_t  response_slot_spacing;
++	uint8_t  num_response_slots;
++} __packed;
++
++struct bt_hci_rsp_le_set_pa_params_v2 {
++	uint8_t  status;
++	uint8_t  handle;
++} __packed;
++
+ #define BT_HCI_CMD_LE_READ_ALL_LOCAL_FEATURES	0x2087
+ #define BT_HCI_BIT_LE_READ_ALL_LOCAL_FEATURES	BT_HCI_CMD_BIT(47, 2)
+ struct bt_hci_rsp_le_read_all_local_features {
+@@ -4373,6 +4457,96 @@ struct bt_hci_evt_le_big_info_adv_report {
+ 	uint8_t  encryption;
+ } __packed;
  
-diff --git a/doc/bluetoothctl-mgmt.rst b/doc/bluetoothctl-mgmt.rst
-index 91406041c..730ee255a 100644
---- a/doc/bluetoothctl-mgmt.rst
-+++ b/doc/bluetoothctl-mgmt.rst
-@@ -1314,6 +1314,57 @@ Load Connection Subrate
- :Example Load subrate for LE random address device:
- 	| **> conn-subrate -t 2 AA:BB:CC:DD:EE:FF 16 1600 2 8 0 4 100**
- 
-+pa-params
-+---------
++#define BT_HCI_EVT_LE_PA_SYNC_ESTABLISHED_V2	0x24
++struct bt_hci_evt_le_per_sync_established_v2 {
++	uint8_t  status;
++	uint16_t handle;
++	uint8_t  sid;
++	uint8_t  addr_type;
++	uint8_t  addr[6];
++	uint8_t  phy;
++	uint16_t interval;
++	uint8_t  clock_accuracy;
++	uint8_t  num_subevents;
++	uint8_t  subevent_interval;
++	uint8_t  response_slot_delay;
++	uint8_t  response_slot_spacing;
++} __packed;
 +
-+Add periodic advertising to an advertising instance. With the five optional
-+parameters it is Periodic Advertising with Responses (PAwR).
++#define BT_HCI_EVT_LE_PA_REPORT_V2		0x25
++struct bt_hci_le_pa_report_v2 {
++	uint16_t handle;
++	uint8_t  tx_power;
++	int8_t   rssi;
++	uint8_t  cte_type;
++	uint16_t event_counter;
++	uint8_t  subevent;
++	uint8_t  data_status;
++	uint8_t  data_len;
++	uint8_t  data[];
++} __packed;
 +
-+:Usage: **> pa-params <instance> <min_interval> <max_interval> [num_subevents]
-+	[subevent_interval] [response_slot_delay] [response_slot_spacing]
-+	[num_response_slots]**
-+:<instance>: Advertising instance, added with add-ext-adv-params before
-+:<min_interval>: Minimum periodic advertising interval (units of 1.25 ms)
-+:<max_interval>: Maximum periodic advertising interval (units of 1.25 ms)
-+:[num_subevents]: Number of subevents of a periodic advertising event
-+:[subevent_interval]: Time between two subevents (units of 1.25 ms)
-+:[response_slot_delay]: Time from the start of a subevent to its first
-+	response slot (units of 1.25 ms)
-+:[response_slot_spacing]: Time between two response slots (units of 0.125 ms)
-+:[num_response_slots]: Number of response slots of a subevent
-+:Example Add periodic advertising with an interval of 100 ms to instance 1:
-+	| **> pa-params 1 80 80**
-+:Example Add PAwR with 5 subevents of 60 ms and 5 response slots of 10 ms:
-+	| **> pa-params 1 255 255 5 48 8 80 5**
++#define BT_HCI_EVT_LE_PAST_RECEIVED_V2		0x26
++struct bt_hci_evt_le_past_recv_v2 {
++	uint8_t  status;
++	uint16_t handle;
++	uint16_t service_data;
++	uint16_t sync_handle;
++	uint8_t  sid;
++	uint8_t  addr_type;
++	uint8_t  addr[6];
++	uint8_t  phy;
++	uint16_t interval;
++	uint8_t  clock_accuracy;
++	uint8_t  num_subevents;
++	uint8_t  subevent_interval;
++	uint8_t  response_slot_delay;
++	uint8_t  response_slot_spacing;
++} __packed;
 +
-+pa-data
-+-------
++#define BT_HCI_EVT_LE_PA_SUBEVENT_DATA_REQUEST	0x27
++struct bt_hci_evt_le_pa_subevent_data_request {
++	uint8_t  handle;
++	uint8_t  subevent_start;
++	uint8_t  subevent_data_count;
++} __packed;
 +
-+Set the periodic advertising data of an advertising instance.
++#define BT_HCI_EVT_LE_PA_RESPONSE_REPORT		0x28
++struct bt_hci_le_pa_response {
++	int8_t   tx_power;
++	int8_t   rssi;
++	uint8_t  cte_type;
++	uint8_t  response_slot;
++	uint8_t  data_status;
++	uint8_t  data_len;
++	uint8_t  data[];
++} __packed;
 +
-+:Usage: **> pa-data <instance> [data...]**
-+:<instance>: Advertising instance with periodic advertising
-+:[data...]: Octets of the data, none for no data
-+:Example Set a manufacturer specific AD structure as data of instance 1:
-+	| **> pa-data 1 0x05 0xff 0x59 0x00 0x01 0x02**
++struct bt_hci_evt_le_pa_response_report {
++	uint8_t  handle;
++	uint8_t  subevent;
++	uint8_t  tx_status;
++	uint8_t  num_responses;
++	struct bt_hci_le_pa_response responses[];
++} __packed;
 +
-+pawr-serve
-+----------
++#define BT_HCI_EVT_LE_ENHANCED_CONN_COMPLETE_V2	0x29
++struct bt_hci_evt_le_enhanced_conn_complete_v2 {
++	uint8_t  status;
++	uint16_t handle;
++	uint8_t  role;
++	uint8_t  peer_addr_type;
++	uint8_t  peer_addr[6];
++	uint8_t  local_rpa[6];
++	uint8_t  peer_rpa[6];
++	uint16_t interval;
++	uint16_t latency;
++	uint16_t supv_timeout;
++	uint8_t  clock_accuracy;
++	uint8_t  adv_handle;
++	uint16_t sync_handle;
++} __packed;
 +
-+Answer the subevent data requests of an advertising instance with PAwR, and
-+print the responses which are received. It runs until the shell is quit, or
-+until another pawr-serve replaces it.
-+
-+:Usage: **> pawr-serve <instance> <num_subevents> <num_response_slots>
-+	[data...]**
-+:<instance>: Advertising instance with PAwR
-+:<num_subevents>: Number of subevents of the instance (1 to 128)
-+:<num_response_slots>: Number of response slots to listen to in a subevent
-+:[data...]: Octets of the data of every subevent (up to 249). Without it, a
-+	manufacturer specific AD structure with the subevent and a counter
-+:Example Serve instance 1 with 5 subevents and 5 response slots:
-+	| **> pawr-serve 1 5 5**
-+
- RESOURCES
- =========
- 
+ #define BT_HCI_EVT_LE_READ_ALL_REMOTE_FEATURES_COMPLETE	0x2B
+ struct bt_hci_evt_le_read_all_remote_features_complete {
+ 	uint8_t  status;
 -- 
 2.47.3
 
