@@ -1,88 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796797538;
-	b=oTD0J8sCjtuSCItfh7ku+4wGVR02eT/TnyJbK00L5HNrjHfETa01ZUs7SoSZ80Z3qzIp
-	 QSyA/z+/C1hNZJk5zyFboIoEK5Vg7Yr9oI9nlkPfd5WzR2+h/TVD1cH2j3YVPSla8bMr4
-	 Ipj857LBtm9ez27d5+c4Slf+P9XJb02webXQ/KF/c8ivsg7eQ07Pe5+DZFN6hpQAfTkCQ
-	 SV8kDZOr1Fvc36Oe9ElSQI/CCuFx3WNfUzAWpRaYLFxHsT4DvI4kFy5QKGYTrjoTmZlOu
-	 lLz6O48wNb7XjJZxmQZF/VsUyWCuQnxHIaoiZnGcDci5yGsBa/0+EBAtXbQnK7HPNhA==
+	t=1796798117;
+	b=3cA7J2VH09v8WUMi9uN2roOBUIvDCtaEX01EcAC58u74kAC+/PKbjw1bxBZvSSx873Aj
+	 7GH8uRewqYXxfxxaRTBfeg/zYccu1eA6CNCuILP5pf2bgkrldAbbVlATbPpXNHksPO0V6
+	 Mlqztey55Ds+i4D3WdYw7P5X272m+h0TTv+Zh9i2Bi6wuP6dYP5DgEUUdGZL9JQ54u4Qu
+	 PMBtHYkvGjl5b5vtcg2GR5fE4iW6jpHPWHdDlqgIzrXnikM2shs2JctsteMTsGcXaMMgS
+	 X8LrUOpYjwfD6t9Zheit/h6j/aOptyssM50gYAj1g22hxHbjUF1Svav2QfM6KqhFN+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796797538;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:
-	 References:Date:Message-ID;
-	bh=vmkKjVSz9ZgF//9/HCL2IRn20JPHcMow3NizC8gPJuw=;
-	b=Fv2ThNXtdWgYxRUefPPeg2/HU/AxqKc46EzUR9d5D6HLnurtg/Eb37KzCi8QfeypbUfF
-	 drJ9V/6iAkh6scVEJxqPQGOlKBhjlJegd1r/vvLNu212AVtzrKnXOURzXBgtlkhhU5zX2
-	 dbcZYs8WxUaKAH2YzuyD4EPUrWyJrEArMlpO7WzY1++P965l+Te3edYxnNyiwMOeZQ8cW
-	 /8eLy2AFidBRrZeqfvME6CnYvaUQzq2CkdAy4NuR/aj0gMC5UPFjUvOMgXfJ/1LBQ6m/f
-	 orDZ1YCxXarag5YMZJvDmos1rHnBdoc6E5OO/Bd6T8b3CxB+W0q5uQ+HxSQFVh12BAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796798117;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=+0xFa7N5GQ+O5cacnswKEtB6baWVmzH1JM2aKzvZBeY=;
+	b=VuPpaDox0CG7ncp9K/hZ265TJ3O/n/XFmPxBhSuN0hSH1sYbBUwHsQu1kfCAN/bj8qOB
+	 IfZb6K8Ir9ka9BE0itvu6GjyolXbPq1P/Y1ZoVu3Z16woCBoFuFXk2TsHGNDfsysX0nTF
+	 Gn9onYp5XuXYBPsoyPcZqhAGbA5TlvXybGaOnvrpifWveKgc95xXiJQiF/xfXO5jDz4Fz
+	 /Bc0jwkLCzzTLDI9F+PFqmcsp2IeSdHIdaUO6WAvlgq4tEzARPrwqZKsLyjs7e8bL2XKv
+	 Tp8+w2M9RR1WYl+SlZkuw8ap1sXzcM4CR/mMh0JXdxiwB/BC08tcKHeStrz4+Gn6EnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XwhVGE24;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5cxa5QV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93FCA606A31D
-	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 06:25:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93FCA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FDA6606A32D;
+	Wed,  9 Dec 2026 06:35:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XwhVGE24
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f04bea9a93so5963265ad.3
-        for <linux-bluetooth@vger.kernel.org>; Tue, 08 Dec 2026 22:25:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796797537; x=1797402337; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:content-transfer-encoding
-         :content-type:mime-version:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vmkKjVSz9ZgF//9/HCL2IRn20JPHcMow3NizC8gPJuw=;
-        b=XwhVGE24oNCrW8tNaK8i5F+yaDAAKxmi/DC0K6jcpSvdVXmbRBCCr2iIKVLpkn/g0E
-         SO7HZp+dAVU2GbInmHncvDcsw4E/E/9K4evk1XYcHxvPE+YtwtCgtmowRdfoceF95DYq
-         Fp9e1M52X2xuIuZBVb2Nb2H7ZhkeDar298zoROYONW88bg2nhimq9WoQyihKNzwx6xSn
-         LO3KNg6PDEseWnvo8HJO512PSNhshI1GzVwf8WgvnzFh69UNMWXzngLtay+gmtT/kHx9
-         kOYiCwhJPqHYsszhunXbZJ6U3Gl1sq3Vvv+ctRzp/SyOYWN1YewiwneN9nu5Po3t3Gwk
-         vn7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796797537; x=1797402337;
-        h=message-id:date:references:in-reply-to:content-transfer-encoding
-         :content-type:mime-version:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vmkKjVSz9ZgF//9/HCL2IRn20JPHcMow3NizC8gPJuw=;
-        b=civ7akhLd33J9cujI8eTlg62je6n1oaqkGksOxZ1ajm7N89fe7L2euJllOstSpfcuD
-         HlLarh9yVaxQcZ0XG5FWrxk/JCkp2Q4+YukXLq4hDR9+HAm5BwbWMURqp/cEAsepOx3J
-         WQJ3CwrrxhJdS34fB//MK4rs1aJ59tsD6ZF0Hvumdqb4bTP3ZP1aVgTIxp87tqon+itj
-         ICedI6XrsYZymQdfN+GpOEwr8aYPB8Tca7JVUp3Y5qjfioyXv7LQTQVE6P6PNQ+ISHZL
-         E6oGEpWuyYZ66N5WE2oHq2z6wVXe+BUe6fRyTlZx/vbRUrGSqMbUW6xy3xlDVy4Akqc1
-         mkTg==
-X-Gm-Message-State: AB4q+uG5xztyh1swnmK41T0e5XPYelAFcznVbyCPoQKsvugwYH8+Pu5K
-	lRrbGh0Sr5SsWsl2/kYQ9fXzWTGUHpNkNR/gTp6PbBnqaZmgkrw2KBCl1h1gIem67lE=
-X-Gm-Gg: AZFdTZdB48B5eDLG30xx+LAE9TOcRahLCyQ3Ta1NJjk9HVTLtNAEAgaj983AcDu3sMi
-	QeC4B7dfDbVBLchS95/Jjway9zO/khEeuMmyqvPvFIp6V2LrCXCcceGtH5UnC2y6wXJE+6C/7JX
-	ByB2sCcs3yUTb9otByRm5UyWwNYcIpk4qjQgatqNETtLjHXg5LiV8bnuHUE+mUKx2D9Bu0BhumC
-	NSOP7SPY0TbF6z9dSkuFP8i2lEDgazUHmsMk7XrjKw/VgBBNpP+sSH7gvk5AF7Adx4CaNtkReZv
-	0+iN3iGlGIf0oNP5kWoOvciqe4qTr4w9z9F4//aKI2lwhvrzxnqgnnt2/CDp1SRWuGrbrhpuTva
-	HZWqYIj0RtDHMFL50u8vp/aJKs3KXy9TfLFjnNZJuDNbyBchK+30moWf7pDg6STIovz0t99XeIg
-	kS0WxXYDirgCmp8K/62UyfcnbXxbweHc0FHiWBm8IwUun8p5gX2JOJ+QnRtRiDqj1VnjT/kAuYx
-	qFvZzrifuVinybPxEifyMm6usV2v1M1yizDLSvSY3qh2LcCK89anM0JC+9XtrgXIP541UAIk/rb
-	yzZ4haSxZSF232f6gsRzNTtwSM0uFOSDwh71G5+kiei7WnQ=
-X-Received: by 2002:a17:90b:3905:b0:3b7:e593:a377 with SMTP id 98e67ed59e1d1-3b86f38cab4mr1929022a91.28.1796797536655;
-        Tue, 08 Dec 2026 22:25:36 -0800 (PST)
-Received: from [169.254.42.106] ([113.200.174.37])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b88468abfasm629618a91.15.2026.12.08.22.25.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 22:25:36 -0800 (PST)
-From: Zheng Shuhao <viennaoffh@gmail.com>
-To: linux-bluetooth@vger.kernel.org
-Cc: Marcel Holtmann <marcel@holtmann.org>,
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Subject: Re: Bluetooth: RFCOMM: release session socket outside lock
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5cxa5QV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6F941F00A11;
+	Wed,  9 Dec 2026 06:35:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796798117;
+	bh=+0xFa7N5GQ+O5cacnswKEtB6baWVmzH1JM2aKzvZBeY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=X5cxa5QV81PzBAwf+/BzFD03iQpydmeZd3LQqqZTpKJNDHAnl48ckHes749SwaDuy
+	 zgncG+oIwqkL/k6jeKVUBkuoPhFUdPr97E0H5al45vRqk/fU4Slim3HY4opDWbEXi7
+	 TmRzXCfI36tycj5/kwOUvMsrFZ/ul9ljkynPx/NIolALwstiIpR3bN+5Q9V1/2lT8K
+	 NoccrySSr1vhTGVl5ehsu39xyN9IbG+mHnf5IdBBzD/H0rUaVlf7PY4E0u18CHQhaO
+	 nRDkh76NQK5v/k6RnnMSpqSo3WoT8/Swqm+lJMEyLcL5PV0StH0X5LX78qCYLpil4f
+	 24ZKytg2LvY/w==
+Message-ID: <f05587b1-7906-441b-9f15-c7394dc9bf3e@kernel.org>
+Date: Wed, 9 Dec 2026 07:35:08 +0100
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -92,26 +51,94 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/2] Enable bluetooth on BeagleV-Ahead
+To: patchwork-bot+bluetooth@kernel.org,
+ Thomas Gerner <thomas.gerner@muenchen-mail.de>
+Cc: marcel@holtmann.org, luiz.dentz@gmail.com, fustini@kernel.org,
+ guoren@kernel.org, wefu@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, pjw@kernel.org, palmer@dabbelt.com,
+ aou@eecs.berkeley.edu, alex@ghiti.fr, linux-bluetooth@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+ devicetree@vger.kernel.org
+References: <20261130152100.164892-1-thomas.gerner@muenchen-mail.de>
+ <179640060590.1250723.3545398333493615094.git-patchwork-notify@kernel.org>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <179640060590.1250723.3545398333493615094.git-patchwork-notify@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <6b183904.bfa97ba2.16a370.2e16@mx.google.com>
-References: <179672844189.23200.4751312134696814796@gmail.com>
- <6b183904.bfa97ba2.16a370.2e16@mx.google.com>
-Date: Wed, 09 Dec 2026 14:25:33 +0800
-Message-ID: <179679753317.13856.17222243802972013204@gmail.com>
+Content-Transfer-Encoding: 7bit
 
-Hi,
+On 04/12/2026 17:10, patchwork-bot+bluetooth@kernel.org wrote:
+> Hello:
+> 
+> This series was applied to bluetooth/bluetooth-next.git (master)
+> by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
+> 
+> On Mon, 30 Nov 2026 16:20:49 +0100 you wrote:
+>> The single board system BeagleV-Ahead uses a Ampak AP6203BM chip for wifi
+>> and bluetooth. Wifi is already enabled for this board. The bluetooth
+>> module of the chip connects by UART and PCM to the TH1520 SOC. The PCM
+>> interface is currently not used because of missing I2S drivers for the
+>> SOC and may be added with a later patch.
+>>
+>> This patch set enables bluetooth.
+>>
+>> [...]
+> 
+> Here is the summary with links:
+>   - [v3,1/2] Bluetooth: btbcm: disable read tx power for BeagleV-Ahead
+>     https://git.kernel.org/bluetooth/bluetooth-next/c/878acc0cafde
+>   - [v3,2/2] riscv: dts: thead: Bluetooth: Enable bt on BeagleV-Ahead
+>     https://git.kernel.org/bluetooth/bluetooth-next/c/c682d192a77e
+> 
 
-I overlooked the final patch checks due to my careless use of the tools.
-Sorry for the mistakes in v1.
+Please do not take DTS patches. This probably should not have been
+reviewed by Drew, but nevertheless, DTS is different subsystem and MUST
+stay independent of driver code.
 
-The CheckKernelLLVM unlocked-mutex warnings are false positives for the
-runtime paths: all current paths into rfcomm_session_del() hold
-rfcomm_mutex. I will make this lock precondition explicit in v2.
-
-The missing Fixes warning was valid. I verified the appropriate tag:
-Fixes: 759c185d0bbd ("Bluetooth: RFCOMM: serialize security confirmation handling")
-
-I will send a corrected v2 in a new thread.
-
-Zheng Shuhao
+Best regards,
+Krzysztof
