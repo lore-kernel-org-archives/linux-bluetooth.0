@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796818357;
-	b=SXBMQLuNhB59D1DKHLuUEAbSHS2ysKJE9QCZTydc+mNUh+ceN/kZVRV+9k3Ajwb9j1Zm
-	 Peht/yRd8nBSc4dj1lAlmEd59Nv1C8xBrFX+NCnflBdkUIbktf7kQAM8KzqUGoLQZvv5A
-	 t/+5bsoB7Aj5+NmQR7bh122OukN+0gsC4yAQBHuOc9YXC85jJQEnl78hx6axaot/wgpFF
-	 KW2pOvj/lTgEdp/RXIvvhYm0mYt1XxWyPcycFZwUeteidn7ttM3cTVXfRuxXHaYz11Xxq
-	 10l0bKaOiywrOw+nD2HsRZwtDXY/9OHNyib9fH+5QRlcGpMcv6Lr6o6CIFzAF2pYHcw==
+	t=1796818358;
+	b=t00Mh4m2rfyxq5kqcYpzgGH/hkzbtZhFV8Vrf3XvJemr4i3wKGWU599JFE7aTxyY2pI2
+	 i5+UbeOAgRjErlBRPfbmfFgNePAowpcTPQd32lKqfYRR+einAUH3tj5iE4aM7n+PIsLn1
+	 zKkkfCDWgmZ9A9TYBmcFc/6FmZdTNqWF/PgK0bWEq93+8bNYLdJsgkhySogvrPrRshF7r
+	 Ie4V3uBkxrTveeAojcSvBHZQ6L0Ow4VRQ6KaXI1WYkL6GTce6Vel+9BibiKGbHng6xAYp
+	 5ixQMPuPO5xMLReUtEJsvGHqFfyXIaOIlQSRj8XZJ42qQJLr+CfX1/IVLroZ4UfLJzg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796818357;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796818358;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rWttKpUb8BpNlefZC2L4cWhKdYCY4ynNg92HdZeHa4I=;
-	b=ahkcSTk26YirgGIy/NiUla2P+uixi5YJk7cJqcc5XsFCKGgKquh4cbk+2VzP/rlIjelq
-	 56XJkRXBvuKZJWXGq3k4PiV+8ubUDnJNeiyK3trJeaTHQZMN0RHp42hQ2LXa85yidJEn3
-	 uZaUFKVEDz+TO4ydFtj1IynpGf9EkXo+5JBlKO1gcEqdJC//9dKJeTKcRBcoe8R/ByPS+
-	 MpgKZtFbo1NSeQHJq0mQ6YBcM17XgpW9pmq4eVL4Kuh2J+YvUBvntfavoxaOcOsP/9H+V
-	 dB1tMdAWEYUpyUVzR/Fv5xMZ63WbJXkBsig+k1wu5PQ1WGa9rREjN6Rc6XRO3Qm29MQ==
+	bh=MBysSP9KqG1htWGb9SFH6ZM+SsruDgVp8XvElK0bLt0=;
+	b=OFzRjaNPuMloSJkDqo0Hf0G+5iP/+akYRGg9iu0bWJVcOXHlZ+QgXz+z7+7V1ldlhvE9
+	 +/YZhhfj4uz1KeK1CmMJ0YibPnZNlP0LPpSg1X6iSx3P+cIQgrgcKiNnNNWyBPXDxVHvz
+	 eIP8U9o4AzR+sVwYUpypchyjbce5/lTxp75MwnIUwhF1nda8uPe2LK+82GtXXgLKEp0bg
+	 gTOQcslAOkZ8yBgcOHzCK7+KOi0LuTNZrBioJriD9Ya1Dyi1cgUKfDRkCaf+N/JMw/3P9
+	 MmQmt4fVE7gCneX3DmCrvGbdjGgq00vlBFcuzS3ruoJBNLMWEAgl223KjBp0OVKBbVA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7NVRy4W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezpF1b15;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1580606A32F
-	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 12:12:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BF05606A33C
+	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 12:12:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7NVRy4W
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezpF1b15
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796818357;
-	b=DtAFuzqh6y8la8cWkG4RopdFWsEsOuS9cklmMvgX43kPvWnSleZAePQfrtW8r1l9bv8d
-	 SOj8lXllxMqw0MNTXpxNYt6JSa6QuqhX8X/DSg5NUXdYykKp2DPcRg3MvZjmXB8ylUpUT
-	 jvDvnsquzprb3OMHpfU38FmiO5E9FX/okcNw3+XEYbPiikzjGZXMnnsoe8MySl5pXocmM
-	 JGGBvZIMAOxydGmAlSa10R1YHDfMZXM8BYhBxsHubpJM8untcscTFl3I8CGlhw9sl4yXT
-	 Z3MD0qipD9jtvCheSLQq4DdOp9tEjDlKyULrq3H62yKXHv7HICxHnV6k1mJS7NZyo4Q==
+	t=1796818358;
+	b=OT4CUf56A1SosZvr19XPTtV/3y23L9g/OzU3DqwY5wfkCYKUZkDYIfdkqHfBvy/9yXG+
+	 TnUmDyLbEzB1hNM+XgGTP5aAw0rzbh+l0dR7Sr2b+6g8P512kbfeo5iNvCD6gKR8U7ZJf
+	 ZgG4COtDP11fAzdJ/aiWSUWAqsecG1TORUj/2H4SfuaycYaV6IULOLpxHg155+zQy4Ags
+	 9YOpJCGdvvTtq2v8MiVb/oTLY1OKTH6t23KXONa0go9WqU+/UFi6MTbGuvpiVmUf9G27D
+	 PtgYoV28CLye/pLwgeK92ZFZLhdUx8IVpB2i5BoN0FxipKl5j6Vu3Lb2durvlQtSrNg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796818357;
+	c=relaxed/relaxed; t=1796818358;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
 	 Content-Transfer-Encoding;
-	bh=rWttKpUb8BpNlefZC2L4cWhKdYCY4ynNg92HdZeHa4I=;
-	b=3dQE+xFh8QxidsRw6MErUYd8wjLTL/Ml63DQ5Bokp7aFRd8a+OEV1EJyun1OnxcSkDfS
-	 isBUVwz9HsRdLtclotRkegY5RKYSkEufyULn64Qb51w7qm5EKXs6sra5urlfJbTK5XL9r
-	 Ag986sDnteOx+lRbQLXAVM9e5M9y4VtvatFM9klKro8YlCjzsgathR3BL4qh1LLuyYAxo
-	 C/MC2AG5s5ILp6nYAtd2l0PY0DlwX86wqnbDc7J6qMLjsH9SV98DXQyuxHfAU2UjfHeNd
-	 GUQFm9UQLTKdBpPI3I2D+jh2A64YW3Ymt/rDIY04y+JUFWICgTFSbW0bX7w8UiQiLiw==
+	bh=MBysSP9KqG1htWGb9SFH6ZM+SsruDgVp8XvElK0bLt0=;
+	b=fAW2P4AEd5UWtdcI3pJcfsmd3PZyZ5AEcJ8ZowQJ0K5iXlt2XynCPm83NV6xRRQ/EouN
+	 7gDMVWIHO8fUoiLRf4W/VH1pa7ZywFFT0MNWj9MKC93pAXF64mcdzswXbdMQuqoZvewGJ
+	 W/sfbcnlz6mQpQqoOtwicePgbcmgMCVRHO+Lje9eJ8iIk9nfkJEbQR8GoE+gmzFJOl2iG
+	 nRPVGpMIE/k9Mi8E85x+Df5cxM/PijC2nBbsZAbb8jqQsQqrsC8jTpvMl6o3Gl7e3V5pb
+	 3BtQoSSfIgGoA6JCBQysXn5At/ZJcCJkg5W1h8NZaQxMSO73YU08uf4ZSMXRcgueH+g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CD2C11F00A04
-	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 12:12:36 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 068321F00A06
+	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 12:12:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796818357;
-	bh=rWttKpUb8BpNlefZC2L4cWhKdYCY4ynNg92HdZeHa4I=;
+	s=k20260515; t=1796818358;
+	bh=MBysSP9KqG1htWGb9SFH6ZM+SsruDgVp8XvElK0bLt0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Reply-To;
-	b=I7NVRy4W2IetEHqqL93cKATksHdkOuIuP8ULvpJXtUZ53Aw/i82GwFb/gA9rloCE1
-	 8CONiF++XtdTjlBOqt+mSjDzc7evNB6EYkpQRzjJf1JaUX1bxMCRSkvfW3xVB0ijnR
-	 +DSbjYX4nGXZl4mScG1vcQ111tTj8PRTCImTxw0iOYUganCsBYArfStYk34ufPfNjv
-	 3i/y/IF6VkiFZ86BKP4lSCpG3VAEhAm+7GiQK6PoLjIbqR/rCqsNdzFoS1SQPfkrPV
-	 kp7DfTH3s7Bar0K8I1FByJjmtuozbyhbtBzME3OC4xoHgSYGi97zMtx6FWvehy93rQ
-	 CQrjw2KN12TiQ==
+	b=ezpF1b15d/KVg3SPe8FRszBT6wu0Sz2N3t93FZ6XlNL376oi5OhobFVzvYjpk18tk
+	 /ayrsRefLDZ7QHwaUTez3+4/vl186XJA55xEsprR8ipgr3tQfynfFI55dKlYYfH4Az
+	 bIi+i4WX2avR6WXzD29dlIIEUGyICfZMGs6IoHlVkROxTlOtXCEgfaI8GdgVnddJQT
+	 6Txw7YWBl0yZkepWbY0ZwKfPcXNaafgB46XDi5o+A2JqeJXNP6RuOrBkEPwbeYK5yW
+	 lSKCyZB9VI7lbH4a9KvJAZoiAI70K8Gsok//Ispj7l/le+/h7+PirxjFUx1/EUmaCo
+	 rogqtlhfJuulQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5D05F518E3
+	by lkml.kernel.org (Postfix) with ESMTP id 88D41518EC
 	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 12:12:36 +0000 (UTC)
 From: =?utf-8?q?Beno=C3=AEt_Perrin_via_B4_Relay?= <devnull+benoit.perrin.m4x.org@kernel.org>
-Date: Wed, 09 Dec 2026 13:09:24 +0100
-Subject: [PATCH BlueZ 1/2] audio: Fix service stuck connecting when stream
- is released
+Date: Wed, 09 Dec 2026 13:09:25 +0100
+Subject: [PATCH BlueZ 2/2] test: Cover A2DP Open collision
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -84,16 +83,16 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-a2dp-open-collision-v1-1-20d53f68519e@m4x.org>
+Message-Id: <20261209-a2dp-open-collision-v1-2-20d53f68519e@m4x.org>
 References: <20261209-a2dp-open-collision-v1-0-20d53f68519e@m4x.org>
 In-Reply-To: <20261209-a2dp-open-collision-v1-0-20d53f68519e@m4x.org>
 To: Linux Bluetooth <linux-bluetooth@vger.kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796818355; l=2217;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796818355; l=9379;
  i=benoit.perrin@m4x.org; s=20261209; h=from:subject:message-id;
- bh=hWSl3FeUeEPTBCs6CnYuaGyKiJAca9nzOX55K4+QiGk=;
- b=HgoCgYNgp0hzeXqCukD5aAdSiZq4hyfwQde2JoNxIeclkATe10OF2Pk84QL8NIf6sTFxFoaDy
- dNE6H84CiV+DCxFB08gQsLy1RmGONRsgiAaK2Ny59SbwjvwL2GIog/x
+ bh=7EoqcyTaUFUe5ZwwWzfYzqgmbrejGzMJOjF2JNa4arU=;
+ b=Qrx/kKI19WJm/0VifuK58ouGAG+uDnQ7ut1pRvGcFNVGP7OB4UDlB+89QNZ+jbMYYKghc1wMN
+ xbHSsAUHJ/ZCF09du++N7lxw3VTeZI16QmiRwk0dR5ropzKeIgD1I7j
 X-Developer-Key: i=benoit.perrin@m4x.org; a=ed25519;
  pk=HULaTzCz1QTCbYwWJQ2w9pdGDSb2y5p16zHkLPREngU=
 X-Endpoint-Received: by B4 Relay for benoit.perrin@m4x.org/20261209 with
@@ -104,62 +103,281 @@ Content-Transfer-Encoding: 8bit
 
 From: Benoît Perrin <benoit.perrin@m4x.org>
 
-If the stream of a connecting service goes back to idle after its
-setup callback has been called with it, e.g. when the remote Open
-collides with ours and the transport channel is then never connected,
-nothing completes the service: Device1.Connect() gets no reply until
-the link is lost, and then fails with br-connection-busy until
-Device1.Disconnect() is called.
+Add test_a2dp_open_collision, where a scripted A2DP Sink sends an Open
+for the stream before accepting the one of the source and leaves the
+transport channel to it, so that the stream is aborted, which left the
+service connecting.
 
-Complete the service with -EAGAIN when the stream goes idle, which
-only has effect while it is still connecting, so the policy plugin
-can retry the connection.
-
-Link: https://github.com/bluez/bluez/issues/2989
-Fixes: 745a7e2b0cf9 ("audio/sink: Fix not notifying service about connection state")
-Fixes: 5e8b5ce9fcca ("audio/source: Fix not notifying service about connection state")
 Assisted-by: Claude:claude-fable-5-2
 ---
- profiles/audio/sink.c   | 7 +++++++
- profiles/audio/source.c | 7 +++++++
- 2 files changed, 14 insertions(+)
+ doc/functional-a2dp.rst      |  36 ++++++++
+ test/functional/test_a2dp.py | 201 ++++++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 235 insertions(+), 2 deletions(-)
 
-diff --git a/profiles/audio/sink.c b/profiles/audio/sink.c
-index 3363f421f..95c710552 100644
---- a/profiles/audio/sink.c
-+++ b/profiles/audio/sink.c
-@@ -152,6 +152,13 @@ static void stream_state_changed(struct avdtp_stream *stream,
- 		}
- 		sink->stream = NULL;
- 		sink->cb_id = 0;
+diff --git a/doc/functional-a2dp.rst b/doc/functional-a2dp.rst
+index 367992159..c86367d99 100644
+--- a/doc/functional-a2dp.rst
++++ b/doc/functional-a2dp.rst
+@@ -166,3 +166,39 @@ test_a2dp_reconnect_pending_disconnect
+ 	central failed with ``Connection refused``. Without the pause the
+ 	two events are rarely pending at the same time, mostly under the
+ 	slower timing of User Mode Linux.
 +
-+		/*
-+		 * The stream may be released before reaching OPEN, e.g.
-+		 * if its transport channel is never connected, in which
-+		 * case nothing else completes the connection.
-+		 */
-+		btd_service_connecting_complete(sink->service, -EAGAIN);
- 		break;
- 	case AVDTP_STATE_OPEN:
- 		btd_service_connecting_complete(sink->service, 0);
-diff --git a/profiles/audio/source.c b/profiles/audio/source.c
-index 54f9c4a4e..10c16920e 100644
---- a/profiles/audio/source.c
-+++ b/profiles/audio/source.c
-@@ -149,6 +149,13 @@ static void stream_state_changed(struct avdtp_stream *stream,
- 		}
- 		source->stream = NULL;
- 		source->cb_id = 0;
++test_a2dp_open_collision
++------------------------
 +
-+		/*
-+		 * The stream may be released before reaching OPEN, e.g.
-+		 * if its transport channel is never connected, in which
-+		 * case nothing else completes the connection.
-+		 */
-+		btd_service_connecting_complete(source->service, -EAGAIN);
- 		break;
- 	case AVDTP_STATE_OPEN:
- 		btd_service_connecting_complete(source->service, 0);
++:Setup: As above, except the peripheral is scripted: host1 registers
++	the A2DP Sink SDP record as an external profile
++	(``org.bluez.ProfileManager1.RegisterProfile``) and accepts the
++	AVDTP channels on an L2CAP socket, with no endpoint registered in
++	`bluetoothd`. It answers the first ``AVDTP_OPEN`` it receives only
++	after sending an ``AVDTP_OPEN`` for the same stream, and never
++	connects the transport channel itself.
++
++:Steps:
++	1. Pair and trust as above, host1 running `bluetoothctl` for its
++	   agent only.
++	2. Central: ``connect <peripheral bdaddr>``.
++	3. Wait for the central to connect the transport channel.
++
++:Expected:
++	1. ``Pairing successful`` and ``trust succeeded`` on both hosts.
++	2. The stream is configured, both sides send ``AVDTP_OPEN`` and
++	   accept the one of the other, and none connects the transport
++	   channel: the central aborts the stream after 6 seconds and the
++	   connection attempt fails.
++	3. The policy plugin of the central connects A2DP again after 2
++	   seconds, and the stream is opened.
++
++:Notes: Regression test for the A2DP Sink service of the central being
++	left connecting once the stream was aborted, as its setup had
++	completed when the remote Open was accepted: ``Connect()`` got no
++	reply until the link was lost, and then kept failing with
++	``br-connection-busy`` until ``Disconnect()`` was called.
++
++	The policy plugin only retries A2DP for devices which also have
++	AVRCP, which is why `bluetoothd` on host1 is left with its AVRCP
++	records.
+diff --git a/test/functional/test_a2dp.py b/test/functional/test_a2dp.py
+index c07a2b2a1..ed51f79b8 100644
+--- a/test/functional/test_a2dp.py
++++ b/test/functional/test_a2dp.py
+@@ -4,12 +4,25 @@
+ Tests for A2DP using bluetoothctl in VM instances
+ """
+ 
++import logging
+ import signal
++import socket
+ import subprocess
+ 
++import dbus
+ import pytest
+-
+-from pytest_bluezenv import Bluetoothd, Pexpect, find_exe, host_config
++from gi.repository import GLib
++
++from pytest_bluezenv import (
++    Bluetoothd,
++    HostPlugin,
++    Pexpect,
++    find_exe,
++    get_dbus,
++    host_config,
++    mainloop_wrap,
++    wait_until,
++)
+ from pytest_bluezenv.utils import bluez_src_dir
+ 
+ pytestmark = [pytest.mark.vm]
+@@ -236,3 +249,187 @@ def test_a2dp_reconnect_pending_disconnect(a2dp_hosts):
+         pending.pop(idx)
+ 
+     sink.expect(TRANSPORT_RE)
++
++
++AVDTP_PSM = 25
++
++AVDTP_DISCOVER = 0x01
++AVDTP_GET_CAPABILITIES = 0x02
++AVDTP_SET_CONFIGURATION = 0x03
++AVDTP_OPEN = 0x06
++AVDTP_ABORT = 0x0A
++AVDTP_GET_ALL_CAPABILITIES = 0x0C
++
++AVDTP_COMMAND = 0
++AVDTP_ACCEPT = 2
++
++# An audio sink endpoint, with Media Transport and all of SBC as its
++# capabilities
++AVDTP_SEID = 1
++AVDTP_SEPS = bytes([AVDTP_SEID << 2, 0x08])
++AVDTP_CAPS = bytes([0x01, 0x00, 0x07, 0x06, 0x00, 0x00, 0xFF, 0xFF, 0x02, 0x40])
++
++A2DP_SINK_RECORD = """<?xml version="1.0" encoding="UTF-8" ?>
++<record>
++  <attribute id="0x0001">
++    <sequence><uuid value="0x110b"/></sequence>
++  </attribute>
++  <attribute id="0x0004">
++    <sequence>
++      <sequence><uuid value="0x0100"/><uint16 value="0x0019"/></sequence>
++      <sequence><uuid value="0x0019"/><uint16 value="0x0103"/></sequence>
++    </sequence>
++  </attribute>
++  <attribute id="0x0005">
++    <sequence><uuid value="0x1002"/></sequence>
++  </attribute>
++  <attribute id="0x0009">
++    <sequence>
++      <sequence><uuid value="0x110d"/><uint16 value="0x0103"/></sequence>
++    </sequence>
++  </attribute>
++</record>
++"""
++
++
++class AvdtpSink(HostPlugin):
++    """
++    Host plugin acting as an A2DP Sink device with scripted AVDTP
++    signalling: the SDP record is registered as an external profile and
++    the channels are accepted on an L2CAP socket, bluetoothd having no
++    endpoint.
++
++    The first Open received collides with an Open sent for the same
++    stream, as when a device opens the stream on its own, and the
++    transport channel is left to the peer to connect.
++    """
++
++    name = "avdtp_sink"
++    depends = [Bluetoothd()]
++
++    def presetup(self, config):
++        if not hasattr(socket, "BTPROTO_L2CAP"):
++            pytest.skip(reason="Python has no support for Bluetooth sockets")
++
++    @mainloop_wrap
++    def setup(self, impl):
++        self.log = logging.getLogger(self.name)
++        self.collide = True
++        self.int_seid = 0
++        self.pending_open = False
++        self.transports = []
++
++        self.bus = get_dbus(private=True)
++        manager = dbus.Interface(
++            self.bus.get_object("org.bluez", "/org/bluez"),
++            "org.bluez.ProfileManager1",
++        )
++        manager.RegisterProfile(
++            dbus.ObjectPath("/avdtp_sink"),
++            A2DP_SINK_UUID,
++            {"Role": "server", "ServiceRecord": A2DP_SINK_RECORD},
++        )
++
++        self.server = socket.socket(
++            socket.AF_BLUETOOTH, socket.SOCK_SEQPACKET, socket.BTPROTO_L2CAP
++        )
++        self.server.bind((socket.BDADDR_ANY, AVDTP_PSM))
++        self.server.listen(1)
++        self.watch = GLib.io_add_watch(self.server.fileno(), GLib.IO_IN, self._accept)
++
++    @mainloop_wrap
++    def teardown(self):
++        GLib.source_remove(self.watch)
++        self.server.close()
++
++    def _accept(self, fd, cond):
++        chan, _ = self.server.accept()
++
++        if self.pending_open:
++            self.log.info("Transport channel connected")
++            self.pending_open = False
++            self.transports.append(chan)
++        else:
++            self.log.info("Signalling channel connected")
++            GLib.io_add_watch(
++                chan.fileno(), GLib.IO_IN | GLib.IO_HUP, self._signal, chan
++            )
++
++        return True
++
++    def _send(self, chan, label, msg_type, signal, params=b""):
++        chan.send(bytes([label << 4 | msg_type, signal]) + params)
++
++    def _signal(self, fd, cond, chan):
++        try:
++            data = chan.recv(1024)
++        except OSError:
++            data = b""
++
++        if len(data) < 2:
++            self.log.info("Signalling channel disconnected")
++            self.pending_open = False
++            chan.close()
++            return False
++
++        label, msg_type, signal = data[0] >> 4, data[0] & 0x03, data[1] & 0x3F
++        params = data[2:]
++
++        # Reply to the Open sent below
++        if msg_type != AVDTP_COMMAND:
++            return True
++
++        reply = b""
++
++        if signal == AVDTP_DISCOVER:
++            reply = AVDTP_SEPS
++        elif signal in (AVDTP_GET_CAPABILITIES, AVDTP_GET_ALL_CAPABILITIES):
++            reply = AVDTP_CAPS
++        elif signal == AVDTP_SET_CONFIGURATION:
++            self.int_seid = params[1] >> 2
++        elif signal == AVDTP_OPEN:
++            if self.collide:
++                self.log.info("Open collision")
++                self.collide = False
++                self._send(
++                    chan, 0, AVDTP_COMMAND, AVDTP_OPEN, bytes([self.int_seid << 2])
++                )
++            self.pending_open = True
++        elif signal == AVDTP_ABORT:
++            self.pending_open = False
++
++        self._send(chan, label, AVDTP_ACCEPT, signal, reply)
++        return True
++
++    def opened(self):
++        """
++        Return whether the peer has connected the transport channel of a
++        stream.
++        """
++        return bool(self.transports)
++
++
++# The policy plugin only connects A2DP again for the devices which have
++# AVRCP, so bluetoothd is left with its AVRCP records on host1
++@host_config(
++    [Bluetoothd(), Pexpect()],
++    [Bluetoothd(), Pexpect(), AvdtpSink()],
++)
++def test_a2dp_open_collision(hosts):
++    host0, host1 = hosts
++
++    source = start_bluetoothctl(host0, "a2dp-source-sbc.bt")
++
++    # The sink is scripted, bluetoothctl is its agent only
++    sink = host1.pexpect.spawn([find_exe("client", "bluetoothctl")])
++    sink.send("power on\n")
++    sink.expect("Changing power on succeeded")
++
++    pair(host0, source, host1, sink)
++
++    source.send(f"connect {host1.bdaddr}\n")
++
++    # Both sides have sent Open and wait for the other one to connect the
++    # transport channel, so the stream is aborted. The policy plugin then
++    # connects again, without collision this time.
++    wait_until(host1.avdtp_sink.opened)
 
 -- 
 2.53.0
