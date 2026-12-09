@@ -1,92 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796820977;
-	b=ztEuCamtoqhQ5uMDTT+LkZZKB6y42uZ0XpVTYhjIl/t3J2+/Fc9Xl5f9GcWo6VEaT/yI
-	 MXOB1wgh/lj1bIVnDCPKha1nFISs6kMZretjyr5a2NkdOJPuy1kWKTVzH7ePpL/trYHeQ
-	 VGvW3y9Rwse4Wd1u/o9paVnC3+EwDySdFvWtUmVwT4e37XDjB9DCD4mo7v+6nCAHIK3rl
-	 YgbIFT6dzEboDCmqC2f7AOoWvMLnMd9Ztw7ejkugUYvWSNPkfpAgw//doHoXkWGTrGiGA
-	 mDe6rBv04jm2l24dVff3iTJj5UZgjHXh2BLHtvCvSd6BCw8KP8GTIwUdEXGpCnpt3lA==
+	t=1796821007;
+	b=huQ9C7TOTOX/Fz6eyDA7rTtBXXYBlDrETFnDRIi5pcG/pRj+IDLORaiOfmxphYuiTyfL
+	 9JCjX0pEDudBzfohKkgcTCK2ubQMi6rqDtE25d3ikL1E0JHRPehD4Fz4rLwvzthiFSf3J
+	 ZP7cUldAMLhky3c/pym9NeCxl1v/h2YYlEPHwQq8a8g54XCqlW6Rah9xVrNedHgLi5bsa
+	 hYFGYt3qAbATPMf8voLf6CsIj46FdYA+5wUpYjBUjB4g33Bbi/bdBj+At/Ka5fl74fsx0
+	 UYnDHoHSU/vCsx5M0Z/BItOYSnJCAwyjMAxEmso7d1LQ2LVoCn9eY/5rn1Np34bidRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821007;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=P1QGbMfJHY1aDkhk3QMimj2SXLvN/jcCBdQf7H8tfZw=;
-	b=hvcukSYEFbCssHqJzYdW3pbCFTqHKmctCVFqmwl41c+XiN5ImA3LMCy7N15d7hnnmG2B
-	 PKZZm5My/fxzNUQX91i6EJ40f01Q0lfcsQCJEbbum5s5UJoumsoh53SlY3okg6ekM1SqH
-	 y6lvYAbE5YXKvwscsFF6ntaowG/0FI+73PdpHKYNRHUhAmPT0MQoqAAYwsFT5WIGiTTqh
-	 hMJQsOc83/bwG5xYyMqDEs5Mq+uJqnuD+iTQ1+SB/TSwr2VpjF4jFI5xoKi/pVm0ilCqH
-	 IZPi5dvbtWGxsMfRaE1VR2Dpuft7q1Uo6x3I3bKPKerW5P8KaY4Qlu2muuewJdh/d5w==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=L4huiKsS6GXob4/QZVZ0hYrzUljrAO7NGjbPo46A2IM=;
+	b=JBKHVUEIODD5WL/OWpRbHZom338tvDmhlF8LwIZQenv+gv9x83q5Au65Hqq4nXpRv5cB
+	 UuxK5GAnAbZ1bTtZQQZB7Cdj/hORbtAjT/vHRj9sjjU43sl3qxaczteaq68BIfNu+YW+4
+	 dMHCbKTw3Hffv0rS+CF02xYty5jpkKie5YhawrO20dQOlpp7uuMbs1fNvL4LJ1vDdp/yx
+	 YDChxsom5w9pB5C/MJT89mBGk2qBKrFWRzcjjpWQKms3qlPrBqsV+LCZb6RQQiSdQf2JA
+	 cR/ZW/uQsGVgz1QbhgtAaGIWhzO9noP1qJtaNRfB2XdKgvkPY0NsFYfQJQ1BJ8vaBLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LHHh0C3M;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H8WJrLtd;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65191606A33A
-	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 12:56:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65191606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63AE7606A335
+	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 12:56:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63AE7606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LHHh0C3M
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-49d611f6938so45531f8f.3
-        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 04:56:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H8WJrLtd
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bbe5374f4fso983415e9.1
+        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 04:56:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796820975; x=1797425775; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=P1QGbMfJHY1aDkhk3QMimj2SXLvN/jcCBdQf7H8tfZw=;
-        b=LHHh0C3M30D4cj3emayBTnpJPf4R9W0JCfTDvO/5Fgx0xdk4CeDeD/6BPbt3COrZnc
-         2rz4XvS5Cc8Vcsr0ZjThJ15OKCwK4cYuzxzdbRatvRkDQciz1qUf6AuVGlknYlw39HxB
-         coqidQNFuYSipVcuGNoZAylqQ2jGzYJV/rWxHxyEI01oQ3yK7/b5LHPbzscM4XtIX8kG
-         URxeFQVMeQ+c9KfYDwve5GEza5LMT2A64u+te16tcVHi/3W4A1iYy16iH2pYc6zMatg7
-         AAFs1uayFHeLJvQChPqHWvzCLZxtGhf6B7ljUcKiWy4wLmpwyb0ErdKdHc+XTOaW36lp
-         5L+g==
+        d=gmail.com; s=20260707; t=1796821006; x=1797425806; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=L4huiKsS6GXob4/QZVZ0hYrzUljrAO7NGjbPo46A2IM=;
+        b=H8WJrLtdCnqRngLqTdw/e4iqEZnjPd8ykLltLvbaOfqz6zyaxu9knhauhU2scNB3wi
+         tBFgwVB1yC6vac5g6MtizzaqqTSV7zVxrlB3aLC6WkSUA1fPDCB+Ow3l91QFzW5gb/6X
+         3d2Ne5k3uerINB3aBWmQso2dZAAOs1QqlYKJhcfsg9QMZJEhr4f8Sr/Lb98Yo9mACmA4
+         jKqDS7HOPIomlS5Q1ZP4vJam5x9qx571NeDVJV8DMM89E3ujlqszqLwpm16VCDyuWXIc
+         vcgrtvi8NOTeOJ4pmoBYWvdcky6lsgn2+JzAcDLOMtYSCPaljz1/CNsSG38UoEYeQrlZ
+         1lpQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796820975; x=1797425775;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=P1QGbMfJHY1aDkhk3QMimj2SXLvN/jcCBdQf7H8tfZw=;
-        b=A/RBJuSxXazlL0j8WHZ7MS6c6ffa6HCFN0AXSu2O1tK0BpleZlXO4YfJBjKuVcCiVz
-         2y6pfiEfe89Jq/LdqD/D82efWrb8XqQaYks6BQZJG0UNC4MpgJUBquWbl7h+asvx9tPl
-         gCHFFZSOTg4ldWYYO9KRVj4cc5gOma92Lg6rslFbZSSu2Q+IDx7Q8x8dv89t/uueJ9Ly
-         vKrpLRyKrELyuo5bz28zoCx5qj1BNEyZDRvtQuO2iqjOAlTEaXxCZmYcDxeqAZwerGri
-         xrNeCVo+4fhTBAZ+AW90wugiFZtqb+/GVkFkFWeGjN83EhADCKT/N6cOGYZn0DDkgDSv
-         OsMA==
-X-Gm-Message-State: AB4q+uGULRc1nqDY4Sk84Q/zEAeMEEeQt6vzqiwnGJTT8xd+HQqqADaB
-	hpBkBo1NyCTa2ZLRcpSo1GnGA3UifhKysYvGYUX1yiPGLP4V2UsEF4fGmKnWFeOo
-X-Gm-Gg: AZFdTZcAJzyvuzu8XxcKtVdCbS3ibON0Zve3GaErT+Xw7tgb2abV1ABsVCI1aUJF2IU
-	BmhGZ2aKVYZYpQcXt/K/qoqRL/IbMQF/hqJozHMPYYHtTGAZ1fuf3ZMwKtH6cBoFHqJUjYWJxM7
-	FP6aQrpkXoLfii1M7OJFaIlnlVjlCycmZKe/NxjfUpsNyM8KTRvixhLDyOOnjFIJxWexgCzFcN8
-	IFIltqC2SxChL9nMmbM93+qO09rzFL9iAP0ToJrd9VYY7ji4CrCyCOSTOHhua/AiQKwq2X85VSG
-	dZNkolz7Gw1XNAwe1aW0mMjbviqjVHhKesKVZzGwa0dLkgemWbDt7cesh92lQGjpL/2i9iPTF70
-	XMlHKi3XkGlWwShmlTI509MhYxnCl/1yZ2V30GilSY0LS+sfbI+EkKWRLLgUGLApinoYFtC7pQg
-	gupqI5uev+R2jj2fT04mFDoygcb3/dIeB1Fr8CqYpUO4aPHMVSMccUCFozc+u4NATSHNcQiqRpo
-	clyHA0PiixI1trYe/EqgAjaKEqz+bs2rxB6ZpvypKN3TmMTKU53bNkPhndslIRjGZ5gkJExF7Wt
-	z2Uk3Pg8FNF7/6EBYkc7VIFpoD7T5X5eFnMTQBOuFrNJiCyrOXGZGnJwLUVANfXP0cSXsIwMqQ=
+        d=1e100.net; s=20260707; t=1796821006; x=1797425806;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=L4huiKsS6GXob4/QZVZ0hYrzUljrAO7NGjbPo46A2IM=;
+        b=v6FegFc9UoxNh6hlj6RdxRDibpFGfEQo+x82dWt0kid6Jxxkoswa3D//vGfwJVZrMa
+         BbeI11CzQWCZlO+oZcXPcL5myPyo8gzzaEsz/4/SFw8uQwJ4T24SofXExGXbtqnk7SNT
+         BoAKCGPKJcshDeEC/jWA+6b31tMTQib6/JqE3IOVgIv58x6Rh9J2GyRkhlB2PKOHzZKm
+         09ZUla4Xh3OeVJBbKQ+exg/urOus+ryoWI7P8fwt5wcYB6t6QgjlCk5vut9dqG/ieHF0
+         qb4xaY8AXxhEhVIEFBQKCcHrk2QjXGd+FVWpIQmsA3skx5yti1Ehn0/XoFOLvkkXkyL0
+         KaGA==
+X-Gm-Message-State: APuU4Z/FwfzBoTmetJlSbeZbJj//D9yzGWrMb+Y3htl0fJKiP0+I7VnS
+	xmXb97prmZ4XoEQL+FGq2AOKVPzaAyzghLNZPfXZaSkf+V67eD7Ps6xQA8D5e3SzNb5KuA==
+X-Gm-Gg: AZFdTZdOgeXq6U4D3mQJqE5qKXwAzsuyZqayTsch8TOavOc0KRh7d/dFUsiq8rtpiEO
+	eQxt3X0iqNOFWPJFBfBf9kwF1FeWc0OzcxYOMJBnYqThg+OMXqRJyMcDCLxAUwZ3jn6kaNPMnee
+	gQgJ1aufgmXspMpV8MiX3Jmbp4Av4rCCeb3MQFLbYVhxq8Teb02XLpAAE5WSaegaq225avI4OOi
+	3/EJnzhKCj6YyXVwhjtDTMxIrK10R0W8BVfU/xZNq2bdUFfqwO1oZhwV/YZGCfAIgzo24hBFGzm
+	sH+G6ZdLhhPy7YRWxx6KixXyA4kexp8ZJWPRTaRgImPGtx0GWSt9XttvvDUkNP+4GxnE95zIVvz
+	KZS+m2pAEXesf3Iw0yMob5oQr86mV/hMx0JApm8ins+fCQy1SFoZ8D5HmegZf/e0ot70656czwr
+	jx3DaLbf96iqNJuEjynbGCjmr42cBOmVsQJjoSP/+iI7aFfFerc5P9Oyo5naI+FWwxKyH50Qo6c
+	/jOm70pK0sAHL7wHx05N2jwzX1ia2ylFVNZt6GxGHtNj1G7pYbqhleD5sMModHZ1/bteFnzAMZq
+	5UEswbauIi3Uffn0S+sRwSN7wcrKufJjCNiHsYwoC7fftv69VQFtVRrzV4bf0NWs1MQbqMnDfg=
 	=
-X-Received: by 2002:a05:6000:4807:b0:48d:f4e6:7b2 with SMTP id ffacd0b85a97d-4e0f72cc03cmr2527795f8f.3.1796820974476;
-        Wed, 09 Dec 2026 04:56:14 -0800 (PST)
+X-Received: by 2002:a05:600c:a012:b0:4bb:a9f6:8bbe with SMTP id 5b1f17b1804b1-4bc11e2c181mr24027755e9.0.1796821005028;
+        Wed, 09 Dec 2026 04:56:45 -0800 (PST)
 Received: from localhost.localdomain ([2a01:599:c22:9fef:ea71:3360:4de9:2d77])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca733asm6237805f8f.4.2026.12.09.04.56.13
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a0584cfsm6575952f8f.54.2026.12.09.04.56.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 04:56:14 -0800 (PST)
+        Wed, 09 Dec 2026 04:56:44 -0800 (PST)
 From: Roland Schober <rolandschober1968@gmail.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: Roland Schober <rolandschober1968@gmail.com>
-Subject: [RFC PATCH v7 6/6] Bluetooth: MGMT: Add PAwR subevent data and response reports
-Date: Wed,  9 Dec 2026 13:55:57 +0100
-Message-ID: <20261209125557.602048-7-rolandschober1968@gmail.com>
+Subject: [RFC PATCH BlueZ v8 00/14] Periodic advertising and PAwR over MGMT
+Date: Wed,  9 Dec 2026 13:56:17 +0100
+Message-ID: <20261209125631.602766-1-rolandschober1968@gmail.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261209125557.602048-1-rolandschober1968@gmail.com>
-References: <20261209125557.602048-1-rolandschober1968@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -98,662 +94,276 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Complete the advertiser side of Periodic Advertising with Responses
-(PAwR) over MGMT:
+This is the user space side of the kernel RFC
+"[RFC PATCH v7 0/6] Bluetooth: Periodic advertising and PAwR over
+MGMT": a MGMT interface for periodic advertising and for the
+advertiser side of Periodic Advertising with Responses (PAwR), with
+emulator support and tests.
 
-  PA Subevent Data Request event    the controller asks for the data
-                                    of a range of subevents
-  Set PA Subevent Data command      user space answers with that data
-  PA Response Report event          the responses received in the
-                                    response slots of a subevent
+v8 follows v7 of the kernel series, which answers the findings of
+Sashiko on its v6. The commands, the events and their parameters are
+those of v7; patches 13 and 14 get new cases, patches 1 to 12 are the
+same. What is different for user space:
 
-The LE events behind the two MGMT events are enabled if the controller
-supports the PAwR advertiser feature. They are forwarded for the
-instance which has subevents on the advertising set of the event,
-whether its advertising is enabled or not: the train goes on while
-advertising is paused. A response report which is longer than an HCI
-event can be is dropped.
+ - Set Powered off with a broadcast (BIG) terminates the BIG before
+   its periodic advertising is disabled.
+ - On a controller with a single advertising set, Set Connectable no
+   longer makes Add Extended Advertising Data fail for a periodic
+   instance which waits for its data.
+ - A BIG is kept off a periodic instance of MGMT also when the kernel
+   chooses its advertising SID, and on instance 0x00 of a controller
+   with a single advertising set.
+ - Add Advertising and Add Extended Advertising Parameters are Busy
+   for an instance whose BIG is queued and not created yet.
 
-Set PA Subevent Data is checked before it is sent: 1 to 15 subevents
-which one HCI command takes, each of them a subevent of the instance
-and named once, with its response slots within those of the instance.
-What was asked for is not tracked: the controller refuses data for a
-subevent it has not requested.
+Patch 1 documents the three commands and two events in
+doc/mgmt-protocol.rst; it is the place to comment on the interface.
+Patch 2 adds the definitions, patch 3 the btmon decoding.
 
-The command is queued with hci_cmd_sync_queue(), as the other commands
-are. Sent on its own with hci_send_cmd(), its Command Complete would
-end the wait of a queued command which waits for an event, such as
-LE Create Connection. The controller wants the data within its lead
-time, a few tens of milliseconds before the subevent, so behind such
-a command the data can be late: the controller then refuses it, the
-command fails and the subevent is sent without data.
+Patches 4 and 5 fix how btmgmt reads a byte array, which the new
+commands use: the length with empty entries, and negative values.
+Patch 6 adds three btmgmt commands: pa-params sends Add Periodic
+Advertising Parameters, pa-data sends Add Periodic Advertising Data,
+pawr-serve answers the subevent data requests and prints the response
+reports.
 
-A suspended host cannot answer the two LE events, and periodic
-advertising is not paused with the other advertising. On a controller
-with the PAwR advertiser feature the two events are masked while it is
-suspended and unmasked on resume, so the data requests of a train do
-not wake the host, whether the train ran before or is started while
-the controller is suspended. The train goes on: a controller should
-send the subevents without data then (Core Vol 6 Part B 4.4.2.12.2),
-which lets the devices synchronized to it stay so. If the command
-which masks or unmasks the events fails, the state is kept as it was,
-and the next suspend or resume tries again. Closing the controller
-ends the masking as well: a controller which is closed while suspended
-is not resumed, and would come up with the events masked.
+Plain periodic advertising:
 
-Assisted-by: Claude:claude-fable-5-2
-Signed-off-by: Roland Schober <rolandschober1968@gmail.com>
----
- include/net/bluetooth/hci_core.h |   6 +
- include/net/bluetooth/hci_sync.h |   3 +
- include/net/bluetooth/mgmt.h     |  49 +++++++
- net/bluetooth/hci_event.c        | 100 +++++++++++++++
- net/bluetooth/hci_sync.c         |  84 ++++++++++++
- net/bluetooth/mgmt.c             | 213 +++++++++++++++++++++++++++++++
- 6 files changed, 455 insertions(+)
+  btmgmt add-ext-adv-params -P 1M 1
+  btmgmt pa-params 1 0x50 0x50
+  btmgmt pa-data 1 0x05 0xff 0x59 0x00 0x01 0x02
+  btmgmt add-ext-adv-data 1
 
-diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
-index 9ea2f6abb6a1..851fb2d74236 100644
---- a/include/net/bluetooth/hci_core.h
-+++ b/include/net/bluetooth/hci_core.h
-@@ -580,6 +580,7 @@ struct hci_dev {
- 	bool			discovery_paused;
- 	int			advertising_old_state;
- 	bool			advertising_paused;
-+	bool			pawr_events_paused;
- 
- 	struct notifier_block	suspend_notifier;
- 	enum suspended_state	suspend_state_next;
-@@ -2710,6 +2711,11 @@ void mgmt_adv_monitor_device_lost(struct hci_dev *hdev, u16 handle,
- 				  bdaddr_t *bdaddr, u8 addr_type);
- void mgmt_conn_subrate_notify(struct hci_dev *hdev, struct hci_conn *conn,
- 			      u8 status);
-+void mgmt_pa_subevent_data_request(struct hci_dev *hdev, u8 instance,
-+				   u8 subevent_start, u8 subevent_data_count);
-+void mgmt_pa_response_report(struct hci_dev *hdev, u8 instance, u8 subevent,
-+			     u8 tx_status, u8 num_responses,
-+			     const void *responses, u16 len);
- 
- int hci_abort_conn(struct hci_conn *conn, u8 reason);
- void hci_le_conn_update(struct hci_conn *conn, u16 min, u16 max, u16 latency,
-diff --git a/include/net/bluetooth/hci_sync.h b/include/net/bluetooth/hci_sync.h
-index 326d0a897b7d..9c0f20442ecc 100644
---- a/include/net/bluetooth/hci_sync.h
-+++ b/include/net/bluetooth/hci_sync.h
-@@ -123,6 +123,9 @@ int hci_disable_per_advertising_sync(struct hci_dev *hdev, u8 instance);
- int hci_set_per_adv_instance_params_sync(struct hci_dev *hdev, u8 instance);
- int hci_enable_per_adv_instance_sync(struct hci_dev *hdev, u8 instance);
- int hci_set_per_adv_data_sync(struct hci_dev *hdev, u8 instance);
-+int hci_set_per_adv_subevent_data_sync(struct hci_dev *hdev, u8 handle,
-+				       u8 num_subevents, const void *subevents,
-+				       u8 len);
- 
- int hci_remove_advertising_sync(struct hci_dev *hdev, struct sock *sk,
- 				u8 instance, bool force);
-diff --git a/include/net/bluetooth/mgmt.h b/include/net/bluetooth/mgmt.h
-index 46916727f35b..913c77bb328d 100644
---- a/include/net/bluetooth/mgmt.h
-+++ b/include/net/bluetooth/mgmt.h
-@@ -955,6 +955,28 @@ struct mgmt_rp_add_periodic_adv_data {
- 	__u8	instance;
- } __packed;
- 
-+struct mgmt_pa_subevent_data {
-+	__u8	subevent;
-+	__u8	response_slot_start;
-+	__u8	response_slot_count;
-+	__u8	data_len;
-+	__u8	data[] __counted_by(data_len);
-+} __packed;
-+
-+/* The answer to MGMT_EV_PA_SUBEVENT_DATA_REQUEST: num_subevents entries of
-+ * struct mgmt_pa_subevent_data.
-+ */
-+#define MGMT_OP_SET_PA_SUBEVENT_DATA	0x005F
-+struct mgmt_cp_set_pa_subevent_data {
-+	__u8	instance;
-+	__u8	num_subevents;
-+	__u8	subevents[];
-+} __packed;
-+#define MGMT_SET_PA_SUBEVENT_DATA_SIZE	2
-+struct mgmt_rp_set_pa_subevent_data {
-+	__u8	instance;
-+} __packed;
-+
- #define MGMT_EV_CMD_COMPLETE		0x0001
- struct mgmt_ev_cmd_complete {
- 	__le16	opcode;
-@@ -1279,3 +1301,30 @@ struct mgmt_ev_security_level_changed {
- 	__u8	tlv_length;
- 	__u8	tlv_data[] __counted_by(tlv_length);
- } __packed;
-+
-+#define MGMT_EV_PA_SUBEVENT_DATA_REQUEST	0x0035
-+struct mgmt_ev_pa_subevent_data_request {
-+	__u8	instance;
-+	__u8	subevent_start;
-+	__u8	subevent_data_count;
-+} __packed;
-+
-+struct mgmt_pa_response {
-+	__s8	tx_power;
-+	__s8	rssi;
-+	__u8	cte_type;
-+	__u8	response_slot;
-+	__u8	data_status;
-+	__u8	data_len;
-+	__u8	data[] __counted_by(data_len);
-+} __packed;
-+
-+/* num_responses entries of struct mgmt_pa_response */
-+#define MGMT_EV_PA_RESPONSE_REPORT		0x0036
-+struct mgmt_ev_pa_response_report {
-+	__u8	instance;
-+	__u8	subevent;
-+	__u8	tx_status;
-+	__u8	num_responses;
-+	__u8	responses[];
-+} __packed;
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index 98070f5e8285..2fd868b1dd98 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -8182,6 +8182,97 @@ static void hci_le_big_info_adv_report_evt(struct hci_dev *hdev, void *data,
- 	hci_dev_unlock(hdev);
- }
- 
-+/* The instance with Periodic Advertising with Responses on the set identified
-+ * by handle. An instance which shares handle 0x00 with Global Advertising is
-+ * not looked up by its advertising, as hci_le_ext_adv_owner() does: its train
-+ * goes on while the advertising is paused, and Global Advertising has no
-+ * subevents.
-+ */
-+static struct adv_info *hci_le_pawr_adv_owner(struct hci_dev *hdev, u8 handle)
-+{
-+	struct adv_info *adv;
-+
-+	list_for_each_entry(adv, &hdev->adv_instances, list) {
-+		if (adv->handle == handle && adv->periodic &&
-+		    adv->per_adv.num_subevents)
-+			return adv;
-+	}
-+
-+	return NULL;
-+}
-+
-+static void hci_le_per_adv_subevent_data_req_evt(struct hci_dev *hdev,
-+						 void *data,
-+						 struct sk_buff *skb)
-+{
-+	struct hci_evt_le_per_adv_subevent_data_req *ev = data;
-+	struct adv_info *adv;
-+
-+	bt_dev_dbg(hdev, "handle 0x%2.2x start %u count %u", ev->handle,
-+		   ev->subevent_start, ev->subevent_data_count);
-+
-+	hci_dev_lock(hdev);
-+
-+	adv = hci_le_pawr_adv_owner(hdev, ev->handle);
-+	if (adv)
-+		mgmt_pa_subevent_data_request(hdev, adv->instance,
-+					      ev->subevent_start,
-+					      ev->subevent_data_count);
-+
-+	hci_dev_unlock(hdev);
-+}
-+
-+static void hci_le_per_adv_response_report_evt(struct hci_dev *hdev,
-+					       void *data, struct sk_buff *skb)
-+{
-+	struct hci_evt_le_per_adv_response_report *ev = data;
-+	struct hci_le_per_adv_response *rsp;
-+	struct adv_info *adv;
-+	void *responses = skb->data;
-+	unsigned int len = skb->len;
-+	u8 i;
-+
-+	bt_dev_dbg(hdev, "handle 0x%2.2x subevent %u num %u", ev->handle,
-+		   ev->subevent, ev->num_responses);
-+
-+	/* The responses go to user space as they are: check that they are
-+	 * all there.
-+	 */
-+	for (i = 0; i < ev->num_responses; i++) {
-+		rsp = hci_le_ev_skb_pull(hdev, skb,
-+					 HCI_EVT_LE_PER_ADV_RESPONSE_REPORT,
-+					 sizeof(*rsp));
-+		if (!rsp)
-+			return;
-+
-+		if (!hci_le_ev_skb_pull(hdev, skb,
-+					HCI_EVT_LE_PER_ADV_RESPONSE_REPORT,
-+					rsp->data_len))
-+			return;
-+	}
-+
-+	len -= skb->len;
-+
-+	/* An HCI event has no more than 255 octets of parameters, which not
-+	 * every transport makes sure of: the length of the MGMT event would
-+	 * not hold much more.
-+	 */
-+	if (len > HCI_MAX_EVENT_SIZE) {
-+		bt_dev_err(hdev, "PA response report too long: %u", len);
-+		return;
-+	}
-+
-+	hci_dev_lock(hdev);
-+
-+	adv = hci_le_pawr_adv_owner(hdev, ev->handle);
-+	if (adv)
-+		mgmt_pa_response_report(hdev, adv->instance, ev->subevent,
-+					ev->tx_status, ev->num_responses,
-+					responses, len);
-+
-+	hci_dev_unlock(hdev);
-+}
-+
- static void hci_le_read_all_remote_features_evt(struct hci_dev *hdev,
- 						void *data, struct sk_buff *skb)
- {
-@@ -8491,6 +8582,15 @@ static const struct hci_le_ev {
- 		     hci_le_big_info_adv_report_evt,
- 		     sizeof(struct hci_evt_le_big_info_adv_report),
- 		     HCI_MAX_LE_SUBEVT_PLEN),
-+	/* [0x27 = HCI_EVT_LE_PER_ADV_SUBEVENT_DATA_REQ] */
-+	HCI_LE_EV(HCI_EVT_LE_PER_ADV_SUBEVENT_DATA_REQ,
-+		  hci_le_per_adv_subevent_data_req_evt,
-+		  sizeof(struct hci_evt_le_per_adv_subevent_data_req)),
-+	/* [0x28 = HCI_EVT_LE_PER_ADV_RESPONSE_REPORT] */
-+	HCI_LE_EV_VL(HCI_EVT_LE_PER_ADV_RESPONSE_REPORT,
-+		     hci_le_per_adv_response_report_evt,
-+		     sizeof(struct hci_evt_le_per_adv_response_report),
-+		     HCI_MAX_LE_SUBEVT_PLEN),
- 	/* [0x2b = HCI_EVT_LE_ALL_REMOTE_FEATURES_COMPLETE] */
- 	HCI_LE_EV_VL(HCI_EVT_LE_ALL_REMOTE_FEATURES_COMPLETE,
- 		     hci_le_read_all_remote_features_evt,
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index b5abc44ad9a7..ac7cc9bcea7c 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -2050,6 +2050,29 @@ int hci_set_per_adv_instance_params_sync(struct hci_dev *hdev, u8 instance)
- 				     sizeof(cp), &cp, HCI_CMD_TIMEOUT);
- }
- 
-+/* The answer to LE Periodic Advertising Subevent Data Request: the data of
-+ * num_subevents subevents of the train on the advertising set handle, as
-+ * entries of struct hci_le_per_adv_subevent_data, len octets in all.
-+ */
-+int hci_set_per_adv_subevent_data_sync(struct hci_dev *hdev, u8 handle,
-+				       u8 num_subevents, const void *subevents,
-+				       u8 len)
-+{
-+	DEFINE_RAW_FLEX(struct hci_cp_le_set_per_adv_subevent_data, cp,
-+			subevents, HCI_MAX_PER_ADV_SUBEVENT_DATA_LEN);
-+
-+	if (len > HCI_MAX_PER_ADV_SUBEVENT_DATA_LEN)
-+		return -EINVAL;
-+
-+	cp->handle = handle;
-+	cp->num_subevents = num_subevents;
-+	memcpy(cp->subevents, subevents, len);
-+
-+	return __hci_cmd_sync_status(hdev, HCI_OP_LE_SET_PER_ADV_SUBEVENT_DATA,
-+				     struct_size(cp, subevents, len), cp,
-+				     HCI_CMD_TIMEOUT);
-+}
-+
- /* Enable the periodic advertising of an instance made periodic over MGMT,
-  * once its advertising set is enabled. If that fails the set is disabled
-  * again: the instance is not advertised without its train.
-@@ -5290,6 +5313,14 @@ static int hci_le_set_event_mask_sync(struct hci_dev *hdev)
- 	if (ll_ext_feature_capable(hdev))
- 		events[5] |= BIT(2);
- 
-+	/* Not while suspended: a train with responses goes on, and the host
-+	 * cannot answer its events.
-+	 */
-+	if (pawr_adv_capable(hdev) && !hdev->pawr_events_paused) {
-+		events[4] |= 0x40;	/* LE PA Subevent Data Request */
-+		events[4] |= 0x80;	/* LE PA Response Report */
-+	}
-+
- 	if (le_cs_capable(hdev)) {
- 		/* Channel Sounding events */
- 		events[5] |= 0x08;	/* LE CS Read Remote Supported Cap Complete event */
-@@ -6603,6 +6634,11 @@ int hci_dev_close_sync(struct hci_dev *hdev)
- 		hci_dev_clear_flag(hdev, HCI_LIMITED_DISCOVERABLE);
- 	}
- 
-+	/* No resume follows a suspend if the controller is closed meanwhile,
-+	 * and its events are set up again when it is opened.
-+	 */
-+	hdev->pawr_events_paused = false;
-+
- 	if (hci_dev_test_and_clear_flag(hdev, HCI_SERVICE_CACHE))
- 		cancel_delayed_work(&hdev->service_cache);
- 
-@@ -7566,6 +7602,48 @@ static int hci_pause_scan_sync(struct hci_dev *hdev)
- 	return 0;
- }
- 
-+/* Periodic advertising is not paused with the other advertising. A train with
-+ * responses then asks for the data of its subevents all the time, which wakes
-+ * a suspended host if the controller can do that: mask the events of
-+ * Periodic Advertising with Responses until the host resumes. The controller
-+ * should send the subevents without data meanwhile, so the devices which are
-+ * synchronized to the train can stay so. The events are masked whether or
-+ * not there is such a train, so that one which starts while the host is
-+ * suspended does not ask either.
-+ */
-+static int hci_pause_pawr_events_sync(struct hci_dev *hdev)
-+{
-+	int err;
-+
-+	if (!pawr_adv_capable(hdev) || hdev->pawr_events_paused)
-+		return 0;
-+
-+	hdev->pawr_events_paused = true;
-+
-+	err = hci_le_set_event_mask_sync(hdev);
-+	if (err)
-+		hdev->pawr_events_paused = false;
-+
-+	return err;
-+}
-+
-+static int hci_resume_pawr_events_sync(struct hci_dev *hdev)
-+{
-+	int err;
-+
-+	if (!hdev->pawr_events_paused)
-+		return 0;
-+
-+	hdev->pawr_events_paused = false;
-+
-+	/* Still masked then: the next resume tries again */
-+	err = hci_le_set_event_mask_sync(hdev);
-+	if (err)
-+		hdev->pawr_events_paused = true;
-+
-+	return err;
-+}
-+
- /* This function performs the HCI suspend procedures in the follow order:
-  *
-  * Pause discovery (active scanning/inquiry)
-@@ -7596,6 +7674,9 @@ int hci_suspend_sync(struct hci_dev *hdev)
- 	/* Pause other advertisements */
- 	hci_pause_advertising_sync(hdev);
- 
-+	/* Keep a train with responses from waking the host */
-+	hci_pause_pawr_events_sync(hdev);
-+
- 	/* Suspend monitor filters */
- 	hci_suspend_monitor_sync(hdev);
- 
-@@ -7710,6 +7791,9 @@ int hci_resume_sync(struct hci_dev *hdev)
- 	/* Restore event mask */
- 	hci_set_event_mask_sync(hdev);
- 
-+	/* Let a train with responses ask for its data again */
-+	hci_resume_pawr_events_sync(hdev);
-+
- 	/* Clear any event filters and restore scan state */
- 	hci_clear_event_filter_sync(hdev);
- 
-diff --git a/net/bluetooth/mgmt.c b/net/bluetooth/mgmt.c
-index 59095457c020..4a32522673bd 100644
---- a/net/bluetooth/mgmt.c
-+++ b/net/bluetooth/mgmt.c
-@@ -132,6 +132,7 @@ static const u16 mgmt_commands[] = {
- 	MGMT_OP_HCI_CMD_SYNC,
- 	MGMT_OP_ADD_PERIODIC_ADV_PARAMS,
- 	MGMT_OP_ADD_PERIODIC_ADV_DATA,
-+	MGMT_OP_SET_PA_SUBEVENT_DATA,
- };
- 
- static const u16 mgmt_events[] = {
-@@ -180,6 +181,8 @@ static const u16 mgmt_events[] = {
- 	MGMT_EV_ADV_MONITOR_DEVICE_FOUND,
- 	MGMT_EV_ADV_MONITOR_DEVICE_LOST,
- 	MGMT_EV_SECURITY_LEVEL_CHANGED,
-+	MGMT_EV_PA_SUBEVENT_DATA_REQUEST,
-+	MGMT_EV_PA_RESPONSE_REPORT,
- };
- 
- static const u16 mgmt_untrusted_commands[] = {
-@@ -10419,6 +10422,173 @@ static int add_periodic_adv_data(struct sock *sk, struct hci_dev *hdev,
- 	return err;
- }
- 
-+/* Check the answer to a subevent data request against the instance: len
-+ * octets with num_subevents entries of struct mgmt_pa_subevent_data, which one
-+ * LE Set Periodic Advertising Subevent Data command has to take. Each subevent
-+ * is one of the instance and named once, and its response slots are within
-+ * those of the instance.
-+ */
-+static int pa_subevent_data_check(struct adv_info *adv,
-+				  struct mgmt_cp_set_pa_subevent_data *cp,
-+				  u16 len)
-+{
-+	DECLARE_BITMAP(seen, 0x80) = { };
-+	struct mgmt_pa_subevent_data *subevent;
-+	u8 *ptr = cp->subevents;
-+	u8 i;
-+
-+	if (!adv || !adv->periodic || !adv->per_adv.num_subevents)
-+		return -EINVAL;
-+
-+	if (!cp->num_subevents || cp->num_subevents > 0x0f ||
-+	    len > HCI_MAX_PER_ADV_SUBEVENT_DATA_LEN)
-+		return -EINVAL;
-+
-+	for (i = 0; i < cp->num_subevents; i++) {
-+		subevent = (void *)ptr;
-+
-+		if (len < sizeof(*subevent) ||
-+		    len - sizeof(*subevent) < subevent->data_len)
-+			return -EINVAL;
-+
-+		if (subevent->subevent >= adv->per_adv.num_subevents ||
-+		    subevent->response_slot_start +
-+		    subevent->response_slot_count >
-+		    adv->per_adv.num_response_slots ||
-+		    __test_and_set_bit(subevent->subevent, seen))
-+			return -EINVAL;
-+
-+		ptr += sizeof(*subevent) + subevent->data_len;
-+		len -= sizeof(*subevent) + subevent->data_len;
-+	}
-+
-+	return len ? -EINVAL : 0;
-+}
-+
-+static void set_pa_subevent_data_complete(struct hci_dev *hdev, void *data,
-+					  int err)
-+{
-+	struct mgmt_pending_cmd *cmd = data;
-+	struct mgmt_cp_set_pa_subevent_data *cp = cmd->param;
-+	struct mgmt_rp_set_pa_subevent_data rp;
-+
-+	bt_dev_dbg(hdev, "err %d", err);
-+
-+	if (err) {
-+		mgmt_cmd_status(cmd->sk, hdev->id, cmd->opcode,
-+				mgmt_status(err));
-+	} else {
-+		rp.instance = cp->instance;
-+		mgmt_cmd_complete(cmd->sk, hdev->id, cmd->opcode,
-+				  MGMT_STATUS_SUCCESS, &rp, sizeof(rp));
-+	}
-+
-+	mgmt_pending_free(cmd);
-+}
-+
-+static int set_pa_subevent_data_sync(struct hci_dev *hdev, void *data)
-+{
-+	struct mgmt_pending_cmd *cmd = data;
-+	struct mgmt_cp_set_pa_subevent_data *cp = cmd->param;
-+	u16 len = cmd->param_len - sizeof(*cp);
-+	struct adv_info *adv;
-+	u8 handle = 0;
-+	int err;
-+
-+	BUILD_BUG_ON(sizeof(struct mgmt_pa_subevent_data) !=
-+		     sizeof(struct hci_le_per_adv_subevent_data));
-+
-+	hci_dev_lock(hdev);
-+
-+	/* The instance may have changed since the command was queued */
-+	adv = hci_find_adv_instance(hdev, cp->instance);
-+	err = pa_subevent_data_check(adv, cp, len);
-+	if (!err)
-+		handle = adv->handle;
-+
-+	hci_dev_unlock(hdev);
-+
-+	if (err)
-+		return err;
-+
-+	/* struct mgmt_pa_subevent_data has the layout of the HCI one */
-+	return hci_set_per_adv_subevent_data_sync(hdev, handle,
-+						  cp->num_subevents,
-+						  cp->subevents, len);
-+}
-+
-+static int set_pa_subevent_data(struct sock *sk, struct hci_dev *hdev,
-+				void *data, u16 data_len)
-+{
-+	struct mgmt_cp_set_pa_subevent_data *cp = data;
-+	struct mgmt_pending_cmd *cmd;
-+	u8 status;
-+	int err;
-+
-+	bt_dev_dbg(hdev, "sock %p", sk);
-+
-+	status = mgmt_le_support(hdev);
-+	if (status)
-+		return mgmt_cmd_status(sk, hdev->id,
-+				       MGMT_OP_SET_PA_SUBEVENT_DATA, status);
-+
-+	if (!ext_adv_capable(hdev) || !pawr_adv_capable(hdev))
-+		return mgmt_cmd_status(sk, hdev->id,
-+				       MGMT_OP_SET_PA_SUBEVENT_DATA,
-+				       MGMT_STATUS_NOT_SUPPORTED);
-+
-+	hci_dev_lock(hdev);
-+
-+	if (!hdev_is_powered(hdev)) {
-+		err = mgmt_cmd_status(sk, hdev->id,
-+				      MGMT_OP_SET_PA_SUBEVENT_DATA,
-+				      MGMT_STATUS_REJECTED);
-+		goto unlock;
-+	}
-+
-+	if (adv_busy(hdev)) {
-+		err = mgmt_cmd_status(sk, hdev->id,
-+				      MGMT_OP_SET_PA_SUBEVENT_DATA,
-+				      MGMT_STATUS_BUSY);
-+		goto unlock;
-+	}
-+
-+	/* One HCI command takes it all, or nothing is sent */
-+	err = pa_subevent_data_check(hci_find_adv_instance(hdev, cp->instance),
-+				     cp, data_len - sizeof(*cp));
-+	if (err) {
-+		err = mgmt_cmd_status(sk, hdev->id,
-+				      MGMT_OP_SET_PA_SUBEVENT_DATA,
-+				      mgmt_status(err));
-+		goto unlock;
-+	}
-+
-+	cmd = mgmt_pending_new(sk, MGMT_OP_SET_PA_SUBEVENT_DATA, hdev, data,
-+			       data_len);
-+	if (!cmd) {
-+		err = -ENOMEM;
-+		goto unlock;
-+	}
-+
-+	/* The command has to go through the command queue: sent on its own,
-+	 * its Command Complete would end the wait of a queued command which
-+	 * waits for an event, see hci_req_cmd_complete(). The controller wants
-+	 * the data within its lead time, though, a few tens of milliseconds
-+	 * before the subevent: behind a command which waits that long, such as
-+	 * creating a connection, the data is late and the controller refuses
-+	 * it.
-+	 */
-+	err = hci_cmd_sync_queue(hdev, set_pa_subevent_data_sync, cmd,
-+				 set_pa_subevent_data_complete);
-+	if (err < 0)
-+		mgmt_pending_free(cmd);
-+
-+unlock:
-+	hci_dev_unlock(hdev);
-+
-+	return err;
-+}
-+
- static void remove_advertising_complete(struct hci_dev *hdev, void *data,
- 					int err)
- {
-@@ -10684,6 +10854,8 @@ static const struct hci_mgmt_handler mgmt_handlers[] = {
- 						HCI_MGMT_VAR_LEN },
- 	{ add_periodic_adv_data,   MGMT_ADD_PERIODIC_ADV_DATA_SIZE,
- 						HCI_MGMT_VAR_LEN },
-+	{ set_pa_subevent_data,    MGMT_SET_PA_SUBEVENT_DATA_SIZE,
-+						HCI_MGMT_VAR_LEN },
- };
- 
- void mgmt_index_added(struct hci_dev *hdev)
-@@ -11540,6 +11712,47 @@ void mgmt_adv_monitor_device_lost(struct hci_dev *hdev, u16 handle,
- 		   NULL);
- }
- 
-+void mgmt_pa_subevent_data_request(struct hci_dev *hdev, u8 instance,
-+				   u8 subevent_start, u8 subevent_data_count)
-+{
-+	struct mgmt_ev_pa_subevent_data_request ev;
-+
-+	ev.instance = instance;
-+	ev.subevent_start = subevent_start;
-+	ev.subevent_data_count = subevent_data_count;
-+
-+	mgmt_event(MGMT_EV_PA_SUBEVENT_DATA_REQUEST, hdev, &ev, sizeof(ev),
-+		   NULL);
-+}
-+
-+/* responses: num_responses entries of struct hci_le_per_adv_response, which
-+ * has the layout of struct mgmt_pa_response, len octets in total.
-+ */
-+void mgmt_pa_response_report(struct hci_dev *hdev, u8 instance, u8 subevent,
-+			     u8 tx_status, u8 num_responses,
-+			     const void *responses, u16 len)
-+{
-+	struct mgmt_ev_pa_response_report *ev;
-+	struct sk_buff *skb;
-+
-+	BUILD_BUG_ON(sizeof(struct mgmt_pa_response) !=
-+		     sizeof(struct hci_le_per_adv_response));
-+
-+	skb = mgmt_alloc_skb(hdev, MGMT_EV_PA_RESPONSE_REPORT,
-+			     sizeof(*ev) + len);
-+	if (!skb)
-+		return;
-+
-+	ev = skb_put(skb, sizeof(*ev));
-+	ev->instance = instance;
-+	ev->subevent = subevent;
-+	ev->tx_status = tx_status;
-+	ev->num_responses = num_responses;
-+	skb_put_data(skb, responses, len);
-+
-+	mgmt_event_skb(skb, NULL);
-+}
-+
- static void mgmt_send_adv_monitor_device_found(struct hci_dev *hdev,
- 					       struct sk_buff *skb,
- 					       struct sock *skip_sk,
+A PAwR train with 5 subevents of 5 response slots:
+
+  btmgmt add-ext-adv-params -P 1M 1
+  btmgmt pa-params 1 0xff 0xff 5 0x30 8 0x50 5
+  btmgmt pawr-serve 1 5 5 &
+  btmgmt add-ext-adv-data 1
+
+Patches 7 to 12 are the emulator:
+
+ - Patch 7 adds the PAwR HCI definitions to bt.h. They are the ones of
+   my btmon series "monitor: Decode Periodic Advertising with
+   Responses", which is not applied yet; the patch is dropped here
+   when that series is in.
+ - Patch 8 gives the handlers which patches 10 to 12 extend a check
+   of the command length.
+ - Patch 9 keeps the advertising set when the duration of its
+   advertising ends. The emulator freed it, also with periodic
+   advertising enabled on it.
+ - Patch 10 makes the emulator refuse to remove an advertising set
+   while periodic advertising is enabled on it, as a controller does.
+   The kernel needs "Bluetooth: hci_sync: Disable PA before power off
+   clears the sets" for this, which is patch 2 of the kernel RFC.
+   Without it the broadcast cases of test/functional/test_bap.py
+   fail.
+ - Patch 11 adds the PAwR advertiser to controllers of version 6.0 and
+   later: the parameters [v2], the subevent data requests once per
+   periodic advertising interval, and the subevent data command, which
+   refuses data that was not asked for. Nothing is transmitted: the
+   responder side and the response reports are not emulated yet.
+ - Patch 12 makes the emulator refuse LE Set Extended Advertising
+   Parameters which would make a set with periodic advertising
+   enabled connectable, scannable, legacy or anonymous (Core Vol 4
+   Part E 7.8.53). The Set Advertising cases need it.
+
+Patch 13 adds 78 mgmt-tester cases. They need v7 of the kernel series;
+on a kernel without it they fail. Patch 14 adds eight iso-tester
+cases: Remove Advertising with a BIG, for its instance and for all
+instances, a BIG on the instance of a train which MGMT set up, the
+same with an advertising SID chosen by the kernel and on instance
+0x00 of a controller with one advertising set, a BIG without a BIS
+number while instance 1 is periodic, a BIG on an instance which
+waits for its data, and Set Powered off with a BIG. The first needs
+patch 10 only, the others need the kernel series. The emulator has a
+single train, so no case runs a train of MGMT next to a BIG.
+
+Also tested with the kernel RFC in QEMU against the Nordic SoftDevice
+Controller on a simulated nRF52 (BabbleSim), with Zephyr's
+periodic_sync_rsp sample as the responder. That run covers what the
+emulator does not: a synchronised responder and its response reports.
+
+The D-Bus API is not part of this RFC; it follows when the MGMT
+interface is agreed. For PAwR I expect bluetoothd to keep the data of
+each subevent and to answer the data requests itself, since a D-Bus
+round trip per request does not fit the controller's lead time.
+
+v8:
+ - mgmt-tester: 78 cases, 77 before. New case: Set Connectable on a
+   controller with one advertising set while a periodic instance
+   waits for its data.
+ - iso-tester: eight cases, five before. New cases: a BIG with an
+   advertising SID chosen by the kernel on the instance of a MGMT
+   train, a BIG on instance 0x00 of a controller with one advertising
+   set whose instance 1 has a MGMT train, and Set Powered off with a
+   BIG, which checks that LE Terminate BIG comes before the periodic
+   advertising is disabled and the advertising sets are cleared. The
+   cases with a refused BIG also check that no command for the
+   advertising set of the train is sent.
+ - Patches 1 to 12: no change.
+
+v7:
+ - doc/mgmt-protocol.rst: Busy while an earlier Add Periodic
+   Advertising Parameters has not completed; a periodic instance is
+   removed when the controller is reset; a BIG cannot use it; Remove
+   Advertising for the instance of a BIG is refused by the
+   controller.
+ - mgmt-tester: 77 cases, 73 before. New cases: Add Extended
+   Advertising Parameters with a timeout right behind Add Periodic
+   Advertising Parameters, Add Extended Advertising Data which fails
+   in the controller, a reset with a train, and a PAwR train after a
+   power off while suspended. The cases which queue commands on a
+   second MGMT socket wait for all replies before they go on.
+ - iso-tester: three new cases: a BIG on the instance of a MGMT
+   train, a BIG without a BIS number while instance 1 is periodic,
+   and a BIG on an instance which waits for its data, whose Add
+   Extended Advertising Data then fails. Remove Advertising for all
+   instances also checks that no advertising is disabled. The
+   two Remove Advertising cases keep the ISO socket open until the
+   reply: they closed it before, so the BIG was already going when
+   the command ran, which the check in the kernel had hidden.
+ - Patches 2 to 12: no change.
+
+v6:
+ - doc/mgmt-protocol.rst: a timeout is refused for a periodic
+   instance; Remove Advertising and the instance of a BIG.
+ - mgmt-tester: 73 cases, 77 before. The 8 cases for an instance
+   whose advertising has timed out are gone. New cases: the timeout
+   is refused, Add Extended Advertising Parameters and Add
+   Advertising sent before the reply to Add Periodic Advertising
+   Parameters, and a PAwR train set up while suspended. The case
+   "Add Ext Adv Params - Queued behind periodic" no longer holds the
+   command queue by dropping an HCI command: after the command
+   timeout the kernel cancels whichever request is pending, which
+   made the case depend on timing. It now sends the second command
+   on a second MGMT socket while the first is in the queue.
+ - iso-tester: two cases for Remove Advertising with a BIG (new
+   patch 14).
+ - Patches 2 to 12: no change.
+
+v5:
+ - doc/mgmt-protocol.rst: Set Advertising is Busy on a controller
+   with one advertising set and a train; Busy for Add Periodic
+   Advertising Parameters unless the instance waits for its data; an
+   instance which waits for its data is not advertised; no PAwR
+   events while suspended.
+ - Emulator: refuse legacy parameters for a set with a train (new
+   patch 12).
+ - mgmt-tester: 77 cases, 61 before. New cases for an instance which
+   waits for its data (Set Advertising off, resume, a command for
+   another instance, commands queued behind its parameters, a longer
+   command which is not 0, advertising paused), for an instance whose
+   advertising has timed out (Set Advertising off, Set Connectable
+   with and without Set Advertising, a failed restart, Set Powered
+   off), for Set Advertising on a controller with one advertising
+   set, and for suspend and resume with a PAwR train.
+ - Patches 2 to 11: no change.
+
+v4:
+ - doc/mgmt-protocol.rst: the changes listed above. Also: Add Extended
+   Advertising Data takes no scan response for a periodic instance and
+   keeps such an instance when it is refused; Add Periodic Advertising
+   Parameters can be sent again before Add Extended Advertising Data,
+   may be longer than its parameters, wants 0 for the PAwR values of a
+   train without subevents, and fails with Busy for the instance of a
+   broadcast (BIG); Busy while Global Advertising uses the advertising
+   set of the instance; Not Supported for Add Periodic Advertising
+   Data and Set Periodic Advertising Subevent Data; Add Periodic
+   Advertising Data refuses an AD structure which does not end within
+   the data.
+ - mgmt-tester: 61 cases, 33 before. The expected HCI commands follow
+   the new order: Add Periodic Advertising Parameters sends the
+   extended and the periodic advertising parameters, Add Extended
+   Advertising Data enables the set and then the train. New cases for
+   each new check, for the second instance with a SID of its own, for
+   the timeout (the instance stays, the requests go on, the
+   advertising is started again, Remove Advertising ends the train),
+   for Set Powered off and Set Low Energy off with a train, for
+   Remove Advertising and Set Powered off after a refused command,
+   and for periodic advertising data with a broken AD structure.
+ - Patches 2 to 11: no change.
+ - Rebased.
+
+v3:
+ - Emulator: check the length of LE Set Periodic Advertising
+   Parameters [v2] (Copilot), and of the commands whose handlers the
+   series extends (new patch 8). The handlers were then fed truncated,
+   extended and random commands under AddressSanitizer.
+ - btmgmt pawr-serve: tell the shell that the command stays running,
+   so that the lines of a script after it are run (Copilot). Print a
+   response report which has no responses.
+ - btmgmt: refuse negative values in a byte array (new patch 5).
+ - Emulator: LE Set Periodic Advertising Enable checks its handle. It
+   is refused for a set which does not exist, and for a set other than
+   the one with the parameters.
+ - Emulator: keep the advertising set when the duration of its
+   advertising ends (new patch 9). With the check above, a train on a
+   set which was freed that way could not be disabled any more.
+ - doc/mgmt-protocol.rst: subevent data which was not requested fails
+   with Busy.
+ - mgmt-tester: new case for an instance with a timeout and a train.
+ - mgmt-tester: the "Sent twice" case uses an interval of 2 s, so the
+   second answer is out before the next request. The "too many
+   subevents" case breaks no other rule than the number.
+ - Rebased.
+
+v2:
+ - btmgmt pawr-serve: do not write beyond the command buffer, send
+   data which does not fit one command in several, check the arguments
+   before the running configuration is changed, and replace an earlier
+   pawr-serve instead of answering twice. Copilot found these four.
+ - btmgmt: refuse numbers out of range, take the data from all
+   remaining arguments, size the buffer which prints a response for
+   the largest data length. Add patch 4 and the commands to
+   doc/bluetoothctl-mgmt.rst.
+ - Emulator: a refused LE Set Periodic Advertising Enable leaves the
+   train as it is (Copilot). Check the response slot spacing against
+   the subevent interval, refuse a command which names a subevent
+   twice, and forget the subevents of a set which is removed.
+ - Emulator: answer Command Disallowed for subevent data before the
+   first request, for a second command for one subevent and for a
+   subevent the train does not have, as the Core Specification lists
+   it. v1 answered Too Early and Too Late, which are for data that
+   misses its subevent in time; the patch with their definitions is
+   dropped.
+ - mgmt-tester: send the two commands of the "two commands" test
+   without waiting for the first reply (Copilot), use a periodic
+   advertising interval of 400 ms, which leaves time to answer, and
+   add a case for a subevent the train does not have.
+ - doc/mgmt-protocol.rst: a command takes the data of up to 15
+   subevents.
+ - The trace in the commit message of patch 3 is a complete excerpt.
+ - Shorter subjects for patches 1, 3, 7 and 8 (now 1, 3, 10 and 11).
+ - Rebased.
+
+Roland Schober (14):
+  doc/mgmt: Add PA and PAwR commands and events
+  lib/mgmt: Add periodic advertising and PAwR definitions
+  monitor: Decode PA and PAwR MGMT commands and events
+  client/mgmt: Fix length of byte arrays with empty entries
+  client/mgmt: Refuse negative values in byte arrays
+  client/mgmt: Add pa-params, pa-data and pawr-serve commands
+  monitor: Add PAwR HCI definitions
+  emulator/btdev: Check the length of PA commands
+  emulator/btdev: Keep the advertising set after a timeout
+  emulator/btdev: Keep advertising sets with PA enabled
+  emulator/btdev: Add PAwR advertiser
+  emulator/btdev: Keep the set of a train non-legacy
+  mgmt-tester: Add periodic advertising and PAwR tests
+  iso-tester: Add BIG tests with MGMT advertising
+
+ client/mgmt.c             |  384 ++++-
+ doc/bluetoothctl-mgmt.rst |   51 +
+ doc/mgmt-protocol.rst     |  283 ++++
+ emulator/btdev.c          |  348 ++++-
+ lib/bluetooth/mgmt.h      |   74 +
+ monitor/bt.h              |  174 +++
+ monitor/packet.c          |  204 +++
+ tools/iso-tester.c        |  522 ++++++-
+ tools/mgmt-tester.c       | 2832 +++++++++++++++++++++++++++++++++++++
+ 9 files changed, 4861 insertions(+), 11 deletions(-)
+
 -- 
 2.47.3
 
