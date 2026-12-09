@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796840396;
-	b=kz/Wt0phFqSQUYrCUYjtDEgmCtslj12dcatX/cg7Vfxxa6TqQZaCsuaSF4bFaeutrcZa
-	 r0MGo1EFuPMPkZxolv1kfrlDW+7T6/du/JiV6oX2g6Djo6n4kaGizWqB2vvA8SSwABpIJ
-	 oO7QYDU1FyfuvZucMU9qO3DeE0DGQN/QKiQqVq7ve1R+OZUaTnHkKWmijtk0UANTvzr3t
-	 7COaa528Z245Ps1rsKYBrHqvCw/hP0dvh4XOqMdku+o0I++fmrk0h5TwdExo9YLZBDE0h
-	 UTmCJzkWSruWG9XcWOAnNNy81AH7XxU/UvV8X7nP8iUzGWoxJGl4srPHwShjx+8NGLg==
+	t=1796841329;
+	b=CRMUHvk3gvh1FrbdTAi2huKs+boAd9pJC8yN7VT+Ee1SKSa6tnWgUlEHpDpsJ3999RTf
+	 boUKAqWEwrcCWdfZcSKHSM3RwDewyakEq31GxpzrofsTLLXhIbePsp1zRk2Wgob6fJS1i
+	 c7JfrockoxdMNxUDxMXjDsYvYvZogGRr2+CgNguFYRojk92mVBes0jdofN1XlW0VfHDv5
+	 pyW2RCjFppSlkxuis7qayzlCL7HZQHiXkTZmsZmiGIcQ1RirntpRmc4XR3vDJjyHspZoo
+	 KDthSatwecdriPw3w/TUyNwseVnzFOaEqJVtMpiXo5xHvEIjxSipoPjJ0+PE6ahbFHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796840396;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841329;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=/t/IYn3Vp96X+CgzF96MJeNSZT8ivAQBJhw85nU01sA=;
-	b=AWFpPnu6aYesBL/s4r1R68XOkI8ftMiQLuaqmNU2ruVEDM052vDsgsAnV0pYvFot/BYy
-	 ZCcRh+KluascCRI8Mc/ujJlP99JpFJLznzB5o3MgbElm/iXib/qv9xi6n2Kp3q86Ke7xT
-	 G7eHwgWdldl73uJxhAfWqyE8moqStazuBFQc7TDdrLYHjTcXjDhvRqSotYmVjBEsJ386i
-	 6b27NJqS8OlG2/WHcq5sc77Lnho2cU3fXauipZQpzDF7Py7TNm/ZjoXVKTsZI4PcRxZRi
-	 qyw9EaBQ7lMsErLF46TVSPhcRTw0GvZXUDqMsb7JPsvuQQYkgk1bdXqu6mSZZ5PCCEw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=7qU5viVbmt9o3nORn28dzM4uzxlnNLxXeSyyp6C81ZI=;
+	b=IscxzaqF5JwGVLB7VqeejoQvJgo+HNsjK14ekBco6vmsSM1ExDkvtNhab8R4Pxzwi9uu
+	 EPYjQMDrqNU9XdQsw4wyFRnNhFYFuDr+BHFodFq6mAPwyngBaLenz5MHCvw5RMlJvDwzI
+	 sKJGFqeVf/jewo9JI47u5KQ5TC8Sugjtxca/KRvszHCCtn3ozAfocixcBJ2vPnkA1NSax
+	 atdPDugkRsjNx0qP5qe9s17Kx4CsrLzUyyAFfhubCKDxYzY4QRH5Og03npd5lXWEA09QB
+	 ry3z7feCR7vrKhPHieGCu7fj4hc+3In0of9MIDhX8knkR1WhO4CEEQKyhXrd00Pcbtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ltxOMwee;
-	arc=none smtp.remote-ip=209.85.221.172
-Received: from mail-vk1-f172.google.com (mail-vk1-f172.google.com [209.85.221.172])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=t7q3zzq0;
+	arc=none smtp.remote-ip=209.85.210.42
+Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40FA8606A31D
-	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 18:19:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40FA8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 785D2606A327
+	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 18:35:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 785D2606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ltxOMwee
-Received: by mail-vk1-f172.google.com with SMTP id 71dfb90a1353d-5f03b2e8479so326393e0c.3
-        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 10:19:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=t7q3zzq0
+Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-8643d4fae53so420116a34.2
+        for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 10:35:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796840395; x=1797445195; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/t/IYn3Vp96X+CgzF96MJeNSZT8ivAQBJhw85nU01sA=;
-        b=ltxOMweey7AyD0OH4qIRClfCTIuybqQMHU+nOh/w7EHEz74mhhs4u8OyUvsJn3IXsy
-         rFmw0qDI9Ii6C/sxoug9MlwWCbJYNki6DBX35stKl36A55B86oeAjUtH9uFmZ72oMvQ5
-         t3ICJ6DN7ayioo8HbnatSxwFdlIMnK8rq7gJrSnsgC+qRdjtJ/h5kTGZnBhdiKY+G2vN
-         AboPTnrgjNeqEii2xpfLM9uTl/CQkjnLA8UQRQ0D9aJsXdcn4qi+y8yLUN33uqhOX0WC
-         QKBS+GJ8/FqnzgDbfJI4AtjaunRusrXUsb2xfmHohvSdX8fS/WaQTXCCJ0iudhBqkseT
-         PYmg==
+        d=kernel.dk; s=google; t=1796841327; x=1797446127; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7qU5viVbmt9o3nORn28dzM4uzxlnNLxXeSyyp6C81ZI=;
+        b=t7q3zzq0itie9jqfkZJjZu95Oy+iUD8TgfRguXqM7TYyjdEpvlQ2pPTmLDwh0klPjt
+         UdaI2ZA+3MmORtddgHAy75HQ/8GDnMgfX+ooilRfo/2fAVZQOdJlYABvpMaNJkFtDCiV
+         HJLv3Y/7pFJLrTWOucIX8kVBDjSLAgEqS4Mq+HXm5qYZbb3R7fY+lbbocd+dZNS+qRgu
+         fGYAybvqR0oAa7hXE57rvLkePn562qG+Lk2fwcWTCQhKVUMUhX5kyoozqNMQKIgMlDoV
+         UMjcMj4oawQiVU48lbv7X+lN1kmINA5SaK8RXE0wm3fbegF1m71o65FeJBKjFauqzmOu
+         tPIA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796840395; x=1797445195;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=/t/IYn3Vp96X+CgzF96MJeNSZT8ivAQBJhw85nU01sA=;
-        b=JiL2MlcSRJth6swycHQ83Kmt0DLEWAv4JY7hIs9cnTM3mkaMS8+17NElQ2PG8MyXhs
-         63Y4I3W1ds26eBJVdfadIn+CZiatdWkKB5yeQXGbHfFVxIiPX5FcS1e8Gsgi8ziJoPkI
-         4TdzLsqZ4RYcbntdhLkwohXDjDR0dycG1K0chKxm0d6Xgkdq+jYGEPXrzZpS8WBiPB/W
-         Jf11QvmAnDiRpUnXpytz3R6u0DCzPY5qlyCEcL5fUbAXJPHJxHpoyMwvL7sZ1eoF6499
-         c6/d64kQVCf4UHvrrV2gUG8W3pHm0IklF7Sb3JG7AAF5E9WakX3KN8XdVsE1ipgWr+47
-         dzlg==
-X-Gm-Message-State: AB4q+uE/yZrBQPhi5P6na962YY1bmnjY2iLTx7inKsHGvJASRUUEMwRC
-	o2YCdQXMvdZ8/MFZo9qQMp8SA3LuJj1F76kT9460vZ0fBloTxJfYjQ1G6cEzEujU
-X-Gm-Gg: AZFdTZfAf1y6ZX2gnC6upO5jTxAUZdvwCBIQWoFvz9majhnAXYsmtyq4KMZQeBSHYh4
-	u8RMNUit2OWAMC7wb5y3C/rUYJ97BwxXfnG65rxyc8Btwkja69o85PnEgWwYjvBZRFaO+Bkt3fh
-	Z02/HWPLUVo6I2OCwsocF3eCm3jlUuRZpmDj/AH40BzI3mQwoBXpFsrIAcUtZTg51l1a6/2lJqA
-	bleBC0Cm0FWveKyWrwll1uLnfY09df0c8c8X17LQNzXY69EXK7V/efnE7Mo5MA97ia4swuLFZfz
-	XPosX5l5tfHLsGQJ7fxi5i0yGRuHVh295K8xc58jrdpoOJOOIfSjec45rSeh8F9tD8Jrn8CgRj8
-	oJ2+YIBW6Dt4k0lK00B+gc3RHPEZ20ThphWqoMVbzXjxwdmCbGjG1z5sYRquya3YMYgGzNiGVvv
-	xrCY9dleb94RTYErAezCB51hH2qMk2GZoqI8/QjlYLtCMnOXrTAWipQ/96ZqwYsi6bUX6PYiVy4
-	lTFSP1twy7BMDbU7Outnxo0l+VOZBd5FF+oXcIRgv6rtKzf231/9IMmSMRN9Ewju3rub0YD2xyu
-	+A5/nenITQ1g8vXWAK2q4vASRyyvaOFiq2R1SiN3DNf/lqsZZO2Eu/ZMzl3LajXTvY4ECQvclxH
-	XNNsd/B/tiE+hscNpk/JLKd84u0SQ1+Zo75e6bTLikqvyWWrOuZHBbUg=
-X-Received: by 2002:a05:6122:628b:b0:5dd:bc1:93da with SMTP id 71dfb90a1353d-5f053339547mr1397151e0c.17.1796840394983;
-        Wed, 09 Dec 2026 10:19:54 -0800 (PST)
-Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f05304addfsm1071459e0c.8.2026.12.09.10.19.53
-        for <linux-bluetooth@vger.kernel.org>
+        d=1e100.net; s=20260707; t=1796841327; x=1797446127;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7qU5viVbmt9o3nORn28dzM4uzxlnNLxXeSyyp6C81ZI=;
+        b=DPThVrmSwkjL0LMkcM2qyTzDcykTZZwh06uy1Y3BvsS8Z3dHq1iJczMfdR8WrHgm6+
+         M9n7hADNSqwEZzHwm1AVEsbu/vwZSUmtjc8KnrnaJ61J+vDToTe0K6AOC+RUECkQLo6y
+         b+cc4EXA0rGsN9o+pzudQ540YKTrXstCNLYO29KVjtv5J/CDmUVkWJ9zWC7lOxbqrXWm
+         LLiW0FfCReLxX7MnNEJsyeo21GubTkpkGUo79UkpNiGjgh3aReSW+y66CL/v8PI0Z7fR
+         3D7pGP9Mapx4ABJASCxz4ZOAAJzu9VNjBdP+K/mBg+Yl3skGRrZ3Bap0AZ1vuQFf+odW
+         ZMPg==
+X-Forwarded-Encrypted: i=1; AL+hErGrLeBvt0NFd2+YXXn/YIBssKfogFPUKMm2iQvGrSabyBcG2KSdE2o7ef/Tt9xLPyxgSqPTcVbyDry4pEbBmZk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9vi8PBg/Y+u+Yn33S9/XjpSc2hSAf4LTmd91wNxy9g25lwNJbi
+	C0CUqkBf2r7G19VXBbh84AkH+xa6HQnr0GswqbE2AA5Tru5Iqwr0HwY7iS7IDtkuZxw=
+X-Gm-Gg: AZFdTZd+iBHcQoH22nxUuD3YAn32pxENf5WYYLsZ0awCW30HtrjdGyeRjdVmtM6eIlm
+	ECy2vGA541iOetQEdsyE1kvuYox+NDVE5pv7hMF6MkIe/9I5U6lDTFlmO+EV6cRm5U/aGGP8WTS
+	dOsugBud8iPEqx/NHQaQ/oblqrPNvLlR51aOd7BcGPD45O8KVjSsPaM+cxeI769902r03HuO2oX
+	UmjmUf8FEIUWQA6y/KPdLa5Yvmlo2DNPQb0S0iGh1eqAgNHLs79dasGWmWg/zSGC44+dOjaUPBz
+	15Y/e5hX6MCvSuLfnOfTKC6PXfAXX9h4Hr+eOETJtOYVK9u+KRGJA5svsXYV+USU4orPmNQcTFm
+	i7Je/113u1b6HAbitVrhoPUrsD7rO7MopMMvnSp6+30mqpC4Xx2+R5Cfb4/r0MZvPaLrJplyc0+
+	n7Lbov+sYaNTDJ06RaIRr1Wcf81CFB6sRWtJuQ6scAeAP6BZp6rjM3fPFMQUTTfnjiySMeRDLFS
+	pYK7NYaR+TMD5eZc+ThRofT0BDcuoT7vJYU1KSOhs4gXKdaZK5L2OMSWIdCZLR80M3LV6uNeEJW
+	CULBI1/QTr5icZNWgrw4HyBhuQx8kb9q3AJwXF4ZchA+Y0REgK6Nm6PW3Jb9wDvsan1LGvgYpZ/
+	evMR3fhRhftZpwRlRjpjXTdNgHAqhnuVwrH3qmY7t7Wnb8ac=
+X-Received: by 2002:a05:6820:c602:10b0:6e4:1587:d2b9 with SMTP id 006d021491bc7-71c299e746emr1883799eaf.35.1796841327254;
+        Wed, 09 Dec 2026 10:35:27 -0800 (PST)
+Received: from [192.168.0.102] ([96.43.243.2])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c2ac68b6esm2974259eaf.4.2026.12.09.10.35.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 10:19:54 -0800 (PST)
-From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH v1] Bluetooth: MGMT: Fix discoverable timeout not disabling Inquiry Scan
-Date: Wed,  9 Dec 2026 13:19:45 -0500
-Message-ID: <20261209181945.3216459-1-luiz.dentz@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Wed, 09 Dec 2026 10:35:26 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+Date: Wed, 09 Dec 2026 11:35:23 -0700
+Subject: [PATCH v2 1/6] tty: pass the kiocb to the line discipline read and
+ write ops
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -92,291 +93,559 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-nowait-tty-v2-1-7a3d24c4a141@kernel.dk>
+References: <20261209-nowait-tty-v2-0-7a3d24c4a141@kernel.dk>
+In-Reply-To: <20261209-nowait-tty-v2-0-7a3d24c4a141@kernel.dk>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+ Daan De Meyer <daan@amutable.com>, Christian Brauner <brauner@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Marcel Holtmann <marcel@holtmann.org>, 
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ David Heidelberg <david@ixit.cz>, Simon Horman <horms@kernel.org>, 
+ Willem de Bruijn <willemb@google.com>
+Cc: Jens Axboe <axboe@kernel.dk>, linux-bluetooth@vger.kernel.org, 
+ linux-input@vger.kernel.org, linux-ppp@vger.kernel.org, 
+ netdev@vger.kernel.org, linux-serial@vger.kernel.org, 
+ oe-linux-nfc@lists.linux.dev
+X-Mailer: b4 0.15.2
 
-From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+The line discipline read and write ops get the file so they can check
+O_NONBLOCK and whether the tty was hung up. Pass the kiocb instead,
+which has the file and also carries the per-call IOCB_NOWAIT, so that
+a later patch can honor that too. No functional changes.
 
-discov_off() queues set_discoverable_sync() with no pending command,
-which since the commit below fails the mgmt_pending_listed() check and
-returns -ECANCELED. HCI_DISCOVERABLE is cleared and New Settings is
-emitted, but Write Scan Enable is never sent, so the controller keeps
-Inquiry Scan enabled and remains discoverable once the timeout expires.
+redirected_tty_write() used to pass the redirect target file next to
+the original kiocb, give it a kiocb of its own instead.
 
-Queue a dedicated callback which updates the discoverable state without
-depending on a pending command.
-
-Fixes: 302a1f674c00 ("Bluetooth: MGMT: Fix possible UAFs")
-Assisted-by: OpenCode:claude-opus-5.5
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Cc: Marcel Holtmann <marcel@holtmann.org>
+Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>
+Cc: "David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>
+Cc: Jakub Kicinski <kuba@kernel.org>
+Cc: Paolo Abeni <pabeni@redhat.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Jiri Slaby <jirislaby@kernel.org>
+Cc: David Heidelberg <david@ixit.cz>
+Cc: Simon Horman <horms@kernel.org>
+Cc: Willem de Bruijn <willemb@google.com>
+Cc: linux-bluetooth@vger.kernel.org
+Cc: linux-input@vger.kernel.org
+Cc: linux-ppp@vger.kernel.org
+Cc: netdev@vger.kernel.org
+Cc: linux-serial@vger.kernel.org
+Cc: oe-linux-nfc@lists.linux.dev
+Cc: Daan De Meyer <daan@amutable.com>
+Cc: Christian Brauner <brauner@kernel.org>
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- .../boot/dts/qcom/monaco-arduino-monza.dts    | 64 +++++++++++++-
- .../boot/dts/spacemit/k1-bananapi-f3.dts      | 17 ++++
- .../boot/dts/thead/th1520-beaglev-ahead.dts   | 84 +++++++++++++++++++
- net/bluetooth/mgmt.c                          |  7 +-
- 4 files changed, 166 insertions(+), 6 deletions(-)
+ drivers/bluetooth/hci_ldisc.c |  4 ++--
+ drivers/input/serio/serport.c |  2 +-
+ drivers/net/ppp/ppp_async.c   |  4 ++--
+ drivers/net/ppp/ppp_synctty.c |  4 ++--
+ drivers/tty/n_gsm.c           |  8 ++++----
+ drivers/tty/n_hdlc.c          | 12 ++++++------
+ drivers/tty/n_null.c          |  4 ++--
+ drivers/tty/n_tty.c           | 29 ++++++++++++++++-------------
+ drivers/tty/tty_io.c          | 25 ++++++++++++++-----------
+ include/linux/tty.h           |  4 ++--
+ include/linux/tty_ldisc.h     | 10 +++++-----
+ net/nfc/nci/uart.c            |  4 ++--
+ 12 files changed, 58 insertions(+), 52 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts b/arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts
-index 940a03732eef..f24a87bd7cbf 100644
---- a/arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts
-+++ b/arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts
-@@ -178,6 +178,40 @@ vreg_nvme: regulator-3p3-m2 {
- 		enable-active-high;
- 		startup-delay-us = <20000>;
- 	};
-+
-+	wireless-lga-connector {
-+		compatible = "qcom,pcie-m2-1418-lga-connector",
-+			     "pcie-m2-e-connector";
-+		vpcie3v3-supply = <&vdc_3v3>;
-+		vpcie1v8-supply = <&vdc_1v8>;
-+		w-disable1-gpios = <&tlmm 56 GPIO_ACTIVE_LOW>;
-+		w-disable2-gpios = <&tlmm 55 GPIO_ACTIVE_LOW>;
-+		pinctrl-0 = <&nfa725b_default_state>;
-+		pinctrl-names = "default";
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			/* WiFi/PCIe */
-+			port@0 {
-+				reg = <0>;
-+
-+				lga_pcie_ep: endpoint {
-+					remote-endpoint = <&pcie_ep>;
-+				};
-+			};
-+
-+			/* Bluetooth/UART */
-+			port@3 {
-+				reg = <3>;
-+
-+				lga_uart_ep: endpoint {
-+					remote-endpoint = <&uart10_ep>;
-+				};
-+			};
-+		};
-+	};
- };
- 
- &cci1 {
-@@ -541,6 +575,22 @@ pcie@0,0 {
- 		ranges;
- 		reg = <0x010000 0x00 0x00 0x00 0x00>;
- 
-+		pcie@1,0 {
-+			#address-cells = <3>;
-+			#size-cells = <2>;
-+			device_type = "pci";
-+			compatible = "pciclass,0604";
-+			bus-range = <0x00 0xff>;
-+			ranges;
-+			reg = <0x020800 0x00 0x00 0x00 0x00>;
-+
-+			port {
-+				pcie_ep: endpoint {
-+					remote-endpoint = <&lga_pcie_ep>;
-+				};
-+			};
-+		};
-+
- 		pcie@2,0 {
- 			#address-cells = <3>;
- 			#size-cells = <2>;
-@@ -694,6 +744,12 @@ max98091_default: max98091-default-state {
- 		bias-pull-up;
- 	};
- 
-+	nfa725b_default_state: nfa725b-default-state {
-+		pins = "gpio55", "gpio56";
-+		function = "gpio";
-+		bias-disable;
-+	};
-+
- 	pcie1_default_state: pcie1-default-state {
- 		wake-pins {
- 			pins = "gpio21";
-@@ -745,10 +801,10 @@ &uart7 {
- &uart10 {
- 	status = "okay";
- 
--	bluetooth: bluetooth {
--		compatible = "qcom,qca2066-bt";
--		enable-gpios = <&tlmm 55 GPIO_ACTIVE_HIGH>;
--		clocks = <&sleep_clk>;
-+	port {
-+		uart10_ep: endpoint {
-+			remote-endpoint = <&lga_uart_ep>;
-+		};
- 	};
- };
- 
-diff --git a/arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts b/arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts
-index 58035d886bf6..ed6d4b7f49b9 100644
---- a/arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts
-+++ b/arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts
-@@ -383,6 +383,23 @@ &uart0 {
- 	status = "okay";
- };
- 
-+&uart2 {
-+	assigned-clocks = <&syscon_apbc CLK_UART2>,
-+			  <&syscon_mpmu CLK_SLOW_UART2>;
-+	assigned-clock-parents = <&syscon_mpmu CLK_SLOW_UART2>;
-+	assigned-clock-rates = <0>, <48000000>;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&uart2_0_cfg>, <&uart2_0_cts_rts_cfg>;
-+	uart-has-rtscts;
-+	status = "okay";
-+
-+	bluetooth {
-+		compatible = "realtek,rtl8852bs-bt", "realtek,rtl8822cs-bt";
-+		enable-gpios = <&gpio K1_GPIO(63) GPIO_ACTIVE_HIGH>;
-+		device-wake-gpios = <&gpio K1_GPIO(64) GPIO_ACTIVE_HIGH>;
-+	};
-+};
-+
- &usbphy2 {
- 	status = "okay";
- };
-diff --git a/arch/riscv/boot/dts/thead/th1520-beaglev-ahead.dts b/arch/riscv/boot/dts/thead/th1520-beaglev-ahead.dts
-index e16484a47653..0c2581897a0b 100644
---- a/arch/riscv/boot/dts/thead/th1520-beaglev-ahead.dts
-+++ b/arch/riscv/boot/dts/thead/th1520-beaglev-ahead.dts
-@@ -76,6 +76,22 @@ led-5 {
- 		};
- 	};
- 
-+	reg_dvdd18_ap: regulator-dvdd18-ap {
-+		compatible = "regulator-fixed";
-+		regulator-always-on;
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <1800000>;
-+		regulator-name = "dvdd18_ap";
-+	};
-+
-+	reg_vdd_3v3: regulator-vdd-3v3 {
-+		compatible = "regulator-fixed";
-+		regulator-always-on;
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		regulator-name = "vdd_3v3";
-+	};
-+
- 	hdmi-connector {
- 		compatible = "hdmi-connector";
- 		type = "d";
-@@ -152,6 +168,28 @@ led-pins {
- };
- 
- &padctrl0_apsys {
-+	bluetooth_pins: bluetooth-0 {
-+		in-pins {
-+			bias-disable;
-+			drive-strength = <1>;
-+			function = "gpio";
-+			input-enable;
-+			input-schmitt-enable;
-+			pins = "GPIO2_30";
-+			slew-rate = <0>;
-+		};
-+
-+		out-pins {
-+			bias-disable;
-+			drive-strength = <3>;
-+			input-disable;
-+			input-schmitt-disable;
-+			pins = "SDIO1_DETN",	/* GPIO2_29 */
-+			       "SDIO1_WPRTN";	/* GPIO2_28 */
-+			slew-rate = <0>;
-+		};
-+	};
-+
- 	gmac0_pins: gmac0-0 {
- 		tx-pins {
- 			pins = "GMAC0_TX_CLK",
-@@ -268,6 +306,30 @@ reg-on-pins {
- 	};
- };
- 
-+&padctrl1_apsys {
-+	uart4_pins: uart4-0 {
-+		rx-pins {
-+			bias-disable;
-+			drive-strength = <1>;
-+			function = "uart";
-+			input-enable;
-+			pins = "UART4_RXD", "UART4_CTSN";
-+			input-schmitt-enable;
-+			slew-rate = <0>;
-+		};
-+
-+		tx-pins {
-+			bias-disable;
-+			drive-strength = <3>;
-+			function = "uart";
-+			input-disable;
-+			pins = "UART4_TXD", "UART4_RTSN";
-+			input-schmitt-disable;
-+			slew-rate = <0>;
-+		};
-+	};
-+};
-+
- &sdio0 {
- 	bus-width = <4>;
- 	max-frequency = <198000000>;
-@@ -314,3 +376,25 @@ &uart0 {
- 	pinctrl-0 = <&uart0_pins>;
- 	status = "okay";
- };
-+
-+&uart4 {
-+	pinctrl-0 = <&uart4_pins>;
-+	pinctrl-names = "default";
-+	uart-has-rtscts;
-+
-+	status = "okay";
-+
-+	bluetooth {
-+		compatible = "brcm,bcm4329-bt";
-+		device-wakeup-gpios = <&gpio2 29 GPIO_ACTIVE_HIGH>;
-+		interrupt-parent = <&gpio2>;
-+		interrupts = <30 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "host-wakeup";
-+		max-speed = <921600>;
-+		pinctrl-0 = <&bluetooth_pins>;
-+		pinctrl-names = "default";
-+		shutdown-gpios = <&gpio2 28 GPIO_ACTIVE_HIGH>;	/* BT-REG-ON */
-+		vbat-supply = <&reg_vdd_3v3>;
-+		vddio-supply = <&reg_dvdd18_ap>;
-+	};
-+};
-diff --git a/net/bluetooth/mgmt.c b/net/bluetooth/mgmt.c
-index 24bab42e28ef..51dea11b269f 100644
---- a/net/bluetooth/mgmt.c
-+++ b/net/bluetooth/mgmt.c
-@@ -1058,7 +1058,10 @@ static void rpa_expired(struct work_struct *work)
- 	hci_cmd_sync_queue(hdev, rpa_expired_sync, NULL, NULL);
+diff --git a/drivers/bluetooth/hci_ldisc.c b/drivers/bluetooth/hci_ldisc.c
+index 697e32122cc8..f16650313b4a 100644
+--- a/drivers/bluetooth/hci_ldisc.c
++++ b/drivers/bluetooth/hci_ldisc.c
+@@ -859,14 +859,14 @@ static int hci_uart_tty_ioctl(struct tty_struct *tty, unsigned int cmd,
+ /*
+  * We don't provide read/write/poll interface for user space.
+  */
+-static ssize_t hci_uart_tty_read(struct tty_struct *tty, struct file *file,
++static ssize_t hci_uart_tty_read(struct tty_struct *tty, struct kiocb *iocb,
+ 				 u8 *buf, size_t nr, void **cookie,
+ 				 unsigned long offset)
+ {
+ 	return 0;
  }
  
--static int set_discoverable_sync(struct hci_dev *hdev, void *data);
-+static int discov_off_sync(struct hci_dev *hdev, void *data)
-+{
-+	return hci_update_discoverable_sync(hdev);
-+}
- 
- static void discov_off(struct work_struct *work)
+-static ssize_t hci_uart_tty_write(struct tty_struct *tty, struct file *file,
++static ssize_t hci_uart_tty_write(struct tty_struct *tty, struct kiocb *iocb,
+ 				  const u8 *data, size_t count)
  {
-@@ -1078,7 +1081,7 @@ static void discov_off(struct work_struct *work)
- 	hci_dev_clear_flag(hdev, HCI_DISCOVERABLE);
- 	hdev->discov_timeout = 0;
+ 	return 0;
+diff --git a/drivers/input/serio/serport.c b/drivers/input/serio/serport.c
+index cabe3876c168..9ed445dec1e0 100644
+--- a/drivers/input/serio/serport.c
++++ b/drivers/input/serio/serport.c
+@@ -149,7 +149,7 @@ static void serport_ldisc_receive(struct tty_struct *tty, const u8 *cp,
+  * returning 0 characters.
+  */
  
--	hci_cmd_sync_queue(hdev, set_discoverable_sync, NULL, NULL);
-+	hci_cmd_sync_queue(hdev, discov_off_sync, NULL, NULL);
+-static ssize_t serport_ldisc_read(struct tty_struct * tty, struct file * file,
++static ssize_t serport_ldisc_read(struct tty_struct *tty, struct kiocb *iocb,
+ 				  u8 *kbuf, size_t nr, void **cookie,
+ 				  unsigned long offset)
+ {
+diff --git a/drivers/net/ppp/ppp_async.c b/drivers/net/ppp/ppp_async.c
+index 6e6e2b944128..45a0aaeb3404 100644
+--- a/drivers/net/ppp/ppp_async.c
++++ b/drivers/net/ppp/ppp_async.c
+@@ -192,7 +192,7 @@ ppp_asynctty_close(struct tty_struct *tty)
+  * Pppd reads and writes packets via /dev/ppp instead.
+  */
+ static ssize_t
+-ppp_asynctty_read(struct tty_struct *tty, struct file *file, u8 *buf,
++ppp_asynctty_read(struct tty_struct *tty, struct kiocb *iocb, u8 *buf,
+ 		  size_t count, void **cookie, unsigned long offset)
+ {
+ 	return -EAGAIN;
+@@ -203,7 +203,7 @@ ppp_asynctty_read(struct tty_struct *tty, struct file *file, u8 *buf,
+  * from the ppp generic stuff.
+  */
+ static ssize_t
+-ppp_asynctty_write(struct tty_struct *tty, struct file *file, const u8 *buf,
++ppp_asynctty_write(struct tty_struct *tty, struct kiocb *iocb, const u8 *buf,
+ 		   size_t count)
+ {
+ 	return -EAGAIN;
+diff --git a/drivers/net/ppp/ppp_synctty.c b/drivers/net/ppp/ppp_synctty.c
+index b90ae0583c84..42088aae85cd 100644
+--- a/drivers/net/ppp/ppp_synctty.c
++++ b/drivers/net/ppp/ppp_synctty.c
+@@ -188,7 +188,7 @@ ppp_sync_close(struct tty_struct *tty)
+  * Pppd reads and writes packets via /dev/ppp instead.
+  */
+ static ssize_t
+-ppp_sync_read(struct tty_struct *tty, struct file *file, u8 *buf, size_t count,
++ppp_sync_read(struct tty_struct *tty, struct kiocb *iocb, u8 *buf, size_t count,
+ 	      void **cookie, unsigned long offset)
+ {
+ 	return -EAGAIN;
+@@ -199,7 +199,7 @@ ppp_sync_read(struct tty_struct *tty, struct file *file, u8 *buf, size_t count,
+  * from the ppp generic stuff.
+  */
+ static ssize_t
+-ppp_sync_write(struct tty_struct *tty, struct file *file, const u8 *buf,
++ppp_sync_write(struct tty_struct *tty, struct kiocb *iocb, const u8 *buf,
+ 	       size_t count)
+ {
+ 	return -EAGAIN;
+diff --git a/drivers/tty/n_gsm.c b/drivers/tty/n_gsm.c
+index e55779ff0af2..45d10857c3d1 100644
+--- a/drivers/tty/n_gsm.c
++++ b/drivers/tty/n_gsm.c
+@@ -3732,7 +3732,7 @@ static void gsmld_write_wakeup(struct tty_struct *tty)
+ /**
+  *	gsmld_read		-	read function for tty
+  *	@tty: tty device
+- *	@file: file object
++ *	@iocb: the read's kiocb
+  *	@buf: userspace buffer pointer
+  *	@nr: size of I/O
+  *	@cookie: unused
+@@ -3746,7 +3746,7 @@ static void gsmld_write_wakeup(struct tty_struct *tty)
+  *	This code must be sure never to sleep through a hangup.
+  */
  
- 	mgmt_new_settings(hdev);
+-static ssize_t gsmld_read(struct tty_struct *tty, struct file *file, u8 *buf,
++static ssize_t gsmld_read(struct tty_struct *tty, struct kiocb *iocb, u8 *buf,
+ 			  size_t nr, void **cookie, unsigned long offset)
+ {
+ 	return -EOPNOTSUPP;
+@@ -3755,7 +3755,7 @@ static ssize_t gsmld_read(struct tty_struct *tty, struct file *file, u8 *buf,
+ /**
+  *	gsmld_write		-	write function for tty
+  *	@tty: tty device
+- *	@file: file object
++ *	@iocb: the write's kiocb
+  *	@buf: userspace buffer pointer
+  *	@nr: size of I/O
+  *
+@@ -3766,7 +3766,7 @@ static ssize_t gsmld_read(struct tty_struct *tty, struct file *file, u8 *buf,
+  *	avoids pain user side.
+  */
  
+-static ssize_t gsmld_write(struct tty_struct *tty, struct file *file,
++static ssize_t gsmld_write(struct tty_struct *tty, struct kiocb *iocb,
+ 			   const u8 *buf, size_t nr)
+ {
+ 	struct gsm_mux *gsm = tty->disc_data;
+diff --git a/drivers/tty/n_hdlc.c b/drivers/tty/n_hdlc.c
+index 895b850a5950..ada7ce329929 100644
+--- a/drivers/tty/n_hdlc.c
++++ b/drivers/tty/n_hdlc.c
+@@ -414,7 +414,7 @@ static void n_hdlc_tty_receive(struct tty_struct *tty, const u8 *data,
+  *
+  * Returns the number of bytes returned or error code.
+  */
+-static ssize_t n_hdlc_tty_read(struct tty_struct *tty, struct file *file,
++static ssize_t n_hdlc_tty_read(struct tty_struct *tty, struct kiocb *iocb,
+ 			       u8 *kbuf, size_t nr, void **cookie,
+ 			       unsigned long offset)
+ {
+@@ -435,7 +435,7 @@ static ssize_t n_hdlc_tty_read(struct tty_struct *tty, struct file *file,
+ 			ret = -EIO;
+ 			break;
+ 		}
+-		if (tty_hung_up_p(file))
++		if (tty_hung_up_p(iocb->ki_filp))
+ 			break;
+ 
+ 		set_current_state(TASK_INTERRUPTIBLE);
+@@ -445,7 +445,7 @@ static ssize_t n_hdlc_tty_read(struct tty_struct *tty, struct file *file,
+ 			break;
+ 
+ 		/* no data */
+-		if (tty_io_nonblock(tty, file)) {
++		if (tty_io_nonblock(tty, iocb)) {
+ 			ret = -EAGAIN;
+ 			break;
+ 		}
+@@ -501,13 +501,13 @@ static ssize_t n_hdlc_tty_read(struct tty_struct *tty, struct file *file,
+ /**
+  * n_hdlc_tty_write - write a single frame of data to device
+  * @tty: pointer to associated tty device instance data
+- * @file: pointer to file object data
++ * @iocb: the write's kiocb
+  * @data: pointer to transmit data (one frame)
+  * @count: size of transmit frame in bytes
+  *
+  * Returns the number of bytes written (or error code).
+  */
+-static ssize_t n_hdlc_tty_write(struct tty_struct *tty, struct file *file,
++static ssize_t n_hdlc_tty_write(struct tty_struct *tty, struct kiocb *iocb,
+ 				const u8 *data, size_t count)
+ {
+ 	struct n_hdlc *n_hdlc = tty->disc_data;
+@@ -533,7 +533,7 @@ static ssize_t n_hdlc_tty_write(struct tty_struct *tty, struct file *file,
+ 		if (tbuf)
+ 			break;
+ 
+-		if (tty_io_nonblock(tty, file)) {
++		if (tty_io_nonblock(tty, iocb)) {
+ 			error = -EAGAIN;
+ 			break;
+ 		}
+diff --git a/drivers/tty/n_null.c b/drivers/tty/n_null.c
+index 5a429d923eb3..887ad9e3ef6b 100644
+--- a/drivers/tty/n_null.c
++++ b/drivers/tty/n_null.c
+@@ -10,13 +10,13 @@
+  *  Copyright (C) Intel 2017
+  */
+ 
+-static ssize_t n_null_read(struct tty_struct *tty, struct file *file, u8 *buf,
++static ssize_t n_null_read(struct tty_struct *tty, struct kiocb *iocb, u8 *buf,
+ 			   size_t nr, void **cookie, unsigned long offset)
+ {
+ 	return -EOPNOTSUPP;
+ }
+ 
+-static ssize_t n_null_write(struct tty_struct *tty, struct file *file,
++static ssize_t n_null_write(struct tty_struct *tty, struct kiocb *iocb,
+ 			    const u8 *buf, size_t nr)
+ {
+ 	return -EOPNOTSUPP;
+diff --git a/drivers/tty/n_tty.c b/drivers/tty/n_tty.c
+index e6a0f5b40d0a..0279ad5f0db9 100644
+--- a/drivers/tty/n_tty.c
++++ b/drivers/tty/n_tty.c
+@@ -2076,9 +2076,9 @@ static void canon_skip_eof(struct n_tty_data *ldata)
+ /**
+  * job_control		-	check job control
+  * @tty: tty
+- * @file: file handle
++ * @iocb: the read's kiocb
+  *
+- * Perform job control management checks on this @file/@tty descriptor and if
++ * Perform job control management checks on this @iocb/@tty descriptor and if
+  * appropriate send any needed signals and return a negative error code if
+  * action should be taken.
+  *
+@@ -2087,8 +2087,10 @@ static void canon_skip_eof(struct n_tty_data *ldata)
+  *  * current->signal->tty check is safe
+  *  * ctrl.lock to safely reference @tty->ctrl.pgrp
+  */
+-static int job_control(struct tty_struct *tty, struct file *file)
++static int job_control(struct tty_struct *tty, struct kiocb *iocb)
+ {
++	struct file *file = iocb->ki_filp;
++
+ 	/* Job control check -- must be done at start and after
+ 	   every sleep (POSIX.1 7.1.1.4). */
+ 	/* NOTE: not yet done after every sleep pending a thorough
+@@ -2134,12 +2136,12 @@ static ssize_t n_tty_continue_cookie(struct tty_struct *tty, u8 *kbuf,
+ 	return kb - kbuf;
+ }
+ 
+-static int n_tty_wait_for_input(struct tty_struct *tty, struct file *file,
++static int n_tty_wait_for_input(struct tty_struct *tty, struct kiocb *iocb,
+ 				struct wait_queue_entry *wait, long *timeout)
+ {
+ 	if (test_bit(TTY_OTHER_CLOSED, &tty->flags))
+ 		return -EIO;
+-	if (tty_hung_up_p(file))
++	if (tty_hung_up_p(iocb->ki_filp))
+ 		return 0;
+ 	/*
+ 	 * Abort readers for ttys which never actually get hung up.
+@@ -2149,7 +2151,7 @@ static int n_tty_wait_for_input(struct tty_struct *tty, struct file *file,
+ 		return 0;
+ 	if (!*timeout)
+ 		return 0;
+-	if (tty_io_nonblock(tty, file))
++	if (tty_io_nonblock(tty, iocb))
+ 		return -EAGAIN;
+ 	if (signal_pending(current))
+ 		return -ERESTARTSYS;
+@@ -2181,7 +2183,7 @@ static int n_tty_wait_for_input(struct tty_struct *tty, struct file *file,
+  *	claims non-exclusive termios_rwsem;
+  *	publishes read_tail
+  */
+-static ssize_t n_tty_read(struct tty_struct *tty, struct file *file, u8 *kbuf,
++static ssize_t n_tty_read(struct tty_struct *tty, struct kiocb *iocb, u8 *kbuf,
+ 			  size_t nr, void **cookie, unsigned long offset)
+ {
+ 	struct n_tty_data *ldata = tty->disc_data;
+@@ -2197,14 +2199,14 @@ static ssize_t n_tty_read(struct tty_struct *tty, struct file *file, u8 *kbuf,
+ 	if (*cookie)
+ 		return n_tty_continue_cookie(tty, kbuf, nr, cookie);
+ 
+-	retval = job_control(tty, file);
++	retval = job_control(tty, iocb);
+ 	if (retval < 0)
+ 		return retval;
+ 
+ 	/*
+ 	 *	Internal serialization of reads.
+ 	 */
+-	if (file->f_flags & O_NONBLOCK) {
++	if (iocb->ki_filp->f_flags & O_NONBLOCK) {
+ 		if (!mutex_trylock(&ldata->atomic_read_lock))
+ 			return -EAGAIN;
+ 	} else {
+@@ -2250,7 +2252,7 @@ static ssize_t n_tty_read(struct tty_struct *tty, struct file *file, u8 *kbuf,
+ 			tty_buffer_flush_work(tty->port);
+ 			down_read(&tty->termios_rwsem);
+ 			if (!input_available_p(tty, 0)) {
+-				int ret = n_tty_wait_for_input(tty, file, &wait,
++				int ret = n_tty_wait_for_input(tty, iocb, &wait,
+ 							       &timeout);
+ 				if (ret <= 0) {
+ 					retval = ret;
+@@ -2315,7 +2317,7 @@ static ssize_t n_tty_read(struct tty_struct *tty, struct file *file, u8 *kbuf,
+ /**
+  * n_tty_write		-	write function for tty
+  * @tty: tty device
+- * @file: file object
++ * @iocb: the write's kiocb
+  * @buf: userspace buffer pointer
+  * @nr: size of I/O
+  *
+@@ -2332,9 +2334,10 @@ static ssize_t n_tty_read(struct tty_struct *tty, struct file *file, u8 *kbuf,
+  *	 (note that the process_output*() functions take this lock themselves)
+  */
+ 
+-static ssize_t n_tty_write(struct tty_struct *tty, struct file *file,
++static ssize_t n_tty_write(struct tty_struct *tty, struct kiocb *iocb,
+ 			   const u8 *buf, size_t nr)
+ {
++	struct file *file = iocb->ki_filp;
+ 	const u8 *b = buf;
+ 	DEFINE_WAIT_FUNC(wait, woken_wake_function);
+ 	ssize_t num, retval = 0;
+@@ -2398,7 +2401,7 @@ static ssize_t n_tty_write(struct tty_struct *tty, struct file *file,
+ 		}
+ 		if (!nr)
+ 			break;
+-		if (tty_io_nonblock(tty, file)) {
++		if (tty_io_nonblock(tty, iocb)) {
+ 			retval = -EAGAIN;
+ 			break;
+ 		}
+diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
+index 150052f6d9db..891402a0834c 100644
+--- a/drivers/tty/tty_io.c
++++ b/drivers/tty/tty_io.c
+@@ -835,7 +835,7 @@ static void tty_update_time(struct tty_struct *tty, bool mtime)
+  * ldisc maintains state for and needs to free.
+  */
+ static ssize_t iterate_tty_read(struct tty_ldisc *ld, struct tty_struct *tty,
+-				struct file *file, struct iov_iter *to)
++				struct kiocb *iocb, struct iov_iter *to)
+ {
+ 	void *cookie = NULL;
+ 	unsigned long offset = 0;
+@@ -846,7 +846,7 @@ static ssize_t iterate_tty_read(struct tty_ldisc *ld, struct tty_struct *tty,
+ 	do {
+ 		ssize_t size = min(count, sizeof(kernel_buf));
+ 
+-		size = ld->ops->read(tty, file, kernel_buf, size, &cookie, offset);
++		size = ld->ops->read(tty, iocb, kernel_buf, size, &cookie, offset);
+ 		if (!size)
+ 			break;
+ 
+@@ -921,7 +921,7 @@ static ssize_t tty_read(struct kiocb *iocb, struct iov_iter *to)
+ 		return hung_up_tty_read(iocb, to);
+ 	ret = -EIO;
+ 	if (ld->ops->read)
+-		ret = iterate_tty_read(ld, tty, file, to);
++		ret = iterate_tty_read(ld, tty, iocb, to);
+ 	tty_ldisc_deref(ld);
+ 
+ 	if (ret > 0)
+@@ -952,12 +952,12 @@ int tty_write_lock(struct tty_struct *tty, bool ndelay)
+  * denial-of-service type attacks
+  */
+ static ssize_t iterate_tty_write(struct tty_ldisc *ld, struct tty_struct *tty,
+-				 struct file *file, struct iov_iter *from)
++				 struct kiocb *iocb, struct iov_iter *from)
+ {
+ 	size_t chunk, count = iov_iter_count(from);
+ 	ssize_t ret, written = 0;
+ 
+-	ret = tty_write_lock(tty, file->f_flags & O_NDELAY);
++	ret = tty_write_lock(tty, iocb->ki_filp->f_flags & O_NDELAY);
+ 	if (ret < 0)
+ 		return ret;
+ 
+@@ -1005,7 +1005,7 @@ static ssize_t iterate_tty_write(struct tty_ldisc *ld, struct tty_struct *tty,
+ 		if (copy_from_iter(tty->write_buf, size, from) != size)
+ 			break;
+ 
+-		ret = ld->ops->write(tty, file, tty->write_buf, size);
++		ret = ld->ops->write(tty, iocb, tty->write_buf, size);
+ 		if (ret <= 0)
+ 			break;
+ 
+@@ -1034,8 +1034,9 @@ static ssize_t iterate_tty_write(struct tty_ldisc *ld, struct tty_struct *tty,
+ 	return ret;
+ }
+ 
+-static ssize_t file_tty_write(struct file *file, struct kiocb *iocb, struct iov_iter *from)
++static ssize_t file_tty_write(struct kiocb *iocb, struct iov_iter *from)
+ {
++	struct file *file = iocb->ki_filp;
+ 	struct tty_struct *tty = file_tty(file);
+ 	struct tty_ldisc *ld;
+ 	ssize_t ret;
+@@ -1053,7 +1054,7 @@ static ssize_t file_tty_write(struct file *file, struct kiocb *iocb, struct iov_
+ 	if (!ld->ops->write)
+ 		ret = -EIO;
+ 	else
+-		ret = iterate_tty_write(ld, tty, file, from);
++		ret = iterate_tty_write(ld, tty, iocb, from);
+ 	tty_ldisc_deref(ld);
+ 	return ret;
+ }
+@@ -1074,7 +1075,7 @@ static ssize_t file_tty_write(struct file *file, struct kiocb *iocb, struct iov_
+  */
+ static ssize_t tty_write(struct kiocb *iocb, struct iov_iter *from)
+ {
+-	return file_tty_write(iocb->ki_filp, iocb, from);
++	return file_tty_write(iocb, from);
+ }
+ 
+ ssize_t redirected_tty_write(struct kiocb *iocb, struct iov_iter *iter)
+@@ -1088,12 +1089,14 @@ ssize_t redirected_tty_write(struct kiocb *iocb, struct iov_iter *iter)
+ 
+ 	/*
+ 	 * We know the redirected tty is just another tty, we can
+-	 * call file_tty_write() directly with that file pointer.
++	 * call file_tty_write() directly with a kiocb for that file.
+ 	 */
+ 	if (p) {
++		struct kiocb riocb;
+ 		ssize_t res;
+ 
+-		res = file_tty_write(p, iocb, iter);
++		kiocb_clone(&riocb, iocb, p);
++		res = file_tty_write(&riocb, iter);
+ 		fput(p);
+ 		return res;
+ 	}
+diff --git a/include/linux/tty.h b/include/linux/tty.h
+index 833bb7b97ceb..3f95238aa0c4 100644
+--- a/include/linux/tty.h
++++ b/include/linux/tty.h
+@@ -320,9 +320,9 @@ enum tty_struct_flags {
+ 	TTY_LDISC_HALTED,
+ };
+ 
+-static inline bool tty_io_nonblock(struct tty_struct *tty, struct file *file)
++static inline bool tty_io_nonblock(struct tty_struct *tty, struct kiocb *iocb)
+ {
+-	return file->f_flags & O_NONBLOCK ||
++	return iocb->ki_filp->f_flags & O_NONBLOCK ||
+ 		test_bit(TTY_LDISC_CHANGING, &tty->flags);
+ }
+ 
+diff --git a/include/linux/tty_ldisc.h b/include/linux/tty_ldisc.h
+index d227a58e3e49..b037d2a4ed8e 100644
+--- a/include/linux/tty_ldisc.h
++++ b/include/linux/tty_ldisc.h
+@@ -89,8 +89,8 @@ int ldsem_down_write_nested(struct ld_semaphore *sem, int subclass,
+  *
+  *	Optional.
+  *
+- * @read: [TTY] ``ssize_t ()(struct tty_struct *tty, struct file *file, u8 *buf,
+- *		size_t nr)``
++ * @read: [TTY] ``ssize_t ()(struct tty_struct *tty, struct kiocb *iocb, u8 *buf,
++ *		size_t nr, void **cookie, unsigned long offset)``
+  *
+  *	This function is called when the user requests to read from the @tty.
+  *	The line discipline will return whatever characters it has buffered up
+@@ -100,7 +100,7 @@ int ldsem_down_write_nested(struct ld_semaphore *sem, int subclass,
+  *
+  *	Optional: %EIO unless provided. Can sleep.
+  *
+- * @write: [TTY] ``ssize_t ()(struct tty_struct *tty, struct file *file,
++ * @write: [TTY] ``ssize_t ()(struct tty_struct *tty, struct kiocb *iocb,
+  *		 const u8 *buf, size_t nr)``
+  *
+  *	This function is called when the user requests to write to the @tty.
+@@ -237,9 +237,9 @@ struct tty_ldisc_ops {
+ 	int	(*open)(struct tty_struct *tty);
+ 	void	(*close)(struct tty_struct *tty);
+ 	void	(*flush_buffer)(struct tty_struct *tty);
+-	ssize_t	(*read)(struct tty_struct *tty, struct file *file, u8 *buf,
++	ssize_t	(*read)(struct tty_struct *tty, struct kiocb *iocb, u8 *buf,
+ 			size_t nr, void **cookie, unsigned long offset);
+-	ssize_t	(*write)(struct tty_struct *tty, struct file *file,
++	ssize_t	(*write)(struct tty_struct *tty, struct kiocb *iocb,
+ 			 const u8 *buf, size_t nr);
+ 	int	(*ioctl)(struct tty_struct *tty, unsigned int cmd,
+ 			unsigned long arg);
+diff --git a/net/nfc/nci/uart.c b/net/nfc/nci/uart.c
+index aa20e8603f32..1a74303522c5 100644
+--- a/net/nfc/nci/uart.c
++++ b/net/nfc/nci/uart.c
+@@ -344,14 +344,14 @@ static int nci_uart_tty_ioctl(struct tty_struct *tty, unsigned int cmd,
+ }
+ 
+ /* We don't provide read/write/poll interface for user space. */
+-static ssize_t nci_uart_tty_read(struct tty_struct *tty, struct file *file,
++static ssize_t nci_uart_tty_read(struct tty_struct *tty, struct kiocb *iocb,
+ 				 u8 *buf, size_t nr, void **cookie,
+ 				 unsigned long offset)
+ {
+ 	return 0;
+ }
+ 
+-static ssize_t nci_uart_tty_write(struct tty_struct *tty, struct file *file,
++static ssize_t nci_uart_tty_write(struct tty_struct *tty, struct kiocb *iocb,
+ 				  const u8 *data, size_t count)
+ {
+ 	return 0;
+
 -- 
-2.56.1
+2.55.0
 
