@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796807108;
-	b=aCEef8wGDiB6zMweVN9Vx/gMdi28FTU4J6yQWCXlXbxEN0ehtKWfNr7Tyxt82oY2k0gL
-	 /yPLxZ7CK/8AV6AshV8d/Flx0DDwWtULgX3vnoIN8X7MrrWZgFtMEcfQhiaHAUrXzZObb
-	 DGjqetfC02QejlD+d4Rn005pqIOGnAJbEarVydgu3r+vHOhqUUVghDxD9/suKS2WkaL4s
-	 44tkuCoiau3jNxOU8LSwhLi2oxtggIA/jkxZE4b4Xd8O7AfMYz9ctbkr8kkA4GSkUXwqq
-	 ai2vzU9QwuYBAtS2x/gd0cYxycSrNmOUhWEGG9goztr5jdp1L3SoyJ7xbnE/f3jYElw==
+	t=1796807109;
+	b=iQCBzC69tXSkv/NtniDQp6aRQS7l3M6RsLtgncOTinbW1NqvkU34EUvjkghpuIwo+Cfx
+	 MyETzGQaQ+46XhPeXNqleP3jldfgocYHZYx/hZDIcw3Bki8CudnQLQEovOFoFpIxjC9cQ
+	 eE9xYfxVAiTLeRtDwrjbmov9fc2BjmZx1faFIgSt951wln1+0jVkZwCeBAH6xhdOxtWkw
+	 c9+xGGSIOO1a/bueeBs2L4i/lIGcAOugvFw1p7RtiX52m9GYOQsC/AcLONvx7xoVOJ1+p
+	 Sdjkb42nXZtvZenYkVFPU05XjR6qx/I/2Q2Ar6QljDeoM+Sw+Fi1LhuApy1xi+4/tBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796807108;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796807109;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=kPGKUK0zgzVR5/xIgUkMlwCyhjys4QukaYhgJep1IB8=;
-	b=1AYO45mfEKNwDl6JUaCUD03QQBSKlOZAsPkgcg04NLAr5z9xvcvKqWE0qiTa0R/7LMBS
-	 MHKdau7UzJXDAhZz/OiUfiAgHvLnI/SWRP+DKjFQ1oYE+fHCpGuApbDz1muQRb6Lk32vt
-	 ZyVv1C/xXNRT4dqnhEAbAVwZRKjrYQpkgoxqwO0GrWh5UF1ZbVguanrS69DuFLKCnRKm8
-	 pABgTDvNvKzi/sXpfb/eKHlLwCUaYbK5rALhFqvPaackroP4VDdr2EMU1thGE6+/LMfu5
-	 gZlJSHesEQ+JeI05ecOvTjlP/GnAJ6TwihiiM4HR5oPgSwYfOPBzMmnA0vRZMN2vsdw==
+	bh=a6Du3nZGIwO/caC3UD53XmBftHS8TmOa6KjQIfF/jZ4=;
+	b=FNXZlNTRdIiP+T/CQO/HVkZ5t0trSjSnrmrlJXH3m5v3aHN/2U4gHi4bO/EBLnOC4qBx
+	 YaKC58BrkaWapepzluMiPtUNmX3Hi3+SMKAXWUMR9yYgDzmQNhSk9nehn4oLHt758Wc79
+	 5vKbl+wzuHdjsL67VffnAF6IeZVtBZLodsFkbGKjYlWq+/H1CWE9Fkz5v8wVWuPirBogX
+	 Sf922t9TbXhzwCI3uzsWLhmiu1XgdI0bs+ZHXxh3g0o44Nar1yEELRTp/t+WWUWrXb6OD
+	 lKwtxGLnZnpQyKH4yfJ0H1DmBMsOA9pz9jw0oMGF7ErFyIeEj0kE5lyUs4NbTwXwv6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R9Njj4FE;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uFcDsIMJ;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FBC5606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1AD2606A31D
 	for <linux-bluetooth@vger.kernel.org>; Wed,  9 Dec 2026 09:05:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FBC5606A330
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1AD2606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R9Njj4FE
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb5e3cbf45so900845e9.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uFcDsIMJ
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-48df4f7ccf4so31104f8f.1
         for <linux-bluetooth@vger.kernel.org>; Wed, 09 Dec 2026 01:05:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796807107; x=1797411907; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kPGKUK0zgzVR5/xIgUkMlwCyhjys4QukaYhgJep1IB8=;
-        b=R9Njj4FEDUy5WEGvXf2u0IC6I3iI5f+97RpjKFXwrDINtV3rlamOm+GDRq2FbBzpfP
-         mfU3yuIq+r0sHkGXNF86b7x++edpcGUL+JzBgtP7rW0EZRI93RiuQXtBcRtMWy1twaf/
-         5zUGh80Z+I6VcsR9tjAUZQ+IErJaD+QFn1uSo7NF1K2BsRrfMBQgJ6RN5m4VGQ4LSUqe
-         0FTjfVuKmsByw9HIEs+8rrPiK/Z0wBS0r2SfGcPMGqhCadltlW65THXmIPdfEj30/ozO
-         Y7Ykk+tl3b7GTgAaHN8JkJ7loCII+THwl0mPuEQJ9v97eCQWL2AMSxKT957tNcXne/QJ
-         YXAw==
+        bh=a6Du3nZGIwO/caC3UD53XmBftHS8TmOa6KjQIfF/jZ4=;
+        b=uFcDsIMJtxxrHhcgteSfXGbLUmp6ukmwqlpdi4zpV2J4gqm2HtGYHLR8zWagyy6kc/
+         l3iy/8sF/rcJyk6YJEttdZ0G2KH9INBYEDrsBDtAMmonesACpf449Ql3EZGWbiUE6zKy
+         VfHgyMzmD6VURPexVN9L1E5aN5YoGVnJqUeGP0qnFo3zpFNb4z/GmRFj9jPRvAyvQhJs
+         eAJpYfDGbJmPpOFlqowwUQc9dpQXdpBmtYSObADAzCopR4+3wb5yoKlqBeeqFtFQ4Hdy
+         wXYF3mmH+evU9NIfl3wdFn2YbwnRk3s19qwm+8c0DaSLlFqyWUaJynDK61oaEVa6k5QB
+         73Yw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796807107; x=1797411907;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kPGKUK0zgzVR5/xIgUkMlwCyhjys4QukaYhgJep1IB8=;
-        b=KpZVWeiEHrJYUSKnVBzix2X1oyY4/w14r22xk7C26zxONHHj1RtArs45hvwoykZmzc
-         Y7E26F5WzQiSnrBJppN64hrCCcnYGo1SliUWqf7Z3SrX23fjjrtVVvcL3krUivnyCkyL
-         gwSCUvKSlQEfBS0rW6n8XIvXZXCYef2eo6AhTmSjAjS0clQiLAQJcEZggNdUsg/71Z9C
-         jjofhDUqH3xk6AEwrtb3Rp52JDG76kLBt1eIym+GXaURPt3NXJDYIeXzk8ytPYbuDBgh
-         opM4Z3+KyxRty/KVRCc6oXJQElT9N8DNlekxS6xc0A10hT2uncwCpm8dK0Q3Wm/fb91z
-         AyQg==
-X-Gm-Message-State: AB4q+uHficQpwvzrG1lbgWxg5fGMsbhXTU1JtXklTzRrVHkEQdOmg1Hz
-	6j4Uo2dJWSK2jipaZ5ZXckejs+vdHp6BloaMyJwXyMgap/d6lJFA5HIvwqsJPbVEfAo=
-X-Gm-Gg: AZFdTZeajtP9K0TfsOATAGEkhkyLapaVZWLFvyR+Hk/gB6Bfp4JjRlB3FB/2AmKB6RX
-	5te461Z7F1rpl9O/bK7iZPDLqbWH/Z17TV9bAq1vYd7x3H/esBWabY8//zIjE17PeZkHETkpfF9
-	7c/HYINnOr09/kdv8abkt4Nfu17O/YeQyIpZSyyRpJEVLVn3+gmO1/LBP95wdLtIZLzyg0HCNVg
-	mJZmgITAquRhpxrldM9jwrgRKF//D7UAJklQVfE1u3f82zyfbCmfaLcyywD3Q5KscmSQYNpLjal
-	puDOSrebyMb9Fuqvkcg8jBK4BcQEZjdycDZOT6yXWtjvs0u2WQTj7EQJxQo3OQRBViXDnOJShSH
-	boJnrXRCST3ftSiRn+91uhF3TMQEXm3TfpbLPfGGjxKrn6zW7rc0qmKLwWVkbuV4T9eWHl5gqf1
-	OeoJnHQqp9KSe0dO6PEKmhgNd7aJhck5V4ZGR/tmZcvkMQEgU7aPWvoX8/scB/FQr0Pk2MwYCcH
-	Eq+1McpNIfHDNleep2qr7fyRhC+QGo9NBAZDYlRVTvqvsblOSiFRYxsCk4OE1/Ec2nFhmqLfgZg
-	BtDCAx/HRTI61dhSYHf/DMXbFYcw68iwpGBpQkxd8RpqFEtQr6RdvGTsJg==
-X-Received: by 2002:a05:6000:1863:b0:48a:f5c5:d077 with SMTP id ffacd0b85a97d-4e0f4849800mr1342959f8f.2.1796807106358;
-        Wed, 09 Dec 2026 01:05:06 -0800 (PST)
+        bh=a6Du3nZGIwO/caC3UD53XmBftHS8TmOa6KjQIfF/jZ4=;
+        b=xJNas8BgNcmFLPjeSffQqwvSai7iaY/x2xal4m8JZIt4qFBKHBOY2+Ftyqc+6oJwds
+         hmuZAg+a36QSec2o5bsytm+tewLbXiKxqxwXSjzy2kjLNU8Gg2MG46jkY2zBVNj5E+VF
+         O7SIRt8xr63wxxbpgmyzywovlpcRptYsGL0wE7TBFdRhCHRRQaOwkHCnBF3cxu/cbQ/E
+         qALU/SK26DdxVrax9Q6Xm4eeOiQlwILns0/grPlKz96JkH+DGiMyPgqeWjlqk7WwH+Cg
+         M1oOmJzO2/Kg+Lc16qfBpx37SO3LHmOzXvYBXVQvFwzLMMjXB7UgX+5Ud4OADvwf3Sjf
+         x63w==
+X-Gm-Message-State: AB4q+uHaWL3LLdYA9R30ZPfg97ob1QRuwvhkjNgBc57d87/4G3KRTFJm
+	//JjHzF5qSRrmndNG2q77ChH4IynD5MK6DbTExWUHRdky74aJN7877/JFpVUhCIu8TU=
+X-Gm-Gg: AZFdTZfrN7n+HtJEqDIX1p375/675qXpmzcuvo0qJ7rOirZtepOaCMc5q4XxTE01wv6
+	8hluwJnPJPOQbppEdqry5C2YXZGW2ljHmU9cD+YPjcy5EJkRBGYjkyK4/d8ajN541pVvSZbv+wP
+	GheI+Cdqct7Kwn8C3ATJoCERTH4eVtjiFKUPXLEHTWReKOP7iIp0CFAzwZvNvvcJNnjxVOVSNir
+	xivedoL+UDpfwad9Xxc796sGBOYyFSpacV1gkCa1c9LMkcYOknoHCz4St70GSFIUDJqaLQSCOyZ
+	lWJ+f823aRBEqRUS4AMlDtnTdek2WAbkadbOlM1AaBWxQdrv+FpPQwjlOiBPF3ifiVx+o/JOYhP
+	jxaZ4yS9Hnax7JqtE4AcHrQm/tg+eNaBKu+HAUBnfNCNS8XZ2T84R6thJoCu0ufQlfSxExlAh5l
+	PmQzsN2O0GvPivtfjDCVwg5W0mb3yuSSGMF1kN/a7S5lctt9PvNluHVO38vReMnXp2lnjTTgENy
+	4otfQBKBee5AKX9V9LJk0eNJqVurFK7LWl1Trly8VAvM124MIMHkhXYQam0s7nrUrqH2+F8ROR+
+	HYk2gPdzcbwcPH2IqX3dhxrZxsJoT4kxS55AnuQ4FdtcdEIPhiaFoPZ8
+X-Received: by 2002:a05:6000:2513:b0:4dc:87ee:3565 with SMTP id ffacd0b85a97d-4e0f84239a5mr1214279f8f.6.1796807107042;
+        Wed, 09 Dec 2026 01:05:07 -0800 (PST)
 Received: from schinder.corp.hoffmann-group.com ([2003:8:2:4::5])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02885b26bsm4719519f8f.28.2026.12.09.01.05.05
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02885b26bsm4719519f8f.28.2026.12.09.01.05.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 01:05:05 -0800 (PST)
+        Wed, 09 Dec 2026 01:05:06 -0800 (PST)
 From: Roland Schober <rolandschober1968@gmail.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: Roland Schober <rolandschober1968@gmail.com>
-Subject: [RFC PATCH BlueZ v6 09/14] emulator/btdev: Keep the advertising set after a timeout
-Date: Wed,  9 Dec 2026 10:04:44 +0100
-Message-ID: <20261209090449.175073-10-rolandschober1968@gmail.com>
+Subject: [RFC PATCH BlueZ v6 10/14] emulator/btdev: Keep advertising sets with PA enabled
+Date: Wed,  9 Dec 2026 10:04:45 +0100
+Message-ID: <20261209090449.175073-11-rolandschober1968@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261209090449.175073-1-rolandschober1968@gmail.com>
 References: <20261209090449.175073-1-rolandschober1968@gmail.com>
@@ -97,34 +97,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When the duration of LE Set Extended Advertising Enable ends, the
-emulator sends LE Advertising Set Terminated and frees the advertising
-set. A controller only stops advertising: the set stays until the host
-removes it, and periodic advertising on the set goes on.
+LE Remove Advertising Set and LE Clear Advertising Sets are answered
+with Command Disallowed while periodic advertising is enabled on the
+set, as the specification says.
 
-Disable the set instead, as commit 558c44cda02c ("btdev: Fix removing
-advertising set if it was terminated") did for a set which is
-terminated by a connection.
+The set is the one named in LE Set Periodic Advertising Parameters.
+LE Set Periodic Advertising Enable took any handle so far: it is now
+answered with Unknown Advertising Identifier for a set which does not
+exist, and with Command Disallowed for a set other than the one with
+the parameters.
 
 Assisted-by: Claude:claude-fable-5-2
 ---
- emulator/btdev.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ emulator/btdev.c | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
 diff --git a/emulator/btdev.c b/emulator/btdev.c
-index 3987972ac..fc5cfb1ba 100644
+index fc5cfb1ba..5ea22acbf 100644
 --- a/emulator/btdev.c
 +++ b/emulator/btdev.c
-@@ -5833,7 +5833,8 @@ static bool ext_adv_timeout(void *user_data)
- 	adv->timeout_id = 0;
- 	adv_set_terminate(adv->dev, BT_HCI_ERR_ADV_TIMEOUT, adv->handle,
- 								0x0000, 0x00);
--	le_ext_adv_free(adv);
-+	/* Only the advertising ends, the set stays */
-+	ext_adv_disable(adv, NULL);
+@@ -268,6 +268,7 @@ struct btdev {
+ 	uint16_t le_pa_max_interval;
+ 	uint8_t  le_pa_data_len;
+ 	uint8_t  le_pa_data[MAX_PA_DATA_LEN];
++	uint8_t  le_pa_handle;
+ 	uint8_t  le_ltk[16];
+ 	uint8_t  hdt_def_mic_len;
+ 	uint8_t  hdt_def_format;
+@@ -5990,7 +5991,8 @@ static int cmd_remove_adv_set(struct btdev *dev, const void *data,
+ 		return 0;
+ 	}
  
- 	return false;
- }
+-	if (ext_adv->enable) {
++	if (ext_adv->enable || (dev->le_pa_enable &&
++				dev->le_pa_handle == cmd->handle)) {
+ 		status = BT_HCI_ERR_COMMAND_DISALLOWED;
+ 		cmd_complete(dev, BT_HCI_CMD_LE_REMOVE_ADV_SET, &status,
+ 						sizeof(status));
+@@ -6012,6 +6014,13 @@ static int cmd_clear_adv_sets(struct btdev *dev, const void *data,
+ 	const struct queue_entry *entry;
+ 	uint8_t status = BT_HCI_ERR_SUCCESS;
+ 
++	if (dev->le_pa_enable) {
++		status = BT_HCI_ERR_COMMAND_DISALLOWED;
++		cmd_complete(dev, BT_HCI_CMD_LE_CLEAR_ADV_SETS, &status,
++							sizeof(status));
++		return 0;
++	}
++
+ 	for (entry = queue_get_entries(dev->le_ext_adv); entry;
+ 							entry = entry->next) {
+ 		struct le_ext_adv *ext_adv = entry->data;
+@@ -6048,6 +6057,7 @@ static int cmd_set_pa_params(struct btdev *dev, const void *data,
+ 		dev->le_pa_properties = le16_to_cpu(cmd->properties);
+ 		dev->le_pa_min_interval = cmd->min_interval;
+ 		dev->le_pa_max_interval = cmd->max_interval;
++		dev->le_pa_handle = cmd->handle;
+ 	}
+ 
+ 	cmd_complete(dev, BT_HCI_CMD_LE_SET_PA_PARAMS, &status,
+@@ -6282,7 +6292,12 @@ static int cmd_set_pa_enable(struct btdev *dev, const void *data, uint8_t len)
+ 	if (len != sizeof(*cmd))
+ 		return -EINVAL;
+ 
+-	if (dev->le_pa_enable == cmd->enable) {
++	if (!queue_find(dev->le_ext_adv, match_ext_adv_handle,
++					UINT_TO_PTR(cmd->handle))) {
++		status = BT_HCI_ERR_UNKNOWN_ADVERTISING_ID;
++	} else if (cmd->handle != dev->le_pa_handle ||
++					dev->le_pa_enable == cmd->enable) {
++		/* There is one train, on the set which has the parameters */
+ 		status = BT_HCI_ERR_COMMAND_DISALLOWED;
+ 	} else {
+ 		dev->le_pa_enable = cmd->enable;
 -- 
 2.47.3
 
