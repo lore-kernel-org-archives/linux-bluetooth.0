@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796937131;
-	b=gFsChn1lIgpU6piN0M1nMrLMa8JtH2l0jaHKqozpWOqynYW1nhBY7Cxac0UzraYJdsL2
-	 6wvsVT9jHHSdwd2SRmkNiRvLJ6trPFO0FlxpAmz/4MgoXlNCbD/WYkRQ3rqGZ/IYUjH3P
-	 AOtMKxaK5mEoQR9DJFRdHugGM6ruahhn04aXwRkMaksnxpzrGGOJcsKAFlmBKlugvyh7N
-	 TgpCvmdZOOiVimLKqHwM7BNCOYdkYIaycA5zkSCPxvk91c5gvTb3k1rsxnTyX+Lp4Misg
-	 MoxyEvd0VbL0deYDoIkHfImX+5zqZPu3TjKfCmNj6Yjre7J5NA9YSMgL98yzM/9VHyg==
+	t=1796937132;
+	b=RdyDl5d0sw/hGik9URpN+V+AWCrhOQhv1htP/Y4AthoX5XNLDV+YwlKFqCxMtnXpU60o
+	 /G3awxq6RFSYqIYD2UdAYutcT62khMaV9l8w4Tic1yeRWbKiJpR5WOa06SsYKSMdYTqMf
+	 LJiwQE3kfVRzdgQ9BGn2W6BJPGbaHvJLgEw2Zr/O692MDli4bPTP+zepTMBRZ3S0y+xiQ
+	 LbTbYFgoxo9vPHePrWOOqgFbUrdyZ1pjebYws4h/yrwjDecEx0bs8bNoLMr5ATduLw5b8
+	 gtHQetBxnuhFQj+5gMzraVHHGdHQISCOGx9NeVO8uXJuMU0NXK+mq1bqvkoxWogdkkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937131;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937132;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=bDhmnoyuYiQ0ktUB87HZJmyBGeq7K+Olyfs5lkTyzyI=;
-	b=PLD0larF68ldz30uqMvDGOlAAvcz4wWvA12PoV1PGZHktY01mna1bXB/wuKGceWQZKaZ
-	 F4mUQIbIPOhNNzU+3TdfYHn5k9WXijjhHZDrAOkYsW8+JI8M1UKJXP7ChouedDuF6jNvc
-	 fKBqRAT0BQcrplTU14BLPcEjELNe3wcoQ84GBQmM1h3shsPR/C7pYiWIDJ2GGpy+ER15C
-	 78XxYvymQcMVWDCl47XJh/8ddARXJMunfCqWnw7emtqfNaGskV86MQgXG4u1V1AWONCaz
-	 C5OPhvZot3CJrZwRswigabhahFWJqC7ksO3nIpTUKTSczjEDm0DyEF4wCO43iFWZtOQ==
+	bh=0bquDcaeJAcP/AuSsujZKrr5rcZnNfbqSlhKHzG9nt4=;
+	b=iLW7mDCuF8m5haRXFoYwkzzz0X5FWdvI1Vi/+btvn/wIHUzfgFxt4mv1QwccTAiA2FiS
+	 IJYxbCz8QSSMIhSVbHC7+h9uThKpx82+kWxmsvhiY9h2exfy9GP+Vp03RC6xoS370lTMV
+	 XDop7K4pQaj8sZAtGRu0t1+7hIe8K1GLt8iQ0XjMEMm8IiNGImbDpA62d5Cwx4QqDCuQT
+	 SArJ/9bJ4JcVofywOAg4hrri09UBV8ZXBo4Omzsw4XdX8e8qCa1r3PMfDSDpXvBYQLG7i
+	 HLvV53Vh6EmCTMf8HqYDPDBfgjDaRi91aVi8Vmlmy+d9zyUsvYqSPoESKI6/gWXF8Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FMtumcgY;
-	arc=none smtp.remote-ip=209.85.221.170
-Received: from mail-vk1-f170.google.com (mail-vk1-f170.google.com [209.85.221.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aTkBEhCF;
+	arc=none smtp.remote-ip=209.85.221.171
+Received: from mail-vk1-f171.google.com (mail-vk1-f171.google.com [209.85.221.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9619F606A32E
-	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 21:12:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9619F606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75B88606A330
+	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 21:12:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75B88606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FMtumcgY
-Received: by mail-vk1-f170.google.com with SMTP id 71dfb90a1353d-5f034f191cbso150785e0c.1
-        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 13:12:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aTkBEhCF
+Received: by mail-vk1-f171.google.com with SMTP id 71dfb90a1353d-5c9e7731b34so146378e0c.2
+        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 13:12:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796937130; x=1797541930; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796937131; x=1797541931; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=bDhmnoyuYiQ0ktUB87HZJmyBGeq7K+Olyfs5lkTyzyI=;
-        b=FMtumcgYhI2Ylda3/hd32x5Q4/mILzHCgdMpcVF45iH9TL8R5gl2bZYCd4HS8GDXWG
-         aQP6orYCooNDQsgxvx4x5meN1x9wUzu1ikhA5shZYYYOPPHMZzvgFK5KtsMPfE0ruVmW
-         3VjwFeTl094/BprodnpDtEr6jiQIlp1OuZq6qB+3TaqhxF7J1filY3IWXI+l4AFS1Qi+
-         1KtWATOefZ+yu3zOR4tGppT4HB7kGMYMGd3GjcepdxU757MmPtayai/96U0q7lkpmSRq
-         64hEM2zQ4zjys/OZ2Okgs3894rbiyXtmWji2tyw1k0d28cQHuegvc4m0i6YjJ/f+bqS0
-         XuZA==
+        bh=0bquDcaeJAcP/AuSsujZKrr5rcZnNfbqSlhKHzG9nt4=;
+        b=aTkBEhCFjONtRyJrfCs/EilH232jyR6xIqjvPJmOehlhH+JTYbPeeSlDRKgqqjRq6e
+         5HUrSAgqpSYhy9Dov+uj6JRmSiY/6PduWcoDj0DuT/ciW/nZBkazBzwd1/r5EET+J2ZN
+         Y852XOYIQ+e8Vh0wuZDh9kXffMktx/WmY6zup0P65kRYkcpnUASoz6yiA47H8G1GBBjv
+         zl505Tg7q5lA51xzM7o+uTHH6aQFEzwnwj8abXWYIX2yLIbRX7CloIhoWrmhq5UwcowS
+         BgZZIktJqL1BYNBbqIKzIESBo5CnPbqp5e7QjBcJpexDRLT+fZqss+1nqiMyv9mqdcCm
+         BPlg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796937130; x=1797541930;
+        d=1e100.net; s=20260707; t=1796937131; x=1797541931;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=bDhmnoyuYiQ0ktUB87HZJmyBGeq7K+Olyfs5lkTyzyI=;
-        b=fwPcB9N3QmzCdI6LWDn3tMvBFiOzJQ3nf5cPBb6HUWZLWBtJbL91EMN1tB8ktW79QV
-         AFbkQDHSCnixK0pOcjwtR1PfBah/IoB8An4MYlMhvnSc2fRc3nOfYzaXCM2B3adgeMgm
-         rId7kl4Ieb10Ce+TzwYeb5oLNLfA/m1zSBMOcdPZw5RTXOHi6xafEV4VX59g9Kx6XzBz
-         +cVGWlYEbJaZW4NFmCq2DStfGqTIcPV+dh6YfJZjY1JopVzDui8xamTMKf+ByYee5Dt3
-         NozTtAFuG/pt1nNgbLJNR+FmH9w9L7aC5dlVH8dYriDzqVMPTAaZX6jbhYCrGR3sWmC6
-         Ogmw==
-X-Gm-Message-State: AB4q+uEOmVhP8ThxCVNCdJTRUI9/wOu/heLzjbyri/WriLKrg7xoCXgM
-	5jCK//2bvrRpEWCBrwWS3Q4KakdCX6tFZWYnAI+EJrmukTF9aVMmxeRpREt44b0I
-X-Gm-Gg: AZFdTZdU7D23BJjN9h6Z6aatCbQ/6pv2yTPQZt5XwqRUJ+uCJ3THDU7jqtniIovobap
-	n8dPMqOfjdp9rBYEmzLfbQnloMFmhDscLeEOqy03oj8iVpS7KjtTTzTXtzYGZlupk9odSfVjdQG
-	0INYnWWzplKh54Noy0B38s0uSrb4x52+VlGxkBlJjnCkqXBa2aaAxGZ/l2reLhaHH3aHoVRARLP
-	3uoct4tH6zCjp0woM9yjOF8iRoFj0IZw2yDdMLA/b9o3Gudxoojin+8hykqHS8dHTuM9MNPGQIg
-	WNMRSpmkjPthKiu1CH207Vb9NbaN6KflWGPFmU+f+6vFlVvhIDemEvry2Gxta0gjWA6N3hNvfVy
-	+wcGTEW/GKVBUK1l8lXAkVubi6aU6hejYeitoIiuMSDP/r1/GgT3ZpTctaU5Q5nFKgFyeN3lBmp
-	EqHT8BPZoK//P7wCen5pdK/g48rXtYGRCu2NERwXpDbhWGmXK/LaAwxmWopZsye79VQbzlKVuLd
-	bDWfz8II/obJp3bt5lav6nnqjoluXgTonzidjeD9g2auMbNNo/k5GiPmTjNgcN1Kr6rL5Clnk2P
-	Rd/kOR75lRX/zJ+yQeKkjTxFawZSL+HMQfjWK8fHlzvBsGlfPRLuFTVOyPMMG/bIqRgzW5mKdpu
-	aadE4eu1oELGv1bFWR1EIz/ceblUJ2Zk6Cvp0WvbV00fwvrFsSasS22X1GpiI4LwzMs+/NoYM9X
-	cQ
-X-Received: by 2002:a05:6122:e243:b0:5f0:42e1:d0b2 with SMTP id 71dfb90a1353d-5f067e6977bmr309145e0c.1.1796937130502;
-        Thu, 10 Dec 2026 13:12:10 -0800 (PST)
+        bh=0bquDcaeJAcP/AuSsujZKrr5rcZnNfbqSlhKHzG9nt4=;
+        b=ZXLRrduIoEtZENoIQTxwVmTiQ3Wh0KhI8rcQSqk/nx0aUr4ufEG6I84m7rLfxYyYO2
+         amTzQWA3iJZjJL0trMVkMnfC09kNc7b7fRyXSsO6Maa3GlH7zMXmq7bo1Qig+XDOVkgD
+         gqI8lwHb1Z5YnreKmPkvFltEhyH2NbsWqmfpdjbLQiMDcTbZQZT8+ywNT/qyF7BxV5MR
+         o1O9jnW/ABKKbV32SwC5fpjSKZv8C4muUjZvdlYdWaULZlzJwyDvWM+X5GuegtshkvTF
+         kjSpwx/2pLCudbgymdkkTgAdNMhBq4HE13go971ND7PxaqnifqHSARPdgOxWAg4qogFU
+         FoAw==
+X-Gm-Message-State: AB4q+uEYWneI0V/PzpTCFb1n9eqUcEVHMT7eK3oaEeNAP7VqoI26U+pp
+	K+SfnspdKDmQJjL9J3EyggWkbGzpF+Lax3xoUPjAPaA2JUN9TkgqMchLe25d7N29
+X-Gm-Gg: AZFdTZfGi8F9TTEK/ZbBTmH4I8owc/Nfj1F4or5lcu8etdaHY2Dl4/5+0qui0JrPONs
+	qn3hAbLebfWq7EcBAKhHSqKGsD3v45X6DNVOEk/zfkGLe+nNCCeox312P8AwvwiDJHljVu8LCsG
+	mj29+SNbEI3qQ9ocizEa37BolKra04zdk1FtT8ALCbzDh3h1XSXD1603LO34w0fL24Z8VtBp7kQ
+	PHAbXAM3d2pMxeJ5VMpFqOXDDTz8VpVQhsXYhokPsPBE3Sq2c7xahLmoj8kjgvtc4pbrIti05mI
+	MHQh0kkZPKIioeps52VSMDkN9NwpgHOTyya+ogpB5VgsbSwKTWXKTGGq+hdgUFjKuX+lNpTKYGc
+	tjvxlNYH57jBobZJeC60jlPlPzLF3J/ZLSnVPVxAE6Sr3Sz+my5FQSEhTlYze3Pmi6QtiDDiI6F
+	Ya9FHxlBUJ8EidlLoD6I1lwYN6h2vMIFSk0M0aZnCkiM98Jn/2yF03Mjf2hyPhq7S41frA2y6Za
+	qthEwr0VUL9Xw8dlhNYO0k2WH0BLlzyIteK9rmf4mgmRT6mRb8tfSLruYGreI2odfPvQymH0A7r
+	orHSL6YhgfTyzwkO9nez7ruVGcns2cajxGRhsiTgVt/hoDzWcAru+UHwYner1/HqoPs89KFv5qW
+	aQX43fZTDPh+v7BW5SE42dUUg/INfGgqrfD4mcf7/FW64oPgqLzVd3DU=
+X-Received: by 2002:a05:6122:438c:b0:5f0:433b:6ee4 with SMTP id 71dfb90a1353d-5f06760b88cmr664690e0c.12.1796937131437;
+        Thu, 10 Dec 2026 13:12:11 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f068d5e27csm22509e0c.14.2026.12.10.13.12.09
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f068d5e27csm22509e0c.14.2026.12.10.13.12.10
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 13:12:09 -0800 (PST)
+        Thu, 10 Dec 2026 13:12:10 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v3 15/39] adapter: Power off the controller to switch its mode
-Date: Thu, 10 Dec 2026 16:11:23 -0500
-Message-ID: <20261210211148.3821870-16-luiz.dentz@gmail.com>
+Subject: [PATCH BlueZ v3 16/39] device: Fix accepting profiles before connection is known
+Date: Thu, 10 Dec 2026 16:11:24 -0500
+Message-ID: <20261210211148.3821870-17-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210211148.3821870-1-luiz.dentz@gmail.com>
 References: <20261210211148.3821870-1-luiz.dentz@gmail.com>
@@ -101,85 +100,97 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-BR/EDR can only be enabled or disabled while the controller is powered
-off, so if bluetoothd started with the controller already powered, e.g.
-by a previous instance or another tool, and in another mode than
-ControllerMode, Set BR/EDR was rejected and the controller kept running
-in the mode it was found in, e.g. with BR/EDR enabled in LE mode, or
-with BR/EDR disabled in dual mode, where discovery then fails.
+An ATT channel may be accepted before the MGMT Device Connected event is
+processed, in which case btd_device_is_initiator() tells whether a
+connection attempt of our own is pending rather than whether this
+connection was initiated locally. If the remote connected first, e.g. an
+acceptor reconnecting to its initiator while the initiator connects to
+it, the profiles were accepted as initiator, so the acceptor also acted
+as BAP client and configured the ASEs of the initiator with the same CIG
+and CIS IDs the initiator used for its own streams, which then never
+started.
 
-Power the controller off while switching its mode, and back on after.
+Wait for the connection to be known before accepting the profiles.
 
-Fixes: ef293ef10430 ("core: Add ControllerMode config option")
+Fixes: 73b301372b21 ("device: Fix not setting initiator")
 Assisted-by: OpenCode:claude-opus-5.5
 ---
- src/adapter.c | 33 +++++++++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
+ src/device.c | 25 ++++++++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
 
-diff --git a/src/adapter.c b/src/adapter.c
-index 39f51e4734da..b1ce32523bd8 100644
---- a/src/adapter.c
-+++ b/src/adapter.c
-@@ -10899,12 +10899,31 @@ static void read_exp_features(struct btd_adapter *adapter)
- 	btd_error(adapter->dev_id, "Failed to read exp features info");
+diff --git a/src/device.c b/src/device.c
+index 08a921cef4e5..65db94d1d215 100644
+--- a/src/device.c
++++ b/src/device.c
+@@ -206,6 +206,7 @@ struct btd_device {
+ 	struct btd_bearer *bredr;
+ 	struct btd_bearer *le;
+ 	bool		pending_paired;		/* "Paired" waiting for SDP */
++	bool		pending_accept;		/* Accept on connection */
+ 	bool		svc_refreshed;
+ 	bool		refresh_discovery;
+ 
+@@ -857,6 +858,8 @@ static void gatt_server_cleanup(struct btd_device *device)
+ 
+ static void attio_cleanup(struct btd_device *device)
+ {
++	device->pending_accept = false;
++
+ 	if (device->att_disconn_id)
+ 		bt_att_unregister_disconnect(device->att,
+ 							device->att_disconn_id);
+@@ -3936,6 +3939,8 @@ static void device_update_last_used(struct btd_device *device,
+ 	store_device_info(device);
  }
  
-+static bool mode_mismatch(struct btd_adapter *adapter,
-+						uint32_t missing_settings)
-+{
-+	switch (btd_opts.mode) {
-+	case BT_MODE_DUAL:
-+		return missing_settings &
-+				(MGMT_SETTING_LE | MGMT_SETTING_BREDR);
-+	case BT_MODE_BREDR:
-+		return (missing_settings & MGMT_SETTING_BREDR) ||
-+			(adapter->current_settings & MGMT_SETTING_LE);
-+	case BT_MODE_LE:
-+		return (missing_settings & MGMT_SETTING_LE) ||
-+			(adapter->current_settings & MGMT_SETTING_BREDR);
-+	}
++static void device_accept_gatt_profiles(struct btd_device *device);
 +
-+	return false;
-+}
-+
- static void read_info_complete(uint8_t status, uint16_t length,
- 					const void *param, void *user_data)
+ void device_add_connection(struct btd_device *dev, uint8_t bdaddr_type,
+ 							uint32_t flags)
  {
- 	struct btd_adapter *adapter = user_data;
- 	const struct mgmt_rp_read_info *rp = param;
- 	uint32_t missing_settings;
-+	bool power_cycle = false;
- 	int err;
+@@ -3972,6 +3977,9 @@ void device_add_connection(struct btd_device *dev, uint8_t bdaddr_type,
+ 	state->connected = true;
+ 	state->initiator = flags & BIT(3);
  
- 	DBG("index %u status 0x%02x", adapter->dev_id, status);
-@@ -10973,6 +10992,17 @@ static void read_info_complete(uint8_t status, uint16_t length,
- 	missing_settings = adapter->current_settings ^
- 						adapter->supported_settings;
++	if (dev->pending_accept)
++		device_accept_gatt_profiles(dev);
++
+ 	if (dev->le_state.connected && dev->bredr_state.connected)
+ 		return;
  
-+	/* BR/EDR can only be switched while powered off, so if the mode
-+	 * the controller was left in, e.g. by a previous instance, does not
-+	 * match the configured one, power it off while switching it.
+@@ -4087,6 +4095,7 @@ void device_remove_connection(struct btd_device *device, uint8_t bdaddr_type,
+ 	state->connected = false;
+ 	state->initiator = false;
+ 	state->disconn_reason = reason;
++	device->pending_accept = false;
+ 	device->general_connect = FALSE;
+ 
+ 	device_set_svc_refreshed(device, false);
+@@ -4923,9 +4932,23 @@ static void device_add_gatt_services(struct btd_device *device)
+ static void device_accept_gatt_profiles(struct btd_device *device)
+ {
+ 	GSList *l;
+-	bool initiator = btd_device_is_initiator(device);
++	bool initiator;
+ 	GSList *services;
+ 
++	/* Whether the connection was initiated locally is only known once
++	 * the MGMT Device Connected event has been processed: an ATT channel
++	 * may be accepted before, e.g. while a connection attempt of our own
++	 * is still pending and the remote connects first, so wait for it.
 +	 */
-+	if ((adapter->current_settings & MGMT_SETTING_POWERED) &&
-+				mode_mismatch(adapter, missing_settings)) {
-+		set_mode(adapter, MGMT_OP_SET_POWERED, 0x00);
-+		adapter->current_settings &= ~MGMT_SETTING_POWERED;
-+		power_cycle = true;
++	if (!device->le_state.connected && !device->bredr_state.connected) {
++		DBG("Waiting for the connection to accept profiles");
++		device->pending_accept = true;
++		return;
 +	}
 +
- 	switch (btd_opts.mode) {
- 	case BT_MODE_DUAL:
- 		if (missing_settings & MGMT_SETTING_LE)
-@@ -11024,6 +11054,9 @@ static void read_info_complete(uint8_t status, uint16_t length,
- 			(missing_settings & MGMT_SETTING_FAST_CONNECTABLE))
- 		set_mode(adapter, MGMT_OP_SET_FAST_CONNECTABLE, 0x01);
- 
-+	if (power_cycle)
-+		set_mode(adapter, MGMT_OP_SET_POWERED, 0x01);
++	device->pending_accept = false;
++	initiator = btd_device_is_initiator(device);
 +
- 	err = adapter_register(adapter);
- 	if (err < 0) {
- 		btd_error(adapter->dev_id, "Unable to register new adapter");
+ 	DBG("initiator %s", initiator ? "true" : "false");
+ 
+ 	/* Accept in profile priority order */
 -- 
 2.56.1
 
