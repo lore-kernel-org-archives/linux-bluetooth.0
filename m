@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796898759;
-	b=JAzq7HB5+27C0h6gdNm6hT68YOFYHXPPgiikmSfXtkML2sof1a5RxTAcXeTF+1kY2oXZ
-	 oVPaJ0EknjavFR0OR6+z+Q1jdeuTS5xYaZCTESHalXY1xqffXewgnw6hbaa5BW9LuTMqM
-	 uWiSh8YmHH0kMcqqtx+ywBORn7qIczh7ii1+bthnsyxCFMO5xtjgloLB3g+d5d9TugNfd
-	 VdmRBWUVKJMr79yh2Oe+2CXhiJdhQn1qBKRSt+cnDye4quHzO3BgJCKbqHrqlXRDSCq5T
-	 ye5g8sESdigUrN9i7gD1Utq8mrMS/ofteoamlG0TNzwhkh/AqSsWGkOqomSdQfNKnWQ==
+	b=h8Wdim1oAhHd8jGcyKsK1IJhvAArwa1a767eRU3oNWGNbySw2yoViX+bFT5Fj0wQS4lU
+	 bguNBxQ4P+19VwGKyeyO3mVMMU+dNzw4FzPkev68fmYOBeD0OWQP+pObQnqkW/xM6YhuJ
+	 KHvCm1GFVYakRTYaCYt2YSQn9kdmRLyaXm+5nmzQBSRCHfaz9gagos1aaM7MpWConGo8g
+	 KnPj4aggIAgpy5ccgZPrIpxzK9lLscyucNOC+oReZR1ws3nbzuO82ZtIgDWslzoqj0yAS
+	 HILbSUiR5jlxmuat/cOJqSebg4O0p559UD5VnVyl+gmYZzeWULzFnopDhrHguLBKjrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796898759;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=D7nno6EUUypUkbRmfVbiDkPklRoxlIfwDjf3nWt/PH0=;
-	b=RFQtwX/QHwonO9q/2uJql/SzRvgmv+zkxsqFfZA+23cgmuy6NfM7QoeosspV2SzTv5RT
-	 7lIrhuiQcNB1Ts7zQcFTPHkFDyZBsu73HF7VEpNe/T0lfJC+X1EiXFzzA+pnyYr5HjsOL
-	 1DUrKVUeY5heDJrkvyqDfsM2p9piR+4MuFqTtDTu1Q4vvblyc5OpMaPN8TE40MBJ++vsC
-	 toOMG+5hQHdJPgFBKRZMrkz+tUf2dI/DLPbQdy9CjElucR8yw/KA4AdiAzKUIKP9WEYS2
-	 sYAiOJvywHDXmOrCIYvsqkpNZCL6ciTf9lmUfSTySLFqQWIgE6/J+t2hMxXtKxzyKJA==
+	bh=KCRm9N3OzOoWDRKoumi9gwY5B9DaVHlGBnQFFDufRoI=;
+	b=uFQ61XNtqBrHUcQPnDBcL8rrQ+2WrSmdI14DNtw73MjoiPDR0xurlYYa8oAUkDTjPqOm
+	 7Iv6JjG+9pWGWs+dbMt2uu6chnsApagMn5k7bANtL8Zo9zZ6VWxR8Vgxsq66UCZtx7yL9
+	 RaR+AiULwKFjX1pbzovc0WGRjIoX64GPWrZHeoxdxhwg0pejkLj1chL8CCINMXw5Vqt53
+	 /+Y2GLo2lcF15gxwb5FXwfPXf34axhvUq6B0dT1IPUXGyCRjQlmibUeP/5vJZnniJ7oO5
+	 Y3iIi34P+N8iFAIOrF/Gspag5zrWiaFdPHA3q9rlysOmtFkSLKAKUCFx3E2iMfR1Uzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=streamunlimited.com;
 	spf=pass smtp.mailfrom=streamunlimited.com;
-	dkim=pass header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=eXW6izVq;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=DVAyOB81;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE435606A323
-	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 10:32:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE435606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E2CB606A32F
+	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 10:32:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E2CB606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=streamunlimited.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=streamunlimited.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=eXW6izVq
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a35ac4475dso14466155e9.2
-        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 02:32:38 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=DVAyOB81
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so1532824f8f.1
+        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 02:32:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=streamunlimited.com; s=google; t=1796898757; x=1797503557; darn=vger.kernel.org;
+        d=streamunlimited.com; s=google; t=1796898758; x=1797503558; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=D7nno6EUUypUkbRmfVbiDkPklRoxlIfwDjf3nWt/PH0=;
-        b=eXW6izVqC+tXZpLHoAgXgXAUmCwRQSQF9YiJmcCeONL1SEMn77VVVsqtUw1uXo47Gz
-         TJheGE5IgXqX34vXRSBwazPg2BJlE3LSA9Wu2XBOQXcG8bdwZeWJp6K5Aror6iyXCUiv
-         4VP/fZ+IoXSAi8DJ6vXYefQkvuWU2u/U+6Vq4=
+        bh=KCRm9N3OzOoWDRKoumi9gwY5B9DaVHlGBnQFFDufRoI=;
+        b=DVAyOB81Gtm0Ux9qxSwBBgZMKaJHfo5OQWWlfr7xoaX/OPkUDS8Q0DVHA7Ii1SMhnx
+         KUjTIS1eB3A9DpIdFp5eAByQCcCqzEVATReqsxb6uAmrJ7tqt7UG1RI/oub7RGtF5EhI
+         u2Mukbv99zsONH974vNcOUrb/LGMidxLuk7sk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796898757; x=1797503557;
+        d=1e100.net; s=20260707; t=1796898758; x=1797503558;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=D7nno6EUUypUkbRmfVbiDkPklRoxlIfwDjf3nWt/PH0=;
-        b=OIwePaqh2cg4YUch2LmPRUYwOTZbL+gydesNHDdyQqknqcZY03wb4IJ6wv/q1/QgXc
-         F+PrUxRrLeIiCj9xk6HqT1/ZiqDNbffWKs3Q+pCus4zlEuHbCS4Zuc+FIXdo6GAa2XU4
-         I5RkB9ft49npLzj0+cpCj9gedENxHwdViCc0Y0yeSzTx0z1s+MuF57NSVFl7e11YyVXI
-         B3voW+s1S5o+nPR/0c0t5YnzwNsRf+vfAsuhCaC3GhlHtjlRruuDOZ2j6zGKf5E85wGx
-         8rGFAjdgI3eXzURBN59G3TP3Ki19hBX5+R5jImybbv0DyJjBQdYZp119nxAFhK0RwgIP
-         6agA==
-X-Gm-Message-State: APuU4Z8ei1fRiawkjZkwxFdFKdZwPcSh1c6uyn98P9P+y9x/aCEaMmXt
-	fCJz1wDYxyG6luPNnzpuP+yUYQQk24m9GqTPKLUyz+c49MkDiIyBKtwtUwclGC758JbWuE7C0FI
-	xs0EbQHI=
-X-Gm-Gg: AZFdTZcQzanyOCT5jmr1muvopfdu5jnEknliUuO3Uk1rzHylv7tRg7WAUfYFoVfX+oG
-	UgEZf3MPrMDMJDUjpFpr7LsxC7ZxC6XrVY2dZC/ta5RaYuXzycv4MF1uqL2l38huU3myjnD/49u
-	hz6NTzacDMmUoMtp9O9Emqy4xGc/IcaIm00dSnBcfXhkKZ3vPNqc3voDvDu4Jx311VtKj/Qv4Te
-	YaRYiCa3/6xitajjKteZSeeSt24FdTjQsIFxW7UkxIpgnslglHlhWBaDvqUFEXsS2h48fFiUzy/
-	JQMcZubDPtH6/hsfW0/iLsQtHlMbNWkptmqZ7WXyh7pzFG1qlgc5RRQfZWw1/VQRcYR4F1xR3nu
-	vBlczHjRwI7cAI/l4+c6BJ4DnpGtrDf7UPz3/L2FxhMBUPNykdFqBpQPTX7aMK3e49EKzyDsyx1
-	3hbFJfK0QMeyaM4Dk5oViYGmeM9JO71+JULd9ylYkrdlMrZLdU2MWNg6EDTSsjwAnSWheAxAcdF
-	wt95VTVb5mvT5iuXbL6/pNTTxI11m5dFLUckDNNSnzdTbK/n6dDa4kAdUgjEnhpgbfkxa5bU1FN
-	dPvo4wGBEPhoN6V/KeEOaHMgG3gUaSpXkc4ObFbk/vfcNjtMOg==
-X-Received: by 2002:a05:600c:198a:b0:4bb:7987:fbc4 with SMTP id 5b1f17b1804b1-4bc0ed1d0ecmr98170385e9.19.1796898757182;
+        bh=KCRm9N3OzOoWDRKoumi9gwY5B9DaVHlGBnQFFDufRoI=;
+        b=rf1iw2yI6aRT4nbLxVQ+iONBi2UTN6mQWVK7zmlPX7AwUY4xRFB8ctgSmSjLWP5d7e
+         yiWji0QS+nsvZEAWAq//GSd8wJSGPlzSxKSTS8bduleHZ8PJJENUm4Zw21f/00ivGFNX
+         WFO9dJ3wfO6DKeIRSXUdi2qmaf4twY1NdKpyodEuJjxlbSuI7vYxJ/3ab1rPmSmBB19Q
+         uYjHVGgatRQJht1SY5MVb4GQxN70BgH7PQxhCnSUnRkw+NgT1mVcZfmL5aMei7RyhJdP
+         3V4zkGmh+Djy4qaLjlHSyKlsPOHkRCZDGTuKwLh4mUcfQ8DLGti2XYJKJtl9dRQkIBJn
+         qGEg==
+X-Gm-Message-State: AB4q+uGLOOHg78A87M44EmgydiZ9Z5pnHtwFx3ozQiOxoLmDOlNXJul0
+	sEqO1F9iLEidYaqwM6NwviJeAFNcL04nwgGVezFBhtvXML7+8h70q7WjWIGO/3/YERzPllMXKCQ
+	9L6Bxxtk=
+X-Gm-Gg: AZFdTZdX2tMjew1Ay6/XL7LMCMnpg92mahnELOFyelHhyonSq67FI95yDIyEZTYg7vb
+	hm0nmzijXrOnzh2bxB0EPuNJZCB3pSgbMreak1L2887oQMxRY1iKrDeXI5zOcJgZZyBlOQ6nmAk
+	Jy0WOBVa3KEYGFZg9Lu8JEwnPQ7bnWr+js7mRiJ1MS890q7qz8xKcgdAvrAidXlrDytiFQBZ0wD
+	5JNK+Y43kA+3dmFsB9ogKCpgLDVVFEHhROAbRrZr/HEawAoWzzJxqDabYiSQid2DuSgYhxC07tR
+	YVrEp9PQ0oluA5PLHEz73kn/1i4u86yYrtR9ubIk1MwLysBP236lwcEyLA8M4mtAAv8/jXsct+r
+	sQ+vLGnXLHfOIDvlwz8mXPCvNSyT/1nQv2grEXM7kgG501JOl2jLR1/jJDD46j1qbRAIcO/aLJR
+	N51HA79LBwPdXgayWjK0SFrXyXByp44fsy4aXOMQ6pxdiG2wdv7nwLPWDMbwptcayczCOR8A7vi
+	nFRpLyNLkQU8QDnNuSpoct1dr1ojyD0jVlvm+1QoJgCvV4R7hkdabDbC8yY8+HoPu1sph76ru0s
+	FlKTniiB97CWoWcLHL8wYk5Gcwxjxqf1bR3x8f8qFABvne+LzA==
+X-Received: by 2002:a5d:5d04:0:b0:48e:5d33:da5c with SMTP id ffacd0b85a97d-4e03f9b972emr7915041f8f.1.1796898757705;
         Thu, 10 Dec 2026 02:32:37 -0800 (PST)
 Received: from SMI-ubuntu.sueba ([2a01:390:0:101:8996:de84:bbe9:eb7f])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca6c2bsm12773723f8f.5.2026.12.10.02.32.36
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca6c2bsm12773723f8f.5.2026.12.10.02.32.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:32:36 -0800 (PST)
+        Thu, 10 Dec 2026 02:32:37 -0800 (PST)
 From: Simon Mikuda <simon.mikuda@streamunlimited.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: Simon Mikuda <simon.mikuda@streamunlimited.com>
-Subject: [PATCH BlueZ v5 07/10] player: Fix missing Name of listed Now Playing items
-Date: Thu, 10 Dec 2026 11:32:21 +0100
-Message-ID: <20261210103224.491173-8-simon.mikuda@streamunlimited.com>
+Subject: [PATCH BlueZ v5 08/10] avrcp: Fix NumberOfItems set from a reply for another folder
+Date: Thu, 10 Dec 2026 11:32:22 +0100
+Message-ID: <20261210103224.491173-9-simon.mikuda@streamunlimited.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261210103224.491173-1-simon.mikuda@streamunlimited.com>
 References: <20261210103224.491173-1-simon.mikuda@streamunlimited.com>
@@ -95,81 +95,246 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A track change creates the Now Playing item of the new track by its UID
-alone, without a name. When the folder is listed afterwards,
-media_folder_create_item() finds that item by its UID and returns it as
-it is, so the current track, and any track played before, are listed
-without a Name.
+The GetTotalNumberOfItems reply does not say which folder it counts, and
+the client may change folder or player before it arrives. The reply then
+sets NumberOfItems of whichever folder is current by then.
 
-To reproduce, browse a target with a Now Playing list, change the track
-to one of its items, and list Now Playing:
+To reproduce, change folder to /Filesystem, to another folder and back
+to /Filesystem before the replies arrive: the reply for the other folder
+sets NumberOfItems of /Filesystem.
 
-  btmon: AVRCP: GetItemAttributes: len 0x000c
-  btmon: Scope: 0x03 (Now Playing)
-  btmon: UID: 0x0000000000000002 (2)
-  bluetoothd: profiles/audio/player.c:media_player_set_playlist_item() 2
-  media_folder_create_item() (null) type audio uid 2
-  ...
-  btmon: AVRCP: GetFolderItems: len 0x00e5
-  btmon: Name: Blue Morning
-  btmon: Name: Green Afternoon
-  media_folder_create_item() Blue Morning type audio uid 1
-  avrcp_list_items_rsp() start 0 end 1 items 2 total 2
+Keep the player and directory path each request was sent for, and drop
+the reply when that directory is no longer the player's current folder.
 
-Item 2, "Green Afternoon", the current track, is listed without a Name.
-
-Set the name of an existing item when it is listed, and report its
-Metadata as changed too when it has none, since the name is then its
-Title.
-
-Fixes: b18723a18e8f ("audio/player: Create item on media_player_set_playlist_item")
+Fixes: f17d3a2c3b0d ("audio/avrcp: Add support for GetTotalNumberOfItems")
 Assisted-by: Claude:claude-opus-5-5
 ---
- profiles/audio/player.c | 23 ++++++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+ profiles/audio/avrcp.c   | 72 ++++++++++++++++++++++++++++++++--------
+ profiles/audio/player.c  |  6 ++--
+ profiles/audio/player.h  |  1 +
+ unit/test-media-player.c |  9 +++--
+ 4 files changed, 69 insertions(+), 19 deletions(-)
 
-diff --git a/profiles/audio/player.c b/profiles/audio/player.c
-index bfc51ac4b..07f4d4f78 100644
---- a/profiles/audio/player.c
-+++ b/profiles/audio/player.c
-@@ -1876,6 +1876,24 @@ void media_item_set_playable(struct media_item *item, bool value)
- 					MEDIA_ITEM_INTERFACE, "Playable");
+diff --git a/profiles/audio/avrcp.c b/profiles/audio/avrcp.c
+index b81a4dc7e..4da2f18dc 100644
+--- a/profiles/audio/avrcp.c
++++ b/profiles/audio/avrcp.c
+@@ -265,6 +265,13 @@ struct avrcp {
+ 	uint8_t transaction;
+ 	struct pending_pdu *pending_pdu;
+ 	unsigned int svc_complete_id;
++	GSList *total_items_reqs;
++};
++
++struct total_items_req {
++	struct avrcp *session;
++	struct avrcp_player *player;
++	char *dir_path;
+ };
+ 
+ struct passthrough_handler {
+@@ -3559,50 +3566,66 @@ static int ct_add_to_nowplaying(struct media_player *mp, const char *name,
+ 	return 0;
  }
  
-+static void media_item_set_name(struct media_item *item, const char *name)
++static void total_items_req_free(void *data)
 +{
-+	if (name == NULL || g_strcmp0(item->name, name) == 0)
-+		return;
++	struct total_items_req *req = data;
 +
-+	g_free(item->name);
-+	item->name = g_strdup(name);
-+
-+	g_dbus_emit_property_changed(btd_get_dbus_connection(), item->path,
-+					MEDIA_ITEM_INTERFACE, "Name");
-+
-+	/* Without metadata, get_metadata() reports the name as Title */
-+	if (item->metadata && g_hash_table_size(item->metadata) == 0)
-+		g_dbus_emit_property_changed(btd_get_dbus_connection(),
-+					item->path, MEDIA_ITEM_INTERFACE,
-+					"Metadata");
++	g_free(req->dir_path);
++	g_free(req);
 +}
 +
- static struct media_item *media_folder_create_item(struct media_player *mp,
- 						struct media_folder *folder,
- 						const char *name,
-@@ -1886,8 +1904,11 @@ static struct media_item *media_folder_create_item(struct media_player *mp,
- 	const char *strtype;
+ static gboolean avrcp_get_total_numberofitems_rsp(struct avctp *conn,
+ 					uint8_t *operands, size_t operand_count,
+ 					void *user_data)
+ {
+ 	struct iovec iov = { operands, operand_count };
+-	struct avrcp *session = user_data;
+-	struct avrcp_player *player = session->controller->player;
+-	struct media_player *mp = player->user_data;
++	struct total_items_req *req = user_data;
++	struct avrcp *session = req->session;
++	struct avrcp_player *player = req->player;
+ 	uint32_t num_of_items = 0;
+ 	uint16_t uid_counter;
+ 	uint8_t status;
  
- 	item = media_folder_find_item(folder, uid);
--	if (item != NULL)
-+	if (item != NULL) {
-+		/* media_player_set_playlist_item() creates it unnamed */
-+		media_item_set_name(item, name);
- 		return item;
+-	if (operands == NULL)
+-		return FALSE;
++	session->total_items_reqs = g_slist_remove(session->total_items_reqs,
++									req);
++
++	if (!operands || !g_slist_find(session->controller->players, player))
++		goto free;
+ 
+ 	if (!avrcp_pull_browsing_header(&iov) ||
+ 			!util_iov_pull_u8(&iov, &status))
+-		return FALSE;
++		goto free;
+ 
+ 	if (status == AVRCP_STATUS_OUT_OF_BOUNDS)
+ 		goto done;
+ 
+ 	if (status != AVRCP_STATUS_SUCCESS)
+-		return FALSE;
++		goto free;
+ 
+ 	if (!util_iov_pull_be16(&iov, &uid_counter) ||
+ 			!util_iov_pull_be32(&iov, &num_of_items))
+-		return FALSE;
++		goto free;
+ 
+ 	player->uid_counter = uid_counter;
+ 
+ 	if (!num_of_items)
+-		return FALSE;
++		goto free;
+ 
+ done:
+-	media_player_total_items_complete(mp, num_of_items);
++	media_player_total_items_complete(player->user_data, req->dir_path,
++							num_of_items);
++free:
++	total_items_req_free(req);
+ 	return FALSE;
+ }
+ 
+-static void avrcp_get_total_numberofitems(struct avrcp *session)
++static void avrcp_get_total_numberofitems(struct avrcp *session,
++							const char *dir_path)
+ {
+ 	uint8_t buf[AVRCP_BROWSING_HEADER_LENGTH + 1];
+ 	struct avrcp_player *player = session->controller->player;
+ 	struct avrcp_browsing_header *pdu = (void *) buf;
++	struct total_items_req *req;
+ 
+ 	memset(buf, 0, sizeof(buf));
+ 
+@@ -3611,8 +3634,20 @@ static void avrcp_get_total_numberofitems(struct avrcp *session)
+ 
+ 	pdu->params[0] = player->scope;
+ 
+-	avctp_send_browsing_req(session->conn, buf, sizeof(buf),
+-				avrcp_get_total_numberofitems_rsp, session);
++	/* The player and its folder may change before the reply */
++	req = g_new0(struct total_items_req, 1);
++	req->session = session;
++	req->player = player;
++	req->dir_path = g_strdup(dir_path);
++
++	if (avctp_send_browsing_req(session->conn, buf, sizeof(buf),
++				avrcp_get_total_numberofitems_rsp, req) < 0) {
++		total_items_req_free(req);
++		return;
 +	}
++
++	session->total_items_reqs = g_slist_prepend(session->total_items_reqs,
++									req);
+ }
  
- 	strtype = type_to_string(type);
- 	if (strtype == NULL)
+ static int ct_get_total_numberofitems(struct media_player *mp, const char *name,
+@@ -3636,7 +3671,7 @@ static int ct_get_total_numberofitems(struct media_player *mp, const char *name,
+ 	else
+ 		player->scope = 0x01;
+ 
+-	avrcp_get_total_numberofitems(session);
++	avrcp_get_total_numberofitems(session, name);
+ 
+ 	return 0;
+ }
+@@ -4557,6 +4592,8 @@ static void session_destroy(struct avrcp *session, int err)
+ 	if (session->position_timer > 0)
+ 		timeout_remove(session->position_timer);
+ 
++	g_slist_free_full(session->total_items_reqs, total_items_req_free);
++
+ 	if (session->controller != NULL)
+ 		controller_destroy(session);
+ 
+@@ -4619,6 +4656,13 @@ static void state_changed(struct btd_device *device, avctp_state_t old_state,
+ 
+ 		break;
+ 	case AVCTP_STATE_CONNECTED:
++		/* AVCTP drops the requests of a closed browsing channel */
++		if (session && old_state == AVCTP_STATE_BROWSING_CONNECTED) {
++			g_slist_free_full(session->total_items_reqs,
++							total_items_req_free);
++			session->total_items_reqs = NULL;
++		}
++
+ 		if (session == NULL || session->control_id > 0)
+ 			break;
+ 
+diff --git a/profiles/audio/player.c b/profiles/audio/player.c
+index 07f4d4f78..9802e52bb 100644
+--- a/profiles/audio/player.c
++++ b/profiles/audio/player.c
+@@ -758,11 +758,13 @@ done:
+ }
+ 
+ void media_player_total_items_complete(struct media_player *mp,
+-							uint32_t num_of_items)
++						const char *dir_path,
++						uint32_t num_of_items)
+ {
+ 	struct media_folder *folder = mp->scope;
+ 
+-	if (folder == NULL)
++	/* The scope may have changed while the request was in flight */
++	if (folder == NULL || g_strcmp0(folder->item->name, dir_path) != 0)
+ 		return;
+ 
+ 	if (folder->number_of_items != num_of_items) {
+diff --git a/profiles/audio/player.h b/profiles/audio/player.h
+index dcd7df286..ee8c40a67 100644
+--- a/profiles/audio/player.h
++++ b/profiles/audio/player.h
+@@ -108,6 +108,7 @@ void media_player_change_folder_complete(struct media_player *player,
+ 						int ret);
+ void media_player_search_complete(struct media_player *mp, int ret);
+ void media_player_total_items_complete(struct media_player *mp,
++						const char *dir_path,
+ 						uint32_t num_of_items);
+ 
+ void media_player_set_callbacks(struct media_player *mp,
+diff --git a/unit/test-media-player.c b/unit/test-media-player.c
+index ef2d5dff3..ba10e5175 100644
+--- a/unit/test-media-player.c
++++ b/unit/test-media-player.c
+@@ -142,10 +142,12 @@ static void number_of_items_reply(DBusPendingCall *call, void *user_data);
+ 
+ static gboolean complete_total_items(gpointer user_data)
+ {
++	const char *dir_path = user_data;
++
+ 	if (context == NULL)
+ 		return FALSE;
+ 
+-	media_player_total_items_complete(context->mp, TOTAL_ITEMS);
++	media_player_total_items_complete(context->mp, dir_path, TOTAL_ITEMS);
+ 
+ 	call_get_number_of_items(&context->pending2, number_of_items_reply);
+ 
+@@ -158,7 +160,7 @@ static int test_search(struct media_player *mp, const char *string,
+ 	return 0;
+ }
+ 
+-static int test_total_items(struct media_player *mp, const char *name,
++static int test_total_items(struct media_player *mp, const char *dir_path,
+ 							void *user_data)
+ {
+ 	struct context *ctx = user_data;
+@@ -166,7 +168,8 @@ static int test_total_items(struct media_player *mp, const char *name,
+ 	ctx->total_items_calls++;
+ 
+ 	if (ctx->check_total_items)
+-		g_idle_add(complete_total_items, NULL);
++		g_idle_add_full(G_PRIORITY_DEFAULT_IDLE, complete_total_items,
++						g_strdup(dir_path), g_free);
+ 
+ 	return 0;
+ }
 -- 
 2.43.0
 
