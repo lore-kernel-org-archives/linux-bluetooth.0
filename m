@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796937133;
-	b=r2uNIbLLgUg3o6/Mz5xruuvQTySIP0YnBOn3XfpNo18/K9MpYNQc5FkpSwiKeo4EnVqM
-	 MihxyhHPLEZnSWUdLYdAN3MBX8YMjhgCzsPyOycvuMKp824JH533VNbDNimz/9jNt0y2E
-	 5HRLuyzxnEdrzp2HaGakAgm37TmuZk5gr2aeWzer8bYpBmbamhW5WdprnwlPTeRFWrZqy
-	 YOLVUALNd0lrPAEI+wBpTd+26OZgM9GTPQAudij8e/kLxrMkRGDMPae/vcoMxl0qlHKNt
-	 pypCvwULsW8USBfNgY5y5JCP1uDs9500L1qx2w8UDodmkVC6tYHzJ9yWtD+uyaOaZlg==
+	t=1796937134;
+	b=3iO6ZUqAz8IEnpI/146EE2q1B4n76fJEvT6GlD1JNCcvv+jmQpshVKKRtoFX+Lkg0pqZ
+	 XBtqkAQ8dh4X3zbT8Eiic5CV+Fp2XgJPPkYYFOfr0yN/p8GEWQhB3Hun7oOqhpeDf+Qgz
+	 hPHGp+6ScSdGWxRhfD2u3FNTyfNqvTeDO9yULAXpinBJwIoATZcBwqb8blAJn6PO3Ca9m
+	 OKraRvHlSg0bSNj5fH1Q+TgASBTAVRfSkWe48eEy2q58rE4ehwzB20lW3AgYxTCJbMpzi
+	 suNxa2Eb0aRz0bsVDy22BUm6SrI41tsgZldtnybUt3nhZ1olp0yN4kwZU1+T395dS8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937133;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937134;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=cdZaW+EythLx4YEnKm3dwHy4PgFIgF4yTIowY5u4VCU=;
-	b=1TRTzfxNhMfrkWvYKYJwWOEHxxEJc9s9RTS0+5x4V+5hZlFdTqV5q1P+Pgx2G3K198Cf
-	 Utmj+Kl5vWRXe6Ro9xQ47iAIm7laO5e3jWe7XTLAvAab9PNadl2KLd1BEdqg3O9SrKys6
-	 CfKDeO7iU6aquZFUlN51YQaoXH2fosLAkykiUvjN7sTCuk0RsMlHYU9nq8FKHUG6Wuuph
-	 aEeE5CGxOSalMXOLyYZrrWGPj7xlKm9kFNl3GWrLZ0NiExjwLuprh8scbPt5ReQSXKaX9
-	 LlUpmDZALK6ySV5UsWL4AQMlynLSJqysl1ApffFH+OLTiTgnvT6tYNILDLwkzVRuomA==
+	bh=uLtWGrJbzkgqrh4gYGjA0fjo5h5UDoYSUnGTNlL7CrQ=;
+	b=LjJ/hNOmUHXisiUtGO6QCOxGHquizKb9VlqIqiuGR4hzedpIKDaHiEtT49ArvVbhtGs2
+	 +kEuwRC07enTb1eLCwRwXozlIgONrgiLQnlVVHtKyhp3JRh6FJmXxJqL+T3SIwbqBUXZo
+	 K7fSxsrkrBy4H+zp5dp+88a3QAmu+hVdLoF6GxW+1qVoko67VOOLH7mQ9sz2j0l967ilb
+	 DNlz9QWxLJlopeTWdS7apAKIcLRtBVY1XzZ/D0gg1gBcnwU3liNPvfn+wesHgF6uSCGwB
+	 zbm7/6co/7A7l2BUs6RRhdap5CwIZaLdMkHr5ycPZsnUFG+QgQZI66sucJpOQguGc3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Pm6R1A/C";
-	arc=none smtp.remote-ip=209.85.221.171
-Received: from mail-vk1-f171.google.com (mail-vk1-f171.google.com [209.85.221.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dNKtocK5;
+	arc=none smtp.remote-ip=209.85.221.176
+Received: from mail-vk1-f176.google.com (mail-vk1-f176.google.com [209.85.221.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FA9D606A32D
-	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 21:12:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FA9D606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F694606A329
+	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 21:12:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F694606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pm6R1A/C
-Received: by mail-vk1-f171.google.com with SMTP id 71dfb90a1353d-5f0394b923aso126186e0c.3
-        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 13:12:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dNKtocK5
+Received: by mail-vk1-f176.google.com with SMTP id 71dfb90a1353d-5f04aa0b54fso126927e0c.3
+        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 13:12:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796937132; x=1797541932; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796937133; x=1797541933; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=cdZaW+EythLx4YEnKm3dwHy4PgFIgF4yTIowY5u4VCU=;
-        b=Pm6R1A/CM4cbiMvBdEJXv/b4VoVidjvKkLANit2PHXJ+2JC+gBke8Uu3nf1F5UWu9L
-         cD67XtrMPVR2HY4kvoFT+e2jQzelPtmUcU3wMLmUA7Q8m0eOwOtITFuf83dmZIUw8zdk
-         3gZ3+VIl2J3/K7CEbtCjtKfa1lV3bzw8d+wnjaAxnolLkItKrDQqNXct180wzVtYHhA3
-         BM7+/+Ln4QpfA1nd/WTK+nLOc1PTnfYFh3yNS0HpqJgq/RLdG6wQGb6n7L+JTBI4VJaR
-         Q9xL8umxy2Ork/agRHgxOya/+Vnj4EzXLqgdwDdZZ5w+UYrpaQX5RHnZUJdjsG7neGIe
-         gybw==
+        bh=uLtWGrJbzkgqrh4gYGjA0fjo5h5UDoYSUnGTNlL7CrQ=;
+        b=dNKtocK5zNWF0EZUv3QsJGaUofSuKd1nVSkV9WzYJKIcUjZX4IV9oNRrMYaqh22NK0
+         /7EeeBvOOuq0jQb81fgSnVVzMPbafa20hv5TwE6Q5uTymxh0QJ0vzkIaxVH39Hwy0mWC
+         lDuWZc/i5PbGbeUF/BbT6sVXHw5/D8/e0gehg//DSfhMJaO3nIlwS/Oo5hgXiQ96tgn+
+         EVAaJYM9tAwljKq832fBIoc+lj8eht2CzBIUqsNEJ7hlGVxTiL8B7jQZvVMG2JwwmMyJ
+         IPRVtpcHCfzGcvsprwCIrIlYT4twNIGwXcKHu373u8VB44Bziw29AYe/KMGhbGCbLp7C
+         0neA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796937132; x=1797541932;
+        d=1e100.net; s=20260707; t=1796937133; x=1797541933;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=cdZaW+EythLx4YEnKm3dwHy4PgFIgF4yTIowY5u4VCU=;
-        b=GoxB244gy/iU1qnzcZa54hvjFPyMyanZDxTozY1oiAQOrIGsJ5RVaDyhNZawFydQoq
-         eYicXLDzEwtYJeqGb4y0MuScR5CXqqDSfDRvRb/ODEtliU4PdX7xMizHZpAIE71osjOw
-         v05Ql+LUNLre6nPqMj7Pn4Z5V/nmbCrWLsM9jkjEf52puUOE6WUAoCqLuQ7b8kH4rL/T
-         aydLDGR9hV0ajg9+M+d6qtE9v0vMwDbdPpczUAqN1t9rJXtjFSspEqDP8FVY0W/PScEy
-         ZjsS1FTYgxvgwI/pgRpfNxDQ+3VLa6fCjQHU2HvwdtE20wprsAleI3c2j7zVbS+mwV85
-         xciA==
-X-Gm-Message-State: AB4q+uF58rThgflVgLEyDX9K96c7OXs4Av8JawJHYBNhka8kn/ZGXwDQ
-	zay0ybGk6wgPnWWLeOjESApqLaPM+2uG8R07/zg4AM8aB5480JEh2iiRqFrG0j/v
-X-Gm-Gg: AZFdTZfJpSbixW0kXhlQ1hEojuk5VilDLZHDadcy8LJTeAXZy39eY9dC37S+W6W9L98
-	yY8EmXeHFs4iR/HuNFdiTC3XljZZJXNLeSJD/2o/N92TMt54pNKd4uzFdQZJsIBQZfQ/VG1EmIq
-	DHJWXvsIVLEtiQOVlWNtwulh2n+EZDAN/EOy7yaPQJU3XNYBWVQr0oExjBpNU0ylwvVC0BIuclo
-	sTTycXTc+TM4pGbzO5WKocNOWC2I/l1UqEOLWVpmgVL6hr0E/9z9tKCZ8FAfDUNQrB4duzzy7hV
-	OyEZFTElnQAUerknH//0eyHaErq9YOQeaQ3uB74W3d7ETBduHsmD05Zfp3jDOqoDifwxa8cvjQH
-	T1wqE6K35BF1XAfkGRrYsT48L142YD+uCkjwWxmS4rz0F5e7jAQTK6ycC+GGxm57wT1Dflic6xd
-	pRu6r5NveuG3MqRbXlIrcWN3EsgncY3OnFSG4pwKkY67uBw87viZutvK7JHE3OjbtUx+TQ0zija
-	/Jy2gmBqb1cSm8kpW8m0SmMtUA9n+oiEjoLH7WAMwKAZVM/6B1ctho2Ka0ky4GjvOzh0Vt38HT9
-	D7D1lbH1XDVDqR3lUt0SSQefE2RhGZ385EwOaq83z6BHGSnM5ozA7tDHrFIzMcJZA0zmYuPT+v5
-	HdQNbuLfw8cOXjSKk+4XEYC+/yY/7xiXU12cPGJgWOI3/7MzLPy7Flf2xlkdCNJHiypac79JQNO
-	E7
-X-Received: by 2002:a05:6122:e469:b0:5f0:50f2:769e with SMTP id 71dfb90a1353d-5f067638ba7mr646171e0c.20.1796937132114;
-        Thu, 10 Dec 2026 13:12:12 -0800 (PST)
+        bh=uLtWGrJbzkgqrh4gYGjA0fjo5h5UDoYSUnGTNlL7CrQ=;
+        b=ljxvb+6ucBVLWrGVDRyyt+yy+UMGWsim6q0LzfS0TN65ovWrSRlkksq13VasB1qAvJ
+         4yphscmzNTWzxwkP/7NzF9mwkqTE5wzvAusIn9desCgpnLSFCnjUkdvDsmCZILnfi73j
+         W1XVdIQSz7y18FAXYdhXJ1D3VzGnT/jO8Di+qYQaUzhhRsdzMRhrE48OLGTx6oc9ikxJ
+         w3zuU9H5rkJ4SPmRgcEg1p07UXnY+8hBvsLAH8cwCaZy0qWIGkNEzg4gZHPU2C/nhwH/
+         Cremy6NLrWdpV+6WAdHa6T3Dei4zVOGaVlQhqHYWpSKZAB8xoRjawlcyrUv07EzaDn5W
+         +/wQ==
+X-Gm-Message-State: AB4q+uEj/q3KWEcWZnxkT8fb7wLurY4pbuGqp5yCfeZRhRMd838PJ1Om
+	eJcYtFKM9FVAWu3J8isyKc7pkRlOL4TUorqVoGbNLSS2X8BaAOSMbQ1MYwvBJyhf
+X-Gm-Gg: AZFdTZdJlUDuHtgn1vZkQiGJYRRlVNCHnIGXuWAAPbS1lAm3ZTGXh1XQrY4UY8Ith3+
+	hfFX/v6ipJAhBVMn0NFCapH80fO1Hv6Vqg2f4EuDJEnQxhXPQcucqoCLWDXnk8gTuDFp+T2OO0S
+	eDsqc1RXLJk7Ly9jsQ0cOUY+ELyygh/o5BYaVsFW1KtScvea6/XmtzOXzTJt4SyzAPJX8ct93Nt
+	YRMro52DF+VP+1qzJ8BMQif4q7QAHyDVfdNKGhHG5625LVfq4+HnPVkmnyv7DT/pZU/cqzQ1a4y
+	q8VhWlpt+Im9wMYKN+JhyjixDGPE8TQh83zTEIDiZC/5gsmOfAYr19qVvRkHrIqz2q0HCsZVbqm
+	Pz3J1v7bmwr2DJK2Wzek2y9YpxupR3bd0qCLZa9+/TwoUOEV2xz005AuRbS94G59O7yEcfmqP0F
+	0JQukWR72Hg6Ar8L3UgEe2S9TFVhuGEUg43h5dHf5TQrKujLQBYUHeOSguBjBoCPrN2w8mRt/14
+	9MIpFM/4xwaDFjP1ds3wOnP4ELxHSjdSOCn4YGQRiNmz57MZbs0g+gkdU3cwFxcPKiZN9okdG18
+	nNZKcOsO/pj5RdI6muJSKVF8aa6kti+nBaVIpJMJsu/EjA6XP0jWGz7RlGNEFsPYsOADsgZYVU6
+	/Fg15yJwCsU8RQu8oVc0iDaoa2R6AW+qE6VKKa9umoeh/3fuaRR+wVPef
+X-Received: by 2002:a05:6122:3906:b0:5e8:c908:d60a with SMTP id 71dfb90a1353d-5f06760b761mr618908e0c.9.1796937133047;
+        Thu, 10 Dec 2026 13:12:13 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f068d5e27csm22509e0c.14.2026.12.10.13.12.11
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f068d5e27csm22509e0c.14.2026.12.10.13.12.12
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 13:12:11 -0800 (PST)
+        Thu, 10 Dec 2026 13:12:12 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v3 17/39] bap: Synchronize again to a lost broadcast
-Date: Thu, 10 Dec 2026 16:11:25 -0500
-Message-ID: <20261210211148.3821870-18-luiz.dentz@gmail.com>
+Subject: [PATCH BlueZ v3 18/39] doc/functional-bap: Document SMONO and broadcast AC 13/14 test cases
+Date: Thu, 10 Dec 2026 16:11:26 -0500
+Message-ID: <20261210211148.3821870-19-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210211148.3821870-1-luiz.dentz@gmail.com>
 References: <20261210211148.3821870-1-luiz.dentz@gmail.com>
@@ -101,89 +100,249 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-Once every stream of a Broadcast Source found autonomously was gone with
-its BIG, the session was left as it was, so the sink did not synchronize
-to the Broadcast Source again when it came back, e.g. after its stack
-restarted.
-
-Synchronize to its periodic advertising again, as when it was first
-found, forgetting the BASE of the lost broadcast.
+Describe the SMONO streams of audio configurations 8(i) and 8(ii) at
+16 and 32 kHz, and broadcasts of audio configurations 13 and 14 with
+the 48_4_2 preset.
 
 Assisted-by: OpenCode:claude-opus-5.5
 ---
- profiles/audio/bap.c | 38 ++++++++++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
+ doc/functional-bap.rst | 185 +++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 171 insertions(+), 14 deletions(-)
 
-diff --git a/profiles/audio/bap.c b/profiles/audio/bap.c
-index eff6217623c1..22a4d43fc4de 100644
---- a/profiles/audio/bap.c
-+++ b/profiles/audio/bap.c
-@@ -143,6 +143,7 @@ struct bap_data {
- 	GIOChannel *listen_io;
- 	bool pa_synced;
- 	unsigned int pa_timer;
-+	unsigned int resync_id;
- 	unsigned int io_id;
- 	unsigned int cig_update_id;
- 	bool services_ready;
-@@ -185,6 +186,9 @@ static void bap_data_free(struct bap_data *data)
- 	if (data->pa_timer)
- 		g_source_remove(data->pa_timer);
+diff --git a/doc/functional-bap.rst b/doc/functional-bap.rst
+index ca00b41ea290..7d3bef9532a1 100644
+--- a/doc/functional-bap.rst
++++ b/doc/functional-bap.rst
+@@ -475,25 +475,35 @@ Two hosts, with no connection between them:
+ ``client/scripts/broadcast-source.bt`` on host0
+ 	Registers a Broadcast Source endpoint
+ 	(``00001852-0000-1000-8000-00805f9b34fb``) with LC3, configures it
+-	with the 16_2_1 preset and acquires the transport, which starts
+-	the broadcast. The stream is encrypted with the broadcast code
+-	`bluetoothctl` uses by default.
++	with the 16_2_1 preset on a single BIS carrying Front Left and
++	Front Right, i.e. audio configuration 14, and acquires the
++	transport, which starts the broadcast. The stream is encrypted
++	with the broadcast code `bluetoothctl` uses by default.
  
-+	if (data->resync_id)
-+		g_source_remove(data->resync_id);
-+
- 	if (data->listen_io) {
- 		g_io_channel_shutdown(data->listen_io, TRUE, NULL);
- 		g_io_channel_unref(data->listen_io);
-@@ -3527,6 +3531,28 @@ static bool link_enabled(const void *data, const void *match_data)
- 			bt_bap_stream_get_io(stream));
- }
+ ``client/scripts/broadcast-source-pbp.bt`` on host0
+ 	As above, but adds the Public Broadcast Announcement service
+ 	(``0x1856``) to the extended advertising first, so the broadcast
+ 	is a Public Broadcast Profile one.
  
-+static gboolean bcast_resync(gpointer user_data)
-+{
-+	struct bap_data *data = user_data;
++``client/scripts/broadcast-source-ac14.bt`` on host0
++	As ``broadcast-source.bt``, with the 48_4_2 preset.
 +
-+	data->resync_id = 0;
++``client/scripts/broadcast-source-ac13.bt`` on host0
++	Configures the 48_4_2 preset on two BIS of the same BIG, Front
++	Left on the first and Front Right on the second, i.e. audio
++	configuration 13, and acquires both transports.
 +
-+	/* Some streams were set up again meanwhile */
-+	if (!queue_isempty(data->bcast_snks))
-+		return FALSE;
+ ``client/scripts/broadcast-sink.bt`` on host1
+ 	Registers a Broadcast Sink endpoint
+-	(``00001851-0000-1000-8000-00805f9b34fb``) with LC3 and scans.
++	(``00001851-0000-1000-8000-00805f9b34fb``) with LC3 for Front Left
++	and Front Right, and scans.
+ 
+-Both test cases run for each source, i.e. with the ``lc3`` parameter
+-for a plain broadcast and with ``pbp`` for a Public Broadcast Profile
+-one.
++The first two test cases run for each AC 14 source, i.e. with the
++``lc3`` parameter for a plain broadcast, with ``pbp`` for a Public
++Broadcast Profile one, and with ``ac14-48_4_2`` for the 48_4_2 preset.
+ 
+-test_bap_broadcast_transport_created[lc3|pbp]
+----------------------------------------------
++test_bap_broadcast_transport_created[lc3|pbp|ac14-48_4_2]
++---------------------------------------------------------
+ 
+ :Setup: As above.
+ 
+@@ -515,8 +525,8 @@ test_bap_broadcast_transport_created[lc3|pbp]
+ :Notes: The sink does not need a Broadcast Assistant here: it scans,
+ 	finds the Broadcast Source and syncs by itself.
+ 
+-test_bap_broadcast_transport_acquire[lc3|pbp]
+----------------------------------------------
++test_bap_broadcast_transport_acquire[lc3|pbp|ac14-48_4_2]
++---------------------------------------------------------
+ 
+ :Setup: As above, with the transport already created.
+ 
+@@ -537,6 +547,47 @@ test_bap_broadcast_transport_acquire[lc3|pbp]
+ 	match the one the source encrypted the BIG with, otherwise the
+ 	sink cannot decrypt the stream.
+ 
++test_bap_broadcast_ac13_transport_acquire
++-----------------------------------------
 +
-+	DBG("Broadcast lost, synchronize again");
++:Setup: As above, with ``client/scripts/broadcast-source-ac13.bt`` on
++	host0, e.g. a headband taking both channels of the broadcast.
 +
-+	/* Forget the BASE of the broadcast that was lost, and look for it
-+	 * again, as when the Broadcast Source was first found.
-+	 */
-+	pa_sync_release(data);
-+	bt_bap_bis_remove(data->bap);
-+	pa_sync(data);
++:Steps:
++	1. Source: ``transport.show <transport>`` for each BIS.
++	2. Sink: wait for a transport for each BIS, then
++	   ``transport.show <transport>`` for each of them.
++	3. Sink: ``transport.select <left> <right>``, then answer
++	   ``Enter bcode[value/no]:`` with the broadcast code.
++	4. Sink: ``transport.show <transport>`` for each of them.
 +
-+	return FALSE;
-+}
++:Expected:
++	1. The QoS of the 48_4_2 broadcast preset: ``QoS.Interval`` 10000,
++	   ``QoS.SDU`` 120, ``QoS.Framing`` 0, ``QoS.PHY`` 0x02 (LE 2M),
++	   ``QoS.Latency`` 65, ``QoS.Retransmissions`` 4,
++	   ``QoS.PresentationDelay`` 40000 and ``QoS.Encryption`` 1.
++	2. A transport under ``bis1`` and one under ``bis2``, with
++	   ``Configuration.Location`` Front Left and Front Right, 48 kHz and
++	   a frame length of 120, and the same ``QoS.Interval``,
++	   ``QoS.SDU``, ``QoS.Framing``, ``QoS.PHY``,
++	   ``QoS.PresentationDelay`` and ``QoS.Encryption`` as the source.
++	3. ``Acquire successful: fd <fd> MTU 120:0`` for each transport,
++	   as the sink only receives SDUs of the size the source sends, and
++	   both move to ``State: active``.
++	4. The QoS is unchanged.
 +
- static void bap_state_bcast_sink(struct bt_bap_stream *stream,
- 				uint8_t old_state, uint8_t new_state,
- 				void *user_data)
-@@ -3551,6 +3577,18 @@ static void bap_state_bcast_sink(struct bt_bap_stream *stream,
- 		/* Release stream if idle */
- 		if (setup)
- 			setup_free(setup);
++:Notes: The maximum transport latency and the number of retransmissions
++	the source asked for are not advertised, so the sink cannot report
++	them and they are not checked on its side.
 +
-+		/* Once every stream of a Broadcast Source found autonomously
-+		 * is gone with the BIG, synchronize to it again, as it may
-+		 * come back.
-+		 */
-+		if (old_state != BT_BAP_STREAM_STATE_STREAMING ||
-+				!queue_isempty(data->bcast_snks) ||
-+				data->resync_id)
-+			break;
++	Fails with kernels which report the QoS the sink was set up with,
++	rather than the one of the BIGInfo and of the BIS once synchronized
++	to the BIG, or with a `bluetoothd` setting the QoS of the BIG sync
++	as transmit QoS.
 +
-+		if (btd_service_get_user_data(data->service) == data)
-+			data->resync_id = g_idle_add(bcast_resync, data);
- 		break;
- 	case BT_BAP_STREAM_STATE_CONFIG:
- 		if (!setup)
++	Unlike the true wireless pair below, where each sink syncs to the
++	BIS of its own channel, a single sink syncs to both BIS of the BIG.
++
+ TRUE WIRELESS BROADCAST
+ =======================
+ 
+@@ -685,9 +736,10 @@ colocated on host0, sharing its own broadcast with the Scan Delegator:
+ ``client/scripts/broadcast-source.bt`` on host0
+ 	Registers a Broadcast Source endpoint
+ 	(``00001852-0000-1000-8000-00805f9b34fb``) with LC3, configures it
+-	with the 16_2_1 preset and acquires the transport, which starts
+-	the broadcast. The stream is encrypted with the broadcast code
+-	`bluetoothctl` uses by default.
++	with the 16_2_1 preset on a single BIS carrying Front Left and
++	Front Right, i.e. audio configuration 14, and acquires the
++	transport, which starts the broadcast. The stream is encrypted
++	with the broadcast code `bluetoothctl` uses by default.
+ 
+ ``client/scripts/broadcast-delegator.bt`` on host1
+ 	Registers a Broadcast Sink endpoint
+@@ -883,6 +935,111 @@ test_bap_unicast_set_disconnect
+ 	without the rest of the set being affected, as when one earbud is
+ 	put back in its case.
+ 
++SMONO
++=====
++
++Stereo music from the initiator and mono voice from the acceptor at the
++same time, e.g. a call with music playing, over audio configuration
++8(i), a single acceptor, or 8(ii), the two members of a coordinated set:
++
++.. code-block::
++
++	AC 8(i):
++
++	+------------------------+                 +------------------------+
++	| host0                  |      LE ACL     | host1                  |
++	| initiator              | --------------> | acceptor               |
++	| bap-smono-initiator.bt |  CIS 0, F.Left  | bap-smono-8i.bt        |
++	| PAC Source, F.L + F.R  | ==============> | PAC Sink, F.L + F.R    |
++	| PAC Sink, F.Left       | <============== | PAC Source, F.Left     |
++	|                        |  CIS 1, F.Right |                        |
++	|                        | ==============> |                        |
++	+------------------------+                 +------------------------+
++
++	AC 8(ii):
++
++	+------------------------+                 +------------------------+
++	| host0                  |      LE ACL     | host1, left member     |
++	| initiator              | --------------> | bap-smono-8ii-left.bt  |
++	| bap-smono-initiator.bt |  CIS 0, F.Left  | PAC Sink, F.Left       |
++	|                        | ==============> | PAC Source, F.Left     |
++	|                        | <============== |                        |
++	|                        |                 +------------------------+
++	|                        |      LE ACL     +------------------------+
++	|                        | --------------> | host2, right member    |
++	|                        |  CIS 1, F.Right | bap-smono-8ii-right.bt |
++	|                        | ==============> | PAC Sink, F.Right      |
++	+------------------------+                 +------------------------+
++
++	--> connection is initiated by      ==> audio flows towards
++
++``client/scripts/bap-smono-initiator.bt`` on host0
++	Registers a PAC Source endpoint for Front Left and Front Right
++	(``/local/endpoint/ep0``) and a PAC Sink endpoint for Front Left
++	(``/local/endpoint/ep1``), both with LC3.
++
++``client/scripts/bap-smono-8i.bt`` on host1
++	Registers a PAC Sink endpoint for Front Left and Front Right and a
++	PAC Source endpoint for Front Left, then advertises.
++
++``client/scripts/bap-smono-8ii-left.bt`` and ``bap-smono-8ii-right.bt``
++	Register a PAC Sink and a PAC Source endpoint for Front Left, or a
++	PAC Sink endpoint for Front Right, then advertise with the RSI of
++	the set, the members running `bluetoothd` as in `COORDINATED SET`_.
++
++Before pairing, the initiator selects the QoS preset of both its
++endpoints, which `bluetoothd` uses to configure the streams once the
++services are resolved:
++
++.. code-block::
++
++	[bluetoothctl]> endpoint.presets /local/endpoint/ep0 16_2_1
++	[bluetoothctl]> endpoint.presets /local/endpoint/ep1 16_2_1
++
++Each test case runs with the ``16khz`` parameter, using the 16_2_1
++preset, and with ``32khz``, using 32_2_1.
++
++test_bap_unicast_smono_8i[16khz|32khz]
++--------------------------------------
++
++:Setup: AC 8(i), as above.
++
++:Steps:
++	1. Initiator: select the preset of both endpoints.
++	2. Pair over LE: ``scan on``, then ``pair <acceptor bdaddr>``.
++	3. Acceptor: ``transport.show <transport>`` for each transport.
++	4. Initiator: ``transport.acquire`` for all its transports.
++
++:Expected:
++	1. Three transports are created on each host: two of the PAC Sink
++	   of the acceptor and one of its PAC Source.
++	2. On the acceptor, the PAC Sink transports are for Front Left and
++	   Front Right on different CIS, and the PAC Source one for Front
++	   Left on the CIS of the Front Left PAC Sink transport.
++	   ``QoS.SDU`` is 40 with 16_2_1, and 80 with 32_2_1.
++	3. ``Acquire successful: fd <fd> MTU <read>:<write>`` for each CIS,
++	   and all the transports move to ``State: active``.
++
++:Notes: The transports sharing a CIS are linked, so acquiring one of
++	them acquires the other: `bluetoothctl` reports ``acquire already
++	in progress`` for it, and a single acquisition is reported for
++	that CIS.
++
++test_bap_unicast_smono_8ii[16khz|32khz]
++---------------------------------------
++
++:Setup: AC 8(ii), as above.
++
++:Steps:
++	1. Initiator: select the preset of both endpoints.
++	2. Pair the set as in `COORDINATED SET`_.
++	3. Each member: ``transport.show <transport>`` for each transport.
++	4. Initiator: ``transport.acquire`` for all its transports.
++
++:Expected: As for test_bap_unicast_smono_8i, except the left member has
++	the Front Left PAC Sink and PAC Source transports, on the same CIS,
++	and the right member the Front Right PAC Sink transport.
++
+ TRUE WIRELESS BROADCAST ASSISTANT
+ =================================
+ 
 -- 
 2.56.1
 
