@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796937142;
-	b=Ci3ZwBccfT2iRfuzVn2e/h1gVk0vdz2QDFHt5a15xHYQ0Jkyy0FzHVEnkXff/mlAGody
-	 9U6SDF1w5j7wkzIl0mGnerhwq1ExNf3ThnPzu0ZYy2jZUAYDqn9y4Mroi4CD72NSrGyu0
-	 +Vf345geRJjGnqdVQBVEKnZ2REJFyY7ban4Qnz8yoidUJsj3f6Ru4rkFlCs7b2U/WXOYQ
-	 P4QM8d82b8adk3a8U0g6Ppv1R22b5aIewH1XALsV+2rbC+c11FUp+4/yG2JaOjGJDiYh9
-	 KlU7g7S5Srwg55+uydFfG1SVnAXPITQlpXFLJq9P5RqkWxt3oZYa5AQnjPMLGf41wrQ==
+	t=1796937143;
+	b=WgEL9Ie6hQV8S+FeoiD/W+0WZADBkyjDCpwO4RkjvAFOa00engfKqHmnIEnFIP7elDj/
+	 TQYUD34JxGdHfKgV9a2Nqzo8BZx4Fm4MlNHwBgS5otYGGE5n9Jfm7+hwKl6ZfS/rTSNyE
+	 pBjjrOLORJ2GsCh0l9qtbrfH3CNT7Dp4CfiZG6Ogbooq0s6PxP6PtOUbxkf7Gj6oOcIP8
+	 Gtxl5/NN47gfFqexIV4IYyUxYtRsq7wRgY33J8CtsHbOL/ivQUTqMQKWVB4hME32c6fPa
+	 LOzxl8ioDSqEU70iGa/fukZmrRkbjlXCz/1/EBTsh42HeM2AJlJv2zZ1MSSgQmpzB1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937142;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937143;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=0zrhk375oFxC/9kLH/rNFDcAC7DoMIY1R/isP20179Q=;
-	b=VIbb1Hlvt1Oh7wmTaLK5XjT2wnRLB6+W1PeGUaCn0XTuPtDc07QTwWNLTjVA97IdLUVB
-	 04AwE27CqTDwXuoXutFLo2ypXuDAtj+fplYX7wPIgc5qfoIKVm54os43hcFYvzSdciYHT
-	 octHB9HtjXrF6kwFmSH+NZa7QvnDAX1zcOr7QDDjEJt19IA3Dq68j4zYFeaAhtd7l8GQj
-	 EdL/Ftz8gSh/6UIKLwV9t1SJv6ISQx+ySwx5qK5e/vGpkhNOiddmTOT9MJGrhXNKyOqyz
-	 IQDD0rx7QYXPAuahSepaZ4+PnqTfXCVdaSnwLYTh0eDhC+LCEvazbuFiX9ZmEpBD39Q==
+	bh=NfEfB8kmEKtdFWkqK7UCbdt+dieuICLHjFV+AjJ6vdE=;
+	b=KEiZa431Hvz2HEm8VvGOjCJ8+6Pj5BMhyqcPWXKbHT4sFp1J0ivDXovVS7esEwkx0qmO
+	 AjRpksd069R6tptDg1K5szyhOu1q+Lvv6oYfaWWP1plBwGQ3McFg5XaJM6ElYH9+uXbri
+	 0OLQs4YOMRMEnGqJyhSNfUUa/zLjeUsKUieUcfoupgKCy5wqG4l/ez5v1prbKYXiF0YFD
+	 PtE9LBtHc1sNKAWCq+9BA53s0T1NGDamwa03RDChkhEltBsAWaPYNwKRCw/RGrKsPhUAq
+	 vokMQY8MMrDRQommtdVGc0HQzSXkFLmtTI7CGd9Vlka1nAXix5TiymxQMAXMpXPGn/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QrJvi6lx;
-	arc=none smtp.remote-ip=209.85.222.47
-Received: from mail-ua1-f47.google.com (mail-ua1-f47.google.com [209.85.222.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SnVogeMx;
+	arc=none smtp.remote-ip=209.85.221.169
+Received: from mail-vk1-f169.google.com (mail-vk1-f169.google.com [209.85.221.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F2F5606A327
-	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 21:12:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F2F5606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E760606A329
+	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 21:12:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E760606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QrJvi6lx
-Received: by mail-ua1-f47.google.com with SMTP id a1e0cc1a2514c-9905d61449cso47886241.0
-        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 13:12:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SnVogeMx
+Received: by mail-vk1-f169.google.com with SMTP id 71dfb90a1353d-5f0253fb411so78999e0c.2
+        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 13:12:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796937141; x=1797541941; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796937142; x=1797541942; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=0zrhk375oFxC/9kLH/rNFDcAC7DoMIY1R/isP20179Q=;
-        b=QrJvi6lxOyWkp+o864/Z8D9wwJFIV4xJvmdW2Zfrq1QnMPdxpfEKKU5NbJEJXj6xsc
-         E0jxWm8BsSdq6m/RTuieMjxDUAzIONiea+g7QbzwfWUFOBv5fR+fZnokiA23rgkMdLFA
-         wGDNc3FLebyIYQlbPF4yolK+pf57L9xiV5x4CM6CqjMygv6SVI7+tlCmhF/TJwFIvZrs
-         2eJ+8rkpANcQLfRdo4KZLQljLKngslkcXFp/9RixiEDQqcWX8CYCeoz62VTu3Hk2iJvP
-         heO6HifsdpMUlt5/UTPuXy3Ieb3ZMJtSSzt+c8dfXd06zb9j6HeMlSTLgR0g2U9FO0At
-         CM6w==
+        bh=NfEfB8kmEKtdFWkqK7UCbdt+dieuICLHjFV+AjJ6vdE=;
+        b=SnVogeMxsn7uC3OYBH2QwRxRAawy52zhPKr2HHTR8ly3et1kSIVn3Lmw0PbTRmXS9J
+         4aMnGMqtQsWGac2yk4LfFTf4kKT6fbmqz4Bokb6LUJ0hkMGT1zD9KGM3VuaPUOCAtK+9
+         ou0Y1gxL2S2360H5Lt3cvNneCnUL1tnukVK70kaFqC73UVH5kXWYkpn/krl2JMFBPXw1
+         nC9rvg8d328uJaBUEaY13VlkieA++ER6NMYEl4hHCPzNYb8M6gPOQwbv3iP4ob384DnY
+         4lJWi/MM+elK3V0vmnwL3b+wH3Id97onUvK3n1Sk9dBRApsYHfGWmwwFEPf0IM4rgYyP
+         AM0g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796937141; x=1797541941;
+        d=1e100.net; s=20260707; t=1796937142; x=1797541942;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=0zrhk375oFxC/9kLH/rNFDcAC7DoMIY1R/isP20179Q=;
-        b=kvEigucWWEVfOMRpaOeQH1XuDd8ZhNAQTawy2LC8rymx5+aEfeQtYdSXCBJhkJYtJl
-         QAdVFqbRJ1jk3W1WWLzJ4BJiSCfQqDzS7NZPV0xonUY92QrDfXQTFvUsol49bVHumXx+
-         GDEfCRnj9+XS7XJFBBM4/KW5dxLV/NKTgmiaeXT5AgIrJJaSrMv4yCjCk+X3yI/XoYvf
-         W0JWcCishk/Btrl6KqLMHqAf/HcuerAHzeKTBK71VryNHD28D0EBfWTd2NoWdrgEUrUK
-         FOZ0GEx0G3D/H7b66eFh0/iLanSqTz0mk59hgYYEG3L3fI62RtlSZptKQeXto4l44kvD
-         VPDQ==
-X-Gm-Message-State: AB4q+uFygiExbSNrJ5XiKAK7na2kZlohbpfdrQ3VDGYX7LBGdQkYiYTO
-	laVkApul61gd/rzKs+YWc/FqhfG5eyL1jR29hnA5RpVRLua+4nWcsCGUxHISofdI
-X-Gm-Gg: AZFdTZeS8E0FgsKCd3LfI0MRhNtg1XBBetIopMwYlGq8fZQadUPIxmt7YjaHb4gczQD
-	m4JGk3EhNJnqEIjBMPD90fQm0D7HQPQGuDLTOsFDJZR36DkuD3ZGBTTi++MMk0M5MSK0mQpCJkl
-	5AUbRmLCq2m1aF2aI8wxB4Xv/hwoRPJWb69EptiKXdsqMqIPbgtvTVaxZJ8C3tuYfTpIgUvdGD8
-	6i0lxVogdeLV5+W+ADxZMzjmUWj+mKWbyceiAwZpULS5GlO1SA9oYBRHBDgowaQHJQX2KPRYtLE
-	bSYxX9nNCP5bOzpQknPawdciM2KwdamhPkhUbIDgVGtwu/vVKl8gufLhXzS59oObxlmhSugfxIW
-	01FmqR+qIHUn16CJj8XN+qNI8FMn57cLzvHmpxf7/2jMYKZGsmmEi2RVUpJ04LRWhDHJ6HsToEH
-	UMalMUhDBzI2/sL0YtUh2tIihhoTEn3E7Osd61E4WA22qRJPBPOyQFUb53JH36CmK/8w79yMlOj
-	P9dNd2C19j+VGQE/t9cxLS0u22KH9mFpME+AO3Cngm4jJ1Wt3A9ZCGktqqUUUb263IalAj4yRkR
-	ZgBM0jvg4JFUILTdiZwuStYr+dp1GTRyuOn/AFiLbkL1IhB7qgRxtf+lSx6QqacfO/OkMe/ymbZ
-	5gm8Iu0LTxPdsSHGxbPv6ATmUyChuPoHg+bLhW7kGztAXqiSVAij75JTo4qQv90fjKEqKgVuv1n
-	jc
-X-Received: by 2002:a05:6122:1d46:b0:5f0:4596:8a5b with SMTP id 71dfb90a1353d-5f06736deb2mr815124e0c.0.1796937141404;
-        Thu, 10 Dec 2026 13:12:21 -0800 (PST)
+        bh=NfEfB8kmEKtdFWkqK7UCbdt+dieuICLHjFV+AjJ6vdE=;
+        b=cYio2mIvuHpLGsOe7PxBx/sBRZNlVszHpHSUFfoFnbgoB2v0nOpZOdbsO0L4rpBlTh
+         dlhDLjT7YzoIZqGhmm3pS9VDcyWVeclfUVE/TRURsTuGiOEW30G036OFQzJhm2u8eH2x
+         DHdRwjjEY4BeZkl4gGZQnRifWYY1m9bHeBUPMR1/RwOrvUT3Ib3RW+2o+dSio4RJLZ6t
+         serJMPnUL8+ZlKbXZ28POUxmNu82hD4X98le2z5IHIjl/Bdy4vltLRZO8teEdk0kfsL/
+         LNVn9rYs9eKQlY8EZJWoSMRlYoiYE2EsrMMl1L0oFoO7ie9lxbrJZAaKYfZugPfx/Mgl
+         g4cg==
+X-Gm-Message-State: AB4q+uHK6kCGQIr7S6UJkdmOLvrDda2y70qGrdoXyT0Dsp2EfDIzFAhQ
+	FHXrJjjUPkbYY2psjD1aZ2t1rQRpwu6TmrLkcs+xxvS57gktjT1qrNE24SlyXkrd
+X-Gm-Gg: AZFdTZejx5L6x8lnZbp6dby8m86//SgRsTgh9apbacPwCAdpWGa7wPcHbDZbPCA5w7o
+	yftWcwuvvOxJ4zrDnvyxIYKBPxU3mnMibM9tNXgiyPIWM77M3wcMlMXoATOW4b//bq0r8P8YN/A
+	Kb+6Nj48RcL88UHmKFHD19uWzq54KdSy8kvStEuXVAc9QFrPumekQzpxCAyMku92pOS5CMzDyCE
+	6OWMX2UvpfR7HlvC3V9umJKrDTsBtfzx9TqD7vsGBE9AKzKg4n38rDIhpxplg/p0OGGEm52u03C
+	LXDOxIDODTsa35XlXuYJ9t9zSh+eTtUQuINjB8geu7ToavdrNVdaIKgUeTjm1+SWse3AQEwooy/
+	pc7E3kmBVUY9Fwlt868yA7rbJ8tvGauduz28pgaEegHg7jfvt7zEhw2/fX7M3igDvNqNzPtAx2x
+	G7fRhTSlOV0D+B65OPJsLwhMQ5k3eyyvslHNcB4Wx2OOXut6p6ruodctsn9ZhBxFNFISTyua5Yv
+	yUfWiesKg8Kl/Y1dkt7dztWJiAXzQ8o91lE0rU4LY9sANk7Nir/QBUVFKAzTQi/hX8ZPCXG/esA
+	oPMLjUFHeZU+P/PnoRiNeDw9HVPFEHWT55bn1bUKIYufTAg1AaImnODHISEq5v55WBj6Gqq5Kef
+	NOZOlYYtzxaLDoSBS44LlPDC9/qdKw55MQv9vV2bfBP/78zdkFtTGUtvM9eW09hDHUW6zko/Pgi
+	8x
+X-Received: by 2002:a05:6122:3126:b0:5f0:4f22:b3d3 with SMTP id 71dfb90a1353d-5f067668875mr622027e0c.18.1796937142270;
+        Thu, 10 Dec 2026 13:12:22 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f068d5e27csm22509e0c.14.2026.12.10.13.12.20
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f068d5e27csm22509e0c.14.2026.12.10.13.12.21
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 13:12:20 -0800 (PST)
+        Thu, 10 Dec 2026 13:12:21 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v3 28/39] emulator: Make receivers lose a broadcast on broadcaster reset
-Date: Thu, 10 Dec 2026 16:11:36 -0500
-Message-ID: <20261210211148.3821870-29-luiz.dentz@gmail.com>
+Subject: [PATCH BlueZ v3 29/39] doc/functional-hog: Document restart test case
+Date: Thu, 10 Dec 2026 16:11:37 -0500
+Message-ID: <20261210211148.3821870-30-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210211148.3821870-1-luiz.dentz@gmail.com>
 References: <20261210211148.3821870-1-luiz.dentz@gmail.com>
@@ -101,179 +101,46 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-A broadcaster resetting, e.g. as its adapter is powered off, removed its
-BIGs and periodic advertising without the receivers synchronized to them
-being told, so they stayed synchronized forever instead of getting LE
-BIG Sync Lost and LE Periodic Advertising Sync Lost as with a real
-controller once the broadcast is gone.
-
-Terminate the BIGs of the broadcaster on reset as when it terminates
-them, reporting the loss with Connection Timeout, and report the loss of
-its periodic advertising.
+Describe a HoG keyboard or mouse reconnected once bluetoothd of the HID
+host is restarted.
 
 Assisted-by: OpenCode:claude-opus-5.5
 ---
- emulator/btdev.c | 84 ++++++++++++++++++++++++++++++++++++++----------
- monitor/bt.h     |  1 +
- 2 files changed, 68 insertions(+), 17 deletions(-)
+ doc/functional-hog.rst | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-diff --git a/emulator/btdev.c b/emulator/btdev.c
-index fdcbc1a0cab4..54d2d7231c0a 100644
---- a/emulator/btdev.c
-+++ b/emulator/btdev.c
-@@ -143,6 +143,7 @@ struct le_per_adv {
- struct le_big {
- 	struct btdev *dev;
- 	uint8_t handle;
-+	bool sync;
- 	struct queue *bis;
- };
- 
-@@ -684,8 +685,23 @@ static void btdev_init_param(struct btdev *btdev)
- 	btdev->country_code = 0x00;
- }
- 
-+static void le_big_terminate(struct btdev *dev, struct le_big *big,
-+							uint8_t reason);
-+static void le_pa_sync_lost(struct le_per_adv *pa);
-+static bool match_remote(const void *data, const void *match_data);
+diff --git a/doc/functional-hog.rst b/doc/functional-hog.rst
+index 80a2e968fb7f..6697a22f4e17 100644
+--- a/doc/functional-hog.rst
++++ b/doc/functional-hog.rst
+@@ -290,3 +290,27 @@ test_hog_idle
+ :Notes: Checks an idle HID device stays connected and its reports are
+ 	still received once it is used again, e.g. a keyboard nobody types
+ 	on for a while.
 +
-+static bool match_big_broadcaster(const void *data, const void *match_data)
-+{
-+	const struct le_big *big = data;
++test_hog_restart[keyboard|mouse]
++--------------------------------
 +
-+	return !big->sync;
-+}
++:Setup: As for test_hog[no-sci], with ``client/scripts/hog-device.bt``,
++	a keyboard, or ``hog-mouse.bt``, a mouse, on host1.
 +
- static void btdev_reset(struct btdev *btdev)
- {
-+	struct le_big *big;
-+	int i;
++:Steps:
++	1. As steps 1 to 7 of test_hog[no-sci], or test_hog_mouse.
++	2. Restart `bluetoothd` on host0, as ``systemctl restart bluetooth``
++	   would: stop it and start it again with the same configuration
++	   and state directory.
++	3. host0: ``gatt.select-attribute 2a4d`` and ``gatt.notify on``.
++	4. host1 notifies the same reports again.
 +
- 	/* FIXME: include here clearing of all states that should be
- 	 * cleared upon HCI_Reset
- 	 */
-@@ -695,6 +711,23 @@ static void btdev_reset(struct btdev *btdev)
- 		btdev->inquiry_id = 0;
- 	}
- 
-+	/* The receivers synchronized to a BIG of the broadcaster lose it */
-+	while ((big = queue_find(btdev->le_big, match_big_broadcaster, NULL)))
-+		le_big_terminate(btdev, big, BT_HCI_ERR_CONN_TIMEOUT);
-+
-+	/* As do the receivers synchronized to its periodic advertising */
-+	for (i = 0; i < MAX_BTDEV_ENTRIES; i++) {
-+		struct btdev *remote = btdev_list[i];
-+		struct le_per_adv *pa;
-+
-+		if (!remote || remote == btdev)
-+			continue;
-+
-+		while ((pa = queue_remove_if(remote->le_per_adv, match_remote,
-+								btdev)))
-+			le_pa_sync_lost(pa);
-+	}
-+
- 	queue_remove_all(btdev->conns, NULL, NULL, conn_remove);
- 	queue_remove_all(btdev->le_ext_adv, NULL, NULL, le_ext_adv_free);
- 	queue_remove_all(btdev->le_per_adv, NULL, NULL, free);
-@@ -7794,28 +7827,22 @@ static bool match_bis(const void *data, const void *match_data)
- 	return queue_find(big->bis, NULL, conn);
- }
- 
--static int cmd_term_big_complete(struct btdev *dev, const void *data,
--							uint8_t len)
-+/* Terminate a BIG of the broadcaster, the synchronized receivers losing it */
-+static void le_big_terminate(struct btdev *dev, struct le_big *big,
-+							uint8_t reason)
- {
--	const struct bt_hci_cmd_le_term_big *cmd = data;
--	struct bt_hci_evt_le_big_terminate rsp;
--	struct le_big *big, *rbig;
-+	struct le_big *rbig;
- 	struct btdev_conn *conn;
- 	struct btdev *remote = NULL;
- 
--	memset(&rsp, 0, sizeof(rsp));
--	rsp.reason = cmd->reason;
--	rsp.handle = cmd->handle;
--
--	le_meta_event(dev, BT_HCI_EVT_LE_BIG_TERMINATE, &rsp, sizeof(rsp));
--
--	big = queue_find(dev->le_big, match_big_handle,
--			UINT_TO_PTR(cmd->handle));
--	if (!big)
--		return 0;
--
- 	/* Cleanup existing connections */
- 	while ((conn = queue_pop_head(big->bis))) {
-+		/* The BIS may already be gone, e.g. removed along with the
-+		 * connection of a receiver which reset.
-+		 */
-+		if (!queue_find(dev->conns, NULL, conn))
-+			continue;
-+
- 		if (!conn->link) {
- 			conn_remove(conn);
- 			continue;
-@@ -7832,7 +7859,7 @@ static int cmd_term_big_complete(struct btdev *dev, const void *data,
- 			if (rbig) {
- 				memset(&evt, 0, sizeof(evt));
- 				evt.big_handle = rbig->handle;
--				evt.reason = cmd->reason;
-+				evt.reason = reason;
- 				le_meta_event(remote,
- 						BT_HCI_EVT_LE_BIG_SYNC_LOST,
- 						&evt, sizeof(evt));
-@@ -7848,6 +7875,27 @@ static int cmd_term_big_complete(struct btdev *dev, const void *data,
- 
- 	queue_remove(dev->le_big, big);
- 	le_big_free(big);
-+}
-+
-+static int cmd_term_big_complete(struct btdev *dev, const void *data,
-+							uint8_t len)
-+{
-+	const struct bt_hci_cmd_le_term_big *cmd = data;
-+	struct bt_hci_evt_le_big_terminate rsp;
-+	struct le_big *big;
-+
-+	memset(&rsp, 0, sizeof(rsp));
-+	rsp.reason = cmd->reason;
-+	rsp.handle = cmd->handle;
-+
-+	le_meta_event(dev, BT_HCI_EVT_LE_BIG_TERMINATE, &rsp, sizeof(rsp));
-+
-+	big = queue_find(dev->le_big, match_big_handle,
-+			UINT_TO_PTR(cmd->handle));
-+	if (!big)
-+		return 0;
-+
-+	le_big_terminate(dev, big, cmd->reason);
- 
- 	return 0;
- }
-@@ -7934,6 +7982,8 @@ static int cmd_big_create_sync_complete(struct btdev *dev, const void *data,
- 		return 0;
- 	}
- 
-+	big->sync = true;
-+
- 	for (i = 0; i < cmd->num_bis; i++) {
- 		conn = conn_link_bis(dev, remote, i);
- 		if (!conn)
-diff --git a/monitor/bt.h b/monitor/bt.h
-index 59bc90ccd30d..0e4746f06f28 100644
---- a/monitor/bt.h
-+++ b/monitor/bt.h
-@@ -4614,6 +4614,7 @@ struct bt_hci_evt_le_big_complete_v2 {
- #define BT_HCI_ERR_AUTH_FAILURE			0x05
- #define BT_HCI_ERR_PIN_OR_KEY_MISSING		0x06
- #define BT_HCI_ERR_MEM_CAPACITY_EXCEEDED	0x07
-+#define BT_HCI_ERR_CONN_TIMEOUT			0x08
- #define BT_HCI_ERR_CONN_ALREADY_EXISTS		0x0b
- #define BT_HCI_ERR_COMMAND_DISALLOWED		0x0c
- #define BT_HCI_ERR_UNSUPPORTED_FEATURE		0x11
++:Expected:
++	1. As for test_hog[no-sci].
++	2. ``Device <host1 bdaddr> Connected: no``, then host0 connects to
++	   the HID device again on its own, as it is bonded and still
++	   advertising, and ``ServicesResolved: yes``.
++	3. ``Notify started``. The HID device does not report the
++	   notifications being enabled again, as it keeps them enabled for
++	   its bonded host.
++	4. Each report is notified to host0, in order.
 -- 
 2.56.1
 
