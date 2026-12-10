@@ -1,110 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893129;
-	b=iHCe/jwYZz4WzjuMMmIUdXG+tVQDEHhM2/UWb+GFLvr/VZVFKfh7t9y1m3Q7tJ2J8SlD
-	 iYYehzaB41geBBs0XwQlBTQbMcdLQWsEmEViCNgvLyRA4XndsheNFMPErotFR9GnFbLyr
-	 nftPgnQMETrOM4NJT2b1bfrQ5/aqS00mAtWc8wGC+jCfzLTAedj7egDhmzZpA+HNsiqx+
-	 CpkXoWlz6TQiA9UsEL9O7h7wYrekOrGQRjhavyf2mEBrHr7R85QYQt4Vvoc+1emsjuU1F
-	 sZ8I9M280WNLj7NKcO5OvMriL2qeG8ck9txndy3gfR+hvyN6gnpxkHXUqyg+2s945bQ==
+	t=1796894241;
+	b=IWL99nWB2C4pmM1BxETJ1ZDdEh4ToWaYzPfWKVj7glhNKxOPE5o10KGEOG0iJEdxKrlr
+	 D0JXcSJTDRjxFnW1QrStGeUiaLbTgnvvms0v/7IQaQhZswGQYfBkGmGmiCskzJ72mw26r
+	 gLQcGIIujJOS3dSueyVu4aZivDVnWkXDuH5xIAphAUwRFOr7MaRM1zM0Nbm0StQ7TdkiN
+	 mqAP+ZNAQ1r/vDBDXES8hLxxlEgrwRWHpwwIzbTjND4sLRP1I5wOL5FZ5I4wU3LRnbXvi
+	 l+4xmUlAU92F16VbS2zAjpZfaNL/nzLYBrm/nMyd2Yrxr23BNouMGeUZYpIaZl78kCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893129;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=2Utd8fOzpYQP1SAmqKLTIiyLJHIU9rKmAY85QiVXuVY=;
-	b=tD1FrxSCDGr+KAjb7ESz9m9wBNXNTbdcT8M4HXvDWnrt9ms9hdX1lSa5dFgaUGsbKijj
-	 qjRLcYVhInAiNIgm2wGCu75NmYtz7bSQHXQzzybl1wTtzF4HNpXlpHYFjKHg5gK32eyBH
-	 jE1r6bNCRJEtOcMTJlP8IohQhUVocpStYDuH8LVsNkkno2ooLcNcHurUETSBXNdnqzWen
-	 5m2SWYUnEsGuuRbaPusI/LZD4Op916kvPGDNgdIErSkE/G9bdSmj4dzMpxA/ZNSXJOpmW
-	 gQ1VZiAvq44JPcpb4v1W53oCD0CFjrmTBPo17zw2T2glGFOZFCVnuPrA66ktJ2ZnrsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894241;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=9bJ6GkHcjXuQPkZT9h8onmsI2HGzMqgRyAA+Xg3pyAk=;
+	b=XFNXxS8j76ms8Sze/YGFRVx69tP2xd3GqT5G1hTFAgS53pO5En8siuN//GMPB41hZcUk
+	 HdCG6K56itUVTGCZbNfsOmirUt6hCGBJPX2LajecUxs9CgbkWoSgopR0j87ymuaZGDybu
+	 oE6dvGRw888nHPhELED81bEet3C33at12pLvV3N+ez7NWk6wWBELg+/Qyp26CPsZYIgsG
+	 9RE51Z0s3A/lV5vCaMPHjlw3yvyVzsYIrl65mPU13gAlBpEJzPq9UHj3pEtcPFNZ0vgXq
+	 0B7oLWCR2x9elOH98EpfLJjpdcqhOGp0MOk+kGdusctaoHQAt0UFUEjtCFu74PKTfbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FBXVlCX8;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CSNsBrLx;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hiEykCm7;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8978F606A323
-	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 08:58:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8978F606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD5AB606A31A
+	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 09:17:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD5AB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FBXVlCX8;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CSNsBrLx
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA6AgYu2749118
-	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 08:58:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=2Utd8fOzpYQP1SAmqKLTIi
-	yLJHIU9rKmAY85QiVXuVY=; b=FBXVlCX8Vtv7QApD1x+WqCxzfw3hDFlX1yzQK9
-	K8NCUsdNOkF5I09IZncGRqMLqox2Pa85H+fOpsbpWHF7daASUNSXJNHh0PovtLyt
-	pftRX7DAUk0sAang7RxuzczpJqvyLTWdxheYxjYaS17wO6OFIA4o3NKlE5iXRc6k
-	rZ9RFofTW3plKyVI5wjRwCPcdGwuq0aPnFVcFZH2HLB15qn89Pv+m67AXuCsVd0a
-	bkjyvMSKUheZXkHYksdojdNJqXCsVUA4GRJCgEq/+nTxJXe4SRwAbVdazsT6EIux
-	iFGeSFRXkMSNCjMO5dr2wYBmteFM62s/xmqfkAoq1D6at3zg==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfb3bbd27-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 08:58:47 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b539474efdso456548a91.3
-        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 00:58:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hiEykCm7
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a68f888a41so2192525e9.0
+        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 01:17:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796893127; x=1797497927; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=2Utd8fOzpYQP1SAmqKLTIiyLJHIU9rKmAY85QiVXuVY=;
-        b=CSNsBrLxl9mKZbJURJpaXNxSqstrLB61G3Bh2itfq0lgFpTpHKZq9t4PdHUjp6xM9F
-         AerUx6vX5Abrj5jEZJGNWKyt2Tdz5yBzYKOT8XBMpMnybGd5giBFNAD7BDpGmENeZA3p
-         YBCJT3o1FlnLKkweI0nvGGLrCr6CO1yRqtlhjRfZ1EH85Pg482Fn98SNinRb49nazube
-         8r2bSoi4tKfcmjtWV/fH9RsHxZwPVlPyRwckEXxd9TiLRydM28jOuWSq3dbHbJx/4mAo
-         AaEV4xk6WhGNW5jwNKqTMgnG8+je9A/d/tPdLsVK3nqGbPeV/Rgii1EkC+3p+bbxZhEn
-         JVjg==
+        d=gmail.com; s=20260707; t=1796894239; x=1797499039; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9bJ6GkHcjXuQPkZT9h8onmsI2HGzMqgRyAA+Xg3pyAk=;
+        b=hiEykCm7S7Ky2lZr32Ymt2Mx90WQnQbWUWOXaPFsDHyGrbepS6uGC1/5Q9aKCO+UnE
+         U8pRq9WK9HgscW3Dzrcj5564s5A8M9Ld2WL7wksVYLHdQSr/BWlYxM7sMLY701LToTw3
+         KUQFQ5Wnqx6U3YDCkpvt4dbjwdhJUt30nIlrDoIm06kCxKSIv7Ipd/AeK8EcExylSFXu
+         PXp+sn2UJxR9x9Rp5H/wT4yHf7wy2PQ+fYspLdJ+SwoSfEMv4GSEOLNwU2xTYpTREPgl
+         t8T2UGWcZsXIe+g/FQezbrxzs1zFkjsRk1pZcBE9L7IC1qfTiIo2Lxbwbv20gl40zWcn
+         efjg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796893127; x=1797497927;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=2Utd8fOzpYQP1SAmqKLTIiyLJHIU9rKmAY85QiVXuVY=;
-        b=0luY1kor0SgY9y8fSiHlN/qJe0Ja2KN6RyqeJiLUq1vXaVkSoT3cM6F2nJsdHnDVOK
-         oUWO7GDKPFZHKzQX2z5J0nYDqlgyJvGjfDN+kNWN5pJTXqMTs8SsBaO0wj2y5tIbuvbk
-         bFp/CoY08WgC/YlSw4OvaHkmzNm0xSF/JQ6IpTF3Y48wqtBErFu490zrcXwK71Z4tsqd
-         Atc0oosd0wxHXq1pDI5XwnmDYHHJAjbLwSzNx5m1FK4JRce+qhfWVQyNAv1uxOp8FMJS
-         ZDIlKmdxEknXgiZCvighlzWubJyKon9ScCKVQFOqtuudzUPKuUWIPRyGIFr3IktWVNWN
-         nWyg==
-X-Gm-Message-State: AB4q+uEa8vK6C0NNXN3pA+/V246viEpvQOSqmyq4YoysZCUhjKzlZzj1
-	Xtxag6Xp0cGEkN5g+qX7NIvgbPrrErFMfU++v2cJ7L1fgvMnpsaQaQjGlOo+WvQPBDC4qja15A7
-	6taYFn3Iv/nJH4QMErWf2jJcGYcie9EJ6d/UoE1/N9RKBN0SZeLxeB2IqGxN3dKA1dAlEgtFTwO
-	h5BHGyscov
-X-Gm-Gg: AZFdTZc9H9cMtYCT2OVUGdqjDgLi4LjJxAVz4z/m4PnGJpR0ADfb/X3ogL1H+0vYPnJ
-	0xQRRW1YocMRZa0AiqCJAZHbC/RdIJ8dXppfawAjjYqJ0maGr+sUpC87youDr/gZmQ7CgbLLPSC
-	1OSCPkh6f1NSSHBaTZLMK3XLv6fxjqu3nBVIMYfbbYskUL3soMpgB5gYq2ftJPrfuUfP8aVrtZf
-	aYtAfscPtXHFT+Snu5WBIG6leEPxXC0OoQtVXOwlsbGYyykkxIF8+BfVjvqorbSeH8BVwH/3Zbb
-	aifobN9rYCJCRF4bMyCloqOmNxw2x5lszbnTCb7ZUm5RiNUcjw5MW80qOUxogY9LX5fll/cV1yP
-	+9hjsN3777QU4DcCrxyrY2fQycSO03xw/hHRdA9sp8PQSmSuamZSEtItprNhYIJdQsJTsv+wlSH
-	T7wcg6dsoFDh6isrgPiPft
-X-Received: by 2002:a17:90b:384b:b0:3ac:a11a:7c88 with SMTP id 98e67ed59e1d1-3b88069b542mr6718683a91.3.1796893126699;
-        Thu, 10 Dec 2026 00:58:46 -0800 (PST)
-X-Received: by 2002:a17:90b:384b:b0:3ac:a11a:7c88 with SMTP id 98e67ed59e1d1-3b88069b542mr6718659a91.3.1796893126118;
-        Thu, 10 Dec 2026 00:58:46 -0800 (PST)
-Received: from hu-zijuhu-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8ad735866sm333856a91.15.2026.12.10.00.58.44
+        d=1e100.net; s=20260707; t=1796894239; x=1797499039;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9bJ6GkHcjXuQPkZT9h8onmsI2HGzMqgRyAA+Xg3pyAk=;
+        b=K+4kxCX+3L79QMjWfSJABv3OEQi34345zbccgHTXO5NrlXOTTcVodvA7Bv2Fte75n8
+         vmY5UiKPE3iJ9P3Xlj1ArB+2BcUEH0+RUSfQBwSjzK6gpZWfJo+iqh21Z49cXAkzjkL/
+         h746nORtJGoOaVTJltBgUrgRzXD5RF0Axp941uJEN/eXsDlbKhTKI5M5BDArpDcY4XSw
+         Vd0XYk2KrfAHQdjsTIVtyB5OW6lOyq4hUTvDPu4lpxJvU+syZ4WRr37HR2PguMU+Nft7
+         r5if9AlK7GV0qXlU9chBcEa91ZtVKsaYaONq9BrJgxn3QROT5tY3pOm2QlCYcQar8hbt
+         lS1g==
+X-Gm-Message-State: APuU4Z9H8hiFrG+Gt6CxhoyVuYB9LWTxK/fC/DfSvqtwgc12Z4e9jsW2
+	bQ2fYu/ZChsThgAFjZm45XLaVwYZPr9WFjgJwLy0QO4xrI8Itlzi4IvXuhN29Jp9GS3c/w==
+X-Gm-Gg: AZFdTZdSP2jtUQxAOs4bsUZzLgY0Jx7cyTR1rNTEOVc9K3W5G9HhWfDmzdZ7bS8znpa
+	9wbaXZJSwGr+Hrumcs8eCMTuYtgMW9sGrELRDi5mN0Vy4QCw1w0pqi+rnGoHIYTTtRLZLC9AzwL
+	yzRd2RyvwL66kQRqPxUm7MuW06QWQfcLlAVPthH0vceX8Z4dBijRaN39QxdFyBaIQUzbUOm0IC3
+	EaCcCGkEUqKBZwSlejq5MZ//onNUxrQDIHIr3/VQyxdITDXCgEzRp02+tOgGP/GyPyktdMjT8AA
+	7L8eaAAtebR6PXFUmrazBAvQBcyfEthxnCKTMBmf7vDhIP0BlB7nYuQ+8xqNxU9qySE3Ei4U1SC
+	DozTZMVv+fFQGPkOH4YjBrTYpWaE4Ek3J1FyohXNPV7yJM7TTMWdhqxbeNnDMb1Kl/jk01JsMY5
+	XCrZ1EZaNV5CtI19PXryvUOi1e8TubkrW0sQkm7c+oj6qv+4wIvCvFXl+IXzURp640rgUu9r8Y2
+	QK+HdRa4i9u9equBDYMse7kgF9rxoYvdSyOfMnB7ieHFYIFKpYkAMx9CH863675h5HrmTOjbB/t
+	L+mtUDlO227fntW5vs+OyKOnTRKgc8yv+SY=
+X-Received: by 2002:a05:600c:5343:b0:4bb:7ad8:99f2 with SMTP id 5b1f17b1804b1-4bc11e2c971mr47336245e9.0.1796894238640;
+        Thu, 10 Dec 2026 01:17:18 -0800 (PST)
+Received: from schinder.corp.hoffmann-group.com ([2003:8:2:4::5])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a02585dsm47966735e9.11.2026.12.10.01.17.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 00:58:45 -0800 (PST)
-From: Zijun Hu <zijun.hu@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 00:58:38 -0800
-Subject: [PATCH bluez v2] tools/test-runner: Add optional log path to -d
- for QEMU
+        Thu, 10 Dec 2026 01:17:18 -0800 (PST)
+From: Roland Schober <rolandschober1968@gmail.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: Roland Schober <rolandschober1968@gmail.com>
+Subject: [RFC PATCH v13 0/5] Bluetooth: Periodic advertising and PAwR over MGMT
+Date: Thu, 10 Dec 2026 10:16:58 +0100
+Message-ID: <20261210091703.531253-1-rolandschober1968@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -114,490 +91,346 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-tr_vs-v2-1-c2d46a07d29d@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIAL1pGmsC/12NwQ6CMBBEf4Xs2RK6AgFP/ochBsoiNUC1C41K+
- u8WvHmZZCYvb1ZgspoYTtEKlpxmbaZQ8BCB6uvpRkK3oQMmmEtMUjHbq2ORJV1ZpC1mqVIQ2Ie
- lTr92zwWaYaEPVL+Zl+ZOat4cG9hrno19739O7vif2kkhxbElRNmVeVFmZ8McP5d6UGYc4xBQe
- e+/o2gQb7oAAAA=
-X-Change-ID: 20261204-tr_vs-50f984d254cc
-To: Linux Bluetooth <linux-bluetooth@vger.kernel.org>
-Cc: Marcel Holtmann <marcel@holtmann.org>,
-        Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-        Zijun Hu <zijun_hu@icloud.com>
-X-Mailer: b4 0.15.2
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAzNSBTYWx0ZWRfX3oSGajQvSmM4
- Hp6SEWgamAEL1WW433cYfbz7DiMbrWta8dttTg4Oktw2Nc18U/3vHOpUrWyvYKFhBGEkmgDg2gi
- R6OBWL5q2DJO1xha+Qg28DKZBtfeagw=
-X-Authority-Analysis: v=2.4 cv=WYSZ+EhX c=1 sm=1 tr=0 ts=6b1a69c7 cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8
- a=z2wKkkFtKJTW1wd1UtAA:9 a=QEXdDO2ut3YA:10 a=uKXjsCUrEbL0IQVhDsJ9:22
- a=FO4_E8m0qiDe52t0p3_H:22
-X-Proofpoint-GUID: KKPgiXeaQSTAiZ5Z3XWMtOXV6Rd6r5Yz
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAzNSBTYWx0ZWRfX/QTh5ma1WyXb
- 5YAzu6N1oghAn6yYh/ycTISSirfb3+YXb3Db75iOQzcVqYbjJ16QKneDJ7IdYWu37jCfxUeh8Pu
- KWfByFegfr1PqeYU4i39cNf920HrSubU7qN22RSmQphKkRp61p9jeZNvFHmtK79Dpiewi7TZeoj
- PgP7YlfkB+isIgl2mH890665wVOpcMgWv36LJ4iZULA9Ea5EJ1SkwVfI/PRtn796BM8tQ3w1o1D
- ysLVHKrfJTbbQx6sXh2lD0UIBJzxZT0EENnYqD5R8t3ED+0KFno5Ruw6dFMKXhTUokFINXszJCu
- 9PM8T7sWkylcttZ4TEQ9U96AzWqgAIhstfUWEo0aXgiP2lQNE27JVNhJOmEJAe0mM6lD2ZtT2/c
- lc2WZvORKI2hv9Hfl6179hNb3PGHUh0exEcVtCAmyke9NvwywiGUD5KOwirNl3bUERKNyM+il4Q
- +khraQJT4A4POsHx0QA==
-X-Proofpoint-ORIG-GUID: KKPgiXeaQSTAiZ5Z3XWMtOXV6Rd6r5Yz
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 malwarescore=0 suspectscore=0 lowpriorityscore=0
- impostorscore=0 adultscore=0 phishscore=0 priorityscore=1501 bulkscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612100035
+Content-Transfer-Encoding: 8bit
 
-Issue:
-When running:
-
-  tools/test-runner -u -d -k /path/to/bzImage -- client/bluetoothctl
-
-bluetoothd debug level logs flood the console and bury the
-bluetoothctl output the user is interested in. For example, this
-causes difficulty finding a specific device in the scan results.
-
-Why:
-test-runner always starts bluetoothd with "--nodetach -d": -d
-enables bluetoothd's debug level logs, and --nodetach sends them to
-stderr on the console, where they mix with the bluetoothctl output.
-
-Fix by:
-Make test-runner's -d take an optional log path, -d[log_path]. If
-given, redirect bluetoothd's stdout and stderr to the host file
-through a virtio-serial port.
-
-Plain -d keeps the current behavior. With QEMU, use -d<log_path> to
-redirect the logs to a host file or -d/dev/null to discard them:
-
-  tools/test-runner -u -d/tmp/vm_btd.log -k /path/to/bzImage \
-      -- client/bluetoothctl
-
-Advantages:
-- Keeps the full bluetoothd logs for later analysis
-
-Assisted-by: Codex:gpt-5
----
 Hi Luiz,
 
-This patch implements your suggestion from our earlier discussion [1]:
+v13 of the RFC for periodic advertising and the advertiser side of
+Periodic Advertising with Responses (PAwR) over MGMT.
 
-  tools/test-runner -d[log_path] ... -- client/bluetoothctl
+The design is that of v9 to v12. v13 answers the review of v12; only
+patch 3 is changed.
 
-If log_path is given, bluetoothd's logs are written to that file on
-the host instead of being omitted.
+Sashiko on v12: 3 findings on patch 3 (2 Medium, 1 Low); none on
+patches 1, 2, 4 and 5.
 
-Could you take a look when you get a chance, and let me know if you
-have any further comments?
+ - "add_advertising_complete() counts down after add_adv_complete()
+   has dropped hdev->lock, and may hit an instance of the same number
+   added meanwhile": right.
+ - "The count is lost when the instance is removed and added again
+   while its Add Advertising runs": right; v12 named one way to get
+   there as a known limit, Sashiko found another (Add Extended
+   Advertising Data refusing invalid data).
 
-[1] https://lore.kernel.org/all/CABBYNZ+oVaMvVEr8Kpg+tzuJSYXqUFwLXa8fdS33zqmowqb3zg@mail.gmail.com
----
-Changes in v2:
-- No code change, add a link to the earlier discussion
-- Link to v1: https://patch.msgid.link/20261204-tr_vs-v1-1-3de221f96895@oss.qualcomm.com
----
- doc/test-runner.rst |  17 +++++++-
- tools/test-runner.c | 113 +++++++++++++++++++++++++++++++++++++++++++++++++---
- 2 files changed, 122 insertions(+), 8 deletions(-)
+Both come from keeping the count on the instance. It is now kept on the
+controller (hdev->adv_cmd_queued, under hdev->lock): Add Periodic
+Advertising Parameters is Busy while an Add Advertising for any instance
+is queued or runs, and the count goes down without a lookup of the
+instance. The queue is no longer searched for Add Advertising. The price
+is a Busy for another instance during that time, which user space can
+retry.
 
-diff --git a/doc/test-runner.rst b/doc/test-runner.rst
-index 7ffcff72a2a5..4a6782dd5964 100644
---- a/doc/test-runner.rst
-+++ b/doc/test-runner.rst
-@@ -12,17 +12,18 @@ it launches a virtual machine using qemu(1) with the host filesystem mounted
- read-only inside the guest.
- 
- OPTIONS
- =======
- 
- :-a:--auto: Find tests and run them
- :-b/--dbus: Start D-Bus system daemon
- :-s/--dbus-session: Start D-Bus session daemon
--:-d/--daemon: Start bluetoothd
-+:-d/--daemon[=log_path]: Start bluetoothd, optionally save its logs
-+    to a host file with QEMU
- :-m/--monitor: Start btmon
- :-l/--emulator[=num]: Start btvirt
- :-A/-audio[=path]: Start audio server
- :-u/--unix[=path]: Provide serial device
- :-U/--usb=<qemu_args>: Provide USB device
- :-P/--pcie=<qemu_args>: Provide PCIe device
- :-q/--qemu=<path>: QEMU binary
- :-H/--qemu-host-cpu: Use host CPU (requires KVM support)
-@@ -150,17 +151,17 @@ When ``-k`` is a User Mode Linux (UML) binary, recognized by its
- with the host filesystem mounted as root through hostfs, and powers it off
- at the end since rebooting UML starts it again. The kernel needs
- ``CONFIG_HOSTFS``, and ``CONFIG_VIRTIO_UML`` for virtio devices.
- 
- ``-o`` then adds kernel parameters, which is how UML attaches devices served
- from the host, e.g. ``virtio_uml.device=<socket>:40`` for a virtio
- Bluetooth controller, or joins an external simulated clock with
- ``time-travel=ext:<socket>``. See `virtio.rst <virtio.rst>`_. ``-u``,
--``-U``, ``-P``, ``-q`` and ``-H`` need QEMU.
-+``-U``, ``-P``, ``-q``, ``-H`` and ``-d<log_path>`` need QEMU.
- 
- If the kernel has ``CONFIG_UML_TIME_TRAVEL_SUPPORT``, test-runner starts
- **btvirt(1)** ``--time`` as time travel calendar and runs the guest on its
- simulated clock: time only advances when the guest waits, so it skips idle
- time and timeouts take no real time, while the guest sees the same timings
- on every run. ``-R`` runs the guest on real time instead, and ``-T`` fails if
- the kernel has no time travel support. A ``time-travel`` kernel parameter
- given with ``-o``, e.g. to join the calendar of other guests, replaces the
-@@ -360,16 +361,28 @@ Running bluetoothctl with emulated controller and audio support
- Running shell with host controller using btproxy
- ------------------------------------------------
- 
- .. code-block::
- 
- 	$ tools/btproxy -u [1]
- 	$ tools/test-runner -u -d -k /pathto/bzImage -- /bin/bash [2]
- 
-+Running bluetoothctl with a clearer console
-+--------------------------------------------
-+
-+To get a clearer bluetoothctl console, use ``-d<log_path>`` to redirect
-+bluetoothd logs to a host file, or ``-d/dev/null`` to discard them:
-+
-+.. code-block::
-+
-+	$ tools/btproxy -u [1]
-+	$ tools/test-runner -u -d/tmp/vm_btd.log -k /path/to/bzImage \
-+		-- client/bluetoothctl [2]
-+
- Running shell with host controller USB-passthrough
- --------------------------------------------------
- 
- In addition the above kernel config option the following is required:
- 
- .. code-block::
- 
- 	CONFIG_USB=y
-diff --git a/tools/test-runner.c b/tools/test-runner.c
-index 1af9fa700d81..afdce2b0ba1a 100644
---- a/tools/test-runner.c
-+++ b/tools/test-runner.c
-@@ -50,16 +50,20 @@
- #endif
- 
- #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]))
- 
- #define _cleanup_(f) __attribute__((cleanup(f)))
- 
- #define CMDLINE_MAX (2048 * 10)
- #define EXTRA_OPT_MAX 64
-+#define DAEMON_LOG_VPORT_NAME "bluetoothd.log"
-+
-+static bool daemon_log;
-+static const char *daemon_log_path;
- 
- static const char *own_binary;
- static char **test_argv;
- static int test_argc;
- 
- static bool run_auto = false;
- static bool start_dbus = false;
- static bool start_dbus_session;
-@@ -963,23 +967,25 @@ static int start_qemu(void)
- 	 */
- 	noacpi = pcie_dev ? "" : "acpi=off pci=noacpi noapic";
- #endif
- 
- 	snprintf(cmdline, sizeof(cmdline),
- 				"console=hvc0 %s "
- 				"no_hash_pointers=1 %s %s quiet ro init=%s "
- 				"TESTHOME=%s TESTDBUS=%u TESTDAEMON=%u "
-+				"DAEMONLOG=%u "
- 				"TESTDBUSSESSION=%u XDG_RUNTIME_DIR=/run/user/0 "
- 				"TESTMONITOR=%u TESTEMULATOR=%u TESTDEVS=%d "
- 				"TESTAUTO=%u TESTAUDIO='%s' TESTARGS=\'%s\'",
- 				earlycon,
- 				fscmdline,
- 				noacpi,
- 				initcmd, cwd, start_dbus, start_daemon,
-+				daemon_log,
- 				start_dbus_session,
- 				start_monitor, num_emulator, num_devs,
- 				run_auto, audio_server ? audio_server : "",
- 				testargs);
- 
- 	/* Make sure qemu_binary is not null */
- 	if (!qemu_binary) {
- 		fprintf(stderr, "No QEMU binary is set\n");
-@@ -1018,16 +1024,25 @@ static int start_qemu(void)
- 
- 	for (i = 0; i < num_devs; i++) {
- 		strv_append(&argv, "-chardev");
- 		strv_append(&argv, "socket,path=%s,id=bt%d", device_path, i);
- 		strv_append(&argv, "-device");
- 		strv_append(&argv, "virtconsole,chardev=bt%d,name=bt.%d", i, i);
- 	}
- 
-+	if (daemon_log) {
-+		strv_append(&argv, "-chardev");
-+		strv_append(&argv, "file,id=bluetoothd-log,path=%s",
-+			    daemon_log_path);
-+		strv_append(&argv, "-device");
-+		strv_append(&argv, "virtserialport,chardev=bluetoothd-log,"
-+						"name=" DAEMON_LOG_VPORT_NAME);
-+	}
-+
- 	if (usb_dev) {
- 		strv_append(&argv, "-device");
- 		strv_append(&argv, "qemu-xhci");
- 		strv_append(&argv, "-device");
- 		strv_append(&argv, "%s", usb_dev);
- 	}
- 
- 	if (pcie_dev) {
-@@ -1575,16 +1590,65 @@ static pid_t start_dbus_daemon(bool session)
- static const char *daemon_table[] = {
- 	"bluetoothd",
- 	"src/bluetoothd",
- 	"/usr/sbin/bluetoothd",
- 	"/usr/libexec/bluetooth/bluetoothd",
- 	NULL
- };
- 
-+/* Find the virtio port by name */
-+static int open_vport_by_name(const char *port_name)
-+{
-+	/* Allow 32 bytes for the path and 256 for d_name. */
-+	char name_path[32 + 256];
-+	ssize_t name_len, len;
-+	struct dirent *entry;
-+	int name_fd;
-+	DIR *dir;
-+
-+	dir = opendir("/sys/class/virtio-ports");
-+	if (!dir)
-+		return -1;
-+
-+	name_len = strlen(port_name);
-+
-+	while ((entry = readdir(dir))) {
-+		if (strncmp(entry->d_name, "vport", 5))
-+			continue;
-+
-+		snprintf(name_path, sizeof(name_path),
-+			 "/sys/class/virtio-ports/%s/name", entry->d_name);
-+
-+		name_fd = open(name_path, O_RDONLY);
-+		if (name_fd < 0)
-+			continue;
-+
-+		len = read(name_fd, name_path, sizeof(name_path));
-+		close(name_fd);
-+
-+		if (len < name_len)
-+			continue;
-+
-+		if (strncmp(name_path, port_name, name_len))
-+			continue;
-+
-+		snprintf(name_path, sizeof(name_path), "/dev/%s",
-+			 entry->d_name);
-+
-+		closedir(dir);
-+		return open(name_path, O_WRONLY);
-+	}
-+
-+	closedir(dir);
-+	errno = ENOENT;
-+
-+	return -1;
-+}
-+
- static pid_t start_bluetooth_daemon(const char *home)
- {
- 	const char *daemon = NULL;
- 	char *argv[6], *envp[2];
- 	pid_t pid;
- 	struct stat st;
- 	int i;
- 
-@@ -1626,16 +1690,36 @@ static pid_t start_bluetooth_daemon(const char *home)
- 
- 	pid = fork();
- 	if (pid < 0) {
- 		perror("Failed to fork new process");
- 		return -1;
- 	}
- 
- 	if (pid == 0) {
-+		if (daemon_log) {
-+			int log_fd;
-+
-+			log_fd = open_vport_by_name(DAEMON_LOG_VPORT_NAME);
-+			if (log_fd < 0) {
-+				perror("Failed to open daemon log vport");
-+				_exit(EXIT_FAILURE);
-+			}
-+
-+			if (dup2(log_fd, STDOUT_FILENO) < 0 ||
-+			    dup2(log_fd, STDERR_FILENO) < 0) {
-+				perror("Failed to redirect daemon log");
-+				_exit(EXIT_FAILURE);
-+			}
-+
-+			if (log_fd != STDOUT_FILENO &&
-+			    log_fd != STDERR_FILENO)
-+				close(log_fd);
-+		}
-+
- 		execve(argv[0], argv, envp);
- 		exit(EXIT_SUCCESS);
- 	}
- 
- 	printf("Bluetooth daemon process %d created\n", pid);
- 
- 	return pid;
- }
-@@ -2173,16 +2257,20 @@ static void run_tests(void)
- 	}
- 
- 	ptr = strstr(cmdline, "TESTDAEMON=1");
- 	if (ptr) {
- 		printf("bluetoothd requested\n");
- 		start_daemon = true;
- 	}
- 
-+	ptr = strstr(cmdline, "DAEMONLOG=1");
-+	if (ptr)
-+		daemon_log = true;
-+
- 	ptr = strstr(cmdline, "TESTMONITOR=1");
- 	if (ptr) {
- 		printf("Monitor requested\n");
- 		start_monitor = true;
- 	}
- 
- 	ptr = strstr(cmdline, "TESTEMULATOR=");
- 	if (ptr) {
-@@ -2220,17 +2308,17 @@ static void usage(void)
- {
- 	printf("test-runner - Automated test execution utility\n"
- 		"Usage:\n");
- 	printf("\ttest-runner [options] [--] <command> [args]\n");
- 	printf("Options:\n"
- 		"\t-a, --all,--auto       Find tests and run them\n"
- 		"\t-b, --dbus             Start D-Bus system daemon\n"
- 		"\t-s, --dbus-session     Start D-Bus session daemon\n"
--		"\t-d, --daemon           Start bluetoothd\n"
-+		"\t-d, --daemon[=log_path] Start bluetoothd and log to a host file\n"
- 		"\t-m, --monitor          Start btmon\n"
- 		"\t-l, --emulator[=num]   Start btvirt\n"
- 		"\t-A, --audio[=path]     Start audio server\n"
- 		"\t-u, --unix[=path]      Provide serial device\n"
- 		"\t-U, --usb <qemu_args>  Provide USB device\n"
- 		"\t-P, --pcie <qemu_args> Provide PCIe device\n"
- 		"\t-q, --qemu <path>      QEMU binary\n"
- 		"\t-H, --qemu-host-cpu    Use host CPU (requires KVM support)\n"
-@@ -2249,17 +2337,17 @@ static void usage(void)
- }
- 
- static const struct option main_options[] = {
- 	{ "all",     no_argument,       NULL, 'a' },
- 	{ "auto",    no_argument,       NULL, 'a' },
- 	{ "dbus",    no_argument,       NULL, 'b' },
- 	{ "dbus-session", no_argument,  NULL, 's' },
- 	{ "unix",    optional_argument, NULL, 'u' },
--	{ "daemon",  no_argument,       NULL, 'd' },
-+	{ "daemon",  optional_argument, NULL, 'd' },
- 	{ "emulator", no_argument,      NULL, 'l' },
- 	{ "monitor", no_argument,       NULL, 'm' },
- 	{ "qemu",    required_argument, NULL, 'q' },
- 	{ "qemu-host-cpu", no_argument, NULL, 'H' },
- 	{ "kernel",  required_argument, NULL, 'k' },
- 	{ "audio",   optional_argument, NULL, 'A' },
- 	{ "usb",     required_argument, NULL, 'U' },
- 	{ "pcie",    required_argument, NULL, 'P' },
-@@ -2290,17 +2378,17 @@ int main(int argc, char *argv[])
- 			reboot(RB_AUTOBOOT);
- 		return EXIT_SUCCESS;
- 	}
- 
- 	for (;;) {
- 		int opt;
- 
- 		opt = getopt_long(argc, argv,
--				"au::bdsl::mq:Hk:A::U:P:o:F::TRvh",
-+				"au::bd::sl::mq:Hk:A::U:P:o:F::TRvh",
- 				main_options, NULL);
- 		if (opt < 0)
- 			break;
- 
- 		switch (opt) {
- 		case 'a':
- 			run_auto = true;
- 			break;
-@@ -2313,16 +2401,29 @@ int main(int argc, char *argv[])
- 			start_dbus = true;
- 			break;
- 		case 's':
- 			start_dbus_session = true;
- 			break;
- 		case 'd':
- 			start_dbus = true;
- 			start_daemon = true;
-+			if (optarg) {
-+				/* Commas separate QEMU chardev options. */
-+				if (strchr(optarg, ',')) {
-+					fprintf(stderr, "Unexpected ',' in "
-+							"daemon log path "
-+							"'%s'\n", optarg);
-+					return EXIT_FAILURE;
-+				}
-+
-+				daemon_log_path = optarg;
-+				daemon_log = true;
-+			}
-+
- 			break;
- 		case 'l':
- 			num_emulator = optarg ? atoi(optarg) : 1;
- 			break;
- 		case 'm':
- 			start_monitor = true;
- 			break;
- 		case 'q':
-@@ -2399,19 +2500,19 @@ int main(int argc, char *argv[])
- 		fprintf(stderr, "No kernel image found\n");
- 		return EXIT_FAILURE;
- 	}
- 
- 	kernel_image = kernel_path;
- 
- 	if (is_uml_kernel(kernel_image)) {
- 		if (num_devs || usb_dev || pcie_dev || qemu_binary ||
--							qemu_host_cpu) {
--			fprintf(stderr, "-u, -U, -P, -q and -H need QEMU, not "
--						"User Mode Linux\n");
-+		    qemu_host_cpu || daemon_log) {
-+			fprintf(stderr, "-u, -U, -P, -q, -H and -d<log_path> "
-+					"need QEMU, not User Mode Linux\n");
- 			return EXIT_FAILURE;
- 		}
- 
- 		if (time_travel && !uml_has_time_travel()) {
- 			if (time_travel > 0) {
- 				fprintf(stderr, "%s has no time travel support "
- 					"(CONFIG_UML_TIME_TRAVEL_SUPPORT)\n",
- 					kernel_image);
+ - "le_peripheral_connecting() misses a connection as peripheral which
+   is queued": right; hci_connect_le() leaves it in BT_OPEN until
+   hci_le_create_conn_sync() runs. The handler now also refuses while
+   one is queued: BT_OPEN without a handle, since an incoming
+   connection from a peer on the reject list stays in BT_OPEN with its
+   handle. The state is read once, as hci_le_create_conn_sync() sets
+   BT_CONNECT without hdev->lock. The check which runs again at the
+   turn of the command keeps BT_CONNECT only: a BT_OPEN attempt then
+   was queued after the command and fails on the kept set, as one
+   which follows should.
 
----
-base-commit: 7059c22db485a2586c274a810df6489b011264b6
-change-id: 20261204-tr_vs-50f984d254cc
+All three are races between two commands which I found no way to
+stage in mgmt-tester, so the fixes are from reading. A review of the
+change by a second agent found the reject-list case and the read of
+the state, both fixed in the same patch.
 
-Best regards,
---  
-Zijun Hu <zijun.hu@oss.qualcomm.com>
+Before sending, I ran Sashiko locally on patch 3 of v13 (with another
+model than sashiko.dev). Besides the missing sign-off, added before
+sending, the train without data (patches 4 and 5 add it; the run saw
+patch 3 only) and points answered below (MGMT_REVISION, the walk of
+the queue), it raised two design points, answered below as well: why
+a new command, and the special cases for the set with handle 0x00.
+
+What a review may raise again, and why it is not changed:
+
+ - "per_adv_params_valid() refuses PAwR without response slots": in
+   Core 6.3 Vol 4 Part E 7.8.61, Num_Response_Slots,
+   Response_Slot_Delay and Response_Slot_Spacing have no value 0x00;
+   "Periodic Advertising without responses" for 0x00 is only in the LE
+   Periodic Advertising Sync Established event (7.7.65.14), on the side
+   of a scanner. A comment in the code says so.
+ - "per_adv_params_valid() should multiply by Num_Response_Slots -
+   1": Core 6.3 Vol 4 Part E 7.8.61: "The Response_Slot_Spacing shall
+   be less than or equal to 10 x (Subevent_Interval -
+   Response_Slot_Delay) / Num_Response_Slots." The check is that
+   sentence, and the controller applies the same; a comment in the
+   code quotes it.
+ - "The subevents should be checked against the maximum interval":
+   Core Vol 4 Part E 7.8.61 asks for the minimum: "Num_Subevents x
+   Subevent_Interval shall be less than or equal to
+   Periodic_Advertising_Interval_Min". The comment quotes it.
+ - "With one subevent, or one response slot, the range checks of the
+   subevent interval and the slot spacing refuse valid values": the
+   controller ignores those two values then (7.8.61), but the ranges
+   of the command still apply, see above.
+ - "A periodic instance is advertised without its train after power
+   off and on": with extended advertising, power off removes every
+   instance (LE Clear Advertising Sets) and sends Advertising
+   Removed. A case shows it.
+ - "A BIG whose last BIS is closed, with terminate_big_sync() still
+   queued, is not seen by the check of the command": right. The
+   command is then accepted, and the queued work ends the BIG and
+   removes the set of the BIG before the command has its turn, so
+   the two do not exist side by side. If both name the same instance
+   number, the command finds no instance at its turn and fails with
+   Invalid Parameters. From reading, not tested.
+ - pawr_scan_capable() in patch 1 has no user yet; it is for the
+   scanner side.
+ - "adv_cmd_pending() walks the private cmd_sync_work_list": it does,
+   under cmd_sync_work_lock and in the lock order of the queue
+   functions; hci_cmd_sync_lookup_entry() matches one data pointer, not
+   the instance in it. A lookup helper in hci_sync.c is easy to add if
+   you prefer it there.
+ - "Why a new command, and not optional fields of Add Extended
+   Advertising Parameters": that command creates the instance and is
+   answered at once in some states; the periodic parameters have
+   their own checks, Busy rules and controller command, and an
+   instance is made periodic only before its data enables it. A
+   separate command keeps Add Extended Advertising Parameters as it
+   is for its users. I can fold it into optional fields if you prefer.
+ - "The special cases of the set with handle 0x00 are spread over many
+   paths": they are, for controllers with a single advertising set,
+   where instance 1 has that set. The controller I test with is such
+   one. Supporting periodic instances only on other sets would remove
+   most of these checks and the use on such controllers.
+ - "hdev->adv_cmd_queued is a MGMT counter in struct hci_dev": it is
+   kept there because the instance can go away while the command runs.
+ - Patch 3 is large and changes existing paths (ISO bind, directed
+   advertising, Set Advertising) next to the new command. I kept one
+   patch so that every patch is complete on its own; I can split it
+   into the train helpers, the exclusions and the command if you
+   prefer.
+
+The interface (patches 3 to 5):
+
+  Add Periodic Advertising Parameters (0x005d)
+      Makes an instance created with Add Extended Advertising Parameters
+      periodic, before Add Extended Advertising Data enables it and
+      starts the train. With a number of subevents it is PAwR, without
+      it is plain periodic advertising.
+  Add Periodic Advertising Data (0x005e)
+      The data of a plain periodic advertising train.
+  Periodic Advertising Subevent Data Request event (0x0035)
+      The controller asks for the data of a range of subevents.
+  Set Periodic Advertising Subevent Data (0x005f)
+      The answer: the data of one or more subevents, in one HCI command.
+  Periodic Advertising Response Report event (0x0036)
+      The responses received in the response slots of a subevent.
+
+The parameters and the entries are those of the HCI commands and
+events, in their units; the advertising handle is replaced by the
+instance. The layout is that of v8.
+
+Not in this series:
+
+ - a BIG next to a periodic instance of MGMT, see above;
+ - a bit which tells user space that the controller supports
+   periodic advertising and the PAwR advertiser, a properties field
+   (TxPower in the train), a MGMT status for Too Late;
+ - splitting an answer over several HCI commands, and tracking which
+   subevents the controller asked for: the controller refuses data
+   for a subevent it has not requested;
+ - periodic advertising data of more than one HCI command (252 octets);
+ - a timeout for a periodic instance;
+ - setting a periodic instance up again after a reset of the
+   controller: it is removed, with Advertising Removed;
+ - Periodic Advertising Sync Transfer over MGMT (the tests send
+   LE Periodic Advertising Set Info Transfer with HCI Cmd Sync);
+ - connecting to a synchronised device through a subevent
+   (LE Extended Create Connection [v2]);
+ - the scanner side.
+
+Known limits, not solved here:
+
+ - If enabling a train and the disable after it both do not get
+   through, the controller may run the train while the instance is
+   dropped, and Remove Advertising cannot reach it. A controller which
+   answers no command is reset by the ncmd timeout, and one which is
+   closed or removed loses its trains; I kept the instance lifecycle
+   as it is rather than keep a failed instance. From reading.
+ - Add Advertising is answered before it is counted down, so an Add
+   Periodic Advertising Parameters sent right on that answer may get
+   Busy; the count is down once add_adv_complete() has left the
+   instance as it stays. Busy can be retried.
+ - On a controller with a single set, a connection as peripheral
+   fails with -EBUSY while instance 1 is periodic or marked: directed
+   advertising uses the set with handle 0x00 as well. From reading,
+   not tested.
+ - A status of the controller which maps to -ETIMEDOUT cannot be told
+   from a command which timed out; disabling the trains at power off
+   and at removal stops at both. The command which follows decides.
+ - If LE Set Periodic Advertising Parameters times out after the set
+   was set up again for the command, the instance is restored in the
+   host only: the set keeps the new SID and the address of a periodic
+   instance until it is set up again. From reading, not tested.
+ - A periodic instance gets an advertising SID which no other
+   instance has when the command runs. An instance which is added
+   later has the SID 0, as every instance of MGMT on master; if the
+   periodic one kept 0, the two share it. A scanner still tells the
+   train by its SyncInfo.
+ - If Add Extended Advertising Data fails in the controller, the
+   instance is dropped in the host only, as on master, and the
+   controller keeps the set with its periodic advertising
+   parameters, without a train. From reading, not tested.
+ - Set Periodic Advertising Subevent Data waits in the queue like any
+   command, also behind an entry which waits for an event (connection
+   setup). The answers are then all sent when the queue is free, too
+   late for their subevents, and each one the controller refuses logs
+   an error. I found no way to send a command past such an entry.
+ - Old gaps which Sashiko touched and which are not changed:
+   add_ext_adv_params_complete() sends no reply when the instance is
+   gone, and set_adv_sync() ignores the result of enabling global
+   advertising.
+ - MGMT_REVISION is not changed.
+
+Patch 2 changes add_adv_complete() for every instance, not only for
+periodic ones; it has no Fixes tag and can be sent on its own if you
+prefer that. The fix I sent on its own after v1 ("Bluetooth:
+hci_sync: Disable PA before removing an advertising set") can still
+be dropped: patch 3 disables a train of MGMT before its set is
+removed, and the power off with a BIG is what the separate patch
+will be about.
+
+Tested in two ways.
+
+With the BlueZ emulator: the BlueZ series has 84 mgmt-tester and 2
+iso-tester cases for the series. mgmt-tester passes 614 of 614. The
+other testers pass: iso 215, l2cap 154, sco 30, ioctl 28, rfcomm 13,
+mesh 10, 6lowpan 9, smp 8, userchan 4, bnep 1. No KASAN or lockdep
+reports.
+
+With a real controller, in QEMU: the Nordic SoftDevice Controller on a
+simulated nRF52 (BabbleSim), with Zephyr's periodic_sync_rsp sample as
+the responder. This controller has a single advertising set, so the
+runs use the set with handle 0x00. Plain periodic advertising: the
+train starts, its data is set and changed while it runs, the instance
+is removed. PAwR: the train starts, the responder is connected and
+synchronised by PAST, and the responses arrive; of 90 data requests
+in 8 s, 86 are answered in time and 4 are late, behind the commands
+which set up and close the connection. Suspend and the reset are
+tested with the emulator only.
+
+The Bluetooth code builds with W=1 without warnings, every patch
+builds on its own. I could not run sparse, a 32-bit build or an LLVM
+build here.
+
+The BlueZ side (doc/mgmt-protocol.rst, btmon decoding, btmgmt
+commands, emulator and tests) is posted as
+"[RFC PATCH BlueZ v8 00/14] Periodic advertising and PAwR over MGMT".
+Its mgmt-tester cases are the ones run here, unchanged. Its document
+and its iso-tester cases still describe a BIG next to a periodic
+instance; v9 of it, with the limits of v9 and v10 in the document and
+two iso-tester cases for the exclusion, follows when the review of
+this version is in.
+
+v13:
+ - The 3 findings of Sashiko on v12: Add Advertising is counted on the
+   controller, not on its instance; Busy also while a connection as
+   peripheral is queued (patch 3). Patches 1, 2, 4 and 5 are those of
+   v12.
+
+v12: "[RFC PATCH v12 0/5] Bluetooth: Periodic advertising and PAwR over
+MGMT"
+ - The 3 findings of Sashiko on v11: Add Advertising is counted on
+   its instance until it is answered, no set disable after a lost PA
+   disable in the cleanup, a comment on the response slot values (patch
+   3). Patches 1, 2, 4 and 5 are those of v11. Rebased on
+   bluetooth-next 683a8aa7362c.
+
+v11: "[RFC PATCH v11 0/5] Bluetooth: Periodic advertising and PAwR over
+MGMT"
+ - The 3 findings of Sashiko on v10: Busy while another command for
+   the instance is pending, no command after a lost one in the
+   rollback and at -ENODEV in the cleanup (patch 3).
+ - From a local Sashiko run: PAwR values in their ranges also where
+   the controller ignores them, at least one response slot (patch 3);
+   the data is kept after a lost command (patch 4). Patches 1, 2 and
+   5 are those of v10.
+
+v10: "[RFC PATCH v10 0/5] Bluetooth: Periodic advertising and PAwR over
+MGMT"
+ - The 6 findings of Sashiko on v9: the mark of a queued command
+   holds back a resume, Set Advertising off leaves the set of a
+   periodic instance, Busy during a connection as peripheral on a
+   single set, -EHOSTDOWN stops the PA disable (patch 3);
+   hci_set_per_adv_data_sync() returns -EINVAL again (patch 4).
+   Patches 1, 2 and 5 are those of v9.
+
+v9: "[RFC PATCH v9 0/5] Bluetooth: Periodic advertising and PAwR over
+MGMT"
+ - Smaller: "Bluetooth: hci_sync: Terminate BIGs before disabling
+   their PA" is not in the series; a BIG and a periodic instance of
+   MGMT exclude each other on a controller, and the code of the BIG
+   is not changed; on a single advertising set, Set Advertising and
+   the instance exclude each other (patch 3).
+
+v8: "[RFC PATCH v8 0/6] Bluetooth: Periodic advertising and PAwR over
+MGMT"
+ - The 16 findings of Sashiko on v7. Power off deletes the BISes of
+   a terminated BIG (patch 2); a BIG removes only an advertising set
+   it made its own; instance 0x00 is never advertised on the set of
+   a periodic instance (patch 4).
+
+v7: "[RFC PATCH v7 0/6] Bluetooth: Periodic advertising and PAwR over
+MGMT"
+ - The 8 findings of Sashiko on v6. Power off terminates the BIGs
+   before their periodic advertising (patch 2). A BIG is kept off a
+   periodic instance of MGMT also with another SID and on handle
+   0x00; the mark of a queued command is its pointer (patch 4).
+
+v6: "[RFC PATCH v6 0/6] Bluetooth: Periodic advertising and PAwR over
+MGMT"
+ - The 10 findings of Sashiko on v5. Patch 2 only changes the power
+   off; the trains of MGMT and those of a BIG are kept apart (patch
+   4); the PAwR events are masked at every suspend (patch 6).
+
+v5: "[RFC PATCH v5 0/6] Bluetooth: Periodic advertising and PAwR over
+MGMT"
+ - The 13 findings of Sashiko on v4. An instance with a timeout
+   cannot be made periodic; "Bluetooth: hci_event: Keep a periodic
+   instance after its timeout" is dropped.
+
+v4: "[RFC PATCH v4 0/7] Bluetooth: Periodic advertising and PAwR over
+MGMT"
+ - The 14 findings of Sashiko on v3; Set Advertising is Busy on a
+   single set with a train; the PAwR events are masked while
+   suspended; new patch 4.
+
+v3: "[RFC PATCH v3 0/6] Bluetooth: Periodic advertising and PAwR over
+MGMT"
+ - Periodic advertising is enabled by Add Extended Advertising Data;
+   an instance with a train is kept when its timeout ends; Set
+   Periodic Advertising Subevent Data is queued; checks in the
+   kernel; the 23 findings of Sashiko on v2.
+
+v2: "[RFC PATCH v2 0/6] Bluetooth: Periodic advertising and PAwR over
+MGMT"
+ - New patch 3 for an instance with a timeout and a train (replaced
+   in v3), patch 2 with the message of the fix sent on its own,
+   rebased.
+
+v1: "[RFC PATCH 0/5] Bluetooth: Periodic advertising and PAwR over
+MGMT"
+
+Roland Schober (5):
+  Bluetooth: hci: Add Periodic Advertising with Responses definitions
+  Bluetooth: MGMT: End an advertising command for its instance only
+  Bluetooth: MGMT: Add Add Periodic Advertising Parameters command
+  Bluetooth: MGMT: Add Add Periodic Advertising Data command
+  Bluetooth: MGMT: Add PAwR subevent data and response reports
+
+ include/net/bluetooth/hci.h      |  59 ++
+ include/net/bluetooth/hci_core.h |  55 ++
+ include/net/bluetooth/hci_sync.h |  17 +
+ include/net/bluetooth/mgmt.h     |  92 +++
+ net/bluetooth/hci_conn.c         |  25 +
+ net/bluetooth/hci_event.c        |  98 ++++
+ net/bluetooth/hci_sync.c         | 339 ++++++++++-
+ net/bluetooth/mgmt.c             | 940 ++++++++++++++++++++++++++++++-
+ 8 files changed, 1595 insertions(+), 30 deletions(-)
+
+-- 
+2.47.3
 
