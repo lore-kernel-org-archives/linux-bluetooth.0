@@ -1,107 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796902371;
-	b=4VeDGS1Z8w7kZQ4+i3k7YTHqXTNuBzgV2En7PcTdqKAJHCZzktAtp8a5qm62Wr0ubaWy
-	 lsfqMvaGwgEMoOmdIStMhNh3xJOrV4yNIKzs7dVkYSFuG+THECb6MLvqfp0B8gndm1Y6S
-	 5kyAF8++yIUu7Ape8O0WLrg+T10zZfTrfA8tJFA+qSKP7fgqCJJR/IXCujQbGAlW9bTda
-	 llNgdwTNkIUxdg5RE8Lsri+f+FUXMUqosSPEXysQ6vMq8pch2YE0S0kVfFlM2ATCOw/h5
-	 jjw6uql14RH7e1oMQraygLOiRBEzbcmJfJ1JgwM6BWe+YDtjNAliXUuOsmX3WQuD8Vg==
+	t=1796902631;
+	b=AUN3mBzWwdxBvFhBvCwYQCchvrM+ZyqG3PLv3Fd84QYrjNECSK1RFq0PKkK0KIBDY63Z
+	 f9CijFESB4Ia8KUneUFXB63GkJ6KX3ytgUm2hDEhW3AQoOGONUxX3bkLV2dG/UHA/2T3t
+	 C5kTTYNn8SgrJF/J1LdRxJOBqj/EYwS5XRYQ1CpIM1Kudyn4QTCgbQC8o8tOLLPHk0oG2
+	 eeqNpJM7UH9vJ2K4136NfRritacAfCcLU/dDn4mDSrJfZRRVnMzOex6u8iWGxnBM5D8Kh
+	 XtwWclmXKfQ4Vd6aRDIZ2npsxr5ZaOfHTMDelp8lzbJOsjq9aswq5F/dTN3ocxE8fJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902371;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 From:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Oufvx+hNAVjQmR1Bnnl7vVi+EDHjPLOIyveX48zPJRM=;
-	b=pFuwr/htHZu+fs7tcT/VR6aAG9Zn/0BYcWZ/kdsupc7uw9YkSXf3z++Wgi2pUjRg755c
-	 oI8y7XRHYITAXnegqPUTayuPPUW75SAVHc2mDuxtV3P37IjdQLd4jtuy2kgz72+zbFryk
-	 lnTKMq3MbrQUaPr2BHPfE4Riglbj2UcdFt2ry7OrmmG6/Gjw1M2+9+3YP/RLjfImd3JO/
-	 QmEO8bOzsa25OmjKdr4iwRDXE2z1UpYrlfPaJ7CVTpjMCPkY/07QCrfA7jRXE4SVHsQxz
-	 pOo406GH4meu6EnxAGcmKSh3OeCJkCp+bk6nYfnwIWXjFxNS9VFyCVQwfpGxtDGHWxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902631;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ZJFPTPJLe5Fec0GUaTrcnGm/gZsYxzTbT0I6A4odbnE=;
+	b=ea/9piT2wRYLpV6zOrVWWZ8eAPTFd44igYE7t4NRvtO+OeVcWdYjCC7hvjYeJk/z2xD9
+	 eoOFDKjYJjl0IBSH//8Z39gfk20fP0zzCrrwMwnCCxuswqmGmRVDiFKcHYLfI50UoNDFk
+	 WGygkXs024XEPrYgFD3KDEg7GSAK7Js0ZCE95W4YPjv0HacPzVJ2rMTJCIXnaiH/p/b0d
+	 CBorbqqOgHmTRW11C2U0oxquOuXz6PR+wAO401lmD/TtuLNgHpQgEe6wfJgPdYfC73OBk
+	 qwzjFKb2txAGYesg50WrgkXAI7MQnI74hbCYMOGvyu/T+loyWgYoIbNT7rRpIKj7NUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hmrBwqg9;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=dLENaczX;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=streamunlimited.com;
+	spf=pass smtp.mailfrom=streamunlimited.com;
+	dkim=pass header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=D3qI4dTo;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1E5E606A31D
-	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 11:32:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1E5E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23779606A330
+	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 11:37:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23779606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=streamunlimited.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=streamunlimited.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hmrBwqg9;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=dLENaczX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796902370;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Oufvx+hNAVjQmR1Bnnl7vVi+EDHjPLOIyveX48zPJRM=;
-	b=hmrBwqg9L7MN3qaMFRJq0v+BauimtafbGSZkttdAo563MNHGKoGy/sVLPlwsYcaF+Y9tSo
-	ODQfeIfbNWPPhs1sNhQUXCPC48jKp5PwETl5ivNHSvBvT47Nbi1tL7oERTX1JVVILskD8g
-	0xHhd9pvJpYzsLd7SvqpIK65nPxVl6o=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-252-UKce8UhlMOOcTp7whUPeqA-1; Thu, 10 Dec 2026 11:32:48 +0000
-X-MC-Unique: UKce8UhlMOOcTp7whUPeqA-1
-X-Mimecast-MFC-AGG-ID: UKce8UhlMOOcTp7whUPeqA_1796902367
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-492b5408dedso381299f8f.3
-        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 03:32:47 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=D3qI4dTo
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so15759825e9.0
+        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 03:37:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796902367; x=1797507167; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Oufvx+hNAVjQmR1Bnnl7vVi+EDHjPLOIyveX48zPJRM=;
-        b=dLENaczXDgCmykK4a45YBtN3DgvNUuuPoZlmtC/tAQltwO+UqafLgJ3IxQGAJmYaC5
-         uSb+dMXt05z3ScGqX/TdV+yz5vBKOBhFS4vGsP7zDCy2jt+mLSGG8QdK1zRTCGy7iU8F
-         ydbuFes+9MqfbmL9GRXGcGunu9y1Fw+HBkRhXvUUL+HZSi5IuxUAIayF+JFz92pvhttH
-         6cFSQK/+2OF7J/ugluA3srKQL99IQG/pZ8deCDntN7hs1dckNO86Wu1xwOWZzYBFGK9n
-         okkK7gDOixH0xO/FWlwiKmkN+ECNYKciarEEw3AW5O3RruKJ7nNzrOREixFzRp1iuX31
-         HQhg==
+        d=streamunlimited.com; s=google; t=1796902629; x=1797507429; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZJFPTPJLe5Fec0GUaTrcnGm/gZsYxzTbT0I6A4odbnE=;
+        b=D3qI4dTo61tkSGkru28NMzWC+12s9ihEbvxt8PeR0lJuScEI7AmJQ/XQlA6HNYEWm1
+         pN79lF3ftxrI5KIA++sVgWD0DcIZ7la9MDuaVqzKQphLinMXM4du/dMjEFMnD072DTwH
+         htM2z5S1e+imIyGo7jSMNpvwwYZInGy9AamC4=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796902367; x=1797507167;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796902629; x=1797507429;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Oufvx+hNAVjQmR1Bnnl7vVi+EDHjPLOIyveX48zPJRM=;
-        b=P3ZUBMUCpAoxtL+9yEhiAg/phnn7n5oGS3tvPzSx2b7i8ujqC5YRFOW5anOojSHDJN
-         m1o+FW3Aoh11mrGLQlEPE1A/UJXuhIfb6ua7Fd7MrHFq5LKSKJ5uoiySrUhNOdTKm6sc
-         oAgoY9crC9MC1U7ag1VR4zygfh1CpTxvU2hn+WwOB49YoWZdqNrv/0H2kdwax2VnxjS7
-         z84l1c3cgjMkFh9JmVE7aUXhX8pw5ElTyAYhgSiwDyJzfQ6PFe5EyaNgLzkQXELW+TPB
-         chblxRfN0WywkguiAhYjHdnxCXvdIx0t9M/LE+qLMXQx4ow6A6NqbaGtnI432wDv4ZPp
-         vh/g==
-X-Forwarded-Encrypted: i=1; AL+hErHIy4RJTPiBG4o1+IBI6hg5WKs8cLWAAEHQWRe3kAGSCckvg6kQeixi/hJazdo9DvIIvlLwbaRwRO0aAxdUXj8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z81ffd/UEVP2wsXh+JRnPhyR8XeT5wpGT+fKl2wWBiVN2wpDxCl
-	8S6O5hfnmdZboILiSuRHWvRx4kDUc9ohQ5lxgQLuq+7OrXDLyO3FlTWluORjxYbuLcuPCMMlAdZ
-	5xtDS7KvbIykucFcOY5NZgeIydrnMoOEkzYvrTXHps8KcAGWKnP109aLCn24YlbayfWVZeQ==
-X-Gm-Gg: AZFdTZcpzE3tBeVkkJNp0hxqxm8GeH/l8bMok2hkwSSQF+RcuQTVRWo8t/EPNp4Rv86
-	Z7dvkPnjsHHlqswltJEHIbbh9ySgPxKC1AkuZW2QEQQeYMG1mUL/SWQUB9jKSqOLXJBUMAqzfoz
-	2B3hqkgazg1FFTglpJJlEuPa99Othm0rb8huLbo7bK3568m9VmBKrZw7Lkg2I7XhmKUWWQ8lzd6
-	pFmML6dZgOexEnjuk0nMPbcvk9fYNDqbXbEtsNqGJpmDTcii/APNF7+1ZUIYyTvEZDdvCxerDCL
-	2mTalTyblhi1LpuROV51YIgfv5T2iVl/W3gdG7O8/JfMo6DkVQvjoMDos3HRyAUPt8+ddE+zx4Z
-	99tjtUAYZFtP3qiNfOXPujxjmU5TLqlcjdfMJWZvbBy9w945hVPRl0+TyMr/SWHfYqdd2qUTEjg
-	NomRQ1ccCOLXAonBZuJd1k2wNI5oTG8YBOLh0i2W6vGLKD
-X-Received: by 2002:a05:600d:8:b0:4bc:1bdd:f603 with SMTP id 5b1f17b1804b1-4bc1bddf790mr25076675e9.11.1796902366934;
-        Thu, 10 Dec 2026 03:32:46 -0800 (PST)
-X-Received: by 2002:a05:600d:8:b0:4bc:1bdd:f603 with SMTP id 5b1f17b1804b1-4bc1bddf790mr25076315e9.11.1796902366487;
-        Thu, 10 Dec 2026 03:32:46 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1ab0a96bsm44099445e9.5.2026.12.10.03.32.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 03:32:45 -0800 (PST)
-Message-ID: <bde750ac-a8cf-452f-9b20-7c918b3f6b90@redhat.com>
-Date: Thu, 10 Dec 2026 12:32:44 +0100
+        bh=ZJFPTPJLe5Fec0GUaTrcnGm/gZsYxzTbT0I6A4odbnE=;
+        b=aqNfjMTsk9pKsMH1mKXEFF/Rr08/gj7ydG+tBtdJJcF8CMDOcLs7j+fZbKL4uJ+/ac
+         a+RpidAMtpgl2WWyCq/wSLR2+gMhlmmemSaqSkldos/6fhSI1dtxeWgjFbgMOxLbwYjR
+         TdMrLY0K5y7j/Pka5+EMSVnRIvUE3pRn6YKl8zFbTUSif5f8jn6BCjVMTdlTntpeuA4g
+         p+rArz/JVuHrkxWGZKSLwhrLojieuLUrSp8gmyO18UG78E6b5C6JRMdqp/GWSbNwr9XQ
+         o9ywhpMhgJmrU2noM0Th62St2CSZMoY37PQ3aT0+jPbaltXkLbCjEoFS9qHYlx8NZ8Gg
+         w5lw==
+X-Gm-Message-State: APuU4Z+bVZsml74XY8TkQ708s1fF2rzxl8mzuqhpJ/2x32s2cG0qHY1T
+	Qj3u5c8+67rPF81Tpcy8L9HZOworWH55sUZoJSYRcRy7yfVdDVGE5sbgA0+lwTy0hPnUfBljoa8
+	wwfW0hPs=
+X-Gm-Gg: AZFdTZdWdI7+EOuuJfi53oN01ZzKseSkPzf1Eh0ywla3Y/amPOVO5DEUqhzrkAJMg40
+	GURcjKjcdZbFrCyWCPQZRDhkS4ORSIMs5eSSwp1k4PHDwLBpnuTb05S5ruXUXZcuxbGOwW5G8iM
+	g8vYr+ajfLaf0OXOvgxmt8tjuH2d/L3y1cILI+C9OH62xLTS0V0wuxquRhDPHeR7+oTOOS0Dtym
+	YtJE9d5bpW3TgbTQ0soQbZBZIfQiOmGVoO6j28PWewENQ2fUB0TfFMArZRUWg0liF1BFNFinFnE
+	+al/uSo6YipvVLCG+Ds/yjcOU/n6XkbZUKFGNitTh9eOxnCRXAssdggDfgdFiNpW5wIqoM9Z+Hv
+	GnaENSaHuahl2ugTx/Yu5U6CMDlur//+tJRNGyymxBkJFOIqjE8rWLYXqKkLSFZocGeAZdIQTZc
+	HSuH3ZGwQ2Cym3pjX/PphyZvOl4BQrFe7oaWIJ30z3BLNiOco+jMdWiPEsSWdYbzumnHQCvR+mg
+	frJ3l9bWSTlhRVHOoRpMMkKs9oKJe+cDgvUFf3ekq8ZzXtKtr0s4KHfRt5PhRnVWU67Tm8PNuTi
+	dHNDuG+tuyxndEpyNfWYfm9V4iKhjb9pfsMn5WOhKT4oA+LHSw==
+X-Received: by 2002:a05:600c:3f1a:b0:4bb:e377:77c1 with SMTP id 5b1f17b1804b1-4bc0ecd64e5mr109303735e9.1.1796902629281;
+        Thu, 10 Dec 2026 03:37:09 -0800 (PST)
+Received: from SMI-ubuntu.sueba ([2a01:390:0:101:8996:de84:bbe9:eb7f])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a00f463sm57996615e9.4.2026.12.10.03.37.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 03:37:09 -0800 (PST)
+From: Simon Mikuda <simon.mikuda@streamunlimited.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: Simon Mikuda <simon.mikuda@streamunlimited.com>
+Subject: [PATCH BlueZ RESEND v3 1/2] shared/att: Confirm indications without a registered handler
+Date: Thu, 10 Dec 2026 12:37:01 +0100
+Message-ID: <20261210113702.690719-1-simon.mikuda@streamunlimited.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -111,44 +89,77 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [GIT PULL] bluetooth 2026-12-07
-From: Paolo Abeni <pabeni@redhat.com>
-To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: davem@davemloft.net, kuba@kernel.org, linux-bluetooth@vger.kernel.org,
- netdev@vger.kernel.org
-References: <20261207195347.2245531-1-luiz.dentz@gmail.com>
- <7fc63004-e227-49cc-934e-30aa728e1590@redhat.com>
- <CABBYNZKGqrkua8r-xogACNNGCMPpa4OUzNLxt-YjiARnt5VQhw@mail.gmail.com>
- <bd017487-bc0c-4dba-a3ff-0742c05a304e@redhat.com>
-Content-Language: en-US
-In-Reply-To: <bd017487-bc0c-4dba-a3ff-0742c05a304e@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-On 12/9/26 08:51, Paolo Abeni wrote:
-> On 12/8/26 16:20, Luiz Augusto von Dentz wrote:
->> On Tue, Dec 8, 2026 at 3:33 AM Paolo Abeni <pabeni@redhat.com> wrote:
->>> Also this is quite large for rc7, is there anything that could be
->>> postponed to net-next? i.e. lowpan issues present from day 1 and
->>> triggered at device removal time could be candidates for that.
->>
->> Yeah, well I included every patch with a Fixes tag. We could drop some
->> or skip them and include them in the net-next branch, which I should
->> be sending next.
-> 
-> I think it would be helpful it you could. If you can do that soon we
-> should still be able to hit tomorrow net PR.
+When no GATT client is attached to the bearer nothing registers for
+Handle Value Indication, so handle_notify() answers it with an Error
+Response. That is not a valid reply to an indication (Core Vol 3,
+Part F, 3.4.7.2 allows only a Handle Value Confirmation): the peer
+keeps waiting for the confirmation and drops the link when its 30
+second ATT transaction timeout expires.
 
-I see you moved some fixes into:
+This happens on incoming connections when ReverseServiceDiscovery or
+[GATT] Client is disabled in main.conf. iOS sends Service Changed as
+the first PDU on every bonded reconnect:
 
-https://lore.kernel.org/netdev/20261207195347.2245531-1-luiz.dentz@gmail.com/
+> ACL Data RX: Handle 64 flags 0x02 dlen 11
+      ATT: Handle Value Indication (0x1d) len 6
+        Handle: 0x0008
+          Data: 0a00ffff
+< ACL Data TX: Handle 64 flags 0x00 dlen 9
+      ATT: Error Response (0x01) len 4
+        Handle Value Indication (0x1d)
+        Handle: 0x0000
+        Error: Request Not Supported (0x06)
+...
+> HCI Event: Disconnect Complete (0x05) plen 4      #113 34.912832
+        Status: Success (0x00)
+        Handle: 64
+        Reason: Remote User Terminated Connection (0x13)
 
-I guess a new iteration of this one is needed, right?
+bt_att never confirms an indication itself: the GATT client's
+indication handler does. When no handler is registered, send the
+confirmation from bt_att on the channel the indication arrived on.
+With a GATT client attached nothing changes, its handler still sends
+the confirmation.
 
-Thanks,
+Assisted-by: Claude:claude-opus-5-5
+---
+ src/shared/att.c | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-Paolo
+diff --git a/src/shared/att.c b/src/shared/att.c
+index 366ee83d8..10ac4a3c4 100644
+--- a/src/shared/att.c
++++ b/src/shared/att.c
+@@ -1086,12 +1086,19 @@ static void handle_notify(struct bt_att_chan *chan, uint8_t *pdu,
+ 	}
+ 
+ not_supported:
+-	/*
+-	 * If this was not a command and no handler was registered for it,
+-	 * respond with "Not Supported"
+-	 */
+-	if (!found && get_op_type(opcode) != ATT_OP_TYPE_CMD)
+-		respond_not_supported(att, opcode);
++	if (!found) {
++		/*
++		 * An indication can only be answered with a confirmation, an
++		 * Error Response leaves the peer waiting until its ATT
++		 * transaction times out. If this was not a command and no
++		 * handler was registered for it, respond with "Not Supported".
++		 */
++		if (opcode == BT_ATT_OP_HANDLE_IND)
++			bt_att_chan_send(chan, BT_ATT_OP_HANDLE_CONF, NULL, 0,
++						NULL, NULL, NULL);
++		else if (get_op_type(opcode) != ATT_OP_TYPE_CMD)
++			respond_not_supported(att, opcode);
++	}
+ 
+ 	bt_att_unref(att);
+ }
 
-
+base-commit: 7059c22db485a2586c274a810df6489b011264b6
+-- 
+2.43.0
 
