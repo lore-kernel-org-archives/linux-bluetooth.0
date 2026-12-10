@@ -1,78 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796922669;
-	b=A27OeLht8403S8MePmM5PyFZdd03vrc2YEbNJQcvmm5sD2cuGxjUUIbplVhGCzY76pOu
-	 vvF2bOhOZnkCSjn/Aub06Jk0wmuyXAvnaHe1nOb5tNfY612bF834yZlUPgaRIYm/mu3uJ
-	 UIev/50AIq4bjOlhCyE/95n21s9zKkQo34WhMgAEa0XcLLklshDCG4+545fOBvisyas5D
-	 xM8zsLNaj1MFfnyB/e2e3Bi5vBjwulzbbR+r5XycTCRpa2pMEGS7r6OA0Z+HPAiCQHgjB
-	 DPwRmXamtVnnZKnN6w4xlNKzQmNwCqNDrRzcxxaFNQVeHdsvWqIEfyheccBIDPPsE5g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922669;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=06TGNpW4x3kn84YTO9TcwMRneI0Npyt5mW1BZkZL8OM=;
-	b=LWg14QUtnuhJrV8lC2FrXPCQYmHIySuhoP3bs2NQGhoBlFu+etVZDyoMEKXfj2JKdCZf
-	 6I2xcQZGdJNEfEE2HPIc4tZqJPXnBi/1hR9q5YNsWhsdhRsY9+x80XpWeytARcFcUVGcq
-	 EyjX9LhgbOscWSREt9tIoozc42AuCI+aXtmv3sUwB7taju1ZBfRC52bOCkRGeiruqJfm2
-	 YQr0uIMX1oir30R3ojnOdifYpNg7Lg8LfJa4EBSUkDNpHyAQr76wow80gwHzJjFmwLzSr
-	 1gQ63NWQsEv++wawBc7Lf/tuTECJfL4sw1v3whp44T62exg21YJlz28uibaRSJyqNeA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KefaRWCq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 793F8606A31A
-	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 17:11:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KefaRWCq
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796922669;
-	b=y0GVIuuZBqDx1EgkiCARXX04CJ7B5PVrEDyNwkp0H9YJ31uJLF6/PUTclxifB6yLbrdP
-	 XgR/EntS6pUsd9xeuQXcmG4asig6FP7YIgOmSoVlfSyZ2mrsf8/flUhFt+NA/Y1NEIyLy
-	 XaWznsjxnGmDECYsKsG6WjPqc6LRp9ZOAeb27wWAwD3RbCLoaOChvtDcUZSVY11mexWxb
-	 eKktnbIRwTT+f0PbXfaV9bRK7T7zBXGeoGYa0O5EbKuU7kL6iZi6QX0ZOvLcZtDFnuDUA
-	 F/D+NMdrj2Kw1nsrPtLkpUG2P/xhi3M2/wiygH4mrG8uPX0o/TQK+cEYJbEHCycfSmA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796922669;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=06TGNpW4x3kn84YTO9TcwMRneI0Npyt5mW1BZkZL8OM=;
-	b=JCuvYt+tqWb3JurSK9BNwSl8pP1yt2uAYtPt0DiWjW4nG6ZhLfrrOYN5PFkuXrC+VbrU
-	 9fUGYpxpTFXuy5IuZN9G0nCDVjzkm/xMRclX213zUKzWe0+S5fhERsowY7J6nndhvYWVl
-	 p3QQcOXLu7TSdtxSAEdazOOABIrtpvRa8r1bL/gj3EdpbAEZKZumxWe0JoiqDLhoP5Klb
-	 gC6l5jneALUSShE97VxC1Xij32OJJ34KdJxBz1cqVNvaiKQJEFHmwu6O6k7qJh0sUTQXo
-	 XtRuWb53SYn7fP0p2vfetNIRSv2qSXKIHuZo572y54zR0GT/fRLJZGILH1bODzL5RYg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796922984;
+	b=e7kBS1STeDwA2wP5QHPJqSiUykE0ATSTPanLexfC/Yxel8ARwpEt/FalfXbc6SfnLYu7
+	 7MqScnOEOjjBVxM/5k+GeCGN/vmuMqVHNtJ4YGzSRrOK9Akh0IvKs45/1hUwn+EyPF3xH
+	 gTlzFfQ+JISL8xGfQCKiJ8C4My84Py7lH8ud6rv/26oTrPldPvjws7CSBSVx/f3k2Vi1h
+	 F067Edcb4JGDr8/ZCH6zndybJYqcgLiaAxCcOpQudU2qzIWmtWNAlxTy+27TLlFLF/GJx
+	 NxGvkzTAhJA2j5w2MHcdn27QSG9EtPj3FsTGHEyOsduEL0IqOeT4MfyC2Rv/9VGblLQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922984;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=CgFdJ/w5RFl2fQAAaJPNDoXClEyY1LFE+d7x7JeMAGM=;
+	b=JZP1C88KOEebzcMwZS/WWjmMqTCPpAekkoOUpKZqbFDSyZk+tLIfY14gL6wVP1bnO1lh
+	 Ar/Y09SMQ44w4S0VvyKQCJDuE6xM33IdJMHkiq6G5sbss7S+1Pgy7pnMFK9Sml62r6xeM
+	 0D9rE5ZbQCi0GXQMqiGuOn6aqt9VB2cGGO92e2JsZySxoA8OVgnS2X/EhwxrN1yoMLIbV
+	 dX+fbUCtUyAgBoBIFIWv3z8F4c6TZ3DOh3i1S8TfSMMsyRxj9TiJYVFw8fGB7R47G6yyn
+	 vCm+uPK4K02WrecM62TeYIMvLqnJHYm8oBNyNNWEXTlxQsEASmq3sCBQhuaoHoimWJw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qEkDz55M;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A0FC11F0092B;
-	Thu, 10 Dec 2026 17:11:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796922669;
-	bh=06TGNpW4x3kn84YTO9TcwMRneI0Npyt5mW1BZkZL8OM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=KefaRWCqGZgZzyrAHQDalhf5IDsgZayqZ3peOeyA2Zxu3vTj0n1X/nr3hqghVc1Lu
-	 Iqo1DTyb5j3VHFiFLiJwK3rmBKXjwg6wvuAuNC3IBfpb2Y4o61ysZbhxjPcBIxUUSc
-	 +sdM07805D8LOYzMN43FeeUBZ3SoHGnykVExiJMAqzQBz/D1eI4sKQwkDiiI1y7hie
-	 utsLu6hWVi3/yfhTNJwrOsk8OAgHEHp+a8Q/H3Gu7Ssr6rszByCbvN4J5Yl63TzPIP
-	 mVu7i+eAZY/IPYtSApkC5pY5UUJ42Ya2SLzu43KEcfPCa00ulm1YUxxPbu+hahiK/M
-	 a0AFDW61zGCjw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id F2B01521DF;
-	Thu, 10 Dec 2026 17:11:07 +0000 (UTC)
-From: Andrea Mastellone via B4 Relay <devnull+artu72.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 18:11:07 +0100
-Subject: [PATCH BlueZ] asha: Unregister endpoint when removing device
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A8F8606A31D
+	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 17:16:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A8F8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qEkDz55M
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-48df3912dd2so265134f8f.1
+        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 09:16:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796922983; x=1797527783; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CgFdJ/w5RFl2fQAAaJPNDoXClEyY1LFE+d7x7JeMAGM=;
+        b=qEkDz55MqbGKjq+6/xCtlYqs2XPsxu56JRG2U/uJbu3M1kJXJhO6Pbg8vFLNuFPUS7
+         PHKvXESANIYAHt2vbMVBTk4bsalSLWiUIrDONyzrIZMlEtlRSIhyEQ1FeGYtTOkyPwBU
+         8IeAuGTW36PmoEfq8Xf2oYCY0pHY6ZSX35sV7Zfs2icMCqoLbecaWsFfJnGqwi1Eyv7o
+         kqNFXgc//kUACDuBByYx/c+umeb7/Ccbeu1Dh/25GYv0lez8QIiXzrms/1nGkECJD5XC
+         EMyPCW68JYQ7mHQ7c4GaF5yDSkz0oBOxca61313Y5qYDKDU+mT2jHXPtteEm6ZD3wRAD
+         Ot2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796922983; x=1797527783;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CgFdJ/w5RFl2fQAAaJPNDoXClEyY1LFE+d7x7JeMAGM=;
+        b=WEXOIGIPrJdNcPja5cjc0IgJqmfVP8aN09Uo0SIDy9jkOWp4SPwVLMnnRlRhU0p2A7
+         jhConXQ6OAlmVT8p3YkrC4d4WMZPqfo3PI+EllM5GGePiSZ8h/g309cZho5WtIoTd+lt
+         4QFFuzBkQyt6kqnT22VmFVVWTNGW1uEdoUqrR+cMcNtL+GRgJHaeqgpLyBQuQjKylgLX
+         xcCiCNShXK3RqHJfH1IzsWdNC49kKUAYPPDQw69PscQHusAwIF29BGsFiHEy4AEkkBg9
+         C+9o5tRgea7ac4vCpoSrng5rCe25CJDwQZ+t5DeTfUIjnQ+KCQE3PlS2Q2XSQsxMJ0ml
+         bJnw==
+X-Gm-Message-State: AB4q+uFjB3Gu2IIKAEWjzzIIJ76wM6jpVKkik9Lu++nVcBCFLYcPpg5j
+	ksRq2q1s1+DN6i8Vm/Q5mYP7CHO9LP4AeVf9xR8/0jg6w4K7G45td/w+0rBRqV52
+X-Gm-Gg: AZFdTZe6SEuC2mdw8t3YW/AUJSDd1bqLfy3lt4mrOZIUJlTQQVuPdZnPfHP+4T83KxD
+	2RbFQUslOAnoRro66lw3GRNrpYwZbo2JrcTNWDtBFl1c4Pp3sMqXzk5WtP5dVm5OxslyFP2+R89
+	kzYei3v/JUCm0FytcBhJZbmJzoIeLBLY3RIeRabeVWXDf8kArA756mtIo+33f7frvFuYnl7WXap
+	WOT2rnxvfjobvQGgiMVV2wc9rwP8iPq8Mcw0iwXeFiUkUcKAc6dUjBEehgyDwGDCQm4RLfE6vuK
+	N6xNC97bzTG/ptcJ189Nkn5ZWe3bdp+hADq5pvIZ5lO/S0A+ZOKNV5zW+NQ8surUg11CZzATJGf
+	BZ6f17aOleqd0JbOIQCDoqPeHDsoJAIBvARDv9u/blNf36yQXXyTFZXX+3hwZwbk0d93P4pdRBo
+	AN+acqZLgAl4QSBEf+H8KzapOguVocclRY/XGYvCCKmork4E8GQ7yT5ZFQQFVtx4Ub285NUkAPM
+	+N9QnkFZPxB3N9Cam1U/EuOTyfjB5IBHLonryZPRLyPUzlBi90RHkVPWPufmDzBXauA9zDr1MlP
+	CyyZ/02Rc8AVWMc5sOtdq23OBh5ObwFlT3cVwCuSdBYQKFhfays=
+X-Received: by 2002:a5d:6f11:0:b0:492:3672:eea5 with SMTP id ffacd0b85a97d-4e043804941mr11521848f8f.2.1796922982911;
+        Thu, 10 Dec 2026 09:16:22 -0800 (PST)
+Received: from schinder.fritz.box ([2001:9e8:b3a6:8700:5cbd:d9e7:e8c3:398d])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029006aa2sm14561382f8f.37.2026.12.10.09.16.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 09:16:22 -0800 (PST)
+From: Roland Schober <rolandschober1968@gmail.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: Roland Schober <rolandschober1968@gmail.com>
+Subject: [RFC PATCH v17 1/5] Bluetooth: hci: Add Periodic Advertising with Responses definitions
+Date: Thu, 10 Dec 2026 18:15:50 +0100
+Message-ID: <20261210171554.995660-2-rolandschober1968@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261210171554.995660-1-rolandschober1968@gmail.com>
+References: <20261210171554.995660-1-rolandschober1968@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -82,105 +95,129 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-asha-endpoint-unregister-v1-1-8245d288c045@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MWwqDMBAF0K0M99sBE/rMZ5dh6UcwVx0oURItB
- XHvhZ4FnB2VxVgRZEfhx6rNGUFcI+inmEeqJQSBb/3FeddqrFNU5rTMllfdcuFodWXR+/nE/po
- G3nxCI1gKB/v+6yce740dXsfxA8tIifRxAAAA
-X-Change-ID: 20261210-asha-endpoint-unregister-954ec7dfe82d
-To: linux-bluetooth@vger.kernel.org
-Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
- Arun Raghavan <arun@asymptotic.io>, Kyle Pepper <cochcoder@proton.me>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796922667; l=2664;
- i=artu72@gmail.com; s=20261206; h=from:subject:message-id;
- bh=JPR0rSpJ/vu+fynEC3hjkiWcUl9Y734HOZAhPFVo0ZU=;
- b=7ygoaAphzTfigbmMmvV3/3Lvo24VhnJbxFwB4v7kXUdrkvCo67F/wnYczsPE/vNzA1wW6dKxC
- Jjrkvve8zMuAKxAdaWWUJojzdLJfJblgrFjCkrLsgV0MOaHjoEapYIw
-X-Developer-Key: i=artu72@gmail.com; a=ed25519;
- pk=jWLAt9/65Fgvz8ecvhTzVp77J6wfTvGJvODuF5MRSTo=
-X-Endpoint-Received: by B4 Relay for artu72@gmail.com/20261206 with
- auth_id=1772
-X-Original-From: Andrea Mastellone <artu72@gmail.com>
-Reply-To: artu72@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Andrea Mastellone <artu72@gmail.com>
+Add the HCI definitions of the advertiser side of Periodic Advertising
+with Responses (PAwR), from the Bluetooth Core Specification 5.4:
 
-asha_source_device_remove() frees the ASHA device, but the endpoint and
-the transport it registered on D-Bus are only removed by
-asha_source_disconnect(). When the service is removed without a
-disconnect callback, e.g. when a connected device is blocked
-(device_block() calls service_remove() on each service), the D-Bus
-objects stay registered with a pointer to the freed device, and the
-next GetManagedObjects crashes bluetoothd:
+ - the LE feature bits of the PAwR advertiser and scanner;
+ - LE Set Periodic Advertising Parameters [v2], which adds the subevent
+   and response slot timing to the periodic advertising parameters;
+ - LE Set Periodic Advertising Subevent Data, by which the host hands
+   the controller the data of the next subevents;
+ - LE Periodic Advertising Subevent Data Request, by which the
+   controller asks for that data;
+ - LE Periodic Advertising Response Report, which carries the responses
+   received in the response slots of a subevent.
 
-  #0  get_side (bluetoothd + 0xdf0cd)
-  #1  append_property
-  #2  append_properties
-  #3  append_interface
-  ...
-  #13 get_objects
-  #14 process_message
-
-Reproduced with a connected Cochlear Nucleus 7:
-
-  bluetoothctl block <address>
-  busctl --system call org.bluez / \
-          org.freedesktop.DBus.ObjectManager GetManagedObjects
-
-Unregister the endpoint and destroy the transport in
-asha_source_device_remove() as well. If the device was disconnected
-first, the endpoint is already gone and this does nothing.
-
-Fixes: c26389c466a0 ("profiles/audio: Add an ASHA plugin")
-Assisted-by: Claude:claude-opus-5-5
+Assisted-by: Claude:claude-fable-5-2
+Signed-off-by: Roland Schober <rolandschober1968@gmail.com>
 ---
-Found while testing a binaural Cochlear Nucleus 7 + Nucleus 8 pair:
-blocking one of the connected devices crashed bluetoothd at the next
-GetManagedObjects. The same code is in master.
+ include/net/bluetooth/hci.h      | 59 ++++++++++++++++++++++++++++++++
+ include/net/bluetooth/hci_core.h |  6 ++++
+ 2 files changed, 65 insertions(+)
 
-Tested on 5.88 (Fedora 45) with this change: after the block the ASHA
-endpoint and transport of that device are gone, GetManagedObjects
-works, and after unblock and reconnect both are registered again.
----
- profiles/audio/asha.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/profiles/audio/asha.c b/profiles/audio/asha.c
-index c59324848..73f52cf53 100644
---- a/profiles/audio/asha.c
-+++ b/profiles/audio/asha.c
-@@ -387,6 +387,8 @@ static int asha_source_device_probe(struct btd_service *service)
- 	return 0;
- }
+diff --git a/include/net/bluetooth/hci.h b/include/net/bluetooth/hci.h
+index ac64780274a5..56fab533ed27 100644
+--- a/include/net/bluetooth/hci.h
++++ b/include/net/bluetooth/hci.h
+@@ -659,6 +659,8 @@ enum {
+ #define HCI_LE_ISO_BROADCASTER		0x40
+ #define HCI_LE_ISO_SYNC_RECEIVER	0x80
+ #define HCI_LE_LL_EXT_FEATURE		0x80
++#define HCI_LE_PAWR_ADVERTISER		0x08	/* byte 5 */
++#define HCI_LE_PAWR_SCANNER		0x10	/* byte 5 */
+ #define HCI_LE_CS			0x40
+ #define HCI_LE_CS_HOST			0x80
+ #define HCI_LE_SCI			0x01	/* byte 9 - Shorter Connection Intervals */
+@@ -2294,6 +2296,37 @@ struct hci_cp_le_set_host_feature {
+ 	__u8     bit_value;
+ } __packed;
  
-+static void asha_source_endpoint_unregister(struct bt_asha_device *asha);
++struct hci_le_per_adv_subevent_data {
++	__u8    subevent;
++	__u8    response_slot_start;
++	__u8    response_slot_count;
++	__u8    data_len;
++	__u8    data[] __counted_by(data_len);
++} __packed;
 +
- static void asha_source_device_remove(struct btd_service *service)
- {
- 	struct bt_asha_device *asha_dev;
-@@ -403,6 +405,13 @@ static void asha_source_device_remove(struct btd_service *service)
- 		return;
- 	}
++/* What fits one command next to handle and num_subevents */
++#define HCI_MAX_PER_ADV_SUBEVENT_DATA_LEN	253
++
++#define HCI_OP_LE_SET_PER_ADV_SUBEVENT_DATA	0x2082
++struct hci_cp_le_set_per_adv_subevent_data {
++	__u8    handle;
++	__u8    num_subevents;
++	__u8    subevents[];
++} __packed;
++
++#define HCI_OP_LE_SET_PER_ADV_PARAMS_V2		0x2086
++struct hci_cp_le_set_per_adv_params_v2 {
++	__u8    handle;
++	__le16  min_interval;
++	__le16  max_interval;
++	__le16  periodic_properties;
++	__u8    num_subevents;
++	__u8    subevent_interval;
++	__u8    response_slot_delay;
++	__u8    response_slot_spacing;
++	__u8    num_response_slots;
++} __packed;
++
+ #define HCI_OP_LE_READ_ALL_LOCAL_FEATURES	0x2087
+ struct hci_rp_le_read_all_local_features {
+ 	__u8    status;
+@@ -3380,6 +3413,32 @@ struct hci_evt_le_big_info_adv_report {
+ 	__u8    encryption;
+ } __packed;
  
-+	/* The endpoint and transport are normally unregistered on disconnect,
-+	 * but the service can also be removed without a disconnect callback
-+	 * (e.g. when the device is blocked), and their D-Bus objects would
-+	 * then keep pointing to the freed device.
-+	 */
-+	asha_source_endpoint_unregister(asha_dev);
++#define HCI_EVT_LE_PER_ADV_SUBEVENT_DATA_REQ	0x27
++struct hci_evt_le_per_adv_subevent_data_req {
++	__u8    handle;
++	__u8    subevent_start;
++	__u8    subevent_data_count;
++} __packed;
 +
- 	bt_asha_free(asha_dev->asha);
- 	g_free(asha_dev);
- }
-
----
-base-commit: 7059c22db485a2586c274a810df6489b011264b6
-change-id: 20261210-asha-endpoint-unregister-954ec7dfe82d
-
-Best regards,
++struct hci_le_per_adv_response {
++	__s8    tx_power;
++	__s8    rssi;
++	__u8    cte_type;
++	__u8    response_slot;
++	__u8    data_status;
++	__u8    data_len;
++	__u8    data[] __counted_by(data_len);
++} __packed;
++
++#define HCI_EVT_LE_PER_ADV_RESPONSE_REPORT	0x28
++struct hci_evt_le_per_adv_response_report {
++	__u8    handle;
++	__u8    subevent;
++	__u8    tx_status;
++	__u8    num_responses;
++	__u8    responses[];
++} __packed;
++
+ #define HCI_EVT_LE_ALL_REMOTE_FEATURES_COMPLETE 0x2b
+ struct hci_evt_le_read_all_remote_features_complete {
+ 	__u8    status;
+diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
+index a5a759e8f257..ebe6c8e1e346 100644
+--- a/include/net/bluetooth/hci_core.h
++++ b/include/net/bluetooth/hci_core.h
+@@ -2161,6 +2161,12 @@ void hci_conn_del_sysfs(struct hci_conn *conn);
+ /* Periodic advertising support */
+ #define per_adv_capable(dev) (((dev)->le_features[1] & HCI_LE_PERIODIC_ADV))
+ 
++/* Periodic Advertising with Responses support */
++#define pawr_adv_capable(dev) \
++	((dev)->le_features[5] & HCI_LE_PAWR_ADVERTISER)
++#define pawr_scan_capable(dev) \
++	((dev)->le_features[5] & HCI_LE_PAWR_SCANNER)
++
+ /* CIS Master/Slave and BIS support */
+ #define iso_capable(dev) (cis_capable(dev) || bis_capable(dev))
+ #define iso_enabled(dev) (le_enabled(dev) && iso_capable(dev))
 -- 
-Andrea Mastellone <artu72@gmail.com>
-
+2.47.3
 
