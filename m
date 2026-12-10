@@ -1,89 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898760;
-	b=rRSekYfVpFtWcJoBV4wGtLYqlLYXzyePxos2j4lXXFpHcJpdxGqlEQAR32lHl+zk9h75
-	 ATixwubWCinrHZBrH5q+dtY0NNyQSn1MV53ZTnlsiGLO10WLwFdAedz0qqz23SU8GmWPR
-	 poR5XgESg5d/inmEAepE9FqonIQVNZhKIpx0pEW1lYgig87wkQaSReOEAQ5i4ZKX8y48L
-	 B6HZaZeLO0l5lgi5LoUWLrcUK/px5ZsYgoY59l1rdknONnGCShp12o5mQVrx9CZLrsdqR
-	 biIpkoNyoQN7LFbvrG49xuiTMEeOM9S5pauSNla56+6uZyKQ4QsNnlYNRjUJHelkcfg==
+	t=1796898756;
+	b=SX1SG3OqqXF/CZoHmwSprRRN4dEc46NfErbqEGyDHyZFxu471JAXABpRUgr77K5bPfmZ
+	 SUmmsYvQ1wwN8oz2taayPWJnTt4/+pgF5hi2AG89R6pYhD12nhARMFqss4ZJWfQXDD6l4
+	 tjIAWStgzFJeG8JBPogP3+Uq3t9F8QDr4eP8AM7iirKRwK1ARpec7yuON0nxNkPH1TRsQ
+	 UkT4UuywbzBMYXwoqHl4vsnrvYazOkYUWqLyEAYMFoFpQH5RBzMaZrpMt+V6SCUP8sbj3
+	 yLTV6WgvSP6THRs+GNUsy31hjuMVUoA+jHetbMAjCc2LEABHHGSPR4z+vXEFTtjG7WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898760;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898756;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3BDS1UrwPf3P+i7a+X5Yrvl64vk9DSkAutA/WDEu8Jk=;
-	b=iyJAc+wP7CvKvGXI27vFtLYx3R7+e7LqlXVTZsEfUBskuz+KXP0bKKohSJkzG+1U+YNP
-	 od3PnZgjruh1HvboDBB483h1eYhydNf/w57NGbSq8H3gBGdpaHkBE2z5E52YWzvzpY2xL
-	 9lsOzEG1LCPW3/VPAYE1UY9S1/GzwvMwm3yEl+3Nto4Gn3ZtGiDcmgkLT3mSrEc8wok5m
-	 q70uixKum7fYZ91gqIysrlw0Ovw9IZoWeIs18vOZFSGvt6uzoOcC+ytG3gKeINSZBtJUn
-	 wp+f3i0D/Ked2hTsLz3yGyTgjOKqgnX0M4eZncF+QyIn5GHDR1EW1Xd5Yz6HMGUfapg==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=AmWmj8us9rwoqUOGQ/n6ZsMcVhqlaEFnKRXO753OWmA=;
+	b=Fmpk1YyUkICJ3DHfKCwyAErPI2Ti9l+JAPWS5CIEegRymmSKPffpvTXN0N9tEHlxFmlH
+	 GLZ5SAIOEmErRezucYsQO+jhglm65GjtVdgUu0eWEHDzh5S3Imfa5wSa62pViq5BMarAt
+	 aBwQDybCW4fyHJNMSTLc2kMygN/J3FmOzYQZmmu+pjJiAJTbuEIqt9Nvz0LsJXpOg5afU
+	 5ESamkf7bEvZ3h8dCKa0ijFtdEdP+7rRub23fQAjwugJWUR9+L202Dkb6RC9VSKoRcKgY
+	 j2yo0RwzXCO7gLY40qw2klQYBBvkIuGN1JqNIQN1faMJC0BQS2RcYWNJlBjVVYJ8uQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=streamunlimited.com;
 	spf=pass smtp.mailfrom=streamunlimited.com;
-	dkim=pass header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=0DzRKRD+;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=JJk+7Gw4;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 116C9606A323
-	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 10:32:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 116C9606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 247B4606A329
+	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 10:32:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 247B4606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=streamunlimited.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=streamunlimited.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=0DzRKRD+
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-48dee593f18so368107f8f.3
-        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 02:32:39 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=JJk+7Gw4
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4aa5833c263so360503f8f.2
+        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 02:32:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=streamunlimited.com; s=google; t=1796898758; x=1797503558; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3BDS1UrwPf3P+i7a+X5Yrvl64vk9DSkAutA/WDEu8Jk=;
-        b=0DzRKRD+EXlTDNHKZMV7ydCyg1QFBv+vSzfuwQ13ZjyBNqY2voLbYchypLHCJQUztP
-         Ck3bYIWGMo1QJZ/WlhLkQUR8oLqEowe8ubXhTwGcBvcq7TLAzbetBvUvnvCzwOn2ncPo
-         i7i6jjfxLYgCM5OMP1LiZIVcKzf2fbnFkS6bU=
+        d=streamunlimited.com; s=google; t=1796898753; x=1797503553; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AmWmj8us9rwoqUOGQ/n6ZsMcVhqlaEFnKRXO753OWmA=;
+        b=JJk+7Gw4XghLvuh0v39xRchstKSTtRHprxC/JA03B3o4qLFIDzhd0UppxdNV7cPf5Y
+         ud4q1y5rl0v6pDxT4BxnZy6mvENZGjzP/EAb/VLQ0YvM2/xPkpTtcEXNE9CqVK0kkH8O
+         DAWrut1TgpJzZe9B65JUVX1CEaMnd5Vq+0ITA=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796898758; x=1797503558;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3BDS1UrwPf3P+i7a+X5Yrvl64vk9DSkAutA/WDEu8Jk=;
-        b=oOel6GEoi923p8y+vIggCqyvqdAHWrw5s5lwEkSKbOu0g9zO6JuBXSfX2WrIu00YfM
-         gjsvtWkB6TEt6kGlczDFPztklcdoyzBVNaoLS9Fb+BM0nhHTA43Qm67Va93W70M0OPw0
-         LbluA0F/eIU64BvXfb9zAn5rLva2+8xp8t26cLaQ48gNRtQOn3Xoryq5mK3P0aujppK7
-         TBFmVhjnOCxGuBTpgj5ZyV9GLeLi2b540O3af7wf9/3/zZDy7d2y1PrjTR4qOiqMayG4
-         iOnKRlvoGY7HDPC741JdB1kF4zJzCoGj6TZDgvNqiEIpnlwypZk6VfeGpTgBGtmAMbsb
-         ujZA==
-X-Gm-Message-State: APuU4Z9EIQkL0gKejyJL1IqdVJ42B5EuMN68okbmKxk9IxKTsUfAlvT7
-	MwbaT+0pPdBzKPAy3a8mvr7eJQ6Y4lGTm7ALuwjdlqs2P0xRKKhiiw+uoFRoo6L+T6bImhdPOAP
-	7T5wqDqA=
-X-Gm-Gg: AZFdTZc6MCWK9gsjRNvFwvcEFLW8ZzWR51JwMRhyhdilVX8l6BqQzXMXbxjDK34O7QU
-	rsMQ3RotPESFqIounRD+lDl/ONX+5oOy/FkI5oWf8TBhvFrM7y1bqF1TdFKopkqMeTr9sUkxVup
-	DzjXeSK4p0RKMYZ3Vea4pzK8pckFlUw6yWme0TuZozql5P/Mcof6KcUFyb0K89l1gLy5LjbhkJ3
-	bWzjSqSK/g/yFOp28rEi8Y48o7yGajAOfEnI3IVeSdQEzsfdzQLdnUihXLye87GaEZALFMZg4Se
-	Bh+U+iw0+aPNo04P2V7BbQPNdP7D/DECJqEtztIrNLWG79kuH0kyVJ0o1KJQO9ECMcSHGWYmwNX
-	5jxSGwaptiP6+KjYnmN2sYeimsHQtxTT00P83X+w6gUteLAiex3Bu7jaddTlNCJl90r7OcirtHy
-	FP8STX0EkWL/N963rCDoyDTwVIXTHWLLhIw04IrV0jbLb/VD3A8e27SkBdbhMYW1xcE0QJrGsZc
-	ysVC0txPFVbZoC4ViaD1Oevk/Wpb0ARCgNxxp2pni4Km6FgpvuTdwYiIoWo8zf3NFfxeqsZR6bc
-	VDgkT9QmZub560MbH4pUly2XhxpOsdyfCJT74hTzdIAaXA55QQ==
-X-Received: by 2002:a05:600c:64c6:b0:4bb:9a6c:8712 with SMTP id 5b1f17b1804b1-4bc0ed3325emr105114965e9.12.1796898758388;
-        Thu, 10 Dec 2026 02:32:38 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796898753; x=1797503553;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AmWmj8us9rwoqUOGQ/n6ZsMcVhqlaEFnKRXO753OWmA=;
+        b=Rs0VUYyXYmiEvO/GqNxWp2RPTjERzn7cE2qS0NVMzOY48jPZTMyQnzT2b2LkW+9amH
+         mjfCLtgrHsxls/Op2dYSFeaoQF8bVpBqwTDBl1VA5214ut5xaWL4Omh5OZxy/6GX8AOR
+         QH87BELlyYpuzVmB4jTX03OUsx4UNE4IdYLvgBo27q2oiouUkcda9JKyAPdwL5jz0+sc
+         76yQURRsLWE6X9S8no3s9EScNK4WFkUw/9gl+ZogMw8DS/DFs96rWpWwCL3IUsM16CrL
+         vKMjrd0QFhN3OKa0EilHGGV8F9Px4ZnjRvfc2azrJePp+3rMEN6L6gasNxNgAn6SoKLB
+         ID2A==
+X-Gm-Message-State: AB4q+uGlhKpx+23RrtyvyTVPC3Lj1SGfVChy6ccW8vwbbSszIjMBHoVY
+	DCm4dY+wulX+8TSkNBg8P+2xYcRXHdhp4yk+qrrpZvY+BEA/n5aGatuxFoVZnCWhLLbu+G8F3WT
+	Xi/lJZtg=
+X-Gm-Gg: AZFdTZd7dRtRKigy5XVkXi8O2s+/hUcRgnHW8ssggcvHUurEq1ABW1P2JAn0GCy3mns
+	2pUO4w9edOtEjk79pOrDcdEtKAsAB3k+JIyYYm99NfJk9XyLvFAm5xgVak2eq8AxPgArWGDMXSd
+	vwaU6Nb3rb26B6d7mjy5nI9oUtK+5RFZXBd5qUYSf/x0glGO/DYPGKWHbk4qjKMgTLH43gQWyPW
+	6BGXfIxD5hkspQlP0roxPHt9tsmozZn0aNyNTtDh1E0r4CsFiLRnU34A2CQtVKd8+r5lxR3lCek
+	g2hqC2ghN6DJZI8b62pC43TxXDAEbmu2fETN3W/SVahkb+IYjok+cCD4Ei08TbJHSMibJaI3Eq1
+	I8Vsap40Ih/mnTAgdBahu37crldaSknmlKyc3AVhYpNPYr5SIEsMnKpU6T8BN998p4MwL6LBuja
+	qlyjV8/za7vHxm0NYt2ugV0G3fJUeVtAs0mmTenXFETLmFc7gzcdgGKjOTd+B0LZ02u5i9wcVK9
+	mduVU7b7g0qD+/XMnP8fCzwztqQMAuAE+2ANyjssGjzNUodOn9aNkk3VY818p6W0htAuxLsWLF5
+	ItYOjcvUKYbB9UFg6GBkxRASaU1iiXOmjmF/f3QayvzWRDtTgA==
+X-Received: by 2002:a05:6000:455a:b0:4ac:5eed:1d62 with SMTP id ffacd0b85a97d-4e047feccc8mr7102956f8f.10.1796898753258;
+        Thu, 10 Dec 2026 02:32:33 -0800 (PST)
 Received: from SMI-ubuntu.sueba ([2a01:390:0:101:8996:de84:bbe9:eb7f])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca6c2bsm12773723f8f.5.2026.12.10.02.32.37
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca6c2bsm12773723f8f.5.2026.12.10.02.32.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:32:37 -0800 (PST)
+        Thu, 10 Dec 2026 02:32:33 -0800 (PST)
 From: Simon Mikuda <simon.mikuda@streamunlimited.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: Simon Mikuda <simon.mikuda@streamunlimited.com>
-Subject: [PATCH BlueZ v5 09/10] unit/test-media-player: Add test for stale NumberOfItems reply
-Date: Thu, 10 Dec 2026 11:32:23 +0100
-Message-ID: <20261210103224.491173-10-simon.mikuda@streamunlimited.com>
+Subject: [PATCH BlueZ v5 00/10] AVRCP browsing fixes
+Date: Thu, 10 Dec 2026 11:32:14 +0100
+Message-ID: <20261210103224.491173-1-simon.mikuda@streamunlimited.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210103224.491173-1-simon.mikuda@streamunlimited.com>
-References: <20261210103224.491173-1-simon.mikuda@streamunlimited.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -95,65 +91,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The number of items of a folder may be reported after the client has
-moved to another folder. Check that it does not replace the number of
-items of the current folder, while the current folder's own is still
-taken.
+These fix AVRCP browsing, mostly in the controller role: the browsing
+PDU length is not checked, the player list stops short of item
+0xffffffff, two notifications go out in the wrong byte order, a player
+addressed before it was listed is never browsed, Search in a folder
+whose name has a space crashes bluetoothd, and listed Now Playing items
+lose their Name and NumberOfItems. Each patch has its steps to
+reproduce.
 
-Assisted-by: Claude:claude-opus-5-5
----
- unit/test-media-player.c | 31 +++++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
+Simon Mikuda (10):
+  avrcp: Fix not checking browsing PDU parameter length
+  avrcp: Fix listing media players up to item 0xffffffff
+  avrcp: Fix byte order of ADDRESSED_PLAYER_CHANGED notification
+  avrcp: Fix byte order of TRACK_CHANGED identifier
+  avrcp: Fix not browsing a player addressed before it was listed
+  player: Fix crash on Search in a folder whose name has a space
+  player: Fix missing Name of listed Now Playing items
+  avrcp: Fix NumberOfItems set from a reply for another folder
+  unit/test-media-player: Add test for stale NumberOfItems reply
+  player: Fix Now Playing NumberOfItems when its content changes
 
-diff --git a/unit/test-media-player.c b/unit/test-media-player.c
-index ba10e5175..53dc6f69b 100644
---- a/unit/test-media-player.c
-+++ b/unit/test-media-player.c
-@@ -770,6 +770,33 @@ static void test_total_items_scope_change(const void *data)
- 	g_assert(context->total_items_calls == 1);
- }
- 
-+/*
-+ * The count of a folder that is no longer the scope must not replace the
-+ * count of the current one.
-+ */
-+static void test_total_items_stale(const void *data)
-+{
-+	context = create_context();
-+	if (context == NULL)
-+		return;
-+
-+	g_assert(media_player_create_folder(context->mp, "/Filesystem",
-+					PLAYER_FOLDER_TYPE_MIXED, 0) != NULL);
-+	g_assert(media_player_create_folder(context->mp, "/Other",
-+					PLAYER_FOLDER_TYPE_MIXED, 0) != NULL);
-+
-+	media_player_set_folder(context->mp, "/Filesystem", 0);
-+	media_player_set_folder(context->mp, "/Other", 0);
-+	media_player_set_folder(context->mp, "/Filesystem", 0);
-+
-+	media_player_total_items_complete(context->mp, "/Filesystem",
-+								TOTAL_ITEMS);
-+	media_player_total_items_complete(context->mp, "/Other",
-+							TOTAL_ITEMS + 1);
-+
-+	call_get_number_of_items(&context->pending, number_of_items_reply);
-+}
-+
- /*
-  * Search() shares the pending request slot with the other browsing
-  * requests, so a busy Search() must report EBUSY like they do.
-@@ -834,6 +861,10 @@ int main(int argc, char *argv[])
- 					test_total_items_scope_change,
- 					test_teardown);
- 
-+	tester_add("/media_player/total_items_stale", NULL, NULL,
-+					test_total_items_stale,
-+					test_teardown);
-+
- 	tester_add("/media_player/search_busy", NULL, NULL,
- 					test_search_busy, test_teardown);
- 
+ profiles/audio/avrcp.c   | 101 +++++++++++++++++++++++++++++++--------
+ profiles/audio/player.c  |  65 ++++++++++++++++++++++---
+ profiles/audio/player.h  |   1 +
+ unit/test-media-player.c |  40 ++++++++++++++--
+ 4 files changed, 178 insertions(+), 29 deletions(-)
+
+
+base-commit: 7059c22db485a2586c274a810df6489b011264b6
 -- 
 2.43.0
 
