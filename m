@@ -1,89 +1,90 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796937132;
-	b=RdyDl5d0sw/hGik9URpN+V+AWCrhOQhv1htP/Y4AthoX5XNLDV+YwlKFqCxMtnXpU60o
-	 /G3awxq6RFSYqIYD2UdAYutcT62khMaV9l8w4Tic1yeRWbKiJpR5WOa06SsYKSMdYTqMf
-	 LJiwQE3kfVRzdgQ9BGn2W6BJPGbaHvJLgEw2Zr/O692MDli4bPTP+zepTMBRZ3S0y+xiQ
-	 LbTbYFgoxo9vPHePrWOOqgFbUrdyZ1pjebYws4h/yrwjDecEx0bs8bNoLMr5ATduLw5b8
-	 gtHQetBxnuhFQj+5gMzraVHHGdHQISCOGx9NeVO8uXJuMU0NXK+mq1bqvkoxWogdkkA==
+	t=1796937133;
+	b=r2uNIbLLgUg3o6/Mz5xruuvQTySIP0YnBOn3XfpNo18/K9MpYNQc5FkpSwiKeo4EnVqM
+	 MihxyhHPLEZnSWUdLYdAN3MBX8YMjhgCzsPyOycvuMKp824JH533VNbDNimz/9jNt0y2E
+	 5HRLuyzxnEdrzp2HaGakAgm37TmuZk5gr2aeWzer8bYpBmbamhW5WdprnwlPTeRFWrZqy
+	 YOLVUALNd0lrPAEI+wBpTd+26OZgM9GTPQAudij8e/kLxrMkRGDMPae/vcoMxl0qlHKNt
+	 pypCvwULsW8USBfNgY5y5JCP1uDs9500L1qx2w8UDodmkVC6tYHzJ9yWtD+uyaOaZlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937133;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=0bquDcaeJAcP/AuSsujZKrr5rcZnNfbqSlhKHzG9nt4=;
-	b=iLW7mDCuF8m5haRXFoYwkzzz0X5FWdvI1Vi/+btvn/wIHUzfgFxt4mv1QwccTAiA2FiS
-	 IJYxbCz8QSSMIhSVbHC7+h9uThKpx82+kWxmsvhiY9h2exfy9GP+Vp03RC6xoS370lTMV
-	 XDop7K4pQaj8sZAtGRu0t1+7hIe8K1GLt8iQ0XjMEMm8IiNGImbDpA62d5Cwx4QqDCuQT
-	 SArJ/9bJ4JcVofywOAg4hrri09UBV8ZXBo4Omzsw4XdX8e8qCa1r3PMfDSDpXvBYQLG7i
-	 HLvV53Vh6EmCTMf8HqYDPDBfgjDaRi91aVi8Vmlmy+d9zyUsvYqSPoESKI6/gWXF8Ww==
+	bh=cdZaW+EythLx4YEnKm3dwHy4PgFIgF4yTIowY5u4VCU=;
+	b=1TRTzfxNhMfrkWvYKYJwWOEHxxEJc9s9RTS0+5x4V+5hZlFdTqV5q1P+Pgx2G3K198Cf
+	 Utmj+Kl5vWRXe6Ro9xQ47iAIm7laO5e3jWe7XTLAvAab9PNadl2KLd1BEdqg3O9SrKys6
+	 CfKDeO7iU6aquZFUlN51YQaoXH2fosLAkykiUvjN7sTCuk0RsMlHYU9nq8FKHUG6Wuuph
+	 aEeE5CGxOSalMXOLyYZrrWGPj7xlKm9kFNl3GWrLZ0NiExjwLuprh8scbPt5ReQSXKaX9
+	 LlUpmDZALK6ySV5UsWL4AQMlynLSJqysl1ApffFH+OLTiTgnvT6tYNILDLwkzVRuomA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aTkBEhCF;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Pm6R1A/C";
 	arc=none smtp.remote-ip=209.85.221.171
 Received: from mail-vk1-f171.google.com (mail-vk1-f171.google.com [209.85.221.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75B88606A330
-	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 21:12:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75B88606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FA9D606A32D
+	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 21:12:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FA9D606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aTkBEhCF
-Received: by mail-vk1-f171.google.com with SMTP id 71dfb90a1353d-5c9e7731b34so146378e0c.2
-        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 13:12:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pm6R1A/C
+Received: by mail-vk1-f171.google.com with SMTP id 71dfb90a1353d-5f0394b923aso126186e0c.3
+        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 13:12:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796937131; x=1797541931; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796937132; x=1797541932; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=0bquDcaeJAcP/AuSsujZKrr5rcZnNfbqSlhKHzG9nt4=;
-        b=aTkBEhCFjONtRyJrfCs/EilH232jyR6xIqjvPJmOehlhH+JTYbPeeSlDRKgqqjRq6e
-         5HUrSAgqpSYhy9Dov+uj6JRmSiY/6PduWcoDj0DuT/ciW/nZBkazBzwd1/r5EET+J2ZN
-         Y852XOYIQ+e8Vh0wuZDh9kXffMktx/WmY6zup0P65kRYkcpnUASoz6yiA47H8G1GBBjv
-         zl505Tg7q5lA51xzM7o+uTHH6aQFEzwnwj8abXWYIX2yLIbRX7CloIhoWrmhq5UwcowS
-         BgZZIktJqL1BYNBbqIKzIESBo5CnPbqp5e7QjBcJpexDRLT+fZqss+1nqiMyv9mqdcCm
-         BPlg==
+        bh=cdZaW+EythLx4YEnKm3dwHy4PgFIgF4yTIowY5u4VCU=;
+        b=Pm6R1A/CM4cbiMvBdEJXv/b4VoVidjvKkLANit2PHXJ+2JC+gBke8Uu3nf1F5UWu9L
+         cD67XtrMPVR2HY4kvoFT+e2jQzelPtmUcU3wMLmUA7Q8m0eOwOtITFuf83dmZIUw8zdk
+         3gZ3+VIl2J3/K7CEbtCjtKfa1lV3bzw8d+wnjaAxnolLkItKrDQqNXct180wzVtYHhA3
+         BM7+/+Ln4QpfA1nd/WTK+nLOc1PTnfYFh3yNS0HpqJgq/RLdG6wQGb6n7L+JTBI4VJaR
+         Q9xL8umxy2Ork/agRHgxOya/+Vnj4EzXLqgdwDdZZ5w+UYrpaQX5RHnZUJdjsG7neGIe
+         gybw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796937131; x=1797541931;
+        d=1e100.net; s=20260707; t=1796937132; x=1797541932;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=0bquDcaeJAcP/AuSsujZKrr5rcZnNfbqSlhKHzG9nt4=;
-        b=ZXLRrduIoEtZENoIQTxwVmTiQ3Wh0KhI8rcQSqk/nx0aUr4ufEG6I84m7rLfxYyYO2
-         amTzQWA3iJZjJL0trMVkMnfC09kNc7b7fRyXSsO6Maa3GlH7zMXmq7bo1Qig+XDOVkgD
-         gqI8lwHb1Z5YnreKmPkvFltEhyH2NbsWqmfpdjbLQiMDcTbZQZT8+ywNT/qyF7BxV5MR
-         o1O9jnW/ABKKbV32SwC5fpjSKZv8C4muUjZvdlYdWaULZlzJwyDvWM+X5GuegtshkvTF
-         kjSpwx/2pLCudbgymdkkTgAdNMhBq4HE13go971ND7PxaqnifqHSARPdgOxWAg4qogFU
-         FoAw==
-X-Gm-Message-State: AB4q+uEYWneI0V/PzpTCFb1n9eqUcEVHMT7eK3oaEeNAP7VqoI26U+pp
-	K+SfnspdKDmQJjL9J3EyggWkbGzpF+Lax3xoUPjAPaA2JUN9TkgqMchLe25d7N29
-X-Gm-Gg: AZFdTZfGi8F9TTEK/ZbBTmH4I8owc/Nfj1F4or5lcu8etdaHY2Dl4/5+0qui0JrPONs
-	qn3hAbLebfWq7EcBAKhHSqKGsD3v45X6DNVOEk/zfkGLe+nNCCeox312P8AwvwiDJHljVu8LCsG
-	mj29+SNbEI3qQ9ocizEa37BolKra04zdk1FtT8ALCbzDh3h1XSXD1603LO34w0fL24Z8VtBp7kQ
-	PHAbXAM3d2pMxeJ5VMpFqOXDDTz8VpVQhsXYhokPsPBE3Sq2c7xahLmoj8kjgvtc4pbrIti05mI
-	MHQh0kkZPKIioeps52VSMDkN9NwpgHOTyya+ogpB5VgsbSwKTWXKTGGq+hdgUFjKuX+lNpTKYGc
-	tjvxlNYH57jBobZJeC60jlPlPzLF3J/ZLSnVPVxAE6Sr3Sz+my5FQSEhTlYze3Pmi6QtiDDiI6F
-	Ya9FHxlBUJ8EidlLoD6I1lwYN6h2vMIFSk0M0aZnCkiM98Jn/2yF03Mjf2hyPhq7S41frA2y6Za
-	qthEwr0VUL9Xw8dlhNYO0k2WH0BLlzyIteK9rmf4mgmRT6mRb8tfSLruYGreI2odfPvQymH0A7r
-	orHSL6YhgfTyzwkO9nez7ruVGcns2cajxGRhsiTgVt/hoDzWcAru+UHwYner1/HqoPs89KFv5qW
-	aQX43fZTDPh+v7BW5SE42dUUg/INfGgqrfD4mcf7/FW64oPgqLzVd3DU=
-X-Received: by 2002:a05:6122:438c:b0:5f0:433b:6ee4 with SMTP id 71dfb90a1353d-5f06760b88cmr664690e0c.12.1796937131437;
-        Thu, 10 Dec 2026 13:12:11 -0800 (PST)
+        bh=cdZaW+EythLx4YEnKm3dwHy4PgFIgF4yTIowY5u4VCU=;
+        b=GoxB244gy/iU1qnzcZa54hvjFPyMyanZDxTozY1oiAQOrIGsJ5RVaDyhNZawFydQoq
+         eYicXLDzEwtYJeqGb4y0MuScR5CXqqDSfDRvRb/ODEtliU4PdX7xMizHZpAIE71osjOw
+         v05Ql+LUNLre6nPqMj7Pn4Z5V/nmbCrWLsM9jkjEf52puUOE6WUAoCqLuQ7b8kH4rL/T
+         aydLDGR9hV0ajg9+M+d6qtE9v0vMwDbdPpczUAqN1t9rJXtjFSspEqDP8FVY0W/PScEy
+         ZjsS1FTYgxvgwI/pgRpfNxDQ+3VLa6fCjQHU2HvwdtE20wprsAleI3c2j7zVbS+mwV85
+         xciA==
+X-Gm-Message-State: AB4q+uF58rThgflVgLEyDX9K96c7OXs4Av8JawJHYBNhka8kn/ZGXwDQ
+	zay0ybGk6wgPnWWLeOjESApqLaPM+2uG8R07/zg4AM8aB5480JEh2iiRqFrG0j/v
+X-Gm-Gg: AZFdTZfJpSbixW0kXhlQ1hEojuk5VilDLZHDadcy8LJTeAXZy39eY9dC37S+W6W9L98
+	yY8EmXeHFs4iR/HuNFdiTC3XljZZJXNLeSJD/2o/N92TMt54pNKd4uzFdQZJsIBQZfQ/VG1EmIq
+	DHJWXvsIVLEtiQOVlWNtwulh2n+EZDAN/EOy7yaPQJU3XNYBWVQr0oExjBpNU0ylwvVC0BIuclo
+	sTTycXTc+TM4pGbzO5WKocNOWC2I/l1UqEOLWVpmgVL6hr0E/9z9tKCZ8FAfDUNQrB4duzzy7hV
+	OyEZFTElnQAUerknH//0eyHaErq9YOQeaQ3uB74W3d7ETBduHsmD05Zfp3jDOqoDifwxa8cvjQH
+	T1wqE6K35BF1XAfkGRrYsT48L142YD+uCkjwWxmS4rz0F5e7jAQTK6ycC+GGxm57wT1Dflic6xd
+	pRu6r5NveuG3MqRbXlIrcWN3EsgncY3OnFSG4pwKkY67uBw87viZutvK7JHE3OjbtUx+TQ0zija
+	/Jy2gmBqb1cSm8kpW8m0SmMtUA9n+oiEjoLH7WAMwKAZVM/6B1ctho2Ka0ky4GjvOzh0Vt38HT9
+	D7D1lbH1XDVDqR3lUt0SSQefE2RhGZ385EwOaq83z6BHGSnM5ozA7tDHrFIzMcJZA0zmYuPT+v5
+	HdQNbuLfw8cOXjSKk+4XEYC+/yY/7xiXU12cPGJgWOI3/7MzLPy7Flf2xlkdCNJHiypac79JQNO
+	E7
+X-Received: by 2002:a05:6122:e469:b0:5f0:50f2:769e with SMTP id 71dfb90a1353d-5f067638ba7mr646171e0c.20.1796937132114;
+        Thu, 10 Dec 2026 13:12:12 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f068d5e27csm22509e0c.14.2026.12.10.13.12.10
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f068d5e27csm22509e0c.14.2026.12.10.13.12.11
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 13:12:10 -0800 (PST)
+        Thu, 10 Dec 2026 13:12:11 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v3 16/39] device: Fix accepting profiles before connection is known
-Date: Thu, 10 Dec 2026 16:11:24 -0500
-Message-ID: <20261210211148.3821870-17-luiz.dentz@gmail.com>
+Subject: [PATCH BlueZ v3 17/39] bap: Synchronize again to a lost broadcast
+Date: Thu, 10 Dec 2026 16:11:25 -0500
+Message-ID: <20261210211148.3821870-18-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210211148.3821870-1-luiz.dentz@gmail.com>
 References: <20261210211148.3821870-1-luiz.dentz@gmail.com>
@@ -100,97 +101,89 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-An ATT channel may be accepted before the MGMT Device Connected event is
-processed, in which case btd_device_is_initiator() tells whether a
-connection attempt of our own is pending rather than whether this
-connection was initiated locally. If the remote connected first, e.g. an
-acceptor reconnecting to its initiator while the initiator connects to
-it, the profiles were accepted as initiator, so the acceptor also acted
-as BAP client and configured the ASEs of the initiator with the same CIG
-and CIS IDs the initiator used for its own streams, which then never
-started.
+Once every stream of a Broadcast Source found autonomously was gone with
+its BIG, the session was left as it was, so the sink did not synchronize
+to the Broadcast Source again when it came back, e.g. after its stack
+restarted.
 
-Wait for the connection to be known before accepting the profiles.
+Synchronize to its periodic advertising again, as when it was first
+found, forgetting the BASE of the lost broadcast.
 
-Fixes: 73b301372b21 ("device: Fix not setting initiator")
 Assisted-by: OpenCode:claude-opus-5.5
 ---
- src/device.c | 25 ++++++++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
+ profiles/audio/bap.c | 38 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
 
-diff --git a/src/device.c b/src/device.c
-index 08a921cef4e5..65db94d1d215 100644
---- a/src/device.c
-+++ b/src/device.c
-@@ -206,6 +206,7 @@ struct btd_device {
- 	struct btd_bearer *bredr;
- 	struct btd_bearer *le;
- 	bool		pending_paired;		/* "Paired" waiting for SDP */
-+	bool		pending_accept;		/* Accept on connection */
- 	bool		svc_refreshed;
- 	bool		refresh_discovery;
+diff --git a/profiles/audio/bap.c b/profiles/audio/bap.c
+index eff6217623c1..22a4d43fc4de 100644
+--- a/profiles/audio/bap.c
++++ b/profiles/audio/bap.c
+@@ -143,6 +143,7 @@ struct bap_data {
+ 	GIOChannel *listen_io;
+ 	bool pa_synced;
+ 	unsigned int pa_timer;
++	unsigned int resync_id;
+ 	unsigned int io_id;
+ 	unsigned int cig_update_id;
+ 	bool services_ready;
+@@ -185,6 +186,9 @@ static void bap_data_free(struct bap_data *data)
+ 	if (data->pa_timer)
+ 		g_source_remove(data->pa_timer);
  
-@@ -857,6 +858,8 @@ static void gatt_server_cleanup(struct btd_device *device)
- 
- static void attio_cleanup(struct btd_device *device)
- {
-+	device->pending_accept = false;
++	if (data->resync_id)
++		g_source_remove(data->resync_id);
 +
- 	if (device->att_disconn_id)
- 		bt_att_unregister_disconnect(device->att,
- 							device->att_disconn_id);
-@@ -3936,6 +3939,8 @@ static void device_update_last_used(struct btd_device *device,
- 	store_device_info(device);
+ 	if (data->listen_io) {
+ 		g_io_channel_shutdown(data->listen_io, TRUE, NULL);
+ 		g_io_channel_unref(data->listen_io);
+@@ -3527,6 +3531,28 @@ static bool link_enabled(const void *data, const void *match_data)
+ 			bt_bap_stream_get_io(stream));
  }
  
-+static void device_accept_gatt_profiles(struct btd_device *device);
++static gboolean bcast_resync(gpointer user_data)
++{
++	struct bap_data *data = user_data;
 +
- void device_add_connection(struct btd_device *dev, uint8_t bdaddr_type,
- 							uint32_t flags)
- {
-@@ -3972,6 +3977,9 @@ void device_add_connection(struct btd_device *dev, uint8_t bdaddr_type,
- 	state->connected = true;
- 	state->initiator = flags & BIT(3);
- 
-+	if (dev->pending_accept)
-+		device_accept_gatt_profiles(dev);
++	data->resync_id = 0;
 +
- 	if (dev->le_state.connected && dev->bredr_state.connected)
- 		return;
- 
-@@ -4087,6 +4095,7 @@ void device_remove_connection(struct btd_device *device, uint8_t bdaddr_type,
- 	state->connected = false;
- 	state->initiator = false;
- 	state->disconn_reason = reason;
-+	device->pending_accept = false;
- 	device->general_connect = FALSE;
- 
- 	device_set_svc_refreshed(device, false);
-@@ -4923,9 +4932,23 @@ static void device_add_gatt_services(struct btd_device *device)
- static void device_accept_gatt_profiles(struct btd_device *device)
- {
- 	GSList *l;
--	bool initiator = btd_device_is_initiator(device);
-+	bool initiator;
- 	GSList *services;
- 
-+	/* Whether the connection was initiated locally is only known once
-+	 * the MGMT Device Connected event has been processed: an ATT channel
-+	 * may be accepted before, e.g. while a connection attempt of our own
-+	 * is still pending and the remote connects first, so wait for it.
++	/* Some streams were set up again meanwhile */
++	if (!queue_isempty(data->bcast_snks))
++		return FALSE;
++
++	DBG("Broadcast lost, synchronize again");
++
++	/* Forget the BASE of the broadcast that was lost, and look for it
++	 * again, as when the Broadcast Source was first found.
 +	 */
-+	if (!device->le_state.connected && !device->bredr_state.connected) {
-+		DBG("Waiting for the connection to accept profiles");
-+		device->pending_accept = true;
-+		return;
-+	}
++	pa_sync_release(data);
++	bt_bap_bis_remove(data->bap);
++	pa_sync(data);
 +
-+	device->pending_accept = false;
-+	initiator = btd_device_is_initiator(device);
++	return FALSE;
++}
 +
- 	DBG("initiator %s", initiator ? "true" : "false");
- 
- 	/* Accept in profile priority order */
+ static void bap_state_bcast_sink(struct bt_bap_stream *stream,
+ 				uint8_t old_state, uint8_t new_state,
+ 				void *user_data)
+@@ -3551,6 +3577,18 @@ static void bap_state_bcast_sink(struct bt_bap_stream *stream,
+ 		/* Release stream if idle */
+ 		if (setup)
+ 			setup_free(setup);
++
++		/* Once every stream of a Broadcast Source found autonomously
++		 * is gone with the BIG, synchronize to it again, as it may
++		 * come back.
++		 */
++		if (old_state != BT_BAP_STREAM_STATE_STREAMING ||
++				!queue_isempty(data->bcast_snks) ||
++				data->resync_id)
++			break;
++
++		if (btd_service_get_user_data(data->service) == data)
++			data->resync_id = g_idle_add(bcast_resync, data);
+ 		break;
+ 	case BT_BAP_STREAM_STATE_CONFIG:
+ 		if (!setup)
 -- 
 2.56.1
 
