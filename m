@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921443;
-	b=N8EQy6JY7P1+na5dIOMGmxVB7ho5QSdaQt1cnvuxjTcujPvJet2LHKYPTBKjLL4Uv2XT
-	 Z2auGlEzQiIqq7kw8czTCFaHd4xbFhTd0QqNBB3ly2wl5bvbUuaP/Kgrx+MREZKWiCDxr
-	 fwj45vfm2H3LlzhBm2R0U+GMBAXZ/pj+ETo1v4PxN2HKHNndojaYtzbFqi4fgnDUQs76q
-	 Xpg9mOw8x1RyRVcysiomwWxdlg5dbeQCOcnI2KhO/jj+u4+2aO8q51PUA9zKKvT+TTjtB
-	 AiD2yQTO7XN8tB1VeMAuiZsmSVgmUAb8wK0TOuh0a7UQcNnftScTwyAEvlArIIhZSSg==
+	t=1796921444;
+	b=aETKFqc0+NKh/XsuAiTwIcgv4ECA70rcheyPvye4vi2X4X3zXFaVwZq5nkHfmndbEyLP
+	 h0qdZx68KLxo6gipcVlbZ0qJzxLBL8rZkmkWHQn0mdTKpHy/PXXUQtzYUc0Ykxy5o6eqM
+	 TYluZClQFgEUzcIExs1tVEhzn4AV9ADQDKMVTj/1YOxOG3Yi1clbQDKRpqB93eirJ3LVK
+	 e2ZPlp9L3+H/baD5bijJwaPpeDGVLueyRiZHhVU6YogFZmoN0nqSr/LALWCdi0QUUQimU
+	 MsmYVp8m/S9QZr1fQ27413ECD8uePCDNAyq0z1bQHqKjoKkrsQetVDbNUurvN1UFukQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921443;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921444;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=4BRG7Af2epDQ7MSWidGfQuD21kpgAuO9vTo4uR5WOKo=;
-	b=R/obzdD+gLummP5px9U9qwYhMbpcTBdO8SeK4XRbbiwWqm257QfaZdegS6tGLf5Soj6f
-	 PcwGsjrhfIZYCzAkM78G1YovoCSbj0zjOL8koJaZNHfb3l309r0EdVzQUxuIF8oJbHnxC
-	 py8zvm+NCtkA5/PirnqeZBRJkq/d12ClW5CAbyfRDD7fnzNSQzSg3Qp2qG6Z0R/AeU2Rv
-	 DMdGvdhxmms2zmYNJVuJVfDOvAxJd+3pqLqk7vqIAeuYwQwsEsdDYi+F+fSonJPoMJkpv
-	 +93KckYx2Ng4t177sMxhQ4lW/6MHfLNQ+QDdGQvgIwiZLTCKRTGRk9P7CCa27xeLEYw==
+	bh=HHTWqLy0B2IMDr2eII83sDPhjF5ZhmXRBFzMAZzwdyo=;
+	b=0zAebaX3yva1z61Z1F6OA/diDlQ70Gkdg9BnQKqjSZq7MnsFBMAT2ppc+x5YdjaGfqPF
+	 vvCRLxiI1SRutkNjIPV2IyO6cGBe+VlfohajPkAIasWrOJpC70qWH3RuxBgNxm8s3INoC
+	 TLI4KoDpizL/FDCjUaoHLsN655j1VYTKeYdDQsG9MQrgvdEZAaJkFYAckA+vR2SswCVdB
+	 WlJaehNsVrU0haAfdqRWYqia1AL0q8YjHk7aUGwPGkWu1/7Nx3EIf00nyg2hf44klvHMp
+	 D5bvHYhv8OCRoiMJlRKI0g++AUd9AVypP1KifM/z2vly7NEJC0ABPMk+8yntejfhClw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p884h8VC;
-	arc=none smtp.remote-ip=209.85.221.173
-Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com [209.85.221.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="lvM/UFF0";
+	arc=none smtp.remote-ip=209.85.217.41
+Received: from mail-vs1-f41.google.com (mail-vs1-f41.google.com [209.85.217.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D393606A32E
-	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 16:50:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D393606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BCD7606A338
+	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 16:50:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BCD7606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p884h8VC
-Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5ecd9a400cbso534223e0c.0
-        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 08:50:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lvM/UFF0
+Received: by mail-vs1-f41.google.com with SMTP id ada2fe7eead31-7db2037c561so52069137.0
+        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 08:50:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796921442; x=1797526242; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796921443; x=1797526243; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=4BRG7Af2epDQ7MSWidGfQuD21kpgAuO9vTo4uR5WOKo=;
-        b=p884h8VCO6s72yODG3EgVQTDhqfi3PMbGKBOt9BaxbnWFeTogaYJ5x1I6evap5mt0m
-         8MeWHSxuKVtB5iq/kmmMHrEpjnZzu7t4lINXMQ/Q+bT/4luFkfv8OcBYWvnAXDtwlQzp
-         s0wwQUQdQnBAI492lVw4hi8mCeOuIf9Df8N1DTuMo03nGJ3SJ9knj62ojxMIXFS7P1wI
-         ODBaQWrvqEM6srTYYTbNc77YG3e9D7woEooAYAEqw4GU5jXFd1ZQclxQP4ihr8uEIc+Q
-         Ny4HsB/IW+9xENu8rrB62oZCRfpf0gah/z+qJOKowVrThLJySY7vBLuu+thIFEpVZ8Tv
-         4M5A==
+        bh=HHTWqLy0B2IMDr2eII83sDPhjF5ZhmXRBFzMAZzwdyo=;
+        b=lvM/UFF0kFLhF/lbdVBftKwbUG9d/9nOIt68qcc+7cOCyxPi6QDlObKcG9ikEh89lL
+         Y1yfSP8UqDeqdKYftH0DJqThAvniPnY1+BNSUEkbzvvN1ZIn+7GELMpmgxQ2xRXtBzmQ
+         0XdlfcaCjN2Rc0tWrCZYf63wRqGKV9BQcBppcCrKMLySXLJzKRQaRSEgpPH8Z6H7L0Rg
+         WrRAu1UmWSXdjhcX4cyise3zmSNKByrc0GBBn6HJE1M33gGncJtJBG2XiyB759H1iqDx
+         9oK6cxUMrDEKLPYFCU7qW+4SUeAvBV4yxhb//42bpn0/EzPK4OztbJ44GQi5fMW7W4qh
+         L5uA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796921442; x=1797526242;
+        d=1e100.net; s=20260707; t=1796921443; x=1797526243;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=4BRG7Af2epDQ7MSWidGfQuD21kpgAuO9vTo4uR5WOKo=;
-        b=koeyrhTKdy5ndl4rfjy+EA/72HR8TLZU3kFJ2jXWi2IxxPWfClwrPipCmY5DkNIH9i
-         ig1m7mahJtSdz8XLPlKd0D1J0eyihcC1Cu+kITTd70sTghTU6saVtdloKeJHZUIwk+Wr
-         8x0Drv19hA3qUfS1Rdzs+WX6j6gDnvBw0+B2Py3aIINOF4KFA75FW4ZgHSG9Zhat2RUR
-         reqkzMMAGGip5UW3DQCOivVCgsPBkyebiRKRq6p5cS/MBVY5T/p2LL5WDsDBMNDu06DP
-         MmV6BozQPytDk3DRD8ZG/iVE3DAa2w0lClTRfNAXfJ40ZjYuMVQZ9k4HiUhuBjNWRt4U
-         TT5g==
-X-Gm-Message-State: AB4q+uF2ahqTPxbCYcPqOvq/fb3yxOtvQHK6+1hqXFRgo6Pu3EMQMwHo
-	4/9QdYAZT0n2QFNBskUrpZf+AM6rhVdN3WgQg3SOPheb5vdk5uNo562oTzdZxFYH
-X-Gm-Gg: AZFdTZcutHvMBXd0gNwMNK4svKoopF1P9jsBVbmcZzvzMfc9sZSyg4OXLHzpbnibxXe
-	ubgRQtvIdAkzvnTBap9QybZtYEqNnQ9uEjGM1YgCqcbYuzTK3yGAUMw6kUChN8fit4hYBGT0XBl
-	EzBUUCvmU4OAepCnVIbujNUBrAbgadSCo/c/850g2qarfFO+SYtjCiAL6tXZWI/fmNg1d7wMVkQ
-	mfrH0BdCPjDkICUAzik6zlPW5ete3LOGzqEL4oLOCUhleTT3ILXSzysxGmqELxxmH13NBMaAoO/
-	cIbWzmT8iyqg8ORg7cRXMy+QUmxVTRt/dTsuS3nLG00LJSwjYXvW5wHArZEVoPAGxBRLoHCKCR8
-	/DCiAK5ZkGnhHspmJVGB1zXqp626L31AxwiGlzMvD0g+Ju+aII+xRXJZfDqPDNLyBnROlRDuu2N
-	JJypWEjx3c1PhObQTcFhJ+2sWxC9bZh7/HSiPCGgDFp3RIHmoDgcAFzoOz3MdI1EJVFCtlxITJZ
-	/uNAfpmVUqsNzX5VcK6gevHTEKxwh54sEqo5jqO+uH81ggq5LxeSn25Zb/nak5h3G349xtepn48
-	K4FmY3tO+a36ATUiBh3INZFQKVgRxfbfqcVIWy8bh5LSOOy9VpX9/FMVYJblD/Fr22ZqT/rJWEe
-	S1v9YST1TZbrUaStuh9pCuDyvrgzUzJsIV+fz6ngnbcc40u0lhWdq74w=
-X-Received: by 2002:a05:6122:21a4:b0:5f0:31ba:8f39 with SMTP id 71dfb90a1353d-5f05336702dmr4175265e0c.17.1796921442408;
-        Thu, 10 Dec 2026 08:50:42 -0800 (PST)
+        bh=HHTWqLy0B2IMDr2eII83sDPhjF5ZhmXRBFzMAZzwdyo=;
+        b=AAhIw2A4wt/zRwVBzCSrYPUUBm18JYgFSO4CYiwvse0WXYHeZqq+Gjzi5tKRqcwGeB
+         eFgAYqwY2il2nYyN20YDG+++/edFJqZyKy6pLbR263FebqJeTz+UrSpH2Q63wZqEEm2Z
+         Zq6jJPtiVm1x4oVzSRgt2ZogbO6v1pM8sNpxLD8Ln1INEz1Wgwq4OcacDb8KQVD6lUEp
+         7PVHGxYel+wFjsVIVCj7xEaP6zjDGr5dp4O+JbMXa+WZsDLGWeFOJRxK4p0xUcMGBjKk
+         13OcJzO5LZgJSZJrAhDCabOMYeCkjnG0ckOMJoRIlh1GCjm4X2fSqa/xe0dCUJb3r2yO
+         wwSQ==
+X-Gm-Message-State: AB4q+uFaZ3Msp/FsxylViEtHe6K7irrtwc2nMjhzjOyw7/63IJW7HimD
+	2JtshwhXtdBs9w7MdMwnXbyQtrhkjHRq6HYb1ujQV1SsOo2BUj958qMfeHIEZgDf
+X-Gm-Gg: AZFdTZdJbqPgnYLxzB4uGPCTyKVVYxGngfbtZhbK4SsFbpjo3YbloW9jpNZvrsJ9gb5
+	d+C84sdt+u/zcCdg+JWBlOLo9O9R7OttAhUD/psBvRnEh/1/cuFmfVxY1NoBA2fvx4sxYaVIV/7
+	oTeaa7SGfzeofoKkrLYD9Rfeql/TIX2vV/Dy00BsA7fzqlF7B6aYatJhkk0EwYN6iOgEJBk7JgM
+	/o1qb0VeZCBuYuKpaK8gogDOskeEE07/bhxHdObl20DMQfZU4DwhH1UcQWIXlCZhRt9exWfp5Bz
+	kCSodr0cdi2Hay5kcXrxlnTJEJD7q0dTrEvi54g/kbnCvm7NrphlzYY/tEGA2TTOBpnPRwKIdLh
+	lCsarHUnpkXnlxlssjUxZ6Ru8ty4IcqneVwekwF2bDVrzEELDDxqu8/VmzMWBPL2zgIptPREmrq
+	yQGnoL+uvkqVcTlmnSMjNFZ12o6DU3tUc1h01A7df467yF+jZzuDh9scM3IJwTFou1t521Gm9zk
+	9axbko7XtFsCM5t+hQxjbmrxvuQXAZVBEC7jKZ7o5PZ9mNRVm5mmx+95RMQXzCjTfgvHY0CWtFn
+	eGbQ+6R26mjHiiBzncMgC/Y28W746P/xeDazsvObZU9BHkRdT1sCXmlROdgfuZlUi+UCBnIvlGS
+	xBAR3WW9/rySRHMrYliP88UD+lGdlOtdY573ZXrnRgRwqSb7hl20tklk=
+X-Received: by 2002:a05:6102:3c91:b0:7cc:2674:b78c with SMTP id ada2fe7eead31-7db48ed264bmr4234428137.7.1796921443081;
+        Thu, 10 Dec 2026 08:50:43 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a12d2cba58sm21141241.7.2026.12.10.08.50.41
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a12d2cba58sm21141241.7.2026.12.10.08.50.42
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:50:41 -0800 (PST)
+        Thu, 10 Dec 2026 08:50:42 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v2 32/39] test: functional: add A2DP and HoG restart test
-Date: Thu, 10 Dec 2026 11:49:56 -0500
-Message-ID: <20261210165003.3579200-33-luiz.dentz@gmail.com>
+Subject: [PATCH BlueZ v2 33/39] doc/functional-bap: Document broadcast restart test case
+Date: Thu, 10 Dec 2026 11:49:57 -0500
+Message-ID: <20261210165003.3579200-34-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210165003.3579200-1-luiz.dentz@gmail.com>
 References: <20261210165003.3579200-1-luiz.dentz@gmail.com>
@@ -100,142 +100,54 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-This adds test_a2dp_hog_restart, restarting bluetoothd of the source
-while streaming to a sink and connected to a HoG keyboard, and checking
-both are connected again and the stream and reports resume.
+Describe a broadcast sink synchronizing again once bluetoothd of the
+source is restarted.
 
 Assisted-by: OpenCode:claude-opus-5.5
 ---
- test/functional/test_a2dp.py | 94 ++++++++++++++++++++++++++++--------
- 1 file changed, 75 insertions(+), 19 deletions(-)
+ doc/functional-bap.rst | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-diff --git a/test/functional/test_a2dp.py b/test/functional/test_a2dp.py
-index 296428fdf3bb..a99348c965ac 100644
---- a/test/functional/test_a2dp.py
-+++ b/test/functional/test_a2dp.py
-@@ -495,7 +495,7 @@ def test_a2dp_inquiry(hosts):
-     expect_active(source, transport)
+diff --git a/doc/functional-bap.rst b/doc/functional-bap.rst
+index 9d522bc7bc56..211979c520c9 100644
+--- a/doc/functional-bap.rst
++++ b/doc/functional-bap.rst
+@@ -682,6 +682,35 @@ test_bap_broadcast_ac13_transport_acquire
+ 	Unlike the true wireless pair below, where each sink syncs to the
+ 	BIS of its own channel, a single sink syncs to both BIS of the BIG.
  
++test_bap_broadcast_restart
++--------------------------
++
++:Setup: As above, with ``client/scripts/broadcast-source.bt``.
++
++:Steps:
++	1. Sink: ``transport.select <transport>``, answering the broadcast
++	   code, as in test_bap_broadcast_transport_acquire.
++	2. Restart `bluetoothd` on the source, as ``systemctl restart
++	   bluetooth`` would: stop it and start it again with the same
++	   configuration and state directory.
++	3. Source: start `bluetoothctl` again with the script, which
++	   broadcasts again.
++	4. Sink: ``transport.select <transport>`` on the new transport,
++	   answering the broadcast code.
++
++:Expected:
++	1. ``Acquire successful`` and ``State: active``.
++	2. The sink loses the BIG and its transport is removed.
++	3. ``Acquire successful`` on the source.
++	4. The sink, still scanning, synchronizes to the broadcast again:
++	   a transport is created, ``Acquire successful`` and
++	   ``State: active``.
++
++:Notes: Once every stream of the broadcast is gone with the BIG, the
++	sink synchronizes to the periodic advertising of the source again,
++	as when it first found it, and finds its BASE again once it comes
++	back.
++
+ TRUE WIRELESS BROADCAST
+ =======================
  
--@host_config(
-+hog_host_config = host_config(
-     [
-         Bluetoothd(conf="[GATT]\nExportClaimedServices = read-write\n"),
-         Pexpect(),
-@@ -503,14 +503,23 @@ def test_a2dp_inquiry(hosts):
-     [Bluetoothd(), Pexpect()],
-     [Bluetoothd(conf="[General]\nControllerMode = le\n"), Pexpect()],
- )
--def test_a2dp_hog(hosts):
--    from .test_hog import (
--        LOCAL_REPORT,
--        REPORTS,
--        enable_notifications,
--        expect_notification,
--        notify,
--    )
-+
-+
-+def default_agent(ctl):
-+    """Make the agent of bluetoothctl one pairing Just Works."""
-+    ctl.send("agent off\n")
-+    ctl.expect("Agent unregistered")
-+    ctl.send("agent NoInputNoOutput\n")
-+    ctl.expect("Agent registered")
-+    ctl.send("default-agent\n")
-+    ctl.expect("Default agent request successful")
-+
-+
-+def a2dp_hog(hosts):
-+    """
-+    Stream from host0 to host1, then, while streaming, pair host0 with a
-+    HID device, host2, over LE and receive its reports.
-+    """
-     from .test_hog import pair_le as hog_pair_le
-     from .test_hog import spawn_bluetoothctl as hog_bluetoothctl
- 
-@@ -524,24 +533,71 @@ def test_a2dp_hog(hosts):
-     source.expect("Connection successful")
-     transport = acquire(source)
- 
--    # While streaming, pair with a HID device over LE and receive its
--    # reports. The source has no auto agent, so it is given one to pair
--    # Just Works.
--    source.send("agent off\n")
--    source.expect("Agent unregistered")
--    source.send("agent NoInputNoOutput\n")
--    source.expect("Agent registered")
--    source.send("default-agent\n")
--    source.expect("Default agent request successful")
-+    # The source has no auto agent, so it is given one to pair Just Works
-+    default_agent(source)
- 
-     device = hog_bluetoothctl(host2, "hog-device.bt")
-     device.expect("Application registered")
-     hog_pair_le(host0, source, host2, device)
- 
--    enable_notifications(source, device, "2a4d", LOCAL_REPORT)
-+    return source, sink, device, transport
-+
-+
-+def expect_reports(source, device):
-+    from .test_hog import LOCAL_REPORT, REPORTS, expect_notification, notify
- 
-     for report in REPORTS:
-         notify(device, LOCAL_REPORT, report)
-         assert expect_notification(source) == report
- 
-+
-+@hog_host_config
-+def test_a2dp_hog(hosts):
-+    from .test_hog import LOCAL_REPORT, enable_notifications
-+
-+    source, sink, device, transport = a2dp_hog(hosts)
-+
-+    enable_notifications(source, device, "2a4d", LOCAL_REPORT)
-+    expect_reports(source, device)
-+
-+    expect_active(source, transport)
-+
-+
-+@host_config(
-+    [
-+        Bluetoothd(conf="[GATT]\nExportClaimedServices = read-write\n"),
-+        Pexpect(),
-+    ],
-+    [Bluetoothd(), Pexpect()],
-+    [Bluetoothd(conf="[General]\nControllerMode = le\n"), Pexpect()],
-+)
-+def test_a2dp_hog_restart(hosts, restart_bluetoothd):
-+    from .test_hog import LOCAL_REPORT, enable_notifications
-+
-+    host0, host1, host2 = hosts
-+
-+    source, sink, device, transport = a2dp_hog(hosts)
-+    enable_notifications(source, device, "2a4d", LOCAL_REPORT)
-+    expect_reports(source, device)
-+
-+    # Restart the stack of the source: both links are dropped, and the
-+    # HID device, bonded and still advertising, is connected again
-+    restart_bluetoothd(host0)
-+    source.expect(f"Device {host1.bdaddr.upper()} Connected: no")
-+    source.expect(f"Device {host2.bdaddr.upper()} ServicesResolved: yes")
-+
-+    # The endpoints of bluetoothctl are gone with the daemon, so it is
-+    # started again to register them, and the source connects again
-+    source.close()
-+    source = start_bluetoothctl(host0, "a2dp-source-sbc.bt")
-+    source.send(f"connect {host1.bdaddr}\n")
-+    source.expect("Connection successful")
-+    transport = acquire(source)
-+
-+    # The HID device keeps the notifications enabled for its bonded host
-+    source.send("gatt.select-attribute 2a4d\n")
-+    source.send("gatt.notify on\n")
-+    source.expect("Notify started")
-+    expect_reports(source, device)
-+
-     expect_active(source, transport)
 -- 
 2.56.1
 
