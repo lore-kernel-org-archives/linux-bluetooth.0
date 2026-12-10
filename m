@@ -1,101 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920245;
-	b=p9Xw3eg+qZyWwnhJXEuVTk/DLcBpEP7XW5GVoLQ+iGHPG8swHPwJzqTcYgGxP8PcU/gZ
-	 p7rNtKv9N38gizaS7UHBOHZv7jwX+tRO0vuQrDsu6oQjkzWKebSsFc6V9eHq0GeiQZR4z
-	 qP3cCyOxAK9A86xpT6a9hxG/qrRWAcPy2YGi/Mp4e1XVs08aHML4wOCm+n4pd87awnM8c
-	 /7XXFXZnWlbDALBAiwq1GzNINxY6B9MQw/4tBl4StzkrI0zBcLuC6XfEZ0r6f1nBlp/x4
-	 bUwnx0rJBP4Yj8s13OE/K4Dggt1rwjzeRQzLgDShO4EZz035NJueixrq9v2Y7YLPPbQ==
+	t=1796920425;
+	b=03QYthII6IcJtgcd3AD8k/14EssYanQASZh/zPG5hUkMjQ+VHrvQaW9OCkHSy7Cj02Ti
+	 m2AEI8T3Mlv5IguimqQYBjrB9etMzk8JZEx/iw96PW2dfk6+V/MymwFC2zISu/7sOFC9t
+	 szNI1EDzZU6f2tCX8S1O7k3LYq2DvhmkeiOjLLlHbdj1lNdfDkAg7bw5p1TygG06F8iBd
+	 iTYcCfrFrf78lnH/Vaj6/vmg14VaJE2mxzPZcaTBBvn74ysSWjlUmGhnRkkNozwf+qjFg
+	 opnW7eWcdpswYK6XZtqrZiHdsavgTV2wD0BTt5VLWNOaF7MmjBsKsr8Ib9INTgwt/1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920245;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=5vj2SUtubFUFlu8NVG2trrW+zhdtg4wWFvS6Y/FiRwg=;
-	b=x0jIY/LR/4IkQecWlKEQxygpzDrJkIx1aP0cLMuCEJDMFuCDNpYSNiquawnz4UNDlh75
-	 YYq3gsZTck/NfDi2YTfxM35KZGqeoK0DZB1IWQqXh/c/zGWXniDnZbsXqaxJAh0S00gvo
-	 xU8aWVOiItXflyFqGyuMC5o/Fv3gAFr8lWVljEvdtjc/wWijvbqSy9iClR5QgvFb57py/
-	 JKsE6x1nCyHVvoiU9NPyNgmKGbPfTmwv4z6O5fpnGYDknj6IxLeeIvhHCuj+Csi4Kn0NS
-	 L01fUyIAdQVo9vnGqJpUx3nWBWXsAIWxp5+6w1I0qSe0TeobaMimfWKwttusO9x+XTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920425;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=DH0zgdA2TY45EoHSsNCGX1zQOm2wXKTT6HWXgsMb/ZA=;
+	b=zgJAtucC5IePb3viWhgJDRj3g6JEC8C1ChW7i/arOoJ2bNPAj1LBL0ersAX2GDF47Ltt
+	 QGJ0ygKLWQcYJot7XPyF6Xooo1NPUdzakQZrgC7b2fZKdmY1YRT7BRjWRvfpZMpzYKhsg
+	 aqmDNyLmWpjssVPBUSlMLzd9RRdQ3cKtmc4/WFOHqbL49oBN8PxS7RfCvv8s24rjpa7E3
+	 udjicyakihnDqsppffZAs+FAmGAa1c9V9NeUsKifoqUNJvKHYQ5bDN/hUIanSUB32FOdr
+	 dQQxLiTBkqrRRwElTmxF0MesFDlySzqsRNgXPTzJbb0zFY5kKO/kfTSxxoHNRjRD/7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N0ss+nX1;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OPnLirHx;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F3DE606A31A
-	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 16:30:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F3DE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98319606A335
+	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 16:33:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98319606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N0ss+nX1
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so19632715e9.2
-        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 08:30:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OPnLirHx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796920243; x=1797525043; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=5vj2SUtubFUFlu8NVG2trrW+zhdtg4wWFvS6Y/FiRwg=;
-        b=N0ss+nX1Uy7kwSrVSGKjthzE6pZswPlwN4DcwIOCPiMs8H2YzxL9IKBIRDy1ljYvqJ
-         4I3fZyigac5qJbhmlHeWJZO1HXBmjCiYoCzlfzliEO2PUV3/y9ZAuGvZZCiWRo4prqCm
-         Z1mWkEbMPsAxRIkXBg76jweHQpIy5LLGQ5GcIedRN20Lhv2PvG/eBq1WaUmuxpBTIqtA
-         ipvoY4spm2Lw44xVzqlBNNy+ZGy/T5baRxQpLdEH5Yn2pm/IqVEVgd7ipwhVfucs9yWF
-         FQEafjxrQe/L0ZAHJhtZtOwHAfqV2EbLcK1SxKHQZM5xK+VaL/4jwT33br1CnEKNQ02V
-         2XQg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796920243; x=1797525043;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5vj2SUtubFUFlu8NVG2trrW+zhdtg4wWFvS6Y/FiRwg=;
-        b=n9fldljtI+KOMFdXojJRgwceJZkhx/TK0Qr/bBW+Vr5l5bObyiUtN3O6ToHyJejGu7
-         nrfztc5fgRHjMb7KAtPUXpYcRyJdC2QgecUOoTRD4Qw/kKntgXe+BaADBM9mROmhAdAq
-         XlNxsFtg8NVUgEaQrc9FNzMLSiywC54iGhc5bYDVyMXNo5zBAuTnuZ+RYOJfqmlbKIAH
-         B3UuOVlecxDSN2uuvRJJP7mrGTNwv9mrMxURl2okajBuYk6FBUQ9U8u2taI5+NLhfmCI
-         eqlU7lI/Qq19w+offzIR2gorpkj/nZPPvZ/8M5P9BrJXJdM4EM+GvVmiK1hKJpcIO0L0
-         9pZA==
-X-Forwarded-Encrypted: i=1; AL+hErGuJ76pLn4V1gDgmFqEbNTqd6kNovTL1MYuWmE6iL7hLTKR1+IIIcQL71l+FHyYhBk8CHIVRYQoiiJUiFWPjNE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+VvMldGylaGUKrVwdhssFglEGsuMwCoQRACAlJk7EN6liwvKJY
-	KkfNyR5jVVI5gW5AdUse5G/nDASE3P6nIlGNEV2RCuoIe9y1kCYRGjMV
-X-Gm-Gg: AZFdTZeygCISiRbhiUNGFFYqT2VemlPjah08fg/g0OSqKKuU2wV42Vjf8s+E2ovBVid
-	r9cJvSGwjwXe0cES6qQ2zs2gA7uAHO0eBzAXrZg6WJd7RLAPF47hoHokn0nIb4htppfb+W0ldy7
-	i5B+Y0M6tU6zc5nNUVQLOurMAc9aNBZC9Yx+hVpzEb9ymw+mGyFOATwHTA+tOd2pcxt2JUmA4nf
-	hOZ+uOQC27AMURb/bCs5b2ccC/9413uO5sGFM4kfFX/O7XH+ge7lUzu5jT8oYM8BPZnS+Sc2Nov
-	cPASUuby4VdsH6PJ2JdXX4k1ovdr8K4r+uDC9PgJi4kiFN1ZT9c25ygxuqBRdXn1BB3LQ6jDCFw
-	PPHevvxd1KdHDrRQA/UNrYrQTC3FQvEO2cRNGmcJaBupiOVZjdNYxmnP0mxMl5nLImD0KHkXQLP
-	lMwXHB2jC0g1jPlL5Hk50/C4m8xKGig5xEKn0co3+Qy6YycZJwPl7zfFq/Bxws9AZcyN+/f3+5K
-	QgqgUM0rkOIzmbYr9hGlbO0kPPlW1CHZXr7Kx1VWP5fjpRSgl5/1b5fTRLNcRovefWt+MblnXji
-	3GODNqQV4rpwqgaOcWzG4wYv/DcGbAfeUA/a9FF1DHoHodTqfZTRhkMZWJ0W8Fifa7+EqgxM2Ho
-	BYzQNDvquRztztEGfM/JGU+B8t63mxHNWXrnROLLl0d0I
-X-Received: by 2002:a05:600c:3b07:b0:4bb:a5e1:720a with SMTP id 5b1f17b1804b1-4bc0ed1901emr124115885e9.15.1796920242487;
-        Thu, 10 Dec 2026 08:30:42 -0800 (PST)
-Received: from ?IPv6:2a07:7e87:399d:0:3f95:6cc9:d6ee:70ab? ([2a07:7e87:399d:0:3f95:6cc9:d6ee:70ab])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029c80c54sm15083297f8f.46.2026.12.10.08.30.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:30:42 -0800 (PST)
-Message-ID: <282a1c09a1cf5f426d5bda333b39b3a1c3fc207b.camel@gmail.com>
-Subject: Re: [PATCH v5 1/1] Bluetooth: btusb: support larger LE packets on
- TP-Link UB500
-From: Andrea Mastellone <artu72@gmail.com>
-To: Kyle Pepper <cochcoder@proton.me>, linux-bluetooth@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, luiz.dentz@gmail.com, marcel@holtmann.org
-Date: Thu, 10 Dec 2026 17:30:41 +0100
-In-Reply-To: <5a7311d6f4cc94931fd753e5fe0d54a2a65f631a.1793315289.git.cochcoder@proton.me>
-References: <20261013032742.497402-1-cochcoder@proton.me>
-	 <20261029023235.1280321-1-cochcoder@proton.me>
-	 <20261029023235.1280321-2-cochcoder@proton.me>
-	 <7136cfd8f427b90d6d931a836e93dad5ea6164a0.1793296023.git.cochcoder@proton.me>
-	 <5a7311d6f4cc94931fd753e5fe0d54a2a65f631a.1793315289.git.cochcoder@proton.me>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796920425; x=1828456425;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=DH0zgdA2TY45EoHSsNCGX1zQOm2wXKTT6HWXgsMb/ZA=;
+  b=OPnLirHxMN3EfQLblDyOqF8qqz2c+PSFIRVtnsKcLpXzKVTKvtq2d9ma
+   8ua/EYeEGroLecZHp2oeSOqzzBE8BCb9bNduttIl+FfMY9Zi+DCUnVYJg
+   osmyofWQNvyWN6dRWjU0lMRwoPa3MtdzcolWeL6rZm7dUvMucR9TfrzJ3
+   mPhFckIfuiKyESuXXndQ4biGn5NfZsqQYD6zcDn+NhbWiC2DDrMdpKhQU
+   1cqoIiac8J75GEqaSGQVgWeMxsiKwwCbDFifVHRX1Ny/nljOsVHAQCugv
+   zDZis7Dkp7NiEN2yUJlAvXLZ4jDL51uv5K9aPQv17fb2dEeHm3gc6bxfS
+   g==;
+X-CSE-ConnectionGUID: CcdfX+tzSLev12cgHTxTnw==
+X-CSE-MsgGUID: Pls78fBFRryo0XBbeuRAXg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5773779"
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="5773779"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 08:33:44 -0800
+X-CSE-ConnectionGUID: G6T/tIu0RbK64bHGj+6t0w==
+X-CSE-MsgGUID: k7YEFgozT7iLNu3sZYNL+Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="15841749"
+Received: from weba0957.iind.intel.com (HELO WEBA0932.iind.intel.com) ([10.224.186.34])
+  by orviesa001.jf.intel.com with ESMTP; 10 Dec 2026 08:33:43 -0800
+From: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: chethan.tumkur.narayan@intel.com,
+	kiran.k@intel.com,
+	Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
+Subject: [PATCH v9 1/2] Bluetooth: btintel: Add TOP silent reset hooks
+Date: Thu, 10 Dec 2026 22:02:34 +0530
+Message-ID: <20261210163235.4149575-1-chandrashekar.devegowda@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -105,172 +78,128 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Thu, 2026-10-29 at 23:08 +0000, Kyle Pepper wrote:
-> The TP-Link UB500 (2357:0604) reports a 27-byte LE ACL packet length
-> and
-> eight LE packets, although its reported maximum LE TX data length is
-> 251 bytes. The small HCI packet length fragments ASHA audio packets.
-> Direct controller testing received 251-byte LE HCI packets intact.
->=20
-> Set the host LE ACL MTU to the reported maximum after initialization
-> for
-> the observed 27/eight/eight-available/251 reports. Skip other reports
-> without failing controller initialization.
->=20
-> Keep the controller-reported packet count and available credits
-> unchanged
-> so transfers can use all eight credits. Leave BR/EDR accounting
-> unchanged.
->=20
-> Assisted-by: LLM
-> Signed-off-by: Kyle Pepper <cochcoder@proton.me>
-> ---
-> v5:
-> - Keep the reported eight LE packet credits instead of reducing them
-> to
-> =C2=A0 one, addressing Luiz's throughput concern.
-> - Keep automatic MTU selection and nonfatal handling of mismatched
-> reports.
->=20
-> Matched 60-second single-N8 playback tests on the UB500 passed at
-> host MTU
-> 167/eight and 251/eight, with CLEAR listening and verified stock
-> restoration
-> between tests. The control had 3,236 complete audio SDUs and
-> 3,262/3,262 HCI
-> completions; the 251-byte setting had 3,234 SDUs and 3,260/3,260
-> completions.
-> Both used whole 167-byte HCI audio packets, reached three outstanding
-> packets,
-> returned all credits and had no socket EAGAIN or disconnection.
-> PipeWire's
-> actual SO_SNDBUF stayed 4608. Tests used the exact callback ported to
-> the
-> Arch-based ASHA 7.2.9 kernel; fresh upstream object builds run before
-> sending.
->=20
-> An earlier 251/eight trial sounded clear but stalled after about 40
-> seconds
-> of audio transmission and ended with HCI Connection Timeout (0x08),
-> with seven
-> completions pending. Restoration succeeded. Its cause remains
-> unexplained;
-> the successful comparison does not erase that failure.
->=20
-> These are normal single-CI playback results. They do not establish
-> eight
-> physical 251-byte slots, mixed BR/EDR+LE capacity, bilateral
-> recovery,
-> exceptional congestion behavior, other firmware or long-duration
-> reliability.
->=20
-> =C2=A0drivers/bluetooth/btusb_main.c | 16 ++++++++++++++++
-> =C2=A01 file changed, 16 insertions(+)
->=20
->=20
-> base-commit: 1081a6ef8f1e0661fd52eb3f878691b0b96cdff9
->=20
-> diff --git a/drivers/bluetooth/btusb_main.c
-> b/drivers/bluetooth/btusb_main.c
-> index 92a78a7e6..9cc3dd240 100644
-> --- a/drivers/bluetooth/btusb_main.c
-> +++ b/drivers/bluetooth/btusb_main.c
-> @@ -2972,6 +2972,19 @@ static int btusb_setup_realtek(struct hci_dev
-> *hdev)
-> =C2=A0=09return ret;
-> =C2=A0}
-> =C2=A0
-> +static int btusb_ub500_post_init(struct hci_dev *hdev)
-> +{
-> +=09if (hdev->le_mtu !=3D 27 ||
-> +=09=C2=A0=C2=A0=C2=A0 hdev->le_pkts !=3D 8 || hdev->le_cnt !=3D 8 ||
-> +=09=C2=A0=C2=A0=C2=A0 hdev->le_max_tx_len !=3D 251)
-> +=09=09return 0;
-> +
-> +=09bt_dev_info(hdev, "LE ACL MTU 27 -> %u; LE packets 8
-> unchanged",
-> +=09=09=C2=A0=C2=A0=C2=A0 hdev->le_max_tx_len);
-> +=09hdev->le_mtu =3D hdev->le_max_tx_len;
-> +=09return 0;
-> +}
-> +
-> =C2=A0static int btusb_recv_event_realtek(struct hci_dev *hdev, struct
-> sk_buff *skb)
-> =C2=A0{
-> =C2=A0=09if (skb->len >=3D HCI_EVENT_HDR_SIZE + 1 &&
-> @@ -4715,6 +4728,9 @@ static int btusb_probe(struct usb_interface
-> *intf,
-> =C2=A0=09=C2=A0=C2=A0=C2=A0 (id->driver_info & BTUSB_REALTEK)) {
-> =C2=A0=09=09btrtl_set_driver_name(hdev, btusb_driver.name);
-> =C2=A0=09=09hdev->setup =3D btusb_setup_realtek;
-> +=09=09if (le16_to_cpu(data->udev->descriptor.idVendor) =3D=3D
-> 0x2357 &&
-> +=09=09=C2=A0=C2=A0=C2=A0 le16_to_cpu(data->udev->descriptor.idProduct) =
-=3D=3D
-> 0x0604)
-> +=09=09=09hdev->post_init =3D btusb_ub500_post_init;
-> =C2=A0=09=09hdev->shutdown =3D btrtl_shutdown_realtek;
-> =C2=A0=09=09hdev->reset =3D btusb_rtl_reset;
-> =C2=A0=09=09hdev->hw_error =3D btusb_rtl_hw_error;
+Add an INTEL_TOP_RESET flag so that btintel_boot() returns -ECANCELED
+before the Intel soft reset and the transport can run a TOP silent reset
+instead. btintel_boot() clears the flag when it stops. Cache boot_addr
+in struct btintel_data so the transport can replay the soft reset.
 
-Hi Kyle,
+btintel_bootloader_setup_tlv() keeps the flag across its flag clearing.
+If the controller runs the operational firmware, return -EALREADY so the
+transport can fall back to PLDR.
 
-I tested v5 on a UB500 with a binaural pair (Cochlear Nucleus 7 left,
-Nucleus 8 right). On the host side the patch does what it says, but
-with this unit the audio did not come through clean, so I cannot give
-a Tested-by. Details below in case they help.
+No change until a transport sets INTEL_TOP_RESET.
 
-Setup: Fedora 45, Linux 7.3.8 with btusb rebuilt with v5 (and my
-bluetooth.ko with the ident-0 fix and a CE length of 3.75 ms), BlueZ
-5.88, PipeWire 1.6.12 with the ASHA code of master and !3234. The
-UB500 was on a USB extension cable about 30 cm from my head, RSSI
--50..-56 dBm. The internal AX210 was powered off. The same devices on
-the AX210 run at 50 packets/s per side with clean audio.
+Signed-off-by: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
+---
+Changes in v9:
+- Clear INTEL_TOP_RESET in btintel_boot() when it stops for the TOP
+  reset, so that the transport can tell it from a cancelled command.
+- Describe the btintel_bootloader_setup_tlv() change in the commit
+  message.
+- Check for a TOP reset on operational firmware before setting
+  INTEL_BOOTLOADER and querying the UEFI variables.
 
-Controller: RTL8761BU, fw 0xdfc6d922. LE Read Buffer Size returned
-27 x 8 and LE Read Maximum Data Length 251/251, so the patch applied:
-"hci1: LE ACL MTU 27 -> 251; LE packets 8 unchanged".
+v8: https://lore.kernel.org/linux-bluetooth/20261207143213.3804076-1-chandrashekar.devegowda@intel.com/
+v7: https://lore.kernel.org/linux-bluetooth/20261119174014.3355314-1-chandrashekar.devegowda@intel.com/
 
-Results (btmon, bpftrace on the L2CAP credits, listening):
+ drivers/bluetooth/btintel.c | 29 +++++++++++++++++++++++++++++
+ drivers/bluetooth/btintel.h |  2 ++
+ 2 files changed, 31 insertions(+)
 
-1. N7 + N8: every audio packet went out as one 167-byte ACL packet,
-   so no fragmentation any more. The N8 dropped with 0x08 one second
-   after the stream started. It was still on LE 1M, the same case as
-   the first-stream failure I described in PipeWire !3234, so not
-   related to this patch. The N7 ran at 50 packets/s with 50
-   completions and 50 credits returned per second, but I heard only
-   noise on that side.
+diff --git a/drivers/bluetooth/btintel.c b/drivers/bluetooth/btintel.c
+index ca98bd106b86..318354ff7342 100644
+--- a/drivers/bluetooth/btintel.c
++++ b/drivers/bluetooth/btintel.c
+@@ -1323,8 +1323,13 @@ static bool btintel_firmware_version(struct hci_dev *hdev,
+ 				     const struct firmware *fw,
+ 				     u32 *boot_addr)
+ {
++	struct btintel_data *data = hci_get_priv(hdev);
+ 	const u8 *fw_ptr;
+ 
++	/* Invalidate the cache, a different image is about to be parsed */
++	if (hdev->bus == HCI_PCI)
++		data->boot_addr = 0;
++
+ 	fw_ptr = fw->data;
+ 
+ 	while (fw_ptr - fw->data < fw->size) {
+@@ -1342,6 +1347,9 @@ static bool btintel_firmware_version(struct hci_dev *hdev,
+ 
+ 			*boot_addr = le32_to_cpu(params->boot_addr);
+ 
++			if (hdev->bus == HCI_PCI)
++				data->boot_addr = *boot_addr;
++
+ 			bt_dev_info(hdev, "Boot Address: 0x%x", *boot_addr);
+ 
+ 			bt_dev_info(hdev, "Firmware Version: %u-%u.%u",
+@@ -2150,6 +2158,17 @@ static int btintel_boot(struct hci_dev *hdev, u32 boot_addr)
+ 	ktime_t calltime;
+ 	int err;
+ 
++	/* Let the transport replace the Intel soft reset for a TOP reset */
++	if (hdev->bus == HCI_PCI &&
++	    btintel_test_flag(hdev, INTEL_TOP_RESET)) {
++		bt_dev_info(hdev, "TOP silent reset requested, skipping Intel soft reset");
++		/* The transport tells this stop from a cancelled command by
++		 * the flag being gone
++		 */
++		btintel_clear_flag(hdev, INTEL_TOP_RESET);
++		return -ECANCELED;
++	}
++
+ 	calltime = ktime_get();
+ 
+ 	btintel_set_flag(hdev, INTEL_BOOTING);
+@@ -3949,6 +3968,7 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
+ 	struct intel_version_tlv new_ver;
+ 	struct btintel_data *data = hci_get_priv(hdev);
+ 	u8 hw_variant = INTEL_HW_VARIANT(ver->cnvi_bt);
++	bool top_reset = btintel_test_flag(hdev, INTEL_TOP_RESET);
+ 
+ 	bt_dev_dbg(hdev, "");
+ 
+@@ -3965,6 +3985,15 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
+ 	for (int i = 0; i < __INTEL_NUM_FLAGS; i++)
+ 		btintel_clear_flag(hdev, i);
+ 
++	if (top_reset)
++		btintel_set_flag(hdev, INTEL_TOP_RESET);
++
++	if (top_reset && ver->img_type == BTINTEL_IMG_OP) {
++		bt_dev_warn(hdev,
++			    "TOP reset requested but the controller runs the operational firmware instead of the bootloader, falling back to PLDR");
++		return -EALREADY;
++	}
++
+ 	btintel_set_flag(hdev, INTEL_BOOTLOADER);
+ 
+ 	data->unlocker = false;
+diff --git a/drivers/bluetooth/btintel.h b/drivers/bluetooth/btintel.h
+index 71d91e2e3dcc..750b563d1a7c 100644
+--- a/drivers/bluetooth/btintel.h
++++ b/drivers/bluetooth/btintel.h
+@@ -267,6 +267,7 @@ enum {
+ 	INTEL_ACPI_RESET_ACTIVE,
+ 	INTEL_WAIT_FOR_D0,
+ 	INTEL_UNLOCKER_LOADED,
++	INTEL_TOP_RESET,
+ 
+ 	__INTEL_NUM_FLAGS,
+ };
+@@ -276,6 +277,7 @@ struct btintel_data {
+ 	int (*acpi_reset_method)(struct hci_dev *hdev);
+ 	u32 cnvi_bt;
+ 	u8	guid_lock_status;
++	u32 boot_addr;	/* PCIe only; 0 if the firmware has no BOOT_ADDR */
+ 	bool	unlocker;
+ };
+ 
 
-2. N7 alone (1M, it has no 2M): 50/50/50 for the whole test, no
-   expired packets, no EAGAIN. Speech was audible but very metallic.
+base-commit: 683a8aa7362c3f582dae07ffc7ffe2cfe8c6c845
+-- 
+2.43.0
 
-3. N8 alone, moved to 2M by hand with LE Set PHY before playing: no
-   disconnection, but only 30-34 packets/s were sent and completed
-   (every third packet expired in PipeWire), and the N8 returned 45-51
-   credits per second, about 1.5 credits per packet sent. On the AX210
-   credits always equal packets. Audio: a little noise, then silence.
-
-Also, with the UB500 the second LE connection did not come up while
-the first was active: the N8 stayed in LE Create Connection
-indefinitely while the N7 was connected, and connected as soon as I
-blocked the N7.
-
-So the link layer looks healthy and the host no longer fragments, but
-what reaches the devices seems damaged, and the N8 counts more L2CAP
-PDUs than were sent. This would fit the firmware still using 27-byte
-LE buffers for host data. I cannot see the air side, so that is only a
-guess. With more than one packet in flight, consecutive packets would
-then overwrite each other, which could explain why two devices were
-worse than one. Your single-N8 runs sounded clear, so firmware version
-or the number of packets in flight might make the difference. Your
-earlier 40-second stall may be the same thing.
-
-Differences from your setup that could matter: my host sets a channel
-classification (14 data channels) and a CE length of 3.75 ms, and my
-BlueZ does not request 2M. I can repeat the tests without these, or
-with a debug build if you have one, and I can share the captures.
-
-Thanks,
-
-Andrea
