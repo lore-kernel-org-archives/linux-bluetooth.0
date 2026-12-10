@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796921429;
-	b=sqBf7aTl9Q3zLySwspdtILRXrXE4dhr0FffGKFJawtiKFBCO630wsu2NRZx2EDLAd9CP
-	 SgpAZKSmJQa81DNFqA/aEUE7PTclXGSi7vT3T2IMYlxvPa24i3r/9XR/gezoUvhy6xVFU
-	 wVaJpo9z0gXo13Mhqzv/f/ke75ll9uE1l/Ih5uJY/XeqdsSILIaIvkGQFr8Mqk4Du0BhR
-	 vgTkkS6wkz84km3ksTNqLkHH1ScHa+jKNkOnYXCzuJG5MeWBAR/hVTpXD/+s735TQmg/A
-	 TxY1uwGp7qny4KvibF7KDa2xpTz3bCSEawmjqDyhaRHlM+bXtA0wUx6qMm3oSRJyVdg==
+	b=Drs4zWDEBnQILaJKU1ZskMtS7EFn7kLQ7eB1Oy9B95Jlae2jxj12A5MJKAQjJI/IBQPI
+	 y3maztMkf72Pps07Nhjx+hu386drQwiRAtgqqoQFYHxO9SdppEu6XIkwMP3sEsy3yVQ3g
+	 eR7SHAEZ0YMURJR4veUK7jg3ZL9HhKe/uDusaNo29UTPR1wHwhEdidpx4tSjAO63/oKKe
+	 70goizhJNNpaRe+OqCBGwBKFrBO+RrHyILRBQtVFN5yx36rKLu83a6VFeqd/pjJyE6tKX
+	 Vsne8+7BE0Y18EMOfuneDNzEB1dQhB7wL9HsUwGE5Pzb9fw0HKF+LWctV9JMUTBHCNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796921429;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=RK0JN2ju7qB1eCGugyljlRyRRV0MYJEwQQP+ioctR4k=;
-	b=pYUFad0z33bU9+gLeQcmUw/ohmafOtymktKYWa7iLFrg2IwQylsknSy/lQyK7I1XpPEt
-	 PgiKYwoiD6nEyqGU4ilZzWm8LCbzhjRs5MAoILlKpfptLVX+Z6Jax1xwBpw85Koakjw8/
-	 QhJmifv7lc0dekX5DhY4ZvyjvwSNm6UnGhCA1XqnSCFFKmQrI/X9UNzfH34DElRnzaMAF
-	 k1S/LZSQTVgI2zmKnSvM8Yu10qJzIhgBulc9PNp2KAmOhOaiwY5KrzxmM0yZW6q+0Fe4H
-	 UI4qZADvB7hdXmSgWBSzGEo8ZFtJUBC05l3CbmvM3ieFYdPRKoU/HhZsg19sxensPwA==
+	bh=bDhmnoyuYiQ0ktUB87HZJmyBGeq7K+Olyfs5lkTyzyI=;
+	b=A/QYSMjOZSq7xdaIZNPVR3S92dAtKUpSp8C36Y4Z0ZMFSPqsE5UqAoG+raRSisWsGsf7
+	 haRPiA/x0ITEmIUHFl8T7NLDFecdmXxOS/9PvpYpyj/wGEsQFvmqJR6rBMLwmvRgagYZM
+	 RVHVNXtna9mCCg8qzvEOhyLtZSeMEC5MO9aZcvUvKSVJMzBRKRZpwcER54o1HFcLxVYhK
+	 oaH4fQ1gQaU+T5KJUrQk2BSoa2HPqRLwcvdMc+lrF7znHrvxDyYqP7EqBSgCZqEuCfSOV
+	 p0/4QbCsUtF+cyA6ky7sRUFJZwE3yL9Mg5xG8wCDmFb2gRx4U5qV9vRJeSXILLfQjaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GdXTwp+e;
-	arc=none smtp.remote-ip=209.85.217.45
-Received: from mail-vs1-f45.google.com (mail-vs1-f45.google.com [209.85.217.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pOnZ2Cfg;
+	arc=none smtp.remote-ip=209.85.217.54
+Received: from mail-vs1-f54.google.com (mail-vs1-f54.google.com [209.85.217.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CA7F606A31D
-	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 16:50:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CA7F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 621A6606A32E
+	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 16:50:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 621A6606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GdXTwp+e
-Received: by mail-vs1-f45.google.com with SMTP id ada2fe7eead31-7d65662077cso38923137.3
-        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 08:50:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pOnZ2Cfg
+Received: by mail-vs1-f54.google.com with SMTP id ada2fe7eead31-7db2031924dso38279137.2
+        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 08:50:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796921427; x=1797526227; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796921428; x=1797526228; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=RK0JN2ju7qB1eCGugyljlRyRRV0MYJEwQQP+ioctR4k=;
-        b=GdXTwp+eHrzSyNcy3iAh9HzrCPrYHpvThlOqDgmY4Z3TkB5VTXBx9Hl41dG1gCqisV
-         unKcFQ0b82bFK/lw6oTiH5sOBnk8ZDAqREP9Hba1BxRimxlmhZAD5jXALWS7JGPXTm56
-         mUNmqBAMuAU71DUrkV0VBJ1MGHAiW6BpibM//Xm1GYB2CP34+RUO4SA2VCBN97ahuZrU
-         tBnvYtlMjkEUllMzDneosNnc57jUiFYB7UaQm9e+FFRO5VAeVu+QeTPO5vW9w7tEbteX
-         WkNrT2TBmizhiiwAU25o0SBuoyK5Xk9iAtNLl6ZHWbpPGEbQeVUk7WyEWWqfnJDjdz3P
-         sq7g==
+        bh=bDhmnoyuYiQ0ktUB87HZJmyBGeq7K+Olyfs5lkTyzyI=;
+        b=pOnZ2CfgsMzDWkV2vpVtnuOXaCmEqYNDZ3d4NGDT4k369T2nwTiOgsPxkyCrP2zZqI
+         aNIa30S/zqLXH6xFPXou9UJ6auuelBe0gItFYcwhEPdD+fJr5GVkPdkkPrsxiVJoGJPM
+         ttMus7O+lKQUapC9ZiCE85+bUA+Rmawu8JiFQjubrk0fGbiI/1ANqh91Ei8oSnpCs3j3
+         neWNE/0cKeEGTt3TX+aenCRiAdq++dazrkl+KyAPFjqgKivqJ7ktbHtfD3o7um8e22ac
+         Dkxu0SJBL4cwuxk6KK2fspgKrQpQFHp4wxK+HfD+TOD1WIKqxGq0VGZQPrqDo7mF2EDf
+         bVMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796921427; x=1797526227;
+        d=1e100.net; s=20260707; t=1796921428; x=1797526228;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=RK0JN2ju7qB1eCGugyljlRyRRV0MYJEwQQP+ioctR4k=;
-        b=t75PYAj2h0V6CUOl1IRYJFT648bRqAHw68/ZLN6jaPRkFvZ8uLhfBiEq8NAgoHo9IG
-         p7gEh0qhNDBkC6Lh03BGj5Lz/GHjKhy83oT6vWct9B+qxKr/9BOdYESfwU45a+FdgUyp
-         XD8MlkT8TGCxX3S2RTHt9CCS3ufjlcJTVyAiFDXfWtXLfiHFLrX8en73OG2pvukLUg17
-         1jWDPQSx8DkO2K3qQnK6YBao9/0s1DELUNYcOZGD1FUgljRF2fmWcC4rklGM/N9drV49
-         4r6ZvEdSoFX9MIJzHeF7BY7uVe0Swkbbw8el4WcxFse+habULxiEjt54p5T+Qf/N2kW8
-         W3kw==
-X-Gm-Message-State: AB4q+uGWJNYeIEZk46pXWjx9pOLa4PARlXL9V8LvuGuwEQACVj6KIt23
-	AZSJ1T/j3RkMtoi1jWiYTr6TvCaGDPnlJyl4lETJjCnjK0BZKfU0hat3DPYFSfw/
-X-Gm-Gg: AZFdTZeikIZtSd7zy9d8V5In1p7L+RTp8T22qGOms1e+HE4unfpNJ2NJRUPjnMq4Jf+
-	GWlz2SyyIQWuU92NuwtOP6EdZ1FqdqBvFgiNgjISwbpYyBzFpQa6fVCunH3xBEJrfpKAvFoHIrV
-	BmeiEQCjoe7AueCfxrGRbtrT4ZUyPg4fALWj+OUKF1m8xUWX6WKStA8VQqe0Kh+gNEZVcTRXj28
-	GDmwe51wIvDkHVoiaccquwQKTcMKWTIg92nDAUy4YoLrfjcnQkWQKFERxUwdbK83pVf3is0O5py
-	ZWW6L17nv8QDAXZ/c4Vs+QSqBsFt/qLn5SoT27s1P9V12WzPFR8siThyjwpufICjq0+9msUdYiP
-	KeGUnt3Ne+DNWa4bOWxr8JzuSzF9Df2H77cxry5RKhN3cM1tAsC1Moh2L8BYFITbPCSsR/Ned0c
-	YAVLMbijftHdPLSfrqILoQkpgJTFMIj5ddHtxa+6wZ7UxiuA67Sp53jP02z2B5NGFNlzRFJOoUr
-	RtsFksJAYk93lrcJFSuB1/jvyLNO1fP2XlAqdFxDECKIyPqizLhvlsxu+EC+PgWCDnFeAHf2TFF
-	A975/p/iL/rRdtvtIYbKpBzzDOpz+wcU+pSjrqeIdOElD9YplGndrjlamK3JJr116uy+yvNNUGz
-	1gF9rv7RaRZ/HbpIFkjQ4j/SvLRzt4KTkBK/JQtltbzlEdUAP0tksKP4=
-X-Received: by 2002:a05:6102:4415:b0:7c3:7286:c291 with SMTP id ada2fe7eead31-7db48ee8f59mr4559133137.19.1796921427525;
-        Thu, 10 Dec 2026 08:50:27 -0800 (PST)
+        bh=bDhmnoyuYiQ0ktUB87HZJmyBGeq7K+Olyfs5lkTyzyI=;
+        b=Y5ldpofaSKkx/rt9wwQhdNmquX8cjoh2S/CgAUXUd7f1MBvuVkBaB0Vb5o/HEK3j9i
+         sEIHGA5/JlHalBIBoXqGgegm8N3q1D+xqXsmUl9TlWkTRZgm89C2mtpY3rx8YpDOcuNI
+         B7kTU+bNIW5WJt+mZyV2AWcQHTg13cKTy//a87/LTSeMu0arDxptT91ZKOj6xWSTEp7R
+         wKDisiuib+k7QDt7+g5sRhpGChn+3vqcRh9CIVX8BwJHDdy62RugEtVRYb8m/qvFSnXu
+         1yXrRzR8QaJytfteSHcHBTANgweMUlL5pr9ScTPC3mlrxb/p3ZrpmXKvW4zgKKyKcD3F
+         vy4Q==
+X-Gm-Message-State: AB4q+uG0WFihQXL8jl9CzhYTmQeMIc3Nh8ZeKFzhkGYn2KfForAagCH/
+	v7FP/ViVurtAiHLyA8hzSyBKq1yWv1WGzDFocKFaGfh0wEstSO/uFNM5GDypSX+t
+X-Gm-Gg: AZFdTZfQWRLqG5BpCYExJGM80yUBio3peeE0LL+9cGUvqP/nZ6p3reTjLn3x7Nao1TA
+	9Ar2BWc99ZMwFop2pwokNqFYpEnhbQnIq/YarXIWCe+T1RJyfY3r7CgyhXN4arGdpNQoByUx+PI
+	U52YkqzofAeJmDJzE4xwkLmo0Q0NFvb7NipBeHqBnL4zN7tRpnEGhUip00C1SWswQNKfehJRJrI
+	j5oW1SQIBa0eif+HWl43NAS2MCMArg786pdfNgaZvnLM4Bc+516iwtW4xI0qJPdIicRMMvkbDIO
+	r0MZFbtcYM38ffLhr6CUpgyNTX0Cl81SUJL8wMkZPIK+clW+v3jfFZkvuIA3UHyXLVtc6MAWUY6
+	AuONob6k/Voy99ftHLAIuKNjjxseLrHZ+sUX1WFpu3INk4CqCuXf/WtcmejoNpj3/bzoZseiyZI
+	93TChYT49xykDTbcNo5dI1HYJWhIa4A8j7Mn8Hu+Mae2YjWg42pFh6+LJKhPlUgWbEVAegu5Mun
+	cmNpjHFSXJ4LN/hRZOA6SLvSrAdistSifZITBl7nTQrQ++SXt2rL1K1sRS8PYuZafaCJOWWy9zW
+	aEDf+Ozv6rxmf46uPe9QbF+Zf4tOo9MLEYNQHimj+sekRXkVZEUQE655N+H3e4UzB3yxKUEoM0v
+	1vCA3i+gMVJ2EEAy3yigOGrKfZUjYOiHbiIXfRv4SJgsUq/6xRS1TPSg=
+X-Received: by 2002:a05:6102:a245:b0:7cc:cb56:bf83 with SMTP id ada2fe7eead31-7db48ea9c00mr3258496137.12.1796921428296;
+        Thu, 10 Dec 2026 08:50:28 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
         by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a12d2cba58sm21141241.7.2026.12.10.08.50.27
         for <linux-bluetooth@vger.kernel.org>
@@ -81,9 +81,9 @@ Received: from lvondent-mobl5 ([72.188.211.115])
         Thu, 10 Dec 2026 08:50:27 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v2 14/39] emulator: Report the BIGInfo of a new BIG to synchronized receivers
-Date: Thu, 10 Dec 2026 11:49:38 -0500
-Message-ID: <20261210165003.3579200-15-luiz.dentz@gmail.com>
+Subject: [PATCH BlueZ v2 15/39] adapter: Power off the controller to switch its mode
+Date: Thu, 10 Dec 2026 11:49:39 -0500
+Message-ID: <20261210165003.3579200-16-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210165003.3579200-1-luiz.dentz@gmail.com>
 References: <20261210165003.3579200-1-luiz.dentz@gmail.com>
@@ -100,74 +100,85 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-The BIGInfo was only reported along with the periodic advertising report
-sent once a receiver synchronized, so a receiver synchronizing to the
-periodic advertising of a broadcaster before it created its BIG, e.g.
-once the broadcaster restarted, never learned about the BIG.
+BR/EDR can only be enabled or disabled while the controller is powered
+off, so if bluetoothd started with the controller already powered, e.g.
+by a previous instance or another tool, and in another mode than
+ControllerMode, Set BR/EDR was rejected and the controller kept running
+in the mode it was found in, e.g. with BR/EDR enabled in LE mode, or
+with BR/EDR disabled in dual mode, where discovery then fails.
 
-Report the periodic advertising, with the BIGInfo, to the receivers
-already synchronized once a BIG is created.
+Power the controller off while switching its mode, and back on after.
 
+Fixes: ef293ef10430 ("core: Add ControllerMode config option")
 Assisted-by: OpenCode:claude-opus-5.5
 ---
- emulator/btdev.c | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
+ src/adapter.c | 33 +++++++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
 
-diff --git a/emulator/btdev.c b/emulator/btdev.c
-index ad9f68e21daa..fdcbc1a0cab4 100644
---- a/emulator/btdev.c
-+++ b/emulator/btdev.c
-@@ -7664,6 +7664,26 @@ static struct le_big *le_big_new(struct btdev *btdev, uint8_t handle)
- 	return big;
+diff --git a/src/adapter.c b/src/adapter.c
+index 39f51e4734da..b1ce32523bd8 100644
+--- a/src/adapter.c
++++ b/src/adapter.c
+@@ -10899,12 +10899,31 @@ static void read_exp_features(struct btd_adapter *adapter)
+ 	btd_error(adapter->dev_id, "Failed to read exp features info");
  }
  
-+/* Receivers already synchronized to the periodic advertising get the
-+ * BIGInfo of a new BIG with the next periodic advertising report.
-+ */
-+static void send_big_info(struct btdev *dev)
++static bool mode_mismatch(struct btd_adapter *adapter,
++						uint32_t missing_settings)
 +{
-+	int i;
-+
-+	for (i = 0; i < MAX_BTDEV_ENTRIES; i++) {
-+		struct btdev *remote = btdev_list[i];
-+		struct le_per_adv *pa;
-+
-+		if (!remote || remote == dev)
-+			continue;
-+
-+		pa = queue_find(remote->le_per_adv, match_remote, dev);
-+		if (pa)
-+			send_pa(remote, dev, 0, pa->sync_handle);
++	switch (btd_opts.mode) {
++	case BT_MODE_DUAL:
++		return missing_settings &
++				(MGMT_SETTING_LE | MGMT_SETTING_BREDR);
++	case BT_MODE_BREDR:
++		return (missing_settings & MGMT_SETTING_BREDR) ||
++			(adapter->current_settings & MGMT_SETTING_LE);
++	case BT_MODE_LE:
++		return (missing_settings & MGMT_SETTING_LE) ||
++			(adapter->current_settings & MGMT_SETTING_BREDR);
 +	}
++
++	return false;
 +}
 +
- static int cmd_create_big_complete(struct btdev *dev, const void *data,
- 							uint8_t len)
+ static void read_info_complete(uint8_t status, uint16_t length,
+ 					const void *param, void *user_data)
  {
-@@ -7728,8 +7748,13 @@ done:
+ 	struct btd_adapter *adapter = user_data;
+ 	const struct mgmt_rp_read_info *rp = param;
+ 	uint32_t missing_settings;
++	bool power_cycle = false;
+ 	int err;
  
- 	free(pdu);
+ 	DBG("index %u status 0x%02x", adapter->dev_id, status);
+@@ -10973,6 +10992,17 @@ static void read_info_complete(uint8_t status, uint16_t length,
+ 	missing_settings = adapter->current_settings ^
+ 						adapter->supported_settings;
  
-+	if (!evt.status)
-+		send_big_info(dev);
++	/* BR/EDR can only be switched while powered off, so if the mode
++	 * the controller was left in, e.g. by a previous instance, does not
++	 * match the configured one, power it off while switching it.
++	 */
++	if ((adapter->current_settings & MGMT_SETTING_POWERED) &&
++				mode_mismatch(adapter, missing_settings)) {
++		set_mode(adapter, MGMT_OP_SET_POWERED, 0x00);
++		adapter->current_settings &= ~MGMT_SETTING_POWERED;
++		power_cycle = true;
++	}
 +
- 	return 0;
- }
-+
-+
- static int cmd_create_big_test(struct btdev *dev, const void *data, uint8_t len)
- {
- 	/* TODO */
-@@ -8782,6 +8807,9 @@ done:
+ 	switch (btd_opts.mode) {
+ 	case BT_MODE_DUAL:
+ 		if (missing_settings & MGMT_SETTING_LE)
+@@ -11024,6 +11054,9 @@ static void read_info_complete(uint8_t status, uint16_t length,
+ 			(missing_settings & MGMT_SETTING_FAST_CONNECTABLE))
+ 		set_mode(adapter, MGMT_OP_SET_FAST_CONNECTABLE, 0x01);
  
- 	free(pdu);
- 
-+	if (!evt.status)
-+		send_big_info(dev);
++	if (power_cycle)
++		set_mode(adapter, MGMT_OP_SET_POWERED, 0x01);
 +
- 	return 0;
- }
- 
+ 	err = adapter_register(adapter);
+ 	if (err < 0) {
+ 		btd_error(adapter->dev_id, "Unable to register new adapter");
 -- 
 2.56.1
 
