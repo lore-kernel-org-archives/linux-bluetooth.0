@@ -1,60 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926658;
-	b=JEWZjbrNeFzwbGHUbu8q5WhXAvuUILa7KjjZlwCm23KEb/uEyO8ZOAh56JnhcvFd6Vq0
-	 S/nihSYpcIIERPo3edUhmc0gzh7ZL48E7OwKm9xHUFCwkOZv6FqXcfzzauVrDHVHRh1/M
-	 yD4yZKWTywnRyRh33sO407Po997xgG6L6xULnL5EpeAobk4QrrGtUhM/kmzuIlm9pe3++
-	 M7KDJHucWu8g9yNG8CHShxgrLd6erToznGEUIleX8nzCKmfs56Ck+cwa9ZavsgrIrftof
-	 JnICbxFPGKKZgteEbn+NylFj569BwhS224zG/2GOFgU8arZ1rOp8wst9k7R5OZ8qREQ==
+	t=1796927390;
+	b=zHbXyMHZYXI3pt48ZfdkpcUr4mmv0Y3xitftYILpjWjXifl75MyVft4awXj6FsEi2z9Z
+	 EdQKutYOCgJA5JBPYH0ZSTclzqgJJhDHxy7fb0bLS4lejtc2T9DSRcpJoqGReuFYjzdim
+	 VM5aHsh89uejfgXDj6JJ1ZWzEyJSVP9VZjElW7DU7CtYdSMViOxt9WyJRear8rqnCFV6U
+	 mqqLRKWibD+NAFTfIoBCUydt4bRqwdOBClmhg3u5e7PMHFTmwcnRA1xii0YR6HzscgKx1
+	 j1okKFiOmp0VcE3UvoYOV4VFY+ODDD46LtkQSuRmGJlLxHRLvwpNz8ACZqjk6o8/dZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926658;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=LcplqEASLAECnR+6LvTXrV3meEjhagRsDwflXcQ2Kfs=;
-	b=ENHLLL407Xpj0ak0zpS3iQuPygswBWGEIJuH6M5ss/Uz+EM8Kc3cy7UnkIDz7VO7MFKV
-	 C2n6rxL2kkBGztNAMuyjl9XSCNxPZfuO8Maa7E18S0qukaxMMozSTHAAG799VMQp5wprG
-	 wytkNftfEH882gk0nUm+KYtGQcywsh7gFAA/oC9MNBpErZOdfF0ozqzqLLtN13Pxy9FcW
-	 AQjM+HmaF+IkN5PIOXYEn7/bobgtOcizrABppvJfcYp+905fHeXCSQbDb0WtdxFEIKd6d
-	 +ucnwIOa7/c1/OKFXdj4nJXgwTlUDsbafWzVDmDmV5mO5Rzfz04FWN3keKIiNLWqyZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796927390;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=+waQk9BxeRucI4LGM//To43hDQ7E3aUJydh42yFkg8k=;
+	b=Bah/JAOsou/CT0ZyJPWlHFv7GVCqkcD04y5oGHdYiDe6v7lUt8OGLCZKqSwOB+w81h27
+	 GaoTI6aDNZaNe2+cf3c3eCgmpI00uQXVhPLa+Vqz/BP9An9C1RuqJqNWz0snrTDTvDngj
+	 ldnZ5cVFomqhu5LeeVz0xlcf4PIE0nNSdh+alISPPbfEZnDVtnHTNpwGLtWaNDRGkeq5z
+	 6qIX6axZPuNJaqcrFq6smGjspl8vPTPBWq+RZiTZzFPtkNuwd6i59VSg7dyAce/TZ60el
+	 w89bg4m7Hj7kZU+g57jG2a56p6Ab13vbSh7ZSYZMdRVS/SkEZn43xPvaio9wtLJGqFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=mCnfvo6X;
-	arc=none smtp.remote-ip=185.70.43.103
-Received: from mail-43103.protonmail.ch (mail-43103.protonmail.ch [185.70.43.103])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h+mWFoJ9;
+	arc=none smtp.remote-ip=209.85.217.46
+Received: from mail-vs1-f46.google.com (mail-vs1-f46.google.com [209.85.217.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E4C6606A33F
-	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 18:17:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E4C6606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AF9B606A31A
+	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 18:29:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AF9B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=mCnfvo6X
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796926646; x=1797185846;
-	bh=LcplqEASLAECnR+6LvTXrV3meEjhagRsDwflXcQ2Kfs=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=mCnfvo6X9llIArk58BO9DreEpv6wxoaokCtbUfOB/YrwwMNY4BjQDMJbMuEjG8dVO
-	 sxLvA6Adbv25FCD2TkdUxnXPw/XrdNcvcd2iAEKOju2KGfMhl0fYIcnlwLAlQjtXQJ
-	 p4YKXNDvkspq55F/Rd5aJPlcC8yvR05FR9pOgbNhRkd7TF8cFEV4irFi1edJfj1hkB
-	 gs/cToTshkluK8wCs59oaQ9sem39546Nsc2kLFsLcTsMqkAANnacbm9cAzF1mgQopZ
-	 h4uvxfTGXpe4I5O1+bi09S44iXe2wuJjtyAqzEy9lOd+/Gcf7XB765O8IfY+6l8K3X
-	 zqN+ZKJyQIOPQ==
-Date: Thu, 10 Dec 2026 18:17:19 +0000
-To: Andrea Mastellone <artu72@gmail.com>
-From: cochcoder <cochcoder@proton.me>
-Cc: linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, luiz.dentz@gmail.com, marcel@holtmann.org
-Subject: Re: [PATCH v5 1/1] Bluetooth: btusb: support larger LE packets on TP-Link UB500
-Message-ID: <XiL3WQgWHzF_iiLs_Hvc7z3tWgnABTsvWifshMmQpLNNZrXD0tH7BCizKQgIR2sgjygJ-Rfi1DOIUA0ph2wGVqiXNI533EBB9iTfHv-sgL0=@proton.me>
-In-Reply-To: <282a1c09a1cf5f426d5bda333b39b3a1c3fc207b.camel@gmail.com>
-References: <20261013032742.497402-1-cochcoder@proton.me> <20261029023235.1280321-1-cochcoder@proton.me> <20261029023235.1280321-2-cochcoder@proton.me> <7136cfd8f427b90d6d931a836e93dad5ea6164a0.1793296023.git.cochcoder@proton.me> <5a7311d6f4cc94931fd753e5fe0d54a2a65f631a.1793315289.git.cochcoder@proton.me> <282a1c09a1cf5f426d5bda333b39b3a1c3fc207b.camel@gmail.com>
-Feedback-ID: 97716137:user:proton
-X-Pm-Message-ID: e1ce1ba11f51b47eb26d944a75c8d6be31908618
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h+mWFoJ9
+Received: by mail-vs1-f46.google.com with SMTP id ada2fe7eead31-7dad1e3e649so78691137.1
+        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 10:29:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796927389; x=1797532189; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+waQk9BxeRucI4LGM//To43hDQ7E3aUJydh42yFkg8k=;
+        b=h+mWFoJ9YUlM1Qj9Wl7PvM8w1mBqpgMkbZxGdnzNGaWI4A27EwC2aJhqwfrHXnzJud
+         sBhduhMI/qCE9sCybYnyqSNSvo+9ZgwryPEKwZFtFEQdo1SgyIVvuFCi9d/O1mAJsk5Y
+         QcTghQqLDTqEtkkJ8vTlzAkgHBKE2ybjwKLi/1owaGMJz5GHJs2hapRq675B+bV9s081
+         U8LF2z31OhHR0Yzl8RPekvXRHLn94ygRmXgZtST8Fvj1hOgM5lqqhyYhOwNWhHdug/XV
+         BB7vGnYULbU9EQrpUqXL8yerwn0H6kOfstayIfYsKwlRglQ2aq/EHOi3MrAd1I+2QgJg
+         dM5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796927389; x=1797532189;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=+waQk9BxeRucI4LGM//To43hDQ7E3aUJydh42yFkg8k=;
+        b=d1My+rxCWZupn/sv8wxywOAYqTa1gVfIbIpoZAzPIaoBwae2B+v6Q5nmbv9BOfZgsU
+         0gGLkBmHKT7Hoyd3gVTn3t3pWbFLbMzO6oAggcbXDftrz5MaRUM9A23lD43N0KfW2ylN
+         O6OLJT3ZacFH49wlmbEvTHg8YDW5IA65ZC1SC7wnOogekpGZYjYA+sPMF/ztrQRBCBaB
+         8ZUC4s1rEg4lU/5ih7fToWKZY35WRn81U58zLxYcRNEpUImJ9C28GiXX4g4EuUev3cu0
+         H28FfHk7H/Chf2vwAbGdKdZT4hBS7RZbxaD3Hb5Pxv6Jj1JLOFLYM4LnuVqIeHYIvjnC
+         xKmQ==
+X-Gm-Message-State: AB4q+uFe+Ff/4wdL0+ekQQgbVtv+MdnWAP3h4v5s1IHdvEBurapNNvJU
+	2SeniGySVPoPRK/Itm2K3SHfjtC7j41cc814UMOqXeOm+Qihfg740Qa4S2Qk2pag
+X-Gm-Gg: AZFdTZc5XJMt3K/30EFLm3vpj80zTFUm0bPdfLburw/SNFmk7Tgy2Wpz5VOCXGDoKNc
+	GwfYOh/2IcxelYzTCssK21/7HM77UTI+0dXLas1a2x05HpbNe3uFjw6Jd7hE9PssjLgVdTsSD89
+	kR82rQ1MipSVVc4aDOJ0A9vXRXQUqySMD96s/UTgRs462LmOJXqLdgc5oC8U7hzB7N5JzpFR5jy
+	NITJ+DwBaM0f/Zjo5Pue8bxHVCrOyC1rK1ph4zTm6OPuxntxMxYzR/jJpkju25ndKJkypFFDxUY
+	oVsv/3Oe6ahiG2qVXCjC2LJuCeuUD4AgNqYl/WDN6ob8y6VlAvWmiUmZuHIAopTLAimAYqFUNQ3
+	H8BdQ0qxRvfHAo6ildauaQVSBiFKJJ5dCSD7wh7Foz/9CdPeM7Md0Vyqk32XYGpvPMa/D2rpem8
+	+bjPMPBA1IsYqNchBU9K0KQX2qDceflM4Jz4srOy7tfdunW6Sb9wS928tVqwj3ihMW4Q3fKtzoP
+	gwNz+9MH91l6H0gJZ+cMgi3+gCOHU6udVTr06o9/6bdJyuQi9/dfNghZPSFB9O+PW2BxWl9SWjp
+	cGGhl4YClV2junfC2Z0zQYBGgwT6fNxd8aA9dIwm5o+qei12CnYX99m3Pl6Ks0jC6c1adT1euDc
+	XOzppyQjn9QgdFsICBMK1WXg8mAKW8O8Uz/DPKvoJn4D5Gc+LWaHKHqw=
+X-Received: by 2002:a05:6102:5490:b0:79c:99ea:2c9a with SMTP id ada2fe7eead31-7db48f4027emr4282695137.11.1796927389331;
+        Thu, 10 Dec 2026 10:29:49 -0800 (PST)
+Received: from lvondent-mobl5 ([72.188.211.115])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db4851d5f6sm2488425137.7.2026.12.10.10.29.48
+        for <linux-bluetooth@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 10:29:48 -0800 (PST)
+From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+To: linux-bluetooth@vger.kernel.org
+Subject: [PATCH v5 0/3] Bluetooth: Fix discoverable timeout and broadcast sink QoS
+Date: Thu, 10 Dec 2026 13:29:37 -0500
+Message-ID: <20261210182940.3737252-1-luiz.dentz@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -64,183 +92,58 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Andrea,
-Thanks for testing this, I only recently gotten my second N8 so I'll defini=
-tely look into this on my side as well and fix it when I get time.
-Thanks,
-Kyle
+From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
--------- Original Message --------
-On Thursday, 12/10/26 at 11:30 Andrea Mastellone <artu72@gmail.com> wrote:
-On Thu, 2026-10-29 at 23:08 +0000, Kyle Pepper wrote:
-> The TP-Link UB500 (2357:0604) reports a 27-byte LE ACL packet length
-> and
-> eight LE packets, although its reported maximum LE TX data length is
-> 251 bytes. The small HCI packet length fragments ASHA audio packets.
-> Direct controller testing received 251-byte LE HCI packets intact.
->
-> Set the host LE ACL MTU to the reported maximum after initialization
-> for
-> the observed 27/eight/eight-available/251 reports. Skip other reports
-> without failing controller initialization.
->
-> Keep the controller-reported packet count and available credits
-> unchanged
-> so transfers can use all eight credits. Leave BR/EDR accounting
-> unchanged.
->
-> Assisted-by: LLM
-> Signed-off-by: Kyle Pepper <cochcoder@proton.me>
-> ---
-> v5:
-> - Keep the reported eight LE packet credits instead of reducing them
-> to
-> =C2=A0 one, addressing Luiz's throughput concern.
-> - Keep automatic MTU selection and nonfatal handling of mismatched
-> reports.
->
-> Matched 60-second single-N8 playback tests on the UB500 passed at
-> host MTU
-> 167/eight and 251/eight, with CLEAR listening and verified stock
-> restoration
-> between tests. The control had 3,236 complete audio SDUs and
-> 3,262/3,262 HCI
-> completions; the 251-byte setting had 3,234 SDUs and 3,260/3,260
-> completions.
-> Both used whole 167-byte HCI audio packets, reached three outstanding
-> packets,
-> returned all credits and had no socket EAGAIN or disconnection.
-> PipeWire's
-> actual SO_SNDBUF stayed 4608. Tests used the exact callback ported to
-> the
-> Arch-based ASHA 7.2.9 kernel; fresh upstream object builds run before
-> sending.
->
-> An earlier 251/eight trial sounded clear but stalled after about 40
-> seconds
-> of audio transmission and ended with HCI Connection Timeout (0x08),
-> with seven
-> completions pending. Restoration succeeded. Its cause remains
-> unexplained;
-> the successful comparison does not erase that failure.
->
-> These are normal single-CI playback results. They do not establish
-> eight
-> physical 251-byte slots, mixed BR/EDR+LE capacity, bilateral
-> recovery,
-> exceptional congestion behavior, other firmware or long-duration
-> reliability.
->
-> =C2=A0drivers/bluetooth/btusb_main.c | 16 ++++++++++++++++
-> =C2=A01 file changed, 16 insertions(+)
->
->
-> base-commit: 1081a6ef8f1e0661fd52eb3f878691b0b96cdff9
->
-> diff --git a/drivers/bluetooth/btusb_main.c
-> b/drivers/bluetooth/btusb_main.c
-> index 92a78a7e6..9cc3dd240 100644
-> --- a/drivers/bluetooth/btusb_main.c
-> +++ b/drivers/bluetooth/btusb_main.c
-> @@ -2972,6 +2972,19 @@ static int btusb_setup_realtek(struct hci_dev
-> *hdev)
-> =C2=A0=09return ret;
-> =C2=A0}
->
-> +static int btusb_ub500_post_init(struct hci_dev *hdev)
-> +{
-> +=09if (hdev->le_mtu !=3D 27 ||
-> +=09=C2=A0=C2=A0=C2=A0 hdev->le_pkts !=3D 8 || hdev->le_cnt !=3D 8 ||
-> +=09=C2=A0=C2=A0=C2=A0 hdev->le_max_tx_len !=3D 251)
-> +=09=09return 0;
-> +
-> +=09bt_dev_info(hdev, "LE ACL MTU 27 -> %u; LE packets 8
-> unchanged",
-> +=09=09=C2=A0=C2=A0=C2=A0 hdev->le_max_tx_len);
-> +=09hdev->le_mtu =3D hdev->le_max_tx_len;
-> +=09return 0;
-> +}
-> +
-> =C2=A0static int btusb_recv_event_realtek(struct hci_dev *hdev, struct
-> sk_buff *skb)
-> =C2=A0{
-> =C2=A0=09if (skb->len >=3D HCI_EVENT_HDR_SIZE + 1 &&
-> @@ -4715,6 +4728,9 @@ static int btusb_probe(struct usb_interface
-> *intf,
-> =C2=A0=09=C2=A0=C2=A0=C2=A0 (id->driver_info & BTUSB_REALTEK)) {
-> =C2=A0=09=09btrtl_set_driver_name(hdev, btusb_driver.name);
-> =C2=A0=09=09hdev->setup =3D btusb_setup_realtek;
-> +=09=09if (le16_to_cpu(data->udev->descriptor.idVendor) =3D=3D
-> 0x2357 &&
-> +=09=09=C2=A0=C2=A0=C2=A0 le16_to_cpu(data->udev->descriptor.idProduct) =
-=3D=3D
-> 0x0604)
-> +=09=09=09hdev->post_init =3D btusb_ub500_post_init;
-> =C2=A0=09=09hdev->shutdown =3D btrtl_shutdown_realtek;
-> =C2=A0=09=09hdev->reset =3D btusb_rtl_reset;
-> =C2=A0=09=09hdev->hw_error =3D btusb_rtl_hw_error;
+This fixes the discoverable timeout leaving Inquiry Scan enabled, and a
+broadcast sink reporting the QoS its socket was set up with rather than
+the one of the broadcast, e.g. a 40 octets SDU and a receive MTU of 0
+for a 48_4_2 broadcast sending 120 octets SDUs.
 
-Hi Kyle,
+They were found, and are covered, by the BlueZ functional tests
+test_gap_discoverable_timeout and
+test_bap_broadcast_ac13_transport_acquire.
 
-I tested v5 on a UB500 with a binaural pair (Cochlear Nucleus 7 left,
-Nucleus 8 right). On the host side the patch does what it says, but
-with this unit the audio did not come through clean, so I cannot give
-a Tested-by. Details below in case they help.
+The series is based on bluetooth-next, which has struct
+bt_iso_qos_ext.
 
-Setup: Fedora 45, Linux 7.3.8 with btusb rebuilt with v5 (and my
-bluetooth.ko with the ident-0 fix and a CE length of 3.75 ms), BlueZ
-5.88, PipeWire 1.6.12 with the ASHA code of master and !3234. The
-UB500 was on a USB extension cable about 30 cm from my head, RSSI
--50..-56 dBm. The internal AX210 was powered off. The same devices on
-the AX210 run at 50 packets/s per side with clean audio.
+Changes since v4:
+ - Patch 3: track whether a BIGInfo was received on the socket, with a
+   new BT_SK_BIG_INFO flag inherited by the PA sync socket, and set
+   HCI_CONN_BIG_INFO from it whenever the BIG sync is requested, so it
+   is right for deferred setup and repeated BIG syncs. A BIGInfo with a
+   maximum SDU of 0 no longer overwrites the SDU, and the Max_PDU is
+   used if the SDU is still 0.
 
-Controller: RTL8761BU, fw 0xdfc6d922. LE Read Buffer Size returned
-27 x 8 and LE Read Maximum Data Length 251/251, so the patch applied:
-"hci1: LE ACL MTU 27 -> 251; LE packets 8 unchanged".
+Changes since v3:
+ - Patch 3: use the Max_PDU as maximum SDU whenever no BIGInfo was
+   applied before the BIG sync was requested, tracked with a new
+   HCI_CONN_BIG_INFO flag, rather than only when the SDU is 0, which
+   it never is as sockets default to 40.
 
-Results (btmon, bpftrace on the L2CAP credits, listening):
+Changes since v2:
+ - Patch 2: point Fixes to 0a766a0affb5, which made the QoS of the
+   listener be copied over BIS connections.
+ - Patch 3: fall back to the Max_PDU as maximum SDU if there was no
+   BIGInfo, and stop updating the QoS of the PA sync once the BIG sync
+   is requested, as it is then in use by it.
 
-1. N7 + N8: every audio packet went out as one 167-byte ACL packet,
-   so no fragmentation any more. The N8 dropped with 0x08 one second
-   after the stream started. It was still on LE 1M, the same case as
-   the first-stream failure I described in PipeWire !3234, so not
-   related to this patch. The N7 ran at 50 packets/s with 50
-   completions and 50 credits returned per second, but I heard only
-   noise on that side.
+Changes since v1:
+ - Drop unrelated devicetree changes included by mistake in patch 1.
+ - Add patches 2 and 3, fixing the QoS reported by a broadcast sink.
 
-2. N7 alone (1M, it has no 2M): 50/50/50 for the whole test, no
-   expired packets, no EAGAIN. Speech was audible but very metallic.
+Luiz Augusto von Dentz (3):
+  Bluetooth: MGMT: Fix discoverable timeout not disabling Inquiry Scan
+  Bluetooth: ISO: Fix BIS receive QoS overwritten by the listener's
+  Bluetooth: ISO: Report the QoS of a broadcast from its BIGInfo
 
-3. N8 alone, moved to 2M by hand with LE Set PHY before playing: no
-   disconnection, but only 30-34 packets/s were sent and completed
-   (every third packet expired in PipeWire), and the N8 returned 45-51
-   credits per second, about 1.5 credits per packet sent. On the AX210
-   credits always equal packets. Audio: a little noise, then silence.
+ include/net/bluetooth/hci_core.h |  1 +
+ net/bluetooth/hci_event.c        | 23 +++++++++----
+ net/bluetooth/iso.c              | 58 ++++++++++++++++++++++++++++++--
+ net/bluetooth/mgmt.c             |  7 ++--
+ 4 files changed, 78 insertions(+), 11 deletions(-)
 
-Also, with the UB500 the second LE connection did not come up while
-the first was active: the N8 stayed in LE Create Connection
-indefinitely while the N7 was connected, and connected as soon as I
-blocked the N7.
-
-So the link layer looks healthy and the host no longer fragments, but
-what reaches the devices seems damaged, and the N8 counts more L2CAP
-PDUs than were sent. This would fit the firmware still using 27-byte
-LE buffers for host data. I cannot see the air side, so that is only a
-guess. With more than one packet in flight, consecutive packets would
-then overwrite each other, which could explain why two devices were
-worse than one. Your single-N8 runs sounded clear, so firmware version
-or the number of packets in flight might make the difference. Your
-earlier 40-second stall may be the same thing.
-
-Differences from your setup that could matter: my host sets a channel
-classification (14 data channels) and a CE length of 3.75 ms, and my
-BlueZ does not request 2M. I can repeat the tests without these, or
-with a debug build if you have one, and I can share the captures.
-
-Thanks,
-
-Andrea
+-- 
+2.56.1
 
