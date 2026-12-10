@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921432;
-	b=Mrq7OowWRlf237w3R3o3drg8zlEvaLOv2e0MO244rvNLfEgfbJojfRv0JiUuywXhzg8F
-	 t4aWyoW5532bVhdgaXQPtmSDPBXJy2P4/vx3CP8S9pu9AloIxbnRh4kKkO0DRO/lEvWax
-	 pgbjc7j1k/ZCPcXCmOwnviVgVMlfhbrB79ycANXK2jejgr5JrBqGCIo48Q6iNkOh0Q4va
-	 2cqCm6pBSrQDBcH/yiBui+uK8Q67W3CivfOwWImspndBGuGVVJtp/egzE9xKQb1+vCmQK
-	 3rWVNfjDXBASFExhgoPzL+XeISIK8nggZw9SqFrZcJF6LBUdalrnnPWR/uJQZf8L/TA==
+	t=1796921434;
+	b=zKnHQFaaVsPO8oLQXIhlocQ9SOkEzJ+W2TRP6O2IVxrQSJGL73xnpOgyY6AdqdFziP8m
+	 Ky7+C7WtwVhgc6I6InNhSQ12ACTTttp4YBlJFKujs+zD7Wf4CdqE9y+Qelob5XnUPKyK5
+	 D6/bvHX1618AIr3+N73JgK0gyVQZ5sKeOK2Ky3+f6zzu1ysQ2xp27cvtOdrhcA+7p0kgq
+	 1niRwQlQkEa4kvfgqEKsnCuEAW+qHfVRN59V198cOERPPhYP8YkMF6AcXT/df4ZNKicw0
+	 AeKBQ7KpVlj8D7Hoy8YjzC1pOxAzeoWsWqP699L8j73JPr2s0gHF96SbyAcSOkwrpTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921434;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=uLtWGrJbzkgqrh4gYGjA0fjo5h5UDoYSUnGTNlL7CrQ=;
-	b=Rj22jjc/4rxIzbUaaBew28jlcoaenrDvmauXxjyfm6J9FarJIQsTKI0IavzaIdJHyCdc
-	 PyrSIP5IOvsFnqPAMXDNTBJN+Mdw6JR0VdPXwXhSJ7SKE8APNqPGBHaHQkw4uUMo+5kBC
-	 G62RUPrEfpn/Z30wgVSJuTWtUlw6p7OXJ2vJ3ZT2KafX/bqPzAkVprYtlMOsNUnzF2bNK
-	 /o/2e/k6Zeb0ooWoMSUiIWBtAxHeDFJAAqLC5LWaLDf8bTIbC7ePKlDfXHLUxlxIqOYGO
-	 rZRcch1RtrHxUn8yLr1V0ekW63mpUe5uK+7EdiKpPikI8jAvfSQDQUFNw19D5F/Fo5w==
+	bh=8sl+gPhIIM2xb9u9XAKifc9Do3iifmObY2DBhcXuQNY=;
+	b=PkaWnWkNWi58xw14VlEOAUo4MNAsCFWPyXWqq7gD9xhjW26XYe1qK+6hJL5efjUjFeOI
+	 33m4XQc/BlpbcZ0a9o6Y9wbDVm+smMIF1ZvsVcnOtOzHrffYGSiWN0yHGmTJWOG0xfm2x
+	 GQr8RleLG/eRbbBzVae7a+498ntUBJITe1thEBjheGgojkSZ5Bz+8+whdLIkL17Ig4F/b
+	 JcYgAU3ZUn/7+PQPAmZI1MqeNoi7SSML1tn5ADBaaXJQT1H70i17SgVMe8VRJVf74McX6
+	 q+kkJqgly8PXxEgw/tQBnubPn2OgcL0DbAk/Ut4hVSF3vGqwnhocvjyyJ2j50uBvS2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VA6ye+vV;
-	arc=none smtp.remote-ip=209.85.217.50
-Received: from mail-vs1-f50.google.com (mail-vs1-f50.google.com [209.85.217.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NxBo1+IK;
+	arc=none smtp.remote-ip=209.85.217.42
+Received: from mail-vs1-f42.google.com (mail-vs1-f42.google.com [209.85.217.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EC99606A329
-	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 16:50:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EC99606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61829606A335
+	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 16:50:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61829606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VA6ye+vV
-Received: by mail-vs1-f50.google.com with SMTP id ada2fe7eead31-7db23484485so40665137.0
-        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 08:50:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NxBo1+IK
+Received: by mail-vs1-f42.google.com with SMTP id ada2fe7eead31-7cc91ddf447so28391137.2
+        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 08:50:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796921431; x=1797526231; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796921432; x=1797526232; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=uLtWGrJbzkgqrh4gYGjA0fjo5h5UDoYSUnGTNlL7CrQ=;
-        b=VA6ye+vVlUVn5uUKRSLYVBh7m58Ap1NrZgzbxNSF068UrqcM+VxJ1i32ulTY8gNi85
-         N5Dvl/RWTpwtDeUcDW9+G5Ydgnn9g8NsEPYXiL3xUOtG5TGCqAS/b0s0Fj/ebyRppvxg
-         6WIjjFu8UT64MsRGyNmvOf5E3gyKaKrNQleY4higyATweVN1hmn7VWbOskDTu7xJkD/F
-         kB0XD1/L2EhYp8gwE3PlP77hKn6zmnxksUSHMhWH9/Tr972aHY5PEaPTT4ZJRXUbM1Rc
-         fag9DfEyn0Pbg3gVrvigum81OmM9LvhxpjiSZdYonDux2A8LF6DIHI8CcQrFZwak/Faf
-         H/KQ==
+        bh=8sl+gPhIIM2xb9u9XAKifc9Do3iifmObY2DBhcXuQNY=;
+        b=NxBo1+IKLK8UMrKjrdPK5yaEP7Ridkd+6aLSt6KH7LqxMyhyS9nYZZJcpK/EJnSY5a
+         8IF8QZdivzc35+G5c+9aVfxShivwLnzxsv8cNlc2I2sap34PDxHpXYR8ukzu8SLBE5I/
+         7A4xIA5Ftcc7BeY45eYC5D4755n9nM7lIg+CWtAHHyjlRYfl3yBwPopbpRLLnunxsOu4
+         d+jwlM5YYhm1poB3+KhoZ+PdW8EWk0AuvhSNOZrZa/A+N4UP/GNkqcgiX+hYWVNosFR1
+         DzFbGEx5FEoQX9weCKIS8VHQ/XptPh9W3CxlTdaoNV83S4TFX/5MobythmiF2z79wdBS
+         wMmQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796921431; x=1797526231;
+        d=1e100.net; s=20260707; t=1796921432; x=1797526232;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=uLtWGrJbzkgqrh4gYGjA0fjo5h5UDoYSUnGTNlL7CrQ=;
-        b=lKz8TLwd7M6jNDVazs6xg+zOoeD5nxnwR9T3yAQtzVQu/txZe2Ck0lNcpPDrRKrcvl
-         HE3B/QPiis3XpVLDHdKMbne6URTprYVFId5o2dEKGH/clc3fGeQMBdSIHL1jgyYMaCbB
-         u9GmB37KKHuChYIp/1Dt9f/1vGGzeC6E9ChqT79dgZ7i2/b0h2SA4TVrVuKAKD0Izx0E
-         P6VIqv3N51gXW+H+hbJ9LPcM8qpDBdNg8w9oyjMeJEvjGp7ajR/tFkytXCvXacP4mu/Y
-         IDzBpfL4lyuo6yMhbbKlG1pDnnWElxhYYQ0XsFOcUu6GJUMaarA9PDSbkSbSnVgULt4D
-         /wDg==
-X-Gm-Message-State: AB4q+uHcub9JeAnEI3+dnHe6qie5kXvz26+Ac57CwlynO56SEgfc6bIj
-	gKU+BlkDCZ1Ww1RcCtTF4/hxI2be3NRItYkBeRWdwiRWlsAKB5So2utyv73RSVJ8
-X-Gm-Gg: AZFdTZeW1Ys5aaauFjUmeRGSLGNLCyezjnvhDDU0dJey98k/uaqitZ82tt7Vgtdb2Rv
-	n0QMM/XFGhqgABCE+SHsLvlXoEopMZOK1jc92Lbht9K3wQ1UWgS8uP0bHZJc5jkocOGnVdwoaNi
-	SuIvJBygTSKlkOtpIfrAti/zh7vwx8yS8TpfzL2MsNcBlAprFx5gFqH9HBGNkEDChvyrBa1Y3IU
-	ntomCi00bFC+CVGSBZt16vzKM323mZH0b3V6g7vMj2BcrIukFNjXZhKy1e6bMGcCwwNGRGou9ni
-	KO+P4xgvyH0EfdwcIOuptrjimFAOyhsRZwUKGodCj0Xsc6xK1/iYMrBm/ZX2EGTRuEzcB11di4P
-	OIrhpfWtToNmAezohFV08sVPSwD44UrgCU6tq2RzrL9vuZn79d5o2q4XH5t59lSq630H+02B1hq
-	6YnGQbCTX1ayMCSH3e2La1paJJB5F9rep3oTK8MoBFoEE1JUGBFpq7zIoLffvhpksQ8aKnmFYzo
-	QSU7DGZEsOBMcDWveQlA3MVjCXFxhJDk0stxf2ZY6DKLeu9KcETUvPf1pYMYJ6M4xIts0ZqoHQi
-	QXvSY7Dk6nCGKb1fCXQ8fA+QorrvSzKgfxdZQiOyZ9vJXWe4nlE7p1PGHrrySifbTQe2SJAaydE
-	tIj4aeoKH2lYsfkwNhUdmLSLzW3mVNSuhsi4rNOo9RvEAmvVFPHTr6z0=
-X-Received: by 2002:a05:6102:e08:b0:7db:1584:4987 with SMTP id ada2fe7eead31-7db48e68577mr3905431137.8.1796921430812;
-        Thu, 10 Dec 2026 08:50:30 -0800 (PST)
+        bh=8sl+gPhIIM2xb9u9XAKifc9Do3iifmObY2DBhcXuQNY=;
+        b=tEqrCg+1GhPQG2UwY9dhBakfZ7mgA0x4tNPqXzpBntBvr2PGvCFfAPxWOH/oMOCENa
+         HkJ9tQiXNPoqiCs003JfqNiKox+DvqmiKIiGR3uQfrKGOxFIJqCqNDe/ONLAEVR6kI9R
+         e2md7FCWLs1xyvH5XyNxg/dh4A1Oag5wDRyHwcfQp2v+jQjczZjJEvgjq13ECSnYBXkO
+         BNkqdRJhjH4tn50ZqHVgMXMOB1ITI9GmPd/YPUG3Aj2S5lp9jeYtxu3E5CEKni568hYY
+         0sjxO0r3nb+KGnIwrNMzWsmZ5b6kVfunRotqShazOLkaT4nZbaXFXsTFNO1iTinvPBIF
+         wg8g==
+X-Gm-Message-State: AB4q+uGW6a1W+aFxwJbz6/BwJIIQg+NxGtrP+c/LDxO8MXdZK/zbWm/w
+	areif0SJa9jdB+j4rtsNDmzO4WYTVpJl1qHF38wQn2sIEvsI0+vRaUMYAgX6hnVJ
+X-Gm-Gg: AZFdTZf0asC0oP0VzAk2lZh3gZxNftJt0T4t6GhdZHP5YQ0DSrikX3tFSexhBR+Za+A
+	Vd8HMDJaLHo61WbdVEQN9YsHBg1gmPoE1Moeu7miQVSqT8QndVRcCQBnThLvU+NDiI+T15+u6ni
+	h57FzFpwRqZrVMrK3tL3zDy5UNyIpIoz7r+r5hFd9/eXKNlMlMEaEF+VLSpaO/tCCqPvQn2GwXo
+	6tjaCgNA3s/KvsxL3BPJFDiytM11oWvE+QRAV8yKyk89lsLQMIFmstonPIYaNfiHskXVDZH7AV0
+	nw7HLVswrIiLj5qVb5GuA7N8GdpobM9C+MspTm4zWF/xN8xYu7MVoKmDxOqGYmTt0TkS9IFGvSg
+	n2BDRt/HHiGgGQunDwRqi/8xTjayphbUsETvN8dGs2tJmfxId7+MKfUih4VXls8/UQkHZU/AMOk
+	GqFjmNm9diI1x96guTqKQq8CmeoXXW5lx30YrrnTQRz9SvnZ+rwTRHd0OpEszVHfk4B3o2oMESB
+	288MHJFe7RMPhhVqYdXw2b9l0S2OS1kmYqj3T802G3ZIxNSyxW4+uMbVuKGghkX649VtnKdKmmK
+	WYWXg6tgS1JPdu2ExuCfDV8+kcWfGpMxd1i2KUtpk78vzOaDkPp7ShZckKBooPN9Svtg1maNKrh
+	wBhIg/NnXXK29DNSiJDCL8GsQEBWkUiMQfD5Y4++LRPZVznff2mgSUuM=
+X-Received: by 2002:a05:6102:3914:b0:7b5:7cd5:2a1b with SMTP id ada2fe7eead31-7db48e229fdmr3659349137.10.1796921431971;
+        Thu, 10 Dec 2026 08:50:31 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a12d2cba58sm21141241.7.2026.12.10.08.50.30
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a12d2cba58sm21141241.7.2026.12.10.08.50.31
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:50:30 -0800 (PST)
+        Thu, 10 Dec 2026 08:50:31 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v2 18/39] doc/functional-bap: Document SMONO and broadcast AC 13/14 test cases
-Date: Thu, 10 Dec 2026 11:49:42 -0500
-Message-ID: <20261210165003.3579200-19-luiz.dentz@gmail.com>
+Subject: [PATCH BlueZ v2 19/39] test: functional: add SMONO and broadcast AC 13/14 tests
+Date: Thu, 10 Dec 2026 11:49:43 -0500
+Message-ID: <20261210165003.3579200-20-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210165003.3579200-1-luiz.dentz@gmail.com>
 References: <20261210165003.3579200-1-luiz.dentz@gmail.com>
@@ -100,249 +100,682 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-Describe the SMONO streams of audio configurations 8(i) and 8(ii) at
-16 and 32 kHz, and broadcasts of audio configurations 13 and 14 with
-the 48_4_2 preset.
+This adds test_bap_unicast_smono_8i and test_bap_unicast_smono_8ii,
+checking the CIS layout of stereo music sent while mono voice is
+received, at 16 and 32 kHz, test_bap_broadcast_ac13_transport_acquire,
+with a single sink syncing to both BIS of a broadcast, and an AC 14
+broadcast with the 48_4_2 preset, along with the scripts used to
+reproduce them manually.
 
 Assisted-by: OpenCode:claude-opus-5.5
 ---
- doc/functional-bap.rst | 185 +++++++++++++++++++++++++++++++++++++----
- 1 file changed, 171 insertions(+), 14 deletions(-)
+ client/scripts/bap-smono-8i.bt          |  41 +++
+ client/scripts/bap-smono-8ii-left.bt    |  42 +++
+ client/scripts/bap-smono-8ii-right.bt   |  26 ++
+ client/scripts/bap-smono-initiator.bt   |  43 ++++
+ client/scripts/broadcast-source-ac13.bt |  40 +++
+ client/scripts/broadcast-source-ac14.bt |  31 +++
+ test/functional/test_bap.py             | 325 +++++++++++++++++++++---
+ 7 files changed, 510 insertions(+), 38 deletions(-)
+ create mode 100644 client/scripts/bap-smono-8i.bt
+ create mode 100644 client/scripts/bap-smono-8ii-left.bt
+ create mode 100644 client/scripts/bap-smono-8ii-right.bt
+ create mode 100644 client/scripts/bap-smono-initiator.bt
+ create mode 100644 client/scripts/broadcast-source-ac13.bt
+ create mode 100644 client/scripts/broadcast-source-ac14.bt
 
-diff --git a/doc/functional-bap.rst b/doc/functional-bap.rst
-index ca00b41ea290..7d3bef9532a1 100644
---- a/doc/functional-bap.rst
-+++ b/doc/functional-bap.rst
-@@ -475,25 +475,35 @@ Two hosts, with no connection between them:
- ``client/scripts/broadcast-source.bt`` on host0
- 	Registers a Broadcast Source endpoint
- 	(``00001852-0000-1000-8000-00805f9b34fb``) with LC3, configures it
--	with the 16_2_1 preset and acquires the transport, which starts
--	the broadcast. The stream is encrypted with the broadcast code
--	`bluetoothctl` uses by default.
-+	with the 16_2_1 preset on a single BIS carrying Front Left and
-+	Front Right, i.e. audio configuration 14, and acquires the
-+	transport, which starts the broadcast. The stream is encrypted
-+	with the broadcast code `bluetoothctl` uses by default.
+diff --git a/client/scripts/bap-smono-8i.bt b/client/scripts/bap-smono-8i.bt
+new file mode 100644
+index 000000000000..d29abe49fc58
+--- /dev/null
++++ b/client/scripts/bap-smono-8i.bt
+@@ -0,0 +1,41 @@
++#
++# Acceptor of a SMONO stream, audio configuration 8(i): a single device,
++# e.g. a headset, receiving stereo music on two CIS while sending mono
++# voice on one of them.
++#
++# Register a PAC Sink endpoint for Front Left and Front Right, and a PAC
++# Source endpoint for Front Left, both with LC3, then advertise so the
++# initiator can connect.
++#
++power on
++endpoint.register 00002bc9-0000-1000-8000-00805f9b34fb 0x06
++# Auto Accept: accept the configuration chosen by the peer
++y
++# Max Transports: no limit
++a
++# Locations: Front Left and Front Right
++3
++# Supported Context: same as the contexts bluetoothctl registers with
++0x0fff
++# Context
++0x0fff
++# CIG: assigned automatically
++a
++# CIS: assigned automatically
++a
++endpoint.register 00002bcb-0000-1000-8000-00805f9b34fb 0x06
++# Auto Accept: accept the configuration chosen by the peer
++y
++# Max Transports: no limit
++a
++# Locations: Front Left
++1
++# Supported Context: same as the contexts bluetoothctl registers with
++0x0fff
++# Context
++0x0fff
++# CIG: assigned automatically
++a
++# CIS: assigned automatically
++a
++advertise on
+diff --git a/client/scripts/bap-smono-8ii-left.bt b/client/scripts/bap-smono-8ii-left.bt
+new file mode 100644
+index 000000000000..c7edf6557e81
+--- /dev/null
++++ b/client/scripts/bap-smono-8ii-left.bt
+@@ -0,0 +1,42 @@
++#
++# Left member of a coordinated set acceptor of a SMONO stream, audio
++# configuration 8(ii): e.g. the left earbud, receiving music for Front
++# Left and sending mono voice over the same CIS.
++#
++# Register a PAC Sink and a PAC Source endpoint for Front Left, both with
++# LC3, then advertise with the RSI of the set so the initiator can find
++# the other member.
++#
++power on
++endpoint.register 00002bc9-0000-1000-8000-00805f9b34fb 0x06
++# Auto Accept: accept the configuration chosen by the peer
++y
++# Max Transports: no limit
++a
++# Locations: Front Left
++1
++# Supported Context: same as the contexts bluetoothctl registers with
++0x0fff
++# Context
++0x0fff
++# CIG: assigned automatically
++a
++# CIS: assigned automatically
++a
++endpoint.register 00002bcb-0000-1000-8000-00805f9b34fb 0x06
++# Auto Accept: accept the configuration chosen by the peer
++y
++# Max Transports: no limit
++a
++# Locations: Front Left
++1
++# Supported Context: same as the contexts bluetoothctl registers with
++0x0fff
++# Context
++0x0fff
++# CIG: assigned automatically
++a
++# CIS: assigned automatically
++a
++advertise.rsi on
++advertise on
+diff --git a/client/scripts/bap-smono-8ii-right.bt b/client/scripts/bap-smono-8ii-right.bt
+new file mode 100644
+index 000000000000..0957a7653819
+--- /dev/null
++++ b/client/scripts/bap-smono-8ii-right.bt
+@@ -0,0 +1,26 @@
++#
++# Right member of a coordinated set acceptor of a SMONO stream, audio
++# configuration 8(ii): e.g. the right earbud, receiving music for Front
++# Right only.
++#
++# Register a PAC Sink endpoint for Front Right with LC3, then advertise
++# with the RSI of the set so the initiator can find the other member.
++#
++power on
++endpoint.register 00002bc9-0000-1000-8000-00805f9b34fb 0x06
++# Auto Accept: accept the configuration chosen by the peer
++y
++# Max Transports: no limit
++a
++# Locations: Front Right
++2
++# Supported Context: same as the contexts bluetoothctl registers with
++0x0fff
++# Context
++0x0fff
++# CIG: assigned automatically
++a
++# CIS: assigned automatically
++a
++advertise.rsi on
++advertise on
+diff --git a/client/scripts/bap-smono-initiator.bt b/client/scripts/bap-smono-initiator.bt
+new file mode 100644
+index 000000000000..a572e0de5ebe
+--- /dev/null
++++ b/client/scripts/bap-smono-initiator.bt
+@@ -0,0 +1,43 @@
++#
++# Initiator of a SMONO stream, audio configuration 8(i) or 8(ii): send
++# stereo music to the acceptor while receiving mono voice from it, e.g.
++# a computer in a call with a headset or earbuds.
++#
++# Register a PAC Source endpoint for Front Left and Front Right, and a
++# PAC Sink endpoint for Front Left, both with LC3. The QoS preset can be
++# selected before pairing with endpoint.presets, e.g. for 16 kHz:
++#
++#	endpoint.presets /local/endpoint/ep0 16_2_1
++#	endpoint.presets /local/endpoint/ep1 16_2_1
++#
++power on
++endpoint.register 00002bcb-0000-1000-8000-00805f9b34fb 0x06
++# Auto Accept: accept the configuration chosen by the peer
++y
++# Max Transports: no limit
++a
++# Locations: Front Left and Front Right
++3
++# Supported Context: same as the contexts bluetoothctl registers with
++0x0fff
++# Context
++0x0fff
++# CIG: assigned automatically
++a
++# CIS: assigned automatically
++a
++endpoint.register 00002bc9-0000-1000-8000-00805f9b34fb 0x06
++# Auto Accept: accept the configuration chosen by the peer
++y
++# Max Transports: no limit
++a
++# Locations: Front Left
++1
++# Supported Context: same as the contexts bluetoothctl registers with
++0x0fff
++# Context
++0x0fff
++# CIG: assigned automatically
++a
++# CIS: assigned automatically
++a
+diff --git a/client/scripts/broadcast-source-ac13.bt b/client/scripts/broadcast-source-ac13.bt
+new file mode 100644
+index 000000000000..7ef87cbbf2ec
+--- /dev/null
++++ b/client/scripts/broadcast-source-ac13.bt
+@@ -0,0 +1,40 @@
++power on
++#
++#
++# Broadcast Source, audio configuration 13: stereo music on two BIS, one
++# per channel, with the 48_4_2 preset, e.g. to a headband syncing to both
++# or to a pair of earbuds syncing to one each.
++#
++endpoint.register 00001852-0000-1000-8000-00805f9b34fb 0x06
++# Auto Accept: accept the configuration chosen by the peer
++y
++# Max Transports: no limit
++a
++# Locations: Front Left and Front Right
++3
++# Supported Context: Media
++4
++#
++# Front Left on BIS 1 of BIG 1
++endpoint.config /org/bluez/hci0/pac_bcast0 /local/endpoint/ep0 48_4_2
++# BIG
++1
++# BIS: assigned automatically
++a
++# Sync factor: automatic
++a
++# Channel location: Front Left
++1
++# Metadata: Streaming Audio Contexts, Media
++0x03 0x02 0x04 0x00
++#
++# Front Right on BIS 2 of the same BIG
++endpoint.config /org/bluez/hci0/pac_bcast0 /local/endpoint/ep0 48_4_2
++1
++a
++a
++2
++0x03 0x02 0x04 0x00
++#
++# Acquire both transports, which starts the broadcast
++transport.acquire /org/bluez/hci0/pac_bcast0/fd0 /org/bluez/hci0/pac_bcast0/fd1
+diff --git a/client/scripts/broadcast-source-ac14.bt b/client/scripts/broadcast-source-ac14.bt
+new file mode 100644
+index 000000000000..561f1d1c2b82
+--- /dev/null
++++ b/client/scripts/broadcast-source-ac14.bt
+@@ -0,0 +1,31 @@
++power on
++#
++#
++# Broadcast Source, audio configuration 14: stereo music on a single BIS
++# carrying both channels, with the 48_4_2 preset.
++#
++endpoint.register 00001852-0000-1000-8000-00805f9b34fb 0x06
++# Auto Accept: accept the configuration chosen by the peer
++y
++# Max Transports: no limit
++a
++# Locations: Front Left and Front Right
++3
++# Supported Context: Media
++4
++#
++# Front Left and Front Right on BIS 1 of BIG 1
++endpoint.config /org/bluez/hci0/pac_bcast0 /local/endpoint/ep0 48_4_2
++# BIG
++1
++# BIS
++1
++# Sync factor: automatic
++a
++# Channel location: Front Left and Front Right
++3
++# Metadata: Streaming Audio Contexts, Media
++0x03 0x02 0x04 0x00
++#
++# Acquire the transport, which starts the broadcast
++transport.acquire /org/bluez/hci0/pac_bcast0/fd0
+diff --git a/test/functional/test_bap.py b/test/functional/test_bap.py
+index 447c616ce114..5d0cacff67f4 100644
+--- a/test/functional/test_bap.py
++++ b/test/functional/test_bap.py
+@@ -140,6 +140,9 @@ def pair_le(host0, ctl0, host1, ctl1, advertise=True, services=False):
+ # Transport of the remote PAC Sink endpoint of a device
+ TRANSPORT = r"Transport (/org/bluez/hci0/dev_{}/pac_sink\d+/fd\d+)"
  
- ``client/scripts/broadcast-source-pbp.bt`` on host0
- 	As above, but adds the Public Broadcast Announcement service
- 	(``0x1856``) to the extended advertising first, so the broadcast
- 	is a Public Broadcast Profile one.
++# Transport of the remote PAC Source endpoint of a device
++SOURCE_TRANSPORT = r"Transport (/org/bluez/hci0/dev_{}/pac_source\d+/fd\d+)"
++
+ # What a command reports is printed as it runs, unlike what the peers
+ # report over the air, so waiting the default timeout for it only makes
+ # a failure slower
+@@ -684,6 +687,10 @@ duplex_host_config = host_config(
+ )
  
-+``client/scripts/broadcast-source-ac14.bt`` on host0
-+	As ``broadcast-source.bt``, with the 48_4_2 preset.
-+
-+``client/scripts/broadcast-source-ac13.bt`` on host0
-+	Configures the 48_4_2 preset on two BIS of the same BIG, Front
-+	Left on the first and Front Right on the second, i.e. audio
-+	configuration 13, and acquires both transports.
-+
- ``client/scripts/broadcast-sink.bt`` on host1
- 	Registers a Broadcast Sink endpoint
--	(``00001851-0000-1000-8000-00805f9b34fb``) with LC3 and scans.
-+	(``00001851-0000-1000-8000-00805f9b34fb``) with LC3 for Front Left
-+	and Front Right, and scans.
  
--Both test cases run for each source, i.e. with the ``lc3`` parameter
--for a plain broadcast and with ``pbp`` for a Public Broadcast Profile
--one.
-+The first two test cases run for each AC 14 source, i.e. with the
-+``lc3`` parameter for a plain broadcast, with ``pbp`` for a Public
-+Broadcast Profile one, and with ``ac14-48_4_2`` for the 48_4_2 preset.
++# Properties reported by show_transport
++SHOW_PROPS = r"UUID|State|Desynchronized|QoS\.\w+|Configuration\.[\w ]+"
++
++
+ def show_transport(ctl, path):
+     """
+     Properties transport.show reports for the given transport.
+@@ -700,7 +707,7 @@ def show_transport(ctl, path):
+     props = {}
+     while True:
+         idx, m = ctl.expect(
+-            [r"Version \d", r"\t(UUID|State|Desynchronized): ([^\r\n]*)\r?\n"],
++            [r"Version \d", rf"\t({SHOW_PROPS}): ([^\r\n]*)\r?\n"],
+             timeout=REPLY_TIMEOUT,
+         )
+         if idx == 0:
+@@ -709,6 +716,11 @@ def show_transport(ctl, path):
+         props[m[0].decode("utf-8")] = m[1].decode("utf-8")
  
--test_bap_broadcast_transport_created[lc3|pbp]
-----------------------------------------------
-+test_bap_broadcast_transport_created[lc3|pbp|ac14-48_4_2]
-+---------------------------------------------------------
  
- :Setup: As above.
++def location(props):
++    """Audio location of a transport, from show_transport."""
++    return int(props["Configuration.Location"].split("(")[-1].rstrip(")"), 0)
++
++
+ def show_state(ctl, path):
+     return show_transport(ctl, path)["State"]
  
-@@ -515,8 +525,8 @@ test_bap_broadcast_transport_created[lc3|pbp]
- :Notes: The sink does not need a Broadcast Assistant here: it scans,
- 	finds the Broadcast Source and syncs by itself.
+@@ -1004,8 +1016,14 @@ BCAST_CODE = (
+     "0x01 0x02 0x68 0x05 0x53 0xf1 0x41 0x5a " "0xa2 0x65 0xbb 0xaf 0xc6 0xea 0x03 0xb8"
+ )
  
--test_bap_broadcast_transport_acquire[lc3|pbp]
-----------------------------------------------
-+test_bap_broadcast_transport_acquire[lc3|pbp|ac14-48_4_2]
-+---------------------------------------------------------
+-BCAST_SOURCES = ["broadcast-source.bt", "broadcast-source-pbp.bt"]
+-BCAST_IDS = ["lc3", "pbp"]
++# Audio configuration 14, a single BIS carrying both channels: with the
++# 16_2_1 preset, as a Public Broadcast, then with the 48_4_2 preset
++BCAST_SOURCES = [
++    "broadcast-source.bt",
++    "broadcast-source-pbp.bt",
++    "broadcast-source-ac14.bt",
++]
++BCAST_IDS = ["lc3", "pbp", "ac14-48_4_2"]
  
- :Setup: As above, with the transport already created.
+ broadcast_host_config = host_config(
+     [Bluetoothd(conf=BAP_CONF), Pexpect()],
+@@ -1156,6 +1174,83 @@ def test_bap_broadcast_earbuds_transport_acquire(hosts):
+         )
  
-@@ -537,6 +547,47 @@ test_bap_broadcast_transport_acquire[lc3|pbp]
- 	match the one the source encrypted the BIG with, otherwise the
- 	sink cannot decrypt the stream.
  
-+test_bap_broadcast_ac13_transport_acquire
-+-----------------------------------------
++# QoS of the 48_4_2 broadcast preset, see LC3_QOS_48_4_2_B: 10 ms SDU
++# interval, 120 octets per channel, unframed, on LE 2M, 65 ms maximum
++# transport latency, 4 retransmissions and 40 ms presentation delay. The
++# broadcast is encrypted, see BCAST_CODE.
++BCAST_48_4_2_QOS = {
++    "QoS.Interval": 10000,
++    "QoS.SDU": 120,
++    "QoS.Framing": 0,
++    "QoS.PHY": 0x02,
++    "QoS.Encryption": 1,
++    "QoS.PresentationDelay": 40000,
++}
++BCAST_48_4_2_SOURCE_QOS = dict(
++    BCAST_48_4_2_QOS, **{"QoS.Latency": 65, "QoS.Retransmissions": 4}
++)
 +
-+:Setup: As above, with ``client/scripts/broadcast-source-ac13.bt`` on
-+	host0, e.g. a headband taking both channels of the broadcast.
 +
-+:Steps:
-+	1. Source: ``transport.show <transport>`` for each BIS.
-+	2. Sink: wait for a transport for each BIS, then
-+	   ``transport.show <transport>`` for each of them.
-+	3. Sink: ``transport.select <left> <right>``, then answer
-+	   ``Enter bcode[value/no]:`` with the broadcast code.
-+	4. Sink: ``transport.show <transport>`` for each of them.
++def qos_values(props, keys):
++    """The given QoS properties of a transport, as integers."""
++    return {
++        key: int(props[key].split("(")[-1].rstrip(")"), 0) if key in props else None
++        for key in keys
++    }
 +
-+:Expected:
-+	1. The QoS of the 48_4_2 broadcast preset: ``QoS.Interval`` 10000,
-+	   ``QoS.SDU`` 120, ``QoS.Framing`` 0, ``QoS.PHY`` 0x02 (LE 2M),
-+	   ``QoS.Latency`` 65, ``QoS.Retransmissions`` 4,
-+	   ``QoS.PresentationDelay`` 40000 and ``QoS.Encryption`` 1.
-+	2. A transport under ``bis1`` and one under ``bis2``, with
-+	   ``Configuration.Location`` Front Left and Front Right, 48 kHz and
-+	   a frame length of 120, and the same ``QoS.Interval``,
-+	   ``QoS.SDU``, ``QoS.Framing``, ``QoS.PHY``,
-+	   ``QoS.PresentationDelay`` and ``QoS.Encryption`` as the source.
-+	3. ``Acquire successful: fd <fd> MTU 120:0`` for each transport,
-+	   as the sink only receives SDUs of the size the source sends, and
-+	   both move to ``State: active``.
-+	4. The QoS is unchanged.
 +
-+:Notes: The maximum transport latency and the number of retransmissions
-+	the source asked for are not advertised, so the sink cannot report
-+	them and they are not checked on its side.
++@broadcast_host_config
++def test_bap_broadcast_ac13_transport_acquire(hosts):
++    """
++    Audio configuration 13 to a single sink, e.g. a headband: the sink
++    takes both channels, so it syncs to both BIS of the BIG.
++    """
++    source, sink = start_broadcast(hosts, "broadcast-source-ac13.bt")
 +
-+	Fails with kernels which report the QoS the sink was set up with,
-+	rather than the one of the BIGInfo and of the BIS once synchronized
-+	to the BIG, or with a `bluetoothd` setting the QoS of the BIG sync
-+	as transmit QoS.
++    # The source configured each BIS with the preset
++    for bis in (0, 1):
++        props = show_transport(source, f"/org/bluez/hci0/pac_bcast0/fd{bis}")
++        assert qos_values(props, BCAST_48_4_2_SOURCE_QOS) == BCAST_48_4_2_SOURCE_QOS
 +
-+	Unlike the true wireless pair below, where each sink syncs to the
-+	BIS of its own channel, a single sink syncs to both BIS of the BIG.
++    _, m = sink.expect(CONFIGURED + BIS_TRANSPORT.format(1))
++    left = m[0].decode("utf-8")
++    _, m = sink.expect(CONFIGURED + BIS_TRANSPORT.format(2))
++    right = m[0].decode("utf-8")
 +
- TRUE WIRELESS BROADCAST
- =======================
++    # The sink reports the QoS of the broadcast it found, as given by the
++    # BIGInfo and the BASE: the maximum transport latency and number of
++    # retransmissions the source asked for are not advertised, so they
++    # are not checked
++    for path, loc in ((left, 1), (right, 2)):
++        props = show_transport(sink, path)
++        assert location(props) == loc, props
++        assert props["Configuration.Sampling Frequency"].startswith("48 Khz"), props
++        assert props["Configuration.Frame Length"].startswith("120 "), props
++        assert qos_values(props, BCAST_48_4_2_QOS) == BCAST_48_4_2_QOS
++
++    # Selecting the transports syncs to the BIG and starts acquiring them
++    sink.send(f"transport.select {left} {right}\n")
++    sink.expect(r"Enter bcode\[value/no\]:")
++    sink.send(f"{BCAST_CODE}\n")
++
++    # The sink only receives, SDUs of the size the source sends
++    acquired = r"Acquire successful: fd \d+ MTU 120:0\b"
++    expect_all(
++        sink,
++        [
++            acquired,
++            acquired,
++            f"Transport {left} State: active",
++            f"Transport {right} State: active",
++        ],
++    )
++
++    # The QoS is still the one of the broadcast once synchronized
++    for path in (left, right):
++        props = show_transport(sink, path)
++        assert qos_values(props, BCAST_48_4_2_QOS) == BCAST_48_4_2_QOS
++
++
+ past_host_config = host_config(
+     [Bluetoothd(conf=BAP_CONF), Pexpect()],
+     [Bluetoothd(conf=BAP_CONF), Pexpect()],
+@@ -1274,41 +1369,12 @@ def secure_connections(hosts, request):
+         host.call(run, [btmgmt, "sc", request.param], check=True)
  
-@@ -685,9 +736,10 @@ colocated on host0, sharing its own broadcast with the Scan Delegator:
- ``client/scripts/broadcast-source.bt`` on host0
- 	Registers a Broadcast Source endpoint
- 	(``00001852-0000-1000-8000-00805f9b34fb``) with LC3, configures it
--	with the 16_2_1 preset and acquires the transport, which starts
--	the broadcast. The stream is encrypted with the broadcast code
--	`bluetoothctl` uses by default.
-+	with the 16_2_1 preset on a single BIS carrying Front Left and
-+	Front Right, i.e. audio configuration 14, and acquires the
-+	transport, which starts the broadcast. The stream is encrypted
-+	with the broadcast code `bluetoothctl` uses by default.
  
- ``client/scripts/broadcast-delegator.bt`` on host1
- 	Registers a Broadcast Sink endpoint
-@@ -883,6 +935,111 @@ test_bap_unicast_set_disconnect
- 	without the rest of the set being affected, as when one earbud is
- 	put back in its case.
+-@pytest.fixture
+-def set_hosts(hosts, secure_connections):
++def pair_set(host0, host1, host2, initiator, left, right, extra=()):
+     """
+-    Initiator (host0) and two acceptors forming a coordinated set, one
+-    taking the left channel (host1) and one the right (host2), paired
+-    over LE.
++    Pair the members of a coordinated set, host1 and host2, from a clean
++    state, returning the groups matched by the pairing, by the transports
++    of the PAC Sink of each member, then by the extra patterns given.
+     """
+-    host0, host1, host2 = hosts
+-
+-    initiator = start_bluetoothctl(host0, "bap-source-lc3.bt")
+-    left = start_bluetoothctl(host1, "bap-sink-lc3-left.bt")
+-    right = start_bluetoothctl(host2, "bap-sink-lc3-right.bt")
+-
+-    # Every member has to be advertising before connecting, so the set
+-    # can be resolved and the remaining members found. The acceptors
+-    # advertise themselves, as they have to include the RSI.
+-    #
+-    # Matched before anything else is read from them, as an expect
+-    # discards everything before what it matches.
+-    left.expect("Advertising object registered", timeout=REPLY_TIMEOUT)
+-    right.expect("Advertising object registered", timeout=REPLY_TIMEOUT)
+-
+-    # A previous test may have left everything in place, in which case
+-    # there is nothing to set up and the transports are used as they
+-    # are
+-    transports = list_transports(initiator, (host1, host2))
+-
+-    if all(transports):
+-        yield host0, host1, host2, initiator, left, right, transports
+-        return
+-
+-    # Otherwise the setup starts from a clean state: a device kept from
+-    # a previous test would already be paired, connected and part of
+-    # the set, so none of the events waited for below would be
+-    # reported again
+     remove_device(initiator, host1)
+     remove_device(initiator, host2)
+     remove_device(left, host0)
+@@ -1365,10 +1431,51 @@ def set_hosts(hosts, secure_connections):
+             f"Device {host2.bdaddr.upper()} Bonded: yes",
+             CONFIGURED + TRANSPORT.format(dev_addr(host1)),
+             CONFIGURED + TRANSPORT.format(dev_addr(host2)),
+-        ],
++        ]
++        + list(extra),
+     )
  
-+SMONO
-+=====
+-    transports = [m[0].decode("utf-8") for m in groups[-2:]]
++    return groups
 +
-+Stereo music from the initiator and mono voice from the acceptor at the
-+same time, e.g. a call with music playing, over audio configuration
-+8(i), a single acceptor, or 8(ii), the two members of a coordinated set:
 +
-+.. code-block::
++@pytest.fixture
++def set_hosts(hosts, secure_connections):
++    """
++    Initiator (host0) and two acceptors forming a coordinated set, one
++    taking the left channel (host1) and one the right (host2), paired
++    over LE.
++    """
++    host0, host1, host2 = hosts
 +
-+	AC 8(i):
++    initiator = start_bluetoothctl(host0, "bap-source-lc3.bt")
++    left = start_bluetoothctl(host1, "bap-sink-lc3-left.bt")
++    right = start_bluetoothctl(host2, "bap-sink-lc3-right.bt")
 +
-+	+------------------------+                 +------------------------+
-+	| host0                  |      LE ACL     | host1                  |
-+	| initiator              | --------------> | acceptor               |
-+	| bap-smono-initiator.bt |  CIS 0, F.Left  | bap-smono-8i.bt        |
-+	| PAC Source, F.L + F.R  | ==============> | PAC Sink, F.L + F.R    |
-+	| PAC Sink, F.Left       | <============== | PAC Source, F.Left     |
-+	|                        |  CIS 1, F.Right |                        |
-+	|                        | ==============> |                        |
-+	+------------------------+                 +------------------------+
++    # Every member has to be advertising before connecting, so the set
++    # can be resolved and the remaining members found. The acceptors
++    # advertise themselves, as they have to include the RSI.
++    #
++    # Matched before anything else is read from them, as an expect
++    # discards everything before what it matches.
++    left.expect("Advertising object registered", timeout=REPLY_TIMEOUT)
++    right.expect("Advertising object registered", timeout=REPLY_TIMEOUT)
 +
-+	AC 8(ii):
++    # A previous test may have left everything in place, in which case
++    # there is nothing to set up and the transports are used as they
++    # are
++    transports = list_transports(initiator, (host1, host2))
 +
-+	+------------------------+                 +------------------------+
-+	| host0                  |      LE ACL     | host1, left member     |
-+	| initiator              | --------------> | bap-smono-8ii-left.bt  |
-+	| bap-smono-initiator.bt |  CIS 0, F.Left  | PAC Sink, F.Left       |
-+	|                        | ==============> | PAC Source, F.Left     |
-+	|                        | <============== |                        |
-+	|                        |                 +------------------------+
-+	|                        |      LE ACL     +------------------------+
-+	|                        | --------------> | host2, right member    |
-+	|                        |  CIS 1, F.Right | bap-smono-8ii-right.bt |
-+	|                        | ==============> | PAC Sink, F.Right      |
-+	+------------------------+                 +------------------------+
++    if all(transports):
++        yield host0, host1, host2, initiator, left, right, transports
++        return
 +
-+	--> connection is initiated by      ==> audio flows towards
++    # Otherwise the setup starts from a clean state: a device kept from
++    # a previous test would already be paired, connected and part of
++    # the set, so none of the events waited for below would be
++    # reported again
++    groups = pair_set(host0, host1, host2, initiator, left, right)
 +
-+``client/scripts/bap-smono-initiator.bt`` on host0
-+	Registers a PAC Source endpoint for Front Left and Front Right
-+	(``/local/endpoint/ep0``) and a PAC Sink endpoint for Front Left
-+	(``/local/endpoint/ep1``), both with LC3.
-+
-+``client/scripts/bap-smono-8i.bt`` on host1
-+	Registers a PAC Sink endpoint for Front Left and Front Right and a
-+	PAC Source endpoint for Front Left, then advertises.
-+
-+``client/scripts/bap-smono-8ii-left.bt`` and ``bap-smono-8ii-right.bt``
-+	Register a PAC Sink and a PAC Source endpoint for Front Left, or a
-+	PAC Sink endpoint for Front Right, then advertise with the RSI of
-+	the set, the members running `bluetoothd` as in `COORDINATED SET`_.
-+
-+Before pairing, the initiator selects the QoS preset of both its
-+endpoints, which `bluetoothd` uses to configure the streams once the
-+services are resolved:
-+
-+.. code-block::
-+
-+	[bluetoothctl]> endpoint.presets /local/endpoint/ep0 16_2_1
-+	[bluetoothctl]> endpoint.presets /local/endpoint/ep1 16_2_1
-+
-+Each test case runs with the ``16khz`` parameter, using the 16_2_1
-+preset, and with ``32khz``, using 32_2_1.
-+
-+test_bap_unicast_smono_8i[16khz|32khz]
-+--------------------------------------
-+
-+:Setup: AC 8(i), as above.
-+
-+:Steps:
-+	1. Initiator: select the preset of both endpoints.
-+	2. Pair over LE: ``scan on``, then ``pair <acceptor bdaddr>``.
-+	3. Acceptor: ``transport.show <transport>`` for each transport.
-+	4. Initiator: ``transport.acquire`` for all its transports.
-+
-+:Expected:
-+	1. Three transports are created on each host: two of the PAC Sink
-+	   of the acceptor and one of its PAC Source.
-+	2. On the acceptor, the PAC Sink transports are for Front Left and
-+	   Front Right on different CIS, and the PAC Source one for Front
-+	   Left on the CIS of the Front Left PAC Sink transport.
-+	   ``QoS.SDU`` is 40 with 16_2_1, and 80 with 32_2_1.
-+	3. ``Acquire successful: fd <fd> MTU <read>:<write>`` for each CIS,
-+	   and all the transports move to ``State: active``.
-+
-+:Notes: The transports sharing a CIS are linked, so acquiring one of
-+	them acquires the other: `bluetoothctl` reports ``acquire already
-+	in progress`` for it, and a single acquisition is reported for
-+	that CIS.
-+
-+test_bap_unicast_smono_8ii[16khz|32khz]
-+---------------------------------------
-+
-+:Setup: AC 8(ii), as above.
-+
-+:Steps:
-+	1. Initiator: select the preset of both endpoints.
-+	2. Pair the set as in `COORDINATED SET`_.
-+	3. Each member: ``transport.show <transport>`` for each transport.
-+	4. Initiator: ``transport.acquire`` for all its transports.
-+
-+:Expected: As for test_bap_unicast_smono_8i, except the left member has
-+	the Front Left PAC Sink and PAC Source transports, on the same CIS,
-+	and the right member the Front Right PAC Sink transport.
-+
- TRUE WIRELESS BROADCAST ASSISTANT
- =================================
++    transports = [m[0].decode("utf-8") for m in groups[3:5]]
  
+     yield host0, host1, host2, initiator, left, right, transports
+ 
+@@ -1529,3 +1636,145 @@ def test_bass_past_earbuds_transport_acquire(hosts):
+                 f"Transport {transport} State: active",
+             ],
+         )
++
++
++#
++# SMONO, audio configurations 8(i) and 8(ii): stereo music from the
++# initiator and mono voice from the acceptor at the same time
++#
++
++# QoS presets of the SMONO tests, with the SDU size each of them uses
++SMONO_PRESETS = {"16_2_1": "40", "32_2_1": "80"}
++
++
++@pytest.fixture(params=list(SMONO_PRESETS), ids=["16khz", "32khz"])
++def smono_preset(request):
++    return request.param
++
++
++def start_smono_initiator(host, preset):
++    """
++    Start the initiator with a PAC Source endpoint (ep0) and a PAC Sink
++    endpoint (ep1), both configured with the given preset.
++    """
++    initiator = start_bluetoothctl(host, "bap-smono-initiator.bt")
++    initiator.expect("Endpoint /local/endpoint/ep1 registered", timeout=REPLY_TIMEOUT)
++
++    for ep in ("ep0", "ep1"):
++        initiator.send(f"endpoint.presets /local/endpoint/{ep} {preset}\n")
++
++    return initiator
++
++
++def check_smono(acceptors, preset):
++    """
++    Check the streams of the acceptors, given as (ctl, transports) pairs,
++    form audio configuration 8: Front Left and Front Right received on a
++    CIS each, and Front Left sent over the CIS receiving Front Left.
++
++    Return the CIS each stream uses, keyed by (UUID, location).
++    """
++    streams = {}
++
++    for ctl, paths in acceptors:
++        for path in paths:
++            props = show_transport(ctl, path)
++            assert props["QoS.SDU"].endswith(f"({SMONO_PRESETS[preset]})"), props
++            uuid = PAC_SINK_UUID if PAC_SINK_UUID in props["UUID"] else PAC_SOURCE_UUID
++            streams[(uuid, location(props))] = (ctl, props["QoS.CIS"])
++
++    assert sorted(streams) == sorted(
++        [(PAC_SINK_UUID, 1), (PAC_SINK_UUID, 2), (PAC_SOURCE_UUID, 1)]
++    ), streams
++
++    # The voice is sent over the CIS receiving Front Left, of the same
++    # acceptor, while Front Right has a CIS of its own
++    assert streams[(PAC_SOURCE_UUID, 1)] == streams[(PAC_SINK_UUID, 1)]
++    assert streams[(PAC_SINK_UUID, 2)] != streams[(PAC_SINK_UUID, 1)]
++
++
++def acquire_all(initiator, transports, cis):
++    """
++    Acquire all the transports of the initiator: the CIS of the CIG are
++    only created once every one of them is ready.
++
++    The transports sharing a CIS are linked, so acquiring one of them
++    acquires the other one as well: a single acquisition is reported for
++    each CIS.
++    """
++    initiator.send(f"transport.acquire {' '.join(transports)}\n")
++
++    acquired = r"Acquire successful: fd \d+ MTU \d+:\d+"
++    expect_all(
++        initiator,
++        [acquired] * cis + [f"Transport {path} State: active" for path in transports],
++    )
++
++
++def acceptor_transports(ctl, count):
++    """The first count transports reported by an acceptor."""
++    paths = []
++    while len(paths) < count:
++        path = expect_all(ctl, [TRANSPORT_RE])[0][0].decode("utf-8")
++        if path not in paths:
++            paths.append(path)
++
++    return paths
++
++
++@unicast_host_config
++def test_bap_unicast_smono_8i(hosts, smono_preset):
++    host0, host1 = hosts
++
++    initiator = start_smono_initiator(host0, smono_preset)
++    acceptor = start_bluetoothctl(host1, "bap-smono-8i.bt")
++    acceptor.expect("Advertising object registered", timeout=REPLY_TIMEOUT)
++
++    pair_le(host0, initiator, host1, acceptor, advertise=False)
++
++    sink = TRANSPORT.format(dev_addr(host1))
++    source = SOURCE_TRANSPORT.format(dev_addr(host1))
++    groups = expect_all(
++        initiator, [CONFIGURED + sink, CONFIGURED + sink, CONFIGURED + source]
++    )
++    transports = [m[0].decode("utf-8") for m in groups]
++
++    check_smono([(acceptor, acceptor_transports(acceptor, 3))], smono_preset)
++
++    acquire_all(initiator, transports, cis=2)
++
++
++smono_set_host_config = host_config(
++    [Bluetoothd(conf=BAP_CONF), Pexpect()],
++    [Bluetoothd(conf=csip_conf(1)), Pexpect()],
++    [Bluetoothd(conf=csip_conf(2)), Pexpect()],
++)
++
++
++@smono_set_host_config
++def test_bap_unicast_smono_8ii(hosts, smono_preset):
++    host0, host1, host2 = hosts
++
++    initiator = start_smono_initiator(host0, smono_preset)
++    left = start_bluetoothctl(host1, "bap-smono-8ii-left.bt")
++    right = start_bluetoothctl(host2, "bap-smono-8ii-right.bt")
++    left.expect("Advertising object registered", timeout=REPLY_TIMEOUT)
++    right.expect("Advertising object registered", timeout=REPLY_TIMEOUT)
++
++    groups = pair_set(
++        host0,
++        host1,
++        host2,
++        initiator,
++        left,
++        right,
++        extra=[CONFIGURED + SOURCE_TRANSPORT.format(dev_addr(host1))],
++    )
++    transports = [m[0].decode("utf-8") for m in groups[3:]]
++
++    check_smono(
++        [(left, acceptor_transports(left, 2)), (right, acceptor_transports(right, 1))],
++        smono_preset,
++    )
++
++    acquire_all(initiator, transports, cis=2)
 -- 
 2.56.1
 
