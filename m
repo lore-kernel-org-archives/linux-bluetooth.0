@@ -1,79 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796901089;
-	b=ctgnPdXPh8dJ8gD+qbQZTwrXsDj2jf+OLaP8g3Q7ES08zgTAnQvsMiYvYouOr4W6RdjE
-	 XM6U/pY38IRye3KC2qJc1Ye2/z5LFaKMJRQzxxBo+VSnkubvpDDT1uq20vgavO0IswQ2C
-	 casK6XheRtk9H0EWLLLZxvJycGySvKu71f/W4oGyCpLkMQUEA66yEoDBjg5o2qeldGfgt
-	 TOulu4najJjbAhhhWJxFy8B8O5vh8xkXbZOoMRUjWXVMezm7fYbQG4WGhnMoxK/t4K3YN
-	 hP5ROWunAGoPG8OiG/mD5FoCwfQck3AA4yXxl34gCFuGaT88wTqcYAXHfK4nS5pED3Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796901089;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=D+kDd1boVHO+LnRWwi5xZAlp2eiRTVjYfcUHnIXoK+4=;
-	b=T+9BMtckl+I2tOK+lEoD6juGFFeRgRS2Nzw1KJVqOi14CeI1EXEYAoWtpKaL9zrK9YjF
-	 Zg7egn2CxwgEpbPsBlkmHu4ri4PXjOva6/CM9hbMRbGaZ8/3d7HtUsa67GiO/BSJNUAc0
-	 DPAGD+kGsyXTj/Upn+7US+V2uNxhthz4srKc9VrDiXYZT7uJQGf3NZ7UzlmVXr84dVot7
-	 NIjI7T4nRdtyEQq6QWpJN9ib+B+xvO0fyU1RuOhysZMYJCWDVF8JtuahnqmSUWyvc1cG0
-	 vhgcRGG+WbdZXIrWza9UDdQkGU2ytZLjLRmPH5BPrM/Z8NP5hBjMVJYWFvp3xXotRpg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nakpLllh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4291D606A323;
-	Thu, 10 Dec 2026 11:11:29 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nakpLllh
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796901089;
-	b=Wpr41WExMGts/w2sSdDf27196U4Qkh7SrWY0vkhc3buUcv2YajDJgBa1AV13bytpYlma
-	 tZ0p6/2Mw+/noKkdQoGJ356VWXJw8okOr3M6RYxTLeTldkUU/EeiJnzlWwMTaqt7YJSyn
-	 2IZrempYyvjocEI2AntNZcb3bP8zE+1BQWRrcoB0iIrncEikbXpURCLSJuCkIkNuTSv00
-	 VZcZya+Xzg6Ag0y7IRhYAmOQr1WJ8QudNTbv54KIuhyI6SsvYS5rlCTGUAWpn1WU4p2UI
-	 r+n6iD3wyulLlUYwIRJkm483/Tmwp2sY5Kl6JmjhGzhThAtJJeRDWn42Qoqrm4UqgGg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796901089;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=D+kDd1boVHO+LnRWwi5xZAlp2eiRTVjYfcUHnIXoK+4=;
-	b=02ShPkCOms+8WbpO/qY+2nlF2qhnsg/wgWRyrziGlxUJ0IJaHL/MD7VuJ7Np+tmvBaFV
-	 tBzfWP/NIZIVilmrvP5Fl/Qksei1Govpw0MAvEsOU1Sx0M6YUoVo7SRRnLFZ4jA03gGNv
-	 GEI3Kj8Svww6snuD5kf02VULMFAoYMkeu7VjkeCCiNWqw/hszQaaFZQLacK93nZrj/NSc
-	 0owTO7JonQWek4yVj+glmd51ne5q5+E3A4eFZxc7fDLmijs4+jo6GcQid17hi9g9IzEJ6
-	 +QMza6xUjTknmKA+2Gp7Vi9+nDF5MOMYVzWKw7GR+LSOl4c49tBFrOVXgF6Uw10Pmhw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796902371;
+	b=4VeDGS1Z8w7kZQ4+i3k7YTHqXTNuBzgV2En7PcTdqKAJHCZzktAtp8a5qm62Wr0ubaWy
+	 lsfqMvaGwgEMoOmdIStMhNh3xJOrV4yNIKzs7dVkYSFuG+THECb6MLvqfp0B8gndm1Y6S
+	 5kyAF8++yIUu7Ape8O0WLrg+T10zZfTrfA8tJFA+qSKP7fgqCJJR/IXCujQbGAlW9bTda
+	 llNgdwTNkIUxdg5RE8Lsri+f+FUXMUqosSPEXysQ6vMq8pch2YE0S0kVfFlM2ATCOw/h5
+	 jjw6uql14RH7e1oMQraygLOiRBEzbcmJfJ1JgwM6BWe+YDtjNAliXUuOsmX3WQuD8Vg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902371;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 From:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Oufvx+hNAVjQmR1Bnnl7vVi+EDHjPLOIyveX48zPJRM=;
+	b=pFuwr/htHZu+fs7tcT/VR6aAG9Zn/0BYcWZ/kdsupc7uw9YkSXf3z++Wgi2pUjRg755c
+	 oI8y7XRHYITAXnegqPUTayuPPUW75SAVHc2mDuxtV3P37IjdQLd4jtuy2kgz72+zbFryk
+	 lnTKMq3MbrQUaPr2BHPfE4Riglbj2UcdFt2ry7OrmmG6/Gjw1M2+9+3YP/RLjfImd3JO/
+	 QmEO8bOzsa25OmjKdr4iwRDXE2z1UpYrlfPaJ7CVTpjMCPkY/07QCrfA7jRXE4SVHsQxz
+	 pOo406GH4meu6EnxAGcmKSh3OeCJkCp+bk6nYfnwIWXjFxNS9VFyCVQwfpGxtDGHWxw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hmrBwqg9;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=dLENaczX;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 31ACF1F00936;
-	Thu, 10 Dec 2026 11:11:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796901089;
-	bh=D+kDd1boVHO+LnRWwi5xZAlp2eiRTVjYfcUHnIXoK+4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=nakpLllhBJ23cCAkCl2Ebqyfyneb4nygVQ7PNz7pSYHq7IKKqi/WAsRM4pm4FAOC2
-	 qXZa6U257e41SEPwz4SPrU7/qvZG4XUFdOJqxNSwq3yycWe+xnxuUJFfFpS9/+92K8
-	 UvvFNirYNeFfqXH1c1ezApwXW/sw48hQ3ci6+y4vyxX38VCe9P/IQsShYOgsTuGPpa
-	 UevrftfRqxteCe1IfhmuVqPZY550J5KMROWGk/AIK+H/r4GZPzK8fd7sQfiXjixxs8
-	 afkkqCz9HumNHiDfm/XxpHVCLvxEN0rHh1c6L3c/A/V8G1TTWrTOcAC4kOrFqsIguN
-	 ssnt6ng8Dfi3w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 865CA51F53;
-	Thu, 10 Dec 2026 11:11:27 +0000 (UTC)
-From: Andrea Mastellone via B4 Relay <devnull+artu72.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 12:11:27 +0100
-Subject: [PATCH RFC v2] Bluetooth: Add a default CE length for LE
- connection parameters
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1E5E606A31D
+	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 11:32:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1E5E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hmrBwqg9;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=dLENaczX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796902370;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Oufvx+hNAVjQmR1Bnnl7vVi+EDHjPLOIyveX48zPJRM=;
+	b=hmrBwqg9L7MN3qaMFRJq0v+BauimtafbGSZkttdAo563MNHGKoGy/sVLPlwsYcaF+Y9tSo
+	ODQfeIfbNWPPhs1sNhQUXCPC48jKp5PwETl5ivNHSvBvT47Nbi1tL7oERTX1JVVILskD8g
+	0xHhd9pvJpYzsLd7SvqpIK65nPxVl6o=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-252-UKce8UhlMOOcTp7whUPeqA-1; Thu, 10 Dec 2026 11:32:48 +0000
+X-MC-Unique: UKce8UhlMOOcTp7whUPeqA-1
+X-Mimecast-MFC-AGG-ID: UKce8UhlMOOcTp7whUPeqA_1796902367
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-492b5408dedso381299f8f.3
+        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 03:32:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796902367; x=1797507167; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Oufvx+hNAVjQmR1Bnnl7vVi+EDHjPLOIyveX48zPJRM=;
+        b=dLENaczXDgCmykK4a45YBtN3DgvNUuuPoZlmtC/tAQltwO+UqafLgJ3IxQGAJmYaC5
+         uSb+dMXt05z3ScGqX/TdV+yz5vBKOBhFS4vGsP7zDCy2jt+mLSGG8QdK1zRTCGy7iU8F
+         ydbuFes+9MqfbmL9GRXGcGunu9y1Fw+HBkRhXvUUL+HZSi5IuxUAIayF+JFz92pvhttH
+         6cFSQK/+2OF7J/ugluA3srKQL99IQG/pZ8deCDntN7hs1dckNO86Wu1xwOWZzYBFGK9n
+         okkK7gDOixH0xO/FWlwiKmkN+ECNYKciarEEw3AW5O3RruKJ7nNzrOREixFzRp1iuX31
+         HQhg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796902367; x=1797507167;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Oufvx+hNAVjQmR1Bnnl7vVi+EDHjPLOIyveX48zPJRM=;
+        b=P3ZUBMUCpAoxtL+9yEhiAg/phnn7n5oGS3tvPzSx2b7i8ujqC5YRFOW5anOojSHDJN
+         m1o+FW3Aoh11mrGLQlEPE1A/UJXuhIfb6ua7Fd7MrHFq5LKSKJ5uoiySrUhNOdTKm6sc
+         oAgoY9crC9MC1U7ag1VR4zygfh1CpTxvU2hn+WwOB49YoWZdqNrv/0H2kdwax2VnxjS7
+         z84l1c3cgjMkFh9JmVE7aUXhX8pw5ElTyAYhgSiwDyJzfQ6PFe5EyaNgLzkQXELW+TPB
+         chblxRfN0WywkguiAhYjHdnxCXvdIx0t9M/LE+qLMXQx4ow6A6NqbaGtnI432wDv4ZPp
+         vh/g==
+X-Forwarded-Encrypted: i=1; AL+hErHIy4RJTPiBG4o1+IBI6hg5WKs8cLWAAEHQWRe3kAGSCckvg6kQeixi/hJazdo9DvIIvlLwbaRwRO0aAxdUXj8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z81ffd/UEVP2wsXh+JRnPhyR8XeT5wpGT+fKl2wWBiVN2wpDxCl
+	8S6O5hfnmdZboILiSuRHWvRx4kDUc9ohQ5lxgQLuq+7OrXDLyO3FlTWluORjxYbuLcuPCMMlAdZ
+	5xtDS7KvbIykucFcOY5NZgeIydrnMoOEkzYvrTXHps8KcAGWKnP109aLCn24YlbayfWVZeQ==
+X-Gm-Gg: AZFdTZcpzE3tBeVkkJNp0hxqxm8GeH/l8bMok2hkwSSQF+RcuQTVRWo8t/EPNp4Rv86
+	Z7dvkPnjsHHlqswltJEHIbbh9ySgPxKC1AkuZW2QEQQeYMG1mUL/SWQUB9jKSqOLXJBUMAqzfoz
+	2B3hqkgazg1FFTglpJJlEuPa99Othm0rb8huLbo7bK3568m9VmBKrZw7Lkg2I7XhmKUWWQ8lzd6
+	pFmML6dZgOexEnjuk0nMPbcvk9fYNDqbXbEtsNqGJpmDTcii/APNF7+1ZUIYyTvEZDdvCxerDCL
+	2mTalTyblhi1LpuROV51YIgfv5T2iVl/W3gdG7O8/JfMo6DkVQvjoMDos3HRyAUPt8+ddE+zx4Z
+	99tjtUAYZFtP3qiNfOXPujxjmU5TLqlcjdfMJWZvbBy9w945hVPRl0+TyMr/SWHfYqdd2qUTEjg
+	NomRQ1ccCOLXAonBZuJd1k2wNI5oTG8YBOLh0i2W6vGLKD
+X-Received: by 2002:a05:600d:8:b0:4bc:1bdd:f603 with SMTP id 5b1f17b1804b1-4bc1bddf790mr25076675e9.11.1796902366934;
+        Thu, 10 Dec 2026 03:32:46 -0800 (PST)
+X-Received: by 2002:a05:600d:8:b0:4bc:1bdd:f603 with SMTP id 5b1f17b1804b1-4bc1bddf790mr25076315e9.11.1796902366487;
+        Thu, 10 Dec 2026 03:32:46 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1ab0a96bsm44099445e9.5.2026.12.10.03.32.45
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 03:32:45 -0800 (PST)
+Message-ID: <bde750ac-a8cf-452f-9b20-7c918b3f6b90@redhat.com>
+Date: Thu, 10 Dec 2026 12:32:44 +0100
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -83,269 +111,44 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-le-conn-ce-len-v2-1-a15b9d02a44d@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/3XNywrCMBBA0V8Js85IHj6argTBD3ArXYRk2g60i
- SRSlNJ/F7p3feHcFSoVpgqtWKHQwpVzglYYKSCMPg2EHKEVYJQ5a6ManAhDTgkD4UQJ3amJ3h8
- dRedACngV6vmzg0943G/QSQEj13cu332y6D398xaNGq0lG3plL4HidZg9T4eQZ+i2bfsBFI4MD
- LEAAAA=
-X-Change-ID: 20261208-le-conn-ce-len-958daa49ed99
-To: Marcel Holtmann <marcel@holtmann.org>, 
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Kyle Pepper <cochcoder@proton.me>, Andrea Mastellone <artu72@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796901087; l=10178;
- i=artu72@gmail.com; s=20261206; h=from:subject:message-id;
- bh=57PdcF6EvGJyPUj3Be6e3lJECtvG3QiDUTbkZzSnkJg=;
- b=667MMMdvZs8VcwsB6BY2lgqnNxEAZSmNLry0gnZG+i29FLopAIB9qHY+iX8lpTFOQnpsVNZu+
- v79rmgmctd1C4cbMmM9c77lg+ussnNLG0C7WrdeCDom0WBj2aLvoLhe
-X-Developer-Key: i=artu72@gmail.com; a=ed25519;
- pk=jWLAt9/65Fgvz8ecvhTzVp77J6wfTvGJvODuF5MRSTo=
-X-Endpoint-Received: by B4 Relay for artu72@gmail.com/20261206 with
- auth_id=1772
-X-Original-From: Andrea Mastellone <artu72@gmail.com>
-Reply-To: artu72@gmail.com
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [GIT PULL] bluetooth 2026-12-07
+From: Paolo Abeni <pabeni@redhat.com>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: davem@davemloft.net, kuba@kernel.org, linux-bluetooth@vger.kernel.org,
+ netdev@vger.kernel.org
+References: <20261207195347.2245531-1-luiz.dentz@gmail.com>
+ <7fc63004-e227-49cc-934e-30aa728e1590@redhat.com>
+ <CABBYNZKGqrkua8r-xogACNNGCMPpa4OUzNLxt-YjiARnt5VQhw@mail.gmail.com>
+ <bd017487-bc0c-4dba-a3ff-0742c05a304e@redhat.com>
+Content-Language: en-US
+In-Reply-To: <bd017487-bc0c-4dba-a3ff-0742c05a304e@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-From: Andrea Mastellone <artu72@gmail.com>
+On 12/9/26 08:51, Paolo Abeni wrote:
+> On 12/8/26 16:20, Luiz Augusto von Dentz wrote:
+>> On Tue, Dec 8, 2026 at 3:33 AM Paolo Abeni <pabeni@redhat.com> wrote:
+>>> Also this is quite large for rc7, is there anything that could be
+>>> postponed to net-next? i.e. lowpan issues present from day 1 and
+>>> triggered at device removal time could be candidates for that.
+>>
+>> Yeah, well I included every patch with a Fixes tag. We could drop some
+>> or skip them and include them in the net-next branch, which I should
+>> be sending next.
+> 
+> I think it would be helpful it you could. If you can do that soon we
+> should still be able to hit tomorrow net PR.
 
-The host always sends Minimum_CE_Length and Maximum_CE_Length 0 when it
-sets LE connection parameters on an existing connection: in
-hci_le_conn_update_sync() (parameters set through mgmt, e.g. by
-bluetoothd), in le_conn_update_sync() (L2CAP Connection Parameter Update
-Requests from the peripheral) and in the reply to an LE Remote Connection
-Parameter Request (the Link Layer procedure).
+I see you moved some fixes into:
 
-With several connections at the same interval, a CE length of 0 can let
-the controller place their connection events on top of each other, and
-then it serves each link only every other event. This happens with an
-Intel AX210 streaming ASHA to the two devices of a binaural hearing aid
-set (Cochlear Nucleus 7 and Nucleus 8): both links run at 20 ms with one
-audio packet per event, and after the update with CE length 0 one side
-gets about 25 packets per second instead of 50, so its audio breaks up.
-Sending the same update with a CE length of 3.75 ms (0x0006), enough for
-one packet exchange, makes the controller keep the events apart, and
-both sides run at 50 packets per second. Android's hearing aid profile
-sets a CE length too: 7.5 ms (0x000c) as both minimum and maximum for a
-20 ms interval.
+https://lore.kernel.org/netdev/20261207195347.2245531-1-luiz.dentz@gmail.com/
 
-Doing this from user space means sending a second update over a raw HCI
-socket after the one from bluetoothd. Between the two, at every stream
-start, one side ran at half rate with about 200 ms of TX latency and
-lost 10 to 30 packets.
+I guess a new iteration of this one is needed, right?
 
-Add le_conn_min_ce_len and le_conn_max_ce_len to the default system
-configuration (types 0x0025 and 0x0026, in units of 0.625 ms, default 0,
-which keeps the current behaviour) and use them in these three places.
-The two values are set separately, so read each once and never send a
-maximum below the minimum.
+Thanks,
 
-Signed-off-by: Andrea Mastellone <artu72@gmail.com>
----
-This is an RFC because I am not sure about the interface. The problem
-and the measurements are in the commit message; the btmon captures and
-the user space workaround are at
-https://github.com/artu72/asha-binaural-linux
+Paolo
 
-Questions:
-
-1. Is the default system configuration the right place? It applies to
-   every LE connection of the adapter, while only some links need it
-   (here the two links of an ASHA set). A per-device value would need
-   new fields in Load Connection Parameters. The CE length is only a
-   hint for the controller, so a global default looked acceptable, and
-   the default of 0 keeps the current behaviour.
-
-2. Should the same values also be used when the connection is created
-   (hci_le_create_conn_sync(), set_ext_conn_params())? This version
-   covers the three places where the host sets parameters on an
-   existing connection.
-
-3. The new types also need to be documented in doc/mgmt-api.txt, and
-   bluetoothd needs main.conf options to set them. I can send the BlueZ
-   side if the kernel side is acceptable.
-
-Testing: the same change as a module parameter (one value used as
-minimum and maximum, in hci_le_conn_update_sync() and
-le_conn_update_sync()) has been running on 7.3.7 and 7.3.8 with an
-AX210 and a Nucleus 7 + Nucleus 8 pair since 6 December. After each
-stream start there is a single update that already has CE length
-3.75 ms, and both links run at 50 packets per second. This version is
-compile-tested (W=1) on bluetooth-next. The Link Layer reply path is
-not exercised by these devices: they use L2CAP Connection Parameter
-Update Requests.
----
-Changes in v2:
-- Split the value into a minimum (0x0025) and a maximum (0x0026), like
-  the other min/max pairs in the default system configuration.
-- Read each value once (READ_ONCE/WRITE_ONCE) and never send a maximum
-  below the minimum.
-- Also use the values in the reply to LE Remote Connection Parameter
-  Request, and fix the commit message, which attributed peripheral
-  requests in general to le_conn_update_sync().
-- Mention Android's CE length for hearing aids (7.5 ms at 20 ms).
-- Link to v1: https://lore.kernel.org/r/20261208-le-conn-ce-len-v1-1-33e3cf037ced@gmail.com
----
- include/net/bluetooth/hci_core.h |  4 ++++
- net/bluetooth/hci_conn.c         | 17 +++++++++++++++--
- net/bluetooth/hci_core.c         |  2 ++
- net/bluetooth/hci_event.c        |  3 +--
- net/bluetooth/hci_sync.c         |  3 +--
- net/bluetooth/mgmt_config.c      | 14 ++++++++++++++
- 6 files changed, 37 insertions(+), 6 deletions(-)
-
-diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
-index a5a759e8f257..e1e4309d5e64 100644
---- a/include/net/bluetooth/hci_core.h
-+++ b/include/net/bluetooth/hci_core.h
-@@ -417,6 +417,8 @@ struct hci_dev {
- 	__u16		le_conn_max_interval;
- 	__u16		le_conn_latency;
- 	__u16		le_supv_timeout;
-+	__u16		le_conn_min_ce_len;
-+	__u16		le_conn_max_ce_len;
- 	__u16		le_min_rate_interval;
- 	__u16		le_def_tx_len;
- 	__u16		le_def_tx_time;
-@@ -2682,6 +2684,8 @@ void mgmt_conn_subrate_notify(struct hci_dev *hdev, struct hci_conn *conn,
- 			      u8 status);
- 
- int hci_abort_conn(struct hci_conn *conn, u8 reason);
-+void hci_le_conn_ce_len(struct hci_dev *hdev, __le16 *min_ce_len,
-+			__le16 *max_ce_len);
- void hci_le_conn_update(struct hci_conn *conn, u16 min, u16 max, u16 latency,
- 		      u16 to_multiplier);
- 
-diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
-index efeeb78585c4..6cfeec532f4c 100644
---- a/net/bluetooth/hci_conn.c
-+++ b/net/bluetooth/hci_conn.c
-@@ -501,6 +501,20 @@ bool hci_setup_sync(struct hci_conn *conn, __u16 handle)
- 	return hci_setup_sync_conn(conn, handle);
- }
- 
-+/* Minimum and maximum CE length for the LE connection parameters sent by the
-+ * host. The two values are set separately through mgmt, so read each once
-+ * and never return a maximum below the minimum.
-+ */
-+void hci_le_conn_ce_len(struct hci_dev *hdev, __le16 *min_ce_len,
-+			__le16 *max_ce_len)
-+{
-+	u16 min_ce = READ_ONCE(hdev->le_conn_min_ce_len);
-+	u16 max_ce = READ_ONCE(hdev->le_conn_max_ce_len);
-+
-+	*min_ce_len = cpu_to_le16(min_ce);
-+	*max_ce_len = cpu_to_le16(max(min_ce, max_ce));
-+}
-+
- struct le_conn_update_data {
- 	struct hci_conn *conn;
- 	u16	min;
-@@ -536,8 +550,7 @@ static int le_conn_update_sync(struct hci_dev *hdev, void *data)
- 	cp.conn_interval_max	= cpu_to_le16(d->max);
- 	cp.conn_latency		= cpu_to_le16(d->latency);
- 	cp.supervision_timeout	= cpu_to_le16(d->to_multiplier);
--	cp.min_ce_len		= cpu_to_le16(0x0000);
--	cp.max_ce_len		= cpu_to_le16(0x0000);
-+	hci_le_conn_ce_len(hdev, &cp.min_ce_len, &cp.max_ce_len);
- 	timeout			= conn->conn_timeout;
- 
- 	hci_dev_unlock(hdev);
-diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
-index 024960e9af66..be0caf570849 100644
---- a/net/bluetooth/hci_core.c
-+++ b/net/bluetooth/hci_core.c
-@@ -2639,6 +2639,8 @@ struct hci_dev *hci_alloc_dev_priv(int sizeof_priv)
- 	hdev->le_conn_max_interval = 0x0028;
- 	hdev->le_conn_latency = 0x0000;
- 	hdev->le_supv_timeout = 0x002a;
-+	hdev->le_conn_min_ce_len = 0x0000;
-+	hdev->le_conn_max_ce_len = 0x0000;
- 	hdev->le_def_tx_len = 0x001b;
- 	hdev->le_def_tx_time = 0x0148;
- 	hdev->le_max_tx_len = 0x001b;
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index 98070f5e8285..9060334f3c31 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -7671,8 +7671,7 @@ static void hci_le_remote_conn_param_req_evt(struct hci_dev *hdev, void *data,
- 	cp.interval_max = ev->interval_max;
- 	cp.latency = ev->latency;
- 	cp.timeout = ev->timeout;
--	cp.min_ce_len = 0;
--	cp.max_ce_len = 0;
-+	hci_le_conn_ce_len(hdev, &cp.min_ce_len, &cp.max_ce_len);
- 
- 	hci_send_cmd(hdev, HCI_OP_LE_CONN_PARAM_REQ_REPLY, sizeof(cp), &cp);
- 
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index ece4d8e44713..8e0e07e86c72 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -8205,8 +8205,7 @@ int hci_le_conn_update_sync(struct hci_dev *hdev, struct hci_conn *conn,
- 	cp.conn_interval_max	= cpu_to_le16(params->conn_max_interval);
- 	cp.conn_latency		= cpu_to_le16(params->conn_latency);
- 	cp.supervision_timeout	= cpu_to_le16(params->supervision_timeout);
--	cp.min_ce_len		= cpu_to_le16(0x0000);
--	cp.max_ce_len		= cpu_to_le16(0x0000);
-+	hci_le_conn_ce_len(hdev, &cp.min_ce_len, &cp.max_ce_len);
- 
- 	return __hci_cmd_sync_status(hdev, HCI_OP_LE_CONN_UPDATE,
- 				     sizeof(cp), &cp, HCI_CMD_TIMEOUT);
-diff --git a/net/bluetooth/mgmt_config.c b/net/bluetooth/mgmt_config.c
-index ccba61f94977..fae9df18b577 100644
---- a/net/bluetooth/mgmt_config.c
-+++ b/net/bluetooth/mgmt_config.c
-@@ -95,6 +95,8 @@ int read_def_system_config(struct sock *sk, struct hci_dev *hdev, void *data,
- 		HDEV_PARAM_U8(hdt_def_format);
- 		HDEV_PARAM_U16(hdt_def_rates);
- 		HDEV_PARAM_U8(eks_oppt);
-+		HDEV_PARAM_U16(le_conn_min_ce_len);
-+		HDEV_PARAM_U16(le_conn_max_ce_len);
- 	} __packed rp = {
- 		TLV_SET_U16(0x0000, def_page_scan_type),
- 		TLV_SET_U16(0x0001, def_page_scan_int),
-@@ -133,6 +135,8 @@ int read_def_system_config(struct sock *sk, struct hci_dev *hdev, void *data,
- 		TLV_SET_U8(0x0022, hdt_def_format),
- 		TLV_SET_U16(0x0023, hdt_def_rates),
- 		TLV_SET_U8(0x0024, eks_oppt),
-+		TLV_SET_U16(0x0025, le_conn_min_ce_len),
-+		TLV_SET_U16(0x0026, le_conn_max_ce_len),
- 	};
- 
- 	bt_dev_dbg(hdev, "sock %p", sk);
-@@ -241,6 +245,8 @@ int set_def_system_config(struct sock *sk, struct hci_dev *hdev, void *data,
- 		case 0x001d:
- 		case 0x001e:
- 		case 0x0023:
-+		case 0x0025:
-+		case 0x0026:
- 			exp_type_len = sizeof(u16);
- 			break;
- 		case 0x001f:
-@@ -444,6 +450,14 @@ int set_def_system_config(struct sock *sk, struct hci_dev *hdev, void *data,
- 		case 0x0024:
- 			hdev->eks_oppt = !!TLV_GET_U8(buffer);
- 			break;
-+		case 0x0025:
-+			WRITE_ONCE(hdev->le_conn_min_ce_len,
-+				   TLV_GET_LE16(buffer));
-+			break;
-+		case 0x0026:
-+			WRITE_ONCE(hdev->le_conn_max_ce_len,
-+				   TLV_GET_LE16(buffer));
-+			break;
- 		default:
- 			bt_dev_warn(hdev, "unsupported parameter %u", type);
- 			break;
-
----
-base-commit: 37d36a7c7d904fe7f4151c575ddebe2111a7cad1
-change-id: 20261208-le-conn-ce-len-958daa49ed99
-
-Best regards,
--- 
-Andrea Mastellone <artu72@gmail.com>
 
 
