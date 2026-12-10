@@ -1,53 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.25.134.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796932045;
-	b=Az5rNgyMuY+Sv+tCFsYcfnSgFXDPfaCKClxSCeA176wdKrux0g8s/lYs5Q1VFNpdxwyL
-	 z/7Ey1ukflB70hbhQFR0v61Zd6OXKFIK35WQHVSQFONDuFbgkmbqk540DKbAsHkq7SXVA
-	 zS0SsTWCwX491DgLesZBcAqPkH1UGMFlxp+zM99ljb9SyHazf6CaJvoydKcflJECfhFVm
-	 aLMRbI16BKbJI2FGx7tfHWETXFnbwqDV338gK2tmdVaFUXHT0Qdv5stMsJeNqEK8e9keo
-	 Hi8j71j/5CaY+SMQMznyPMWRnRXoCvHJTB3HeEXFom76ZEs7VugdltUWd9VIdDrpxoA==
+	t=1796933307;
+	b=uaJj/MTMrKitni6sMBapbd1qXm7ThY8Xxp2/zwU3yoK45i+0+MDqVbuz2XewwWebUnDh
+	 l7nB+BM8qw16SLDM1nxBV9Qo/q3H6byPMPTrm31c3JkkZm5d0DL+2/+GGNx0fWBeRwrlZ
+	 0o0CdgwhTADjbddMxjKmtOTPpKLsHdfyFHco1Z9A+ZuxjObkE4PRp6BP1Wxm9nHxFZ8+H
+	 DvsxpRkjOcziwV+1veB3cJUvCnLDnfWWSuDhxK6ww/ZYGS5AElhtIDWRmtdpZkOVY6MQT
+	 FUBBeNaXalNDGhDSGq8hS2uhqlS/SldHLo/yEvW9+k0DnC43EqpkkhDQOX0oEZdol1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796932045;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:In-Reply-To:
-	 References:Message-ID:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-TOI-EXPURGATEID:X-TOI-MSGID:
-	 DKIM-Signature;
-	bh=0cZZha5sLHZwiMD8WRx7MgC99/53sNZ4NmZ76dx5YHc=;
-	b=LXDUqzOkjDw4kPVn5qxMvkHqBLYx7KiIYPLr3A3RJlwhhUgfayr3212VdE8heTVPhA3Z
-	 QOxp8MmJbuPPs1WodftJnjZv5EtOV8JpGGVKOvrxPRhJnM9SHK8h1j/w74J18cXwMiKh/
-	 r+LNrH2JAU3DBbb47Vg2J6wfckPLRSfBIdLVddbTpQ0HQ09cYXfDJFBDpXNGZxVhD25bs
-	 0eaLbQx6F82NiymReOD48f8v5ff5DvSAMVBCNYQ1xlzeskQv492BxmeV2hDMJeHYx30IT
-	 tfith6F4g+iz+f/7RgOplONEIkMKw38X/pVpWser00m8lJoXUWMHBeEw1JQULdrWn9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933307;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9eL506apYT2P7aTSWtxXbAQ+PAH2+VhPvCFKWD+2914=;
+	b=xeExTPjJJqJLfw+fGCG3lU3A2QHC03+ywOtMW9DU3MoYEDMXTurLhhKm4s8iictXniqH
+	 bfaQ3FsMLJ3/3rwXAvrUuCtQurKFEwizO9yOdM5OzPfEZPEx+Gqln/MJ43qO2/sl+gign
+	 UHBgK8HYENH/lBiRRLGhk44MIikPTFNcRHbwUfsPW8TeSd9Hv5+bgguoHWhlI4rffRskY
+	 7KehOImsRcsDYyW34QY0PQ2XbTSDNSQNxiV3t7FHUN8rvxsS55OWQKYoxiG3H0KL0c1IM
+	 zN+lAWrQ9YmuHztgabkux6UH+1geyYy7/M3sEAiO5BchWe+PP1fHhgNaCQ2EqCdqMOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=t-online.de;
-	spf=pass smtp.mailfrom=t-online.de;
-	dkim=pass header.d=t-online.de header.i=kessmeier@t-online.de header.a=rsa-sha256 header.s=20260216 header.b=X9Hhqskf;
-	arc=none smtp.remote-ip=194.25.134.19
-Received: from mailout06.t-online.de (mailout06.t-online.de [194.25.134.19])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zJyAe45g;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C7B5606A31D
-	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 19:47:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C7B5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=t-online.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=t-online.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A547E606A32D
+	for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 20:08:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A547E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=t-online.de header.i=kessmeier@t-online.de header.a=rsa-sha256 header.s=20260216 header.b=X9Hhqskf
-Received: from fwd70.aul.t-online.de (fwd70.aul.t-online.de [10.223.144.96])
-	by mailout06.t-online.de (Postfix) with SMTP id CC51B110D;
-	Thu, 10 Dec 2026 20:47:14 +0100 (CET)
-Received: from [127.0.0.1] ([78.54.96.237]) by fwd70.t-online.de
-	with (TLSv1.3:TLS_AES_256_GCM_SHA384 encrypted)
-	esmtp id 1xbk6i-32JTYf0; Thu, 10 Dec 2026 20:47:13 +0100
-From: kessmeier@t-online.de
-To: Zijun Hu <zijun.hu@oss.qualcomm.com>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org, regressions@lists.linux.dev, Marton Toth <marton@martontoth.dev>
-Subject: Intel 8265 (8087:0a2b) also affected by 3efdadae3a25 (Transport_Unit_Size = 0)
-In-Reply-To: <1796755965.e9e408db17dc@martontoth.dev>
-References: <1796755965.e9e408db17dc@martontoth.dev>
-Message-ID: <8ae088be-b298-4f6a-8919-ccf81ffe06aa@t-online.de>
-Date: Thu, 10 Dec 2026 20:46:48 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zJyAe45g
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-387609bc451so1269855eec.1
+        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 12:08:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796933306; x=1797538106; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9eL506apYT2P7aTSWtxXbAQ+PAH2+VhPvCFKWD+2914=;
+        b=zJyAe45gdDkJpznFHZHvdXDwf+2aivqc8xIMhcZ4VPpSgCuEIfZPpjFz45rs8rslt+
+         MgO+K+Q3W6wxoUPxpdNf3j/b49RMXIz5R58WlskvMb+O2qCXyF1SWRDace7rOwAgFfIc
+         lk7MG1nuWRWzC9dA4g6UdfUV9ymJGwlD3MfvnW6DJ7bjcoEcBNbwo8OyxVaPuwOpeQoz
+         pPgJwvRr4Gjc0u4SgMSO+hKcli8vzo/AcYh3laUtyqYW/1rJavDtVqCjr37XY+8fRFfS
+         x8+abyGZiDZFO4Ti8J0nQDhEjoxhn6fCUGONcQZdgdDsEpZL8S8DAvI8tXNe8McUvpD+
+         s3tA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796933306; x=1797538106;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9eL506apYT2P7aTSWtxXbAQ+PAH2+VhPvCFKWD+2914=;
+        b=U+/qLdCdEl5igv9DkZIL2tJZADhIbF+o07z8SaYPvSVz3EZWjZKNX7gFaOIPEZBvri
+         QPlzQ73uEClOelzWgJs/AeaSr87J8JyGnyOj9f8WF3zHMKIqKwYnQ41RVFEOhI2mfcs1
+         EyvohZEbt8SPYME7INwDY8Imljsgkaus4PEN7SdZsRB76Q50tvYbfjIeO1JQ/prB/fu8
+         +u4gonWqxjmMG4qHDbCdZCoGEaTCO9SzoF2vBnDMeopGq2rmzb3QWlBcLArE8Pmb6D65
+         NBju5EnZJCxwtpJmXx6p4nMKaljB5bhjH+QGpZ1H8Yw4zIj7Q1Hke5bJQY85xT6FqnGm
+         uQag==
+X-Gm-Message-State: AB4q+uFOHXpnYG8v1My7XzlPBhmtfsyvyhgeUJzdR1HlSwg8x8G8midw
+	zx3lWA3AET130NrNXbWcilum5JeEGsRmiHr09D/V1a1frHUAlcUDhoDA
+X-Gm-Gg: AZFdTZeiFk7pel1jl5Z1m6zWvRe7q5oJ7ZTkmQVK4TZTp69bJnDnuaZg5hYpnFPbsy0
+	brappdfSKaqynoRP/PzyaQ11ez0YL7pca0NMt2VXNPjgr1whOSLx8Ibl1gMC5XUCkAD5K56V0Dy
+	yVxPN321cC1Vx8m8y3zwOK0CQdok7u1e8bbD8kL28x11FYYkGAi2exWcIRjX0q87rmlOm3pmt+K
+	nKFyMDrqZDUdOHB3mW64+LoCq1cGbBZJ8TY4SgLo76W9CPo9VZdtCBnwnuOBQwxyWaPQoh2t9I4
+	fJ9BJozXHdySezYPCnq/XYphGqbus2rcE3VyB8+80T9/QjaJlyJ46Axm6cFnywoGeVrFM37OmFZ
+	q3H8VzUViBZVUHj4wQ0re1+We6T3/EiR91gXKSspKrNeM6KPUre1qusWTPW0OKCpTbz9d1tEBcn
+	fxO6nRofZ9/I89NRvbBhDVA38pPj6M8ZpC59npq78pXLxt3FCTtNL+UP7wiUpLUkbYHOaESfqFK
+	fOs5D43DcTtpK6YjkkIeH6PoGK1iWm7RMZYoFdwfgTIS1RgXmfgL0h5/t4gawRwcyGYLvMW3+0z
+	52bqke+a2bN9+VYAaZcI+/lPM3Fvogw4BhSi3LgrbuBe/tM=
+X-Received: by 2002:a05:7301:3d0f:b0:36c:dd3b:a3e4 with SMTP id 5a478bee46e88-389e3d6a4b5mr78056eec.3.1796933305529;
+        Thu, 10 Dec 2026 12:08:25 -0800 (PST)
+Received: from penguine-hp-laptop15 ([157.15.88.34])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e35bba78sm414717eec.25.2026.12.10.12.08.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 12:08:25 -0800 (PST)
+From: Swapnil Shinde <shindeswapnil028@gmail.com>
+To: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH bluetooth-next v3] Bluetooth: btusb: Fix RTL8723DE warm reboot
+Date: Fri, 11 Dec 2026 01:36:40 +0530
+Message-ID: <20261210200640.24861-1-shindeswapnil028@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261203053310.7542-1-shindeswapnil028@gmail.com>
+References: <20261203053310.7542-1-shindeswapnil028@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -57,48 +97,12 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-X-TOI-EXPURGATEID: 150726::1796932033-F5FF8A2A-B8A716FD/0/0 CLEAN NORMAL
-X-TOI-MSGID: 006e4c41-d8b9-4ece-b043-085f26a68e30
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=t-online.de;
-	s=20260216; t=1796932034; i=kessmeier@t-online.de;
-	bh=0cZZha5sLHZwiMD8WRx7MgC99/53sNZ4NmZ76dx5YHc=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=X9HhqskfNIhvSJJIQsQx3Bc/VmVTOsJZkP1S2nAhaprXEzbYUaubQROhNzLIRIDJm
-	 sc1kLLl9UAvARx2zhFHQR+bdmgNt3rY9eOBRWU6zWME2gu8zvjf7GwD/VhKz57Gc53
-	 NlnOQATcX/OxyKLTN+GS53nvpxgcpsv+AIa+LyYAKV3ALVxHGwsKA5c84Z0enWnMmr
-	 DaXO32iDu15lXgEc/RdmPjPvQihqOJOmubXE7zJdvJYchMqbhUv/uWVVTWhfb2Eqne
-	 upbvV49FSontTH5Q6HV3gIF8Y43tqFPV/7fb8xLK8Jdm0CcATgRYzJBpZ7zFa5EMpA
-	 y/+q7pweV+wug==
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Gentle ping on this v3 patch.
 
-one more affected controller: Intel 8265 (8087:0a2b, hw_variant 0x0c
-WsP, firmware build 19 week 44 2021) in a ThinkPad T470s, kernel
-7.3.8-arch1. 6.18.67 carries the same backport of 3efdadae3a25
-("Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for HCI data
-path").
+Meanwhile, I tested the same change on Fedora (7.2.11) and after
+upgrading Omarchy to 7.3.6 on RTL8723DE (0bda:b009 / 10ec:d723);
+consecutive warm reboots recover consistently on both.
 
-HCI_Enhanced_Setup_Synchronous_Connection with data path HCI and
-Transport_Unit_Size = 0 is rejected with "Invalid HCI Command
-Parameters (0x12)", for transparent/mSBC (T2) and for CVSD (S3).
-HFP has no audio.
-
-I sent the command by hand over a raw HCI socket on the same ACL link,
-changing one field at a time:
-
-- exact kernel parameters (TU size 0): 0x12, mSBC and CVSD
-- same with TU size 1, 8 or 16: accepted, Synchronous Connection
-  Complete success (eSCO, air mode 2 and 3)
-- other packet type or coded data size, TU size still 0: 0x12
-- legacy HCI_Setup_Synchronous_Connection: accepted, eSCO up
-
-So this controller needs a non-zero Transport_Unit_Size even for the
-HCI data path. A revert, or a quirk that keeps the old values for
-Intel controllers, would fix it.
-
-btmon traces available on request.
-
-Regards,
-Jens
+Let me know if anything needs adjusting.
