@@ -1,101 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797015481;
-	b=qSUpuzh1+IhVpuDjYcqvPruFchtd/7czu7ctocyQKGkj3/3PFTxj1KlOZGSwUcdgEcbN
-	 VT5E6alxOGE1c4qk2r6q/M0gYyYjxQp/x/PHKQAu5sDV4QqsXB0FBF6iJKQn1sQRhOCOA
-	 zDTjZEJAzXx/xUuFtSJIYy8AAiAkhBGp1lIlutUFShJtPPiNKn4VV/qVUiRSwvTuUOzyt
-	 wg1hYW6YFIYTAipMqnOHxV7rxII26SYdTfVLuRPh5eCmeQOSBW4ANLDY0xL4iQgg8sZo9
-	 qOWFFsaZd9/Yo2y9vwQNb3Z0vEQsTYWnA3cPjsE+Wi/lYPlDQjsZ0B4gGoPaqnvUDUg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797015481;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797015864;
+	b=3Rnm4FB7j9zBiD0j2O0FRs48hqXZWYlTCou+D7uey1bdV4teVz/RI5V3ktmSJOfRUoiI
+	 eFDfZtaqzEwdzxjtbmfxuHF8G8+ueO8RSitlT0DR0bsGOfuu/GI8kE+00DT+LUCWUtRmT
+	 tRrh3GWvbTNzWr97kwmFjnNX8rSZwA8nWzqahoWryREpieHw0KirBW+XsNcuVY4HVuGVf
+	 UF1dEUZaONOGoFofxhryxDxRCmELFIiRBORphyKILXXYaPOC1S7TZzkDFqhpeBcqZBh9K
+	 tHizhvILIm3Rzau35e/6pUZQbF/hXEpVHBfTt2z48sUQr/MLVs8HEeSto/Tn4/j6m/Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797015864;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=y6jx++k/mhRF9vFrHCRztqAUNyiJ00dV5AY/mu4QgxQ=;
-	b=NQF/FNTCIEKHicNHztvEMcd/RpIO6iiRnx2TCLpH6DXb26iO4ov1VDyTe4auXf9WTJ1D
-	 UA0IPEQ1adMETKJU0Ih+btUSuyUAcI5u5+5urUETkpOEWPKvsuH1Ns5SU5fHC6Ft+xPjD
-	 a4FE5Kf/3w/RtqbBm5QpVrEGsIVv8FkJ19NbLH6GP4wWeEH8uvAt/03kNu7RBY1Q9DmkU
-	 feQtyKv771LE8ew4xDz3ZES7rYNxK0oBnmRaGf4NbTPv11k7rsmZH/gVLewbJrcHOl7m8
-	 NUIq6lCzlmyiwxRgxtnAvILYdV36V0TW+eGHKtSuwBF3+X13LpRKMqpnBEw8+2AVMTw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=9QuT26vF4kGJA//pSV77PsDt8B6leq2UhjxWgEpbE6Q=;
+	b=E+oVX/SDuRY5irQFgWWxQjUUTuEI5IJtUecC2qrDHAi5fBT4T+UhHZ8bKBFuG4Bkuqul
+	 5cRcqE+oPhegvp22KggTc+N9xWoZprh88riRZMfWVc65QLxMEHZGeV/W2VJvOiyeUPN1C
+	 /YaVS/s3zNmDXPgYAi04NvVI+X0uOVV+e0YF3+Bx33LUdvkFQGb6gU1d1ANJMjv0gRClV
+	 +s1Xau/UiV4cl5MemGJ/zU9ah0VSzzSoGo03yl05VAKHbuB7EB2YRrHx0tgEavfLo02Kn
+	 nLa893vPj7Hde/+BeKOWBirbBYtrrVAxI13oSrJHVp8MDqE9yWsND7qkv1aTRH6ydBQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QobGt2g9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
-Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=upbVISBP;
+	arc=none smtp.remote-ip=209.85.222.42
+Received: from mail-ua1-f42.google.com (mail-ua1-f42.google.com [209.85.222.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E04A5606A31A
-	for <linux-bluetooth@vger.kernel.org>; Fri, 11 Dec 2026 18:58:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E04A5606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16747606A31A
+	for <linux-bluetooth@vger.kernel.org>; Fri, 11 Dec 2026 19:04:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16747606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QobGt2g9
-Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b4d5e645d1so8870437b3.1
-        for <linux-bluetooth@vger.kernel.org>; Fri, 11 Dec 2026 10:58:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797015480; cv=none;
-        d=google.com; s=arc-20260327;
-        b=rsvRJuK0CT4jALRo1fetpVPRkGlxDCK4JJuqewcbxgD6bFKBY0c2eyrIjOzzzWIec5
-         mmntE6pSMvrxcFem7sGCjFyMfVbttQDMZ1M9Mg1CihHGYs0EaM4Hv8APhPw8gEPTZKgQ
-         mSsFaHhnytucKMxPl1tkJbu/WECEKfLbB2A0QtrXVjGPnW7DLe2MQkM7SIrj09vbVNqb
-         MGFGQzzwNSgAeMh/8YfYYVDPG5dMH/F965yx6NpV9rKjseV6iK45wAJjWiW5+5zhU5Jg
-         PAvVAvLKeZFR+Ho0e/lYTJIckc7JYsHP5HVTa5sYOlvT4gThJnTE6ukK5cEpHlZGXE5J
-         8Y9g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=y6jx++k/mhRF9vFrHCRztqAUNyiJ00dV5AY/mu4QgxQ=;
-        fh=34JG2OVXbji00uY9fxJs70yAwDgO7pfsVtxIpAcuvlw=;
-        b=ehcWpQP92Dkz4B6NCAXv802dUi4vZ9Cykip3zCzlBGr8PudXQxm9rwoet+EooWxqLl
-         UXOrt5fSY+AatukJlgurxak6sCEtf2wvAtDQQ9Z+pQSk+D4eT6iFKZhFIoWheIxy8wyh
-         ZMKhYce/ApEwJB5F6P9XE+Db/Su8hpTV0MVaitPw2LB0xUGCu4L2btpfkx0ECUmDtzdB
-         mXsxEVxPSUM7VfuoeMQRi99qm+Ar4vvrGX4BbUKkh0sfnCp160Jm1+2pYTJ5+SIU5UUX
-         /hKX/H70/SCGEkQIZbrVzmM1vqub1R3Z1CiedcRIUYLLDQivyd2WrhaZTDolpDkV+LSU
-         lRQA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=upbVISBP
+Received: by mail-ua1-f42.google.com with SMTP id a1e0cc1a2514c-99e0db26c4bso325332241.2
+        for <linux-bluetooth@vger.kernel.org>; Fri, 11 Dec 2026 11:04:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797015480; x=1797620280; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=y6jx++k/mhRF9vFrHCRztqAUNyiJ00dV5AY/mu4QgxQ=;
-        b=QobGt2g9iSMM+X6KTZiodorinowDL/4hUrvNC012UHgl6mZ+/a4GFem5jJq3o95vU2
-         qhF/CSngdvk97M6frDWkYFMQRFnTeug+/w+AMOVX5HzzJzJynrS4FIC9TfR/rLAKkO8d
-         edcltw3vpNi1q0TKICV+mBxMb9FbgElVLBP9iHooELbIuiNXCC6iWWlQn5VDqh2ygH0y
-         WbFbqc+P/vuE2/I7mTuJyGjoU4aL3wy8kdHccaWHtdBV65Ps2GF3N744p2vjnBRQiLil
-         izcJOZCxaIyjEEoHeDwfh+z1WQ2qjaUbfuMzolpiFfvUY3tZaEr3B4CpP4XrpvbETxUl
-         69XQ==
+        d=gmail.com; s=20260707; t=1797015863; x=1797620663; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9QuT26vF4kGJA//pSV77PsDt8B6leq2UhjxWgEpbE6Q=;
+        b=upbVISBP8Gkb6db3+02bHG0rVxbMyrQFVSn4rpcC2oJqiUGeF13x676EC1f8xyq6Pv
+         sDvzaB70xCRhAN7aFN5mmd15RnJ8qZfBeorSV5oFA/qsg4Hna11qKINitNfRQ5CJ5GLP
+         pcUzH9M1pD2X1GnyLyYgmRf0zF5qoWk60jIbUK+QUuCCmR7fJqUtG356ieXexw5qKo/f
+         YFO8nyOuciM0dWB9pIFtxPzXsezcmH/MblQhcdYPceb1txPiuhsVUKkO9L7f2hg45H+n
+         mOPz0OWlF0p3KVMVxETV/xuF81oDaxcTqB0v5Or5fz0+j8ijd+pHwnGWVrIaXEbLLvsE
+         OXaw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797015480; x=1797620280;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=y6jx++k/mhRF9vFrHCRztqAUNyiJ00dV5AY/mu4QgxQ=;
-        b=yFZ9RUlLwVW1IFgu9pxeMLpuE5Xrl6z8nThXUoeUl6xmngHeBBT3rPa4t3R2X4ez6I
-         KnSwfTB4zrpQUogDALPObn54t4y05TlXOMVMtJlJYqFcN39q48ntf7SHZPx5PzP7kLVW
-         TmjRS2M0EiEQOAAhDhrc3NrHjSpkP2RfakbZF64D/LyLaXyUzENAICm/U5ST594nHR5v
-         GbBZRWBrgvl4uqpTLIoKSgZGMJ/m1v1Y8dFdxj6Bax+DG8G8ZJqAPmDZYuHK9/pMql11
-         fUBdCbdP00LPgQT4afD3KNLSEFpYEZjZ9PMuR2DcRrZaNA+gzAwU5BbTrspDF8RvhAgX
-         MGIw==
-X-Gm-Message-State: AB4q+uHq36s2UFT7W2p2nvNKVwfV5wiccik1bTscYjHqsS2raJuyP1FF
-	UaDXZKhOZmkEq4+M55HXf0KlVhb60NytPZ/LpYG9whiSVTaXkyKAnF3yMsBXCAsXjdKot+OjUIg
-	4zzd9qnWPGYsUXCXU8McIXQZku2QpgmA=
-X-Gm-Gg: AZFdTZfFewY9dK8tuP1kIuSlUVL3DLo1ThySW5rItcv2VkVr6vUrhXp56Oslbe8wRld
-	FhEYs0jldet0CMRic5X8UYvOQFhPytrjhgrGHArmnZg21rVT5fuavExP3y0wgKW4qK9MknmmOn/
-	pyYwNELsQRvcBrZ4nruhn2N3qbpvd+Pt+njAqtTxAVdejnh+0nXJ1B8XVC4plO5dDAdsYcFTUhS
-	5riCJUbCftO6RfO5oHcbfkFDXrvjrieUCbbQZgahxjQ8F9sJSB/cirhjbrsOb4KOq32EqY6Csdt
-	V0ASAggJdaQ8qLkU0ejgewNbjzUvFzIcOrITPjvsRZWsm7v/qmOoGW3gAOZQ6OsAat5geTG8McA
-	oGY3Q+R8g3Hr9xe6az/DzbTBBgp1GYTx1To3MKzP3/ZgLVuNX7Wzlx9A1WGTSIa4Bdi77tp6glK
-	z0gv7BAcwexIdrLcpV2Xa9Kq3S2b7idJF/gdEyWWQkHYyCc72REYJr4dqkT0DOgRw4ay56vp3VV
-	GrrDw==
-X-Received: by 2002:a05:690c:1c:b0:8a9:e801:231c with SMTP id
- 00721157ae682-8b75ea7c9b0mr14970717b3.20.1797015479846; Fri, 11 Dec 2026
- 10:57:59 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797015863; x=1797620663;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=9QuT26vF4kGJA//pSV77PsDt8B6leq2UhjxWgEpbE6Q=;
+        b=DV0NxyQSC0G3ZGSad0IPnjUmZ8SrB+0dfU1/MpANHDWDDpKgym18Ngj8Dx2bdAl+11
+         0M7od3EkFPmbogcEsAqXCc+cxJaEv4nWqi6MsWoncGv9odr1PC6Ofm1K54xCm6gDtz4W
+         nuRx7igYfRIZvGh8unX7wAHWLrPAdbyvQlH1hAYjdCLjmeSrgRD8RBpFbD+AMmegr9sA
+         yTDEFeNYKRcspEHBoj5Gv+ocXYqp0kUXrcYrcPXNHXq0PRFtHlx8ZdxQ80ohRjYJd5JP
+         FnUw4JPVsQkhJauqFJh7vJlDKI/iyInmFAbeXf60VY6lKpk8HhuQIuIM6ckFhd9VITEg
+         lJVw==
+X-Gm-Message-State: AB4q+uH7KtL83UqCT4UUutI9Ivhc0IuNcQPQRqwjSj0YziO5jxG6bIUI
+	4SL8pZnbYx/A1EHX5PSCn2L1Ww4sS9OXm8+iPOiKwmkKLSKDzfPTCUkDEn55oIG+
+X-Gm-Gg: AZFdTZdgM6z30ek66wXp+yfTN/xbJPjjmSvi9Sec2TbdXvtZBeSYgIfT56JuoePwABZ
+	YaVeC9xCikqjyXuMxDm41iaI+b1mPsYzvIVXmZM+8H0INqzrutUvP4njHiGavnW2gSCvMzT4Xmw
+	JrrIRVdyzMPrIl8yBMg7eO0j7b1QqwkYB+kGaOFiobTC3GLnkuFjfUb9y0H0kItNAZgl7p5mC4+
+	k8CnCwUOslzyNqya6GLuE0N32V26qJlnhb3Zg7Bh9crY8TSOuGv/iEsA2uvJTOGnf3WE0KBonmC
+	D0aOfhnpbC+6eD7+mfzqlislJ+bQb1NuQKrzGKe0+DCqeTyq+nGyWJ/2GAnykO/CMa423osZTYG
+	HAjvrWtnyInpt1Ee5BAP5VdtuZhPqNkQn0J8bk+KLk1REMp/w6s9AvjEUaR979BeOoyGp7AdHY7
+	S6tWobLp+1tH4H03EpP/HgBLlOboNqSTjn/t9bmP5EXEApyAo+cIvfJDrqipnNuU62h+RDY2VTR
+	Ttsevr2aqxT/35HdlFEmIe9geisV0aIdYz3/bdmOs7vcARrOos5nZzypAba9xejHIUdv962DsKE
+	xIhZoPf5QVABdZ48Mm3vvSAFQpz6PNsf5iFoNgVfs8FX+uMe16BTtnyVM+jnq+jYQQR7o8Vfqxt
+	lTxPhWDKTyX3U0MvLiIwDhSeZXpYqxNH6Z8AcPodDglihWMsdicFkDBCDNNmyzBKquYDkSWRNud
+	LRbA==
+X-Received: by 2002:a05:6102:2912:b0:7da:dbbb:2e3a with SMTP id ada2fe7eead31-7db731971bfmr2469253137.17.1797015862794;
+        Fri, 11 Dec 2026 11:04:22 -0800 (PST)
+Received: from lvondent-mobl5 ([72.188.211.115])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db72d5b798sm1405535137.3.2026.12.11.11.04.21
+        for <linux-bluetooth@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 11:04:22 -0800 (PST)
+From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+To: linux-bluetooth@vger.kernel.org
+Subject: [PATCH v9 0/3] Bluetooth: Fix discoverable timeout and broadcast sink QoS
+Date: Fri, 11 Dec 2026 14:04:10 -0500
+Message-ID: <20261211190413.7250-1-luiz.dentz@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -105,113 +93,83 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211062837.22768-1-cochcoder@proton.me>
-In-Reply-To: <20261211062837.22768-1-cochcoder@proton.me>
-From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Date: Fri, 11 Dec 2026 13:57:48 -0500
-X-Gm-Features: Aa3M54p823R0PiRif1eKsS3FZHsucIuePK97pyfH_B8msxR2HGbVHJ03DXaNIf4
-Message-ID: <CABBYNZKiXzgaCd+-VK7YXx+Q_qW6NYCKHr_ya+fXwwfGoEwTLA@mail.gmail.com>
-Subject: Re: [RFC PATCH BlueZ] profiles/audio: Request ASHA connection
- parameters at attach
-To: Kyle Pepper <cochcoder@proton.me>
-Cc: linux-bluetooth@vger.kernel.org, 
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>, Andrea Mastellone <artu72@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Kyle,
+From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-On Fri, Dec 11, 2026 at 1:29=E2=80=AFAM Kyle Pepper <cochcoder@proton.me> w=
-rote:
->
-> Request the streaming interval after ASHA attaches, before the audio
-> client calls Acquire. This gives the controller time to settle the
-> interval while the client prepares playback.
->
-> Keep the Acquire request to handle interval changes after attach.
->
-> Fixes: c26389c466a0 ("profiles/audio: Add an ASHA plugin")
-> Assisted-by: Codex:gpt-6.2-sol
-> ---
-> Base: BlueZ 7059c22db485a2586c274a810df6489b011264b6.
->
-> Observed on the same kernel and audio stack:
->
-> Metric                         | Acquire-only | Early request
-> ------------------------------ | ------------ | -------------------
-> First 20 ms request            | At Acquire   | 6.1-11.3 s before Acquire
-> STARTs after a 20 ms update    | 0/6          | 4/4
-> Worst initial host packet gap  | 147.5 ms     | 40.3 ms
->
-> The packet gap is measured within two seconds of each ear's first
-> START. These are host-side measurements. The early-request build
-> also gated START on the interval and retried interval changes.
->
->  profiles/audio/asha.c | 16 +++++++++++-----
->  1 file changed, 11 insertions(+), 5 deletions(-)
->
-> diff --git a/profiles/audio/asha.c b/profiles/audio/asha.c
-> index c593248..2d6840c 100644
-> --- a/profiles/audio/asha.c
-> +++ b/profiles/audio/asha.c
-> @@ -65,6 +65,15 @@ struct bt_asha_device {
->         unsigned int resume_id;
->  };
->
-> +static void asha_request_interval(struct bt_asha_device *dev)
-> +{
-> +       btd_device_set_conn_param(dev->device,
-> +                       0x0010 /* min interval =3D 1.25ms intervals =3D> =
-20ms */,
-> +                       0x0010 /* max interval =3D 1.25ms intervals =3D> =
-20ms */,
-> +                       0x000A /* 10 events' latency */,
-> +                       0x0064 /* 1s timeout */);
-> +}
-> +
->  static void asha_send_interval(struct bt_asha_device *asha_dev)
->  {
->         uint32_t interval;
-> @@ -193,11 +202,7 @@ unsigned int bt_asha_device_start(struct bt_asha_dev=
-ice *asha_dev,
->  {
->         int ret;
->
-> -       btd_device_set_conn_param(asha_dev->device,
-> -                       0x0010 /* min interval =3D 1.25ms intervals =3D> =
-20ms */,
-> -                       0x0010 /* max interval =3D 1.25ms intervals =3D> =
-20ms */,
-> -                       0x000A /* 10 events' latency */,
-> -                       0x0064 /* 1s timeout */);
-> +       asha_request_interval(asha_dev);
->
->         ret =3D asha_connect_socket(asha_dev, cb, user_data);
->
-> @@ -500,6 +505,7 @@ static int asha_source_accept(struct btd_service *ser=
-vice)
->                 return -1;
->         }
->
-> +       asha_request_interval(asha_dev);
+This fixes the discoverable timeout leaving Inquiry Scan enabled, and a
+broadcast sink reporting the QoS its socket was set up with rather than
+the one of the broadcast, e.g. a 40 octets SDU and a receive MTU of 0
+for a 48_4_2 broadcast sending 120 octets SDUs.
 
-I would wait to change the interval after discovery is complete
-otherwise that would take more time, perhaps bt_asha don't have a
-callback saying when it is ready but you can check how it was done
-with other profiles. That said, if the devices combine more services
-and those services end up requesting different intervals they may undo
-the intervals requested here. In short, this doesn't guarantee
-intervals will remain the same for every ASHA device.
+They were found, and are covered, by the BlueZ functional tests
+test_gap_discoverable_timeout and
+test_bap_broadcast_ac13_transport_acquire.
 
->         btd_service_connecting_complete(service, 0);
->
->         return 0;
-> --
-> 2.56.1
->
->
->
+The series is based on bluetooth-next commit 683a8aa7362c ("Bluetooth:
+L2CAP: Keep credits from completing security upgrades"); it uses
+struct bt_iso_qos_ext, added by 55d94a757e06 ("Bluetooth: ISO: Add
+extended QoS with the HDT rates"), so it does not build on mainline.
+
+Changes since v8:
+ - Patch 3: stop setting the encryption of the PA sync connection from
+   the BIGInfo report without the socket lock, as the PA sync socket
+   now reports it from its own QoS.
+
+Changes since v7:
+ - Patch 3: report the QoS of the PA sync socket from the socket, which
+   the BIGInfo updates under its lock, and stop writing the BIGInfo
+   into the QoS of the PA sync connection, removing the race between
+   the BIGInfo report and accept(). Map the LE HDT PHY of the BIGInfo.
+
+Changes since v6:
+ - Patch 3: clear the HDT receive rates, which the BIGInfo doesn't
+   report, and update the QoS of the PA sync from a BIGInfo received
+   during the BIG sync once all of its BIS are accepted.
+
+Changes since v5:
+ - Patch 3: always take the maximum SDU from the BIGInfo, so one of 0
+   falls back to the Max_PDU, and keep the receive QoS and framing of
+   the BIGInfo when userspace sets the QoS of the socket.
+
+Changes since v4:
+ - Patch 3: track whether a BIGInfo was received on the socket, with a
+   new BT_SK_BIG_INFO flag inherited by the PA sync socket, and set
+   HCI_CONN_BIG_INFO from it whenever the BIG sync is requested, so it
+   is right for deferred setup and repeated BIG syncs. A BIGInfo with a
+   maximum SDU of 0 no longer overwrites the SDU, and the Max_PDU is
+   used if the SDU is still 0.
+
+Changes since v3:
+ - Patch 3: use the Max_PDU as maximum SDU whenever no BIGInfo was
+   applied before the BIG sync was requested, tracked with a new
+   HCI_CONN_BIG_INFO flag, rather than only when the SDU is 0, which
+   it never is as sockets default to 40.
+
+Changes since v2:
+ - Patch 2: point Fixes to 0a766a0affb5, which made the QoS of the
+   listener be copied over BIS connections.
+ - Patch 3: fall back to the Max_PDU as maximum SDU if there was no
+   BIGInfo, and stop updating the QoS of the PA sync once the BIG sync
+   is requested, as it is then in use by it.
+
+Changes since v1:
+ - Drop unrelated devicetree changes included by mistake in patch 1.
+ - Add patches 2 and 3, fixing the QoS reported by a broadcast sink.
+
+Luiz Augusto von Dentz (3):
+  Bluetooth: MGMT: Fix discoverable timeout not disabling Inquiry Scan
+  Bluetooth: ISO: Fix BIS receive QoS overwritten by the listener's
+  Bluetooth: ISO: Report the QoS of a broadcast from its BIGInfo
+
+ include/net/bluetooth/hci_core.h |  1 +
+ net/bluetooth/hci_event.c        | 25 +++++++----
+ net/bluetooth/iso.c              | 76 +++++++++++++++++++++++++++++++-
+ net/bluetooth/mgmt.c             |  7 ++-
+ 4 files changed, 96 insertions(+), 13 deletions(-)
 
 
---=20
-Luiz Augusto von Dentz
+base-commit: 683a8aa7362c3f582dae07ffc7ffe2cfe8c6c845
+-- 
+2.56.1
+
