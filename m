@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000982;
-	b=nptBqjeruL9n9oKfqwmm9+gNI0G4V8RSECZzfy7HwGFJmLYn9hDO5S4NidEQMZ6GHddm
-	 FmL+6CtdjSFgTycm53vBx9RCl1Ga83FRpktq6gxlFnF/BTc3rOf5QvSgp1gB3qYKppp4/
-	 jVZAyNpImDcEYJ+gvUxzL0OzczpW5eiHL5DtJ1bVu0OHjBb3BB1L572BNbYhN3ZykF3zw
-	 y5crnXV8/Et/HgGsGNm9ZXtOLbTUyqRqSGRVUBXvH2jT6wvt/9SqzE0Zb4s5P0xCzfTjs
-	 5Y5MLFTkczOv0jKBdHL6JyhCobUATD2pRqgXARFlaAcoKTqBqdHBFzv7Aggj2vPfufw==
+	t=1797000988;
+	b=TGgDAiRN7YRAr9ZKB4flPnXTFSAoZngHc10Xhsn8jURMfu6+bfeXsTYliiuljUjhAwnI
+	 Vlz6TvNcgMuI0vSJtSJwmgrgX52YDut/F+TJi46qwVieNU7Equ0FHjHHbeOLhj2wg/ltS
+	 DlFc38inE0Mu+s+x2HhAHV9HA0QIThQgyc0bdKmKa7Ly20JVhAj5msO/Dl9YjJVYMtueC
+	 8nntEUv/cYvjOzAH+g9pwOxGcwCTUjMxoo2eMJIJKQoUUJwXfDmUmJih560hf+f9uuOXq
+	 XfRkw3mJJb3uCbgdAbmRKm/HIJm72b1MYyBjQ91JrahFbqH1eOnwI7K2PJQ9sL2kL1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000988;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ADg02aWpO1bCVsV7cdoeuIbZ/fJgIImYVCDYhFTYPQ8=;
-	b=e5CM065snUs7axDLlGkbk10wvmrv/ZpihqfhXtEJWhx2FrDflwRG7phs0A2gne9X/8kw
-	 fjuNZ/fzwxV8SzgUkNU5WU9qu4xZMK4PrgnXH1KpZL2dWuYnNBkj/5Wu9rRblmjnHklNW
-	 w3SWvRQdKTMGqjN87HR8RvZVY6nhUgnmHmqo5lm46iSgVt4cZd8YnCsn85dwF+dr2pHWS
-	 0VlD7C+uB8pcdeX8lcYWrbYk3s2L2Q4hIDTVTQ8AygRea8o6b0Q/Pd+Y/Qb2ApuuCTEKc
-	 mQAFJrPXdaIwkqh+keVSJyqEclL4pOt/zvfUHZEJ2Dhkw9m5w/F9pbx1jIb8U1oxDeg==
+	bh=IhbRTg28xarwcrO8Pju+BKuX6Ihts3UGpQtZSuMAsHk=;
+	b=FVBPYBEEfE09WzSvYeEw5Sw9IxTSMP18OoPfFEdLENlgrrpwnGgtBWvEqWWi6n5Ep1vc
+	 W5ryOnEgnTK7SHRmMcvhzHqdpo1AblauZ2JptrCiAEEMZDlgoo2yGwtnCaPaGuafbDWos
+	 X8cuR4JbhTU4zs2YtheeUKzw1T3HTjby1XCEDyLwyfT62xBAVN/+PXaC1EY+jwGUPpNoo
+	 JYKErGYW8QHihU2E0FCkRB2yRfNrw6cH2cQaMuIHecXZF/TLWt8xCf9s8GfDdvlH8F9/g
+	 BUpOPvbcIetocE8ouub4aWRYWfGGnAXnSR6mXR2Wph0Y5VNN7NHCQ4kY6RTV9qyX1zA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xgk05ICy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjGu4hS4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52401606A688;
-	Fri, 11 Dec 2026 14:56:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE8A2606A331;
+	Fri, 11 Dec 2026 14:56:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xgk05ICy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9690F1F01563;
-	Fri, 11 Dec 2026 14:56:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjGu4hS4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 233551F01562;
+	Fri, 11 Dec 2026 14:56:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797000982;
-	bh=ADg02aWpO1bCVsV7cdoeuIbZ/fJgIImYVCDYhFTYPQ8=;
+	s=k20260515; t=1797000988;
+	bh=IhbRTg28xarwcrO8Pju+BKuX6Ihts3UGpQtZSuMAsHk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Xgk05ICyrIvYBMWvFvNroq2mHaVp6HZFw2M/vqxDQAEPZ1VP9NPCD1+gsHhrsDawf
-	 mAEFUUO+D1t/4FiRe893jcT45Sc1i3Z+t+QueqmKrh8XwsJaa01qXaN+pbqEfC95Pl
-	 Q4+AssyeVO0k3n/gQ3/0d81OJJkeb8w6yimSElITDpw7xCRboCyXBWBGn3R48v+Bfn
-	 DmUMNdCZ6JnAJR1ZAGb9lx167bQSeLeg949VoUXXY1s1Tx+F3cEM3/KcHxst15jhuq
-	 kFWBBafvBi4MtVavAldVkwmIfVxOuuW1rfBdIMMlZuV247qJEsTPqSoWxsmWEKcmlY
-	 t+63dN5eTvyIA==
+	b=IjGu4hS4FSiglixWIp96t+FyXg7HBDEJRmGGsDPXndTGDsLhRSeeXMvlf8xn4y+cV
+	 pIuQFhwrbIjPOPi5a/COLyvijFL+6Oe1E1OEGglDdh5+wi6vmklF5BpleS0tVbeeW4
+	 bhAn7MWY+0pcVgHLuYJmjo6Vn2OpaqIKcgsStCjQuAbhlouggK8kUrhArxxpySktwM
+	 ino+gN5TBfyzEh3zzbKxEjj6LczAFKS4A+R1S08INb8xyIhaCnUuN6+oumSTmpwOFd
+	 9JJU5dj7eqSDTdfuyZJs8RpP+8qBxfEHSE3+uQu1IMIIQfJ6m5wdhetdwV4CYh56B/
+	 q91NgBvdlXsng==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Marcel Holtmann <marcel@holtmann.org>,
 	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Maxim Krasnyansky <maxk@qualcomm.com>,
-	Jakub Pawlowski <jpawlowski@google.com>,
+	Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>,
 	linux-bluetooth@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 4/9] Bluetooth: hci_conn: Acquire connection reference when reusing scanning conn
-Date: Fri, 11 Dec 2026 14:54:04 +0000
-Message-ID: <20261211145535.4008466-5-lee@kernel.org>
+Subject: [PATCH 5/9] Bluetooth: hci_debugfs: Reject vendor_diag_write() on unregistering devices
+Date: Fri, 11 Dec 2026 14:54:05 +0000
+Message-ID: <20261211145535.4008466-6-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211145535.4008466-1-lee@kernel.org>
 References: <20261211145535.4008466-1-lee@kernel.org>
@@ -65,57 +64,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-hci_connect_le() calls hci_conn_hold(conn) only when allocating a new
-connection, skipping it when reusing an existing HCI_CONN_SCANNING
-connection.  Direct callers such as l2cap_chan_connect() and
-hci_connect_cis() expect hci_connect_le() to return a held connection
-reference and drop it on teardown, leading to a reference count
-underflow and use-after-free.
+vendor_diag_write() invokes hdev->set_diag() under hci_req_sync_lock()
+without checking HCI_UNREGISTER.  If the underlying transport (such as
+btusb) is concurrently disconnecting and tearing down its diagnostic
+interface after setting HCI_UNREGISTER, set_diag() can access torn-down
+driver state.
 
-Call hci_conn_hold(conn) unconditionally in hci_connect_le(), and drop
-the extra reference in check_pending_le_conn() when
-params->explicit_connect is set since the initiating higher layer
-already holds the reference acquired in hci_connect_le_scan().
+Check HCI_UNREGISTER under hci_req_sync_lock() and return -ENODEV if
+set.
 
-Fixes: 28a667c9c279 ("Bluetooth: advertisement handling in new connect procedure")
-Closes: https://sashiko.dev/#/bug/linux-73a4d1d6-64ec-452e-ae95-08f24c0d2ebe
+Fixes: e04480920d1e ("Bluetooth: defer cleanup of resources in hci_unregister_dev()")
+Closes: https://sashiko.dev/#/bug/linux-0b2507c1-7b56-4f76-9943-ffd21ca17939
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- net/bluetooth/hci_conn.c  | 3 ++-
- net/bluetooth/hci_event.c | 2 ++
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ net/bluetooth/hci_debugfs.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
-index efeeb78585c4..f1c6fca2d157 100644
---- a/net/bluetooth/hci_conn.c
-+++ b/net/bluetooth/hci_conn.c
-@@ -1606,10 +1606,11 @@ struct hci_conn *hci_connect_le(struct hci_dev *hdev, bdaddr_t *dst,
- 		conn = hci_conn_add_unset(hdev, LE_LINK, dst, dst_type, role);
- 		if (IS_ERR(conn))
- 			return conn;
--		hci_conn_hold(conn);
- 		conn->pending_sec_level = sec_level;
- 	}
+diff --git a/net/bluetooth/hci_debugfs.c b/net/bluetooth/hci_debugfs.c
+index 1af68bfc2257..e573b4b149c5 100644
+--- a/net/bluetooth/hci_debugfs.c
++++ b/net/bluetooth/hci_debugfs.c
+@@ -1381,7 +1381,10 @@ static ssize_t vendor_diag_write(struct file *file, const char __user *user_buf,
+ 		goto done;
  
-+	hci_conn_hold(conn);
-+
- 	/* Do not report the security level here: conn->dst may still hold
- 	 * the peer's RPA instead of its identity address, and the connection
- 	 * is not established yet. le_conn_complete_evt() reports it once the
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index 98070f5e8285..22567718b3e1 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -6943,6 +6943,8 @@ static struct hci_conn *check_pending_le_conn(struct hci_dev *hdev,
+ 	hci_req_sync_lock(hdev);
+-	err = hdev->set_diag(hdev, enable);
++	if (hci_dev_test_flag(hdev, HCI_UNREGISTER))
++		err = -ENODEV;
++	else
++		err = hdev->set_diag(hdev, enable);
+ 	hci_req_sync_unlock(hdev);
  
- 		if (!params->explicit_connect)
- 			params->conn = hci_conn_get(conn);
-+		else
-+			hci_conn_drop(conn);
- 
- 		return conn;
- 	}
+ 	if (err < 0)
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
