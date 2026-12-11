@@ -1,84 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796951805;
-	b=YJinRaEWGor6bXHUR37GCCR5V3uIiXPYfPyDfrH+ibnW/46mMjCbTHdONDayk/xoGyP4
-	 nZwjwerVcif7xNenmNMBK2ohYi2wvrUyf9ZzyBVdPKLhyb0LjzlSOyNbifUI/g3QKPTek
-	 J51GJx/pgC9CD+/KzZY+rvKYqn5gzzqIR3NYrotm1GgxIRqS4t+7FmuphR9whszHGed7q
-	 vMvFPvbMteC1SGBwqEXTnTR8XNQS3Gry05UYmBgWeacU/3Hy9MhLan8THdSs0V1udEhvg
-	 KBFqFtEtfQpGcg1cpRmm9hl4hGnt5B4sBgHU+zF9ohfDWRBBeesWNTBI86xw/RB1ZfQ==
+	t=1796952504;
+	b=nqA2aRUqp+P7+km5Sc98+JVAncOoInG9OwUGzzkomMos3kcXhQ9vNiPnUkMhPJe8Yd34
+	 BtXfju95n3/2GxUp8tx53ONZPbTr5cb+uul/8btKwRlCuA+8nHcq9nDPG7Bs0NCAgvILx
+	 XtTKYakDEkpQjQoKLra+FRf4y3cgysBCy1+j7iPoNHGPDN4ad1LX17EFhYxfdmbNd1zvp
+	 NQDrKR9NirsfnBlDIFjbtlv9P+SzODBm9i+o/rhfiZQExzXWkMwG7jfOPXgiJvyyuTq1j
+	 BA47A3CXn5VPHMv9Ltc30PWcA8nq3O/VWeLUevqdcHqB491jdD8VJpeVNe8EFj7HvxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796951805;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=7sOE3BeRUI11QNVGWNbjOSPK6r0+cq9l5A19UrPENt0=;
-	b=fAaNvSK35Dm+/RAll0NRFl76K0yHlvtuTpf1cW2q+y0x6+20YU7hLRIMRjQ/MxypRPuX
-	 jUBClGnZp/tO1Ae8jJSOfR1Xpx/q8qi4KZQoBygWK9JW2dEsAaT6i6plgI5Ieg2DdjOa/
-	 rBtaKlsgayyXNl6cGTdhJHOhzzJpZQTKPeAWM+b6e/AXNTAxqaBXvKQYmpwci8C1+zIOZ
-	 7NL4jHkLJm17zXb+putOOpm7036D4WpyTKax6j6ugVeyzgm5jRdmpiFK0/xoEtEXmiclR
-	 zhzo0TgjZV8IqAehsDtZVV+CqaTrA5Lio/kkEWw61q7ToXlYlafS33au81JWCnmBE1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796952504;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=zYbWrM1d1QZH1nnYSJJVE4lzq9o3pp7ITtBUfjVbDlE=;
+	b=jDG6WWMpmNwbavRYqV1Fvl2vGPMtuOGZ+urrc0K1PmnEuxeGU32N/n0u2A8qnuFx8F4v
+	 0OzS5wg/pJv0E6TBMRBz+i0fv379zMC1g5ixFgHMYCkWDRCJ+RDvUhsfxnIlCFMRfDuiV
+	 kTfdG7Sx07qFDj5MiRpFp5q4ePSnlCmrVsGahbc9ZM6rks+HSLd2YKpg8U9b6nIfbzUaw
+	 AfBGB7dP0ueVz1yKR+OJTAyv7AengdMW0nx2fXaX5jvfeOCQ4mHVHLgk2ZVXRQANqBu+o
+	 vg63PpQJSeHbHou0bVcDt2oiEkULG45e9rONbWejl4udi31N8eJJQ/QjcECJo+DLXxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WqDu8Y00;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=ch4T1tE5;
+	arc=none smtp.remote-ip=117.135.210.7
+Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.7])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C63A6606A31A
-	for <linux-bluetooth@vger.kernel.org>; Fri, 11 Dec 2026 01:16:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C63A6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E5F2606A31A
+	for <linux-bluetooth@vger.kernel.org>; Fri, 11 Dec 2026 01:28:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E5F2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WqDu8Y00
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1a2761c69fbso217960c88.0
-        for <linux-bluetooth@vger.kernel.org>; Thu, 10 Dec 2026 17:16:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796951804; x=1797556604; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=7sOE3BeRUI11QNVGWNbjOSPK6r0+cq9l5A19UrPENt0=;
-        b=WqDu8Y00OT7dsFFByk6qOFupehlCpjLt55BUH9DG0jju4BwEUIdVm2/jXT6dQW8zrd
-         Xan+pn1tUl/V4C66OvmCwSLNo1r0kazdzFZoNS8OtNM5qpWwR/kxMfq9UcuAatKKVDij
-         B0cq2ne0maliPvBad5LKceDiKoalYV/80we/HnDVkgqJ44T9d4obE4rizDPjoMn45+6V
-         5oxuS4pYNAPp/z97b0xUox9PJOq9YSlU1G2wEUC2cG/3HymIcnuRQvzZ9DKeCAMkKEFd
-         erppKiFxBb1l1opC1YzgBtes4xlgz/aJolAsrV3aOJFmaUP6DMBDtAI/Dsw8XHoI+JJp
-         3Brw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796951804; x=1797556604;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=7sOE3BeRUI11QNVGWNbjOSPK6r0+cq9l5A19UrPENt0=;
-        b=fVgWHcAY6RbFnGks0RhRO4XVbDStBscvU0AAF2ezaGJqgO8MgUPY6rFcWUw5v34ERO
-         KXe5Wv7PyqnWC1T1tPQZy3c1860pokvsIez9UKORT2aiOq+x0kc/ZiCVFftXDSn3jlqr
-         Xfrx8E0dPfxrEuSWvFkytxFiuB4U2V5JP6mTVLNy95VYgs3OvkuzoHR6Hhy/UhRY3KlK
-         SBOzVJHpUwLHwTxVscg9kejLijiE+pmm+wPndeeoC2PCmgnhpF64qwJjP0eZJwbmF+G0
-         kxENG1QxasqvDk9AI4A09KAwSHsiSXALCbLGu/YMj0dC+QGpvUyjnx6Wej6rRdN8tp5h
-         Sf6Q==
-X-Gm-Message-State: AB4q+uGDOPObOLvzpLSR9/m/HG/TuITy+vGJl8meMprlR2PgHQWraMID
-	RldWDW3+01MpbmKS+cjZQ4+VMzVRqpkdNdeVbsl22DwdKtolo4prPU2zHZGhpcLbLYw=
-X-Gm-Gg: AZFdTZfJ+skCKgqXdxaQAqV/ctzyARsHPFOosdPcG0G+QUfBu6ESBc8OetC3lIo5YPH
-	5Cbw/8AtznA5zs/bFUdDTPsNEEIKNIT+rRA6oyalSqH2m0Np5D17cDno1SufsxK3+OEGIU24mq5
-	z/LRLHwZbt4HcdQxxVG8w1he+7WpbaPrIdSE0aRwEvwdqImMfWRBwvg1ZymVvBTNNdy6QKihtaf
-	Ug3aWs9vhe+Z9Se2HwOjkOqORobguFAPSL3fERMipbZnItDgh2KsjUvSS//oyDXiBX6zFP82VGq
-	qbUN9jU7oou6FndfZYHAgC9F6olG0OTaY9fhDG4/Ppc4u1fYZZZbgqoffmc47lbVbWMkl6Hikoj
-	b0PYk6kJBxRSN92ePhAKtPsX1cX56AkhO3isy0y1z6PwIuXGG9qZODyH8iwuU0xbXA5YWPyAbc7
-	/dzZgr+VuJZV2ORnGn1pNz//O4TldLHeWn9V4naDs2v3HbM7R59ibummpIvEFiVTFVZbwGp1V6z
-	jX2ICqNA9NIbmXsU70LpVXW2Axmwx9i3Zab3oEYum/YsUPZMjGlWoqJh5jTPQ==
-X-Received: by 2002:a05:7300:324d:b0:380:d1bd:ed2c with SMTP id 5a478bee46e88-389e3652195mr1115608eec.27.1796951803762;
-        Thu, 10 Dec 2026 17:16:43 -0800 (PST)
-Received: from [172.17.0.2] ([40.75.153.33])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e77970a9sm225915eec.18.2026.12.10.17.16.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 17:16:43 -0800 (PST)
-Message-ID: <6b1b4efb.775eecd7.5cd02.06fd@mx.google.com>
-Date: Thu, 10 Dec 2026 17:16:43 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============4694932778362463967=="
+	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=ch4T1tE5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
+	Content-Type; bh=zYbWrM1d1QZH1nnYSJJVE4lzq9o3pp7ITtBUfjVbDlE=;
+	b=ch4T1tE5XShyd/g9nzPli2KXTH7uG8jrL2LnNMR6edoxdT72Ux3jf8jiMy9tky
+	UmdKUMKCtKT50C7SAn+Jek8NjcjUhl92uyOkI6uTtEFl7IDH1/0PIhG3HkCAA4m4
+	PXU+VTL6nYkZZYUsq0YP/eG2ZBZM5AykmjTDgIPzs576Y=
+From: Xiao Yao <xiaokeqinhealth@126.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: xiaokeqinhealth@126.com
+Subject: [PATCH BlueZ v2] device: Fix att_connect_cb error on ECONNABORTED
+Date: Fri, 11 Dec 2026 09:28:11 +0800
+Message-ID: <b08c535ceafc4ac8a887a0381a8e3ce1.1428210@126.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -88,39 +54,104 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, simon.mikuda@streamunlimited.com
-Subject: RE: [BlueZ,v2] a2dp: Don't suspend a sink stream on our own
-In-Reply-To: <20261125170224.1648830-1-simon.mikuda@streamunlimited.com>
-References: <20261125170224.1648830-1-simon.mikuda@streamunlimited.com>
-Reply-To: linux-bluetooth@vger.kernel.org
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3n+qrURtrOAH1Fg--.61412S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCFWrKw4UGryDGw4xKr13CFg_yoWrJFWUpr
+	Wqva93Xr18JF1vkF4kZ3Wxu3yqkrWqga4Ykrn2yr1S93y3JrZYyr4SyryDWw43Cr1kX3WD
+	XF48X3yxCF15CaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pR8cTQUUUUU=
+X-CM-SenderInfo: 50ld0yhhtl0xhhdo3xa6rslhhfrp/xtbBlgsg9WsbUavdzwAA3Q
 
---===============4694932778362463967==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+From: Xiao Yao <xiaoyao@rock-chips.com>
 
-This is an automated email and please do not reply to this email.
+In att_connect_cb(), err is initialized to 0. When a pending LE ATT
+connection is aborted locally with (BT_IO_ERROR, ECONNABORTED), the
+early "goto done;" skips setting err = -ECONNABORTED.
 
-Dear Submitter,
+Reaching done: with err == 0 causes Device1.Connect to return success
+instead of le-connection-abort-by-local, erroneously invokes
+device_browse_gatt(), skips btd_bearer_connected() (leaving
+Bearer.LE1.Connect without a reply), and skips device->bonding cleanup.
 
-This series was picked up by the CI more than 2 weeks ago and the pull
-request created for it is still open, which means the series was never
-applied to the tree.
+Set err = -ECONNABORTED before goto done: so aborted connections still
+skip adapter_connect_list_add() while done: reports the error properly.
 
-   Series:       [BlueZ,v2] a2dp: Don't suspend a sink stream on our own
-   Pull Request: https://github.com/bluez/bluez/pull/2925
-   Created:      2026-11-25 22:47:34+00:00
+Reproduction (BlueZ 5.88, 8ac90df0c, Linux 6.1.172):
+1. Peer (public address 10:F6:0A:95:05:50, "up-ble-peer") advertises LE.
+2. Central (`bluetoothctl`): LE scan (`menu scan` -> `transport le` ->
+   `back` -> `scan on`), wait for discovery, then `scan off` and
+   `trust 10:F6:0A:95:05:50` (so `power off` does not drop it as
+   temporary).
+3. Peer stops advertising and runs `power off` (wait ~1.5 s).
+4. Central runs `connect 10:F6:0A:95:05:50`, then ~1.5 s later (while
+   the LE connect is still pending before timeout) runs `power off`. On
+   Linux 6.1, `hci_conn_hash_flush()` aborts the pending LE connection
+   with HCI_ERROR_LOCAL_HOST_TERM -> ECONNABORTED (103).
 
-The pull request has been closed and no further action is taken on this
-series.
+Before fix (bluetoothctl excerpts):
+  connect 10:F6:0A:95:05:50
+  Attempting to connect to 10:F6:0A:95:05:50
+  [bluetoothctl]> power off
+  [CHG] Controller AB:89:67:45:23:01 Powered: no
+  Connection successful
+  [up-ble-peer]>
 
-If the change should still be considered, it must be resent to the Linux
-Bluetooth mailing list (linux-bluetooth@vger.kernel.org) so that it is
-picked up again.
-
+After fix (bluetoothctl excerpts):
+  connect 10:F6:0A:95:05:50
+  Attempting to connect to 10:F6:0A:95:05:50
+  [bluetoothctl]> power off
+  [CHG] Controller AB:89:67:45:23:01 Powered: no
+  [CHG] LE 10:F6:0A:95:05:50 Connected: no
+  Failed to connect: org.bluez.Error.Failed le-connection-abort-by-local
 ---
-Regards,
-Linux Bluetooth
+Changes in v2:
+- Wrap bluetoothd debug trace lines to <= 72 chars for gitlint B1 and
+  remove ellipsis lines from the log excerpts.
 
---===============4694932778362463967==--
+Key bluetoothd -n -d excerpts:
+
+Before fix:
+  bluetoothd[757]: [:1.77:method_call] > org.bluez.Device1.Connect [#60]
+  bluetoothd[757]: src/device.c:device_connect_le()
+    Connection attempt to: 10:F6:0A:95:05:50
+  bluetoothd[757]: src/adapter.c:adapter_stop()
+    adapter /org/bluez/hci0 has been disabled
+  bluetoothd[757]: src/device.c:att_connect_cb()
+    connect to 10:F6:0A:95:05:50: Software caused connection abort (103)
+  bluetoothd[757]: [:1.77:method_return] < [#60]
+
+After fix:
+  bluetoothd[781]: [:1.79:method_call] > org.bluez.Device1.Connect [#74]
+  bluetoothd[781]: src/device.c:device_connect_le()
+    Connection attempt to: 10:F6:0A:95:05:50
+  bluetoothd[781]: src/adapter.c:adapter_stop()
+    adapter /org/bluez/hci0 has been disabled
+  bluetoothd[781]: src/device.c:att_connect_cb()
+    connect to 10:F6:0A:95:05:50: Software caused connection abort (103)
+  bluetoothd[781]: [signal]
+    org.freedesktop.DBus.Properties.PropertiesChanged
+  bluetoothd[781]: [:1.79:error] < org.bluez.Error.Failed [#74]
+
+ src/device.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/src/device.c b/src/device.c
+index 1888ace9f..148ae151b 100644
+--- a/src/device.c
++++ b/src/device.c
+@@ -6796,8 +6796,10 @@ static void att_connect_cb(GIOChannel *io, GError *gerr, gpointer user_data)
+ 	if (gerr) {
+ 		DBG("%s", gerr->message);
+ 
+-		if (g_error_matches(gerr, BT_IO_ERROR, ECONNABORTED))
++		if (g_error_matches(gerr, BT_IO_ERROR, ECONNABORTED)) {
++			err = -ECONNABORTED;
+ 			goto done;
++		}
+ 
+ 		if (device_get_auto_connect(device)) {
+ 			DBG("Enabling automatic connections");
+-- 
+2.34.1
+
