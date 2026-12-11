@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000940;
-	b=ehq4OPC/EfW3PGv+TWUCADrchtEsvGZ5Sur4j/pJvy6I1QDeTcYMGomJO9G/TGEK+tWS
-	 Fut2zt5vpHTjMKyfD/wYwlowq/HczTOuoaelqX8LcJSjLxBXM0KupzxqXKTN1N1GViSX7
-	 mvAHugOe97EsRBnuC39mtBzT+T0ljOnzB0gMrHRk0Ik+mGvXtGDs49HW0COjrntL+VQGJ
-	 uoWrTPEACSHTRh9zpskFtlDndCoa+/P4YhtcDVCS9t55DgTc70wJqyzKBjVlZscgQqFcm
-	 uF2Oo0lgEk/n0jMlOcWkkZ5CFtImQhusqmz6KrKybxyx7rU1aLckmkq5Pjqkt9ooR3A==
+	t=1797000947;
+	b=vLfGE/5tR86Pwa8t3OJ0c+s/QV+Xvao6OIw8h3rIiEDeGo6uE1x2GIkBAu1GzSYFjncc
+	 gV6ZmtqJir00vPYh8LriF8FQ2h0SQRv2UaDqhVL02stMvlHwQorIBIC8xfQDAaCrLc0kS
+	 3FDhz8VZUBDcNYrpyBM1ifDH+T5FVeoFWLB1egVDRmx2GN9LUN/knMnzrcSO1HRLhLrBb
+	 Er61gVn0VTAWOPSYHsvixL4+NPv18FimvgXBbnTznCQhbIAi3v9/uL1dw96FDdcUWaQRK
+	 /8FEFiYnR1gHlXM91esy8eT8I8NniiBsryiP1OtxRjaR3Dge8YIRMhH+MycnSxR910g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000940;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000947;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Mju/twzoYDPqfaR7/VV8YTsdTWzrv0m03f8LM9KJi/I=;
-	b=tNLIepW0aTUnA4lgejb5n3h0rwfkKXfKRpT7aXnLx3rQOCsHj1sNcIANS7CdnqHLyhm4
-	 jP3frEKaMM2Y2BzoTRwKCX5LZdKKlV5edX4299KGrkC6/2dFzvzpwJu9grsTRrbm93aAM
-	 j66WLqxNvFnwMEm2Zecd/2HlIlBjPkUkR7He+m6gfnxU5AZ853L2bQbtaHjHuDfJsSWEg
-	 dlb6GtYmxuahYswgKodC4QdXGrYllb03ZvwwziODbz6zr48Yt01rCC+PbCDAK8kHUEZ1E
-	 MvXm4eyiIQ85vGV6qSgxl7oaFMly0R30ZInT+jJEBShNsQwIdcZlzzBphxa6eq/Os9w==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=wVArRTIvpBztLraCgaBaaTdK6qZgwqx/pGw7dgu4C2M=;
+	b=BSWt8qhJV79rToYOgAdhlIy3sc9B3TYGQB7G9zij40schvJaZux4FNacAz1Nj8jKC99Q
+	 g7qLQIndUYjkWhVKNwqTQ3SRKts1u/ToFVKSXANy7AkSjv1wlZBkHswcBhOnw0768MYOV
+	 73DzEHObHzFakC7qfItEw95JIkfTgLqpglDseHMcU1KDSmIcYM9AHBEcOBDXFDhWJAPpy
+	 EjUogVzLYR9A1APW4SUdptMQTGucfYLPiK1eya1z7oovswcwxcWpat184I44Mc1NkOR3t
+	 yYSb/MJeaFWVdTiWKuBIvTS1qcJms0JUTuRsYbt0t2T3SSiUqKFgm6Ff8D4gNrKE9NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APtCWZLn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axqr0i6j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 753B3606A31D;
-	Fri, 11 Dec 2026 14:55:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E9FD606A68E;
+	Fri, 11 Dec 2026 14:55:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APtCWZLn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34DE91F01563;
-	Fri, 11 Dec 2026 14:55:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axqr0i6j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD7151F01569;
+	Fri, 11 Dec 2026 14:55:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797000940;
-	bh=Mju/twzoYDPqfaR7/VV8YTsdTWzrv0m03f8LM9KJi/I=;
-	h=From:To:Cc:Subject:Date;
-	b=APtCWZLnMCizrJ/d2LgLqsqFIZhJjwKMZcUAidh17ay88hsEOqEA/U8WA2eJ7ncRC
-	 6ehoVZux6m2ohVeVhQKbnG3x6SX7aorhObW6WKagFnAuXAZY123MDnhFPh/r+GoMw4
-	 latc4+YkIWDgZZ++TEPvqw2HModTepcAFUHpoUYS4Sa+WwtzojQnl1F+GA2ymQi/gC
-	 2QIaIh42otmYVfh0KMql8JfSW4BGvTn+zajK1b9Lod+CfPTT0edBOdTHKjsAKvC1bi
-	 tdrovMGjqQrxbuqumv/r0Zb10MdEsSbyanOJTjtuAyIlkyvtUgf+/5aWu6ryvQKjMr
-	 jGyppQJO2j9GA==
+	s=k20260515; t=1797000947;
+	bh=wVArRTIvpBztLraCgaBaaTdK6qZgwqx/pGw7dgu4C2M=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=axqr0i6jpx6WrPoC0cRPMRzZSx3Wkt33Znn8HWSF9+ScgNbo4QaRmY9+2ygBTKVRY
+	 OlAv/EB8xBnBKP7Qt25jC2+/7xK97zEWTOzBXwpN+IH1cCYXnc4Zia/nkh9cHx+vO7
+	 EjtLyeyT+B//DS8lrFWHbUEwvtyYEiah8r4iKKQE+/g3T1hBaH9WLn4CQzebhmuVKa
+	 BFklPMWtuwibsK9pyz6dE9SRrAxy5p2dwLwp8C0SayHvHaDkYWzqJGz3XHSp8OVV4W
+	 a2u9IbjRInldJF6hJAffVvxuSnO7kc/BtbxTNDijPvkjn0QsR5Ca42OQTw5aSYx2cC
+	 Xl9E222cv75Dg==
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	"Gustavo F. Padovan" <gustavo@padovan.org>,
-	Andrei Emeltchenko <andrei.emeltchenko@intel.com>,
-	Gustavo Padovan <gustavo.padovan@collabora.co.uk>,
-	Jakub Pawlowski <jpawlowski@google.com>,
-	Johan Hedberg <johan.hedberg@intel.com>,
-	linux-bluetooth@vger.kernel.org,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+To: lee@kernel.org,
 	Marcel Holtmann <marcel@holtmann.org>,
-	Masatake YAMATO <yamato@redhat.com>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	"Gustavo F. Padovan" <gustavo@padovan.org>,
 	Maxim Krasnyansky <maxk@qualcomm.com>,
-	Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>
-Subject: [PATCH 0/9] Bluetooth: Fix L2CAP, SMP, and HCI issues (batch 2)
-Date: Fri, 11 Dec 2026 14:54:00 +0000
-Message-ID: <20261211145535.4008466-1-lee@kernel.org>
+	Johan Hedberg <johan.hedberg@intel.com>,
+	linux-bluetooth@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 1/9] Bluetooth: L2CAP: Set LE flow control mode for unbound LE CoC connect()
+Date: Fri, 11 Dec 2026 14:54:01 +0000
+Message-ID: <20261211145535.4008466-2-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261211145535.4008466-1-lee@kernel.org>
+References: <20261211145535.4008466-1-lee@kernel.org>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -66,55 +64,44 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+l2cap_sock_connect() switches chan->mode to L2CAP_MODE_LE_FLOWCTL only
+when chan->psm and chan->src_type are already set by a prior bind().
+When an unbound SOCK_STREAM socket connects directly to an LE PSM,
+chan->mode remains L2CAP_MODE_ERTM, causing l2cap_ertm_init() and
+BR/EDR ERTM paths to run on an LE CoC channel.
 
-This second Bluetooth batch fixes nine locking, connection-lifetime,
-L2CAP flow-control, and SMP key-list serialisation bugs.
+Set chan->mode to L2CAP_MODE_LE_FLOWCTL inside l2cap_chan_connect()
+under conn->lock and l2cap_chan_lock(chan) once chan->src_type has been
+updated from the established LE connection, after validating the
+channel state and type so active or rejected channels are never
+mutated.
 
-Cc: "Gustavo F. Padovan" <gustavo@padovan.org>
-Cc: Andrei Emeltchenko <andrei.emeltchenko@intel.com>
-Cc: Gustavo Padovan <gustavo.padovan@collabora.co.uk>
-Cc: Jakub Pawlowski <jpawlowski@google.com>
-Cc: Johan Hedberg <johan.hedberg@intel.com>
-Cc: linux-bluetooth@vger.kernel.org
-Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Marcel Holtmann <marcel@holtmann.org>
-Cc: Masatake YAMATO <yamato@redhat.com>
-Cc: Maxim Krasnyansky <maxk@qualcomm.com>
-Cc: Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>
+Fixes: 3831971355d9 ("Bluetooth: Add LE L2CAP flow control mode")
+Closes: https://sashiko.dev/#/bug/linux-00527706-2d7d-4f36-a830-fde55cd74787
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ net/bluetooth/l2cap_core.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Lee Jones (9):
-  Bluetooth: L2CAP: Set LE flow control mode for unbound LE CoC
-    connect()
-  Bluetooth: L2CAP: Unlink BT_OPEN child sockets during teardown
-  Bluetooth: SMP: Protect conn->smp lookup in smp_conn_security()
-  Bluetooth: hci_conn: Acquire connection reference when reusing
-    scanning conn
-  Bluetooth: hci_debugfs: Reject vendor_diag_write() on unregistering
-    devices
-  Bluetooth: Cache parent socket inode for bt_seq_show()
-  Bluetooth: hci_sync: Validate conn by pointer in hci_abort_conn_sync()
-  Bluetooth: SMP: Serialise identity_resolving_keys writers with
-    irks_lock
-  Bluetooth: SMP: Serialise long_term_keys writers with ltks_lock
-
- include/net/bluetooth/bluetooth.h |  1 +
- include/net/bluetooth/hci_core.h  |  7 +++
- include/net/bluetooth/l2cap.h     |  2 +
- net/bluetooth/af_bluetooth.c      |  4 +-
- net/bluetooth/hci_conn.c          |  3 +-
- net/bluetooth/hci_core.c          | 92 +++++++++++++++++++++++++++++--
- net/bluetooth/hci_debugfs.c       |  5 +-
- net/bluetooth/hci_event.c         | 18 ++++--
- net/bluetooth/hci_sync.c          | 21 +++++--
- net/bluetooth/l2cap_core.c        |  6 ++
- net/bluetooth/l2cap_sock.c        |  5 +-
- net/bluetooth/smp.c               | 52 +++++++++--------
- 12 files changed, 174 insertions(+), 42 deletions(-)
-
+diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
+index afa44ceee784..c29d90865024 100644
+--- a/net/bluetooth/l2cap_core.c
++++ b/net/bluetooth/l2cap_core.c
+@@ -8056,6 +8056,11 @@ int l2cap_chan_connect(struct l2cap_chan *chan, __le16 psm, u16 cid,
+ 	bacpy(&chan->src, &hcon->src);
+ 	chan->src_type = bdaddr_src_type(hcon);
+ 
++	if (chan->chan_type == L2CAP_CHAN_CONN_ORIENTED && psm &&
++	    bdaddr_type_is_le(chan->src_type) &&
++	    chan->mode != L2CAP_MODE_EXT_FLOWCTL)
++		chan->mode = L2CAP_MODE_LE_FLOWCTL;
++
+ 	__l2cap_chan_add(conn, chan);
+ 
+ 	lockdep_assert_held(&chan->conn->lock);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
