@@ -1,90 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995069;
-	b=lbNBoWm/4vBG8Z1sbBaP5uwKyDu1pbbwZwEFbXyjTZEcU0BuhgwAzMM0Ft5pTg47eTZu
-	 gLtNaVSoEesdzqjp6vMYcD+hOkreI53P+TYyFflqEvUTgcdaEv6AIe2dk3p05IY2qtDrF
-	 GttZ5pKxaYANXGketxo/r8jR33mAsyVJ/M+EtzxFJ3bbBGDpoWkXmPEK1o7gGs6NlMWn6
-	 wajnzNt5OGJaWKtuLjj3aUC67BAJbyk90xBTdCXkr2THJFIMN1bNBIsHluIRKd0FJ8pnN
-	 wh2/0xaSLDo/j+oKVMkgrdHYWVKoYf82yE6XYN4HrZYD377xc2/Nc8VrBwO+VnyIzdA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995069;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:Date:Message-ID;
-	bh=m+PIF8vVhbXw3kd0rUqAnlKw15ScqSp8VP6IKOYVc6c=;
-	b=dQ2KDqFdEU6HOy5G8HxQoIMgUirB35hWwOIoSd+sXtASXlUtyU4aaO3otysJlQmzddWJ
-	 vqYBG9yZT9ZwUl+TD52qpcc0iUEo0PFjGarVUPeDQheckoiBd+rWv5AtnP1GFH/s1g9Ns
-	 BuezSjPNNbguLbsUY9dVKCYpJtIei0YX3spJysl4tlTEqX9gWLjJq4vkgWoxusFJF2VCr
-	 kJ1lSQODiZ1lK2tj+6r1EmSs/RqpDCGIp5Pwlk1Pt9hBIqeNSarh0doVTiPx+qhXRHOT6
-	 TcZft3YET1mui5nwEl+Umjd9ZZJNlF7bckHeCyWmfwWoLhkoW1hV3tVNBzGQFtX+oyg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="mYm/Nere";
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.39.35
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796998848;
+	b=IKrPQK1zNYX8y6OKmyKfabG6AGrygPhg82NMUzv7Z0o/6hdSNNB3VWaO6YfGtx4H6BJL
+	 7Zy5XEYYXgIEPjibyDBWwSzobv/SrBpI9DSWURo6JWbX9ljD9Tn+XVEb1rgzzllOczmKx
+	 0FenS+1kzNxB0j1nEagnigRJgxR3tAaaEvEBZN+IGw4JUhscMc8AiA0/z+kgvqMi+8nMX
+	 UPQGijAMzoY/SBTYk0h0cOciJdaN3XOkXw1sxRZuf+deU1PJpSde0jiy/4xLyIz78R5Gz
+	 acWMShnt2sPCoEhOek1sJOupr70qvR9/bROG+3GeZCodcB3yvKbTbEP2tmJP6uUy0ag==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998848;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=t2RoOpR9uceWScPE1ASCabmOMGpHMzm3BU+CB/ti8xU=;
+	b=Wj1AGnUrnNNwCaYr6arjb6xW44VtClqimd8PfQhDZbrCKTkZEZQjhevpGiWGZr+ivp2u
+	 X7yEt0L1MTAQ4PqTBYCc9yXE7ycqyvhGX+UiRTIZUvqPqF29xsRtoBSyaPSrzON/ASckq
+	 ERCHtKMVNSH6nK0jBh6U6soCXzrljOfA+0/JSberO1HpfKgY8PqfL2z6wuBdJpEt6DNxM
+	 ZKzJuJWt2SEVaBnu60u8Ta2G140wdOgTPLkfGzmomuVHWpDkjzbWuVTWytuiciNB9CC/S
+	 VCjDFVi5UU1XzL5UfTYDCHiQxIu7rcSN+6fStGqHVtT9uUUY3fJgo7LAuruzIuUFzOw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=omoRbkxX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.39.35
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazolkn19011035.outbound.protection.outlook.com [52.103.39.35])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F5B5606A33F
-	for <linux-bluetooth@vger.kernel.org>; Fri, 11 Dec 2026 13:17:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F5B5606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F991606A31A
+	for <linux-bluetooth@vger.kernel.org>; Fri, 11 Dec 2026 14:20:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F991606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mYm/Nere
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b602512f9aso487133a91.1
-        for <linux-bluetooth@vger.kernel.org>; Fri, 11 Dec 2026 05:17:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796995068; x=1797599868; darn=vger.kernel.org;
-        h=message-id:date:mime-version:content-transfer-encoding:content-type
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=m+PIF8vVhbXw3kd0rUqAnlKw15ScqSp8VP6IKOYVc6c=;
-        b=mYm/NerenBMlW9EolRrKbzV/z+z6G+2ecYAK/r7E5awpQ6SZ7xDPGaMYqb3L2JIc1A
-         0uoQUHzPh1W8CK9c4vcaEQ5/rSCij6UTilQiOyCpIgAjULaiv7WBB1SrzFTL/Me6nAOA
-         qBQh0dkaQUu/3eU5fdBToo2j+ibX1EVgCMx71MMEb4ZNbgVHktFCgidejuW4UfpjulO7
-         j6+lukawfswI5J1iebEJ9OxrVBuh3o3dlIHWeiNb2L7CI6JlR0WY1tKj9ZyHuguw2HSV
-         WIAYyoVOU0CILckQGXTZ0FQokCehOL159CsYV8UCOFK5UcuVJlwgiAbeQNPJB00m80GF
-         +D2g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796995068; x=1797599868;
-        h=message-id:date:mime-version:content-transfer-encoding:content-type
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=m+PIF8vVhbXw3kd0rUqAnlKw15ScqSp8VP6IKOYVc6c=;
-        b=ySaob0k8N8SVEJwFHocx5NOUrlWQMOGtylUrf90d+S6I+uIdJQ5TJkjKOWhnxyZAA7
-         G0sJlUFBPZ4Y4ik2t1CB4NKO/rShFIVeUulSl46m1Y5pxy/GPK00dAemYXJs3dJm1ueu
-         faMvI/C18zTeW6Qkq7KpU20oc4VQyXtd+o7EZycgSCQNBid5GwII+62JDK6bd2Bu+dlT
-         kIo9EAPtnQmY09Ngor84TysOBLH0PGJD31PvYJ2CFw/f9VqETajqH5Sf37A0coCzjoto
-         XypwvspziGDyENKMYDkVAWwUnz3OoQ62fYskEKy1S1bJFkNWANxjGahaHYL9y00ziLVD
-         jBTA==
-X-Gm-Message-State: AB4q+uFE+1K8V5Co4l/uFahpnXpe6EB/dUqePULUvgaliCIE52z246Sh
-	TlP0mheRteziAxFQG8mnSCpiPc0sj/xJWeIopOBSetFt812R/E4cjVs98nHxE9PFKoo=
-X-Gm-Gg: AZFdTZe0ojAv6aUdb3PuOy7HgIWtvrAKcDTfvsHY/lZguD59iN5l9VpnRyMGbvWGbTH
-	kg1L3itDxV4iqSYrxP0G6aFTH83zEoiAGAoOm3RtoXeWlaUHLTPVI/R0un+DX3ZlU7+tnEyKI8T
-	6OCPEld0QwqdMjK79C/+z7ETqj0onYPui1TZuATRRvipmCg2I8XFCc8xxtSbaHGE+CMNhzViGtu
-	WDeags3mgN1u5S/BCOb+kFT+HQnZU2Tl3juzX/oj5BEqOVIr3FpB/XU8OxwhvzdqjqpdkorngDs
-	flDH0mJ2JJbPN8lFfdmAnBUSFRgmzaqkPRHvv0IuX0iS4/+oWrjdGDWyEByNl+c6ZMx30250L9r
-	Jw/Jw7jGRY7O/UFuumhLD2RXUO5iYYC3zekmeUwfAN6iRRLEg8XVEtvlppr97A10cgyIVTFEZn6
-	Z0Q0/M3ws/nJFvJLdimyeCEyAjsyNxyhzZa7fsR9qBNzLft+73w7/93YboX1qo35uJKN/QQhd55
-	3/uGrjCzUI6tuzX8ZAk2Y8jgUJxNeUowvyDZtfGkB6/L/Kwhp11rzpfp3si/JtaKVstRzS6AwfI
-	GGNSyH/JtE7k1lec3HB7vg9tVJkq782SKz38aZPyD12vv7A=
-X-Received: by 2002:a17:90b:4d01:b0:3aa:f875:3385 with SMTP id 98e67ed59e1d1-3b8ba7fcbb1mr2302390a91.26.1796995067851;
-        Fri, 11 Dec 2026 05:17:47 -0800 (PST)
-Received: from [169.254.42.106] ([113.200.174.37])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f2c2926asm1767708b3a.57.2026.12.11.05.17.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 05:17:47 -0800 (PST)
-From: Zheng Shuhao <viennaoffh@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=omoRbkxX
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GKTQaDp7y4WjF5bpOjPk8KTmsc4hnBsHwMn99yejS8/pddmiuE7DMHO9lG2gq7+lDFc/moXHuT/BVfOULspuyAeRnxQUaW2oIpLS0qpNh0Txl6tMlOcyi/mbtMg4x4D57PjqFUtrhAtwKYjkQuQyLK/pxNQvDd1zK7FOZ0BCPBMg3ClGDimWjTUOvCyzaryqLg0oQKQt5DHRYzkNkmfEpMz8QPmK6Sk7RnfpmawuyZInG4hhuADLpCUakxc3f2iXDRmMEV3dGXGk9m6bWzvadaKqNbpN3tBFpK4uL9BVTdlvjmcwN+yJKEJuvGEnEZBl9/J3nwl5cHKynAl5hRhitA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=t2RoOpR9uceWScPE1ASCabmOMGpHMzm3BU+CB/ti8xU=;
+ b=GqdsxhTqidPy9BYAKkoKKIY4SF7I2tL2kSUCQpiJni+NW98CJwOiHqM6S08cBx4lmSrYinP2mbOU5Iym0RHK4LHXjbvTJw2g+D726MjgZDTzjtaGiZj9Y43IxM4u0yoLC+6E+hM+8xANLOwOA4Ed3qUE6C/dK7jo8bVjOUPfQ6qsBlxC7gKbqdnAoAlucGPPOWBz/I+tDQGxBrwSJgt/UWvo9BStI0zN27LHlrFmU/rID9zPovoaJ7lXPvf1GoNvuLUFoLP7ux9yTZGL+xU/1CnUJWT6tKjDvMlb4EjkeotsFA5hB/V+uhDhdCRdELdtWC1IU85im5U+fyRX1knzyQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=t2RoOpR9uceWScPE1ASCabmOMGpHMzm3BU+CB/ti8xU=;
+ b=omoRbkxXc8HBIHMuwD2kUnq3HNaWozRi+1IlswvYJblIfpDLaeXCBbBuFLQSLuVFHLN3d7sZS9oE7hYgfO0xrK4xOZsUQa3498BFjWa1ZnP9l2otTSWocHmsmhbM15RUDJct4SRah5DR3DVU0aIVj9qXR7+6EJg+oYiazRNCqzX4YvKxZ9xjo1OTsj9xMZ+XK76jjHqbbJF0F23JJeZO9K955PCFCbR1O1dR/Z+YBIG+dXW25gMKg+V3CJx+SfJMko2graXsVB3ftcIVitNVH6E12ehnZQdLypcRw+jo6xSlzVO4yeBQAZPHZdZqU/rkT3JH65vo4W8vNOpVEZmmCg==
+Received: from FRWP193MB2760.EURP193.PROD.OUTLOOK.COM (2603:10a6:d10:182::12)
+ by AM8P193MB0914.EURP193.PROD.OUTLOOK.COM with HTTP via P2P; Fri, 11 Dec 2026
+ 14:20:45 +0000
+Received: from FRWP193MB2760.EURP193.PROD.OUTLOOK.COM
+ ([fe80::5b3:7dc9:dfe0:e7e2]) by FRWP193MB2760.EURP193.PROD.OUTLOOK.COM
+ ([fe80::5b3:7dc9:dfe0:e7e2%4]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
+ 14:20:45 +0000
+From: William Burton <will.burton.linux@outlook.com>
 To: linux-bluetooth@vger.kernel.org
-Cc: Marcel Holtmann <marcel@holtmann.org>,
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
- syzbot+0adf2aef8ca78b84c4df@syzkaller.appspotmail.com,
- syzkaller-bugs@googlegroups.com
-Subject: [PATCH v3] Bluetooth: RFCOMM: release session socket outside lock
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Cc: marcel@holtmann.org,
+	luiz.dentz@gmail.com
+Subject: [PATCH 0/3] Bluetooth: RFCOMM: bound negotiated and received frames
+Date: Fri, 11 Dec 2026 14:20:34 +0000
+Message-ID:
+ <FRWP193MB2760AFCC2DF6FD8AF6A94C64A2532@FRWP193MB2760.EURP193.PROD.OUTLOOK.COM>
+X-Mailer: git-send-email 2.56.1.windows.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: PA7P264CA0386.FRAP264.PROD.OUTLOOK.COM
+ (2603:10a6:102:399::18) To FRWP193MB2760.EURP193.PROD.OUTLOOK.COM
+ (2603:10a6:d10:182::12)
+X-Microsoft-Original-Message-ID:
+ <20261211142037.19-1-will.burton.linux@outlook.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -94,113 +92,105 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 21:17:43 +0800
-Message-ID: <179699506306.37408.698730296113658077@gmail.com>
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: FRWP193MB2760:EE_|AM8P193MB0914:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: ff841a1e-c703-4f92-82c5-5b50c187f632
+request-id: 36072f68-e4fd-48ce-b38a-08df5791f220
+X-MS-Office365-Filtering-Correlation-Id: 36072f68-e4fd-48ce-b38a-08df5791f220
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|23021999003|12121999013|260925184616899003|5072599009|37011999003|15080799012|25010399006|24021099003|55001999006|39105399006|4140399003|8060799015|19110799012|20031999006|24071999003|3412199025|440099028|40105399003;
+X-Microsoft-Antispam-Message-Info:
+	=?us-ascii?Q?k48CLaYoKFeiTt36VKFRu3dRjWP7Qn63u5VwX8qGQHdx+rM987ugTeYgulty?=
+ =?us-ascii?Q?X/sRCiB9TDr98XxSPVoNXiuontUs9XNYAviMB6V6IW6wwp274hJKk9Ss/m5P?=
+ =?us-ascii?Q?5wctLrJC79oCb3j289KJXTut8Kz1Ap2u1ig+scSMFSfcqLsCSTa6yAGVqHR8?=
+ =?us-ascii?Q?SdfxX2h4NHxQYfWt577t7A2Cigg02SK2r7ZH8X81iUHiQ0Qycei/hUMQ+u73?=
+ =?us-ascii?Q?8A7kdxE2KQvIy0rOF7JHhxhvJY+ff3xcQoimPvGk/6q/VGU27MISmAJpLCQf?=
+ =?us-ascii?Q?UfAIuwRoP/+a/EDwbRJVN9qBLaxoM2RB+WIDXJa+SCoD4FPA4dIF9H/VlAT5?=
+ =?us-ascii?Q?rhPPOIEUH1hezUrIEmqye5OSBfAjxrLdfignftU/CvaTo9BQ1DawIgko681P?=
+ =?us-ascii?Q?BXZGPBImFX4/qRx7+F0u/3Ii/5RFr9CPEptdMWm6ZrXIKgtx9tmHob7n/Nzt?=
+ =?us-ascii?Q?LLS5VL4If4G1W3R20h2U5TqANmp7Jc3XDlzDCWzCFmE7oLnlgj1rIieMD85n?=
+ =?us-ascii?Q?/o3Wm2dnJbYh4mJy28SbFZFHnnJYF9jgcn491+/6EHCUQ461ip8Lh5iRzg9t?=
+ =?us-ascii?Q?KP4BNMx/cG9scCIV/8635wZesxLTi3rfaEEzqolSJ/dq67Q3oyD3pNFbVa6T?=
+ =?us-ascii?Q?h2vaWfX7qwkM3BgXAxODw9zOrDjeQfdk+Dc//EPVCOZnOBuQ0wLmX4ts98Fc?=
+ =?us-ascii?Q?U5H40wY9WEd2b4ByyTMkqx8BWdg90+xabYu84yFmi5iBC6/3b+HWzAeBMGo2?=
+ =?us-ascii?Q?zEn9KLQyhS419j/iFw+4z51S/Tk0cSf19YzUXASL3K1HXnBMaYSAyTV963+M?=
+ =?us-ascii?Q?wme4hsjSiu8qUvOM4KU7CZhCaZaEW1tmXFVf6HisPcN9SO7TKooHxuBkcjJ1?=
+ =?us-ascii?Q?iImRN3PD9xzD2U3Ip3D9u6vNBphE32kj0xksLZuhPjxAIDKhMpknqZw5E6qA?=
+ =?us-ascii?Q?BVEvzfgq1+ofLkvPFFUmu7Lfl5J9/DOzFSEfht8VhbwEiZX1OC4qIOq+gHnC?=
+ =?us-ascii?Q?B+3jWiDZ44s1NFkntdoLGC+fHsBrzvRmUJe16Lf/HMMRuorpW2FX9bczl7yZ?=
+ =?us-ascii?Q?JFD53qumy7XWlHXxZA0Tkx9LiAa3FA=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?Ze5o7CEL814hpmT5Z1X67WUsKqNO6YStFW0vbpx3nZTPQ+uNiIaGbQS1LQf6?=
+ =?us-ascii?Q?q0h1EvgulO7XpsIwVrdVOZMsectnnIY9YAnbHiC1wub6rHV9xDV9FvVvq2ji?=
+ =?us-ascii?Q?LgKyjKo1nahjhoUhE3nMwY32Yw8AAsnOcETEgRWj5MGUur8VFl9buL+HX9p6?=
+ =?us-ascii?Q?U9WJVbXaIM1roNG8U3dsJJz+ZeBu2kV+8iXK9waQzcSMpQWYwQRKExsm5vQc?=
+ =?us-ascii?Q?Q/4EATYlYAJjYy4zR9KColHX40rl5KbdEgClgW0tqnKv/TQh1sETHFOYjR+j?=
+ =?us-ascii?Q?AaSqLnm/PEaf9+IsPZiFSNWtyt4QwInR0pC1z46Hg1wjv2tZ6nFftSuxGWp1?=
+ =?us-ascii?Q?DkzwAljrMgUkBr5joKj8MUoxTSeXQXAQAaLbmsqNEx332Qy1RVQ2bHe7k90V?=
+ =?us-ascii?Q?RXnA7S47S0HFUpmDo7IIIzCl61qKJVL8L5iE7zMnmmK8fnaiuQOWqvH7U/VA?=
+ =?us-ascii?Q?qXIIP/Bm0qd9D4fYTtccc+sI4gXVOZoS9LjQ/JbEf7UCGMRDAt8z+boyT1OK?=
+ =?us-ascii?Q?5TtqDKejAmt1jwPhBIr4+W76C1FEAz+sOP2v2M3QpnQa8S1v+7c1+B+D8W7d?=
+ =?us-ascii?Q?RByEpa6jXMe6PkrfBDgzPKzbQ8cfiwxc4DlGKjLC/eTebVwtE7Xna2wYTbEE?=
+ =?us-ascii?Q?KHC7x6TBkOAq7KTGo1gX8sxs3xpbJnbr7T9teVI4rvEL20Fey5v8Ny7RxCFl?=
+ =?us-ascii?Q?QF2OLGKhe4ORSvNa0thsFdd3wKh3zTYejp6//eYDfBXUaCTCRwJ36grEYgBs?=
+ =?us-ascii?Q?M/gkemkFKKmOdV8VummCX2PY8DobLXnhbkOETJwMLNxoBtkkwY5gwclu3wTP?=
+ =?us-ascii?Q?HVtBJPm79FsWgxr6twHBjaKOXobi1HxquDc14iqYU3AfzzZkuAG89Q860obA?=
+ =?us-ascii?Q?Htd9wQ+WUdZH+M6ZLb6lit3v2PFD14RYTGl7ASnQEDp4+ftE2fLOZ4DDtMqq?=
+ =?us-ascii?Q?kHARTJvoiuncqd9R97V4KhC8jQ0YoYBCz0/o+HCHBQb2j1kUKPZDr++C3RkS?=
+ =?us-ascii?Q?Iq4LNrJnPwzhzc/Rj+IIOt3o5DHTC6JOVDYugZXzi1wySuJmNgNa54f7/DV3?=
+ =?us-ascii?Q?Q7IPy5nm4hd1LYO/yGuLGN3SnT32P4GhgMQXOgRLCgNIYt5rrOxBZTsCH2jP?=
+ =?us-ascii?Q?ZaIHi1mPEdSRy4QA8tBkyrjuInDH6cM9vmn9oYJUNfdPjUx+sFP5nxMEyX3q?=
+ =?us-ascii?Q?1+xA3ksx5v+5+uTIXuC3D9ctDNsilW7y1UHP+8hLpDkW1gU+bs9cGJUWPlN7?=
+ =?us-ascii?Q?gxPu2/rc7TFpCKk+tYDB3jYf5HwtCuJlV4mMR6bbQNtKWuBHZSP7CLhhVx3U?=
+ =?us-ascii?Q?9P1bQ/081aRKlzFvR28KBSWDauLMONmu1f5Bz9NBBYQQvwgVjg/88YbK/UEl?=
+ =?us-ascii?Q?2xLc2VJiVzK1aNFZY3ccMfat9ZZ8Zq2qfnbt6r71X6GuGAlXIQ=3D=3D?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 36072f68-e4fd-48ce-b38a-08df5791f220
+X-MS-Exchange-CrossTenant-AuthSource: FRWP193MB2760.EURP193.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 14:20:45.6318
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8P193MB0914
 
-rfcomm_session_del() can release an L2CAP socket while holding
-rfcomm_mutex. Releasing the socket can drop the last HCI device
-reference and enter hci_release_dev(), which waits for HCI work to
-drain. Meanwhile, rfcomm_security_cfm() can wait for rfcomm_mutex,
-completing a lock/workqueue dependency cycle.
+RFCOMM can accept a DLC MTU that exceeds what the underlying L2CAP
+session can carry. The receive path also needs to enforce the declared
+lengths of MCC commands and outer frames.
 
-rfcomm_accept_connection() has another release under the same mutex.
-If rfcomm_session_add() fails, it releases the accepted L2CAP socket
-while rfcomm_mutex is held. The failure can result from allocation
-failure or try_module_get() failing while the module is going away.
+Patch 1 caps the DLC MTU from a PN response at the session MTU. Patch 2
+limits MCC parsing to the declared payload. Patch 3 checks the outer
+frame length and allows the extra UIH/PF credit octet only when
+credit-based flow control is active.
 
-Move both sock_release() calls outside rfcomm_mutex. In
-rfcomm_session_del(), the session is removed from session_list and its
-timer is canceled before unlocking; the lock is reacquired before
-freeing the session or dropping its module reference.
+I plan to post separate RFCOMM series for credit handling, lifetime and
+send races, and modem and TTY state once this series lands.
 
-The session-list walk remains safe while the lock is dropped:
-krfcommd is the only context that deletes sessions, and concurrent
-session creation inserts at the list head without invalidating the
-saved next entry.
+The BlueZ RFCOMM suite passed all 39 tests with all three patches applied.
+Targeted peer tests covered oversized PN responses, malformed MCC
+commands, short and long outer frames, and credit octet handling with
+credit-based flow control enabled and disabled. The credit-mode test
+checked that the extra octet stays out of the application payload. The
+transmit credit counter was outside that test's scope.
 
-Annotate rfcomm_accept_connection's lock precondition for context
-analysis.
+I used OpenAI coding assistants to inspect the RFCOMM code, draft the
+fixes and tests, run and interpret QEMU regressions, and prepare the
+changelogs. I reviewed each patch and confirmed its sign-off.
 
-Testing:
-- Incremental GCC RFCOMM module build completed and produced rfcomm.ko;
-  the output tree reported clock-skew warnings.
-- scripts/checkpatch.pl --strict
-- The accepted-socket failure path was not reproduced at runtime.
-- Clang 23.1.7 with CONFIG_WARN_CONTEXT_ANALYSIS=y compiled the RFCOMM
-  sources without context-analysis diagnostics.
+William Burton (3):
+  Bluetooth: RFCOMM: bound PN response MTU by the session
+  Bluetooth: RFCOMM: bound MCC payload by its declared length
+  Bluetooth: RFCOMM: validate frame length and credit mode
 
-Fixes: 759c185d0bbd ("Bluetooth: RFCOMM: serialize security confirmation handling")
-Reported-by: syzbot+0adf2aef8ca78b84c4df@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=0adf2aef8ca78b84c4df
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/linux-bluetooth/179680073266.8224.7607749741757073106@gmail.com/
-Signed-off-by: Zheng Shuhao <viennaoffh@gmail.com>
----
-v2:
-- Add the Fixes tag for the lock-order dependency.
-- Annotate the lock precondition and assert it for Clang context analysis.
+ net/bluetooth/rfcomm/core.c | 65 +++++++++++++++++++++++++++++++++----
+ 1 file changed, 58 insertions(+), 7 deletions(-)
 
-v3:
-- Release the accepted child socket outside rfcomm_mutex when
-  rfcomm_session_add() fails.
-- Annotate rfcomm_accept_connection()'s lock precondition.
 
- net/bluetooth/rfcomm/core.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/net/bluetooth/rfcomm/core.c b/net/bluetooth/rfcomm/core.c
-index e6af6f5f5..bfe8b9cf4 100644
---- a/net/bluetooth/rfcomm/core.c
-+++ b/net/bluetooth/rfcomm/core.c
-@@ -66,7 +66,8 @@ static struct socket *rfcomm_session_connect(bdaddr_t *src, bdaddr_t *dst,
- 					     u8 sec_level, int *err);
- static struct rfcomm_session *rfcomm_session_add(struct socket *sock, int state);
- static struct rfcomm_session *rfcomm_session_get(bdaddr_t *src, bdaddr_t *dst);
--static struct rfcomm_session *rfcomm_session_del(struct rfcomm_session *s);
-+static struct rfcomm_session *rfcomm_session_del(struct rfcomm_session *s)
-+	__must_hold(&rfcomm_mutex);
- 
- /* ---- RFCOMM frame parsing macros ---- */
- #define __get_dlci(b)     ((b & 0xfc) >> 2)
-@@ -779,7 +780,9 @@ static struct rfcomm_session *rfcomm_session_del(struct rfcomm_session *s)
- 	list_del(&s->list);
- 
- 	rfcomm_session_clear_timer(s);
-+	rfcomm_unlock();
- 	sock_release(s->sock);
-+	rfcomm_lock();
- 	kfree(s);
- 
- 	if (state != BT_LISTEN)
-@@ -818,6 +821,7 @@ static struct rfcomm_session *rfcomm_session_close(struct rfcomm_session *s,
- 	}
- 
- 	rfcomm_session_clear_timer(s);
-+	lockdep_assert_held(&rfcomm_mutex);
- 	return rfcomm_session_del(s);
- }
- 
-@@ -2110,6 +2114,7 @@ static struct rfcomm_session *rfcomm_process_rx(struct rfcomm_session *s)
- }
- 
- static void rfcomm_accept_connection(struct rfcomm_session *s)
-+	__must_hold(&rfcomm_mutex)
- {
- 	struct socket *sock = s->sock, *nsock;
- 	int err;
-@@ -2138,8 +2143,11 @@ static void rfcomm_accept_connection(struct rfcomm_session *s)
- 				l2cap_pi(nsock->sk)->chan->imtu) - 5;
- 
- 		rfcomm_schedule();
--	} else
-+	} else {
-+		rfcomm_unlock();
- 		sock_release(nsock);
-+		rfcomm_lock();
-+	}
- }
- 
- static struct rfcomm_session *rfcomm_check_connection(struct rfcomm_session *s)
+base-commit: 683a8aa7362c3f582dae07ffc7ffe2cfe8c6c845
 -- 
-2.43.0
+2.53.0
 
