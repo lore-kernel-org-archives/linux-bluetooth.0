@@ -1,92 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.77.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797014345;
-	b=Icf0Y3l4a/wqfCnX/eQXUOaN2EiALJQrgk/OZnoO62fqGJHhanNgTEfFTInLerJN6hhS
-	 rzVMmKtR5l/HocUjCVPivxveI/6nruw1ngrbz3KJPUX95LXVlvT5YyH0+YTxXCmAoccjC
-	 oV1rIANP0Dhs5FIGPuvZa4i94r7cANolITVB+yETYjyT4aOQuAAHSKVuyfgnRAJ62R6BF
-	 /824GcAybLEK4B91MlfufYYsL0KRSpRoGjZ4M5iJ0JmALXT8DpvNaMW0McaN3dz1p4TYi
-	 pL/vbw9dC+vc4ilp8taefcdXDVjEywt51CgccL7c2Hf3p/bf2TcStep4Fmr9xVLaUgA==
+	t=1797014747;
+	b=CO9UnGlSwvlObCklnvPED5JzmLtcl1liB2NS56IvEZdSYRsNDI1rXg2gFbov6mPzWT7r
+	 OTEST0IKxVL83xkm2VH+jutBcswlkwuZvzOx/oiw+i3rDnbxV+4nldFwiFlibAhmqeh+l
+	 727otBtv2R2Ky56MAf9VoOekX+5fQiKpgLKElcUlCh/xEmxfWqGXSuTa2hZzRaCa/C3kB
+	 zt4m7T5d9FV/HTXydQTmgWxSNTdvyNQC1ZZPRYri/P4eJ9uSdoD/dMaeVzCoeExa6GK/y
+	 CgpuPoFjUNknkyHkWbkTmt72CbH5TJEiz22CODFZJl0reaOe/IliseQjTmfV6beIotQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797014345;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:Message-ID:In-Reply-To:References:
-	 From:Date:Subject:To:X-Proofpoint-Spam-Info:X-Authority-Info-Out:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
-	bh=Kgmeqw8HXWh4y2r1GhkJihP7e2ryP+6DJ53NRev8YTA=;
-	b=bYmf3SpbO+7y6y6EBBBKHmppxeXhtBdPIZD1j+wzyfeDXE/iM5XUwbhrHCnTA3aBqOY/
-	 N7O3Zw1tM7yCb+OKdGBmwSwLbsIJrqLtz4oF3PQkVDWD8KtkHe7u0QUHURGNMlydbnFt+
-	 dpquw+TU/NqHg+uCQJ9j5zzHD4/7PNSpuWE/iStyyjIQZV9U6a7sogvh+i9ZHFWZIjEIE
-	 8/bs6xF0pyuMHQ+o25naRaL4d1OtXconDES/p8R63+NxcBI5y97y/hzLoknrQ+FBE+RgW
-	 tD33cqYsLb970Y9XDXsdtLWfAow8s11PpHjMTReWBYtOSdf4MxVhpr4EhHqToIb/59w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014747;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=S7Iv3KOebfpOnt0Q0jj+6ZwUYAFZNRsrPKDBHzYKhp0=;
+	b=KdBsuvFqv2iSWmGfJyFnFnwCqqg2H0Gl7Qx1vMXaDh/Uv11SO2JbU7mK3iWhQTGaG6Lr
+	 +6iltxNsuKUIrj573xBxl45JfzL+uHW8c/bP22u7bY8dNPNij8dxUwMyEw8/DR9n5brX2
+	 5pgQWeA3QSpG6xju6ibddAoD4leBDwBWgs/m4UBKsNZsT28mPurIqhcd7+7+7pNQzzsCd
+	 uhIQc85u4F+PRRmOmkcU5tYHDAM1yYE+WEg8jMvvK6OnUM5CwpfhtLVwRgEZeMxQy4TQD
+	 z5lzx0B1EbGGrWbQUIs4MML9LoSJX2pIPWKbCzqNcGTBkY3PWHhhdrAbgR29plW0dlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=txemaleon.com;
-	spf=pass smtp.mailfrom=txemaleon.com;
-	dkim=pass header.d=txemaleon.com header.i=@txemaleon.com header.a=rsa-sha256 header.s=sig1 header.b=xUhHc49t;
-	arc=none smtp.remote-ip=57.103.77.184
-Received: from outbound.st.icloud.com (st-2003l-snip4-3.eps.apple.com [57.103.77.184])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d6dmR3iV;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 382AA606A325
-	for <linux-bluetooth@vger.kernel.org>; Fri, 11 Dec 2026 18:39:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 382AA606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=txemaleon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=txemaleon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70325606A31A
+	for <linux-bluetooth@vger.kernel.org>; Fri, 11 Dec 2026 18:45:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70325606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=txemaleon.com header.i=@txemaleon.com header.a=rsa-sha256 header.s=sig1 header.b=xUhHc49t
-Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-100-percent-10 (Postfix) with ESMTPS id 3B4051805B39
-	for <linux-bluetooth@vger.kernel.org>; Fri, 11 Dec 2026 18:39:00 +0000 (UTC)
-X-ICL-RepId: 01a26666-c5f0-7179-9c16-cc0ba0eb9588
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=txemaleon.com; s=sig1; t=1797014343; x=1828550343; bh=Kgmeqw8HXWh4y2r1GhkJihP7e2ryP+6DJ53NRev8YTA=; h=Message-ID:From:Date:Subject:To:x-icloud-hme; b=xUhHc49tRSO7seUf3SyXJp9XNP4wGrDHpRAfkrdsd+M8kchjRA15uxRyTAWpjOfZj5KT/B7Y6SHzrRoI8RPAx4hnGtXwGKxc/HMvJdnBTPJmeOHTH9QsaA5FkkFCE0SASgfBI6I+PM9NjlgtmwCjUkr0GO24+xBkfDtbCYQ+Iqys4gRe3/bHSx/PR8mQFBmvhvN0GipTql8x8FFyy2DSZU6oUxlPWDP3ej5k3v6ClCz2PJ1zJW2frNINsdqqi+z36PJQqVFzCitbTtxEs/hLMnMW+oxpCAex1rFRIM/0PnxC4lfl7nZfa5xfO6z+ujxbGRlFfrrPDA/wWFfiJu19tw==
-mail-alias-created-date: 1322136416000
-Received: from [127.0.0.1] (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-100-percent-10 (Postfix) with ESMTPSA id E6A641803A83
-	for <linux-bluetooth@vger.kernel.org>; Fri, 11 Dec 2026 18:38:59 +0000 (UTC)
-Message-ID: <d62c670475ab3d9717536735a093cbc1ff14d7fb.1797012617.git.soy@txemaleon.com>
-In-Reply-To: <cover.1797012617.git.soy@txemaleon.com>
-References: <CABBYNZL+su7JPP_qY05T5ANdQsOa9UqskbbynAbYS6S-GczBMw@mail.gmail.com>
-	<cover.1797012617.git.soy@txemaleon.com>
-From: =?UTF-8?q?Txema=20Le=C3=B3n?= <soy@txemaleon.com>
-Date: Thu, 10 Dec 2026 22:25:32 +0100
-Subject: [PATCH BlueZ v3 2/2] policy: Release AVRCP after the last A2DP role
-To: linux-bluetooth@vger.kernel.org
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA3NCBTYWx0ZWRfX+3/Su0QUMHqB
- 53ynqIG+3ys3tLaAhv+xorAf3bGoYBji92SzcQASemZ1l1uyCc3cl1639yYgUYmxOCZqdVerqN1
- hHeLFr7KQoiwSXPZyKiITaQTH2WhNRs=
-X-Authority-Info-Out: v=2.4 cv=C658WgP+ c=1 sm=1 tr=0 ts=6b1c4345
- cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
- a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=Lz8lNifEoAKVmCoaIBl5:22 a=E8jVII2KK7UpWL7BkZCs:22
- a=NEAV23lmAAAA:8 a=DUX6cIZBaY0xTU9LqLcA:9
-X-Proofpoint-GUID: zEm51eCKl3mpbZPSwkEAVH2XK3Qk9RB7
-X-Proofpoint-ORIG-GUID: zEm51eCKl3mpbZPSwkEAVH2XK3Qk9RB7
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA3NCBTYWx0ZWRfXyYDRoeKQgp5J
- PMeDI/+HFPjF8qTcwkay1zHFs19GhFDryZVXtPXs0V23iIDqaMxRawYj9TFW5PhiBToQSUHEkci
- 7lJBMzBoRFtAt3QnMv4azh6CoH1qQcbMfACNYgxQFX5aeDs3W/ATggJQaWIdWagLQxVkCY5elID
- DIEhnCc5M2AupXYUVQCZTUqbamVu66zeFY6ZXhUt46rj7sPQz3OnfV/eornUuLGmj9EpvOh9Eny
- BGcIv81fScwu2hJfme7obuAzl4qGn83cjO6fjI1xqs7HvlJHNhEzjy2RndVIA0eabvEi5p2w5mO
- chUC6UYlaMrf9CXRmu12eYRw4+v/2n3GY+xKh9uX5Bwbj/s7AK0FEzkSuuQf44=
-X-JNJ: AAAAAAABTimoBQlodWc+5eOkY7u3IeL0fO7JSFl5hOaKYKbWUGDbgochCBdN0hkUgqKSZf
- bkGK4J8Qv5Gc+9F5PY7Mmr2UKcrkwLz/shp/0/DjP2aTE9OKZIU6idViYWk3bU89GjgSCX
- Abd7WBnHMT9gKf1bzGrDDnLFffjem2Jav2JutXcxVauHCYsMKAEMgzizXTZp20KTtJ8uIl
- Rvs8QB7v18HlLxjKX2OlMCDK2aO7Q55aqwq2nCXKfD7LUN4wpQ4MU2ANBrl06qLPUu5iwK
- K7gmRPPqcKgPTGZWTTeHA2IRIrJrtH2+tOLhFQxFSqE4KLME+NKa+uNppba4D2DlEYiNKH
- nRL6Bss/rbiP0RV7A6IXv3DbN+ofoYMrg4DqV0DbBYRoxinsg1NqveSBJL5EejCx2ECBib
- jlmIitb3SQ2dY3GDQxNM2T/xMBai1u7ZlZYd+6kRTNT+mVUA0+BRgNBETOBAZeNsvJMh6e
- rUrdLN9PbPJ+0kRauNZO3yfNvZZSB6Gwt6+8haO4rNaWL3R4KcHLirTFYZe4DnPz8LXE//
- bMCt3O/MEnlQU7z14wgeKMphG1TrY7fCoykz1PmBOhmP7iZdCOqCl1HFmpF7jBIcwy5Rbz
- g9A2F5R3agE8yZSpXS+nnLWwolhH8qcwUIlUR+ygf5prXPIsRqLwzgR/CYVaCl5g7btjyb
- DDeR3quTIycjAgp27YYzZnkXYfg/P4RPVTSggWDdudpg1jgJptsW4Nb8E0Mttnot8sLTcj
- eywrvVzLBnD5UiNsS/xOTq8MQA5Vbv5lAigJ0qxAhLs6nsNxAKiOYesoy9+kgNd3kXsKs0
- 3sePsjCA88w6C9jxCHTmGkadURu7cj6SDJIj1BSsYT4KRdjrArkUYH80TV/lJ8QUXTKfMf
- 4iOk7y6mVXCwMen3yo44+DC4vL/ewn91o/vryZTfR9Od55ea+VQlaxUNk7n0J0d5UOb/ec
- JJzGqspAKw8+ynsCgBvUcZ/wvUNTLOKa9q7dV4AcuAlhgcUBJ0A29htOT+gp92IwMK+lEH
- NEK+CQO3tKje1Py+/PrJHL9QCGCmEn0BeRzDU8hDlU50pYfAKGfaQN0OFHWvCNQa2IiWGb
- dzMyrWbg3PcU41doaRj9+YJ+CUJZFTC/SB4i8ZVTBnVbRw5R5USbl404W0XYVxZ26spZYX
- Bf00bXyPpLDbA7zubB3uT2yGDr8Gm961/gtTu89KGYy+UHWHiXmnrNBw9YjYcrWyPY0RCH
- j1Bu
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d6dmR3iV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797014746; x=1828550746;
+  h=date:from:to:cc:subject:message-id;
+  bh=S7Iv3KOebfpOnt0Q0jj+6ZwUYAFZNRsrPKDBHzYKhp0=;
+  b=d6dmR3iV6Fwot+Ko8I4V4659jvb1nm3Rcy3AKGLzhFxM8GMjv6aY4xLo
+   Ruqiks0fWn3xxUYpCk+csrrmUbuc3kH3EvDvCQzCINZNHdilIIoooGvys
+   Qv4YtUBlUKEmG/b4wgdermduASEPe94770sx3J/4d1EO8q1msM3QViJih
+   AS111tgLQn/R79zsu7zSzSxx0zbYkKJW2ReOn1F5FKgaB0PxAtMhHsh+W
+   1QiE0VGDU65CZoxWTVykjdbKaVxuBflXBS9MfWTY/t8Ar8yOBnayTDC08
+   7QVESMknxR/9Vusf/3GnA7l9kO7+XkgFBJzIqqRTbcFU5qGSwNug3l+kG
+   g==;
+X-CSE-ConnectionGUID: wMzu3MG1QT6csjcMw8QtMw==
+X-CSE-MsgGUID: hFUeBo+kQgygVzUpuGIOoQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5952994"
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="5952994"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 10:45:46 -0800
+X-CSE-ConnectionGUID: WZuH2aPsSraCesXf+Vmr/w==
+X-CSE-MsgGUID: DvT1DsJNRiCCV+xAwpithA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="7443224"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa010.jf.intel.com with ESMTP; 11 Dec 2026 10:45:44 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xc5ck-00000000Aoh-1lLj;
+	Fri, 11 Dec 2026 18:45:42 +0000
+Date: Sat, 12 Dec 2026 02:45:03 +0800
+From: kernel test robot <lkp@intel.com>
+To: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Cc: linux-bluetooth@vger.kernel.org
+Subject: [bluetooth-next:master] BUILD SUCCESS
+ 683a8aa7362c3f582dae07ffc7ffe2cfe8c6c845
+Message-ID: <20261212024503.rusMICFH-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -96,292 +80,253 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 
-A failed reverse A2DP connection can tear down AVRCP during playback.
-Track whether audio was established and defer release while either
-A2DP role is active or changing state. Let a pending AVRCP connection
-settle before closing its shared session, then recheck for audio.
+tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git master
+branch HEAD: 683a8aa7362c3f582dae07ffc7ffe2cfe8c6c845  Bluetooth: L2CAP: Keep credits from completing security upgrades
 
-An A2DP service can be disconnected while waiting to retry after
--EAGAIN. Keep AVRCP while either role has a queued connection attempt.
-Recheck when its timer is cancelled or fires, including when a failed
-or skipped attempt issues no service state change.
+elapsed time: 2962m
 
-Fixes: fe4cbedb1e08 ("plugins/policy: Reword audio policy code in a simple plugin")
-Link: https://github.com/bluez/bluez/issues/2994
-Assisted-by: Codex:GPT-6
----
- plugins/policy.c | 173 ++++++++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 157 insertions(+), 16 deletions(-)
+configs tested: 234
+configs skipped: 6
 
-diff --git a/plugins/policy.c b/plugins/policy.c
-index c0004e743..b96d366c8 100644
---- a/plugins/policy.c
-+++ b/plugins/policy.c
-@@ -82,6 +82,8 @@ static bool auto_enable = false;
- 
- struct policy_data {
- 	struct btd_device *dev;
-+	bool had_a2dp;
-+	unsigned int avrcp_release;
- 
- 	unsigned int source_timer;
- 	uint8_t source_retries;
-@@ -177,6 +179,9 @@ static void policy_remove(void *user_data)
- {
- 	struct policy_data *data = user_data;
- 
-+	if (data->avrcp_release)
-+		g_source_remove(data->avrcp_release);
-+
- 	if (data->source_timer > 0)
- 		timeout_remove(data->source_timer);
- 
-@@ -231,6 +236,124 @@ static bool policy_has_audio_profile(struct btd_device *dev)
- 	return false;
- }
- 
-+static bool policy_a2dp_busy(struct btd_device *dev, const char *uuid)
-+{
-+	struct btd_service *service = btd_device_get_service(dev, uuid);
-+	btd_service_state_t state;
-+
-+	if (!service)
-+		return false;
-+
-+	state = btd_service_get_state(service);
-+	return state != BTD_SERVICE_STATE_DISCONNECTED &&
-+					state != BTD_SERVICE_STATE_UNAVAILABLE;
-+}
-+
-+static bool policy_a2dp_in_use(struct policy_data *data)
-+{
-+	return data->sink_timer || data->source_timer ||
-+				policy_a2dp_busy(data->dev, A2DP_SINK_UUID) ||
-+				policy_a2dp_busy(data->dev, A2DP_SOURCE_UUID);
-+}
-+
-+/* Return a connecting role first: disconnecting either role would cancel
-+ * the shared AVCTP connection before its ConnectProfile request completes.
-+ */
-+static struct btd_service *policy_avrcp_service(struct btd_device *dev)
-+{
-+	static const char * const roles[] = {
-+		AVRCP_REMOTE_UUID, AVRCP_TARGET_UUID
-+	};
-+	struct btd_service *connected = NULL;
-+	size_t i;
-+
-+	for (i = 0; i < ARRAY_SIZE(roles); i++) {
-+		struct btd_service *service;
-+
-+		service = btd_device_get_service(dev, roles[i]);
-+
-+		if (!service)
-+			continue;
-+
-+		switch (btd_service_get_state(service)) {
-+		case BTD_SERVICE_STATE_CONNECTING:
-+			return service;
-+		case BTD_SERVICE_STATE_CONNECTED:
-+			connected = service;
-+			break;
-+		case BTD_SERVICE_STATE_UNAVAILABLE:
-+		case BTD_SERVICE_STATE_DISCONNECTED:
-+		case BTD_SERVICE_STATE_DISCONNECTING:
-+			break;
-+		}
-+	}
-+
-+	return connected;
-+}
-+
-+static gboolean policy_release_avrcp(gpointer user_data)
-+{
-+	struct btd_device *dev = user_data;
-+	struct policy_data *data = find_data(dev);
-+	struct btd_service *service;
-+
-+	data->avrcp_release = 0;
-+
-+	if (!data->had_a2dp || policy_a2dp_in_use(data))
-+		return G_SOURCE_REMOVE;
-+
-+	service = policy_avrcp_service(dev);
-+	if (service && btd_service_get_state(service) ==
-+					BTD_SERVICE_STATE_CONNECTING)
-+		return G_SOURCE_REMOVE;
-+
-+	data->had_a2dp = false;
-+	if (service)
-+		policy_disconnect(data, service);
-+
-+	return G_SOURCE_REMOVE;
-+}
-+
-+static void policy_check_avrcp_release(struct btd_device *dev)
-+{
-+	struct policy_data *data = find_data(dev);
-+	struct btd_service *service;
-+
-+	if (!data || !data->had_a2dp || policy_a2dp_in_use(data))
-+		return;
-+
-+	if (data->ct_timer) {
-+		timeout_remove(data->ct_timer);
-+		data->ct_timer = 0;
-+	}
-+
-+	if (data->tg_timer) {
-+		timeout_remove(data->tg_timer);
-+		data->tg_timer = 0;
-+	}
-+
-+	service = policy_avrcp_service(dev);
-+	if (!service) {
-+		data->had_a2dp = false;
-+		if (data->avrcp_release) {
-+			g_source_remove(data->avrcp_release);
-+			data->avrcp_release = 0;
-+		}
-+		return;
-+	}
-+
-+	if (btd_service_get_state(service) == BTD_SERVICE_STATE_CONNECTING ||
-+							data->avrcp_release)
-+		return;
-+
-+	/* The profile which reported CONNECTED is still initializing its
-+	 * session. Close only after that callback and its caller return.
-+	 */
-+	data->avrcp_release = g_idle_add_full(G_PRIORITY_DEFAULT_IDLE,
-+				policy_release_avrcp, btd_device_ref(dev),
-+				(GDestroyNotify) btd_device_unref);
-+}
-+
- static void policy_clear_grace_timer(struct policy_data *data)
- {
- 	if (data->grace_timer > 0) {
-@@ -330,6 +453,8 @@ static bool policy_connect_sink(gpointer user_data)
- 	if (service != NULL)
- 		policy_connect(data, service);
- 
-+	policy_check_avrcp_release(data->dev);
-+
- 	return FALSE;
- }
- 
-@@ -350,9 +475,12 @@ static void sink_cb(struct btd_service *service, btd_service_state_t old_state,
- 	struct policy_data *data;
- 	struct btd_service *controller, *hs;
- 
-+	if (new_state == BTD_SERVICE_STATE_CONNECTED)
-+		policy_get_data(dev)->had_a2dp = true;
-+
- 	controller = btd_device_get_service(dev, AVRCP_REMOTE_UUID);
--	if (controller == NULL)
--		return;
-+	if (!controller && new_state != BTD_SERVICE_STATE_UNAVAILABLE)
-+		goto done;
- 
- 	data = policy_get_data(dev);
- 
-@@ -379,12 +507,6 @@ static void sink_cb(struct btd_service *service, btd_service_state_t old_state,
- 			}
- 		}
- 
--		if (data->ct_timer > 0) {
--			timeout_remove(data->ct_timer);
--			data->ct_timer = 0;
--		} else if (btd_service_get_state(controller) !=
--						BTD_SERVICE_STATE_DISCONNECTED)
--			policy_disconnect(data, controller);
- 		break;
- 	case BTD_SERVICE_STATE_CONNECTING:
- 		break;
-@@ -416,6 +538,11 @@ static void sink_cb(struct btd_service *service, btd_service_state_t old_state,
- 	case BTD_SERVICE_STATE_DISCONNECTING:
- 		break;
- 	}
-+
-+done:
-+	if (new_state == BTD_SERVICE_STATE_DISCONNECTED ||
-+				new_state == BTD_SERVICE_STATE_UNAVAILABLE)
-+		policy_check_avrcp_release(dev);
- }
- 
- static void hs_cb(struct btd_service *service, btd_service_state_t old_state,
-@@ -513,6 +640,8 @@ static bool policy_connect_source(gpointer user_data)
- 	if (service != NULL)
- 		policy_connect(data, service);
- 
-+	policy_check_avrcp_release(data->dev);
-+
- 	return FALSE;
- }
- 
-@@ -534,9 +663,12 @@ static void source_cb(struct btd_service *service,
- 	struct policy_data *data;
- 	struct btd_service *target;
- 
-+	if (new_state == BTD_SERVICE_STATE_CONNECTED)
-+		policy_get_data(dev)->had_a2dp = true;
-+
- 	target = btd_device_get_service(dev, AVRCP_TARGET_UUID);
--	if (target == NULL)
--		return;
-+	if (!target && new_state != BTD_SERVICE_STATE_UNAVAILABLE)
-+		goto done;
- 
- 	data = policy_get_data(dev);
- 
-@@ -563,12 +695,6 @@ static void source_cb(struct btd_service *service,
- 			}
- 		}
- 
--		if (data->tg_timer > 0) {
--			timeout_remove(data->tg_timer);
--			data->tg_timer = 0;
--		} else if (btd_service_get_state(target) !=
--						BTD_SERVICE_STATE_DISCONNECTED)
--			policy_disconnect(data, target);
- 		break;
- 	case BTD_SERVICE_STATE_CONNECTING:
- 		break;
-@@ -591,6 +717,11 @@ static void source_cb(struct btd_service *service,
- 	case BTD_SERVICE_STATE_DISCONNECTING:
- 		break;
- 	}
-+
-+done:
-+	if (new_state == BTD_SERVICE_STATE_DISCONNECTED ||
-+				new_state == BTD_SERVICE_STATE_UNAVAILABLE)
-+		policy_check_avrcp_release(dev);
- }
- 
- static void controller_cb(struct btd_service *service,
-@@ -640,6 +771,11 @@ static void controller_cb(struct btd_service *service,
- 	case BTD_SERVICE_STATE_DISCONNECTING:
- 		break;
- 	}
-+
-+	if (new_state == BTD_SERVICE_STATE_CONNECTED ||
-+				new_state == BTD_SERVICE_STATE_DISCONNECTED ||
-+				new_state == BTD_SERVICE_STATE_UNAVAILABLE)
-+		policy_check_avrcp_release(dev);
- }
- 
- static void target_cb(struct btd_service *service,
-@@ -689,6 +825,11 @@ static void target_cb(struct btd_service *service,
- 	case BTD_SERVICE_STATE_DISCONNECTING:
- 		break;
- 	}
-+
-+	if (new_state == BTD_SERVICE_STATE_CONNECTED ||
-+				new_state == BTD_SERVICE_STATE_DISCONNECTED ||
-+				new_state == BTD_SERVICE_STATE_UNAVAILABLE)
-+		policy_check_avrcp_release(dev);
- }
- 
- static void reconnect_reset(struct reconnect_data *reconnect)
+The following configs have been built successfully.
+More configs may be tested in the coming days.
+
+tested configs:
+alpha                       defconfig    gcc-16.2.0
+alpha        randconfig-2000-20261210    gcc-12.5.0
+alpha        randconfig-2001-20261210    gcc-12.5.0
+alpha        randconfig-2200-20261209    gcc-8.5.0  smatch
+alpha       randconfig-r2304-20261209    gcc-14     sparse
+arc                         defconfig    gcc-16.2.0
+arc          randconfig-2000-20261209    gcc-8.5.0
+arc          randconfig-2001-20261209    gcc-8.5.0
+arc          randconfig-2002-20261209    gcc-8.5.0
+arc          randconfig-2003-20261209    gcc-8.5.0
+arc          randconfig-2004-20261209    gcc-8.5.0
+arc          randconfig-2005-20261209    gcc-8.5.0
+arc          randconfig-2006-20261209    gcc-8.5.0
+arc          randconfig-2007-20261209    gcc-8.5.0
+arc          randconfig-2200-20261209    gcc-8.5.0  smatch
+arm                 axm55xx_defconfig    gcc-16.2.0
+arm                         defconfig    gcc-16.2.0
+arm          randconfig-2000-20261209    clang-24
+arm          randconfig-2001-20261209    clang-24
+arm          randconfig-2002-20261209    clang-24
+arm          randconfig-2003-20261209    gcc-8.5.0
+arm          randconfig-2004-20261209    gcc-8.5.0
+arm          randconfig-2005-20261209    gcc-8.5.0
+arm          randconfig-2006-20261209    gcc-8.5.0
+arm          randconfig-2200-20261209    gcc-10.5.0 smatch
+arm                   u8500_defconfig    gcc-16.2.0
+arm                vexpress_defconfig    gcc-16.2.0
+arm64                       defconfig    gcc-16.2.0
+arm64        randconfig-2000-20261209    clang-24
+arm64        randconfig-2001-20261209    clang-24
+arm64        randconfig-2002-20261209    clang-24
+arm64        randconfig-2003-20261209    gcc-11.5.0
+arm64        randconfig-2004-20261209    gcc-11.5.0
+arm64        randconfig-2005-20261209    gcc-11.5.0
+arm64        randconfig-2006-20261209    gcc-11.5.0
+arm64        randconfig-2200-20261209    clang-24   smatch
+arm64       randconfig-r2306-20261209    gcc-14     sparse
+csky                        defconfig    gcc-16.2.0
+csky         randconfig-2000-20261209    clang-24
+csky         randconfig-2001-20261209    clang-24
+csky         randconfig-2002-20261209    gcc-11.5.0
+csky         randconfig-2003-20261209    gcc-11.5.0
+csky         randconfig-2200-20261209    gcc-12.5.0 smatch
+csky        randconfig-r2102-20261209    gcc-8.5.0  cocci
+csky        randconfig-r2105-20261209    gcc-8.5.0  cocci
+hexagon                     defconfig    gcc-16.2.0
+hexagon      randconfig-2000-20261209    clang-24
+hexagon      randconfig-2001-20261209    clang-24
+hexagon      randconfig-2002-20261209    gcc-11.5.0
+hexagon      randconfig-2003-20261209    gcc-11.5.0
+hexagon      randconfig-2200-20261209    clang-24   smatch
+i386                        defconfig    gcc-16.2.0
+i386         randconfig-2000-20261209    clang-22
+i386         randconfig-2001-20261209    clang-22
+i386         randconfig-2002-20261209    clang-22
+i386         randconfig-2003-20261209    clang-22
+i386         randconfig-2004-20261209    clang-22
+i386         randconfig-2005-20261209    clang-22
+i386         randconfig-2006-20261209    gcc-14
+i386         randconfig-2007-20261209    gcc-14
+i386         randconfig-2008-20261209    gcc-14
+i386         randconfig-2009-20261209    gcc-14
+i386         randconfig-2010-20261209    gcc-14
+i386         randconfig-2011-20261209    gcc-14
+i386         randconfig-2012-20261209    gcc-14
+i386         randconfig-2100-20261209    clang-22   cocci
+i386         randconfig-2101-20261209    clang-22   cocci
+i386         randconfig-2102-20261209    clang-22   cocci
+i386         randconfig-2103-20261209    clang-22   cocci
+i386         randconfig-2104-20261209    clang-22   cocci
+i386         randconfig-2105-20261209    clang-22   cocci
+i386         randconfig-2200-20261209    gcc-14     smatch
+i386         randconfig-2300-20261209    clang-22   sparse
+i386         randconfig-2301-20261209    clang-22   sparse
+i386         randconfig-2302-20261209    clang-22   sparse
+loongarch                   defconfig    clang-24
+loongarch    randconfig-2000-20261209    clang-19
+loongarch    randconfig-2001-20261209    clang-19
+loongarch    randconfig-2002-20261209    gcc-11.5.0
+loongarch    randconfig-2003-20261209    gcc-11.5.0
+loongarch    randconfig-2200-20261209    gcc-15.3.0 smatch
+m68k                        defconfig    clang-24
+m68k         randconfig-2000-20261210    gcc-12.5.0
+m68k         randconfig-2001-20261210    gcc-12.5.0
+m68k         randconfig-2200-20261209    gcc-8.5.0  smatch
+m68k        randconfig-r2107-20261209    gcc-8.5.0  cocci
+microblaze                  defconfig    clang-24
+microblaze   randconfig-2000-20261210    gcc-12.5.0
+microblaze   randconfig-2001-20261210    gcc-12.5.0
+microblaze   randconfig-2200-20261209    gcc-12.5.0 smatch
+mips         randconfig-2000-20261209    gcc-10.5.0
+mips         randconfig-2001-20261209    gcc-10.5.0
+mips         randconfig-2002-20261209    gcc-10.5.0
+mips         randconfig-2200-20261209    clang-17   smatch
+mips        randconfig-r2109-20261209    gcc-8.5.0  cocci
+mips        randconfig-r2309-20261209    gcc-14     sparse
+mips        randconfig-r2310-20261209    gcc-14     sparse
+nios2                       defconfig    clang-24
+nios2        randconfig-2000-20261209    clang-19
+nios2        randconfig-2001-20261209    clang-19
+nios2        randconfig-2002-20261209    gcc-11.5.0
+nios2        randconfig-2003-20261209    gcc-11.5.0
+nios2        randconfig-2200-20261209    gcc-8.5.0  smatch
+nios2       randconfig-r2106-20261209    gcc-8.5.0  cocci
+openrisc                    defconfig    gcc-16.2.0
+openrisc            or1ksim_defconfig    gcc-16.2.0
+openrisc     randconfig-2000-20261209    gcc-10.5.0
+openrisc     randconfig-2001-20261209    gcc-10.5.0
+openrisc     randconfig-2002-20261209    gcc-10.5.0
+openrisc     randconfig-2200-20261209    gcc-12.5.0 smatch
+parisc                      defconfig    gcc-16.2.0
+parisc       randconfig-2000-20261209    clang-19
+parisc       randconfig-2001-20261209    clang-19
+parisc       randconfig-2002-20261209    gcc-12.5.0
+parisc       randconfig-2003-20261209    gcc-12.5.0
+parisc       randconfig-2200-20261209    gcc-8.5.0  smatch
+parisc      randconfig-r2100-20261209    gcc-8.5.0  cocci
+parisc      randconfig-r2101-20261209    gcc-8.5.0  cocci
+parisc      randconfig-r2110-20261209    gcc-8.5.0  cocci
+parisc64                    defconfig    clang-24
+powerpc              cm5200_defconfig    gcc-16.2.0
+powerpc          mpc866_ads_defconfig    gcc-16.2.0
+powerpc      randconfig-2000-20261209    gcc-13.5.0
+powerpc      randconfig-2001-20261209    gcc-13.5.0
+powerpc      randconfig-2002-20261209    gcc-13.5.0
+powerpc      randconfig-2003-20261209    gcc-12.5.0
+powerpc      randconfig-2004-20261209    gcc-12.5.0
+powerpc      randconfig-2200-20261209    gcc-9.5.0  smatch
+powerpc     randconfig-r2104-20261209    gcc-8.5.0  cocci
+powerpc64    randconfig-2000-20261209    gcc-13.5.0
+powerpc64    randconfig-2001-20261209    gcc-13.5.0
+powerpc64    randconfig-2002-20261209    gcc-13.5.0
+powerpc64    randconfig-2003-20261209    gcc-12.5.0
+powerpc64    randconfig-2004-20261209    gcc-12.5.0
+powerpc64    randconfig-2200-20261209    clang-24   smatch
+powerpc64   randconfig-r2103-20261209    gcc-8.5.0  cocci
+riscv                       defconfig    gcc-16.2.0
+riscv        randconfig-2000-20261209    clang-24
+riscv        randconfig-2001-20261209    clang-24
+riscv        randconfig-2002-20261209    clang-24
+riscv        randconfig-2003-20261209    clang-24
+riscv        randconfig-2004-20261209    clang-24
+riscv        randconfig-2005-20261209    clang-24
+riscv        randconfig-2006-20261209    gcc-16.2.0
+riscv        randconfig-2007-20261209    gcc-16.2.0
+riscv        randconfig-2200-20261209    clang-17   smatch
+s390                        defconfig    gcc-16.2.0
+s390         randconfig-2000-20261209    gcc-13.5.0
+s390         randconfig-2001-20261209    gcc-13.5.0
+s390         randconfig-2002-20261209    gcc-13.5.0
+s390         randconfig-2003-20261209    gcc-13.5.0
+s390         randconfig-2004-20261209    gcc-13.5.0
+s390         randconfig-2005-20261209    gcc-13.5.0
+s390         randconfig-2006-20261209    gcc-16.2.0
+s390         randconfig-2007-20261209    gcc-16.2.0
+s390         randconfig-2200-20261209    clang-24   smatch
+s390        randconfig-r2111-20261209    gcc-8.5.0  cocci
+sh                          defconfig    gcc-14
+sh           randconfig-2000-20261209    gcc-14.4.0
+sh           randconfig-2001-20261209    gcc-14.4.0
+sh           randconfig-2002-20261209    gcc-14.4.0
+sh           randconfig-2003-20261209    gcc-14.4.0
+sh           randconfig-2004-20261209    gcc-14.4.0
+sh           randconfig-2005-20261209    gcc-14.4.0
+sh           randconfig-2006-20261209    gcc-16.2.0
+sh           randconfig-2007-20261209    gcc-16.2.0
+sh           randconfig-2200-20261209    gcc-12.5.0 smatch
+sh           rts7751r2dplus_defconfig    gcc-16.2.0
+sh                sh7785lcr_defconfig    gcc-16.2.0
+sparc                       defconfig    gcc-16.2.0
+sparc        randconfig-2000-20261209    gcc-14
+sparc        randconfig-2001-20261209    gcc-14
+sparc        randconfig-2002-20261209    gcc-10.5.0
+sparc        randconfig-2003-20261209    gcc-10.5.0
+sparc        randconfig-2200-20261209    gcc-8.5.0  smatch
+sparc       randconfig-r2300-20261209    gcc-14     sparse
+sparc64                     defconfig    gcc-14
+sparc64      randconfig-2000-20261209    gcc-14
+sparc64      randconfig-2001-20261209    gcc-14
+sparc64      randconfig-2002-20261209    gcc-10.5.0
+sparc64      randconfig-2003-20261209    gcc-10.5.0
+sparc64      randconfig-2200-20261209    clang-20   smatch
+sparc64     randconfig-r2307-20261209    gcc-14     sparse
+um                          defconfig    gcc-14
+um                     i386_defconfig    gcc-14
+um           randconfig-2000-20261209    gcc-14
+um           randconfig-2001-20261209    gcc-14
+um           randconfig-2002-20261209    gcc-10.5.0
+um           randconfig-2003-20261209    gcc-10.5.0
+um           randconfig-2200-20261209    gcc-14     smatch
+um          randconfig-r2303-20261209    gcc-14     sparse
+um                   x86_64_defconfig    gcc-14
+x86_64                      defconfig    gcc-14
+x86_64                          kexec    clang-22
+x86_64       randconfig-2000-20261209    gcc-14
+x86_64       randconfig-2001-20261209    gcc-14
+x86_64       randconfig-2002-20261209    gcc-14
+x86_64       randconfig-2003-20261209    gcc-14
+x86_64       randconfig-2004-20261209    gcc-14
+x86_64       randconfig-2005-20261209    gcc-14
+x86_64       randconfig-2006-20261209    gcc-12
+x86_64       randconfig-2007-20261209    gcc-12
+x86_64       randconfig-2008-20261209    gcc-12
+x86_64       randconfig-2009-20261209    gcc-12
+x86_64       randconfig-2010-20261209    gcc-12
+x86_64       randconfig-2011-20261209    gcc-12
+x86_64       randconfig-2100-20261209    gcc-13     cocci
+x86_64       randconfig-2101-20261209    gcc-13     cocci
+x86_64       randconfig-2102-20261209    gcc-13     cocci
+x86_64       randconfig-2103-20261209    gcc-13     cocci
+x86_64       randconfig-2104-20261209    gcc-13     cocci
+x86_64       randconfig-2105-20261209    gcc-13     cocci
+x86_64       randconfig-2200-20261209    gcc-14     smatch
+x86_64       randconfig-2300-20261209    clang-22   sparse
+x86_64       randconfig-2301-20261209    clang-22   sparse
+x86_64       randconfig-2302-20261209    clang-22   sparse
+x86_64      randconfig-r2311-20261209    gcc-14     sparse
+x86_64                       rhel-9.4    clang-22
+x86_64                   rhel-9.4-bpf    clang-22
+x86_64                   rhel-9.4-bpf    clang-23
+x86_64                  rhel-9.4-func    clang-22
+x86_64            rhel-9.4-kselftests    clang-22
+x86_64                 rhel-9.4-kunit    clang-22
+x86_64                 rhel-9.4-kunit    clang-23
+x86_64                   rhel-9.4-ltp    clang-22
+x86_64                   rhel-9.4-ltp    clang-23
+x86_64                  rhel-9.4-rust    clang-22
+x86_64                  rhel-9.4-rust    clang-23
+xtensa       randconfig-2000-20261209    clang-24
+xtensa       randconfig-2001-20261209    clang-24
+xtensa       randconfig-2002-20261209    gcc-10.5.0
+xtensa       randconfig-2003-20261209    gcc-10.5.0
+xtensa       randconfig-2200-20261209    gcc-10.5.0 smatch
+xtensa      randconfig-r2108-20261209    gcc-8.5.0  cocci
+
 -- 
-2.56.1
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
