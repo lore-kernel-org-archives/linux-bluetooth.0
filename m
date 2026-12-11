@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797005877;
-	b=a2GK9pTKZfhXGzBFryVBp7JfjfeAbZk543FvnAKhhimByJ+gAuorULUarysilLBWq1FN
-	 sqNXS5R29ikUy4Hdx5OQ3oLrSeqOWKLI5GuCDTre3EyuzEJL73u786me/HzEmfxoZYKZ6
-	 BR9xoZEqyk5QHm3zA72Z796EjW+gcMyVdBX+I3UNO45s7bP4WmAqwY0gP6UbTjiefs0Dt
-	 63cgFEbdu1l9CgUj1eoSKcLAtByeuq2cUKI/ybmkV2eklhKkm7QVASUqnQiCg+NlFx2sC
-	 CY+nam0ZVF7rQTBhkwnYfe0pEQuruXe52VEej+KqSJlXAZDaYrKi/Va7JbT0CpE8Nbw==
+	b=julqS0EqgRKsMa9oUxryLs1ee6LuZ1mnedTac+bgT8vrdLaR3lfYLJR1+nKErISRGISd
+	 tar8ksgM81ICZiJWOvU4iOs6tNHhL9rUyggorB6O/baQrfKz2k+Dmm9Aq2kDFng7BTq7Y
+	 rA6RZdUXvf47v9cuA626Q9pX2Vf0y/MI9FpYJ+Ecgvqy0K84ULneXA4izxF4yK+2xx/9X
+	 15F9T++6KZzNPwusDVEL8/pM+Daiyi/h3ev79OjasiVzA9y7HImKcQz4xJPg0sst2sa+R
+	 bWnORYMCMP35Opo4jqbcHAZdn7tAmRqmuqmFMRFpegyfJJAj22usJsfcs5keyvTUCNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797005877;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=391STNIeDkuX4TdiUCTrUt3106ALe+fJKkZL/WGkc9k=;
-	b=CjbUaAHnqKtCkKsy8GNucCBgmekUxfi7cnyxJds4y6oS1FqLdQwkWGcOnrt6GpThiWQu
-	 3QKnYYEI8VrXxHloal67U9cd2DxtU0YZmVrORLIQrDgADtT03tJR8QxGqygZL5QH99oxn
-	 0+eJeUKP2cTHcNCaA+xGJESB2Ze2K8PDmFGBUzcf7nfZuMg/xHq2fRKwdS2jrKTslvJ0M
-	 2jh6COhA3qjUVS/J2B+tsS23jr164a84vZPLWQ3zqEAfhn9o7McBJOIdbUeXMHwKWZcn0
-	 85Wzq6hz6EEmhinu/w2rXtdV+i9THCGKquFBvgC6Rjx9zT+Zo5PFgsAE8Cj5EM6opaw==
+	bh=hvLaZTsi0kGNdUkb5JP5oywJvZCyVxGzxjpSCI0ly7I=;
+	b=A4gXIBZ4mBX64X1wj/m8gTpfwU/+TzTrnuiYI8lkAhKJk4mZ6qIWCyGgPaXVKu8ZEhDO
+	 ihPGRA/7pGJKoBTvJOEqlqMsMmWhto/VOeOlC9INJlmd/4U+MP0+HADjyGEo3zcX5KHsg
+	 v6UdRezmLjzmgHhmxgpkT1H51+Rfe47srNbJTW/5/KcaHdXiGIELV1bGp4QJS5yWDB21V
+	 NSvDWxSkqGWm2G1tzve+/kr5D6YD2x5A3ubcrrBPIXf8S6ECClW8AhyxM7eQ0Xqsk0WZy
+	 swh3g63qInBB9+LOAsmBiiYmIOCGwQDz7nzC/uCZn1vnxwDrhaajinVEYu9ezI/Vfrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VelyJZ+I;
-	arc=none smtp.remote-ip=209.85.222.48
-Received: from mail-ua1-f48.google.com (mail-ua1-f48.google.com [209.85.222.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="e9YAi3/F";
+	arc=none smtp.remote-ip=209.85.222.46
+Received: from mail-ua1-f46.google.com (mail-ua1-f46.google.com [209.85.222.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A07E7606A32D
-	for <linux-bluetooth@vger.kernel.org>; Fri, 11 Dec 2026 16:17:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A07E7606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 802F4606A693
+	for <linux-bluetooth@vger.kernel.org>; Fri, 11 Dec 2026 16:17:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 802F4606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VelyJZ+I
-Received: by mail-ua1-f48.google.com with SMTP id a1e0cc1a2514c-97ca72f2cd9so460911241.2
-        for <linux-bluetooth@vger.kernel.org>; Fri, 11 Dec 2026 08:17:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e9YAi3/F
+Received: by mail-ua1-f46.google.com with SMTP id a1e0cc1a2514c-97ccbba8e86so287862241.3
+        for <linux-bluetooth@vger.kernel.org>; Fri, 11 Dec 2026 08:17:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797005875; x=1797610675; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797005876; x=1797610676; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=391STNIeDkuX4TdiUCTrUt3106ALe+fJKkZL/WGkc9k=;
-        b=VelyJZ+IQjdjD/yR+whK1mm4OrsHiv+UwwVR/mcVFMITRtr+Q5+L0I+gZmVedcCz9F
-         GDOtLzpk+TB1UCoNl8EyjulRcvxwjnXO3vj0i16hGCUtE0Z1E8qOJkC+o5yUxWTSE7WW
-         LxOp45iRPQpu3g0Y2YcHB/9xfM9q9D0T6pK9ZmNijNxjzZGEjRkQ3apTmz4nvSO4PYcF
-         wMxDQcobAn7Rde1kOetlIG4QQpkFGoAr710RkWlVI6ILDoTOJKHdpxoWbDRWRI7Eadag
-         8tFGGG20thS+Ps8Qp1D8r2WJEZsFrI9Lew3mDCozkdHbXxSA7asYYXjX/ADkaKGCejBz
-         M0tQ==
+        bh=hvLaZTsi0kGNdUkb5JP5oywJvZCyVxGzxjpSCI0ly7I=;
+        b=e9YAi3/F7Irm5E2X9aEf1muNMj5oXVqcTwrm7v6tU0+HvmgR8nK9dhd8VLe+7gwHIJ
+         WKqArmc2DLDIeVjBsn783zY3fdoWZsFjET3eK6flDfw0L2d9cnp2oAGr06AQcgR1+O8Z
+         Ojrl04WSnufFbFJ8jkx/Fqrt3vG3xpwWk1c6GkJ6vK9d9JXYP5pOm9egId2hXLyosViL
+         3qpb0Zr8sy8MZHrcyHLnf9LZhNJ2tbk5bqyzwioe84AmFpVocTwkRD/Og45pElscvjl4
+         X6VJOrjrT4EhlBu2OGTE6q2XDpgSohUTSC477nS46sQtion37u6CC0c/jFoxjSBbXnsI
+         kH6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797005875; x=1797610675;
+        d=1e100.net; s=20260707; t=1797005876; x=1797610676;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=391STNIeDkuX4TdiUCTrUt3106ALe+fJKkZL/WGkc9k=;
-        b=wGvI0XrnreM/LuXwGNVNttan+WXSczllNzLWam/Xm/z1KCza41/NOHWqw0d9Er9rmD
-         DawW+NW0tuAOdYXy3ElaHO+akI9VS0U/AggfI3gCiP0R6kY2LABX9QFan29oouXW3bhM
-         mTAkH8b1Qe82QoW0YTgGol31ko1rv45QMcT9ZbGapOEo9eiyJRo/fTNYIJnR4Q1cjhUl
-         A973+13mQno+FH7Z3PyOXUWKkznx0zpuYx2FH81vspRUchgCaNo4K34djGj4qahBF9CL
-         l5nRAjX2TkQTv9KVNQ5Cuy2VO0JEIvI7/VWVvjU1c4Spo6AMEHu0BwbCP85RlGY9klSN
-         2zVA==
-X-Gm-Message-State: AB4q+uFlrY6H8kIMZc53lOg3OgVH5mQtwbuvh43qV/E6dV9TQILSrplz
-	83xWqvuQ2rcQryLGyf0yjxfF1ppN3I9smFIdTnQ4fnBSmBA8uBrVmk7LS4lryHx5
-X-Gm-Gg: AZFdTZcggpFMxWRwK5NAjqTlFgwA83/ZyG6+PGwq+BXMrFS09w2BY/XcigURd8xOO4w
-	Kknsm8bz7WNyd0go6cdv+HUy0gA4duFde0sdpitLpiDkhTrMB3/yPauvfOIxJKJ4dALuOdujz2Q
-	7RM/SqVZhkSLnzEF3pd6BkDCJXGSjkL+cXQ+FwSaovczNQuwIu3RtkltzX+bDnJFlOKKF52BA3a
-	IelW8rSX0Ef8snhKG7Wj/iE36ZugzTB6uGIYOw3+Y1QgDMlNsaPIqFrOeAPxPnEo4H7QM2XDRl+
-	OAmm+0BnEA41Uw5NW/okt+jOD3dcBKIPDrj7fepsB3tmOKLCurdgdLiryNGZX+uQS++LWv+s1Fq
-	L8hrLeQKv+l7k/EQEHRXqb6SjGygzxvGmqDzKCu5Awil65fKAblmSInlFlNjv5ci9jvcA/06Y6F
-	PY7jz5JPhrtrXammaY1NOUhMaIXXpiNIxCtZloZFQeLHAa0vBxSbqL7cpGDXVYOYrNaj9+fj2Nm
-	L8sLqdaN3AdSyRl/8ZWhc/6l5f0FxZa3YDPkYt6YyNpQeVriNSxJXRf9lXtNzAA69iu4F+PNCku
-	0vGBFRGbCE+Z5ZjNn4IM9jb86QFnu2LA+npfVXMR7acCCfNcC0udNAe8GcBlqswVDt0K5iNXq82
-	0N7J4alTuYW9mRf8cabSZUyw6aUGzkgO+sU1TZKPSMrI1EJwXoG3ebgdD0ZR1RGDThhUnkrtZl3
-	Qw
-X-Received: by 2002:a05:6102:50a9:b0:7db:2152:c821 with SMTP id ada2fe7eead31-7db73140511mr2798654137.6.1797005875494;
-        Fri, 11 Dec 2026 08:17:55 -0800 (PST)
+        bh=hvLaZTsi0kGNdUkb5JP5oywJvZCyVxGzxjpSCI0ly7I=;
+        b=JKczmE3ESY0gBn5ye3odv/2ERdSBac++c0ahvvmrzG+HaWdxtjs0Nylj8deoaoIPCh
+         XcNwS0he8ibt1M+3GlafOcmLvzXPs0jsOxzHXFxs5NiHK4ePnrlScuhWfYoRenuhpsW/
+         9kMIB0XOxp0h+6XrWoRdj9ULTCC4DRCKcfwKQZfPQJ6+Pqu7SpV8fiF9wZ0UZBixuSJd
+         DMPMI0K1VBVzUxiKobCB1qt+gdgdAiamLEonik3QUenf69UudubGBF47oa7Vtk7Z818O
+         Cmap1uXtVTphA9+Y/8I8QwMH3lQoVMs9Uz/UKxBGsujhONXstc0yMg/tL/BnwQv2iwUI
+         hV9Q==
+X-Gm-Message-State: AB4q+uEf1QTPCfS53tnRdQw0NGkEZ4wPq+016YuRE75ibA0luvD/f9Em
+	Tbv4s/OAoIagc7J0siCm9RhLtFKqIO6VA/P0gP68UntKqRmMsEfyEbvEpix5ztEY
+X-Gm-Gg: AZFdTZftcmgHpYRrGGEHeMnWO1VAWTdfzT9eSOa5QftKifXnoKHMxraqOJ8m7YIBGU/
+	d7LMtoItEih4om7Y5ncLoZmi+qiA0r2WT6uA0Qbnj6U5TcxLWYIEZBmUKk0NXtEpWDp037fKdtl
+	PfL7lS7CynUcm5eyQ+u+MGoyq5fvt3IeLuwQJsCxAzm2JKY2xiRHLQGoWzK2FVsxm4QXhmV893i
+	lO5xiEkJox3ERTCQyVsn4R66Dj6PrBld7gBfNjeatQyNJ/t6BVkUum8Uf80ZUxEtG9s3EQS5e5J
+	vZzIzISUk8ShbGAJaWd0LT+BHHBTw2L670ade2dEKh1LiFUtUDS7bYTAc7ll9Dv7Z42gVrBgD45
+	stJwZZNIoz2Z+Z58EADfFtyMShDjhs9qgYrflSHswZve05y5pPyC77M3HBibhML4GpW+ZO4kh50
+	v8fOMhhX6rFPjbKaRHZhD7D+ud25m2K2dF4HXQmbLfuO1TH6RgGyjg1/gl4pcogeaA8FyjcNcnD
+	eyIVFmiakiNdS7kS9mlKcwFJyfWrqBeg4MDnKPc3ohuE0ey1wh4DUGlSAiIhIy0ZewswoEvvYlN
+	AB9DIY1BgM9KlyAdjL9BNGFIaT98oE4vG/cI0+NuZBY2bJxyXEPimJcKV4Xa6zAFDbbfrjo3Ven
+	CFZ5WqoVqdfcjpqt6tFPTrHtynkcF6ElUsbHd2j4r9V1RxKbArKyxmPk=
+X-Received: by 2002:a05:6102:5494:b0:7db:113c:a211 with SMTP id ada2fe7eead31-7db73104718mr2352593137.13.1797005876312;
+        Fri, 11 Dec 2026 08:17:56 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db727854casm1367496137.0.2026.12.11.08.17.54
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db727854casm1367496137.0.2026.12.11.08.17.55
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Fri, 11 Dec 2026 08:17:55 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v4 03/39] doc/functional-obex: Document Object Push test cases
-Date: Fri, 11 Dec 2026 11:17:07 -0500
-Message-ID: <20261211161743.4125097-4-luiz.dentz@gmail.com>
+Subject: [PATCH BlueZ v4 04/39] doc/functional-hog: Document mouse and discovery test cases
+Date: Fri, 11 Dec 2026 11:17:08 -0500
+Message-ID: <20261211161743.4125097-5-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261211161743.4125097-1-luiz.dentz@gmail.com>
 References: <20261211161743.4125097-1-luiz.dentz@gmail.com>
@@ -101,90 +100,89 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-Describe sending and receiving a file with OPP, so both the client and
-the server side are covered on each host.
+Describe a HoG mouse sending input reports, and keyboard reports
+received while the HID host is scanning for another device.
 
 Assisted-by: OpenCode:claude-opus-5.5
 ---
- doc/functional-obex.rst | 68 +++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 68 insertions(+)
+ doc/functional-hog.rst | 67 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
 
-diff --git a/doc/functional-obex.rst b/doc/functional-obex.rst
-index 6cca30978b42..349c84cdcc72 100644
---- a/doc/functional-obex.rst
-+++ b/doc/functional-obex.rst
-@@ -88,3 +88,71 @@ test_obexctl_list
- :Expected:
- 	1. ``Connection successful``.
- 	2. ``ls`` prints ``Type: file``, ``Name: test`` and ``Size: 4``.
+diff --git a/doc/functional-hog.rst b/doc/functional-hog.rst
+index 5980f32575ad..fd5bf2ecfa81 100644
+--- a/doc/functional-hog.rst
++++ b/doc/functional-hog.rst
+@@ -203,3 +203,70 @@ test_hog[sci]
+ 	BR/EDR/LE 6.2 controller. With a kernel which only issues it as
+ 	central the test is marked as expected to fail, as the connection
+ 	rate is never changed.
 +
-+OBJECT PUSH
-+===========
++test_hog_mouse
++--------------
 +
-+Two hosts paired over BR/EDR, both running `obexd`, one sending a file
-+to the other with the Object Push Profile (OPP):
++:Setup: As above, with ``client/scripts/hog-mouse.bt`` on host1, which
++	registers the same HID Service as ``client/scripts/hog-device.bt``
++	but acting as a mouse:
 +
-+.. code-block::
++	- Report Map (0x2A4B): mouse with Report ID 1, i.e. 3 buttons and
++	  relative X, Y and wheel, 8 bits each.
++	- Report (0x2A4D), with a Report Reference descriptor (0x2908)
++	  ``01 01``, i.e. Report ID 1, Input Report.
++	- Advertising data with the HIDS UUID and the mouse appearance
++	  (0x03C2).
 +
-+	+------------------------+                 +------------------------+
-+	| host0                  |     BR/EDR      | host1                  |
-+	| OPP client             | --------------> | OPP server             |
-+	| bluetoothd, obexd      |                 | bluetoothd,            |
-+	| bluetoothctl -a auto   |                 | obexd --auto-accept    |
-+	| obexctl                |    OBEX OPP     | bluetoothctl -a auto   |
-+	|                        | ==============> | files in /run/obex     |
-+	+------------------------+                 +------------------------+
++:Steps: As steps 1 to 6 of test_hog[no-sci], then:
 +
-+	--> connection is initiated by      ==> files are transferred towards
++	7. host1: ``gatt.select-attribute local
++	   /org/bluez/app/service0/chrc2``, then for each report
++	   ``gatt.write "<report>"``: ``00 10 00 00`` (move right),
++	   ``00 00 10 00`` (move down), ``01 00 00 00`` (left button
++	   pressed), ``00 00 00 00`` (released) and ``00 00 00 01``
++	   (wheel up).
 +
-+The hosts are paired with `bluetoothctl`, as in test_gap_pair_remove,
-+see **functional-gap(7)**, whose ``auto`` agent also authorizes the OPP
-+service on the server. The server runs `obexd` with ``--auto-accept``,
-+so the objects pushed to it are stored in ``/run/obex`` without an OBEX
-+agent.
++:Expected: As for test_hog[no-sci], except the appearance of host1 is
++	reported as mouse, then each report is notified to host0, in
++	order.
 +
-+The client is driven through **obexctl(1)**, which can be reproduced
-+manually with:
++test_hog_discovery
++------------------
 +
-+.. code-block::
++:Setup: Three hosts, as above, with a third host only advertising:
 +
-+	host1$ obexd --auto-accept --root=/run/obex
-+	host0$ obexctl
-+	[obex]# connect <host1 bdaddr> 00001105-0000-1000-8000-00805f9b34fb
-+	[obex]# send <file>
++	.. code-block::
 +
-+test_obexctl_opp_send
-+---------------------
-+
-+:Setup: As above.
++		+--------------------+       LE        +--------------------+
++		| host0              | --------------> | host1              |
++		| HID host           | <============== | hog-device.bt      |
++		| bluetoothctl       |                 | bluetoothctl       |
++		+--------------------+                 +--------------------+
++		          |
++		          |   LE scan     +--------------------+
++		          +-------------> | host2              |
++		                          | bluetoothctl       |
++		                          | advertise-         |
++		                          |  peripheral.bt     |
++		                          +--------------------+
 +
 +:Steps:
-+	1. Write a file of 1 MiB of random data on host0.
-+	2. host0: ``connect <host1 bdaddr>
-+	   00001105-0000-1000-8000-00805f9b34fb``.
-+	3. host0: ``send <file>``.
++	1. host0 pairs with host1 and enables the notifications of the
++	   Report, as in steps 1 to 6 of test_hog[no-sci].
++	2. host2: start `bluetoothctl` with
++	   ``client/scripts/advertise-peripheral.bt``.
++	3. host0: ``scan on``.
++	4. While host0 is scanning, host1 notifies the keyboard reports of
++	   test_hog[no-sci].
++	5. host0: ``scan off``.
 +
 +:Expected:
-+	1. ``Connection successful``.
-+	2. ``Attempting to send <file>``, then
-+	   ``Transfer <path> Status: complete``.
-+	3. The file stored in ``/run/obex`` on host1 has the same length
-+	   and SHA-256 digest as the one sent.
++	1. ``Device <host2 bdaddr>`` is reported on host0.
++	2. Each report is notified to host0, in order, while it is
++	   scanning.
++	3. host1 is still connected to host0 once scanning stops.
 +
-+test_obexctl_opp_receive
-+------------------------
-+
-+:Setup: As above, with the roles swapped: host1 is the OPP client,
-+	running obexctl, and host0 the server, running `obexd` with
-+	``--auto-accept``.
-+
-+:Steps: As for test_obexctl_opp_send, from host1 to host0.
-+
-+:Expected: As for test_obexctl_opp_send, with the file stored on host0.
-+
-+:Notes: Covers the same transfer in the opposite direction, so that both
-+	the client and the server side of OPP are exercised on the host
-+	initiating the pairing and on the one accepting it.
++:Notes: Checks discovery and HID traffic run at the same time, without
++	the connection to the HID device being dropped or its reports
++	lost.
 -- 
 2.56.1
 
