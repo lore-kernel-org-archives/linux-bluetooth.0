@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007213;
-	b=zxPW8VDQm6Z6ihEhwKifCLYifoluWKGX3hKBNbvUD5UOf65P0ZAI7GzNFwd7SLTOKXGM
-	 4AAEDG8lPBgQ0R30nGkrNOPxXWwyEAVA4sG7TyomWX3mEGG2Eo1H65+DCFqGx7zbcCBLY
-	 TVKPsJkAdA4abL5f8voq0bZEljGK0hjHd+HrACodLU0nNhBSCBihFVtzyPfH6SFR39Ziq
-	 BhE0wlcvFFXOR3AvNryd2sPTaML2qlvLgxsVHf/ykBLzyLiqExLXrXm4quWqrQXd7Rg/R
-	 nZIZ63z3iDNoNZ4d8WPg7w2xxe9kkqDpsY8m0aBHqqtQqykkJJ/ss9/eRzthi3mDDNQ==
+	t=1797007214;
+	b=iPefq3KHQnORCuQAigCxWAlyGd/rWs9mYvOPevW20ajTw4chLR6s6gDMlWdz0PARlU2P
+	 zOLDC7E7wH87HNC97TaLSDbfXF6o7Qji65jXdLwx8fydzN8LXWb0ngg9woCLy5S6oocAk
+	 SyikAX+K8eV9EUzlJb8Dzhc2N1J4qkpqBBIfyr0iVQVb0fIrsnGupLPjKdDjTYFtRVcW+
+	 ioFsEAnHfhOonZfSZXVmkq+SYnuQEInz9ckPObHXqr1LtxeocZQTmkCYBbMA1rDvcFcWL
+	 v2/RDKQFC/nIHzVC5lMfnlEYTgikdMs8v3TnDLsVPRI5sBydyU+StkhMDhXxLZq2Bpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007213;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007214;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=E/yptvdlE5wuB1VSIyaxuk/IxIQwG5rPQiJHMMTSjL0=;
-	b=1bRVbL1jcX9DBAlVXOf5/X1cOOT04QinD40kaJ9Z0e5A09HMpSuv4UQAooFst51zm/Qe
-	 R/cGWw0Uum7Ld0qRfFKip1w1bIvwJrYJnpY9mqdGzbpCJBlUNuDatroZK9GiQTSL6GC8o
-	 fg1BADj37DMprJjOzeisR38/MMObqvO9GjTU0EIb6OtF9BbxfnWp0ED3IBhJUsLB+ks5Y
-	 nGzBq3OODoXHR1UhQy1t/wtECNnhyCpqFMFSkIZTsP/G832TDmx8fvu7i2OR1ZHsN+OfE
-	 ZY2VXQeLoY4yq2HUTydN0MJcijcIB7/ZSiKdw2iyoYCwyXdZxtPQ73mnnIzVK/z2eCA==
+	bh=k5O2mW+ZZ6x4j3MLdFgIy8bYgTsZDKGIY0PLyhW0Oy0=;
+	b=ANX0Rt7kPmH+6pa0hh6GMgtMcAu7qgbDLCDfVkkEOGYdvHxx8LjTa+ShFSU53l2CH0yt
+	 h7WwXsXlvhT2wdN59ompZ9UTKFjClFb+VMpmPs7LPoJRndbETLxqLKxUBlaP1QizAur7+
+	 cT0xLuhR+6mGeMR1WveJ9B5agLY5rs95B+cJp4JmxIfs4LN0MNi54l//mwSCxMoqI0DoI
+	 8bZ+qmFp9tktjvM+xgdMH+2p4D1WrECSdkxSrmWwTka7Pv9aCW6OQbe/mPZDRONAlkkKh
+	 wssCcAcaXHNiLTJPDYJubm50I/GfxyU8Eon5Tk2ea18ba7zQ1SZ6exbkSL0L/7OadPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eRhqYZqT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQJPd3Ir;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BBB6606A33C
-	for <linux-bluetooth@vger.kernel.org>; Fri, 11 Dec 2026 16:40:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7D0E606A6A4
+	for <linux-bluetooth@vger.kernel.org>; Fri, 11 Dec 2026 16:40:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eRhqYZqT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC1F11F01562;
-	Fri, 11 Dec 2026 16:40:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQJPd3Ir
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6715B1F01562;
+	Fri, 11 Dec 2026 16:40:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007212;
-	bh=E/yptvdlE5wuB1VSIyaxuk/IxIQwG5rPQiJHMMTSjL0=;
+	s=k20260515; t=1797007214;
+	bh=k5O2mW+ZZ6x4j3MLdFgIy8bYgTsZDKGIY0PLyhW0Oy0=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=eRhqYZqTs/NhFLH0bO34gVKIFf0zGEBjXnhZMvABgyq2O69ArQw+XPmEYSrQa9Kgn
-	 /rxDPF86AAD7hIgDeyTRQTgyKGdiHRa4xkScnaMCJ19LIOrAvgdFbxlo3WHUhg5b7I
-	 gQ+LcjnufrX3Q9Aj4wKdwfVcGtPIpNin/32klZTrrC42c1wbQtSBytf949rikHVPYy
-	 Jd+rQCqZlGvVtTutkTxVaEz9cpb+wX4IRJnTusbZhbdJ/xM8yIpmD3knLtP3amIAau
-	 yQdvNRevUO7xhu8UvKVHNUb9tYaWBn1IrOMcOvI0qfXYGKCAieOxR5Qy7WWZNTU3v9
-	 jhTEF2gUPLs4w==
+	b=DQJPd3Ir6IC8MFPIOvkWWF9rHUe922WTaOiERjjqyBU8VSNoRwQUppmnxkCwLYeaG
+	 Ip+XjYA9l4nY+S4uwK3S8Qx4t4jCx6aMmSp2az7TzO+UTUylphZJ4y7uOOduBbBNDV
+	 7n3uk/DaQZ2jD1HQrNLix4NtG/41eJtbcHMuLXPY4Xim7JkZ3koaJM5b5VLEFIXVYQ
+	 VPc2xRQEvn4kz2eG459RhOaLa5XNRrdKya7YgVFgXwe5tz/HFpzWQUQ2Ly8b7ZSJ3J
+	 3pTPhzSaBrtJtWleoTOge26etEGxC/WCWRVm0CjjXZLPqUr6DnQA8LgZAPif4eVVGf
+	 XiNTYKmaxtdbQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3CBD391B055;
-	Fri, 11 Dec 2026 16:40:12 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59A7C391B055;
+	Fri, 11 Dec 2026 16:40:14 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
@@ -54,35 +54,36 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH BlueZ RESEND] shared/ad: Return NULL instead of false in
- bt_ad_has_data
+Subject: Re: [PATCH BlueZ] mgmt-tester: Test a lone advertising instance 2
 From: patchwork-bot+bluetooth@kernel.org
 Message-Id: 
- <179700721139.797133.7862294266658409270.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 16:40:11 +0000
-References: <20261209024525.3378545-1-apusaka@google.com>
-In-Reply-To: <20261209024525.3378545-1-apusaka@google.com>
-To: Archie Pusaka <apusaka@google.com>
-Cc: linux-bluetooth@vger.kernel.org, luiz.dentz@gmail.com, jyknight@google.com
+ <179700721289.797133.14380653394994533554.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 16:40:12 +0000
+References: <20261126223610.1073605-1-yaroslav.voytovych@gmail.com>
+In-Reply-To: <20261126223610.1073605-1-yaroslav.voytovych@gmail.com>
+To: Iaroslav Voitovych <yaroslav.voytovych@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org
 
 Hello:
 
 This patch was applied to bluetooth/bluez.git (master)
 by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
 
-On Wed,  9 Dec 2026 02:45:25 +0000 you wrote:
-> From: James Y Knight <jyknight@google.com>
+On Thu, 26 Nov 2026 23:36:10 +0100 you wrote:
+> Read Advertising Features lists the advertising instances that user
+> space can see. Add a test that adds only instance 2 and expects the
+> reply to list exactly that instance.
 > 
-> bt_ad_has_data() returns a pointer, but its NULL-ad check returns
-> false. In C23, false is no longer a valid null pointer constant and
-> cannot be implicitly converted to a pointer type, which breaks the
-> build. Return NULL instead.
+> On kernels from 6.1 on without the kernel change "Bluetooth: MGMT:
+> Fix Read Advertising Features hiding instances", the instance is left
+> out, because the kernel compares each instance number with the number
+> of instances instead of the number of advertising sets.
 > 
 > [...]
 
 Here is the summary with links:
-  - [BlueZ,RESEND] shared/ad: Return NULL instead of false in bt_ad_has_data
-    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=a4416271c7ec
+  - [BlueZ] mgmt-tester: Test a lone advertising instance 2
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=766f9ec42a39
 
 You are awesome, thank you!
 -- 
