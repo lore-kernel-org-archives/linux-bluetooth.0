@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005884;
-	b=PqzmtmmMLjop9MsNw5V/d3Wxg9WwwW26KOTHcgAV/w934BVLnKdadgTszFRd6m/rhXM/
-	 W/Jg1AD+aMsQaI+lswpzyfXjPoBJufUa/+yt4RajaUQqR0Dl2kV02VpNxhwXzcH+pKH48
-	 nnVirUeh/rixlG9XB87Pk9mHmuw9atyFuhmA6kHl0jE/OO5xkc+EUTpk9LrxgOauN58Fm
-	 FvUSnvQk9fnGII4ggq1yowuu8nGLhRJ+U4RtCVdyTB5ZYCPyInqMhhhTPHUiRLYEVT3DV
-	 qvmFqFzzthmIykw8NPfy0V6uQoBUQJJ6NOeTy+EJe8W2MDP2QhG24cDHL3YYdzdgDXw==
+	t=1797005885;
+	b=FQVaRHtI5LTq957B05ruUT7vcs2DG1PlGj0xGDrJF4IaXqHTIUqeAJsoGcEh2kui9h7g
+	 2R7Izs468zFhjAlbsnJ++LoIUiDx93TyX1sl0HhYd3A1NvALRIfBngKNfXH39y67Q3hXp
+	 S5KK383tLCRM8trAhKz3W8UAda+F+9XatIMi0ZieOf/BSZ2BvmBtglrc9p92XbLw9Dexq
+	 Q5eBgRDPU58iZgdesqT+LKTKUSZH5EBvCugYWESMgjiXmny4LuEcYdWDKrAj72S+HpLdP
+	 vxE/1XGChwTHUlT4KrZkzyGtMeLxi0psS5ez2MoDo32zVEhHhHRaf8/wsxh3ZIVrU8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005885;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=+9tG44hZtjqTxWBQpUqvMBfd4/vhHSQlUeoGdCRVh3M=;
-	b=j+iZ9FbmUKyFdGph2ANcuLXgZtYlRntZ585GgFpak+M2c5h/g/nukRqvbsyor6FFudoy
-	 CUJ6wTzVlgibvDrexke2GpjEA/ZSCkuw+j+PJkftipNEov17cC8WKaj2rr0kmhl7uQeA+
-	 EqcQoDHwyxUARQk2hwUQo5rpR6ii6wCm/yZ2+AQT1OWxvGXmlE8ILbADKSlCdze/lhgGo
-	 3MBl3tJLKYyWeKkt6+DKkiumJOB7qNrwoVaW9zoude+FxgjRIB3h4a412aVPiWS7e451q
-	 O04LewqwJn7YZbtkQZam1jL96Mn7aqNUbfZGtF1DhssAuhebJNnpKtNurQc6Qo07ioA==
+	bh=RK0JN2ju7qB1eCGugyljlRyRRV0MYJEwQQP+ioctR4k=;
+	b=fjqu3CoO/+jZSaXDrRxsKLl/NRqyuiVDJ/VHJiWErR9Q1Gz0uScCEAqBMtUhEax+BqHj
+	 g0551Z/nMwFVkk7gO0n0YOpHBwJWXIGdHvi8a+aQ6/GjuIHnAyKDljxHxt3FczyQhmBXF
+	 20jkt4x7JfxtIXNiGRhEsBJLKHviKC3FiIaLw8rIimEKn+dV6gFSucOC7+jqYCvRy2m0k
+	 wzuyn4//AqfLU2Lf5HcoZH/T8ZMMKryt7e6vA+/agmXzvE7TtvpT0uHOYMfJzY3hUMdvd
+	 QW5UAks5bB0qh0cR9mibeSOQfZX2GT5Q5RekBZdz7EqSQ6LXHTuwV6idIRZRFfk6XLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=edIsgziP;
-	arc=none smtp.remote-ip=209.85.222.41
-Received: from mail-ua1-f41.google.com (mail-ua1-f41.google.com [209.85.222.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t6zva7JC;
+	arc=none smtp.remote-ip=209.85.222.43
+Received: from mail-ua1-f43.google.com (mail-ua1-f43.google.com [209.85.222.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DA74606A6AB
-	for <linux-bluetooth@vger.kernel.org>; Fri, 11 Dec 2026 16:18:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DA74606A6AB
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31904606A69A
+	for <linux-bluetooth@vger.kernel.org>; Fri, 11 Dec 2026 16:18:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31904606A69A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=edIsgziP
-Received: by mail-ua1-f41.google.com with SMTP id a1e0cc1a2514c-9828fee1b4bso322830241.3
-        for <linux-bluetooth@vger.kernel.org>; Fri, 11 Dec 2026 08:18:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t6zva7JC
+Received: by mail-ua1-f43.google.com with SMTP id a1e0cc1a2514c-99075306daaso610349241.3
+        for <linux-bluetooth@vger.kernel.org>; Fri, 11 Dec 2026 08:18:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797005883; x=1797610683; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797005884; x=1797610684; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=+9tG44hZtjqTxWBQpUqvMBfd4/vhHSQlUeoGdCRVh3M=;
-        b=edIsgziPFVGJBw66SPr+e+bFPh+0Gp+6KRDOI++KEBWlrxjdVhyLouZnn8J+ZlpYDU
-         pXAXhVQ6iLBZBQPP09pyn6jYaIRIHpnEHtFCeRIceiwRUJNSm6MtGOg6zE3Qu+FvB/IZ
-         5Ydkys8XhVDuSsEGf4czgcZ+Gp2UAzqN6JIKowfM+yR2T5Y2tlr2/JJRx1SCpCcPNgNs
-         43tIPAcRkyVr60m2NibPVMx4JpFkuC2vZVyn2fNG4PfjvStF40jnak3g56SFYlj7tLmZ
-         p3mI/okyAjtLRuubHO2r5JVA/XBQ8yj1/oeizZwf/eNgrYLI3/t8WkXYIBH8kEDGy28x
-         HO1g==
+        bh=RK0JN2ju7qB1eCGugyljlRyRRV0MYJEwQQP+ioctR4k=;
+        b=t6zva7JCMPQbH3hQmKIVwJkPQUFVTtqjYB43VFQMwv5M2oZsrJ9aU+4tlsTPlMsCIN
+         eRxd0VL2H0Cp373DwJkpLdZFj7OnT3EX0tKSFulRWC6BwCPHZrjcTuNUlQmPpMIWeEQ7
+         k67LEZcP6Xa6v6XW+RLdNvgebtyxFl6ioj0oFQaRm0AUFMkNIpp/1E4cA4jwvBFJu4S2
+         94kuVW3+elNPHC0drqP7FJfNUrT2egMgcn8SEWGQwh7ktAh+0GLUsSoiRH1RcLNUfOWb
+         ln6U9VKXLSywfoOChYAaLWzgiZCG2NvehjhnNjsRjMSKxDL490dx/CYUp03zimzxazf8
+         JZuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797005883; x=1797610683;
+        d=1e100.net; s=20260707; t=1797005884; x=1797610684;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=+9tG44hZtjqTxWBQpUqvMBfd4/vhHSQlUeoGdCRVh3M=;
-        b=AaGK9KqLkoZ3x+ukzP9EcKTv/SOSPBbs3zDkPs2cM1O3XqVtiQ8goQoZeOF8o4Ybkt
-         0Adri2NB6xCfK2Jgs7IuAET4E3swuuVPUt42xHMpnKaZho+p+DpWkwjiAFSAkn/uqPoD
-         H7hgMC79NJSKXjNGCtpIJb/R0wFWJr1zW/bbdLl7apxCGMmWRPWNC/XcZoFmfbMGSGT7
-         cZZVdL8+Aez9v07CGQk4HonIRwDgaqTItxnjEl2EdyupV0N7YlUWJEkqhoUY4ms9MwsY
-         n/dynd1osZXAR6dCy+dr92EI1O0u4I2zhgOuJq9hG8DByvMIRYHZTx7OVcyFwfsrGVSK
-         2+Lw==
-X-Gm-Message-State: AB4q+uHzMQRJUCnUdU/ZMt3DDU0797z1w0dedArv06bRmXRQUebLP9PF
-	TNCTH+4MoHyIDpULNz69IUCA43Gl10Ex5+am2VX8mIAF8hntrm3SMUIsfDGvqKvH
-X-Gm-Gg: AZFdTZf8ldWqHeiUZYlnfgcfZzPMrAe7mHuAitoJahNDAaAk7qhE84TBV6h+VVFHryo
-	iFJRQpvjwrllfwbnuJmjzP3u6SkMO1QF6arXAP9Q8SZafPcqXUstqU78HbOvFyxRnGpClFY9niA
-	Py7ynExCkWVJXYkaMvaBCOURlvoOiIg1TLzqzw3ugbTUALMcEeU4oT/RRbxLqw/axtB57F/673A
-	ZkCwp0z5mz4RrD4jWJNK5KP3fCOAYvYYgHvYo0KUbfW9ELoDzOeqhurk+1UyQKo+mbHzMivQ33H
-	ZoeFohKIw5LA7xc2FHYaaeJv7YIRHaHgZLAaVwb31f2UTnRbBqbRCimM9E5PhLy+Gbqcpa3Y7SV
-	rG4kHLiwFAH0Z2sZECM4U9gK7/3o050gn71WpDNfhcDHMmGtLCaBGhz/NsffEWD61xTZN5wvxSj
-	lqvRgm3ibuSET/m7qWXa0pTsnuijY07xykWUf6bRwQUZ5yMi9b5ckrSzDJf2OMlJRjCKoVbGQyI
-	C2d3hRvuz3YBZl/HQo63bVyg+3QYsW25toVYNlp/LRMkDLr0h5vYBEP1TrdnTd2pWbw3yBA9JM4
-	i409G7u8X/Ci2IpSa4+N8BS5iwkXsORIhf67X5dlkeJDub7rqAne8mKHOH8jf2pSOxHA9hXymgY
-	GQRX8QIztSlOFMQpCYMeOqqE39UbMUKzsTkBwXnTG7QTLmKcI9W6n2es=
-X-Received: by 2002:a05:6102:f07:b0:7cb:bb33:8412 with SMTP id ada2fe7eead31-7db731ef878mr2620120137.10.1797005883007;
+        bh=RK0JN2ju7qB1eCGugyljlRyRRV0MYJEwQQP+ioctR4k=;
+        b=fD73bBzzsvYWaLr/HqKwOwjMGpkHGPnS2P2jjBrhjWBr1S8OzNABqpura7TNhPQfnG
+         at4KktaxKVtT18rjNCumwmMnVZ9QX+wcyvsYKlMsh91pInXXxvcCOxCLQiIA89ZrcHno
+         iJYITb97p9f2Sg9kpllmNo3zktY4ELVeRCk0f6RP0J45sYWA/xvvH+XD3cM2O6Z4nqJn
+         oBk3oFbp3lz/9Kjh11g9ftvFw5bVnqCV9jJXH/NPxRy/DQUvUodnVU0EbwgLdrPBWLUX
+         5VWvsUDc0u+/R7tfTy7PeLIsqtNcr1JrAjNuuCbay+Ty3q8BhEanmXWsjgl4AzaTDw+P
+         NJ4A==
+X-Gm-Message-State: AB4q+uHF1UKXjYThWrHmO/MGgMeQihGH6es1Ds6PwqRBvnLR+c85l+Md
+	omF27eIPebevFhLaGHI4un5CuJgQktWj7xOr4U0cjiQOcuk2r/pIJRCsW1TvrVzp
+X-Gm-Gg: AZFdTZdsvz5DFE30lF/Bqn9/zVFKMHYihifwWjtA7y8+SCU9E1ShzLX1T64ms8TBfKS
+	cNBFtc0GhUFA5ul20tqEgQz9WdgwOmQTIvp/bhZ8VuZx38E2cG8FZboZQW+Q41EJNw15p9blBiX
+	wKVxqtY3FHG+EsPQFqxzW9oPNu/Z33d+EgbMiCUbKVEbrWY2jPslc3RRXH/GuOL4algVRaQtFaz
+	vZ5DdOZFTgfJezC8lmRsIgwAqWgqeHCOlXVvtOvQx+Qx7B05NTYnLzrdOs0lgqjgfD4WMWhhFZV
+	2vTJGMxpmBWtYRhSNpYBOV1OxSpTmQX5ypNx7F6OOPberoBU7aFmn6glVzVV4rcQHieu2aFVcBn
+	0rO0iKrvna53aDC1cRX1noKpgzGKxAn6jaWpaAAcSWm/Bz4eV06MAEEG7AtJjzTHogvD6ZUa2Iv
+	MuZfzsdJmLrXT6G9aVwZ+YBQGrMhTpllatfKpparHiFxkGFCM3UHqJVC2ghUj2i4QmO+HwXwpjf
+	MrfQzWMqjP0uEFb12gGsk1EZmXpHwcb0edPz3sH+nD28BsztatW17hFNcHkBUUwzWMrk47kCj4S
+	Z103fi8H2IwtKn5YrwJb5PMohb8nwqfeQJUBxTOjJJ5DERDYA8VPPjV5SZJDofwaEweLvdeJiBV
+	JK3pY21D17UrOUWwSgjuTJ5duzx4T8rZvONTRQCdu8ZgpRW4hCqzYVcI=
+X-Received: by 2002:a05:6102:6a8a:b0:7d2:b199:6710 with SMTP id ada2fe7eead31-7db73297423mr2537568137.15.1797005883891;
         Fri, 11 Dec 2026 08:18:03 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db727854casm1367496137.0.2026.12.11.08.18.02
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db727854casm1367496137.0.2026.12.11.08.18.03
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:18:02 -0800 (PST)
+        Fri, 11 Dec 2026 08:18:03 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v4 13/39] emulator: Synchronize to PA once the receiver scans
-Date: Fri, 11 Dec 2026 11:17:17 -0500
-Message-ID: <20261211161743.4125097-14-luiz.dentz@gmail.com>
+Subject: [PATCH BlueZ v4 14/39] emulator: Report the BIGInfo of a new BIG to synchronized receivers
+Date: Fri, 11 Dec 2026 11:17:18 -0500
+Message-ID: <20261211161743.4125097-15-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261211161743.4125097-1-luiz.dentz@gmail.com>
 References: <20261211161743.4125097-1-luiz.dentz@gmail.com>
@@ -100,32 +100,74 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-When a broadcaster enabled its periodic advertising while a receiver had
-a PA sync pending, the sync was only established if the broadcaster was
-scanning, rather than the receiver, so the receiver only synchronized
-once it scanned again later, by which time the kernel could have given
-up on the pending sync.
+The BIGInfo was only reported along with the periodic advertising report
+sent once a receiver synchronized, so a receiver synchronizing to the
+periodic advertising of a broadcaster before it created its BIG, e.g.
+once the broadcaster restarted, never learned about the BIG.
 
-Fixes: 306bc0ca7620 ("btdev: Send BT_HCI_EVT_LE_PER_SYNC_ESTABLISHED if remote start pa")
+Report the periodic advertising, with the BIGInfo, to the receivers
+already synchronized once a BIG is created.
+
 Assisted-by: OpenCode:claude-opus-5.5
 ---
- emulator/btdev.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ emulator/btdev.c | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
 
 diff --git a/emulator/btdev.c b/emulator/btdev.c
-index 58c4eb722fa2..ad9f68e21daa 100644
+index ad9f68e21daa..fdcbc1a0cab4 100644
 --- a/emulator/btdev.c
 +++ b/emulator/btdev.c
-@@ -6283,7 +6283,8 @@ static int cmd_set_pa_enable(struct btdev *dev, const void *data, uint8_t len)
- 		if (!remote || remote == dev)
- 			continue;
+@@ -7664,6 +7664,26 @@ static struct le_big *le_big_new(struct btdev *btdev, uint8_t handle)
+ 	return big;
+ }
  
--		if (dev->le_scan_enable &&
-+		/* The receiver has to be scanning to synchronize */
-+		if (dev->le_pa_enable && remote->le_scan_enable &&
- 			queue_find(remote->le_per_adv, match_sync_handle,
- 			UINT_TO_PTR(INV_HANDLE)))
- 			le_pa_sync_estabilished(remote, dev,
++/* Receivers already synchronized to the periodic advertising get the
++ * BIGInfo of a new BIG with the next periodic advertising report.
++ */
++static void send_big_info(struct btdev *dev)
++{
++	int i;
++
++	for (i = 0; i < MAX_BTDEV_ENTRIES; i++) {
++		struct btdev *remote = btdev_list[i];
++		struct le_per_adv *pa;
++
++		if (!remote || remote == dev)
++			continue;
++
++		pa = queue_find(remote->le_per_adv, match_remote, dev);
++		if (pa)
++			send_pa(remote, dev, 0, pa->sync_handle);
++	}
++}
++
+ static int cmd_create_big_complete(struct btdev *dev, const void *data,
+ 							uint8_t len)
+ {
+@@ -7728,8 +7748,13 @@ done:
+ 
+ 	free(pdu);
+ 
++	if (!evt.status)
++		send_big_info(dev);
++
+ 	return 0;
+ }
++
++
+ static int cmd_create_big_test(struct btdev *dev, const void *data, uint8_t len)
+ {
+ 	/* TODO */
+@@ -8782,6 +8807,9 @@ done:
+ 
+ 	free(pdu);
+ 
++	if (!evt.status)
++		send_big_info(dev);
++
+ 	return 0;
+ }
+ 
 -- 
 2.56.1
 
