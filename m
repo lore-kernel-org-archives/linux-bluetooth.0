@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001006;
-	b=gRlZraDWKo0c41ZhkBYvFco1U25g0W6/LdCCurxCLTwd6m/NwwuYz1MC1HTgGF3X/bGT
-	 jLGNlzp+9VQ+RwVUP2VW2/IIcDETy7vJOjuPZtfWW/L0vanhX6tBtsVjUM6tERYWbulNl
-	 agaXFEjnNlBfbGNGoRIF89pVKKTc5aQI6itqwSOsE00JS4sOhjXA68vhoWh7fkOPjsZQm
-	 V/mBLyItYD0JBwi9K+YhAhUnbAgfHuYh7afj27r/yfbvuJGDB1jDoJKjLF22Kyq8mSD2A
-	 i9fD13RSbq3v2pXBM1fzbmpN4CdZjCOGkzIBGWjiQ36/VZHjxpcD+5/cayqvTJw5hPQ==
+	t=1797001022;
+	b=yHv9x9VuXrj5E1fjP4bFjd33TY2gLxXTrGEomNXySsQtbG1n/hWvwLnl0oNtvb947+cp
+	 da7ro9mpe0U6atFv56mqLICGPtm4F1uczjORZRzgKdKF6Uf2LdKYhqkXHPhKjzBL3eJoy
+	 DC8bkdleDyKqNnzkyfDkiSS089Ft7IqT3MY98zS7UQeIMRai80SRu3zimDcA2o2lGFdOC
+	 veqyAgtE9PLWVYySpq9KlU52k+I5AUtX9nX0+faNJvNtzfllqdekiKW3KkJbTLg6bkmTi
+	 z9sM34/YnU/NvfR5HKMI11mpm14PHDXS2myNsscWmTQl249ST9wCLB3vLRKe4ODZd8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001022;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Nws1kIAnmjsFXP1vBDePk5lep28ktN1sXYw2u4W7O4s=;
-	b=AWwGWA10W98EK7Hhk9ZvcDJe8hcvYycNNjsOq8l88olZA/XhXWWzHxNSmVuLYLTkkHlI
-	 tYiYgtZzfkkZDx10qBgKZ43tNkypxNwbc3vr8UQCXkO4taRkhaT0O1lom/bZtrpgMTbxo
-	 r4186uqXRadYVNk6pVEhH3pBAsx9v9dWLJl0zu5qrmTS+GtH5Qfxao55wbnlCS1yTe4I4
-	 4I//HUQ7WozwI9orbk0e9cGNiKGRWkqFunOLbhve2dS+iXWR8MH/HCRGXuF1I9XmUcoQL
-	 myWgTe6tWwuvEhMVryuKHIhmgGtAU0AqkwEYgrK9MZMOwVqfgd9WhyP8wR2vHRGT3og==
+	bh=ogX4WkSrWmbmt3RRFDcq6bAacLvqZbJ/fQQ28QmSr0M=;
+	b=5Kq2nWqovv6qMTWq8iZe7HjOkW3nhQ3zxGHn+r3V3IKOwXkWxFWKBCcro9+IwvxczPou
+	 7mkO8/7RKTvgZKx3/I2X3E3RGLf+DlyO20Zeowyf7Va9vvLMPXk/frT9sxxUqA3TeyYQx
+	 B+RYaZkcn1tsh9nwsD/8TO+ru0Le+5S/fJ9nTGS+RcYWz2lUMHCZj16iMySmqJ2F9Ex2W
+	 NS7YKr8CAyVPZgnMWfaBSHI7+MHjbvjAKL+aNYguXR6yjLSH2OQx9V01f2JuEuL9TXtoZ
+	 VUVCu4He7gqizdP8jv5PGl1h89Wf7l+2Mhv5i3vKuyT4YdpIbdlFjgxasMrG1HnHfzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P1/oPkhy";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6afa9O5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A43E8606A338;
-	Fri, 11 Dec 2026 14:56:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C220606A68A;
+	Fri, 11 Dec 2026 14:57:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1/oPkhy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41B1B1F01563;
-	Fri, 11 Dec 2026 14:56:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6afa9O5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A706F1F01562;
+	Fri, 11 Dec 2026 14:57:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797001006;
-	bh=Nws1kIAnmjsFXP1vBDePk5lep28ktN1sXYw2u4W7O4s=;
+	s=k20260515; t=1797001022;
+	bh=ogX4WkSrWmbmt3RRFDcq6bAacLvqZbJ/fQQ28QmSr0M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P1/oPkhy2XHAXmmvz1BlOWMg2TOtZVNAw8nD2Pn3Afnq1CAmum2es2cI7bxdMe5yk
-	 qoNLIWfKyWWB3rchBlvsbNOc2A6rtp3WKTqkwCDPOrTZz03xG94UWZtPNhhhrFOrvV
-	 o6fjXTwuwsoitdh4kM81bsFtYkMv38+5elRWOnlU+So8kyCg/CZwn1L0hOMCWNBurH
-	 DhP+OvbK5AtgKPUPhKHdVEyL4A4z1WD0TXOaFMXa0SlkqXN15j2I0bYPmhQaD9APjF
-	 agl9NCCqsvKkFry4twiqY5JJ9obDsnjz4WCjYUpSvwaoQeDQoSZ0u0pG3icc8OSV4B
-	 tdO4QsPEDAVpw==
+	b=Z6afa9O5z1fcb4bE80VTXUt1a61PoMqbxUXFaVCyX8L/6/4roe74EzLdn3PKJKehf
+	 WZgAD328anraNW+HHNsGWXntL5TZki1RjwSCfGa6sOqCBpE6R4F78Zel5imbb/Yuof
+	 KPnxW+w/iC39uSJ002LFz3g3SwrG9MspwwDym2gPMg4ruNFcVg2wa+4Ja3Fb5AjpSp
+	 exVqgW+XGJJ0eAqPyNWuGRVpkGJ9rCHWRtC0Cbp2Wtqg9S0yAWIQ8Nm3hwzZKNOwMw
+	 KWJbv+OqPFVDPu2dbdQXunE6+SajM1qfsoSe+0k6P9AtJ7k6G3UetPhNhksszh+ffK
+	 CTFRESRdpcyrA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Marcel Holtmann <marcel@holtmann.org>,
 	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Maxim Krasnyansky <maxk@qualcomm.com>,
+	Johan Hedberg <johan.hedberg@intel.com>,
 	linux-bluetooth@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 7/9] Bluetooth: hci_sync: Validate conn by pointer in hci_abort_conn_sync()
-Date: Fri, 11 Dec 2026 14:54:07 +0000
-Message-ID: <20261211145535.4008466-8-lee@kernel.org>
+Subject: [PATCH 8/9] Bluetooth: SMP: Serialise identity_resolving_keys writers with irks_lock
+Date: Fri, 11 Dec 2026 14:54:08 +0000
+Message-ID: <20261211145535.4008466-9-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211145535.4008466-1-lee@kernel.org>
 References: <20261211145535.4008466-1-lee@kernel.org>
@@ -63,74 +65,158 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-hci_abort_conn_sync() caches conn->handle before issuing a synchronous
-HCI cancel command and then looks up that old handle afterwards.  If
-HCI_EV_CONN_COMPLETE replaces the temporary unset handle with a real
-controller handle while hci_connect_cancel_sync() is blocked,
-hci_conn_hash_lookup_handle() fails to find conn and
-hci_abort_conn_sync() returns without disconnecting or cleaning it up.
+smp_cmd_ident_addr_info() and smp_chan_destroy() run from the L2CAP RX
+and teardown paths without hdev->lock (which cannot be taken after the
+L2CAP channel lock), yet they mutate hdev->identity_resolving_keys via
+hci_add_irk() and list_del_rcu().  This races with concurrent
+hci_remove_irk(), hci_smp_irks_clear(), and Load Identity Resolving
+Keys, causing list corruption and use-after-free.
 
-Validate conn using hci_conn_valid(hdev, conn) instead of looking up
-the stale handle, and issue hci_disconnect_sync() if the connection
-transitioned to BT_CONNECTED or BT_CONFIG in the meantime.
+Following the link_keys_lock pattern, add hdev->irks_lock to serialise
+all writers of hdev->identity_resolving_keys and provide hci_del_irk()
+for safe deletion by pointer in smp_chan_destroy().
 
-Fixes: 5af1f84ed13a ("Bluetooth: hci_sync: Fix UAF on hci_abort_conn_sync")
-Closes: https://sashiko.dev/#/bug/linux-4d4ff0c4-797b-44d3-a395-bde239b380ac
+Fixes: adae20cb2d20 ("Bluetooth: Convert IRK list to RCU")
+Closes: https://sashiko.dev/#/bug/linux-28f50f0a-19d0-4724-8ce3-2e6c216a9ac4
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- net/bluetooth/hci_sync.c | 21 +++++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+ include/net/bluetooth/hci_core.h |  3 +++
+ net/bluetooth/hci_core.c         | 35 ++++++++++++++++++++++++++++++--
+ net/bluetooth/smp.c              |  6 ++----
+ 3 files changed, 38 insertions(+), 6 deletions(-)
 
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index ece4d8e44713..603b6bbfb280 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -6698,14 +6698,14 @@ static int hci_reject_conn_sync(struct hci_dev *hdev, struct hci_conn *conn,
- int hci_abort_conn_sync(struct hci_dev *hdev, struct hci_conn *conn, u8 reason)
+diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
+index a5a759e8f257..025e4e0c4bd3 100644
+--- a/include/net/bluetooth/hci_core.h
++++ b/include/net/bluetooth/hci_core.h
+@@ -579,6 +579,8 @@ struct hci_dev {
+ 	struct mutex		link_keys_lock;
+ 	struct list_head	long_term_keys;
+ 	struct list_head	identity_resolving_keys;
++	/* Serialises the writers of identity_resolving_keys */
++	struct mutex		irks_lock;
+ 	struct mutex		remote_oob_lock;
+ 	struct list_head	remote_oob_data;
+ 	struct list_head	le_accept_list;
+@@ -1990,6 +1992,7 @@ struct smp_irk *hci_find_irk_by_addr(struct hci_dev *hdev, bdaddr_t *bdaddr,
+ struct smp_irk *hci_add_irk(struct hci_dev *hdev, bdaddr_t *bdaddr,
+ 			    u8 addr_type, u8 val[16], bdaddr_t *rpa);
+ void hci_remove_irk(struct hci_dev *hdev, bdaddr_t *bdaddr, u8 addr_type);
++void hci_del_irk(struct hci_dev *hdev, struct smp_irk *irk);
+ bool hci_is_blocked_key(struct hci_dev *hdev, u8 type, u8 val[16]);
+ void hci_blocked_keys_clear(struct hci_dev *hdev);
+ void hci_smp_irks_clear(struct hci_dev *hdev);
+diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
+index 024960e9af66..a69530c66ad7 100644
+--- a/net/bluetooth/hci_core.c
++++ b/net/bluetooth/hci_core.c
+@@ -1136,10 +1136,14 @@ void hci_smp_irks_clear(struct hci_dev *hdev)
  {
- 	int err = 0;
--	u16 handle = conn->handle;
- 	bool disconnect = false;
--	struct hci_conn *c;
-+	bool disconnected = false;
+ 	struct smp_irk *k, *tmp;
  
- 	switch (conn->state) {
- 	case BT_CONNECTED:
- 	case BT_CONFIG:
- 		err = hci_disconnect_sync(hdev, conn, reason);
-+		disconnected = true;
- 		break;
- 	case BT_CONNECT:
- 		err = hci_connect_cancel_sync(hdev, conn, reason);
-@@ -6724,12 +6724,25 @@ int hci_abort_conn_sync(struct hci_dev *hdev, struct hci_conn *conn, u8 reason)
- 	hci_dev_lock(hdev);
++	mutex_lock(&hdev->irks_lock);
++
+ 	list_for_each_entry_safe(k, tmp, &hdev->identity_resolving_keys, list) {
+ 		list_del_rcu(&k->list);
+ 		kfree_rcu(k, rcu);
+ 	}
++
++	mutex_unlock(&hdev->irks_lock);
+ }
  
- 	/* Check if the connection has been cleaned up concurrently */
--	c = hci_conn_hash_lookup_handle(hdev, handle);
--	if (!c || c != conn) {
-+	if (!hci_conn_valid(hdev, conn)) {
- 		err = 0;
- 		goto unlock;
+ void hci_blocked_keys_clear(struct hci_dev *hdev)
+@@ -1444,16 +1448,19 @@ struct smp_irk *hci_add_irk(struct hci_dev *hdev, bdaddr_t *bdaddr,
+ {
+ 	struct smp_irk *irk, *old_irk;
+ 
++	mutex_lock(&hdev->irks_lock);
++
+ 	old_irk = hci_find_irk_by_addr(hdev, bdaddr, addr_type);
+ 	irk = old_irk;
+ 	if (!irk) {
+ 		irk = kzalloc_obj(*irk);
+-		if (!irk)
++		if (!irk) {
++			mutex_unlock(&hdev->irks_lock);
+ 			return NULL;
++		}
+ 
+ 		bacpy(&irk->bdaddr, bdaddr);
+ 		irk->addr_type = addr_type;
+-
  	}
  
-+	/* If the connection completed while cancelling, disconnect it now */
-+	if (!disconnected &&
-+	    (conn->state == BT_CONNECTED || conn->state == BT_CONFIG)) {
-+		hci_conn_get(conn);
-+		hci_dev_unlock(hdev);
-+		err = hci_disconnect_sync(hdev, conn, reason);
-+		hci_conn_put(conn);
-+		hci_dev_lock(hdev);
-+		if (!hci_conn_valid(hdev, conn)) {
-+			err = 0;
-+			goto unlock;
+ 	memcpy(irk->val, val, 16);
+@@ -1462,6 +1469,8 @@ struct smp_irk *hci_add_irk(struct hci_dev *hdev, bdaddr_t *bdaddr,
+ 	if (!old_irk)
+ 		list_add_rcu(&irk->list, &hdev->identity_resolving_keys);
+ 
++	mutex_unlock(&hdev->irks_lock);
++
+ 	return irk;
+ }
+ 
+@@ -1530,6 +1539,8 @@ void hci_remove_irk(struct hci_dev *hdev, bdaddr_t *bdaddr, u8 addr_type)
+ {
+ 	struct smp_irk *k, *tmp;
+ 
++	mutex_lock(&hdev->irks_lock);
++
+ 	list_for_each_entry_safe(k, tmp, &hdev->identity_resolving_keys, list) {
+ 		if (bacmp(bdaddr, &k->bdaddr) || k->addr_type != addr_type)
+ 			continue;
+@@ -1539,6 +1550,25 @@ void hci_remove_irk(struct hci_dev *hdev, bdaddr_t *bdaddr, u8 addr_type)
+ 		list_del_rcu(&k->list);
+ 		kfree_rcu(k, rcu);
+ 	}
++
++	mutex_unlock(&hdev->irks_lock);
++}
++
++void hci_del_irk(struct hci_dev *hdev, struct smp_irk *irk)
++{
++	struct smp_irk *k;
++
++	mutex_lock(&hdev->irks_lock);
++
++	list_for_each_entry(k, &hdev->identity_resolving_keys, list) {
++		if (k == irk) {
++			list_del_rcu(&irk->list);
++			kfree_rcu(irk, rcu);
++			break;
 +		}
 +	}
 +
- 	/* Cleanup hci_conn object if it cannot be cancelled as it
- 	 * likely means the controller and host stack are out of sync
- 	 * or in case of LE it was still scanning so it can be cleanup
++	mutex_unlock(&hdev->irks_lock);
+ }
+ 
+ bool hci_bdaddr_is_paired(struct hci_dev *hdev, bdaddr_t *bdaddr, u8 type)
+@@ -2673,6 +2703,7 @@ struct hci_dev *hci_alloc_dev_priv(int sizeof_priv)
+ 
+ 	mutex_init(&hdev->lock);
+ 	mutex_init(&hdev->link_keys_lock);
++	mutex_init(&hdev->irks_lock);
+ 	mutex_init(&hdev->req_lock);
+ 	mutex_init(&hdev->mgmt_pending_lock);
+ 	mutex_init(&hdev->remote_oob_lock);
+diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
+index 3656b4270610..ce40a6afde14 100644
+--- a/net/bluetooth/smp.c
++++ b/net/bluetooth/smp.c
+@@ -764,10 +764,8 @@ static void smp_chan_destroy(struct l2cap_conn *conn)
+ 			kfree_rcu(smp->responder_ltk, rcu);
+ 		}
+ 
+-		if (smp->remote_irk) {
+-			list_del_rcu(&smp->remote_irk->list);
+-			kfree_rcu(smp->remote_irk, rcu);
+-		}
++		if (smp->remote_irk)
++			hci_del_irk(hcon->hdev, smp->remote_irk);
+ 	}
+ 
+ 	chan->data = NULL;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
