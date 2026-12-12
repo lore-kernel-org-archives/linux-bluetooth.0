@@ -1,84 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797049106;
-	b=n96xggdbwSY2zVKN6PS5UZH8BFRCG352uSs7IxJlhkZ8e12V1PyvRoRbrUKEH/gOIIgR
-	 HLXcCKQO3TANjE5Blip0w7TWPxBAhy/3qzksgcZRMQsEwBDbIReM05eH7ksYkSURZ2JvE
-	 Eimm/Ax1FY1sIFxPdVEPxkutYBChAqPpnNkP2zGPm6n3pPmUumcC7kISTjNOGGv5mLfMt
-	 Pq7eyk580DwHberbovCYH8ht2zgYSwl72x0VySMVRsEbsQtg4QDSk4xb9v/6NT1BWrYMh
-	 R9/kMoQURilhSg/OBpoMGQVvt7RlyGlTcPtbgNBCuihZ9xBO3KIJ01DV328Y4GJsW1Q==
+	t=1797049133;
+	b=WGNOIOhzerJ4ajJ+EqOPk4LH284F7aft/5ecDQD4B0fTLD4PziDysGJ6hmojgVebD88P
+	 UMnnQ99Mz6xkguQTxs1jgOlmIk06jSfoRZT4n+J1g2ctlsXm05cELsgEbiIDSwJQKp5nr
+	 vYYI7kJVdo37PBEIl7npNK2ZThAFJDXxb31mECxo08VA4l+B8oLqpnYfMobbM2aal83qP
+	 66PUmSF22xR6XBR4miv0XvLWxHf8Yb2fFF4Jk8l30e0T9tvQbFuXt6ckSuW3uJnhZ13dy
+	 VGj7PY2wvAidDbXkdE+X5FIGmSrc4ra2ISttttlI+KIe+FIID9TLrusPEhl/WLInAtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797049106;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=7wTjTe21KW041ue+qZPM18ayMqtj5hOZZpTZM4TxLJI=;
-	b=m8ERRmuTj/IJU07cr3OOtcFrr4bAeo12oB4uA5nxRePxhmU3XHG4P0yX68STU487zxf5
-	 97/fRfF1DBAgE7gkuH6GU7qwbVF/nty9EoVXlIPjUxCMdRhw1qLsgV3e9K1xFtTRfrJWf
-	 VGW9ZQjX1Y/lWJ9HjEPhgTDFqCNGGbpRdhvf8NCYpZ+bfX+7zCJELEh4sqjzXww4hXZ6T
-	 /IZ0Lg/zKpkWpd1cCZRCJMYHueQhKSenqxF2k6Zl6xV/+y8oaLokOnWm6SBsQgSn5MJ3A
-	 1v7Sa1kaYCd/zYyk809QFz24nseLHQcxVKTBI/LRuaQJmhDhMxmq3gglVcy5bOLk0DA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797049133;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=lU0fMF+dxa2rQCY3Uz2/AuYNwR1a2hnNxMwBmYBU+xg=;
+	b=ERjJKXDcDs5VJklswOuHF5rsrILM8tGk8iMlYKAdvmfSJZEoWvXScm95RJ3NSND9Mn7b
+	 L+7Xw4mpzNqJjZ/5fyjYukXpR5lnBF9qJb3sRJz6UaayzveI32lqnsFg05sPS3l/kBgQz
+	 n32Jbe7NWsfZMry9pKDFRVNIuu2OW2xW/dq9lvvQIxSCX2tlyGolDSI4dCTxHsl0oWPyf
+	 /B/AXY8hKhsEYDqidlm5BpV2IRg0pORvVgxsvNgdndvPtnMEq+Z6QaXLrG/fWpGOpnHJL
+	 t0+7Ami88mV0VuT3+KF06GwxuJzmDPMJuVbwAYcrz0Mp9hujxcIsuCYyJd//VIgzLfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SzbCxiDd;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=CYK9wJtD;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A52FD606A31D
-	for <linux-bluetooth@vger.kernel.org>; Sat, 12 Dec 2026 04:18:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A52FD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90678606A31A;
+	Sat, 12 Dec 2026 04:18:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90678606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SzbCxiDd
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8e9316550d7so231385b3a.2
-        for <linux-bluetooth@vger.kernel.org>; Fri, 11 Dec 2026 20:18:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797049105; x=1797653905; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=7wTjTe21KW041ue+qZPM18ayMqtj5hOZZpTZM4TxLJI=;
-        b=SzbCxiDdvloc7w4vJQbVmuKpy6HG66p6LXWPy5h9x0OqneNXZhfd7rtWIbI57XhNza
-         1lfjxVqTSpWP5em5rA2XwA/NZFr0aXEnDXwGHmNgEB53SLg4SoGZ+uZoR6t7s3e543BU
-         Ad8PoklIDuS95aBgvTsdAGNihou+VsRY1NgWwzTv8Yh1p5rDmiECoGvPp7GP4FhhkQWm
-         /NAHV1WseXRVpeVV+K4FDYJPJV4FR5O9hA21okBbNm4oZGTE008S7KSjl9Rvx5L+9Jod
-         +t7flSbMdbjB75OBfuFGvk0brHHGZjW3FXiIRcj7zeiWP+zY+Bvsl8jCaBzUEtn0mocU
-         vWbA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797049105; x=1797653905;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=7wTjTe21KW041ue+qZPM18ayMqtj5hOZZpTZM4TxLJI=;
-        b=LoIYV2lYceheanVoRSzQkhf3ZC9N+MSU8yqR8qhLLl6cGaMvaZErHTgj45Cc5pA1I2
-         7aQ2d1huIi1Tu0KBlNq+EeEla2D79OroMbMe97JQk2qJtU85Ke4WhnfGOueXfBpCWq96
-         +6Ln4oFnQeOwzeRhOJl9ca4JM7cJCBNhpt/ywsOK3fFzDPHsdaIEbgKO3w0wImZ0tKGY
-         p7K1C4/ZCwqm3RyFp54oHxstuGidhV5ofiD3GbYciy03HkB0Y4fuU9VBOhS9zYnoZ1xe
-         bRW9KIoeZhrkQaxAR0NIWNwp1PPQVLQ3Ib/I/7ZgXKBuKdgSvnK/Zt3pJlL26rkVL1A2
-         FA2A==
-X-Gm-Message-State: AB4q+uFr0NdZ+iP+6qeVZgKKyd4nb8qb1h5wVwGRPGhib/DBWJCL9DG4
-	QsRk9oQ3FYQKKcu1EXSuOtvUcW/GIChCGxyw6BaskxZR0VIxLf5r+gJyA1GCU8MO
-X-Gm-Gg: AZFdTZfk2a3oAswNmRRIt2rOHOZSNny3hA7JUmvBljs6h47JLVbuiZupheAPGTtA+G8
-	Y1i71Y70/ehcFU6D/pFB9yvtM4KJs64hLDMBIYnicfZlosmyT+pyqoLOV8la5Ilh7fM3kV1JAEq
-	v+yxx8bfshI1w5Jmvi97KVQ0ovqnJgmX/4etc/piFsDX11umyHvUV31gpzyL294cGIcLiEd7sqE
-	Ls+1uPs9ZTM45iiNWDnWT9o1W2NdAj6hb7xFRa2zRPunhaJmtr+QvUXJzHabPWd6O3BVOZe8vDT
-	bZbWGmcF1vVZkTmNCCfU458Veeb4dtWdNgPyBt3gHFde0xgdyyPjDvqjKddDVfaU2CMrLIaU9bN
-	sSqzZCt0O9rS7xISadEw3oYZnzT6zSYz2PVoSqF5LeHVm7geryegSERlwc+JSn9+PCbWFaaUXC1
-	Io4s+gNxQ9lBq5Gk/wqbh64lnHFVaXvE7q4GCp4eMjaEw9eegefDh1Xv+3PNx28hMbZ4Xf6Fdck
-	03gIy6mZOBgxUOBsspYnrqJY0Yvt+4vtcWGsM1uVQv0iTomnm1jkb1KMGm3fiQK
-X-Received: by 2002:a17:90b:2d07:b0:3b0:a970:caad with SMTP id 98e67ed59e1d1-3b8ba6acd53mr3936765a91.28.1797049104994;
-        Fri, 11 Dec 2026 20:18:24 -0800 (PST)
-Received: from [172.17.0.2] ([20.120.158.37])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc42d334sm3239516a91.3.2026.12.11.20.18.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 20:18:24 -0800 (PST)
-Message-ID: <6b1ccb10.db06b6bf.18c76c.40e3@mx.google.com>
-Date: Fri, 11 Dec 2026 20:18:24 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============8812689155885000710=="
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=CYK9wJtD
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a9dbf16;
+	Sat, 12 Dec 2026 12:18:47 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Song Xue <song.xue_1@nxp.com>,
+	Alex Zhou <alex.zhou@nxp.com>,
+	Amitkumar Karwar <amitkumar.karwar@nxp.com>,
+	Neeraj Kale <neeraj.sanjaykale@nxp.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	linux-bluetooth@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Philipp Zabel <p.zabel@pengutronix.de>
+Subject: [PATCH] Bluetooth: btnxpuart: set up power save before registering the HCI device
+Date: Sat, 12 Dec 2026 12:18:45 +0800
+Message-ID: <20261212041846.2913522-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -88,67 +60,116 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, loic.poulain@oss.qualcomm.com
-Subject: RE: Support for block device NVMEM providers
-In-Reply-To: <20261211-block-as-nvmem-v17-1-ffddcc5eeb74@oss.qualcomm.com>
-References: <20261211-block-as-nvmem-v17-1-ffddcc5eeb74@oss.qualcomm.com>
-Reply-To: linux-bluetooth@vger.kernel.org
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26879935a03a1kunm55c3b31c1022fb
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGUpJVh9DGUlOHR8aQ0kaQ1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=CYK9wJtDWERz/arS8UQ6ZG5T2ze5ZuZdJ9hjSN+DTGsOPfKZ/vyALQGN40Su4CMO39+js/2diCjmSOywN6FQ/X3AXZSE7fj1TmdGJodGcy1xDEIag8JuJkcbJ0I0Og3RKeRbWvZ7mMfh1zDvf4O4vWH7jQl8YGgMCZm70gHUs+A=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=lU0fMF+dxa2rQCY3Uz2/AuYNwR1a2hnNxMwBmYBU+xg=;
+	h=date:mime-version:subject:message-id:from;
 
---===============8812689155885000710==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+nxp_serdev_probe() calls hci_register_dev() before ps_setup().
+hci_register_dev() queues the power_on work
+(queue_work(hdev->req_workqueue, &hdev->power_on)), so the open ->
+setup chain starts on a workqueue before the probe thread has returned:
+hci_init_sync() sends the first command (HCI Reset), nxp_enqueue()
+queues its skb for btnxpuart_tx_work, and btnxpuart_tx_work() calls
+ps_wakeup(), which takes mutex_lock(&psdata->ps_lock) while ps_setup()
+-- which does the mutex_init(), INIT_WORK() and timer_setup() for
+psdata -- has not run yet. nxpdev comes from devm_kzalloc(), so the
+mutex is all-zero.
 
-This is automated email and please do not reply to this email!
+With CONFIG_DEBUG_MUTEXES this hits
+DEBUG_LOCKS_WARN_ON(lock->magic != lock) at
+kernel/locking/mutex.c:625 from btnxpuart_tx_work. Without it nothing
+warns: ps_wakeup() -- which has no guard on this path -- simply takes a
+mutex that mutex_init() has never run on, so the driver's power-save
+locking is not established. The natural window is about 1 s (the first
+command goes out after nxp_check_boot_sign()'s 1 s boot-signature
+timeout); the trace below was taken with a test kretprobe that delayed
+the return of hci_register_dev() by 8 s:
 
-Dear submitter,
+ DEBUG_LOCKS_WARN_ON(lock->magic != lock)
+ WARNING: kernel/locking/mutex.c:625 at __mutex_lock
+ Workqueue: events btnxpuart_tx_work [btnxpuart]
+ Call Trace:
+  <TASK>
+  btnxpuart_tx_work+0x4d/0x1f0 [btnxpuart]
+  process_one_work+0x59e/0xd00
+  worker_thread+0x30f/0x5b0
+  kthread+0x1dc/0x220
+  ret_from_fork+0x3ca/0x530
+  ret_from_fork_asm+0x1a/0x30
+  </TASK>
 
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1240146/
+Move ps_setup() before hci_register_dev(). ps_setup() only uses nxpdev,
+hdev (allocated earlier by hci_alloc_dev()), the serdev device and OF
+properties, all available before registration. On failure before
+registration there is nothing to unregister, so the new
+probe_fail_cleanup label runs ps_cleanup() and then the common
+probe_fail path (reset_control_assert() and hci_free_dev()); a
+hci_register_dev() failure takes the same route.
 
----Test result---
-
-Test Summary:
-CheckPatch                    PASS      2.97 seconds
-VerifyFixes                   PASS      0.06 seconds
-VerifySignedoff               PASS      0.06 seconds
-GitLint                       PASS      0.37 seconds
-SubjectPrefix                 FAIL      0.11 seconds
-BuildKernel                   PASS      24.61 seconds
-CheckAllWarning               PASS      28.09 seconds
-CheckSparse                   PASS      30.15 seconds
-BuildKernel32                 PASS      24.44 seconds
-CheckKernelLLVM               PASS      25.10 seconds
-TestRunnerSetup               PASS      572.13 seconds
-TestRunner_l2cap-tester       PASS      15.90 seconds
-TestRunner_iso-tester         PASS      11.62 seconds
-TestRunner_bnep-tester        PASS      2.97 seconds
-TestRunner_mgmt-tester        PASS      85.07 seconds
-TestRunner_rfcomm-tester      PASS      4.27 seconds
-TestRunner_sco-tester         PASS      5.09 seconds
-TestRunner_ioctl-tester       PASS      4.25 seconds
-TestRunner_mesh-tester        PASS      4.12 seconds
-TestRunner_smp-tester         PASS      3.97 seconds
-TestRunner_userchan-tester    PASS      2.89 seconds
-TestRunner_6lowpan-tester     PASS      4.03 seconds
-IncrementalBuild              PASS      43.11 seconds
-
-Details
-##############################
-Test: SubjectPrefix - FAIL
-Desc: Check subject contains "Bluetooth" prefix
-Output:
-"Bluetooth: " prefix is not specified in the subject
-"Bluetooth: " prefix is not specified in the subject
-
-
-https://github.com/bluez/bluetooth-next/pull/1350
-
+Fixes: e4db90e4eb8d ("Bluetooth: btnxpuart: Resolve TX timeout error in power save stress test")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Regards,
-Linux Bluetooth
+ drivers/bluetooth/btnxpuart.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
+Tested in a QEMU guest on a v7.3 test kernel with KASAN, lockdep and
+CONFIG_DEBUG_MUTEXES (CONFIG_BT disabled; the bluetooth core was built
+out-of-tree from the same v7.3 source), with the btnxpuart module built
+from an unmodified v7.3 source and bound to a stubbed serdev controller;
+a test kretprobe delayed the return of hci_register_dev() by 8 s so the
+power_on work ran within that window, producing the report above in 3/3
+runs.  With this patch applied the same test gave no report in 1/1 run
+and probe completed normally.  The order is unchanged on
+torvalds/master e844957d87c06463, where the patch applies.
 
---===============8812689155885000710==--
+A reproducer is available privately on request.
+
+diff --git a/drivers/bluetooth/btnxpuart.c b/drivers/bluetooth/btnxpuart.c
+index f219bd458619..4d431a1b41fc 100644
+--- a/drivers/bluetooth/btnxpuart.c
++++ b/drivers/bluetooth/btnxpuart.c
+@@ -1944,15 +1944,15 @@ static int nxp_serdev_probe(struct serdev_device *serdev)
+ 	if (bacmp(&ba, BDADDR_ANY))
+ 		hci_set_quirk(hdev, HCI_QUIRK_USE_BDADDR_PROPERTY);
+ 
+-	err = hci_register_dev(hdev);
+-	if (err < 0) {
+-		dev_err(&serdev->dev, "Can't register HCI device\n");
++	if (ps_setup(hdev)) {
++		err = -ENODEV;
+ 		goto probe_fail;
+ 	}
+ 
+-	if (ps_setup(hdev)) {
+-		err = -ENODEV;
+-		goto probe_fail_unregister;
++	err = hci_register_dev(hdev);
++	if (err < 0) {
++		dev_err(&serdev->dev, "Can't register HCI device\n");
++		goto probe_fail_cleanup;
+ 	}
+ 
+ 	hci_devcd_register(hdev, nxp_coredump, nxp_coredump_hdr,
+@@ -1960,8 +1960,8 @@ static int nxp_serdev_probe(struct serdev_device *serdev)
+ 
+ 	return 0;
+ 
+-probe_fail_unregister:
+-	hci_unregister_dev(hdev);
++probe_fail_cleanup:
++	ps_cleanup(nxpdev);
+ probe_fail:
+ 	reset_control_assert(nxpdev->pdn);
+ 	hci_free_dev(hdev);
+-- 
+2.43.0
+
