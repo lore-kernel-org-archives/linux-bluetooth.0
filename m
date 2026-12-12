@@ -1,51 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797061185;
-	b=C/5WoQ3LibzTY6VEh2epLiZDvHpK+Hr1UFWeXuX/Cup9Lift2Jj6OFzMTcXZPju4MNFq
-	 0rqwayw2zkuFdY3NdkpxxJjag/vCCWrS6dJAw+Rnko5K+csosfKZPpN06mXL+vu/t5Azm
-	 x+SX2aamOKx7pxFLemDthr4k/+4SLGyypYx2rOxatgGSzFdEHJNJ4HQAjB9INt74EVJJ/
-	 tDnazerc4rOuHJO6S2dAjo9eOJsOElKPENDenKlRfcA8YFStaQJnv54N+XJl6QGFT58QF
-	 2Ft5E2S4gTBIOpsAPzoumPN+X1EhsB9Emn4Rj0usEQzep+yh1bGNUGic9QG7ApWSPZA==
+	t=1797063822;
+	b=ypHPcG5MihXsmJ1LzUeLMvIo6JupGrYRT8fM/VdePWwBF1+b8DtTUqUHWiXBoYlNDcSq
+	 5ZJhrkE/GydANo7bZoeiGYH0+kSgeJdp0AHs/w5sVqPM5mFFlWbYrw1xsGrHNqrt70tEV
+	 5cWY6i420ClLNC3KBIIByuLs+9T/v6leQGt6uZCbXAi9kC5sCJdWnFk+ZW4XgkkY7xrfg
+	 TB2til4TdjFrVkyPnpe79VNSdaf4/uRfYloVEdRH7PV6CBoYZ4jxghI8AjZ6uLrK67agA
+	 g+A5N8P9Ad+PlaSZSM1mNbN7/ldzYzsU8WCZ5hrHL0v809p6Y1R+eOLE9A2gtn3nfbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797061185;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=5D8J/heLw91HltJDxpq4vVLLtp51Y8nYubwNr/Ovjfc=;
-	b=P8DAurf5xqaq2nYOBmH/FUyhrKCYFyDhIq9lbAqu0gUSqc09xJNapY6yvDDfbYPHWvpK
-	 8Vgwy9ThKk6FzAmpj18Gsao/AaP+M7YWGIUjptjNhkoYwf0ndZNH49XBtB0XRoYUwx8er
-	 IS4zQj0WA2aJm0OoqlTQG8URJIkWRH3N9nNndAzTOlmFCBhaulsuH0d/ehyeX/N2hlCh4
-	 LeGCk77PlaTjmeMRBOlIXksqLZ+uvw4FLLfi90j0Q2+z+8V9Fh45H5j25/ZmnoLiI4JMv
-	 pbXGPblbhqTQMiOgq/vY5kq4aJ9yzOUEcpbf9hI/62jZ2OzfnYJCmFZXTld2PIzf1jQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797063822;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=we6ktnqydpo7S6f5KdY6QIW1hww0K3t9rhP78rDzwug=;
+	b=scUKo2W80QVEzcyjxdZpZF42vk6ZyiDS8Pl1xxh0kqex/kN/nfP4zVL0qSOc4qQV68n9
+	 0lzlckpxpr5xah8/lK7NmAmr3rrxdv023lXY4FMIqHO8MDX5VF/1P/dOWaEtx7hWyAEg1
+	 o4Ux9iF9MVSLbE1d7Lzd88BQF+4TxJMQ6tHqQxTIE/x+o/Gr/K7bqczL7Xaz5sL1WEGEg
+	 c4TLIBSW80RO6XS5Iq5hiI1OxLPtYOvlh1NVUZvmyzOs6qyOzwXKVD5GrYg5ES20WUpA/
+	 Q0Bmp09MVtxrj19vwMXidvrysJmICmp/SfftXYqLShF2fjVSSRlngA40/9xct5sxp2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=BKRY7DB0;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0smZcaIG;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FD19606A31D;
-	Sat, 12 Dec 2026 07:39:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FD19606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18DB3606A31A
+	for <linux-bluetooth@vger.kernel.org>; Sat, 12 Dec 2026 08:23:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18DB3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=BKRY7DB0
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ac47259;
-	Sat, 12 Dec 2026 15:39:41 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org,
-	stable@vger.kernel.org,
-	David Vrabel <david.vrabel@csr.com>
-Subject: [PATCH] Bluetooth: btsdio: set drvdata before hci_register_dev()
-Date: Sat, 12 Dec 2026 15:39:39 +0800
-Message-ID: <20261212073940.3135841-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0smZcaIG
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b546061d58so3918407c88.1
+        for <linux-bluetooth@vger.kernel.org>; Sat, 12 Dec 2026 00:23:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797063821; x=1797668621; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=we6ktnqydpo7S6f5KdY6QIW1hww0K3t9rhP78rDzwug=;
+        b=0smZcaIG+y2tbpBb4Wzh4C8Y+dxG1gKMHfJzy+abjHSuWIlVBeRbLAkjlorYLV14mm
+         EEvHJmwmAxxbULLV/TLdfQ/OXLF8FTWZ/dm1EjaXx56L5Ad9BeoTP594wABaB5LNfN1a
+         +VEpyj0ekt8GrNjIFTbwehXePafen67kvJAQuX3VoaohYCvxJcIIgkoj9vMaMLB6+80c
+         T74tIzvUSex/KI5t3QkJ2kdjQJy76bXQd6RiaRnmQ56pGSU6WLkopDW0ps7LBjJ1TdiJ
+         IJkdz6gkKwlVDXdH4ncJB2ia9BEvnON67FBQZYRS48qwMwJ0iL0eECI5P6iD4P5e8E3b
+         yGCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797063821; x=1797668621;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=we6ktnqydpo7S6f5KdY6QIW1hww0K3t9rhP78rDzwug=;
+        b=rnzGG29Xi2lwqqvO4tCjhDUMSN63F7ZDUCg8OtPTogY5GAbuLc9AJt9SqZ1LC27W8k
+         aB42K/bySD6DCBDH2YPQcnqOG98vAO/9bFa6hDFqAFNeWiAWoWMP0jHFsr48dz8Szdky
+         16LZhBdE1QpjC+o3cYKNOzXl88Wgp+mzommGWsYS7AEDEqvdgbslij8qSt+KWIjcSVKX
+         PmumcCTP+0P4t6YPDW1yRBMeLuZW96+TLg6y2nDJufEsWtRAJbdaufajNuGBFXy9jOgp
+         MwaveXGkTljrvxjoePRadsj3NY+b6m24VHGLLnpfR2iCz20jWJmi7gLJWy7Qfi9nRuSS
+         vquA==
+X-Gm-Message-State: AB4q+uF/dKGm9Vd+FhpOdM+ra+Bh2CiQEQEZJMLQl0ZLEJQtD19Tg+2o
+	HQEaPmc9f1dMp0aCWqtgCMVr1bfjJl81Y4GhsXxsmkUDD6BMRqnVsgnOsw0G248p
+X-Gm-Gg: AZFdTZdRqy0z3Oz2mZ4mmImH/+7BCyqUG3bG99o4Kn+qfLfXBV13RxXLBlkOBJftujy
+	aNrWRgcvhsaPvC8RtU3EHwZfT2mQQKjc70WPUPeH20oxjO/ugo8Wvoso32ho3aMfgPynhE+LKNp
+	HKaJi1ubPiRKSfbDfdw7cnVu+qdOgKe4JSXUPVZ9PBrSbm1+bhz9ifxrZcbLT6LOlpX81OQd7II
+	kAtygG7dSjfPENylUBsl67G7tyR4dRzhgDkRQzJMiHrdDrLTIL3jgeUScrNESj1DYLVYPQxJ84l
+	wEBHYgcdK2dhX1ZLOi8/rip35dQVzxTjzVCqO1+FrRbXzNXSABaPJdiV6HDXaAdcBxxDWYfpF7j
+	ktNCOU/80ZOIpdWn4yj6SrU8jM+I6aPhRhJWeGmZdkTX9XX0S/PtrieubQdUh3aalUL2tBSupjX
+	Ng9QGB3pmUUtJyqc+9mhuddLim7PJV2zfS0Wgg2JquQMUv93SlTGryjfxi98KFGjPTcRdpRW4Tb
+	mTFEJZrfYD4C+LDWVwxztL5vfzXyGQ+dRMVpcHb8OHLEgKKEPxCo/ZqHS9e/Raxel6i8iyifNWx
+	uaet5jo=
+X-Received: by 2002:a05:7300:3b0c:b0:386:2184:42a7 with SMTP id 5a478bee46e88-389fc909fd5mr275318eec.10.1797063820977;
+        Sat, 12 Dec 2026 00:23:40 -0800 (PST)
+Received: from [172.17.0.2] ([52.225.96.34])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758e914sm5581475eec.4.2026.12.12.00.23.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 00:23:40 -0800 (PST)
+Message-ID: <6b1d048c.b712b607.16c92a.7d20@mx.google.com>
+Date: Sat, 12 Dec 2026 00:23:40 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============0504016868221236049=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -55,130 +89,39 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa269317fda03a1kunm319ef1d710bcce
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSB1JVklJSUhNHh5OSkJCS1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=BKRY7DB0IyyZ/tJBiJ26z5BnUieup5SBMN3YIYRwn/orbEXWnym1xzehZqpke4q1wlka/tszEdLBR36UssPYdeXUfEZetm/ifMYBZU+0T+U1JNZMzE/YAdMeDNy8y3s+Rn37O8WdAnuI5beeiOmmM1lPbf5TKXPvxx6djmjzp2w=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=5D8J/heLw91HltJDxpq4vVLLtp51Y8nYubwNr/Ovjfc=;
-	h=date:mime-version:subject:message-id:from;
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, yaroslav.voytovych@gmail.com
+Subject: RE: [BlueZ] mgmt-tester: Test a lone advertising instance 2
+In-Reply-To: <20261126223610.1073605-1-yaroslav.voytovych@gmail.com>
+References: <20261126223610.1073605-1-yaroslav.voytovych@gmail.com>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-btsdio_probe() publishes the HCI device with hci_register_dev()
-(drivers/bluetooth/btsdio.c:332) before sdio_set_drvdata() stores the
-driver data on the SDIO function (:338).  As soon as hci_register_dev()
-adds the device it queues the power_on work item, which calls
-btsdio_open() -> sdio_claim_irq() and enables SDIO interrupt delivery.
-If an SDIO interrupt is dispatched in that window, btsdio_interrupt()
-(btsdio.c:167) reads the driver data with sdio_get_drvdata(), gets
-NULL, and dereferences it: the first load of data->func in the inlined
-btsdio_rx_packet() reads offset 8 of a NULL pointer, and the kernel
-oopses.
+--===============0504016868221236049==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Move sdio_set_drvdata() ahead of hci_register_dev().  Clear it again on
-the hci_register_dev() failure path, before hci_free_dev(), so that the
-function does not keep a stale driver-data pointer to the
-devres-managed btsdio_data after a failed probe.
+This is an automated email and please do not reply to this email.
 
-Fixes: ddbaf13e3609 ("[Bluetooth] Add generic driver for Bluetooth SDIO devices")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Dear Submitter,
+
+This series was picked up by the CI more than 2 weeks ago and the pull
+request created for it is still open, which means the series was never
+applied to the tree.
+
+   Series:       [BlueZ] mgmt-tester: Test a lone advertising instance 2
+   Pull Request: https://github.com/bluez/bluez/pull/2935
+   Created:      2026-11-26 23:06:45+00:00
+
+The pull request has been closed and no further action is taken on this
+series.
+
+If the change should still be considered, it must be resent to the Linux
+Bluetooth mailing list (linux-bluetooth@vger.kernel.org) so that it is
+picked up again.
+
 ---
+Regards,
+Linux Bluetooth
 
-Trace from a v7.3 KASAN test kernel with an unmodified btsdio module
-and a virtual SDIO function provided by a test module.  The natural
-window between the two calls is a few instructions; the test module
-held the probe thread for 1 s right after hci_register_dev() with a
-kprobe.  The trace below is from a run in which the natural
-ksdioirqd/mmc0 SDIO IRQ thread dispatched btsdio_interrupt() inside
-that window:
-
- BUG: KASAN: null-ptr-deref in btsdio_interrupt+0xe3/0x280 [btsdio]
- Read of size 8 at addr 0000000000000008 by task ksdioirqd/mmc0/86
- 
- CPU: 1 UID: 0 PID: 86 Comm: ksdioirqd/mmc0 Tainted: G           O        7.3.0 #1 PREEMPT(lazy) 
- Tainted: [O]=OOT_MODULE
- Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
- Call Trace:
-  <TASK>
-  dump_stack_lvl+0x68/0xa0
-  kasan_report+0x96/0xd0
-  ? btsdio_interrupt+0xe3/0x280 [btsdio]
-  btsdio_interrupt+0xe3/0x280 [btsdio]
-  ? __pfx_btsdio_interrupt+0x10/0x10 [btsdio]
-  ? __pm_runtime_resume+0x61/0xc0
-  ? __mmc_claim_host+0x22d/0x440
-  ? __mmc_claim_host+0x3b1/0x440
-  ? __mmc_claim_host+0x128/0x440
-  process_sdio_pending_irqs+0x1d3/0x300
-  ? __pfx_process_sdio_pending_irqs+0x10/0x10
-  ? __pfx_default_wake_function+0x10/0x10
-  ? lock_release+0xc9/0x290
-  ? __pfx_sdio_irq_thread+0x10/0x10
-  sdio_irq_thread+0x19d/0x300
-  ? __pfx_sdio_irq_thread+0x10/0x10
-  kthread+0x1dc/0x220
-  ? kthread+0xcb/0x220
-  ? __pfx_kthread+0x10/0x10
-  ret_from_fork+0x3ca/0x530
-  ? __pfx_ret_from_fork+0x10/0x10
-  ? __switch_to+0x2c4/0x6c0
-  ? __pfx_kthread+0x10/0x10
-  ret_from_fork_asm+0x1a/0x30
-  </TASK>
- ==================================================================
- Disabling lock debugging due to kernel taint
- BUG: kernel NULL pointer dereference, address: 0000000000000008
- #PF: supervisor read access in kernel mode
- #PF: error_code(0x0000) - not-present page
- PGD a442067 P4D a442067 PUD a63a067 PMD 0 
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-
-Tested in a QEMU guest on that kernel: with the unmodified driver this
-setup produced the report above in 4 of 7 runs; the other 3 runs did
-not land a dispatch inside the window (one was aborted by an early bug
-in the test environment before the interrupt was ever enabled; in one
-the test thread never observed the registered interrupt handler before
-the probe resumed; in the last one the dispatch was still waiting for
-the SDIO host lock when the probe resumed).  Three of the four hits
-were dispatched by the test thread and the fourth (the trace above) by
-the natural ksdioirqd/mmc0 SDIO IRQ thread.  With this patch applied, the
-runs whose trigger landed in the window completed without the null
-deref (one fully clean run; two earlier runs showed only warnings
-caused by an early bug in the test environment itself).  Both driver
-builds are warning-free with W=1; checkpatch.pl --strict reports only
-the missing Signed-off-by, which is added before sending.  Applied on
-top of b83b037f934e (torvalds/master, 2026-12-08) with git am.
-
-A reproducer is available privately on request.
- drivers/bluetooth/btsdio.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/bluetooth/btsdio.c b/drivers/bluetooth/btsdio.c
-index a194fc85abfb..6ab9acbaa66d 100644
---- a/drivers/bluetooth/btsdio.c
-+++ b/drivers/bluetooth/btsdio.c
-@@ -329,14 +329,15 @@ static int btsdio_probe(struct sdio_func *func,
- 	if (func->vendor == 0x0104 && func->device == 0x00c5)
- 		hci_set_quirk(hdev, HCI_QUIRK_RESET_ON_CLOSE);
- 
-+	sdio_set_drvdata(func, data);
-+
- 	err = hci_register_dev(hdev);
- 	if (err < 0) {
-+		sdio_set_drvdata(func, NULL);
- 		hci_free_dev(hdev);
- 		return err;
- 	}
- 
--	sdio_set_drvdata(func, data);
--
- 	return 0;
- }
- 
--- 
-2.43.0
-
+--===============0504016868221236049==--
