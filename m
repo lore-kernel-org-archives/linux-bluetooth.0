@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797076600;
-	b=ATqqg0YvINVjSebW+4uM4ybkxwIzLlB67gH3j3tgM91hbI1WuOZ6KosJl6do4FRCl97/
-	 xUzta8U2ZhUGcbJ55lesjvn/hOkiexGLyd9sdvLY54iMJyuNYlG9xiwxlkUzGzrgU/eC8
-	 dXcVQb/EGUU2cz37IJTxVsSQUrQJetgLn9tSI7vj1gOsW7DlDmXHv+8MioY4kTWmtNluI
-	 CBDJl2vyVpWfawkYtuGpcyQVIKHDa9VC0Z8qLS0ER+Gb//LVXud/j3eaXaUcpjVA/IV/H
-	 L49hYVcVpG0rNvBlSmlkAbxiiyQBDq5e7sbM8xaFg25JCNc8ItW+4DoYvD42kmTME1A==
+	b=jsb3EpUFWIqqS7zf9FyTLo1xhAsG21uFg8qjDef4cPmz9E5cu5jkotBBRXM/dxIssZhl
+	 +1KBwZWR68krewJjEbuhH13iEh46svWCW+Xk/N0N4/xFKivhVFKUOWDoJVeoDH5MUO9hN
+	 Vb2toh8I8FcgPRzifhLbHkMsIAXifRjyAsYPMpHa9LznArDLyJR1CXRav/bdO7Vh6UT8a
+	 1VMBBSKI2OMJDNoAx5AmUuP1uOKPyjJZN5xl98TdOvA/4xpZ25PTm9+yvWvbxbTIDMsXY
+	 nqvJ+eTw/LyXnIwtJydbyqZQWrOW7zpBFPXBFexrQRz0pCykRtE0gP7u/KHVKnFqPng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797076600;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=jeXhO7REZIsvmd0V5xK43kTXxk9IkdtwIelPi/J1ZvY=;
-	b=nmgor9xYFDppofMXQvpwGhp+sLNFn/c4Ez2hrQkauWf0Ajfdahx4Wtrfjdc36q+lA+JZ
-	 JvgavShSAEGWgdSzOXUJ4mKEinm/5bt67Mry/0PH+NChwVL7wqBmv7EiGji1++ELc10Hi
-	 CFculc2b4UwFygeZJir4aq5uG6pTXEgIlygvxFVAzVSr+NewrUI8W9mC6MlCAy4qKFDSD
-	 UOta2yClTSKhISjTxoEJrXWcHZnU7+aAsmOUyXpR0leL/n0jxIpmeS0NnQOeD5bcQQWZH
-	 Iq43LuxlGgoX4uzoTPNiyytGljxdwQMOsPjs6p1zZpS/qVc83ydlurp9KLAxR+qzXwg==
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=YAc/Nu1E44bJ5YXrlMlbgVi+vhEvPWJ6tAPC/rz7yZ0=;
+	b=ujc00MC+V1UvO2n+HmFWbmOaNvz07Fa9gFG8IPytS3wXur+1CPEU403HXC1KFf5Fg+hU
+	 c1e0RF3iEtoCgWXyef3V8ZNvFUtmu1p0jGbbsuxqvvDCicttIbkavJxXhGXoljYaU9YJ9
+	 boOxD7EVqy2wSTWT2w8X5RHJ6ESIiqBODf38kO7cVQFCBMubYV/6BC1RdhiaEH+5iv/+u
+	 2p9c01rKykRi3Cg9KvUVsPoJcfeP6G+XKl8/oElgKJ5REEiCvqOnBzilfQfsW04mFQ/gD
+	 OYfMIf5n4od32HSRL9NvyUw+2nSQul2eiT7h4dG71LAxRr0piGQ6wOSWWdPzcaCyaSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=126.com;
 	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=UjRjO3gW;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=eDutYmu7;
 	arc=none smtp.remote-ip=117.135.210.6
 Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7974606A31A
-	for <linux-bluetooth@vger.kernel.org>; Sat, 12 Dec 2026 11:56:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7974606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23E16606A31D
+	for <linux-bluetooth@vger.kernel.org>; Sat, 12 Dec 2026 11:56:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23E16606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=UjRjO3gW
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=eDutYmu7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=je
-	XhO7REZIsvmd0V5xK43kTXxk9IkdtwIelPi/J1ZvY=; b=UjRjO3gWvn7i80G3oB
-	p2qPznNdNhVzwBd7bQ8UUuMxyqEu3h7NJNMJAX2S2PyrRPbPlcGqw5y1Ie9sxKUm
-	Wo/fgmjHYgrvJHvGHNFQSmdG9wChFyWQ0fApV3peoSz74pOn1rO40vSBPHvF5czP
-	Fzqsr6DjuXfMsQN2N6/ODzusQ=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=YA
+	c/Nu1E44bJ5YXrlMlbgVi+vhEvPWJ6tAPC/rz7yZ0=; b=eDutYmu7pVo2xdOQbw
+	XvNQgyIP+bfhCepFQ0RqrI8hFkxnHvBN8/STNW/sodAC77ywciD6e9Zj48+wYEu+
+	janEqAq7rPssvIUyafpY5iXSjVrDs51kmOLhyZO6YKIGh1PeR4A6nFHkk+FVaIYS
+	HHc9FxggE4sJNLhOBfJNq4brs=
 Received: from pbo.. (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3F_ViNh1r7tNkFw--.704S3;
-	Sat, 12 Dec 2026 19:56:21 +0800 (CST)
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3F_ViNh1r7tNkFw--.704S2;
+	Sat, 12 Dec 2026 19:56:18 +0800 (CST)
 From: Zizhen Liu <pointerliu@126.com>
 To: Marcel Holtmann <marcel@holtmann.org>,
 	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 Cc: linux-bluetooth@vger.kernel.org,
 	Zizhen Liu <pointerliu@126.com>
-Subject: [PATCH bluetooth 2/2] Bluetooth: MGMT: Fix use-after-free in mgmt_get_connectable()
-Date: Sat, 12 Dec 2026 19:56:15 +0800
-Message-Id: <20261212115615.1442059-2-pointerliu@126.com>
+Subject: [PATCH bluetooth 1/2] Bluetooth: MGMT: Fix use-after-free in mgmt_get_adv_discov_flags()
+Date: Sat, 12 Dec 2026 19:56:14 +0800
+Message-Id: <20261212115615.1442059-1-pointerliu@126.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261212115615.1442059-1-pointerliu@126.com>
-References: <20261212115615.1442059-1-pointerliu@126.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -64,29 +61,29 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3F_ViNh1r7tNkFw--.704S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxury5Xr15GF47CryruFyDWrg_yoW5XF13pa
-	y8KF98Ary8XFyrZr1ftF18ZFWrZ34vqF4UCrZ293s5A3yYqF4UJry7Kr1jvFy8urZ7JF48
-	XFyqq3WSkw1UW3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEZjjhUUUUU=
-X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBqgXIUGsdNmWkYwAA3V
+X-CM-TRANSID:_____wD3F_ViNh1r7tNkFw--.704S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCF4rWry3CFW3XF4rtrW8Zwb_yoW5ZF43pF
+	W8tF98ZrW8JF13ZrWftF4rZa15Z3y0qF4UCrZ2vas3A3yYqF48JFy7Kw129Fy8CrZFyr1U
+	XFyDt3WYkw1DW3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pR8uc_UUUUU=
+X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBqgPHT2sdNmOkVQAA3z
 
-When checking for a pending MGMT_OP_SET_CONNECTABLE command,
-mgmt_get_connectable() should read the command parameters while holding
-hdev->mgmt_pending_lock.
+When inspecting a pending MGMT_OP_SET_DISCOVERABLE command to determine
+advertising discovery flags, mgmt_get_adv_discov_flags() should read the
+command parameters before releasing hdev->mgmt_pending_lock.
 
-Currently, mgmt_get_connectable() looks up the pending command with
+Currently, mgmt_get_adv_discov_flags() looks up the pending command with
 pending_find(), which drops hdev->mgmt_pending_lock before returning
-cmd, and then dereferences cmd->param outside the lock. Because
-advertising sync callers run under hci_req_sync_lock without holding
-hdev->lock, a concurrent set_connectable() error path (calling
-mgmt_pending_remove() after a failed hci_cmd_sync_queue()) or command
-completion can unlink and free cmd in between.
+cmd, and then dereferences cmd->param outside the lock. Because hci_sync
+readers run under hci_req_sync_lock without holding hdev->lock, a
+concurrent set_discoverable() error path (calling mgmt_pending_remove()
+after a failed hci_cmd_sync_queue()) or command completion can unlink
+and free cmd while its parameters are being read.
 
-As a result, mgmt_get_connectable() can trigger a slab use-after-free
-read on cmd and cmd->param.
+As a result, mgmt_get_adv_discov_flags() can trigger a slab
+use-after-free read on cmd and cmd->param.
 
-Look up the pending MGMT_OP_SET_CONNECTABLE command and read cp->val
+Look up the pending MGMT_OP_SET_DISCOVERABLE command and copy cp->val
 under hdev->mgmt_pending_lock, matching commit 7c8dcf322b0d ("Bluetooth:
 MGMT: Fix use-after-free in mgmt_powering_down()").
 
@@ -97,49 +94,69 @@ Fixes: 302a1f674c00 ("Bluetooth: MGMT: Fix possible UAFs")
 Cc: stable@vger.kernel.org
 Signed-off-by: Zizhen Liu <pointerliu@126.com>
 ---
- net/bluetooth/mgmt.c | 23 +++++++++++++++++------
- 1 file changed, 17 insertions(+), 6 deletions(-)
+ net/bluetooth/mgmt.c | 42 +++++++++++++++++++++++++++++++-----------
+ 1 file changed, 31 insertions(+), 11 deletions(-)
 
 diff --git a/net/bluetooth/mgmt.c b/net/bluetooth/mgmt.c
-index 7309cfab4a44..fd16e2f08a49 100644
+index e6876c76ca24..7309cfab4a44 100644
 --- a/net/bluetooth/mgmt.c
 +++ b/net/bluetooth/mgmt.c
-@@ -1012,18 +1012,29 @@ u8 mgmt_get_adv_discov_flags(struct hci_dev *hdev)
- bool mgmt_get_connectable(struct hci_dev *hdev)
+@@ -968,24 +968,44 @@ static struct mgmt_pending_cmd *pending_find(u16 opcode, struct hci_dev *hdev)
+ u8 mgmt_get_adv_discov_flags(struct hci_dev *hdev)
  {
  	struct mgmt_pending_cmd *cmd;
 +	struct mgmt_mode *cp;
-+	bool connectable = hci_dev_test_flag(hdev, HCI_CONNECTABLE);
++	bool pending = false;
++	u8 flags = 0;
  
- 	/* If there's a pending mgmt command the flag will not yet have
--	 * it's final value, so check for this first.
-+	 * it's final value, so check for this first. A command can only be
-+	 * freed after it has been unlinked while holding mgmt_pending_lock,
-+	 * so the parameters have to be read under it.
+ 	/* If there's a pending mgmt command the flags will not yet have
+-	 * their final values, so check for this first.
++	 * their final values, so check for this first. A command can only
++	 * be freed after it has been unlinked while holding
++	 * mgmt_pending_lock, so the parameters have to be read under it.
  	 */
--	cmd = pending_find(MGMT_OP_SET_CONNECTABLE, hdev);
+-	cmd = pending_find(MGMT_OP_SET_DISCOVERABLE, hdev);
 -	if (cmd) {
 -		struct mgmt_mode *cp = cmd->param;
+-		if (cp->val == 0x01)
 +	mutex_lock(&hdev->mgmt_pending_lock);
 +
 +	list_for_each_entry(cmd, &hdev->mgmt_pending, list) {
 +		if (hci_sock_get_channel(cmd->sk) != HCI_CHANNEL_CONTROL ||
-+		    cmd->opcode != MGMT_OP_SET_CONNECTABLE)
++		    cmd->opcode != MGMT_OP_SET_DISCOVERABLE)
 +			continue;
- 
--		return cp->val;
++
 +		cp = cmd->param;
-+		connectable = !!cp->val;
++		flags = cp->val;
++		pending = true;
 +		break;
- 	}
- 
--	return hci_dev_test_flag(hdev, HCI_CONNECTABLE);
++	}
++
 +	mutex_unlock(&hdev->mgmt_pending_lock);
 +
-+	return connectable;
++	if (pending) {
++		if (flags == 0x01)
+ 			return LE_AD_GENERAL;
+-		else if (cp->val == 0x02)
++		else if (flags == 0x02)
+ 			return LE_AD_LIMITED;
+-	} else {
+-		if (hci_dev_test_flag(hdev, HCI_LIMITED_DISCOVERABLE))
+-			return LE_AD_LIMITED;
+-		else if (hci_dev_test_flag(hdev, HCI_DISCOVERABLE))
+-			return LE_AD_GENERAL;
++
++		return 0;
+ 	}
+ 
++	if (hci_dev_test_flag(hdev, HCI_LIMITED_DISCOVERABLE))
++		return LE_AD_LIMITED;
++	else if (hci_dev_test_flag(hdev, HCI_DISCOVERABLE))
++		return LE_AD_GENERAL;
++
+ 	return 0;
  }
  
- static int service_cache_sync(struct hci_dev *hdev, void *data)
 -- 
 2.43.0
 
