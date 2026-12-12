@@ -1,43 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.69.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797081207;
-	b=y0AmqmTSSZB0AQ88Y9vmghmImILQiarYorkUjxaEcXxR+lb1hHgEbHqS330V+yNKM9vf
-	 fxKDXIhoskA2frKa7FgeMrk5ubjyWYurr6SFu21LrvofQTlySxci2L6WpYgM6LQwdp7EJ
-	 8VCTDBWgo4xCX+E+r2a/zeAXDwf8u8/IZ2BgDI+fHddS9+YmmL1zq2ECCNQFXcOG0qWi4
-	 orsdXl37R4LZwVvuxUznzTlQ8j6fZc0yMTgeThkoUFcHUiHGNxFmpLVv/ApUqDuHJlI9E
-	 OT5PhXF/p5WCMq3hsyP1QUtiF5YdAy5qky9VEWDqliP+cq9UF4sg11Ex2tw5p9tiH1w==
+	t=1797087004;
+	b=IZ1/Ly0V+rGowGa30uM+rbv9lzugUFgQPaYsFChfROLKBmJ5ACAOp61R+mSd1HbdMR0f
+	 2VxVT9kpoWqSZSYB7O/x1Juc/mzHTzNkpgMLCBRC8Dj6vzVLhcOHLVCdwAIm1PqKo5PMY
+	 o/UN4cCsBQoZHThgAa2X/1eJ5Ll9l2EAkcgsGW2dhGrJ1P/LZA2LTSKgg74nfki8J/JUr
+	 2YaLdyUgOVn/W3WC2rVZ/rUhOQW0lOPSvcT/whNIWrbUlu5fjBz3jCU+RqrK5dZEL+LGW
+	 xAIjE0/dbnLPvBM9K7s0PGXktRMDYhv1WOF7uMfZpn17tVJiFZmiVxwYNmKPz/Zq+hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797081207;
-	h=DMARC-Filter:Received:Received-SPF:Message-ID:Date:MIME-Version:
-	 User-Agent:Content-Language:To:From:Subject:Content-Type:
-	 Content-Transfer-Encoding:X-Virus-Scanned:X-Virus-Status;
-	bh=AlOjrlzdb9FK4P4wpLQ6JnYngWknneOGOuXHkpExInQ=;
-	b=j3S9phdMFsfiu5sRE4CZ4JALOKx4XD+T+F2Pp4aD3a7fYX3Rnd4pR+rAW7dF7byqNDGw
-	 skSUy3EA4qAOr7QLgNNJsXjiUdHHKE5+GP9br7GIkd514GTggl5hGlz6nbwsp1MSyU92f
-	 CsG6NpUOD0TLor3s3KqH01/ABZBce6Fukq8qGq4lEMUyevHrgrYHreg74Gkv11QkZDgtA
-	 /+/VGONBBCcpMYJYPsMwDTOzPsfYHx25ZsQRQ/qKSnE4qkV+//zEglxNdWikpGxu2RQsK
-	 blmDuGCXAOOIMpRkhKjgg0MZBlEAjCpoiLy7vDN7EVyRCwpJ5MgxowDfyCrChtSkgfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087004;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=ebCEOhtKVnH5LmZ082EJ4ZljWSf58LZG50SW3pOieQo=;
+	b=JgyQYw3bMLs/lhB8/szFOUNOEjKXxrjBQpCu/48r4P4NfrxNVEcXUbvDFNU6Ogf0Sdor
+	 4VZGj+CwyesWwZApdKqIY9hq9Ov6mhaNerHjD458iSzwtVfHIK/TIMLu/b4843S9DOlf3
+	 C4+/M2qmNlhwF5htT04MSilgv6cayNUbJY+BfCUieQ0kSnprcBN8C0Wr5WjnleOwQkn2A
+	 XHCtBET2mW/K50WN4kSfet0FecHyEz302sGdgcSLUsQbne6DVkiWj8CpoDXajHGkEAY7h
+	 u47m8Pw2lKIwjO1QPfpUz/a3v1lDizelbocoOS191mRA1xblWwulnwzdiDghFPCkUng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=noblesound.at;
-	spf=pass smtp.mailfrom=noblesound.at;
-	arc=none smtp.remote-ip=23.88.69.182
-Received: from server1021.dmsolutionsonline.de (server1021.dmsolutionsonline.de [23.88.69.182])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P9Xk9cr0;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B64606A31A
-	for <linux-bluetooth@vger.kernel.org>; Sat, 12 Dec 2026 13:13:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6B64606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=noblesound.at
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=noblesound.at
-Received: from [192.168.178.65] (91.141.77.22.wireless.dyn.drei.com [91.141.77.22])
-	by server1021.dmsolutionsonline.de (Mailservice) with ESMTPSA id 502E14DC2164
-	for <linux-bluetooth@vger.kernel.org>; Sat, 12 Dec 2026 14:13:17 +0100 (CET)
-Authentication-Results: server1021;
-        spf=pass (sender IP is 91.141.77.22) smtp.mailfrom=peter.lemken@noblesound.at smtp.helo=[192.168.178.65]
-Received-SPF: pass (server1021: connection is authenticated)
-Message-ID: <5de6eb01-c234-4d26-bbe2-fe2b4b50ed8b@noblesound.at>
-Date: Sat, 12 Dec 2026 14:13:16 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00053606A31D
+	for <linux-bluetooth@vger.kernel.org>; Sat, 12 Dec 2026 14:50:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00053606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P9Xk9cr0
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so10155215e9.1
+        for <linux-bluetooth@vger.kernel.org>; Sat, 12 Dec 2026 06:50:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797087002; x=1797691802; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=ebCEOhtKVnH5LmZ082EJ4ZljWSf58LZG50SW3pOieQo=;
+        b=P9Xk9cr01G8ObMXuZkJuIRkjl8/5ohxtY/3H+L4sF7kRlAV9eOfzCDyICjGcs6r00j
+         onSSA4TtxqtuYno/KUm30RnNxNwY+JtRlk0AcYi90cCD7KR8Ge6Dw2MUsUi+4w8cTIIo
+         2eKCGilSNKpTe/Z7IfA949D2u6gNnfQbCHuH3qnqQesv2vTX3AlalHFXko7nn0OZHGsl
+         Zx0NPjRfKooFA0W3Xy+Gn/2r4va18y/irTreFiMCQN+2otTHco1D2WaYR/chV5JbFHFU
+         5ekbni8mRENNElLzzZmjdgfGphszl9xUS/FCA4OgLnD3KvJCgqaSXClcRScy65jRn2xI
+         8Yew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797087002; x=1797691802;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ebCEOhtKVnH5LmZ082EJ4ZljWSf58LZG50SW3pOieQo=;
+        b=dehTGC2XbAE+WOxg1dRLhqNiUoJ7faIUrUxR9m2wSvpWnGO3EpUK/1AewfRLkEyZ9s
+         MEmHMS6/7VBlYxJFMwG4ei2OrH54qOlwVqonY9yRwoa1K5YrNAmDjUaw4oqZDWOubTVO
+         HwrYC+cH+Vr6xsmmtzhjY+0+BNUIK7ZZW8PBdBY9tzO/wXoGm++HxjLfGKiO6u+WO0Xl
+         eXWRElBbMIcum6nCiIk3PA5q77Ndp6EUF/buf/stefxeQLsloc3XsDdhh8gVopnE7VmW
+         5Qj8ctXncAFGmxmoFNKUA1NbeEBd7sF61U4NILor6CZtKNpDKfqwhyRK4hzQ/A1M3QZG
+         GGpA==
+X-Forwarded-Encrypted: i=1; AL+hErELN429Qkb9nYwhKhuEtHCX6w7EgTbOcL/+sUXUwz0jNm/3ysEqOO0dL13sZH0tkEjxiWjt6JnkcpKccb1YzYM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8vicpZkD0+FM8ibhGmKf1t+YvnOJ4x2gI6mWIkebFlDiCOqc8u
+	GyeL9vpeFd7e/QcYlOQaLqeDNUXBTr40ZLmiLSur0F4tLeyENOTx9QJ7
+X-Gm-Gg: AZFdTZfxcFPBFgdwJZGvbkOkFsmT2nOCJqnLgMziBnd3U16upnpKnSA2D4lW3EoslIA
+	zrHl2hlm9isVAsy6DTgdVnIozo1STiotJPepaiohu/DXWr39MBjs/kvFmQkgLwGYNZ/NpYyu32b
+	OU4NdHgOxRODHmuzvWJA6c6ZiOww6fF3CTkkD6pmLjrMY4YR8KGgNmgRoi/fF7VE2vT2Bi+KfW4
+	i4DJXUD92oNg7k6yI5i2qFAhx5oN3Nuu/CZt8kE2eDOqaUU9rC07rsUqMJJvAWQ7kAQz7bpibX2
+	vST7DMmXPW6MzZHkYwRyGnVu02svMLW/533ZPGFsot/WkpRwXQonwvjEh0LH34RYh6ODqSElsZ7
+	AjDpwhIcws3P+cAoR0br1PsgXZlOHSOA9FvgWht2RlxoVN3ia1ow65UeCXH7GMoZPTrSxNyCLXF
+	hgado5j99FgEu0YQeZRRbza2XPQwdhMVKdm4rkYIVwSkD92nPTntIDeblqgFmTSxahG/im37BH4
+	88IpVbkIUsCyvmjroyx+hjXnRsqGYwhejBHqr3LRx8+llT5ZO2ZP0ZwSB7Py9c1LGlxDC3sKuE7
+	giqQ9GfSVD+rRLgad07jznXPbm9pGVP4gXz6LmeICpxTM5g9PGJshoFtIrz5ZNbi7x6mB2eGb7t
+	Vd4PQTz5glGlXio40eQeHE1suKp2sejw0pO4MMXp3OyuF
+X-Received: by 2002:a05:600c:8b04:b0:4bc:1be9:99bc with SMTP id 5b1f17b1804b1-4bc31c2b332mr56720175e9.12.1797087002089;
+        Sat, 12 Dec 2026 06:50:02 -0800 (PST)
+Received: from ?IPv6:2a07:7e87:399d:0:3f95:6cc9:d6ee:70ab? ([2a07:7e87:399d:0:3f95:6cc9:d6ee:70ab])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28ae4e83sm165739195e9.3.2026.12.12.06.50.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 06:50:01 -0800 (PST)
+Message-ID: <c8445e62b121825ce8b051378453b14d4ecf90af.camel@gmail.com>
+Subject: Re: [RFC PATCH BlueZ v2 0/2] Prepare ASHA connection parameters
+ before audio
+From: Andrea Mastellone <artu72@gmail.com>
+To: Kyle Pepper <cochcoder@proton.me>, linux-bluetooth@vger.kernel.org
+Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Date: Sat, 12 Dec 2026 15:50:00 +0100
+In-Reply-To: <cover.1797037665.git.cochcoder@proton.me>
+References: <20261211062837.22768-1-cochcoder@proton.me>
+	 <cover.1797037665.git.cochcoder@proton.me>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -47,127 +102,82 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: linux-bluetooth@vger.kernel.org
-From: Peter Lemken <peter.lemken@noblesound.at>
-Subject: LE-only discovery blocks reconnection of bonded LE HID device using
- directed advertising
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Virus-Scanned: clamav-milter 0.103.9 at server1021
-X-Virus-Status: Clean
 
-Hi,
+On Sat, 2026-12-12 at 03:51 +0000, Kyle Pepper wrote:
 
-While any client holds an LE-only discovery session, a bonded LE mouse
-cannot reconnect. Its directed advertising (ADV_DIRECT_IND) is never
-reported to the host. As soon as discovery stops and the kernel returns
-to passive scanning, the first ADV_DIRECT_IND arrives within milliseconds
-and the connection is created.
 
-Setup
------
-Kernel:      7.3.6-200.fc44.x86_64 (Fedora 44)
-BlueZ:       5.88
-Controller:  Intel, hci0 90:09:DF:53:BA:96 (public),
-              firmware intel/ibt-0040-0041.sfi, build 82122
-Peripheral:  Lenovo Bluetooth Mouse (0005:17EF:60EF), LE,
-              static random address FC:DB:F1:C1:9F:39, paired/bonded/trusted
+Hi Kyle,
 
-Steps to reproduce
-------------------
-1. Mouse connected and working.
-2. bluetoothctl
-      menu scan
-      transport le
-      back
-      scan on
-3. Power-cycle the mouse and move it.
-4. Wait. The mouse does not reconnect while discovery is active.
-5. scan off -> the mouse reconnects immediately.
+I tested v2 on my pair: Nucleus 7 (left, no LE 2M) and Nucleus 8
+(right), Intel AX210, Linux 7.3.8 with the ident 0 fix and a 3.75 ms
+CE length, PipeWire 1.6.12 with the ASHA code of master.
 
-Observed (btmon)
-----------------
-While discovery runs, bluetoothd restarts Start Service Discovery every
-~10.7 s. Each time the kernel sets a new non-resolvable random address
-and scans actively with filter policy 0x00:
+The baseline is BlueZ 5.88 with the ASHA commits from master up to
+your base (d3e258ce4 to 7eddaac98, plus ede096782, which 7eddaac98
+needs, and 4292e8c5b). Your two patches applied on top with one
+conflict, in asha_source_device_remove() against 4292e8c5b; I kept
+both calls. One difference from your setup: 7.3.8 sends
+MGMT_EV_CONN_SUBRATE only on a subrate change, so the interval STATUS
+is never sent here, with or without the series.
 
-   @ MGMT Command: Start Service Discovery (0x003a)  [hci0] 11.727910
-         Address type: 0x06 (LE Public, LE Random)
-   < HCI Command: LE Set Random Address              [hci0] 11.730883
-         Address: 14:C2:CC:D8:D3:E1 (Non-Resolvable)
-   < HCI Command: LE Set Extended Scan Parameters    [hci0] 11.732834
-         Own address type: Random (0x01)
-         Filter policy: Accept all advertisement (0x00)
-         Type: Active (0x01)
+Each run had four cycles: bluetoothctl power off/on, so that both
+devices attach again, then a wait of 5, 5, 5 and 75 s, then 30 s of
+speech, with btmon throughout. One run on the baseline, one with the
+series.
 
-The mouse disconnects at 13.445 (power-cycled). From then until discovery
-stops at 61.395 (about 48 s), no ADV_DIRECT_IND from the mouse is
-reported. Directly after Stop Discovery the kernel starts passive
-scanning, and 5 ms later:
+Patch 1: the 20 ms/latency 10/1 s request goes out 0.7 to 1 s after
+the connection, together with the PHY request. In cycle 1 the links
+moved to 20 ms, but both devices asked for 30 ms/latency 5/6 s again
+1.3 to 1.7 s later, so at stream start the Acquire update was a real
+change again. In cycles 2-4 no update went on air, because the links
+had been created at 20 ms already (see below). So with these devices
+the attach request has no lasting effect, as in Luiz's second point.
+It does no harm either.
 
-   @ MGMT Command: Stop Discovery (0x0024)           [hci0] 61.395195
-   < HCI Command: LE Set Extended Scan Enable        [hci0] 61.399981
-         Extended scan: Enabled, Filter duplicates: Enabled
-   > LE Extended Advertising Report
-         Legacy PDU Type: ADV_DIRECT_IND (0x0015)
-         Address: FC:DB:F1:C1:9F:39 (Static)          [hci0] 61.402890
-   < HCI Command: LE Extended Create Connection      [hci0] 61.405058
-         Own address type: Public (0x00)
-         Peer address: FC:DB:F1:C1:9F:39 (Static)
-   > LE Enhanced Connection Complete: Success
+Patch 2: on the N7, LE Set PHY with only 2M for TX and RX gets an LE
+PHY Update Complete with status 0 and 1M/1M within 4 ms of the
+command. No error, and the link is fine, so the 2M-only preference
+is safe on a 1M-only device. The AX210 already moves the N8 to 2M by
+itself about 0.8 s after connecting, so the patch changes nothing
+there. With the series there is no PHY request on the CoC at START.
 
-Analysis
---------
-The mouse reconnects with ADV_DIRECT_IND addressed to the controller's
-public address. During active discovery the scanner's own address is a
-fresh NRPA and the filter policy is 0x00, so the controller discards
-directed advertising whose TargetA is the public address. The kernel
-therefore never sees the reconnect attempt, even though the device is in
-the auto-connect list.
+Starts: the baseline had 4/4 clean starts, with no expired packets in
+the first second. With the series 3/4 were clean, and in cycle 3 only
+the left side played. That was not your patches but the kernel issue
+I reported here:
 
-The device stays unreachable for as long as any client holds an LE-only
-discovery session. Restarting bluetoothd doesn't help because the client
-starts discovery again. Re-pairing works only because pairing mode uses
-undirected advertising.
+https://lore.kernel.org/linux-bluetooth/6530efe818eb4ebbd3b50ef77615373e738=
+62a3c.camel@gmail.com/
 
-For comparison, a plain "scan on" (interleaved BR/EDR + LE discovery) did
-not block reconnection in my tests. Presumably the passive scan gets a
-chance between discovery phases.
+The Command Complete for the N7's Write Authenticated Payload Timeout
+(sent from hci_encrypt_change_evt) ended the pending wait for the
+N8's LE Extended Create Connection. The kernel sent LE Create
+Connection Cancel, the controller completed the connection anyway and
+answered Command Disallowed, and the kernel dropped the handle. The
+link stayed up in the controller, BlueZ never saw the N8 connected,
+and PipeWire played to the N7 only. No raw HCI commands were sent
+from userspace this time. Since one side can stay silent in your runs
+too, it may be worth looking in your captures for a Create Connection
+Cancel answered with Command Disallowed.
 
-In practice this is triggered by Chrome's WebAuthn hybrid (phone-passkey
-QR code) flow, which runs an LE-only discovery session.
+One more thing, seen in both runs. The Load Connection Parameters
+that BlueZ sends at Acquire (20 ms, latency 10, 1 s supervision
+timeout) stays in the kernel and is used to create the next
+connection. In cycles 2-4 of both runs, all six first connections
+after power on dropped about 1.1 s later with Connection Timeout
+during encryption (Encryption Change status 0x08), and were created
+again at once. In cycle 1 the links were created at 30 ms/latency
+5/6 s, and none dropped. I have only seen this after power off/on so
+far, and I have not looked at why the devices go quiet right after
+connecting, but a 1 s timeout leaves no room for it. The two devices
+then reconnect together, which is where the race above hit. Patch 1
+loads the same parameters at attach, so they would apply to the next
+connection even without a stream. Would it make sense to load the
+device's own parameters again after STOP or at disconnect, so that
+new connections are not created with the 1 s timeout?
 
-Related downstream report
--------------------------
-Fedora (Red Hat) Bugzilla 2494734, "Regression in bluez-5.86-5: Logitech
-Bluetooth HID devices fail to reconnect after suspend":
-https://bugzilla.redhat.com/show_bug.cgi?id=2494734
-
-Reporters there see the same symptom. Bonded HID devices don't reconnect,
-"bluetoothctl show" reports "Discovering: yes" although they started no
-scan, and "scan off" fails. It was closed as fixed in bluez-5.87-1.fc44,
-but it was reported again on 5.87-3 and 5.87-6 with the same stuck
-discovery state. I suspect those cases are this issue, with another
-client holding a discovery session.
-
-Expected
---------
-Bonded devices in the auto-connect list should still be able to
-reconnect while another client runs discovery. For example, the kernel
-could scan with the identity address, or briefly fall back to passive
-scanning, while there are pending LE auto-connections. Directed
-advertising to the host is then not filtered out.
-
-A full btmon capture is available on request.
+I can share the captures if they help.
 
 Thanks,
-Peter
 
--- 
-Peter Lemken
-Wilhelminenstraße 76/38
-1160 Vienna/Austria
-+43 - 660 - 666 1763
-
+Andrea
