@@ -1,85 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.204.71.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797104476;
-	b=tQcORfJ7dDjuMjUsWC0hw0BhDb2+y6YQi9ZgJt7izMAzHSm71qgYOq45xv1T+41xDJmK
-	 pl5UIvsHw2yAgNqaZdm1/9Ki0agPXfiHcW0Bp67Mp5o2yASxuBx8epuAaKMfGuY6jsEAk
-	 oJAMVV7/9a1igQ9m4AnROp1i5W5FYfU/5yNeAoihRg9mf4m55jdBNfEs9Uxu7ZtU0r5rn
-	 0Q0Q4KTNkMT4S9Qd+W3XZhiNMN3HUM5737wHwfrLn68HoI0tCIjQiXEqaGL1QpvQul+KX
-	 pclgOQPRbaWroQ79B5DbMBqYU84L47pjGtmEOoYToB35JLxL7EtpD3ylUm+ioCr/qoQ==
+	t=1797113389;
+	b=f/lPEKKGwFxXdLdxyuKyxkJ0878JFW9X+9Gu69eUAr5JAdAUx1bBqIzv/GWgT3Bfkdll
+	 NgkWSNicTMkHrOpnpCsjaMSWvug3d5r2h6uvi++G7fcAnQKgvqiXL5u1qcxFGflJ5xxZh
+	 dn6dGyv2c8RFVc+9QypIjdqvJMEaQh9TWxIVTYFHHOHYDsXXHA7DtZEdRN1u54vEZf7x1
+	 iTCQCHcPdbOJZhWnHdBcQy+S8WfE1L45StoVb8W/znF8hJNdKDvONTC7icgwjS+FTEtYG
+	 vtZ3Bv9lGHpC5QZ329Mmw7rCp2wqgsXFZErHCsWdPxl72mEJ1ueb2UDgxFoJ2NYfKmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797104476;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=Y2ewGDDV4g+ro50oomTQOCwPdiDLeU/jheuhDE6pisA=;
-	b=IFvBhqzMfR7XpEksh3rJbUNpjetot+INO5+OMPMABbWtdykzcm1JqM2zXDx9WVaMdX8i
-	 kpO1W4STYWmOtL9Z3FQ6YHlj9FGoG+zGB6nFya+R6WbHWV9+Oo4luQFI45EckjQnvTBI9
-	 wNnFFzjfYgfIFZUd/UaCGEmy+2o5YPixXizZxuP9FABsaz2epiOxOwldhClWcUMKFBBjP
-	 rOJ2ZwTXxYqf29J13BonMI8SM1jFX4b6IYhqTceW2V9+Wb/6Mk5NfSRC3dcQlkIQL9GQA
-	 e4hzTbEE6nLLKmAPGmc/fKgsAWm/xzzded2XiM0KZXLysPHmsFiobjrCqQayI0qA0tA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797113389;
+	h=DMARC-Filter:Received:X-SECURESERVER-ACCT:x-originating-ip:
+	 X-CMAE-Analysis:Received:DKIM-Signature:Received-SPF:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CMAE-Envelope;
+	bh=Bs5jxhTRMfLx3NtPtEySX2SRWGYgazBY6fFX0UtNxSk=;
+	b=gWyFttZeV3FSXtQk7AHRUS5vX4qZpVajS1i7f7NXy4Ne17HQr7kXzxa9Qfgl14aO0Mkd
+	 WbWEIWFMv+WJLTpI5PEtLdaLLf0sxovd0nbNKfQGhncale8+rhN89HY8IWYbuXQjrM7Q/
+	 5xcxYmJFV0KDA+WXNpc60NP8uuceNfts2mxcYTHlM+JC4drU7FGjJfhVV6saa5DxemGSD
+	 jH3gTDUPDvrS0cVQaPigMELLzPAoZbjXu/mRW+0wngM7owmbVYaTciYdkHN36MB2Dpt26
+	 rNnE9sOWlPv1bckDMXb6xLS9a3qOZXDvLLHspGQ2ZJuapaAnxWav0GqdgToGP8oOzIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x6+W3lmF;
-	arc=none smtp.remote-ip=209.85.222.179
-Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mowerk.net;
+	spf=none smtp.mailfrom=mowerk.net;
+	arc=none smtp.remote-ip=92.204.71.161
+Received: from sxb1nlsmtp02-02.prod.sxb1.secureserver.net (sxb1nlsmtp02-02.prod.sxb1.secureserver.net [92.204.71.161])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D535D606A32D
-	for <linux-bluetooth@vger.kernel.org>; Sat, 12 Dec 2026 19:41:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D535D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x6+W3lmF
-Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-9496317b730so261794085a.1
-        for <linux-bluetooth@vger.kernel.org>; Sat, 12 Dec 2026 11:41:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797104475; x=1797709275; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Y2ewGDDV4g+ro50oomTQOCwPdiDLeU/jheuhDE6pisA=;
-        b=x6+W3lmFlNXtLoUH7ejhRHO1z2VoJApDwy+iR3Dsd/jVQaUXUAtSb0EhYXVTlt69cq
-         FRHve/DzvqUhjzkjCdHahgdcofmwd62QuWbyw5xFLqzn+c3H7YnL2P0PcQVnV/3wtuLf
-         qW9KJzN7UpZpDwvnBNrQtdI+UrHgZos8Pr5ao/P02kObag1FRUSR20p4QVhOef1fSlCn
-         hwvacNl7+NS40SjDHStFwGo4nhZsPSPgZY0EiFpwDxN2FtB206JrTHQ3sju7HJOkGoqd
-         NsrQwseArCqzR1BPWieyq9K2V8ff6oOtwM9sJHjVzdvWSW56qhsQPRKKcNl7hYJC+8s4
-         HR+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797104475; x=1797709275;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Y2ewGDDV4g+ro50oomTQOCwPdiDLeU/jheuhDE6pisA=;
-        b=f4mzoVatgSGKD27ddZA69kqWq+DkGHV0Dt+FsJ7R9U4XlZnb1H9sAuagB9q3wSYc3c
-         ed9lF1K1p85lQtAtxTu+J9xQlQSejuVGze6cryZiKgHpXsFfG5G8EL2eSTlOvDfLVlFC
-         OMgwc222qpCy5kDossY4fqIsH9T9U0qkbvDqh4RaVE6AZvbTsKHhMjCDSWWQJs0u3QmB
-         R9WTVo1qB6uXlq56JeqMxAj/qgLqbkXecY6Yki4MramFHYp7emr1Fb/Is68G/QqVLBAR
-         6mrCslhof6tRDyWWiR6XiHhagagO2NG6M2bFN/4RV8e0Wuty/4A/NJu8C62+qXjUHDRa
-         oYsA==
-X-Gm-Message-State: APuU4Z9eRLxIcUuwjX6emjziyB+Q5XmTJQ8b/DckoCsQT9y8p40yLHvB
-	Rgs//+RqNmHhDnsM/RtUYmRG6X8Q9Cb4yExYfEZ9ANX7TkJurFiCVbCQix56XQ==
-X-Gm-Gg: AZFdTZeA+PR+Ewl7w3wrlsC1qd7e6NJ831lxlln9C7aNQmMMDxLmL4fR6sU+OK8SUP6
-	273mRxMtNr8sRARC8XswJ2rPfosxo19yP63nwcjlkaUE7piyk1om6mePv74S2MrN3jePO8psBcY
-	t6UK1V2BcEbXn7f+v6CQzMZucFZ79dm4HRjpiBV0BytEhCC2jjLVbyqRsykr0GhixT5m2OUD68u
-	fQBUMpFytUCSHQUkyLzW7ORw1A4ONH/h7Sb5eg1qCSVxzG0A6fOt0DFEgPdJMCxSjdJTpXGKCU5
-	wx4TJHey1K7mvr1tVRJUXaKqHvPLbqyOmLL8PV7snT/s2vUT25uMP1b8EtblIROhiA1FSYEUqYc
-	Q5ph86q015nKXTbSGhrK7j9aLO4Ssc1vAQ3Xh5QF+ob45XbLFLudX3dOWhqSYH9wNKbarFZFqxm
-	VDjF6A2dK4s42tf/JdAbfPsPTmPd2hc+5SRFoEWrqxsAn3aBVblR97S1YHlD6DETustB4RXDGdl
-	zpPhLTiOB0af9K5ijLtrZTEpAH3sQCpwShzmpwRJqyz6F4V783X3g/ud5wY6VKaq84bh0MpyGzm
-	dv7IBH57
-X-Received: by 2002:a05:620a:31a8:b0:949:a03c:a6fe with SMTP id af79cd13be357-94b0038dd05mr385629785a.61.1797104474662;
-        Sat, 12 Dec 2026 11:41:14 -0800 (PST)
-Received: from [172.17.0.2] ([20.55.125.208])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94b78dad037sm10499085a.26.2026.12.12.11.41.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 11:41:14 -0800 (PST)
-Message-ID: <6b1da35a.010f205a.f0956.7526@mx.google.com>
-Date: Sat, 12 Dec 2026 11:41:14 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============4806106499566638826=="
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D883606A325
+	for <linux-bluetooth@vger.kernel.org>; Sat, 12 Dec 2026 22:09:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D883606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mowerk.net
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mowerk.net
+Received: from 64.189.205.92.host.secureserver.net ([92.205.189.64])
+	by : HOSTING RELAY : with ESMTPS
+	id cVGgxrVwVT3kIcVGgx8wEE; Sat, 12 Dec 2026 22:08:39 +0000
+X-SECURESERVER-ACCT: 92.205.189.64
+X-CMAE-Analysis: v=2.4 cv=YpOa1IYX c=1 sm=1 tr=0 ts=6b1dc5e7
+ a=CBZFPsu8XN3xZqRUUnmjPA==:117 a=CBZFPsu8XN3xZqRUUnmjPA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=hmkcLg2-ik4A:10
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=-38Avk4fAAAA:8 a=jM8bWXZ8YRmHiTkHY-AA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=qEJGOrSQMkVTVZfT2C9t:22
+Received: from mo-e15-eos.fritz.box (p54b43e1f.dip0.t-ipconnect.de [84.180.62.31])
+	by 64.189.205.92.host.secureserver.net (Postfix) with ESMTPSA id E932325F3;
+	Sat, 12 Dec 2026 22:08:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mowerk.net;
+	s=default; t=1797113318;
+	bh=Bs5jxhTRMfLx3NtPtEySX2SRWGYgazBY6fFX0UtNxSk=; h=From:To:Subject;
+	b=Qa0u1axmyfhe874RKzRv7SDkqsDdlsUtxTiYwvFf+tKqHZOK9lSmYpoAHSE/0xwS5
+	 67oaPPg1dwXd5DCCf50epSwU+E1SvY3VUYDmrfqfZxpianHFNiw9jASmjD1+Htk4lF
+	 WJp0ywgRaj7FJ+P69Bn0bTpI1nfRDrIy7bLOQGLId/7sujUXMGBrTYEvZmtK4q7m8J
+	 44gnjKR1CUYaidDqsWkxM1WoCXt/CPC5DZoJrSxmYaDMbC4GLGhuTDz2le+hXORmgG
+	 5j5FLbIipxuPM93TrqMfiYCBf9ZfPvxiM1WcPjSr0MtYszMwxIQTaoMJrGTjQT1cl7
+	 aMO3jce7qALaQ==
+Authentication-Results: 64.189.205.92.host.secureserver.net;
+	spf=pass (sender IP is 84.180.62.31) smtp.mailfrom=mo@mowerk.net smtp.helo=mo-e15-eos.fritz.box
+Received-SPF: pass (64.189.205.92.host.secureserver.net: connection is authenticated)
+From: =?UTF-8?q?Timo=20K=C3=B6nnecke?= <mo@mowerk.net>
+To: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Shuai Zhang <shuai.zhang@oss.qualcomm.com>,
+	linux-bluetooth@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] Bluetooth: hci_qca: WCN3950: Drop baudrate change vendor event
+Date: Sat, 12 Dec 2026 23:08:03 +0100
+Message-ID: <20261212220803.571116-1-mo@mowerk.net>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,102 +77,78 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, 17868388227@163.com
-Subject: RE: Bluetooth: hci_conn: reject duplicate connection handles
-In-Reply-To: <20261212171941.11880-1-17868388227@163.com>
-References: <20261212171941.11880-1-17868388227@163.com>
-Reply-To: linux-bluetooth@vger.kernel.org
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CMAE-Envelope: MS4xfKXwndIT8VnvTlYfsZCqVKiobT7dd4E7uBOyCMTJfZrR7pXRJPzBRZAJnp/GDQK21zIw030fkf0JuBn57si/8i8TL6sCv8M/Z6NH0PapWfrADr7JNkKO
+ SEXTJ3FqKXNY/F8DzTPJqewYmHSkTMR9FYAGBKy4mGgfAzSdTNITTrO/+mxUfbI43dO850S6WvlBSTxNjOtrwxRUC6CVD6VNE0Jk+LkC44prFArYD7PWonLR
+ 5D4k9EYc4di6f+N9fqr62IDViMPxvKjRq/0klzKdFwZYYkEFyAx6BTG9yzw92InRsFmV27cF8jLnwmkUTZzj8mOxz5CB4ACBQDQWn7NC+ZKzKcWIwOhsncPq
+ 1Gy2675HVFHDV7VaugqrRKh+U6EI7SrbdViH1vgac7kED5OBiMvN6jQUXwqlepY4c/qbmIPS91AV+sg58rhteJdDa+kopOuVfqWVvYwZWL4pvONP5G8=
 
---===============4806106499566638826==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On a WCN3950 (F(x)tec Pro1-X, SM6115) the firmware download after the
+baudrate change fails now and then:
 
-This is automated email and please do not reply to this email!
+  Bluetooth: hci0: QCA TLV response size mismatch
+  Bluetooth: hci0: QCA Failed to request file: qca/cmbtfw12.tlv (-84)
 
-Dear submitter,
+It happened in 5 of 9 boots that downloaded the firmware, and in 2 of 6
+Bluetooth off/on cycles with a series that downloads it at every power
+on. The controller answers the baudrate change command with a vendor
+event. qca_set_speed() waits for that event and drops it only on some
+SoCs; on the WCN3950 it arrives late and is taken as the response to
+the last firmware segment.
 
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1241311/
+Handle the WCN3950 like the WCN3990: drop the event in qca_recv_event()
+and wait for it in qca_set_speed().
 
----Test result---
+With the change, qca_set_speed() waits up to 100 ms for this event
+and fails with "Failed to change controller baudrate" (-ETIMEDOUT) if
+it does not come. In 20 of 20 Bluetooth power-ons, each with a
+firmware download at 3.2 Mbaud, it never timed out and no download
+failed, so the controller sends the event every time. Earlier runs
+gave 10 of 10 off/on cycles, and 10 of 10 again after a reboot.
 
-Test Summary:
-CheckPatch                    FAIL      0.76 seconds
-VerifyFixes                   PASS      0.12 seconds
-VerifySignedoff               PASS      0.12 seconds
-GitLint                       FAIL      0.33 seconds
-SubjectPrefix                 PASS      0.12 seconds
-BuildKernel                   PASS      31.08 seconds
-CheckAllWarning               PASS      34.80 seconds
-CheckSparse                   PASS      37.33 seconds
-BuildKernel32                 PASS      30.64 seconds
-CheckKernelLLVM               PASS      32.00 seconds
-TestRunnerSetup               PASS      740.29 seconds
-TestRunner_l2cap-tester       PASS      15.70 seconds
-TestRunner_iso-tester         FAIL      19.02 seconds
-TestRunner_bnep-tester        PASS      3.17 seconds
-TestRunner_mgmt-tester        PASS      89.10 seconds
-TestRunner_rfcomm-tester      PASS      4.54 seconds
-TestRunner_sco-tester         PASS      5.61 seconds
-TestRunner_ioctl-tester       PASS      4.69 seconds
-TestRunner_mesh-tester        PASS      4.56 seconds
-TestRunner_smp-tester         PASS      4.36 seconds
-TestRunner_userchan-tester    PASS      3.20 seconds
-TestRunner_6lowpan-tester     PASS      4.47 seconds
-IncrementalBuild              PASS      28.22 seconds
+The problem was found and this change written with the help of an AI
+coding assistant (Claude). I read the change back; it was tested on
+my device.
 
-Details
-##############################
-Test: CheckPatch - FAIL
-Desc: Run checkpatch.pl script
-Output:
-Bluetooth: hci_conn: reject duplicate connection handles
-ERROR: Please use git commit description style 'commit <12+ chars of sha1> ("<title line>")' - ie: 'commit d5ebaa7c5f6f ("Bluetooth: hci_event: Ignore multiple conn complete events")'
-#90: 
-already belongs to a different connection. d5ebaa7c5f6f ignores a
+Fixes: d5712c511cb3 ("Bluetooth: qca: add WCN3950 support")
+Signed-off-by: Timo Könnecke <mo@mowerk.net>
+Shuai Zhang posted the same change for the WCN3988:
+https://lore.kernel.org/all/20261104095026.3414666-1-shuai.zhang@oss.qualcomm.com/
+The two patches touch neighbouring lines.
 
-WARNING: Prefer a maximum 75 chars per line (possible unwrapped commit description?)
-#104: 
-  sysfs: cannot create duplicate filename '/devices/virtual/bluetooth/hci0/hci0:1'
+Testing was done on a 7.4-rc5 based tree with the same two case lines
+added; there the lists held WCN3988 (Shuai Zhang's patch) and WCN3990.
+On bluetooth-next the patch was compile-tested (arm64, clang 23.1.5,
+W=1, no warnings) but not run.
 
-total: 1 errors, 1 warnings, 0 checks, 19 lines checked
+Disclosure: LLMGD-2 · origin O0 (an LLM assistant found the bug, wrote the fix and the commit message and ran the device tests during the author's Pro1-X port; author read it back and attests the test; not shown understood)
+LLMGD: v0.3; assurance=A2; flags=T,R; origin={O0:.75,O1:.25}; origin_headline=O0; scope=linux@bluetooth-next:683a8aa7362c,code+messages; graded-by=claude-opus-5-5; retrieval=author-side
 
-NOTE: For some of the reported defects, checkpatch may be able to
-      mechanically convert to the typical style using --fix or --fix-inplace.
+ drivers/bluetooth/hci_qca.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15083902.patch has style problems, please review.
+diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
+index f695fe3..7b4a5ac 100644
+--- a/drivers/bluetooth/hci_qca.c
++++ b/drivers/bluetooth/hci_qca.c
+@@ -1531,6 +1531,7 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
+ 		}
+ 
+ 		switch (soc_type) {
++		case QCA_WCN3950:
+ 		case QCA_WCN3990:
+ 		case QCA_WCN6750:
+ 		case QCA_WCN6855:
+@@ -1570,6 +1571,7 @@ error:
+ 		}
+ 
+ 		switch (soc_type) {
++		case QCA_WCN3950:
+ 		case QCA_WCN3990:
+ 		case QCA_WCN6750:
+ 		case QCA_WCN6855:
 
-NOTE: Ignored message types: UNKNOWN_COMMIT_ID
-
-NOTE: If any of the errors are false positives, please report
-      them to the maintainer, see CHECKPATCH in MAINTAINERS.
-
-
-##############################
-Test: GitLint - FAIL
-Desc: Run gitlint
-Output:
-Bluetooth: hci_conn: reject duplicate connection handles
-
-20: B1 Line exceeds max length (82>80): "  sysfs: cannot create duplicate filename '/devices/virtual/bluetooth/hci0/hci0:1'"
-##############################
-Test: TestRunner_iso-tester - FAIL
-Desc: Run iso-tester with test-runner
-Output:
-Total: 213, Passed: 212 (99.5%), Failed: 1, Not Run: 0
-
-Failed Test Cases
-ISO AC 6(ii) CIS 0xEF/auto - Success                 Timed out    2.009 seconds
-
-
-https://github.com/bluez/bluetooth-next/pull/1360
-
----
-Regards,
-Linux Bluetooth
-
-
---===============4806106499566638826==--
+base-commit: 683a8aa7362c3f582dae07ffc7ffe2cfe8c6c845
+-- 
+2.56.0
