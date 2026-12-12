@@ -1,60 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.122
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797047502;
-	b=HLWsm4SUYrd5omt4Mv6h3ALuh01J0KlRM4JHmOIGVz1XmrupWh0WNfstEZTd02LYZGv1
-	 X4Uo6LGlJN4+FWzs5L4YV5dnqqcX5aRCOXvUY9JKsmuOWAt66l09BZfkoDG11h2CnRV8M
-	 HcfQVjyvahw+Mh3QTxuqvGfZ5z8Rzlr9Z3b+GbIlbcXOU6pcfw9WJXRthB+h9OIvWLjAd
-	 wAlM09hbOefftRkXsrmceSQP/jM5FzzrvBHKZk6nBozud+yYEwd5jvpXA6xdTfab+fCuC
-	 8meYuLjZrpJ4721WVg3+5iQA3PVwfLueFuQ5LhxY8kqedqcvIANlfn4ok5dhMdRrC/Q==
+	t=1797047511;
+	b=NnIfzXT5LrRufJc3ISQsXmCeMfnNHJGPMDfaMz24qeZVYcrK7CfIREM6kQkmrTjKlTw3
+	 +651ohEbG/bGr7Y0YfrWkrIP2q74Wvgcsh4HoQSsvkAOOvH11IT9WuaHMmDljhool5jN6
+	 fYh2k6f9tCYk94Q5QGDvG2NNC7PK+lSmxH2KMddbsatTmRgODvbIDwv8w4FRbzwvqij9z
+	 /GVPsSfSy/SWAF8yYn98f8yv28FEtTmkTx4JQPDj7QmSc1wSYTOoAumhpvyGVPSwypU+h
+	 x34BiLL67r4s66zjVkO7qeVoRD4tK3AYYEB5GqurNHS0/W0MzsbFW/G63GhSqnPJNpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797047502;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=7HS7YtvIKzi9rHmUojnysbHUxAdW3ejTQP4iURwIJUc=;
-	b=kRHxTs4z7FZABiyWBIIchdNGVEaUxA3MdmrMCIj5h+ZAI8C6VAxp8HXStwVeoPaM4arH
-	 GwcyNrZl1yxHgo3F5IjzsMe0chv4tHYvCH3jexf4ak+fxJJiTTLGXj0b3UjRsOI530/lV
-	 W5p2FX8LnR41hubuBeZPIlHCyHmHX8AVh1KRJETOZ8Uo+IYUFz74Tmyy1ZIKR+cGd4Pfh
-	 46ZpJ+bvUudbmw67Jxr1OzW36ltTGGEJVGgqdkRpQiHWtFVn2Cg3Ou4s1CNsNgQhcNAHv
-	 5VU3OboKzzCy4NumXwdCYuUT8RJi0G681W3O98HJtyiVZU2vwx1gAEPiZE9E4X63gDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797047511;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:Date:Message-ID;
+	bh=z3hs5XVQgNbq0tFxn8YAQ/RtiKEzjgG2uorZK6lcK0E=;
+	b=LpClOJZPnMIrH5jAY+iwDxm9FUF/S9bsCoH8urJKabx0jM6JlogAQi78L6S+xyfr/00e
+	 NeuWhuz4plFrm54JOqVd0DqyO878gnzPnYy/tw3js46CBA1/LUSd/oVsxr5mTCr7Zqe+n
+	 nfcyFQHtCNimP1vABELUcS1uAXwhDerPC8E5TZw29j5Engm6QScKL905ZP9Hb7DHMvCIn
+	 to0cV8ANHIZZy80PZ5bjUbq3hrmBGhfJOlGmorhGf7JOFL2Q5zaQ7GtTMN4KXK+9vgqU6
+	 6i37Ms+Gy49Zr6GKt4+QefLDCUL+UoCbtehnBYQ+2vthNUmXhiweo6frmiaRBgdM5qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=szatsazccffyzhjcskrt4ujn64.protonmail2 header.b=JAgPQHc1;
-	arc=none smtp.remote-ip=109.224.244.122
-Received: from mail-244122.protonmail.ch (mail-244122.protonmail.ch [109.224.244.122])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FlVAacRl;
+	arc=none smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BBE0606A31A
-	for <linux-bluetooth@vger.kernel.org>; Sat, 12 Dec 2026 03:51:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BBE0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B48D4606A31D
+	for <linux-bluetooth@vger.kernel.org>; Sat, 12 Dec 2026 03:51:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B48D4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=szatsazccffyzhjcskrt4ujn64.protonmail2 header.b=JAgPQHc1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=szatsazccffyzhjcskrt4ujn64.protonmail2; t=1797047498;
-	x=1797306698; bh=7HS7YtvIKzi9rHmUojnysbHUxAdW3ejTQP4iURwIJUc=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=JAgPQHc1E4Jg5+ZOVSEgVihSLqE7U/pTq0If1QpToDoVa+kY/g0WyO/hBQFY1MMKF
-	 N/ktL9+7xQYuEEsrDlHeFdH84HW3wguYFIRjC+e760qDGMiV4Mt59y2TTpWQmAaPat
-	 KJwyHoCcke4ilVkz4JaS2/3ZT/eCIHIAy3Tem50P3K1ZHnRoiZfSGSP/Y2wV0116IT
-	 ciXKETNfoK9ao+kLJ4CjNJeePTrf8x3ySM6jYwpRzzONL9mrgzn/HJO12dFK9aQQ2K
-	 7s6ve0oE2LRiRgx1hA6xsO9fHaVTmJlkwSxNfAFuHMfl5g6X2yI9vQcNB4xw7dtqh4
-	 hBm++dWSpUVSQ==
-Date: Sat, 12 Dec 2026 03:51:34 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FlVAacRl
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cde4b4e936fso653243a12.1
+        for <linux-bluetooth@vger.kernel.org>; Fri, 11 Dec 2026 19:51:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797047509; x=1797652309; darn=vger.kernel.org;
+        h=message-id:date:mime-version:content-transfer-encoding:content-type
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=z3hs5XVQgNbq0tFxn8YAQ/RtiKEzjgG2uorZK6lcK0E=;
+        b=FlVAacRlb4dVPusgbRfgW+wtSbEe38GmPo/pt9M8hZtIKTKf1yF3ED4b1hFiPPC34D
+         OZioskhWjbfjUHVFlB4GTwH5D24aPOAUE6mKqDvXFWwYSu2oWjI2+E4GztLcN1cDFmcN
+         Y07lQVFYQHZfHRjXZNlsbj4yvT+hgSE80yx6VTMR8OizZw0lBHFETNEBLi//Vf0G/ZQp
+         LryWlj2KjSudlrFuUX+iVxSXUuWdpAxk1hJzqPuZJk6DZ1moigud78JUK5bIReTC4NrH
+         kvWS+ny2rmBuygS3XxuK1BKav4t31XVMoeHnOjzOKCcP74/0Dl443ba9WfQ6ixsGbVVg
+         urbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797047509; x=1797652309;
+        h=message-id:date:mime-version:content-transfer-encoding:content-type
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=z3hs5XVQgNbq0tFxn8YAQ/RtiKEzjgG2uorZK6lcK0E=;
+        b=QG/Rd94OTmRpgTDeZtMrKvcNG5RlpbpmKT412FXP8Lc5TxcjL3XIJRRoWxcuy+ogdK
+         zIlMI2mavDD6DbXphNXg8Xn/Ypc2EzWEXE+ED7zhZBcJssc+zauupOXYnSEVXZGiaJnp
+         7HSEJu2B8spu2nhTCQFdWmugH1Z6wC8oe1cNTpXpisMNWkoajEz1/tYZAcDShr4xBd9/
+         7jDpLAXyaDPKBp8eFEt6ns4UGiEWbOFuf2+91VcN0CTNfFgklaBqW3PbQX7T8kN2ay5K
+         gQU59jMt5PKwml5Sxu7swxgn2x4LGU6FbYvb9+7Ti7IXhw7lrbabUCxEBxA0GNDyPlA9
+         3pYA==
+X-Gm-Message-State: APuU4Z+A6+RwhvVWpvzeG/yonWbO4VwKe7SH5EtCt+bBWdFYV81MUpTe
+	w/ea+MI2nCRXnUy//8NS7DlFNLqpG03O4Cs6PGLFcHIs84DKFA6vNtJk5uTzXbou
+X-Gm-Gg: AZFdTZfVaIogSUGVptKLXjeDtQ3ZHToP7J+D6PO68TiEYwlmsaHem9EymPjgvnUVbql
+	Si8A0dsSAbH5m+qHlLtSCAs9sHRsDP6TPce9CiKai00ea7WLn8at80JfVc6EHReCaTISvKeC7Ct
+	EH5GX66U5GiCpE+wKJhmie5g9bVPFYZsfcfN1alC/kZmpLnoEhA3/z/ssPuDorWydiP3vQpDqlu
+	FlU+VRzfLxbdHUMNqce5UiPOLCYDx0RBObsI0VG7yQf90JlgVvI++6hV+Ahsdh6hR94wCWBcL/M
+	AjKIW1SL3Ax+cbVnXZ916dZZI8EWmeaUZQWGg7mKEHv5FX4lB6ndcbh8RE87ErTmu+6spwhiJJ1
+	h+e0MvseQY6e5TGucIkID2keZSMCXnW8Dqk2fxun8hXTPqHuCJ2Dy/51FdFBLIDmrLNsbZKPXY4
+	ePR0NsKoSFKfXhAoB65tzI1IShZomJ2E6VPVaL1dvJk3/Qo1rk5fkPp0tSBFtTlOgBdiFcsG9zm
+	WbV4wKOn7wNCHpe6/5D1ME2JBmDYilmt6u874nXVbfX5yYIuteuYYBE2hfanOzNRKmtl2Cq4I87
+	GMFhHKvGpqim13PE+6f2oS3Xiq5LmJ9a599LcqlrHaFkHroXMvOl3p6sipwoMGk1wQ86CQ==
+X-Received: by 2002:a05:6a21:ed0d:b0:3fb:2086:9051 with SMTP id adf61e73a8af0-422bdd1c79fmr481912637.41.1797047509398;
+        Fri, 11 Dec 2026 19:51:49 -0800 (PST)
+Received: from [169.254.42.106] ([113.200.174.37])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195cc1989sm2776445a12.29.2026.12.11.19.51.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 19:51:49 -0800 (PST)
+From: Zheng Shuhao <viennaoffh@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-From: Kyle Pepper <cochcoder@proton.me>
-Cc: Andrea Mastellone <artu72@gmail.com>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Kyle Pepper <cochcoder@proton.me>
-Subject: [RFC PATCH BlueZ v2 2/2] profiles/audio: Request LE 2M PHY when ASHA attaches
-Message-ID: <8d9189b77a33ba6c0f5554979bb497c262312bcb.1797037665.git.cochcoder@proton.me>
-In-Reply-To: <cover.1797037665.git.cochcoder@proton.me>
-References: <20261211062837.22768-1-cochcoder@proton.me> <cover.1797037665.git.cochcoder@proton.me>
-Feedback-ID: 97716137:user:proton
-X-Pm-Message-ID: 5e88e43cce97b79c9e069aacc853bb0e6992b702
+Cc: Marcel Holtmann <marcel@holtmann.org>,
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Subject: [PATCH] Bluetooth: RFCOMM: close listeners before module unload
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -64,124 +92,72 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Sat, 12 Dec 2026 11:51:39 +0800
+Message-ID: <179704749969.42176.17930503236124269804@gmail.com>
 
-Request LE 2M in both directions on the ATT socket at ASHA attach so
-the controller can start PHY negotiation before the audio CoC opens.
+The RFCOMM worker's exit path removes listener sessions with
+rfcomm_session_del(). This bypasses rfcomm_session_close(), leaving
+DLCs attached to a listener and their disconnect timers armed. After
+the RFCOMM module is unloaded, a timer can call rfcomm_dlc_timeout()
+from unloaded module text.
 
-A cached reconnect can attach before GATT is ready. If the first ATT
-request fails, retry at GATT readiness while the audio CoC is closed.
-Keep the existing CoC request when ATT could not submit the preference.
+Close listener sessions through rfcomm_session_close() during exit so
+their DLCs are closed and their timers are drained. Keep the listener
+in BT_LISTEN state while closing it, since listener sessions do not
+hold the module reference dropped for other sessions. Use
+timer_delete_sync() before dropping the DLC timer reference so a
+running callback has finished.
 
-PHY negotiation is asynchronous. Leave START timing unchanged.
+Testing:
+- Incremental GCC build produced rfcomm.ko; the output tree emitted
+  clock-skew warnings.
+- P2 unload reproducer with the patched in-tree module: 12/12 runs
+  completed the full unload-and-wait sequence with no guest-visible
+  fault. Each run unloaded RFCOMM after 1000 ms and waited 25 seconds
+  for any pending DLC timer callback.
+- tools/test-runner -l -k <bzImage> -- tools/rfcomm-tester: 13 passed,
+  0 failed, 0 not run with CONFIG_BT_RFCOMM=y; this does not exercise
+  module unload.
+- git diff --check
+- scripts/checkpatch.pl --strict
 
-Assisted-by: Codex:gpt-6.2-sol
+Signed-off-by: Zheng Shuhao <viennaoffh@gmail.com>
 ---
- profiles/audio/asha.c | 50 ++++++++++++++++++++++++++++++++-----------
- 1 file changed, 38 insertions(+), 12 deletions(-)
+ net/bluetooth/rfcomm/core.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/profiles/audio/asha.c b/profiles/audio/asha.c
-index 8a118e3aa..0d8c81d3d 100644
---- a/profiles/audio/asha.c
-+++ b/profiles/audio/asha.c
-@@ -66,6 +66,7 @@ struct bt_asha_device {
-=20
- =09unsigned int resume_id;
- =09unsigned int gatt_ready_id;
-+=09bool att_phy_requested;
- };
-=20
- static void asha_request_interval(struct bt_asha_device *dev)
-@@ -77,14 +78,36 @@ static void asha_request_interval(struct bt_asha_device=
- *dev)
- =09=09=090x0064 /* 1s timeout */);
- }
-=20
-+static bool asha_request_att_phy(struct bt_asha_device *dev)
-+{
-+=09struct bt_att *att =3D bt_gatt_client_get_att(dev->asha->client);
-+=09uint32_t phys =3D BT_PHY_LE_2M_TX | BT_PHY_LE_2M_RX;
-+=09int fd =3D bt_att_get_fd(att);
-+
-+=09if (fd < 0)
-+=09=09return false;
-+
-+=09if (setsockopt(fd, SOL_BLUETOOTH, BT_PHY, &phys, sizeof(phys)) < 0) {
-+=09=09DBG("Could not request LE 2M on ATT: %s", strerror(errno));
-+=09=09return false;
-+=09}
-+
-+=09return true;
-+}
-+
- static void asha_gatt_ready(bool success, uint8_t att_ecode, void *user_da=
-ta)
+diff --git a/net/bluetooth/rfcomm/core.c b/net/bluetooth/rfcomm/core.c
+index e6af6f5f5..e690bc0c1 100644
+--- a/net/bluetooth/rfcomm/core.c
++++ b/net/bluetooth/rfcomm/core.c
+@@ -277,7 +277,7 @@ static void rfcomm_dlc_clear_timer(struct rfcomm_dlc *d)
  {
- =09struct bt_asha_device *dev =3D user_data;
-=20
- =09dev->gatt_ready_id =3D 0;
-=20
--=09if (success)
--=09=09asha_request_interval(dev);
-+=09if (!success)
-+=09=09return;
-+
-+=09if (!dev->att_phy_requested && !dev->io)
-+=09=09dev->att_phy_requested =3D asha_request_att_phy(dev);
-+
-+=09asha_request_interval(dev);
+ 	BT_DBG("dlc %p state %ld", d, d->state);
+ 
+-	if (timer_delete(&d->timer))
++	if (timer_delete_sync(&d->timer))
+ 		rfcomm_dlc_put(d);
  }
-=20
- static void asha_cancel_gatt_ready(struct bt_asha_device *dev)
-@@ -138,8 +161,6 @@ static void connect_cb(GIOChannel *io, GError *err, gpo=
-inter user_data)
- =09struct connect_data *conn_data =3D user_data;
- =09struct bt_asha_device *asha_dev =3D conn_data->asha_dev;
- =09GError *gerr =3D NULL;
--=09uint32_t phys;
--=09int fd;
-=20
- =09if (err) {
- =09=09error("%s", err->message);
-@@ -157,14 +178,17 @@ static void connect_cb(GIOChannel *io, GError *err, g=
-pointer user_data)
- =09=09g_error_free(gerr);
- =09}
-=20
--=09/*
--=09 * Allow LE 2M with LE 1M fallback. Older kernels may lack BT_PHY.
--=09 */
--=09phys =3D BT_PHY_LE_1M_TX | BT_PHY_LE_1M_RX |
--=09=09=09BT_PHY_LE_2M_TX | BT_PHY_LE_2M_RX;
--=09fd =3D g_io_channel_unix_get_fd(io);
--=09if (setsockopt(fd, SOL_BLUETOOTH, BT_PHY, &phys, sizeof(phys)) < 0)
--=09=09DBG("Could not set LE 2M PHY preference: %s", strerror(errno));
-+=09/* Fall back to the CoC if ATT did not accept the request. */
-+=09if (!asha_dev->att_phy_requested) {
-+=09=09int fd =3D g_io_channel_unix_get_fd(io);
-+=09=09uint32_t phys =3D BT_PHY_LE_1M_TX | BT_PHY_LE_1M_RX |
-+=09=09=09=09BT_PHY_LE_2M_TX | BT_PHY_LE_2M_RX;
-+
-+=09=09if (setsockopt(fd, SOL_BLUETOOTH, BT_PHY, &phys,
-+=09=09=09=09=09=09=09sizeof(phys)) < 0)
-+=09=09=09DBG("Could not set CoC PHY preference: %s",
-+=09=09=09=09=09=09=09strerror(errno));
-+=09}
-=20
- =09asha_dev->io =3D io;
-=20
-@@ -529,6 +553,8 @@ static int asha_source_accept(struct btd_service *servi=
-ce)
- =09=09return -1;
- =09}
-=20
-+=09asha_dev->att_phy_requested =3D asha_request_att_phy(asha_dev);
-+
- =09/* Cached services can be accepted before discovery finishes. */
- =09client =3D asha_dev->asha->client;
- =09if (bt_gatt_client_is_ready(client))
---=20
-2.56.1
-
+ 
+@@ -807,7 +807,8 @@ static struct rfcomm_session *rfcomm_session_close(struct rfcomm_session *s,
+ {
+ 	struct rfcomm_dlc *d, *n;
+ 
+-	s->state = BT_CLOSED;
++	if (s->state != BT_LISTEN)
++		s->state = BT_CLOSED;
+ 
+ 	BT_DBG("session %p state %ld err %d", s, s->state, err);
+ 
+@@ -2262,7 +2263,7 @@ static void rfcomm_kill_listener(void)
+ 
+ 	rfcomm_lock();
+ 	list_for_each_entry_safe(s, n, &session_list, list)
+-		rfcomm_session_del(s);
++		rfcomm_session_close(s, ECONNRESET);
+ 	rfcomm_unlock();
+ }
+ 
+-- 
+2.43.0
 
