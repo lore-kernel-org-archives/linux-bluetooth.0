@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797118830;
-	b=dwk7ayBc5TNc4t6YTRXS0TOfois30A8q7RIevSMVjHjn+mKuygA6bhnuvvCLVQ1E7HxX
-	 HQPj//8rIBulT6AtVacun5ZNXKNr6NMFcwDytI7h+I+EckIPkvkRoDdTDiOUQFJN9a0bg
-	 hI0itk6wrluZI8X4rzYKxpnQTXWfhIy2H0vajTDjGMBtnTw00QPVDLLpLnbJePgV64D7P
-	 EuMrrNmg78TVPmPJIv2hr7WINsatrgvR2IKwhYhskzKfuvqLyJPCyw7Tsgaa1AuwKxQrD
-	 vvKZEmRsZ1f56quWXlcTWkhcHDeH70XmkdWo6a2lo06BTiYcxX98w+itlnnG/kx19/g==
+	t=1797118849;
+	b=0QU741GLTlTBzMKYDQKTfeyRDVtOJxetppBRnHp6XKMGcdzzaQWhes5zik4ytyzjVlsp
+	 htj0eimx6AxuM4PzzmGAQQ0ugpyUyLKrMPwpG+kIcghzgfjBdlbPiQrdU+Csvv1PMdYR+
+	 z+it1p06Z4BOXPqc8mSnM7cH/l5j1YnsqpRKdioNtQ316ZJgiQ2mEMlK5MSuXzjttrrXr
+	 HP0d2YR3F+t2618wmXJJJiidYEPAXWtzJW90XBRpFeqi1ZDl16HPbwDkTiws4Yc6F0vlJ
+	 Qq0X3c7vVGk4Cpk3al+IhzBkYjkMPT63S9MNHmip+gSM74fgYRKSr8BA/lruipbBkRA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797118830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797118849;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=h+Kliem4dB/CWZuqgkZclXsLl3mWukem3k8e3gkOT0U=;
-	b=XMr59nH6H5iLS/u9Ed6O2/B7sSSugOs8XRSBjwj9h8o2Xg1MSnTrOs+hH12J0rOlbNoo
-	 eTIJKyXWbziKm8RFp/sl0wGeMFkQHM80fHMAennQ7w5WgfLxdyf3xK9at1oX/NObJN/q4
-	 3m0sOZbxO2w3aZtVED5uGTywPVXMRSl4bUb+bVUGZn3mhkJb4BHLLfk7GI2kRFmNOrhYz
-	 NCeHzx4R8Bo+siBsi7uDci6C39l4oppL2wSl6VBPi1r5CuPOeyaVra0SBJiZbNpqK9knD
-	 SINffKWVFXjwV1fgYCEFnknEI2dzTFIKI1LqCvg/yNSZtV+7t9oCUIUpcgwCR6ll6Mg==
+	bh=Jn1kRq/huVj9InAmqCt4zqSeccXpMFh47D5zwHkAZD0=;
+	b=mbz1KjJRCIPEGdocaXyKNHWKGWiREINiaVwmrw37W9W5YbjKVUNxmNpcRAVpPeVm+e8z
+	 A5Gt0JSvovOGLBClK8s7fOaHAvvp0mDxL+usl/tLUz9AGKaJsTjCJvPVWralR237xYacy
+	 WUOL3fqEzKdhn7xF72W0trn0t0vgHqKUj9cRpT2HMUxFwLnVoY8h1hldF1wUKgqsl65eE
+	 bws2IsRxkyge9CwPN6fNw96LFb9TU4dFlP4ZIfNcJwhIoTTTAl7c5yZWYv+y72WiMAyK3
+	 9q2Dtmtf8xNRfG7It4lHK8eYZG2VzUApOjwbWQXYMByzUDsqo2+DlQKf+R7pe/8mzUg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkqktzUI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKNEu7gl;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A9C5606A31A;
-	Sat, 12 Dec 2026 23:40:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7EA1606A31D;
+	Sat, 12 Dec 2026 23:40:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkqktzUI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKNEu7gl
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797118829;
-	b=Mtds0A3kHzLl93c7OXx+97h71L72WjZid8LXpFmw6YEQ7rLxUGbDj+k/91Kxn7DUoXSm
-	 N/u4M/51Ovq4X/NsQxc738na8FT68GHwnrVMj5qDtDZcuqGjgUf5HfIFdCxLkA3xx5MNZ
-	 m4WKL3psSlN3R4k+BdJM38iLZ6yxcIGOjAAgyvndL6zp1pOV0uAo40kP7IpW02Vn5q6VZ
-	 Dnbz6R7m0hgbzv4qM01t0LOyvAe2yM7z0sRO1QW2d42Nx8HH03A0hUlYArwqO45pcLqFu
-	 TIkHi4QQ8/3xeISnLE5M+e/3XR+gBnh+B5BbjL5lADuwioXspe+FOQ5zpmSm4XI5+Sw==
+	t=1797118849;
+	b=YjskHARpTxXl460WAIG9JNXJRhjXcTmQv9QPFqTZ2whHIc1tcI52fpumdy99XcqlztQA
+	 W95fWOyyz/XD/695T5RKZVoFNxuLMwKIngSSHK7zX3MpuKKTGX+8kHHABsfH2e/1r9HCe
+	 kJow1IoPi5oG5L6d3v9C+JGmBUg8QsdLP+3Er2rUxeeRk5tnrSkAgKqArwuVRRpI/3qQC
+	 vo46ogjfUjsHO7IpRTX4lFvRbq1P08MLh6jNeMbvchvoSeUqh0DoRJHCw9bVLWpSrTs43
+	 9OVip8FC0cCJHq+3Di0DEWlTYn6Oaasxgm4IFGGEsS8lNGaQJP/V//Bre5++5ClV4NQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797118829;
+	c=relaxed/relaxed; t=1797118849;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=h+Kliem4dB/CWZuqgkZclXsLl3mWukem3k8e3gkOT0U=;
-	b=ZlAeqQr+U3S7zbYJ6loBMY/B7+8SlpEe45NkkqLmWm3trznlzC3uiJtxjjHQvXjs660Y
-	 2Og9UmzWAAV4PWbo1BazVR3iEVJX5GEajmfB4Cdo/wYC4ofVyEtH330TkOPUMNL9F13Gf
-	 47E/F/1ORK61/ZzEN5lb6yCi6+UaRA30vt0fu4/TGF5Rqpnr02XSpXBVe8y7xoULcscvk
-	 Q5pcmJmXgSf32DzbgT6ZuUzbasQTuj10oLTFvV7u9B82FSZKWWVdYwczQJVAO2AmwXRZJ
-	 S5tljamNZfZB+vARF3eNe9rMC3zkUVsPUtjp9ciQ2XFdL1arXPIZFxrG8aIkTMd7Sig==
+	bh=Jn1kRq/huVj9InAmqCt4zqSeccXpMFh47D5zwHkAZD0=;
+	b=3JilKsudzjW81PoVd3VnUN40m8tJqg7b+NOry1WuvxbCevze5H+qqJdpUdfxGzkbO3pg
+	 5tqqBF5Wqvw5d/ubFJh0ovQHNUI7NAkrHSAH+PjGCPc+e7Na27TfjdMZgtAKhZ88B/r48
+	 v/NoEiMBVRNdVeyKqw5v0gwqeOjOrbsBTRVuwSVI26VYx1s9wAJ47+Tz39Reh4rz4GXYh
+	 +UMLSXAxep4031YmqpUtmCD8Hk8V4xlxDW/Sj9NBc5G+ctRojpzWF21E755xZ558Srdue
+	 bqTy0Lhzr3idBlOG5CteO1UeHR2BamzZvK6zjEyId7dO4VKeiezJiXNB2BUqFrK8NWQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0D8F01F00936;
-	Sat, 12 Dec 2026 23:40:29 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id BFD371F01565;
+	Sat, 12 Dec 2026 23:40:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797118829;
-	bh=h+Kliem4dB/CWZuqgkZclXsLl3mWukem3k8e3gkOT0U=;
+	s=k20260515; t=1797118849;
+	bh=Jn1kRq/huVj9InAmqCt4zqSeccXpMFh47D5zwHkAZD0=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=XkqktzUIbqBSGVPPVj/idEHVvSyUkTzetOVGwRStz/yMGSgVXqpQYKuQcLKg71auN
-	 AMGOoFfFIjneJXGSQyGQImywRfud+R07xsTNDhAFhKzpuLqsWOLxJjdsiKRBWzbphC
-	 YzQelgJAotHnKWYYOwMlBqg0z58/7qrg9nc+t8UlBEBBY9KT4xfC8eXejFImUjsgf4
-	 1HboM/mcyVmKJ7p4j5UbXI5oGTJvTmH4RjttOpIa3n0Eg21QehwPUKddAtGIiQ7+vP
-	 2UlwaZyShMgdJfYRu9T3U2x1pgq2J6tqzNf5Vs0xcf0j8nA/8hlay/yIOmz3a0Zak9
-	 wYIYOs9sXdM4Q==
+	b=iKNEu7glPW258qruOrKn+DQXKLnj1+wkJLpUdMFbYTVlUHRKfvo6DsrwifX7245cm
+	 c7D2tWQx5KNoab0H49OYcl5azsKe8JEd71ylxIcPPLAVUi8vu6GdGd/0U6jMeZdlXo
+	 8SzXZ5Xr0NTVtahQVY5m6r0sPltKmU7kFS07EFKaAaWlSRjPs7OoNRB9YNdWrztDWV
+	 OYvUiJ5NYGg9G3RSq3YFDdFG/RRw5cp8bpAQp9PaqIWs4gmb1qo4wEvLMzqq4fLPB0
+	 KQPAQnzBH0aPybm4+3dlDMNMnSq4LMelFW7r88aNtAKTERPejejTbJ3yM4Vy6p3AA2
+	 eLzVl3EoqXqWg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 635915312D;
-	Sat, 12 Dec 2026 23:40:28 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 532A953123;
+	Sat, 12 Dec 2026 23:40:48 +0000 (UTC)
 From: Slava Birin via B4 Relay <devnull+slavabirin1.yandex.ru@kernel.org>
-Date: Sun, 13 Dec 2026 00:39:58 +0100
-Subject: [PATCH] Bluetooth: btusb: Clear BTUSB_ISOC_RUNNING before killing
- ISOC URBs
+Date: Sun, 13 Dec 2026 00:40:31 +0100
+Subject: [PATCH] Bluetooth: btusb: Rate-limit corrupted SCO packet error
+ messages
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -84,21 +84,21 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-btusb-isoc-running-order-v1-1-e81ac0da25df@yandex.ru>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMMQ7CMAxA0atUnrGEjQqUqyAGkppiBgfZDUKqe
- ncCjG/4f4EQVwk4dQu4vDS0WANtOsj3q02COjYDb3lPTDtMc42EGiWjVzO1CYuP4sh0OCbq+4E
- GhpY/XW76/q3Pl7+jpofk+fuDdf0A1WlCV3wAAAA=
-X-Change-ID: 20261213-btusb-isoc-running-order-2178b1559192
+Message-Id: <20261213-btusb-ratelimit-corrupted-sco-v1-1-1673c6a0217b@yandex.ru>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMAwA0F8ZORtYu6HDXxEPaxo1outI2iGM/
+ budHt/lrWCswgbnZgXlRUzSVOEODdBjnO6MEqvBt/7ovOsw5GIBdcz8krdkpKRa5swRjRLyKbg
+ 4EHXt0EM9ZuWbfH7/5fq3lfBkynsK2/YF5uuVnIEAAAA=
+X-Change-ID: 20261213-btusb-ratelimit-corrupted-sco-e7b1d8cc3084
 To: Marcel Holtmann <marcel@holtmann.org>, 
  Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 Cc: linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Slava Birin <slavabirin1@yandex.ru>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797118827; l=2023;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797118847; l=1375;
  i=slavabirin1@yandex.ru; s=20261208; h=from:subject:message-id;
- bh=Kzy2zRd0TlFvZvFgelE+rtfviFtZ+W+IaTcA2WkAlwM=;
- b=Qb/X2Jrk17Dxop8V7jJwag3H4c2FwDugI5vSCWx1KifxKl4fZo8RZufTa10GaxLmQ0xJOvp/l
- 70Sn72GMAFgC+cycF1cusfV5AtwglhZ0wgd6LrqrXsGScc+Gd1uYqcj
+ bh=TnB8kEeMPsDrQGapDT5GFPHDVkkyA9NolPmOhl6hp2M=;
+ b=PEpsPDcd4OkITWLL74ZyZkrS65xGQDnAEn5yiqBFFUnQCs6+4HUhMtebpQRKsHAFeQ21LTDeD
+ FmaUlP1deZPCZ517li9TWOoD5YOhcARn2VRbFsynzAkjadmZRUjH7E3
 X-Developer-Key: i=slavabirin1@yandex.ru; a=ed25519;
  pk=lCMJTKIqpFN0JekBqI0LyzjdOZEYZxVJ4VIx403ESMA=
 X-Endpoint-Received: by B4 Relay for slavabirin1@yandex.ru/20261208 with
@@ -109,55 +109,39 @@ Content-Transfer-Encoding: 7bit
 
 From: Slava Birin <slavabirin1@yandex.ru>
 
-In btusb_work(), when the last SCO connection closes (data->sco_num == 0),
-usb_kill_anchored_urbs(&data->isoc_anchor) is currently called before
-clearing BTUSB_ISOC_RUNNING.
+USB isochronous transfers are unreliable by design, and each ISOC URB
+carries up to BTUSB_MAX_ISOC_FRAMES (10) frames. When starting or
+switching SCO codecs (for example mSBC to CVSD on Intel 8087:0032), the
+first one or two ISOC URBs can contain unsynchronized frames, causing
+btusb_isoc_complete() to flood dmesg with 10+ identical "corrupted SCO
+packet" lines within 10 ms.
 
-If an ISOC URB completes normally (urb->status == 0) on another CPU around
-the same time, it is unanchored during giveback, so
-usb_kill_anchored_urbs() can return while btusb_isoc_complete() still sees
-BTUSB_ISOC_RUNNING set and re-anchors and resubmits the URB right before
-__set_isoc_interface(hdev, 0) and usb_autopm_put_interface().
-
-Match btusb_switch_alt_setting() and btusb_close() by clearing
-BTUSB_ISOC_RUNNING before calling usb_kill_anchored_urbs(), and also free
-any partially reassembled SCO fragment left in data->sco_skb once the ISOC
-URBs are stopped.
+Use bt_dev_err_ratelimited() instead of bt_dev_err(), matching the
+rate-limited SCO error logging already used in hci_scodata_packet().
 
 Signed-off-by: Slava Birin <slavabirin1@yandex.ru>
 ---
- drivers/bluetooth/btusb_main.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ drivers/bluetooth/btusb_main.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index c18844e3c..88e1f45bc 100644
+index c18844e3c..0a96ce8c4 100644
 --- a/drivers/bluetooth/btusb_main.c
 +++ b/drivers/bluetooth/btusb_main.c
-@@ -2657,9 +2657,19 @@ static void btusb_work(struct work_struct *work)
- 		if (btusb_switch_alt_setting(hdev, new_alts) < 0)
- 			bt_dev_err(hdev, "set USB alt:(%d) failed!", new_alts);
- 	} else {
-+		unsigned long flags;
-+		bool isoc_running;
-+
-+		isoc_running = test_and_clear_bit(BTUSB_ISOC_RUNNING,
-+						  &data->flags);
- 		usb_kill_anchored_urbs(&data->isoc_anchor);
+@@ -1843,7 +1843,8 @@ static void btusb_isoc_complete(struct urb *urb)
  
--		if (test_and_clear_bit(BTUSB_ISOC_RUNNING, &data->flags))
-+		spin_lock_irqsave(&data->rxlock, flags);
-+		dev_kfree_skb_irq(data->sco_skb);
-+		data->sco_skb = NULL;
-+		spin_unlock_irqrestore(&data->rxlock, flags);
-+
-+		if (isoc_running)
- 			__set_isoc_interface(hdev, 0);
- 
- 		if (test_and_clear_bit(BTUSB_DID_ISO_RESUME, &data->flags))
+ 			if (btusb_recv_isoc(data, urb->transfer_buffer + offset,
+ 					    length) < 0) {
+-				bt_dev_err(hdev, "corrupted SCO packet");
++				bt_dev_err_ratelimited(hdev,
++						       "corrupted SCO packet");
+ 				hdev->stat.err_rx++;
+ 			}
+ 		}
 
 ---
 base-commit: 683a8aa7362c3f582dae07ffc7ffe2cfe8c6c845
-change-id: 20261213-btusb-isoc-running-order-2178b1559192
+change-id: 20261213-btusb-ratelimit-corrupted-sco-e7b1d8cc3084
 
 Best regards,
 --  
