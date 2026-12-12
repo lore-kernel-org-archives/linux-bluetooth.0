@@ -1,73 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.204.71.161
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797113389;
-	b=f/lPEKKGwFxXdLdxyuKyxkJ0878JFW9X+9Gu69eUAr5JAdAUx1bBqIzv/GWgT3Bfkdll
-	 NgkWSNicTMkHrOpnpCsjaMSWvug3d5r2h6uvi++G7fcAnQKgvqiXL5u1qcxFGflJ5xxZh
-	 dn6dGyv2c8RFVc+9QypIjdqvJMEaQh9TWxIVTYFHHOHYDsXXHA7DtZEdRN1u54vEZf7x1
-	 iTCQCHcPdbOJZhWnHdBcQy+S8WfE1L45StoVb8W/znF8hJNdKDvONTC7icgwjS+FTEtYG
-	 vtZ3Bv9lGHpC5QZ329Mmw7rCp2wqgsXFZErHCsWdPxl72mEJ1ueb2UDgxFoJ2NYfKmw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797113389;
-	h=DMARC-Filter:Received:X-SECURESERVER-ACCT:x-originating-ip:
-	 X-CMAE-Analysis:Received:DKIM-Signature:Received-SPF:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=Bs5jxhTRMfLx3NtPtEySX2SRWGYgazBY6fFX0UtNxSk=;
-	b=gWyFttZeV3FSXtQk7AHRUS5vX4qZpVajS1i7f7NXy4Ne17HQr7kXzxa9Qfgl14aO0Mkd
-	 WbWEIWFMv+WJLTpI5PEtLdaLLf0sxovd0nbNKfQGhncale8+rhN89HY8IWYbuXQjrM7Q/
-	 5xcxYmJFV0KDA+WXNpc60NP8uuceNfts2mxcYTHlM+JC4drU7FGjJfhVV6saa5DxemGSD
-	 jH3gTDUPDvrS0cVQaPigMELLzPAoZbjXu/mRW+0wngM7owmbVYaTciYdkHN36MB2Dpt26
-	 rNnE9sOWlPv1bckDMXb6xLS9a3qOZXDvLLHspGQ2ZJuapaAnxWav0GqdgToGP8oOzIA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mowerk.net;
-	spf=none smtp.mailfrom=mowerk.net;
-	arc=none smtp.remote-ip=92.204.71.161
-Received: from sxb1nlsmtp02-02.prod.sxb1.secureserver.net (sxb1nlsmtp02-02.prod.sxb1.secureserver.net [92.204.71.161])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797118830;
+	b=dwk7ayBc5TNc4t6YTRXS0TOfois30A8q7RIevSMVjHjn+mKuygA6bhnuvvCLVQ1E7HxX
+	 HQPj//8rIBulT6AtVacun5ZNXKNr6NMFcwDytI7h+I+EckIPkvkRoDdTDiOUQFJN9a0bg
+	 hI0itk6wrluZI8X4rzYKxpnQTXWfhIy2H0vajTDjGMBtnTw00QPVDLLpLnbJePgV64D7P
+	 EuMrrNmg78TVPmPJIv2hr7WINsatrgvR2IKwhYhskzKfuvqLyJPCyw7Tsgaa1AuwKxQrD
+	 vvKZEmRsZ1f56quWXlcTWkhcHDeH70XmkdWo6a2lo06BTiYcxX98w+itlnnG/kx19/g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797118830;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=h+Kliem4dB/CWZuqgkZclXsLl3mWukem3k8e3gkOT0U=;
+	b=XMr59nH6H5iLS/u9Ed6O2/B7sSSugOs8XRSBjwj9h8o2Xg1MSnTrOs+hH12J0rOlbNoo
+	 eTIJKyXWbziKm8RFp/sl0wGeMFkQHM80fHMAennQ7w5WgfLxdyf3xK9at1oX/NObJN/q4
+	 3m0sOZbxO2w3aZtVED5uGTywPVXMRSl4bUb+bVUGZn3mhkJb4BHLLfk7GI2kRFmNOrhYz
+	 NCeHzx4R8Bo+siBsi7uDci6C39l4oppL2wSl6VBPi1r5CuPOeyaVra0SBJiZbNpqK9knD
+	 SINffKWVFXjwV1fgYCEFnknEI2dzTFIKI1LqCvg/yNSZtV+7t9oCUIUpcgwCR6ll6Mg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkqktzUI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A9C5606A31A;
+	Sat, 12 Dec 2026 23:40:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkqktzUI
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797118829;
+	b=Mtds0A3kHzLl93c7OXx+97h71L72WjZid8LXpFmw6YEQ7rLxUGbDj+k/91Kxn7DUoXSm
+	 N/u4M/51Ovq4X/NsQxc738na8FT68GHwnrVMj5qDtDZcuqGjgUf5HfIFdCxLkA3xx5MNZ
+	 m4WKL3psSlN3R4k+BdJM38iLZ6yxcIGOjAAgyvndL6zp1pOV0uAo40kP7IpW02Vn5q6VZ
+	 Dnbz6R7m0hgbzv4qM01t0LOyvAe2yM7z0sRO1QW2d42Nx8HH03A0hUlYArwqO45pcLqFu
+	 TIkHi4QQ8/3xeISnLE5M+e/3XR+gBnh+B5BbjL5lADuwioXspe+FOQ5zpmSm4XI5+Sw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797118829;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=h+Kliem4dB/CWZuqgkZclXsLl3mWukem3k8e3gkOT0U=;
+	b=ZlAeqQr+U3S7zbYJ6loBMY/B7+8SlpEe45NkkqLmWm3trznlzC3uiJtxjjHQvXjs660Y
+	 2Og9UmzWAAV4PWbo1BazVR3iEVJX5GEajmfB4Cdo/wYC4ofVyEtH330TkOPUMNL9F13Gf
+	 47E/F/1ORK61/ZzEN5lb6yCi6+UaRA30vt0fu4/TGF5Rqpnr02XSpXBVe8y7xoULcscvk
+	 Q5pcmJmXgSf32DzbgT6ZuUzbasQTuj10oLTFvV7u9B82FSZKWWVdYwczQJVAO2AmwXRZJ
+	 S5tljamNZfZB+vARF3eNe9rMC3zkUVsPUtjp9ciQ2XFdL1arXPIZFxrG8aIkTMd7Sig==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D883606A325
-	for <linux-bluetooth@vger.kernel.org>; Sat, 12 Dec 2026 22:09:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D883606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mowerk.net
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mowerk.net
-Received: from 64.189.205.92.host.secureserver.net ([92.205.189.64])
-	by : HOSTING RELAY : with ESMTPS
-	id cVGgxrVwVT3kIcVGgx8wEE; Sat, 12 Dec 2026 22:08:39 +0000
-X-SECURESERVER-ACCT: 92.205.189.64
-X-CMAE-Analysis: v=2.4 cv=YpOa1IYX c=1 sm=1 tr=0 ts=6b1dc5e7
- a=CBZFPsu8XN3xZqRUUnmjPA==:117 a=CBZFPsu8XN3xZqRUUnmjPA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=hmkcLg2-ik4A:10
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=-38Avk4fAAAA:8 a=jM8bWXZ8YRmHiTkHY-AA:9
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=qEJGOrSQMkVTVZfT2C9t:22
-Received: from mo-e15-eos.fritz.box (p54b43e1f.dip0.t-ipconnect.de [84.180.62.31])
-	by 64.189.205.92.host.secureserver.net (Postfix) with ESMTPSA id E932325F3;
-	Sat, 12 Dec 2026 22:08:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mowerk.net;
-	s=default; t=1797113318;
-	bh=Bs5jxhTRMfLx3NtPtEySX2SRWGYgazBY6fFX0UtNxSk=; h=From:To:Subject;
-	b=Qa0u1axmyfhe874RKzRv7SDkqsDdlsUtxTiYwvFf+tKqHZOK9lSmYpoAHSE/0xwS5
-	 67oaPPg1dwXd5DCCf50epSwU+E1SvY3VUYDmrfqfZxpianHFNiw9jASmjD1+Htk4lF
-	 WJp0ywgRaj7FJ+P69Bn0bTpI1nfRDrIy7bLOQGLId/7sujUXMGBrTYEvZmtK4q7m8J
-	 44gnjKR1CUYaidDqsWkxM1WoCXt/CPC5DZoJrSxmYaDMbC4GLGhuTDz2le+hXORmgG
-	 5j5FLbIipxuPM93TrqMfiYCBf9ZfPvxiM1WcPjSr0MtYszMwxIQTaoMJrGTjQT1cl7
-	 aMO3jce7qALaQ==
-Authentication-Results: 64.189.205.92.host.secureserver.net;
-	spf=pass (sender IP is 84.180.62.31) smtp.mailfrom=mo@mowerk.net smtp.helo=mo-e15-eos.fritz.box
-Received-SPF: pass (64.189.205.92.host.secureserver.net: connection is authenticated)
-From: =?UTF-8?q?Timo=20K=C3=B6nnecke?= <mo@mowerk.net>
-To: Bartosz Golaszewski <brgl@kernel.org>
-Cc: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Shuai Zhang <shuai.zhang@oss.qualcomm.com>,
-	linux-bluetooth@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] Bluetooth: hci_qca: WCN3950: Drop baudrate change vendor event
-Date: Sat, 12 Dec 2026 23:08:03 +0100
-Message-ID: <20261212220803.571116-1-mo@mowerk.net>
-X-Mailer: git-send-email 2.56.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 0D8F01F00936;
+	Sat, 12 Dec 2026 23:40:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797118829;
+	bh=h+Kliem4dB/CWZuqgkZclXsLl3mWukem3k8e3gkOT0U=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=XkqktzUIbqBSGVPPVj/idEHVvSyUkTzetOVGwRStz/yMGSgVXqpQYKuQcLKg71auN
+	 AMGOoFfFIjneJXGSQyGQImywRfud+R07xsTNDhAFhKzpuLqsWOLxJjdsiKRBWzbphC
+	 YzQelgJAotHnKWYYOwMlBqg0z58/7qrg9nc+t8UlBEBBY9KT4xfC8eXejFImUjsgf4
+	 1HboM/mcyVmKJ7p4j5UbXI5oGTJvTmH4RjttOpIa3n0Eg21QehwPUKddAtGIiQ7+vP
+	 2UlwaZyShMgdJfYRu9T3U2x1pgq2J6tqzNf5Vs0xcf0j8nA/8hlay/yIOmz3a0Zak9
+	 wYIYOs9sXdM4Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 635915312D;
+	Sat, 12 Dec 2026 23:40:28 +0000 (UTC)
+From: Slava Birin via B4 Relay <devnull+slavabirin1.yandex.ru@kernel.org>
+Date: Sun, 13 Dec 2026 00:39:58 +0100
+Subject: [PATCH] Bluetooth: btusb: Clear BTUSB_ISOC_RUNNING before killing
+ ISOC URBs
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -77,78 +83,84 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfKXwndIT8VnvTlYfsZCqVKiobT7dd4E7uBOyCMTJfZrR7pXRJPzBRZAJnp/GDQK21zIw030fkf0JuBn57si/8i8TL6sCv8M/Z6NH0PapWfrADr7JNkKO
- SEXTJ3FqKXNY/F8DzTPJqewYmHSkTMR9FYAGBKy4mGgfAzSdTNITTrO/+mxUfbI43dO850S6WvlBSTxNjOtrwxRUC6CVD6VNE0Jk+LkC44prFArYD7PWonLR
- 5D4k9EYc4di6f+N9fqr62IDViMPxvKjRq/0klzKdFwZYYkEFyAx6BTG9yzw92InRsFmV27cF8jLnwmkUTZzj8mOxz5CB4ACBQDQWn7NC+ZKzKcWIwOhsncPq
- 1Gy2675HVFHDV7VaugqrRKh+U6EI7SrbdViH1vgac7kED5OBiMvN6jQUXwqlepY4c/qbmIPS91AV+sg58rhteJdDa+kopOuVfqWVvYwZWL4pvONP5G8=
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-btusb-isoc-running-order-v1-1-e81ac0da25df@yandex.ru>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMMQ7CMAxA0atUnrGEjQqUqyAGkppiBgfZDUKqe
+ ncCjG/4f4EQVwk4dQu4vDS0WANtOsj3q02COjYDb3lPTDtMc42EGiWjVzO1CYuP4sh0OCbq+4E
+ GhpY/XW76/q3Pl7+jpofk+fuDdf0A1WlCV3wAAAA=
+X-Change-ID: 20261213-btusb-isoc-running-order-2178b1559192
+To: Marcel Holtmann <marcel@holtmann.org>, 
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Slava Birin <slavabirin1@yandex.ru>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797118827; l=2023;
+ i=slavabirin1@yandex.ru; s=20261208; h=from:subject:message-id;
+ bh=Kzy2zRd0TlFvZvFgelE+rtfviFtZ+W+IaTcA2WkAlwM=;
+ b=Qb/X2Jrk17Dxop8V7jJwag3H4c2FwDugI5vSCWx1KifxKl4fZo8RZufTa10GaxLmQ0xJOvp/l
+ 70Sn72GMAFgC+cycF1cusfV5AtwglhZ0wgd6LrqrXsGScc+Gd1uYqcj
+X-Developer-Key: i=slavabirin1@yandex.ru; a=ed25519;
+ pk=lCMJTKIqpFN0JekBqI0LyzjdOZEYZxVJ4VIx403ESMA=
+X-Endpoint-Received: by B4 Relay for slavabirin1@yandex.ru/20261208 with
+ auth_id=1794
+X-Original-From: Slava Birin <slavabirin1@yandex.ru>
+Reply-To: slavabirin1@yandex.ru
+Content-Transfer-Encoding: 7bit
 
-On a WCN3950 (F(x)tec Pro1-X, SM6115) the firmware download after the
-baudrate change fails now and then:
+From: Slava Birin <slavabirin1@yandex.ru>
 
-  Bluetooth: hci0: QCA TLV response size mismatch
-  Bluetooth: hci0: QCA Failed to request file: qca/cmbtfw12.tlv (-84)
+In btusb_work(), when the last SCO connection closes (data->sco_num == 0),
+usb_kill_anchored_urbs(&data->isoc_anchor) is currently called before
+clearing BTUSB_ISOC_RUNNING.
 
-It happened in 5 of 9 boots that downloaded the firmware, and in 2 of 6
-Bluetooth off/on cycles with a series that downloads it at every power
-on. The controller answers the baudrate change command with a vendor
-event. qca_set_speed() waits for that event and drops it only on some
-SoCs; on the WCN3950 it arrives late and is taken as the response to
-the last firmware segment.
+If an ISOC URB completes normally (urb->status == 0) on another CPU around
+the same time, it is unanchored during giveback, so
+usb_kill_anchored_urbs() can return while btusb_isoc_complete() still sees
+BTUSB_ISOC_RUNNING set and re-anchors and resubmits the URB right before
+__set_isoc_interface(hdev, 0) and usb_autopm_put_interface().
 
-Handle the WCN3950 like the WCN3990: drop the event in qca_recv_event()
-and wait for it in qca_set_speed().
+Match btusb_switch_alt_setting() and btusb_close() by clearing
+BTUSB_ISOC_RUNNING before calling usb_kill_anchored_urbs(), and also free
+any partially reassembled SCO fragment left in data->sco_skb once the ISOC
+URBs are stopped.
 
-With the change, qca_set_speed() waits up to 100 ms for this event
-and fails with "Failed to change controller baudrate" (-ETIMEDOUT) if
-it does not come. In 20 of 20 Bluetooth power-ons, each with a
-firmware download at 3.2 Mbaud, it never timed out and no download
-failed, so the controller sends the event every time. Earlier runs
-gave 10 of 10 off/on cycles, and 10 of 10 again after a reboot.
+Signed-off-by: Slava Birin <slavabirin1@yandex.ru>
+---
+ drivers/bluetooth/btusb_main.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-The problem was found and this change written with the help of an AI
-coding assistant (Claude). I read the change back; it was tested on
-my device.
-
-Fixes: d5712c511cb3 ("Bluetooth: qca: add WCN3950 support")
-Signed-off-by: Timo Könnecke <mo@mowerk.net>
-Shuai Zhang posted the same change for the WCN3988:
-https://lore.kernel.org/all/20261104095026.3414666-1-shuai.zhang@oss.qualcomm.com/
-The two patches touch neighbouring lines.
-
-Testing was done on a 7.4-rc5 based tree with the same two case lines
-added; there the lists held WCN3988 (Shuai Zhang's patch) and WCN3990.
-On bluetooth-next the patch was compile-tested (arm64, clang 23.1.5,
-W=1, no warnings) but not run.
-
-Disclosure: LLMGD-2 · origin O0 (an LLM assistant found the bug, wrote the fix and the commit message and ran the device tests during the author's Pro1-X port; author read it back and attests the test; not shown understood)
-LLMGD: v0.3; assurance=A2; flags=T,R; origin={O0:.75,O1:.25}; origin_headline=O0; scope=linux@bluetooth-next:683a8aa7362c,code+messages; graded-by=claude-opus-5-5; retrieval=author-side
-
- drivers/bluetooth/hci_qca.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-index f695fe3..7b4a5ac 100644
---- a/drivers/bluetooth/hci_qca.c
-+++ b/drivers/bluetooth/hci_qca.c
-@@ -1531,6 +1531,7 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
- 		}
+diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
+index c18844e3c..88e1f45bc 100644
+--- a/drivers/bluetooth/btusb_main.c
++++ b/drivers/bluetooth/btusb_main.c
+@@ -2657,9 +2657,19 @@ static void btusb_work(struct work_struct *work)
+ 		if (btusb_switch_alt_setting(hdev, new_alts) < 0)
+ 			bt_dev_err(hdev, "set USB alt:(%d) failed!", new_alts);
+ 	} else {
++		unsigned long flags;
++		bool isoc_running;
++
++		isoc_running = test_and_clear_bit(BTUSB_ISOC_RUNNING,
++						  &data->flags);
+ 		usb_kill_anchored_urbs(&data->isoc_anchor);
  
- 		switch (soc_type) {
-+		case QCA_WCN3950:
- 		case QCA_WCN3990:
- 		case QCA_WCN6750:
- 		case QCA_WCN6855:
-@@ -1570,6 +1571,7 @@ error:
- 		}
+-		if (test_and_clear_bit(BTUSB_ISOC_RUNNING, &data->flags))
++		spin_lock_irqsave(&data->rxlock, flags);
++		dev_kfree_skb_irq(data->sco_skb);
++		data->sco_skb = NULL;
++		spin_unlock_irqrestore(&data->rxlock, flags);
++
++		if (isoc_running)
+ 			__set_isoc_interface(hdev, 0);
  
- 		switch (soc_type) {
-+		case QCA_WCN3950:
- 		case QCA_WCN3990:
- 		case QCA_WCN6750:
- 		case QCA_WCN6855:
+ 		if (test_and_clear_bit(BTUSB_DID_ISO_RESUME, &data->flags))
 
+---
 base-commit: 683a8aa7362c3f582dae07ffc7ffe2cfe8c6c845
--- 
-2.56.0
+change-id: 20261213-btusb-isoc-running-order-2178b1559192
+
+Best regards,
+--  
+Slava Birin <slavabirin1@yandex.ru>
+
+
