@@ -1,82 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.204.71.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797186421;
-	b=xwr1w4un5E/ovYNl0AmCCUDbf8SbN8Vx5Lw1Y12aY2oPmJvUT2wf5IO7T46+m+AzYC97
-	 3ItBVRsFDRHvg0sdBxlV7IR17QhQYcjZeq2A1jkum1RQv8Atz+ekSpgcokUdhalNpwBjX
-	 L/CUfVrLgn7LDnJpeJewypu2/YJzj2J4ob3QzPqp6OiFyRWgh/ciKKoZxHI2VGEbM4QC3
-	 i6wE/85Hmg05QOw7+aqmhBqCKTQSLmvAauO3Wqk1k4dKTWsb48ZP5BieSNz9aZWYOM+Xe
-	 EOof1rrEqOIvRvbPfCd/pI8WhTdCPHlou61kcUJ1HX8GT8i/O1IFICuJo10ERBIhT9Q==
+	t=1797191709;
+	b=SwdSz54lc+xe2VHlFuo1n7vr7pwm3STMka1M5W1JxDrEjguUz0WehjrIOb5yPVDkUewU
+	 fhAepurl9KlJaMbiVBCw79kgFj0S2FZwtxqg+isGFoDHPkhF4jxG/eGSo1Vi3HxeknIAR
+	 Iuws8gFzwzoPhFD4QKwOHk72XWoFElbWxtzM2Xv5TpciXZzhruqfnjGyCS4giZG5HSIB1
+	 fdQdHGZrdY6HAaqwWvVBIKeNIU9z2/zKyOH78uOMbQqtvkXLdAiPoEv+6COiVTPIP5ebw
+	 11XFDRH7Q3mjIlii0iwWx64Drx9JO0vH9ea8GxN8c6a/I6ztcstv4kfef8mnkXLy33w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797186421;
-	h=DMARC-Filter:Received:X-SECURESERVER-ACCT:x-originating-ip:
-	 X-CMAE-Analysis:Received:DKIM-Signature:Received-SPF:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=Zb/2C+XD6dqsJhbVZGphEjFF9HGhjdpOm+RHWhGD8VA=;
-	b=hgjgQwjpSrGc/VR2ggjmmvIAE7pgpm9/T4RtIvPEprI/3VgGlxGu8OHYf8mPXxmTjPm+
-	 ap3XhoN+IJv9NPWssx5aXF+nSkyQBkL9cswidUxvXA/1sAv5k2GKX8kQ1x+7Me5yuFmbY
-	 8z8/GIFyhHkOUyCDcYFdRX5YEfduU7hubCZ1jcXmwQtsL85CumjpXFMjr7SPRxf/4ryJb
-	 DwNaC0KaVc+xx3CZNWyfNkmatwVLGyrGiPjowcXZRl2GfpyQ1aqx5DeWNcz2iKSN5lKOO
-	 9TKj4UC49LI9YJ+k8TmOxWVP9B9EVF0RN6aUOjiQ2KJAFJFchx5j5Br1K0emyFK5Niw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797191709;
+	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
+	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
+	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
+	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
+	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
+	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
+	 Message-ID:Content-Type:Content-Transfer-Encoding:X-Bugzilla-URL:
+	 Auto-Submitted:MIME-Version;
+	bh=u53fLf9/LiQX2fN3u0wys0epzbNDvI4aO01xvSzGUGA=;
+	b=gJI5yZIWucFhwuw4XGf9lBGmMrIGy1wbzWMqC4kOs+h+uE0Zv9BC+bgfnpd4JvbqxzmG
+	 bWsl50zIREKooRIrt+t+P/v8vD16qx/rd2i8PJ5rlN1j3ESL4rfrM+H2zt8/L16jmJBfe
+	 i7bxFeDX9QBEboNH4drR+uQ04tZSADeVJMqHKBtf4iQ5IMnCPobGkRYIXhRj0yXy+mZ08
+	 4xYbY8HYUKOtUSo4aRjFDtzKu50qDnhzZ/UBfqtUDaLvc1TDR74br5v6/ID6YHTCxzIYR
+	 CTsvNicp9EOf+bHb+KYBwkm5ofLMhS5jNHvRFG+aqvxdilqoDI10mbjtF3BtE4uSeaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mowerk.net;
-	spf=none smtp.mailfrom=mowerk.net;
-	arc=none smtp.remote-ip=92.204.71.171
-Received: from sxb1nlsmtp02-02.prod.sxb1.secureserver.net (sxb1nlsmtp02-02.prod.sxb1.secureserver.net [92.204.71.171])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dqOuVxFs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FD3F606A327
-	for <linux-bluetooth@vger.kernel.org>; Sun, 13 Dec 2026 18:26:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FD3F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mowerk.net
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mowerk.net
-Received: from 64.189.205.92.host.secureserver.net ([92.205.189.64])
-	by : HOSTING RELAY : with ESMTPS
-	id coGbxWXN6KRRWcoGcxeF2s; Sun, 13 Dec 2026 18:25:50 +0000
-X-SECURESERVER-ACCT: 92.205.189.64
-X-CMAE-Analysis: v=2.4 cv=I8rw19gg c=1 sm=1 tr=0 ts=6b1ee32e
- a=CBZFPsu8XN3xZqRUUnmjPA==:117 a=CBZFPsu8XN3xZqRUUnmjPA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=hmkcLg2-ik4A:10
- a=VwQbUJbxAAAA:8 a=-38Avk4fAAAA:8 a=EWZpLmXOoLH3w87rD7IA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=qEJGOrSQMkVTVZfT2C9t:22
-Received: from mo-e15-eos.fritz.box (p54b43e1f.dip0.t-ipconnect.de [84.180.62.31])
-	by 64.189.205.92.host.secureserver.net (Postfix) with ESMTPSA id EBAF9DED;
-	Sun, 13 Dec 2026 18:25:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mowerk.net;
-	s=default; t=1797186349;
-	bh=Zb/2C+XD6dqsJhbVZGphEjFF9HGhjdpOm+RHWhGD8VA=; h=From:To:Subject;
-	b=ZyKIp1xx+IWzFuSucapw/OQl7CM0fUWe0Kd2eL9IxXRAhPCQ1z58rLc11kHDRIYmd
-	 bxll1QxpkONzWFj7oExEMgQGw+o7DGFERSufgDOWiJtqe79v8ktXZje+BCe/+TIg+V
-	 IcNDEfMFH026bIyK48xcR/OR58TRom6s6RCUEWzmIAIgqPqdoJ5Gyu+OXxVeqDQbke
-	 qgsZ0Evza62xa3IwOffEeHMBkjoNComxZ9Z8INzawCR0J4RwcZC1iMOscRbHCOdADh
-	 Yq6SU50CcRuf6Nl8s/DzyH2DkRAB33EUrHcjmIgH2c5CHHaGa6pTovAh5G8RvNrpAK
-	 HQaA7JB7w3clw==
-Authentication-Results: 64.189.205.92.host.secureserver.net;
-	spf=pass (sender IP is 84.180.62.31) smtp.mailfrom=mo@mowerk.net smtp.helo=mo-e15-eos.fritz.box
-Received-SPF: pass (64.189.205.92.host.secureserver.net: connection is authenticated)
-From: =?UTF-8?q?Timo=20K=C3=B6nnecke?= <mo@mowerk.net>
-To: Michael McAllister <me@michaelmcallister.org>
-Cc: marcel@holtmann.org,
-	luiz.dentz@gmail.com,
-	brgl@kernel.org,
-	enderaoelyther@gmail.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	lumag@kernel.org,
-	markus.probst@posteo.de,
-	mka@chromium.org,
-	phone-devel@vger.kernel.org,
-	quic_bgodavar@quicinc.com,
-	shuai.zhang@oss.qualcomm.com,
-	zhaojinming@uniontech.com
-Subject: Re: [PATCH v4 0/4] Bluetooth: qca: Power off WCN3950 safely
-Date: Sun, 13 Dec 2026 19:24:52 +0100
-Message-ID: <20261213182514.1145238-1-mo@mowerk.net>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179571958163.81221.3368253997777320112.wcn3950-poweroff-v4-0@michaelmcallister.org>
-References: <179484638195.54009.1916641645532262287.wcn3950-poweroff-v3-0@michaelmcallister.org> <hvwqozj3r7n7igxw5qogu7xxya4fkhqanb334sroj37ufzdizu@qarvtlkkulmj> <179571958163.81221.3368253997777320112.wcn3950-poweroff-v4-0@michaelmcallister.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB397606A31D
+	for <linux-bluetooth@vger.kernel.org>; Sun, 13 Dec 2026 19:55:09 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dqOuVxFs
+Received: by smtp.kernel.org (Postfix) with ESMTPS id 5D2CF1F00936
+	for <linux-bluetooth@vger.kernel.org>; Sun, 13 Dec 2026 19:55:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797191709;
+	bh=u53fLf9/LiQX2fN3u0wys0epzbNDvI4aO01xvSzGUGA=;
+	h=From:To:Subject:Date;
+	b=dqOuVxFsHZUxyAPccJgfXL0Gf2Dx2fZ4XY3mDkGUsXiJHykwKfFYcxFbWPJIVFY3I
+	 5VL1b5V91gAHoydA+hH+Wb5pAUK+pv7q2solWNiH4p1wMEkR7nFDehk/2u2dM9J6PL
+	 T9evwfSeqmV/JwizGFq052E9Giy7LAGScaNq/0LW/LbYm2Y3CkkBNWzBYDvV8XRx0Z
+	 ZVK7+ta5FkbOYJJccMZKeotuUYcOyBnB07jiufYOgymZknPPw2JoBxW0l3mspgysXb
+	 TEWy5aZxjRGqiagJkSMBtH9KEK5KL94HZh/82EQvoSpoCBvJETMnUdrD9L1OV40T0f
+	 PAKJIMmn3p9IA==
+Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
+	id 59815240040D; Sun, 13 Dec 2026 19:55:09 +0000 (UTC)
+From: bugzilla-daemon@kernel.org
+To: linux-bluetooth@vger.kernel.org
+Subject: [Bug 222423] New: Bluetooth: address set with "btmgmt public-addr"
+ is lost at next power-on (btusb MediaTek MT6639)
+Date: Sun, 13 Dec 2026 19:55:09 +0000
+X-Bugzilla-Reason: AssignedTo
+X-Bugzilla-Type: new
+X-Bugzilla-Watch-Reason: None
+X-Bugzilla-Product: Drivers
+X-Bugzilla-Component: Bluetooth
+X-Bugzilla-Version: 2.5
+X-Bugzilla-Keywords: 
+X-Bugzilla-Severity: normal
+X-Bugzilla-Who: bugzilla@accelocom.com
+X-Bugzilla-Status: NEW
+X-Bugzilla-Resolution: 
+X-Bugzilla-Priority: P3
+X-Bugzilla-Assigned-To: linux-bluetooth@vger.kernel.org
+X-Bugzilla-Flags: 
+X-Bugzilla-Changed-Fields: bug_id short_desc product version
+ cf_kernel_version rep_platform op_sys bug_status bug_severity priority
+ component assigned_to reporter cf_regression
+Message-ID: <bug-222423-62941@https.bugzilla.kernel.org/>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Bugzilla-URL: https://bugzilla.kernel.org/
+Auto-Submitted: auto-generated
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -86,24 +83,69 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfHJkcBdvR3DPmYDFqR/R6nrTryWTIwaSM82M0DjVl3P+LgSBA2TXosHIIE1qnNCUIM1ydeaJeqkdXs7R6FVXzpA5NqKdTRgmeLeqQEGb/Nz4W2ZFqqje
- 19e+B3ravmxEK34ptgSGjvzXvTp0cJBxIhAdt8ZyuXSPUG9SjSmWJbxXj/lfZ6pRuWBjlxAVq8qhE+keXOpuVQBDzXmSok0YGQDlg3FPujDo4Y8idN9mRxYy
- QAih8Q6pnnU8cwoX4rBpBckvRnzTXmbn2CKV5SoHSBJI5gEeTCGLTzrULEHEnvXjqMhATjDK0DuDVqQwcTFkWLiHwPHSUxPBXujWyvVfBq6mU3/aPjzSRSBI
- tC74H5qFmeWuL6GXN5L2uS/pxhWHZmjJppYLA9tDDskwmMEQKhuY7Z26DeOjGwQoq0seolO1ldSDFor26eFRMKv9yTgLCDdXIHFlUQW3SynvA9+aw73lipqO
- 9EFhBN1f2ymPlez+Bdhr85k8eGZ5fGeso+xR7ohSJmgfnWCOKJbSFXhXq9he9bLwIzxK//kH5uUiKCy8B/P4wEU5MH/8TGFqGvzJa93ezC/yWEWfbSS3cQGF
- E4Ig6pycDzD9U+dOtFXaEaGCLcsHG0Qe5elVr3GxN/cimw/F2ow49U+6gI3RtwNE8P2WuJ1zjhZG0CzPOogge019YgTZED8++sFPUQbX1RCZZ+xww/6Tgbx+
- 11J8V3nV1zM=
 
-On Thu, 26 Nov 2026 18:59:41 +0000, Michael McAllister wrote:
-> Bluetooth: qca: Power off WCN3950 safely
+https://bugzilla.kernel.org/show_bug.cgi?id=3D222423
 
-Tested on a F(x)tec Pro1-X (WCN3950), backported to v7.4-rc5: vddio
-drops on every power-off, 20 of 20 Bluetooth off/on cycles OK.
+            Bug ID: 222423
+           Summary: Bluetooth: address set with "btmgmt public-addr" is
+                    lost at next power-on (btusb MediaTek MT6639)
+           Product: Drivers
+           Version: 2.5
+    Kernel Version: 7.3.8 (CachyOS 7.3.8-1-cachyos)
+          Hardware: All
+                OS: Linux
+            Status: NEW
+          Severity: normal
+          Priority: P3
+         Component: Bluetooth
+          Assignee: linux-bluetooth@vger.kernel.org
+          Reporter: bugzilla@accelocom.com
+        Regression: No
 
-The retried firmware download is probably the late baudrate vendor
-event, fixed for the WCN3950 by
-https://lore.kernel.org/all/20261212220803.571116-1-mo@mowerk.net/
+Hardware: MediaTek MT6639 Bluetooth (MT7927 card, USB 0e8d:6639), btusb +
+btmtk.
+Kernel 7.3.8 (CachyOS). The code involved is the same in mainline.
 
-Tested-by: Timo Könnecke <mo@mowerk.net> # F(x)tec Pro1-X (SM6115/WCN3950)
+The two addresses (they differ only in the first byte):
+  BUILT-IN =3D 44:46:48:85:DC:BD   (the chip's own address)
+  CUSTOM   =3D 46:46:48:85:DC:BD   (set with btmgmt public-addr)
+
+What happens:
+1. Set the custom address:
+     btmgmt power off
+     btmgmt public-addr 46:46:48:85:DC:BD
+   Result: the controller uses CUSTOM. This works.
+
+2. Switch Bluetooth off and on:
+     btmgmt power off
+     btmgmt power on
+   The desktop Bluetooth switch, rfkill and restarting bluetoothd do the sa=
+me.
+   Result: the controller is back on BUILT-IN, with no message.
+
+3. Try to set the custom address again:
+     btmgmt power off
+     btmgmt public-addr 46:46:48:85:DC:BD
+   Result: nothing happens. The controller stays on BUILT-IN until btusb
+   is reloaded.
+
+The cause is, as far as I can tell:
+- btmtk reloads the firmware on every power-on ("Loading BT firmware" each
+  time). That puts the chip back on BUILT-IN.
+- hci_dev_open_sync() calls hdev->set_bdaddr() only while HCI_CONFIG is set,
+  which is only on the power-on that Set Public Address itself triggers.
+  Later power-ons never re-send CUSTOM.
+- set_public_address() in mgmt.c ignores a request for the address already
+  stored in hdev->public_addr, so step 3 can't fix it.
+
+Expected: once a custom address is set, the kernel sends it to the chip
+after every firmware load.
+
+Related:
+- Bug 222359 (Set Public Address in the post-setup auto-off window).
+- The 2021 patch that added MediaTek set_bdaddr already noted that the
+  address reverts after a power cycle or reset.
+
+--=20
+You are receiving this mail because:
+You are the assignee for the bug.=
