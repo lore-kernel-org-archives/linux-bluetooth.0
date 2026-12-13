@@ -1,79 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150795;
-	b=hpD2lkuKquJRVLwCNNePQqJ3mj5PVStCCoXGFs4zZ850dAxzBKFFLv/zAWjTfWi/JwHv
-	 lvG6Y6Sr0vmNrySqX4wU93HBUFNnPBbmP2HngFAT/jnnVKSaPXbTZmozFvxCCE4B76sVC
-	 QwJHOoLnNnH3SADnlkFM9zxZRCrrrrc+MgWWk0+d66EBvdF7L+mxPO3bZSB6xchMgwpbT
-	 wXeOU30KMDSMoT+2wWJXd01AEdYRMq5upzz3TYJ6B9buVYrGmJjAarjUwFpOvNQkj1Lze
-	 JWVNq6ZvAbClwZIM95c22YJQ3AKLnQoDjQ/vY+1MMMPNDXrpVd5Pi/hcVkd/TKs1Fmw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150795;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YqHFGjiOy4QXudT64KK4vYZMIwseZFsUTPxolVF5P8g=;
-	b=zxY388PDJ5+Px/dZ85QhkCFotOz2nmA7qyeP1OYOeOPukJvsaPvs03FYGoZrjUj7OI07
-	 nxY4QDwjrNPm/R06kYnnr0UUuN3rWPBVi0yb6+2YhFXeTVko9BNH5dwiGYeDJ/E0mrvrO
-	 Xqop00qwQ5dOgjvUECDBmocPbAB++lnjBRQOgDChA7pxo42PpLA0x96j0NVLz15D2SKoQ
-	 l+l2b6rGtUGYmoI3dsXYcoJ3Muxrw6JmdMRQJ4jMTz9e4YaOE+XCiwdqx551XYfZNXnzE
-	 PyWVM5qT+xgzABhnDARxaKh+ln2ImtcZK8POZCKY8rXPg+HYj2e7Pq5cGHFs5Wa/ufQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuwtsJzx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95EB060A2607;
-	Sun, 13 Dec 2026 08:33:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuwtsJzx
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150795;
-	b=w1DqxXPECRueVsz7/G4oWzPKpcPasxWKQSMQkLPGSPoDl3ReMHJatvpoMKkYxTEi2GjT
-	 mPBJFADy/LTcLsyFUYw+q9+9kR7FHzRhYZ5HK+XdTleEWxHMhqOAQcY1PYwafTfvWRpHR
-	 13aIcLNsij5KvBCXXq3r4aOm07zXeGptfl97BucMxr/hXEkkZ14rdXqtrjDOD7tPoKIf7
-	 bS4Na6snMmrZbtmryb6CdXi+XoDn+TrLXVVomzu+R56kUwOur9GYeaKJ2I1dS5IFLP4bA
-	 Zs3ElzuL0CFiicjT4faqRbnTxvKZUCzUCHtmU1MfU0U8usXaefMQzHfNzEt5N6fIViQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150795;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YqHFGjiOy4QXudT64KK4vYZMIwseZFsUTPxolVF5P8g=;
-	b=OrfurG3yS5E6oo6oDcc6L3OzYf+xcG1omYJqktTuE39zRsVWwc6K4dXl13QjBp7Jiksp
-	 4rRwTV3kdoqgkw5jSbzB+qQ9R/ei4w9xyztQ2nuWn43bdnAHnYdCsqIwW6ouNSJBBhnaV
-	 QtaCe0DF7bmode75hFZuGB267bHR65QTxcOsq5Ly6W/YlxM0Y9ArSWOEb24eM5FfyeDuk
-	 Oa2kiJnTENmIRkV1JWNUmydZZ7AapG05KXj3wyyrkE3qSj8jC2z1dJb3pw4FRIKziY/Zt
-	 mskN7cF9DaOrEEzu7I0SfKNDVZZ0d1xt6FCjWGTaOXaEGyD17wcl450e20JOpa+MyQQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797150904;
+	b=X2OeYC7eKYfLFNg1j0Sz8J4Ts6MsQcYpJk+yd7rqulQLqxcmkR+aWj17UgI0qc6PgKwL
+	 sSXneRuhrlPTLNTzCsT91guISVDeudc93Dgcp9H+UBdiiwvOkztO031gTbRurARy45ecv
+	 +0NvumdwSsGDDV7uqOywWkp2yulF708CMcZm2qbsv6dEHPVB7I2YExWEec+h/NXjz2Ghy
+	 P/7CZOuNLF0G63scnNktjcUdKj750GLzKBj8LeGdPVu+6V/pCLwAJmrwbVv5ffHnBaur2
+	 ntcBktwOs7iQeG4GTpQUNPOy+9g0SCdtyNBqIe/zdo9azazM6SEv8su6jMtlUEjhAtQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150904;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=OKIx1MFsvcsrTd0sp+e2uvSTCpxShSKdepodrnmaVMY=;
+	b=OH6z6KkWWe26XCRdoJ+tt+lGMMqBq3tO0RdPH85w9HWe1CjngBSAX3TC7b/xkNi3BGdk
+	 ya5C/ihpIJKzbJGaXf+lTjdh5Gug96ZECE4W5PbLR6EKx9Tk20VmPYZNiU/c/0DFCYOuA
+	 SWk8rpF5icZDk0M/BH8TicuGfbCKXr+Inh1lAxkBnNIYfmPVzxoMY7Z7ihoWCsxdgOo1p
+	 7xGJz74u/AVV9GrtQzCrMPGX4waH/uiHZ1jlpeIOK8ncAv9+v7l/QQsenQEEg9X4be6sv
+	 6sBbhh5BSG8VcSborh5DdRDXq32n14BhcsUWBABCJbgbgLJ9ysl/HCDgYnnSj5fVp4g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mjxygi34;
+	arc=none smtp.remote-ip=209.85.161.46
+Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 32D951F0156B;
-	Sun, 13 Dec 2026 08:33:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150795;
-	bh=YqHFGjiOy4QXudT64KK4vYZMIwseZFsUTPxolVF5P8g=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=LuwtsJzxegw9Uyb011Mib3bodTsfp5soG6vZSACJPOVn6rdbgFmCsGE7xwDrIdL2B
-	 5UmiP+KQMMgUB6f8qSreyry28ek1oW7S2RdPY1qBwai+RPiCFtx853r2ojDn5IS5qE
-	 JG9qBJfoIO4GcwMxrQYUrYOy5GtqRHC0Z3htFz8YrcKwSvsyL9sLqgI74W0rFJIF/w
-	 ogqWe16Li2pQ6bqxicSm2hOH94C5uHIG2m7D4tDeYc1RLjtp1P02IUBkOBgzW1p1IS
-	 AhT72sfkCxkLuiXnF1RjbcGUaQ5ychFamvlzQpHO6zMPa5oZ4D3mYag5Fqk1DFQQ+z
-	 me1ohAYzCj99w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B356953245;
-	Sun, 13 Dec 2026 08:33:13 +0000 (UTC)
-From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:03:13 +0530
-Subject: [PATCH] Bluetooth: hci_sync: Check the command support of Read
- Sync Train Params
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE8B4607EE24
+	for <linux-bluetooth@vger.kernel.org>; Sun, 13 Dec 2026 08:35:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE8B4607EE24
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mjxygi34
+Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-717080a2d50so3139194eaf.0
+        for <linux-bluetooth@vger.kernel.org>; Sun, 13 Dec 2026 00:35:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797150903; x=1797755703; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=OKIx1MFsvcsrTd0sp+e2uvSTCpxShSKdepodrnmaVMY=;
+        b=Mjxygi34+BQu9TEBYq8xyDk03SdM6OPRRhfqSMGp+eLrviaOC5SuqBxHbAR7KSOrRn
+         vqUzsa4hnqiL0Ue3Z8XPUNvQK+yRtM2R6jI3f1SZ7Va3mWw1YxULDH6p67zo1/x7mhSx
+         +UdX61G/nHvf3fdoAS3+2aikQc1854VRKDXnrqB+h3SdHcEerH+1iLw5XEnibBjJPLRs
+         V9MAcs8sZOqzPet+lctMK96iWlmmITZL39zaVLXoC9JUSQbaHucwedBvLWK2ggN2qvqu
+         gHvuh1+lYgCaiRip7o3GFgibN2wB1i2nEh9jNLjn43c3M2Obz2ghk1uFjuO3OlqNTMDL
+         eGSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797150903; x=1797755703;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=OKIx1MFsvcsrTd0sp+e2uvSTCpxShSKdepodrnmaVMY=;
+        b=vTrrkXErgfahDlLpp7d8D6dYMWnWM1gQ4hHMVdIfJjyLzA8MCdugwIdIoRmcFgWQGJ
+         nWndLkBeABstqCROKTOiMlFq9JOtuSK3Do7ttR9pLLZWg6XHAzepWpit6n5Y/N8/vR4V
+         1uwRE8KGQlTggCsrZEtOgFVpw1IT2L+MtFN1VqA4WXSVtRJ1EWLA1mWLKODda1yqSHwc
+         SM5TuO0+cPf1mL5Pw4vgh6LcpRgC7UJ0rjJ4pjXKJVQv5HNGfpZEnULzL2AUrSNRfWW5
+         cFNTc/bPHHYt1mJqSfXZnmDO0H2fMVHPkQZgk+/Cy7Zw+nodyRPeixDlq3Y6E0V+Si7f
+         WaLA==
+X-Gm-Message-State: APuU4Z/kq9hdZFJrxh9cK/wwQjGsgGk/OvhW7wriq5s2g2kL3Hp2xghH
+	Vhsc6hE/SB4QnrdM9tgDpuVafTbu3Ljwce9V7wFJithNaOZqR0t7ey8s4OsIXGEI
+X-Gm-Gg: AZFdTZcFUMyqJFX6pRLASIrADta51f/7q64uAO3dSouDhSpIUfQRt8Sxr1ogr1x7x92
+	KKccjzDg/cxVnS++K1D2GSK+yVRX1HXM8di86KZMZDAaEJYLMxw8pYHLV+Rz0XIxp3rUnmXIHPm
+	VBp4O8xzJwvN9aCLU8rARqir5ZfmedRFfwOBvC5lq2a+UCrjJ9Fln+toygFv4xJ+uxQ9zl0/cQd
+	nJOznoLe6GuFxbFKTiiusdWwCKccQL7Zp8uQg5Kg4/GFJu+AjI8Sf9/U4QvZJ+FblbDHUYWRhMI
+	nu6oktPImTME//id6pFq/j5oZgJDRcytBdj61Nq4NIRJsAjUksUMj6vfHV4dPqnTNw3XRX4WQt4
+	xnt0AtEN6jaaMbaaM3JAaOqdnFUbmctS3Ed8rRfCYJ7kPyizZqBuPrfY0rqUJU0wsaviDL9z/jC
+	ko9nH4FmLz9gUfGxvQHPd7nk4U+A5ZloYJo/iqAPKEynHlmM9cv3s0zZaaDGBms18BvwiN6KS7Q
+	Dg5AUjXH7GDwWc6xoM3FAqirwGr/2tNFVvYGsXmQD9yrmofGgAJM308dAOZcpda
+X-Received: by 2002:a05:6820:1620:b0:71c:407b:c5ae with SMTP id 006d021491bc7-71c623d8654mr2991549eaf.44.1797150902727;
+        Sun, 13 Dec 2026 00:35:02 -0800 (PST)
+Received: from [172.17.0.2] ([172.149.32.162])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c5dacfe34sm4077559eaf.7.2026.12.13.00.35.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 00:35:02 -0800 (PST)
+Message-ID: <6b1e58b6.9e649e5a.11abe1.f71e@mx.google.com>
+Date: Sun, 13 Dec 2026 00:35:02 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============7571616677064931670=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -83,73 +88,47 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, mo@mowerk.net
+Subject: RE: Bluetooth: hci_qca: WCN3950: Drop baudrate change vendor event
+In-Reply-To: <20261212220803.571116-1-mo@mowerk.net>
+References: <20261212220803.571116-1-mo@mowerk.net>
+Reply-To: linux-bluetooth@vger.kernel.org
+
+--===============7571616677064931670==
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-hci-sync-v1-1-1f5db1ab4b48@yahoo.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0Nj3USQct2M5Ezd4sq8ZF2TFPPENItEUyMjA2MloKaCotS0zAqwgdG
- xEH5xaVJWanIJyBSl2loAQ9KiW3IAAAA=
-X-Change-ID: 20261213-aries-hci-sync-4d7af8a52203
-To: Marcel Holtmann <marcel@holtmann.org>, 
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org, phone-devel@vger.kernel.org, 
- Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150792; l=1660;
- i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=K1UMCOJIdDsmIIKc66l73DiK2nEw8zsffPqysX4q4IY=;
- b=UhYzR0l4JDDIgC6Tm4zKs0S+0EomZkhuy6tKSdR6qjgmwqW7HSA6fmt6OXFZeHCcq86jbCwzX
- OP6FDe4kOLVAkVkJtDOdxRfDBuc1TzlmRpi49pmLcjZB8Yblfsj0xtK
-X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
- pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
-X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
- with auth_id=1303
-X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Reply-To: venkat.yadlapati@yahoo.com
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
 
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+VGhpcyBpcyBhdXRvbWF0ZWQgZW1haWwgYW5kIHBsZWFzZSBkbyBub3QgcmVwbHkgdG8gdGhpcyBl
+bWFpbCEKCkRlYXIgc3VibWl0dGVyLAoKVGhhbmsgeW91IGZvciBzdWJtaXR0aW5nIHRoZSBwYXRj
+aGVzIHRvIHRoZSBsaW51eCBibHVldG9vdGggbWFpbGluZyBsaXN0LgpUaGlzIGlzIGEgQ0kgdGVz
+dCByZXN1bHRzIHdpdGggeW91ciBwYXRjaCBzZXJpZXM6ClBXIExpbms6aHR0cHM6Ly9wYXRjaHdv
+cmsua2VybmVsLm9yZy9zZXJpZXMvMTI0MTQ1OC8KCi0tLVRlc3QgcmVzdWx0LS0tCgpUZXN0IFN1
+bW1hcnk6CkNoZWNrUGF0Y2ggICAgICAgICAgICAgICAgICAgIFBBU1MgICAgICAwLjczIHNlY29u
+ZHMKVmVyaWZ5Rml4ZXMgICAgICAgICAgICAgICAgICAgUEFTUyAgICAgIDAuMTEgc2Vjb25kcwpW
+ZXJpZnlTaWduZWRvZmYgICAgICAgICAgICAgICBQQVNTICAgICAgMC4xMSBzZWNvbmRzCkdpdExp
+bnQgICAgICAgICAgICAgICAgICAgICAgIEZBSUwgICAgICAwLjMwIHNlY29uZHMKU3ViamVjdFBy
+ZWZpeCAgICAgICAgICAgICAgICAgUEFTUyAgICAgIDAuMTAgc2Vjb25kcwpCdWlsZEtlcm5lbCAg
+ICAgICAgICAgICAgICAgICBQQVNTICAgICAgMjkuOTQgc2Vjb25kcwpDaGVja0FsbFdhcm5pbmcg
+ICAgICAgICAgICAgICBQQVNTICAgICAgMzMuOTUgc2Vjb25kcwpDaGVja1NwYXJzZSAgICAgICAg
+ICAgICAgICAgICBQQVNTICAgICAgMzYuNDkgc2Vjb25kcwpCdWlsZEtlcm5lbDMyICAgICAgICAg
+ICAgICAgICBQQVNTICAgICAgMjkuODYgc2Vjb25kcwpDaGVja0tlcm5lbExMVk0gICAgICAgICAg
+ICAgICBQQVNTICAgICAgMzIuODIgc2Vjb25kcwpUZXN0UnVubmVyU2V0dXAgICAgICAgICAgICAg
+ICBQQVNTICAgICAgNzEwLjc0IHNlY29uZHMKSW5jcmVtZW50YWxCdWlsZCAgICAgICAgICAgICAg
+UEFTUyAgICAgIDI4LjIwIHNlY29uZHMKCkRldGFpbHMKIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMj
+IyMjIyMjClRlc3Q6IEdpdExpbnQgLSBGQUlMCkRlc2M6IFJ1biBnaXRsaW50Ck91dHB1dDoKQmx1
+ZXRvb3RoOiBoY2lfcWNhOiBXQ04zOTUwOiBEcm9wIGJhdWRyYXRlIGNoYW5nZSB2ZW5kb3IgZXZl
+bnQKCjM5OiBCMSBMaW5lIGV4Y2VlZHMgbWF4IGxlbmd0aCAoMjIzPjgwKTogIkRpc2Nsb3N1cmU6
+IExMTUdELTIgwrcgb3JpZ2luIE8wIChhbiBMTE0gYXNzaXN0YW50IGZvdW5kIHRoZSBidWcsIHdy
+b3RlIHRoZSBmaXggYW5kIHRoZSBjb21taXQgbWVzc2FnZSBhbmQgcmFuIHRoZSBkZXZpY2UgdGVz
+dHMgZHVyaW5nIHRoZSBhdXRob3IncyBQcm8xLVggcG9ydDsgYXV0aG9yIHJlYWQgaXQgYmFjayBh
+bmQgYXR0ZXN0cyB0aGUgdGVzdDsgbm90IHNob3duIHVuZGVyc3Rvb2QpIgo0MDogQjEgTGluZSBl
+eGNlZWRzIG1heCBsZW5ndGggKDE4NT44MCk6ICJMTE1HRDogdjAuMzsgYXNzdXJhbmNlPUEyOyBm
+bGFncz1ULFI7IG9yaWdpbj17TzA6Ljc1LE8xOi4yNX07IG9yaWdpbl9oZWFkbGluZT1PMDsgc2Nv
+cGU9bGludXhAYmx1ZXRvb3RoLW5leHQ6NjgzYThhYTczNjJjLGNvZGUrbWVzc2FnZXM7IGdyYWRl
+ZC1ieT1jbGF1ZGUtb3B1cy01LTU7IHJldHJpZXZhbD1hdXRob3Itc2lkZSIKCgpodHRwczovL2dp
+dGh1Yi5jb20vYmx1ZXovYmx1ZXRvb3RoLW5leHQvcHVsbC8xMzYxCgotLS0KUmVnYXJkcywKTGlu
+dXggQmx1ZXRvb3RoCgo=
 
-HCI_OP_READ_SYNC_TRAIN_PARAMS is sent whenever the controller reports
-the Synchronization Train LMP feature. Some controllers, such as the
-one of the MediaTek MT6983 connectivity subsystem, report the feature
-but not the command, and fail it: the initialization then fails and the
-controller can't be used.
-
-Also check the Supported Commands bit of the command (octet 31, bit 7),
-as done for the other optional commands.
-
-Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
----
-The Bluetooth controller of the MediaTek MT6983 connectivity subsystem
-reports the Synchronization Train feature but not the command, and fails
-it, which fails the initialization.
-
-I used an LLM-based coding assistant to help write and split this patch.
-I reviewed every change and tested it on the OnePlus Pad.
----
- net/bluetooth/hci_sync.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index ece4d8e44713..56eb51032f3f 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -5554,7 +5554,7 @@ static int hci_get_mws_transport_config_sync(struct hci_dev *hdev)
- /* Check for Synchronization Train support */
- static int hci_read_sync_train_params_sync(struct hci_dev *hdev)
- {
--	if (!lmp_sync_train_capable(hdev))
-+	if (!lmp_sync_train_capable(hdev) || !(hdev->commands[31] & 0x80))
- 		return 0;
- 
- 	return __hci_cmd_sync_status(hdev, HCI_OP_READ_SYNC_TRAIN_PARAMS,
-
----
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261213-aries-hci-sync-4d7af8a52203
-
-Best regards,
---  
-Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-
-
+--===============7571616677064931670==--
