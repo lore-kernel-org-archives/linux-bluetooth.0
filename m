@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.44
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797193770;
-	b=Fet5u919H86S4XfVmIRd/HyaV+OjiWGxSBe6Ovdj8rZCNYxF+qMuk7ItT/1UXxoRLaMT
-	 hlSylF15iP2kTmbVolmEYkAUq9wbzDXiDHCWO7S1ZUwoFMO88/Op/G9kSBfQUC3KVeHy5
-	 YJ1t+H04dhvG35botpfRPE5sflUzTsa3jZVna9Yl96X6Bq7yhweeoFoWhNqfXs5LPVQ6I
-	 rb7+MBtp9CdDG0BpYneaTN7tfW1Ty0Njb0k7o+AjvJXRPgsvQvwlvjWMnWVTBa1lLv0vH
-	 /hnPtc00Yb1DzJMEz6F1UNoABoEAAL198o8PZaySViS8KcVRvSxsQzj89Okfh+vT9Gw==
+	t=1797195890;
+	b=tVAdFUnwAKDyNfgj1u+axhgUrPX15F1llvH+ZYZ3J45kMlnhDCJKbmNF+Tkz8YOkKoNM
+	 5/GCKrCARjKUbrvVu/Wo551OX8hMmgALqTdYAEH8TOmyRurpFyY+eW/B6CF724TJ7RtQ4
+	 ZTki1npnsJ0i4Mj1ZyOszJkX9gRJ0ZXJQa1TAoS1VW+D0dDdNZAP6CM7q8LIJX8pJ/8TB
+	 DiTfyOkgDHZ2aV519IJw2k97bHlRlwdWgL2KEjN9kiTWGutbo7hiUJHoxTwswZvwbjF5k
+	 KCIvHnvFERzWtgp8v8XHhLOaU0EbV8C7b1MjdLkRAuMmCE7H5rQN9cECpf/ffk2SYoQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797193770;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=iNmhUgQVQJJTtygyxge6judxFbxNm/FRJHBCzOxDAqk=;
-	b=4c+ci7BbTClN4En2KHsoBRDI72AeTTo7WMPmPsyw7GvWpdH+TextdBCxfApdb+/8khrC
-	 590hTMijupsMUQek9ncDe2dI0Rpzw8gXGJ0doMZaI9dgbt/y4NMBaaYv5eqpdvcrNaPBG
-	 jVllMsrHV9MXt5i9IkRvRNCQCo0LZmn7K8WaK+TshAQE+sMpioTUZtlCww39fBi9LBkou
-	 GLqPdx1zyFgSRQwhyrbXxKX0iyLxY3uU9EjXbcI6Ymz2soMb2rDJy3/DcvCBG6PvEm0Mf
-	 4Jc5R8cxRIK0wZE23+74thkG02utr3BCEv0zdz01TMG/m+RryaMGAcmB/JM9rAGQjxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797195890;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=0ot3kpcTCjbd5A5VBBVDG5et4RQLMW0U+BoQhbE37zo=;
+	b=ZDaToIblAr8P/IWZ11E+HGk/UQxgzE/eHvx2RD9NpyA58PDZ5HzkT7Qln4enha1UqEvG
+	 ONHR8h7wBzRtH1IXNOJIhmG9FnZHCKNGX9pDQ48pdIXKqH0f4EClRqUobcz7/VzekYvsi
+	 CwhfJC8QNAzikETFCj2Mmv6C/rMjBAr+FPb62M1kF0shrX/9kpkXAPjebtMe6ZRZr0/Be
+	 kfACADXzpTeJ23tpK0Xrdw4Q87nCXFSoZmsP5Y3mKXbqtTD9zeDkvqwB6t+tcR6ktdn67
+	 bu/3nU0G881cyyuqKrREZids8F/Ndxv09si3LJgy8ZeIKmLlI0+Y+4DaOZuJkDHnpfg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MfRVuw7B;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.44
-Received: from mail-ua1-f44.google.com (mail-ua1-f44.google.com [209.85.222.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T3H1CHP2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E210606A31D;
+	Sun, 13 Dec 2026 21:04:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T3H1CHP2
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797195890;
+	b=ZQKux8qcQH8ahRcDWbR2qe/w6t5AWkC10WTQfXwGTJInLuh92+kKQ7U2QiAA8j/nMEuU
+	 mWJ3U4PwTKmnTyfPaFQ+Q9txvKBK5dfXKwOuh5bgOmHL4+yan+5TUK9xrCFGRNblMqJVU
+	 r+ePvjUOmx0ldIt3+T5H3O5TlOPz61tCGIulg6Y5gCHhTs7hzZqbLf8I7PbW/aWK/+iGm
+	 /dzq4YQ1yTWowSKyipvoBVFW8NWGoS++KjA5bQEk6cl+Vx0e4yua0hkaMfZwq4NSEV8X7
+	 QgolvuHrv2S84rsbBVspAaT4UsOg3lFwJfDVOwIsOzbX9VFQ52OGhQYOjJvI8immn1g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797195890;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=0ot3kpcTCjbd5A5VBBVDG5et4RQLMW0U+BoQhbE37zo=;
+	b=swgxYyO6/RNieZD+tERnOkoIbyaYaUwA+U6uuo4yfC74JKSZ3iy7AC8QoAHMcz2xczgu
+	 PH7OXiXLLteEtSRLVUK6ZqljpC6/DSSO4YknZV7pTNUhCxfF0Mqh0PJbb+PTZrA0FmYoF
+	 ysI00vGk5qC9tEskQqchspAlq/s3IhudO9pyu7XhyXIJwpEQ4HUaQXozJD/cdI1jfNbYC
+	 hd0wlLhwps7HHTvbjMCZJPicSAHwZzEmvRfBEEaE7FHW34hydcupxLTuJ1bdbxoJX4wFJ
+	 ZwS2oCiu3niL/nAMaoIdk5JADZ14j4A8YI0mwvb6iUBtF8jpDv54OBA+ySAKe9YaoFQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8217606A327
-	for <linux-bluetooth@vger.kernel.org>; Sun, 13 Dec 2026 20:29:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8217606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MfRVuw7B
-Received: by mail-ua1-f44.google.com with SMTP id a1e0cc1a2514c-990fbae94f5so1416565241.3
-        for <linux-bluetooth@vger.kernel.org>; Sun, 13 Dec 2026 12:29:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797193769; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OgxeXpcPKKMk+zN4UbMch2j06IWUexO6PPqPkSTHUrm/4aJtUHOVu+DvwR8l+18pdw
-         eZkKcAIuIWih67ovfYxA3WAtMaSywfszEUrdQQ2D6bdewZ3w20Zzrmw3irz4Ke5JA1o3
-         1C6zv3YBbOSzbx7S3V9r4a7RK99PKXVkA3CSJBA3ngbHKAhPvnP8uZ6rw1Ybnkh57jRf
-         IR7J0yz/Xsni5GnHl7nYxvxtrEOCeh+RLCKvfOTUwQOBPixTXXOfk1l1njv+xAqT3LpJ
-         NwzVP1z+5rN1wdz9UERxvSLWQNz8d91yNA86gWjNfLtusEdcSvrUBZDiuqCT5kTWjiOG
-         FJ0w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=iNmhUgQVQJJTtygyxge6judxFbxNm/FRJHBCzOxDAqk=;
-        fh=oc9LUtNdsi2B9HNQBJyYuZvhmx8hhhZrum0tfxRr8aw=;
-        b=otYhmjtXN9VWyoM4jdAhJPjHGnw8zRolaCFqeWEvqc97FjHtxobbEbXgJ0aBIcMptg
-         P2dKXrF/5RpvpHVOH0w4Se29QNy0TQlnYDozqvtCl3J1HjL/+S3Zv6nT+/EGS9LweDlr
-         R/kfZYGBpqm6BoBKtry12ptLVaAG3TcA0BzL2zlxfEKDb0ufNDKsQLzkFW0yQ/Od16Km
-         1U9gwerjK1Od2dAtojZnB24ftNl0ZjVlAKgR1ocrk1SQSRt2TyJh/bIIB9v3XryxrmVK
-         MgUzRrxW52RvtA1FcTmh+sJmLzzBvOpuWKjzAz+TJlMks9TldxDKY8kXD1LT1ib1cFFR
-         CCQw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797193769; x=1797798569; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iNmhUgQVQJJTtygyxge6judxFbxNm/FRJHBCzOxDAqk=;
-        b=MfRVuw7BXv3CKs7mOB0K2AbXIB23BFPX6zO3I4rrZDqfIoTCl8bTEHWf01QXDd8TM0
-         AfbUVnYh8ydZO4oUPMCF0UHBEGRPL5O4JA/w4eifnqnL3kqfTLAe3X1NvSTr6pmnyxqe
-         QwhC71X7vCvUddqmbz5I67kO9wZO5Vk6KGLh3ngVgc/Ug0m8hbL1fdOKCw90HTkubdbo
-         fLMU0WMZI+gxhHDcer2I64NuLOMC/gpvipygxfHe0QElI7ELIcCYDMfa6v8WazPbn9NN
-         OqZ/bwdS7V5D8frsSnav2bMX5/X8Ver+SBFjiLhiaKguxqw0TKHQAhZB50/RKhgPxlba
-         gjKA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797193769; x=1797798569;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=iNmhUgQVQJJTtygyxge6judxFbxNm/FRJHBCzOxDAqk=;
-        b=HVnMHbdOI3yqCFZrKLNguoolKWtUDqB64NEWxZWEtCA23icmVkQiN0jFOsSfXt0OXz
-         S6qpQDC0Q1/4eVh70IdzqGeIQyPlL9050bWPswcA1SsR0BlCwt0tqnGt5sDlkClQyBI7
-         hdErQbPxyNhMcVU6hGWhVH7d2fwPgPS+Q6Ub48IqAF5MdHaoaFPPVmH/hYNmg4L47G8r
-         BhGQLSmBRpYxR4vcL+HQk9P4wdkg7bMeHVptXRcTjmSxhet6ZJozglWHoXwDgqF1t7hx
-         FN0cRW7DKqvplCmIjT8/YzS5tITHkTpAMKueAU5cfi3jahwiYCpCNA0sa1OQNhuTEEbf
-         ymGg==
-X-Gm-Message-State: AB4q+uGTz3/+hNsRkzulB5JJyEYDs/BCnIl0eER0HrfKTWfZ53LIQnct
-	0TgyorZLwMXFh26Csw16+y6HIaL/rSl4zsuFYNuyjB4L+TJLvyTh6JoY9sRPgw++NSSXffHCU90
-	45bJmMxfdowOXRMgcA7ng2SrVGzWPzWS883CP30k=
-X-Gm-Gg: AZFdTZd30syzxeRPImMjorwZ8twK1xpiMK/vAFpUMZNkoBR6KuSCVMpdcq4tOtsth3g
-	WNTIj2J/PclIeIeOvRlrR+hXU0WoBtuD1UDfPyP1IJpkiJ/Zeal//jl6mZyokKo4OGcNzL/HVl1
-	YMPp1+bklSLMKz2o9ybQhMhuZESfpjEWrOhC95HXTHciyYACFZqc0Rigks8/PAYkIH9wevoP7+I
-	k8T5AOeXmx0TAO4BC9gyp3KWBNiEkXkW+ThR85D6vQtl2o/KjWsT4t4I/+sKf9OnUwE/d6BZp6A
-	tevMzNvlaKD3zOy4k/RS51rcXDll6ln5nCO4sDPfsgZnrbY2ywJVOlr9HWfc2cEDsL99yebqNv3
-	TsvQIt8YmJ4ftC0Y7OImB/i8hr9Jw3X+KhJ1lhPNRfrgPQQz/fiTtPFiwfeajlzO22C3dncBLZx
-	AwWvuiQr9CIC3l23tMaO9pwCz3ZX7vJGPgNUZt/a+f/kBPq111ZqJzkdNj6ikfLSZvZ95EXpD65
-	Q==
-X-Received: by 2002:a05:6102:3711:b0:7cb:bda3:27ab with SMTP id
- ada2fe7eead31-7db88c81c2fmr2949264137.13.1797193768665; Sun, 13 Dec 2026
- 12:29:28 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id C9DAB1F00936;
+	Sun, 13 Dec 2026 21:04:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797195890;
+	bh=0ot3kpcTCjbd5A5VBBVDG5et4RQLMW0U+BoQhbE37zo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=T3H1CHP2VkC6lIel9U0jQEuoHNhGnJYHPLjA2EzEX5Xygamp8JspUVdCX0ni9fyFQ
+	 NaMyszYS1W7LEc0HVUBk/6U0hHFtcajD052QACPda6PaFP5HZA9j2Xv6OXBw8b8qT4
+	 X/V2wGGDW1UsnoFCNd3tdZKlMytzv6Kjqj0gsXIhI1MHd95F1e+mQT596edYL41khT
+	 OP4NNDzXp533U7xerVKQWzjdPSWwVlnzDQYpp4GbDBKm9nT8LAxdqFKkTkIKi4keqU
+	 FRiBwcs580WKaSDkbhr1dxIj/fb0t+kSSh4wycXgfJMcutl+Ap0NxDfUgODZZZPLUw
+	 b9M0f14cE9exw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 29060536B9;
+	Sun, 13 Dec 2026 21:04:49 +0000 (UTC)
+From: Fernando Victor Oliveira de Araujo via B4 Relay <devnull+fernando.araujo.057.ufrn.edu.br@kernel.org>
+Date: Sun, 13 Dec 2026 18:04:49 -0300
+Subject: [PATCH] Bluetooth: btusb: Add URB_ZERO_PACKET quirk for AICSemi
+ AIC8800D80
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -101,115 +83,110 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: David <volcmen@gmail.com>
-Date: Sun, 13 Dec 2026 22:29:17 +0200
-X-Gm-Features: Aa3M54r-1GGqhV_MiMNCU9pfaMDWiSMSvkjsHu1B4QGLLQjELAPx9sd5JcedR8s
-Message-ID: <CAP_gZfJbt9pjzGnhb+K8Le1osVpZ_hE9WgLabapRNGShMRQZGA@mail.gmail.com>
-Subject: [PATCH] Bluetooth: btintel: Avoid completing an exception dump
- without payload
-To: linux-bluetooth@vger.kernel.org
-Cc: Kiran K <kiran.k@intel.com>, Marcel Holtmann <marcel@holtmann.org>, 
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-aic8800-zlp-v1-1-0069d8d1fbb3@ufrn.edu.br>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ5AMBBA4avIrDXpT0i5ili0NRgRpEWEuLti+
+ S3euyCgJwxQJhd43CnQPEWINAHXm6lDRk00SC5zIYVihpzWnLNzXJjWhcpUlhtpLcRi8djS8d2
+ q+nfY7IBufRdw3w/zj/lPbwAAAA==
+X-Change-ID: 20261213-aic8800-zlp-88935356a2bb
+To: Marcel Holtmann <marcel@holtmann.org>, 
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Fernando Victor Oliveira de Araujo <fernando.araujo.057@ufrn.edu.br>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797195888; l=3181;
+ i=fernando.araujo.057@ufrn.edu.br; s=20261213; h=from:subject:message-id;
+ bh=1N3KGxVRliomvarQl2xepL+QsesQa1KSQPmg0ynSqn0=;
+ b=mG9yTlBv8PgrJfZ+Iv4/59DF+wU+5lokX1wOvAMeuhkVW0B+0sXoVTiKumWph1XiejJwDLw2t
+ L38lNBfG43hDFXoIVG6mmf9CbG8j/WQYui+3Eob4Uwxr74iSqQB3j7Z
+X-Developer-Key: i=fernando.araujo.057@ufrn.edu.br; a=ed25519;
+ pk=qMRb1km0b/WU6BH1mubObNpzaZEn/RfSTfV1pPW8MbM=
+X-Endpoint-Received: by B4 Relay for
+ fernando.araujo.057@ufrn.edu.br/20261213 with auth_id=1863
+X-Original-From: Fernando Victor Oliveira de Araujo <fernando.araujo.057@ufrn.edu.br>
+Reply-To: fernando.araujo.057@ufrn.edu.br
+Content-Transfer-Encoding: 7bit
 
-btintel_diagnostics() starts a devcoredump before cloning the exception
-event. If skb_clone() fails, hci_devcd_append() returns -ENOMEM. The
-driver ignores that error and still calls hci_devcd_complete(). If the
-completion allocation succeeds, the dump worker can mark a header-only
-dump as complete.
+From: Fernando Victor Oliveira de Araujo <fernando.araujo.057@ufrn.edu.br>
 
-Clone the event before starting a dump. Free the clone if initialization
-fails. Once passed to hci_devcd_append(), the clone belongs to the dump
-API even on failure. Request an abort if append or completion fails.
-The abort is best effort since it can also fail under memory pressure.
-Keep forwarding the original event to the Bluetooth stack.
+The AICSemi AIC8800D80 USB Bluetooth controller (0xa69c:0x8d85, exposed
+after the PCIe Wi-Fi driver loads firmware) uses generic class
+0xe0/0x01/0x01 with a 512-byte High-Speed bulk OUT endpoint (0x04).
 
-Tested the driver functions in a guest with a synthetic Intel exception
-event and the HCI queue workers paused. With clone failure injected,
-the original driver queued INIT and COMPLETE without a payload. The
-patched driver queued neither. Both forwarded the original event.
-The success case queued INIT, payload and COMPLETE in both versions.
+The controller requires a USB Zero Length Packet (ZLP) to terminate
+bulk OUT ACL transfers whose length is an exact multiple of the 512-byte
+wMaxPacketSize. Without URB_ZERO_PACKET, sustained variable-length ACL
+traffic (such as A2DP AAC playback concurrent with a BR/EDR HID
+controller) leaks ACL TX credits until the link stalls and drops:
 
-OpenAI Codex assisted with the analysis, implementation, guest test
-and commit message.
+  Bluetooth: hci0: link tx timeout
+  Bluetooth: hci0: killing stalled connection 99:c4:fc:4a:56:55
+  Bluetooth: hci0: hardware error 0x00
 
-Fixes: d5359a7f583a ("Bluetooth: btintel: Direct exception event to
-bluetooth stack")
-Signed-off-by: volcmen <volcmen@gmail.com>
+Add BTUSB_AICSEMI for 0xa69c:0x8d85 and set URB_ZERO_PACKET in
+alloc_bulk_urb(), which eliminates the TX timeouts, stalled
+connections, and hardware errors under concurrent A2DP AAC and HID
+traffic.
+
+T:  Bus=01 Lev=01 Prnt=01 Port=06 Cnt=04 Dev#=  6 Spd=480  MxCh= 0
+D:  Ver= 2.00 Cls=e0(wlcon) Sub=01 Prot=01 MxPS=64 #Cfgs=  1
+P:  Vendor=a69c ProdID=8d85 Rev=01.00
+S:  Manufacturer=AICSemi
+S:  Product=AIC 8800D80
+S:  SerialNumber=20220103
+C:  #Ifs= 2 Cfg#= 1 Atr=80 MxPwr=500mA
+I:  If#= 0 Alt= 0 #EPs= 3 Cls=e0(wlcon) Sub=01 Prot=01 Driver=btusb
+E:  Ad=04(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
+E:  Ad=83(I) Atr=03(Int.) MxPS=  64 Ivl=125us
+E:  Ad=84(I) Atr=02(Bulk) MxPS= 512 Ivl=0ms
+I:  If#= 1 Alt= 0 #EPs= 2 Cls=e0(wlcon) Sub=01 Prot=01 Driver=btusb
+E:  Ad=05(O) Atr=01(Isoc) MxPS=   0 Ivl=1ms
+E:  Ad=85(I) Atr=01(Isoc) MxPS=   0 Ivl=1ms
+
+Signed-off-by: Fernando Victor Oliveira de Araujo <fernando.araujo.057@ufrn.edu.br>
 ---
-Based on bluetooth.git b8897792d795. Built the original and modified
-btintel modules against Arch Linux 7.3.7-zen1-1-zen headers. The guest
-ran the same Zen kernel with its packaged Bluetooth core. A test module
-compiled the relevant functions from both revisions, injected failures
-at call sites and checked the real dump and receive queues. Initialization,
-append and completion failure cases were also checked. The test stops
-before dump processing. No physical controller fault was induced.
+ drivers/bluetooth/btusb_main.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-This came out of a separate investigation of AX210 disconnects.
-There is no evidence that this error caused the disconnects.
- drivers/bluetooth/btintel.c | 39 +++++++++++++++++++++++++++++--------
- 1 file changed, 31 insertions(+), 8 deletions(-)
+diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
+index c18844e3c..64e33961b 100644
+--- a/drivers/bluetooth/btusb_main.c
++++ b/drivers/bluetooth/btusb_main.c
+@@ -70,6 +70,7 @@ static struct usb_driver btusb_driver;
+ #define BTUSB_INTEL_NO_WBS_SUPPORT	BIT(26)
+ #define BTUSB_ACTIONS_SEMI		BIT(27)
+ #define BTUSB_BARROT			BIT(28)
++#define BTUSB_AICSEMI			BIT(29)
+ #define BTUSB_QUALCOMM			BIT(30)
+ 
+ static const struct usb_device_id btusb_table[] = {
+@@ -947,6 +948,9 @@ static const struct usb_device_id quirks_table[] = {
+ 	/* Actions Semiconductor ATS2851 based devices */
+ 	{ USB_DEVICE(0x10d7, 0xb012), .driver_info = BTUSB_ACTIONS_SEMI },
+ 
++	/* AICSemi AIC8800D80 Bluetooth devices */
++	{ USB_DEVICE(0xa69c, 0x8d85), .driver_info = BTUSB_AICSEMI },
++
+ 	/* Silicon Wave based devices */
+ 	{ USB_DEVICE(0x0c10, 0x0000), .driver_info = BTUSB_SWAVE },
+ 
+@@ -2300,6 +2304,9 @@ static struct urb *alloc_bulk_urb(struct hci_dev *hdev, struct sk_buff *skb)
+ 	usb_fill_bulk_urb(urb, data->udev, pipe,
+ 			  skb->data, skb->len, btusb_tx_complete, skb);
+ 
++	if (data->match_id->driver_info & BTUSB_AICSEMI)
++		urb->transfer_flags |= URB_ZERO_PACKET;
++
+ 	skb->dev = (void *)hdev;
+ 
+ 	return urb;
 
-diff --git a/drivers/bluetooth/btintel.c b/drivers/bluetooth/btintel.c
-index 4cc5273..e43ce57 100644
---- a/drivers/bluetooth/btintel.c
-+++ b/drivers/bluetooth/btintel.c
-@@ -4162,9 +4162,36 @@ int btintel_configure_setup(struct hci_dev
-*hdev, const char *driver_name)
- }
- EXPORT_SYMBOL_GPL(btintel_configure_setup);
+---
+base-commit: 683a8aa7362c3f582dae07ffc7ffe2cfe8c6c845
+change-id: 20261213-aic8800-zlp-88935356a2bb
 
-+static int btintel_dump_exception(struct hci_dev *hdev, struct sk_buff *skb)
-+{
-+       struct sk_buff *clone;
-+       int err;
-+
-+       /* Do not start a dump unless the exception payload is available. */
-+       clone = skb_clone(skb, GFP_ATOMIC);
-+       if (!clone)
-+               return -ENOMEM;
-+
-+       err = hci_devcd_init(hdev, skb->len);
-+       if (err) {
-+               kfree_skb(clone);
-+               return err;
-+       }
-+
-+       /* hci_devcd_append() consumes the clone even on failure. */
-+       err = hci_devcd_append(hdev, clone);
-+       if (!err)
-+               err = hci_devcd_complete(hdev);
-+       if (err)
-+               hci_devcd_abort(hdev);
-+
-+       return err;
-+}
-+
- static int btintel_diagnostics(struct hci_dev *hdev, struct sk_buff *skb)
- {
-        struct intel_tlv *tlv = (void *)&skb->data[5];
-+       int err;
+Best regards,
+--  
+Fernando Victor Oliveira de Araujo <fernando.araujo.057@ufrn.edu.br>
 
-        if (skb->len < 5 + sizeof(*tlv) + sizeof(tlv->val[0]))
-                goto recv_frame;
-@@ -4178,14 +4205,10 @@ static int btintel_diagnostics(struct hci_dev
-*hdev, struct sk_buff *skb)
-        case INTEL_TLV_FATAL_EXCEPTION:
-        case INTEL_TLV_DEBUG_EXCEPTION:
-        case INTEL_TLV_TEST_EXCEPTION:
--               /* Generate devcoredump from exception */
--               if (!hci_devcd_init(hdev, skb->len)) {
--                       hci_devcd_append(hdev, skb_clone(skb, GFP_ATOMIC));
--                       hci_devcd_complete(hdev);
--               } else {
--                       bt_dev_err(hdev, "Failed to generate devcoredump");
--               }
--       break;
-+               err = btintel_dump_exception(hdev, skb);
-+               if (err)
-+                       bt_dev_err_ratelimited(hdev, "Intel exception
-dump failed (%d)", err);
-+               break;
-        default:
-                bt_dev_err(hdev, "Invalid exception type %02X", tlv->val[0]);
-        }
+
