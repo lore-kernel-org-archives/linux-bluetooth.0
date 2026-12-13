@@ -1,79 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797118849;
-	b=0QU741GLTlTBzMKYDQKTfeyRDVtOJxetppBRnHp6XKMGcdzzaQWhes5zik4ytyzjVlsp
-	 htj0eimx6AxuM4PzzmGAQQ0ugpyUyLKrMPwpG+kIcghzgfjBdlbPiQrdU+Csvv1PMdYR+
-	 z+it1p06Z4BOXPqc8mSnM7cH/l5j1YnsqpRKdioNtQ316ZJgiQ2mEMlK5MSuXzjttrrXr
-	 HP0d2YR3F+t2618wmXJJJiidYEPAXWtzJW90XBRpFeqi1ZDl16HPbwDkTiws4Yc6F0vlJ
-	 Qq0X3c7vVGk4Cpk3al+IhzBkYjkMPT63S9MNHmip+gSM74fgYRKSr8BA/lruipbBkRA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797118849;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Jn1kRq/huVj9InAmqCt4zqSeccXpMFh47D5zwHkAZD0=;
-	b=mbz1KjJRCIPEGdocaXyKNHWKGWiREINiaVwmrw37W9W5YbjKVUNxmNpcRAVpPeVm+e8z
-	 A5Gt0JSvovOGLBClK8s7fOaHAvvp0mDxL+usl/tLUz9AGKaJsTjCJvPVWralR237xYacy
-	 WUOL3fqEzKdhn7xF72W0trn0t0vgHqKUj9cRpT2HMUxFwLnVoY8h1hldF1wUKgqsl65eE
-	 bws2IsRxkyge9CwPN6fNw96LFb9TU4dFlP4ZIfNcJwhIoTTTAl7c5yZWYv+y72WiMAyK3
-	 9q2Dtmtf8xNRfG7It4lHK8eYZG2VzUApOjwbWQXYMByzUDsqo2+DlQKf+R7pe/8mzUg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKNEu7gl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7EA1606A31D;
-	Sat, 12 Dec 2026 23:40:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKNEu7gl
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797118849;
-	b=YjskHARpTxXl460WAIG9JNXJRhjXcTmQv9QPFqTZ2whHIc1tcI52fpumdy99XcqlztQA
-	 W95fWOyyz/XD/695T5RKZVoFNxuLMwKIngSSHK7zX3MpuKKTGX+8kHHABsfH2e/1r9HCe
-	 kJow1IoPi5oG5L6d3v9C+JGmBUg8QsdLP+3Er2rUxeeRk5tnrSkAgKqArwuVRRpI/3qQC
-	 vo46ogjfUjsHO7IpRTX4lFvRbq1P08MLh6jNeMbvchvoSeUqh0DoRJHCw9bVLWpSrTs43
-	 9OVip8FC0cCJHq+3Di0DEWlTYn6Oaasxgm4IFGGEsS8lNGaQJP/V//Bre5++5ClV4NQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797118849;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Jn1kRq/huVj9InAmqCt4zqSeccXpMFh47D5zwHkAZD0=;
-	b=3JilKsudzjW81PoVd3VnUN40m8tJqg7b+NOry1WuvxbCevze5H+qqJdpUdfxGzkbO3pg
-	 5tqqBF5Wqvw5d/ubFJh0ovQHNUI7NAkrHSAH+PjGCPc+e7Na27TfjdMZgtAKhZ88B/r48
-	 v/NoEiMBVRNdVeyKqw5v0gwqeOjOrbsBTRVuwSVI26VYx1s9wAJ47+Tz39Reh4rz4GXYh
-	 +UMLSXAxep4031YmqpUtmCD8Hk8V4xlxDW/Sj9NBc5G+ctRojpzWF21E755xZ558Srdue
-	 bqTy0Lhzr3idBlOG5CteO1UeHR2BamzZvK6zjEyId7dO4VKeiezJiXNB2BUqFrK8NWQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797124582;
+	b=bVAdQrZsDNbDWn3rJrtjwsKzXWafD11gSr/nAVfAuqm6+5klIwcWXd2f1EsK1agC4CPZ
+	 nHnxssL9ggrQPE1844MpQjekjZW9VzBZAVckUQD4JGvu6NxYn1haqLz2PjjmanXp3gMt4
+	 Q7EGcIb1clQVXMrI1/kgQcF4B9YgUmsQezSNEsfTgCkgC8v8jLmV7QEDZdKaOq1VScYZr
+	 9elEYCer7zU6vZAMccdRzeCz3fj8mI5Bkt0Q/W0S21K4k/UwyqribUkpl+WXLg9NEEdF1
+	 SrXYkruqg6UyrKVmNRGJAzRbyT+c+hXF6rPSThuE2iMTzQfsK0MHpfDtFIZtWcf2YMQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797124582;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=Gqjfggeu9SnWGruEslP1Ejjl9tDQh0xxsBcT0HZG/Sw=;
+	b=WuquaunMIk8rUNZwVBZmmXtu4Q3zKXUR7D3/hYqIoE13xOeEbdd8S3jukL6Njm72iCcq
+	 1HZ3Dnw11ZDKQP8LU4g36JEoaAf9U8oedb8xEo1/4B2yzrxDtjm/ZpfrIKjLvkVYsD9Ds
+	 hKIpoIWOnx9zRvtneZLYObPk9pfas06kCMVYn+DzmcIq5Z2lD9UyF6NX9yj6AYlkQp0rq
+	 XZOp75C3XumKFAzSFsNXOVdQfOPWyC0uzfLZNUZ37iqVn0ffp+fdbaIwWtLiSM6SiI7ne
+	 RkoRGodwnEPQcgVdQ7CgRc1Cx3gIXGHmFn1Lk2uHy64SgWBLaAQXpQgESATIe6BVTOw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0VvHY2sX;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BFD371F01565;
-	Sat, 12 Dec 2026 23:40:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797118849;
-	bh=Jn1kRq/huVj9InAmqCt4zqSeccXpMFh47D5zwHkAZD0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=iKNEu7glPW258qruOrKn+DQXKLnj1+wkJLpUdMFbYTVlUHRKfvo6DsrwifX7245cm
-	 c7D2tWQx5KNoab0H49OYcl5azsKe8JEd71ylxIcPPLAVUi8vu6GdGd/0U6jMeZdlXo
-	 8SzXZ5Xr0NTVtahQVY5m6r0sPltKmU7kFS07EFKaAaWlSRjPs7OoNRB9YNdWrztDWV
-	 OYvUiJ5NYGg9G3RSq3YFDdFG/RRw5cp8bpAQp9PaqIWs4gmb1qo4wEvLMzqq4fLPB0
-	 KQPAQnzBH0aPybm4+3dlDMNMnSq4LMelFW7r88aNtAKTERPejejTbJ3yM4Vy6p3AA2
-	 eLzVl3EoqXqWg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 532A953123;
-	Sat, 12 Dec 2026 23:40:48 +0000 (UTC)
-From: Slava Birin via B4 Relay <devnull+slavabirin1.yandex.ru@kernel.org>
-Date: Sun, 13 Dec 2026 00:40:31 +0100
-Subject: [PATCH] Bluetooth: btusb: Rate-limit corrupted SCO packet error
- messages
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88A05606A31A
+	for <linux-bluetooth@vger.kernel.org>; Sun, 13 Dec 2026 01:16:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88A05606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0VvHY2sX
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b6202bd026so188517c88.0
+        for <linux-bluetooth@vger.kernel.org>; Sat, 12 Dec 2026 17:16:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797124581; x=1797729381; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Gqjfggeu9SnWGruEslP1Ejjl9tDQh0xxsBcT0HZG/Sw=;
+        b=0VvHY2sX+/naqcZKz4e2rAPHgsj2z1UX6yD2C/FJ7IzdB5+F80RqbZE/pTX+Dz4ss4
+         IjJMZLokwi1KjUGn3f4r9w/tD3mAPiZcPavEdgKK/ymUdHr6Tm6VSXptsmngSsvw1VXI
+         m0LMXqMNzmU3JtjJ5nzeXAoBLIb+DgRyL68jxVVfgHsDNN++WAJLgR9+CV4q7FTWulwt
+         PV08G1pu9tSN+GEjH66ZnluIQsmLPfo5RfDX7lP2AKL9AqUTFPafddblftG0i+rUGBIJ
+         zD6KrcM8RZvF9pyRhHz/YmFdZxLZkZHmlwOUM72VkYkFvYDFFhZT3PLAU3l6ECO9VOhF
+         Nu2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797124581; x=1797729381;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Gqjfggeu9SnWGruEslP1Ejjl9tDQh0xxsBcT0HZG/Sw=;
+        b=r3APryESwQ2SgpkiJS+VRVPcp8q+oeiDkJvVHEmXzZcAgDZY0c27LWNG5MnFSeWzh8
+         Oa3eK1e3uGuJlGJSLLT1tmG0TXw33PCG4/26hs862k1tQdV2cKcCVqeMnR+xIrbBWZgo
+         h0tqYv68bw3+2gF2eD5VCKzlpD8HuvHcPcFHu/1fILP9ojbcyjeUZzKAKJOc4Ng6UPIS
+         oMKjKiyuwisjZ8fBaj1/lLWeNFhuBY6/sJtO4PlTb1ka0TIuvNrkIngs72LM4p/YvdRv
+         HgjfLIybXtMdiCGr3UKabIIFlFGmw4wYs68rosKglVgE7tDb2qRMY9J8IkKR6FKzavZF
+         hQRg==
+X-Gm-Message-State: APuU4Z9k03YYw26ZwQRiV1lqj+m9J7IcCMv29LPVtAwx7YvDTlrxY6ua
+	9LiG2w3G5tEukno7l3YAenSw4juUghPwDNeFw9T1TPYSLHoDy6JYWUsYWAhvag==
+X-Gm-Gg: AZFdTZcmlmYliHrhurFl39NRSGbC1ZnYMDSjy/Hny2VxvP8WZkCuSnf03WClPv+sw6f
+	Cy6wg2rtAn4vPWaW+0qu4+D2gCjJftmzdj22pwoo9+O38LCAGB5haHFcOUkpqSbbHCdsCsClUU6
+	/twaOTo4X4DOxY6Mg1dgKVzG7Z4O8cKWrTB4TrwGFMSDxaBmYkNQ/p3kOeo3e0OV4J8Nw44WhFh
+	sk7t7+6M/ddxZ3/LySavUOoNxrN/eIw9IGD29VMz5exlsUQFLO4ht2530pgDrX0Amh2kpOGWyIO
+	baaj+UMondyVbvgm1mWzjA4xlXp13j07W9MFdCK4x5uEE4fdiVJMI6S3J4jZvViLCe/4VUsm/oO
+	X2tvVqmzqheplLFWmvBWUKAegObmwX7tydubipe9wrDGbwXf1AZ9oX9dg6lHZ+mdTTij+dXWk4F
+	l/fnXWvDb3cbYSlln/f4+JxXAZiJsjspYVGNv3DpUdz8/EchZXgDa7jAbt1B1EspjxJFDAr4A62
+	oNrjOi5TUMGCqaKz1SZrUHMO3mA2lEWXhfKEmBrOFCWLioIj6EQdOCOdN1bQQ==
+X-Received: by 2002:a05:7022:b182:20b0:1b6:1327:be4f with SMTP id a92af1059eb24-1b62114eaf7mr2485443c88.15.1797124581413;
+        Sat, 12 Dec 2026 17:16:21 -0800 (PST)
+Received: from [172.17.0.2] ([20.169.75.145])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b62215cbbbsm9942615c88.12.2026.12.12.17.16.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 17:16:20 -0800 (PST)
+Message-ID: <6b1df1e4.5bfb57e8.b8332.6b75@mx.google.com>
+Date: Sat, 12 Dec 2026 17:16:20 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============0515535033524127417=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -83,68 +88,52 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-btusb-ratelimit-corrupted-sco-v1-1-1673c6a0217b@yandex.ru>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMAwA0F8ZORtYu6HDXxEPaxo1outI2iGM/
- budHt/lrWCswgbnZgXlRUzSVOEODdBjnO6MEqvBt/7ovOsw5GIBdcz8krdkpKRa5swRjRLyKbg
- 4EHXt0EM9ZuWbfH7/5fq3lfBkynsK2/YF5uuVnIEAAAA=
-X-Change-ID: 20261213-btusb-ratelimit-corrupted-sco-e7b1d8cc3084
-To: Marcel Holtmann <marcel@holtmann.org>, 
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Slava Birin <slavabirin1@yandex.ru>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797118847; l=1375;
- i=slavabirin1@yandex.ru; s=20261208; h=from:subject:message-id;
- bh=TnB8kEeMPsDrQGapDT5GFPHDVkkyA9NolPmOhl6hp2M=;
- b=PEpsPDcd4OkITWLL74ZyZkrS65xGQDnAEn5yiqBFFUnQCs6+4HUhMtebpQRKsHAFeQ21LTDeD
- FmaUlP1deZPCZ517li9TWOoD5YOhcARn2VRbFsynzAkjadmZRUjH7E3
-X-Developer-Key: i=slavabirin1@yandex.ru; a=ed25519;
- pk=lCMJTKIqpFN0JekBqI0LyzjdOZEYZxVJ4VIx403ESMA=
-X-Endpoint-Received: by B4 Relay for slavabirin1@yandex.ru/20261208 with
- auth_id=1794
-X-Original-From: Slava Birin <slavabirin1@yandex.ru>
-Reply-To: slavabirin1@yandex.ru
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, will.burton.linux@outlook.com
+Subject: RE: [BlueZ] emulator: Fix RFCOMM data length encoding
+In-Reply-To: <FRWP193MB27602CF34F84E1E3AAFADCFCA2522@FRWP193MB2760.EURP193.PROD.OUTLOOK.COM>
+References: <FRWP193MB27602CF34F84E1E3AAFADCFCA2522@FRWP193MB2760.EURP193.PROD.OUTLOOK.COM>
+Reply-To: linux-bluetooth@vger.kernel.org
+
+--===============0515535033524127417==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-From: Slava Birin <slavabirin1@yandex.ru>
+This is automated email and please do not reply to this email!
 
-USB isochronous transfers are unreliable by design, and each ISOC URB
-carries up to BTUSB_MAX_ISOC_FRAMES (10) frames. When starting or
-switching SCO codecs (for example mSBC to CVSD on Intel 8087:0032), the
-first one or two ISOC URBs can contain unsynchronized frames, causing
-btusb_isoc_complete() to flood dmesg with 10+ identical "corrupted SCO
-packet" lines within 10 ms.
+Dear submitter,
 
-Use bt_dev_err_ratelimited() instead of bt_dev_err(), matching the
-rate-limited SCO error logging already used in hci_scodata_packet().
+Thank you for submitting the patches to the linux bluetooth mailing list.
+This is a CI test results with your patch series:
+PW Link:https://patchwork.kernel.org/series/1241046/
 
-Signed-off-by: Slava Birin <slavabirin1@yandex.ru>
+---Test result---
+
+Test Summary:
+CheckPatch                    PASS      0.35 seconds
+GitLint                       PASS      0.24 seconds
+BuildEll                      PASS      18.32 seconds
+BluezMake                     PASS      282.23 seconds
+CheckSmatch                   WARNING   276.22 seconds
+bluezmakeextell               PASS      95.84 seconds
+TestFunctional                PASS      1154.21 seconds
+IncrementalBuild              PASS      284.10 seconds
+ScanBuild                     PASS      1073.60 seconds
+
+Details
+##############################
+Test: CheckSmatch - WARNING
+Desc: Run smatch tool with source
+Output:
+emulator/bthost.c:718:28: warning: Variable length array is used.emulator/bthost.c:719:32: warning: Variable length array is used.emulator/bthost.c:972:28: warning: Variable length array is used.emulator/bthost.c:1006:28: warning: Variable length array is used.emulator/bthost.c:1007:32: warning: Variable length array is used.
+
+
+https://github.com/bluez/bluez/pull/3038
+
 ---
- drivers/bluetooth/btusb_main.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index c18844e3c..0a96ce8c4 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -1843,7 +1843,8 @@ static void btusb_isoc_complete(struct urb *urb)
- 
- 			if (btusb_recv_isoc(data, urb->transfer_buffer + offset,
- 					    length) < 0) {
--				bt_dev_err(hdev, "corrupted SCO packet");
-+				bt_dev_err_ratelimited(hdev,
-+						       "corrupted SCO packet");
- 				hdev->stat.err_rx++;
- 			}
- 		}
-
----
-base-commit: 683a8aa7362c3f582dae07ffc7ffe2cfe8c6c845
-change-id: 20261213-btusb-ratelimit-corrupted-sco-e7b1d8cc3084
-
-Best regards,
---  
-Slava Birin <slavabirin1@yandex.ru>
+Regards,
+Linux Bluetooth
 
 
+--===============0515535033524127417==--
