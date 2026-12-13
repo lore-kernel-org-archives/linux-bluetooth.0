@@ -1,58 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797196635;
-	b=d4+2hw6YwE+adLzCSKMEdTR0/7eB1zbFKW68TRwJ8lp1KXhWheN/fC7kiCfQwiKQFWww
-	 /HnMNA6E4qLmGviN5Y/f6eOEs6vcWfwQYPH+RjhDWx1NzP4iXylW/ijf7Q+5oFSGrMZD6
-	 RRm4f04JC6xWtUrazLTcPIlwzmNfq++yc1Ics3wH6uGil9XHA8n7YMzFopkC7Ka/WlSYK
-	 i8MORizO2WqKCWzOM5SjdeSaNFm/8xKiG9wJ/wKHfGwdIrnzAe7kdLaJMpmJ096BNQJXP
-	 AP4TELffcOiKJ4qXX6sre2UCKGEmW40xWDC/dLLFfwKZXzB6jOwwdi/XQkWdTx/Z8Ig==
+	t=1797204501;
+	b=2yBF+/yOsjmI+1hZ4TgMzKmGDonP+jxMMMMZK2wp+KZ1kd/XJb/SEME98BtQmjYbGi1I
+	 Gi+gRzIJxnZKBGr6XtGyLPYGWOwVyDU4pgIXxOTehSTcG+baEEFixebwr9T9OaQPwgQdC
+	 HNUpH3zydmCN9w5Jpo11zXTcr8k5I4hXu/P+p5M3ql8XKTBcdCgaKE2X/UezXVoOVtm7s
+	 eoeLCQpqlouFFVLxSddKL8t3fXK+NPnSI+bHz+IqbhSEsao8KBSVwesolwIrnz7r7wI/k
+	 HpuxKJsGekseaBFRV1WGzqtk9VDfTJESN0GkJuBYQoCQeZzw1alD8nLOO50BWPkX4mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797196635;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qUz5AnaB8Y0dr6kYNN3ujCq8G+SMP/Qc3LBEqDhLO1E=;
-	b=Lf3hmkhYDJ/rqxvHy1C1MN+re3o30zlRzsKfGIcWwMZwOtOjc6I6aoFcOkvVgwGCabzG
-	 abdIHM7jAgrEy59+Pq7qUBBie/HQ064jWfNrYxXCEmni5VcpDe2+Cf0eiPimUq1a/tNoB
-	 QUFICcr4neKcvgNl/LxDv3Ndku8th1bRNV3d+m88c1uZK4Ht6sX10OfYvAqk5iz/pjZ/E
-	 Q/ll1IRcuwk6cB7W1F/0/7D1e248M6RkCWQmZb8gnQqnsJMa5CLjqgCr8eY5adcVJydrV
-	 cDKUEC4iCrhjz9smqxNBWA/NMZk9+Oc+S312MWF2lEx35aczkXEAzrD5Dvq5YuQo7OA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797204501;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=APE7Ud4Rcu9lq6rn+fhCfDiTJUP8PIon83P8VxzHfxQ=;
+	b=gbXrGSUJjRqDA+yuzwIZm7jlbX3EOoa8vig745Dt498C9aHH4RVgXayj2uaonTFmByK9
+	 7hehfNI5ffDbFcgAu3WDdM+araxoLhLDhEDAJwM2GFObSVXNR8hbpITmGKc2L2mqa06QD
+	 p0W+bI0GJzo1NdU/N8wQTu7SrfijioIuAeW8NpAqLNdWkceYxYmRjdRiWIhQtvEdR5d1J
+	 rRIJO6Z/hMVUVQxYHFD1jaPeEFG8VUjziUDYphBiAHhdqNl2PoUskxT153E5GDIdXINKG
+	 pmrabaQZHiUeFQ/NaCAWW5+aYUpSONmtaTsNe+hTI8oKCODN09M8K5K+zDqQVmQbTPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNwp4H9Y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oo2FoHB6;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6180A606A31D;
-	Sun, 13 Dec 2026 21:17:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 793C8606A31D
+	for <linux-bluetooth@vger.kernel.org>; Sun, 13 Dec 2026 23:28:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 793C8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNwp4H9Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E66E1F01562;
-	Sun, 13 Dec 2026 21:17:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797196635;
-	bh=qUz5AnaB8Y0dr6kYNN3ujCq8G+SMP/Qc3LBEqDhLO1E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XNwp4H9YYaDuRhU8l4ePUFRxv5qFJPYBdzWXVltEUxkxdKzbHbTSap1BaYVwpAMxd
-	 5IBXoNW+6AwasbcN8BWqIM2uL/jWKXpPUj58bJo0tEhxXARhsqsoHpEw/0oQwOdm6Y
-	 vwJdNqyzJtanZf0NtlLDpz6Nu0kdo+et1CEAlWrQNDfB+kSQhFkW31hWygF5XqbFI8
-	 Fol6ugd4elfnQlbBu4/EyhIIgX55s/y+dpAtIp1kikird6I7eyrkjul3IqTydoaakc
-	 YRr3XeOmkRn83CC3Mrwz6M0pSRg+DahiXp8cya9dM1pkwtNLL/4pnFhJekrPuSkYT8
-	 WPtxQ8RSH0J/A==
-Date: Sun, 13 Dec 2026 14:17:10 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: linux-bluetooth@vger.kernel.org, Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Rosen Penev <rosenp@gmail.com>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>, Kiran K <kiran.k@intel.com>,
-	"open list:CLANG/LLVM BUILD SUPPORT:Keyword:b(?i:clang|llvm)b" <llvm@lists.linux.dev>
-Subject: Re: [PATCH] Bluetooth: btintel_pcie: fix context analysis error in
- YoYo config sets
-Message-ID: <20261213211710.GA3792926@ax162>
-References: <20261126000439.318058-1-rosenp@gmail.com>
- <20261207214104.GA895469@ax162>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oo2FoHB6
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38a18d15c4cso553417eec.1
+        for <linux-bluetooth@vger.kernel.org>; Sun, 13 Dec 2026 15:28:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797204500; x=1797809300; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=APE7Ud4Rcu9lq6rn+fhCfDiTJUP8PIon83P8VxzHfxQ=;
+        b=oo2FoHB6K3mQzCPRmA3IfcLoGOU+w7k8O8AzRuPqBcWyszjI66RbzBdic11YS4jULb
+         dH9JXGHqB+1HJP4zZk2hn1q7/Sr4xpIpcsntlitw2cGn/Nvu1prYMkXRJVmAdy/TeRY2
+         v+gL6ozpds9+BI7f8/pJjK0/79KqXnryPayN7/iw8JGj2XqenBV0hx68+IWMl5YYQ0O/
+         ctlr1TunBYq7DcjuDFGHDUtLdEKm97yiy8ixOqacLe4GcU9JFNpz7FABRFEvPzRSzJLE
+         hzW0Vtju4m+sfpAmT2OtW53Kke8vfVLByPFiLIpkEeuzN6wxYR6kLDb/5MWEk8gogTTH
+         p2iw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797204500; x=1797809300;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=APE7Ud4Rcu9lq6rn+fhCfDiTJUP8PIon83P8VxzHfxQ=;
+        b=VLVjKZmrdT0XLhNBWO/PDYmpZvsrC496wtJy53+tAQrRJDXd1l85DQl6auPuPIpABH
+         oS+bnP6HfjjRKrpkT+diS6NtN9hZ64pgaY4MRWfnL+/fYGBRXmNvyfEFxSwCotkq5Mq4
+         7uA5KTUIop92ddkjJ56pI4GwjNg0Bl14AetiglC0zvanrtwQ9Rzo/omyhpSmrbUaeZb7
+         sItVoNUAEOllrcyJKvKDLQ5x+uuqzLzD3L5l+V+JcHREDE2vBA7MNJ2ZyzZJA6pJ+wWx
+         rss9D8qVJUG2UnlsH/m49Kior6bSctLiiIsANwNXQWh19coVc3nHNxSUifb9IjHDpx4L
+         +2jA==
+X-Gm-Message-State: AB4q+uEh0S8kRFNofC1U3nzFMIVRhWSdYen6fa1rfkMvI1/oi/1Jrq9a
+	EpKPqAjVWIwg0yEo/v0Sqij46Rju8HWUxZ4eVMEgmn3vOgrBxsiAxGWen7i5Jg==
+X-Gm-Gg: AZFdTZfvlRn7EeDS2L3FRmJ519Ds4EkbYtEGB8QJ/OwUn9Czf1Bqcse1t6LBoeLvWJn
+	vQRWEqsZrxIwK3R+wXJLZt1dkMQCw8z2BFg/7Jp1BZNKWvVOqQ8aQ789oHb0DsahM1dUj96/EZJ
+	MG0i7lSGN6JGXz+kT6yMDVgb0NOdzBfJb+Dzi5qnNhKsinCpwZdjEeo+I6DlV17HqOoeCcRPG+2
+	3vvrbIV2q8wEBFK0D8fkilRx+id8IhjDR3z0Tx0cPSpznda4cLtC9lSrjp+6upQhymQ4xzseKE6
+	0x/G60RDIbhvgOGI4UWwm9Gmcr08nqCyemFUsHRjC07Oze1nIVA+IOUZirM61wVrMDeC4AGzg8Q
+	SI2f/IMx6H4weno279OYvLIskN5sTI1SKIVZ5wRz2Xlwn7OgXFgIR8NSvordnDHaQS+lgtsEStE
+	qAkxPAj2SzMHMaHJ+JvXANN0sSoMqEMbhWjz+Y9omchz2DNbagb+WQNkfL+iDKs43uJ2klq6w1a
+	lc7H3uKpBeYOQNgv3gzjbMSQP+62E39HGsTkf+GLLw4fDG60mgRaXtMjm1Bng26w8SUpfIIRCVT
+	B2WvMBQ=
+X-Received: by 2002:a05:7301:fa08:b0:387:7179:2219 with SMTP id 5a478bee46e88-389f645e2e7mr6926166eec.33.1797204500344;
+        Sun, 13 Dec 2026 15:28:20 -0800 (PST)
+Received: from [172.17.0.2] ([20.169.69.129])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76d76efsm24035443eec.17.2026.12.13.15.28.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 15:28:19 -0800 (PST)
+Message-ID: <6b1f2a13.9dffc5c7.3acaf2.8edf@mx.google.com>
+Date: Sun, 13 Dec 2026 15:28:19 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============0865600617890799363=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -62,53 +89,40 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207214104.GA895469@ax162>
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, volcmen@gmail.com
+Subject: RE: Bluetooth: btintel: Avoid completing an exception dump without payload
+In-Reply-To: <CAP_gZfJbt9pjzGnhb+K8Le1osVpZ_hE9WgLabapRNGShMRQZGA@mail.gmail.com>
+References: <CAP_gZfJbt9pjzGnhb+K8Le1osVpZ_hE9WgLabapRNGShMRQZGA@mail.gmail.com>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-On Mon, Dec 07, 2026 at 02:41:04PM -0700, Nathan Chancellor wrote:
-> On Wed, Nov 25, 2026 at 04:04:39PM -0800, Rosen Penev wrote:
-> > btintel_pcie_apply_yoyo_config_sets() takes mac_access_lock only for
-> > PERIPH_MAC and DEVICE_MEM config sets, writes the pairs, and later drops
-> > the lock under a second, identical type check. Clang's context analysis
-> > cannot correlate the two conditions, so with CONTEXT_ANALYSIS enabled for
-> > drivers/bluetooth the build fails:
-> > 
-> >   drivers/bluetooth/btintel_pcie.c:1052:12: error: mutex 'data->mac_access_lock' is not held on every path through here [-Werror,-Wthread-safety-analysis]
-> >   drivers/bluetooth/btintel_pcie.c:1110:4: error: releasing mutex 'data->mac_access_lock' that was not held [-Werror,-Wthread-safety-analysis]
-> > 
-> > Move the pair-writing loop into a helper and take and release the lock
-> > within a single switch case for the indirect config set types. No
-> > functional change.
-> > 
-> > Fixes: 5bf3a9b6b720 ("Bluetooth: btintel_pcie: Serialize MAC access requests")
-> > Signed-off-by: Rosen Penev <rosenp@gmail.com>
-> 
-> Tested-by: Nathan Chancellor <nathan@kernel.org> # build
-> 
-> I am still seeing this error in -next, it would be great if this patch
-> could be picked up quickly.
+--===============0865600617890799363==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-I am still seeing the build error addressed by this patch in
-next-20261211, which continues to break our builds:
+This is an automated email and please do not reply to this email.
 
-  https://github.com/ClangBuiltLinux/continuous-integration2/actions/runs/48957018095
-  https://github.com/ClangBuiltLinux/continuous-integration2/actions/runs/48955739454
+Dear Submitter,
 
-Can this patch please be reviewed and/or accepted so that this warning
-can be cleared up? Bluetooth opted into context analysis, so it should
-be addressing issues that come about from it quickly. This issue has
-been present for almost three weeks now, as it was initially reported by
-the kbuild test robot back on November 23:
+Thank you for submitting the patches to the linux bluetooth mailing list.
+While preparing the CI tests, the patches you submitted couldn't be applied to the current HEAD of the repository.
 
-  https://lore.kernel.org/20261124043547.lzdrjg8w-lkp@intel.com/
+----- Output -----
 
-I pinged that issue on November 24:
+error: patch fragment without header at line 16: @@ -4178,14 +4205,10 @@ static int btintel_diagnostics(struct hci_dev
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
 
-  https://lore.kernel.org/20261124224202.GA3166904@ax162/
+Please resolve the issue and submit the patches again.
 
-Rosen sent this on November 25.
 
--- 
-Cheers,
-Nathan
+---
+Regards,
+Linux Bluetooth
+
+
+--===============0865600617890799363==--
