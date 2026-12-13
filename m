@@ -1,88 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.73
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797166617;
-	b=aFA71/DVxSwukdRVs8NP+k9U8C5zG8ZEdqA/pOFDzUoRXGxv7GoI4Nb9aotAhX9TUsK2
-	 vPQAw6s1zEEnf/T6fmqUOU3fw5ZtfG9w/ON8+FztzB2gXOapelwwjyWLp7KGRmMOVXoCa
-	 EzgnS1tTxkVo1xEJMa+NbRyyqYHPDrsbel0jzXPLSXam7uRz1d2+lgDk4F+Zdnoj3U8xM
-	 uq7cHpB0gTa+2nelyXBz5mXFV3pSYH6PyPOIdvFYA76alXipsG7lHyVdI3n60ydjjh7lm
-	 9arKbsy9Devnu2+Tt4VYDs/QwR31mPXgaVb9dTxMt1v+Kh15HtM5J8iHlxQglt5C7MA==
+	t=1797171453;
+	b=E+HX4jAZ4+aQVZvJWmQDuF4Pu+eNW5O1/Oey3FVuCz9x7HEoBfvY1LAyOkZScrWKwLvL
+	 7eIWUEbhfHv2pdKeale9AHgimn4RV8gQFw/RouPxMTh+KdpYS94Jq5jdAJ1dCgU+rnpgA
+	 dYP/VnfPE0oP16/cUcZGRSouObWZ5Skc0bNf4rWtjCXOcly9Y8Tm6X1M9jmsee685KDSC
+	 iXZZwuKnL4PXflI/hiNyuwDoA54DRzMVhkwJw/oCCs9bMPZtXzYZE28htyfWsQGsplr6r
+	 CGF+x8TI/bnx0ioy97aV5b56cEtBEJLBPJgT2KU1C5weaA2Bu2TzrLTq5RXl7tIbwaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797166617;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171453;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=uJU9xGBgWgN3TXZn1SeUPjTXESRibtqDoQo/VkWO6KI=;
-	b=JXvqdxAYPTAf3klrezVIIPQ1L+8leVsqgheix/cpJ924R6Mm1fJGunWTVS4QqEohUBaC
-	 0L84PdReRgc4nUOe8pC/UXLMJWZXqGqBEwehw631ha74Ivg3tNZNBajQaqImiI8KJnmgk
-	 gLj8aPtR1iwnRhgRyea8mM06hHUqBKCSPCRKeSRXtddbqSiCzWU6cWQnpChsPcLgUHk3u
-	 pbNLEuerK7yNFcb1bGcQ7BmOl3to1Mrz5SNDjdBLXr+MaWKBscIXdu8HTc7iqSWBRdIiC
-	 pCPOVQ2FpY/SUr3AIteLYkQKm4mA1PEM6G4pQYS1DsYe1vkvTCk1EVhJ68A3gnvjV/g==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=muFgUuHyzzcbCW6ZChtNOWg+6pRJ3SFr6m78eVVRZKQ=;
+	b=FAZ1Vz5ZDrGDo8Mv8LrsndWoQ6bPbxGtInnSKSQUDX6sQgXSRh4+ndsnKIWYLPv3a+fS
+	 Ln7y4fjeaBBtI1ZuN6qbmPMs995M+5F0+oLazyhCbjpKjUn+Mc3VQxkU5b4sn56YQ73MH
+	 HA1J1SySm0Dxn2Hp4HLGGqBumLAZ0ERfRnGEMIcjGgxSZmrb+em2NFgy7gaNug6rfnJdw
+	 uJvVJ3MOLr9XDBkwJJNWZBEi6682LZiTJHJpI0tUIZA+uIoTPbNXxg7qK5R/XSEPJhDqQ
+	 +fd5RAmYxIT8GuiOPsTbcD3vIAkz/+dirLrg+ctdgZIsY3jJVfR31ZqKSl2dpCTrD5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=maclean.co.za;
-	spf=none smtp.mailfrom=maclean.co.za;
-	dkim=pass header.d=maclean-co-za.20260707.gappssmtp.com header.i=@maclean-co-za.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=S5GBx55X;
-	arc=none smtp.remote-ip=74.125.225.73
-Received: from mail-wr2-f9.google.com (mail-wr2-f9.google.com [74.125.225.73])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RX3U9Bic;
+	arc=none smtp.remote-ip=209.85.161.52
+Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDF1A606A327
-	for <linux-bluetooth@vger.kernel.org>; Sun, 13 Dec 2026 12:56:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDF1A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=maclean.co.za
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=maclean.co.za
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B30B4606A31D
+	for <linux-bluetooth@vger.kernel.org>; Sun, 13 Dec 2026 14:17:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B30B4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=maclean-co-za.20260707.gappssmtp.com header.i=@maclean-co-za.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=S5GBx55X
-Received: by mail-wr2-f9.google.com with SMTP id ffacd0b85a97d-4e359ab6325so564579f8f.0
-        for <linux-bluetooth@vger.kernel.org>; Sun, 13 Dec 2026 04:56:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RX3U9Bic
+Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-6df5e315bd1so2262710eaf.2
+        for <linux-bluetooth@vger.kernel.org>; Sun, 13 Dec 2026 06:17:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=maclean-co-za.20260707.gappssmtp.com; s=20260707; t=1797166615; x=1797771415; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uJU9xGBgWgN3TXZn1SeUPjTXESRibtqDoQo/VkWO6KI=;
-        b=S5GBx55XSipNyhCoZtpMMfw8GfcmklAdW+Ut0u94R2cXS/dwW4uEtGCmVm9mKBDU8L
-         ZqX2jDyQh/DzQO8Z+GQ1tvLm232nfH3YLW3AqSX0ecdFSyx0X1Jz6UKR3nIu6TPttp3c
-         SujHhdvvsFmZBm4cA/HzJdtpqw5xwnOTdFpO4GlJD90MqJ2o5WvqqfnqqfATyklM+mcB
-         90iR5qfsQNuCpD7wVY2JYvl3jMYt4+QRpOJBdUrKbIfbakEWE0qz1kRClJR3znlfUPP2
-         z8pZsOYD5YRfMOkg+htxfwbNQBAUbNCtBI9hB6ub4f0HV+rYC0Sijj2LagMDZ6zq3KPJ
-         HoQA==
+        d=gmail.com; s=20260707; t=1797171451; x=1797776251; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=muFgUuHyzzcbCW6ZChtNOWg+6pRJ3SFr6m78eVVRZKQ=;
+        b=RX3U9BicIL+0kQ9FXDokjRA08HCJFOXGroL17FX39upAMT1nnUv99UKEzHauULCEZV
+         uPr3/hdnzfpbDefj6x98QYCBNoBUy5Stwv2oMhRH1y86eVyV4TX1KRbZoYtFTnJR/60X
+         TuDk3VicEFAlHUyWbaGltBiCD9n+CKasvlASdL25k93BGifC3rvyWjLNuVELpQme3Hlm
+         DPcPoEe+IH/CoyuW1VTS1iAqfMA4vddR8F4uon/sqFMESzPWMsLln7E3jtDgkJ6AiaD0
+         2tF/3jwFCx7O0gHG4DkT5XLHRmZ73YKs/htVvGFDzEPHfGT7qUui6AYwjJZSXEMpWc3/
+         n+rw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797166615; x=1797771415;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uJU9xGBgWgN3TXZn1SeUPjTXESRibtqDoQo/VkWO6KI=;
-        b=RfJlHVjCXAyyboieERADWmDwUILINFfRepTNZZcwG7s3sypbDXwpuzFpwcx7lpTydS
-         RdkT2gveGQwC/zzbPvOj3rzr6ARTCsiNhPKT4VkqlFvbjgPn8VZXW28CVGgItuDOjt6Q
-         3nGAhTJtOIAAx+Fu/Nbdg9VDKVPFU+1OhYPXKq2J/Yu8BC1awt/K4NZNppX6dUqdNd/Z
-         Kk1YJlJ9Yq2bQFX03uvwRO92tqAFJdE/WzcO3kzP38YemTgLrMaj+LpmEqFyTyqxeuV6
-         U92iOqUQGiV1nTfnhhdHs4DThmvAQHV+T26trzfiynpPuoGU2rtMGP6+9gkj9PSymdCt
-         CVJw==
-X-Gm-Message-State: APuU4Z+KFvjjH76Y3fE2p0bx9DC6htQinPQo9yFW8pJM90x9utpXztxf
-	owEJcwOiZemBbw5BGOzJ+y+lctWPpgPa2RE9IDGOcNFwZyozskVbnjNrChfIvHV+jzUuOibTAZ7
-	1Bei8PHTbnRis
-X-Gm-Gg: AZFdTZdVoBMG8BBV9Zr5/Do2berbiH6C1ZL8cfFGlGmw0qq+Fk4EylsDMUvx5FQorcX
-	6NgPrsgtOKDFnQJuMjfrKSBeZwlg+ILRCQ0NeDrPe6ITUjDRP7yhKXn1d+xGnuKTc0PkIPA5MP6
-	wRLX+lFRnhb5ijs4gjh6NiMBuA0mwKaOuqu6e4hJap6F6ilCmJx2uguRgLFwqCPnLcsyKyjzbZx
-	saDj1mKxzP7un+A24mUZ+ki9mPm7Ks8EOH/+uh3PA32Q2agPQ8Vsl8tJHCjjBQ35alWPZSPomvn
-	ZTmppzzwOSyn8LVqRstEreQRYknBddwXjdro3CR0qBxXg5ekFCyVGsnWiVL1gz1WxokJS8TTeZi
-	+5vpvyp+BBv7ZeVF1vQq5r0Mn4F2np2P8Okqj9IGzWDUrbxEqC2ylt6tYw81jYltvIYjVRruvJG
-	03x35y09uumezFJK4hvyJ72s2QGnRlah9SEGBLOUqbE9vFEleYyylOfMKdZOFJ08Egi4NcOPudt
-	GGWQOck1O9k1z37IdJSzKgUbtMIkyy52GimthZKCxn5p4W6s8reLzfVuiMpI9vKc3i1GzOTvkUx
-	LeNSlx+uFffASE1fqg9SYvTK4fhyW3a9NK308ybX3+lCOx5dHH0iURwZGZ3HWw==
-X-Received: by 2002:a05:600c:8b72:b0:4bc:8888:bee6 with SMTP id 5b1f17b1804b1-4bc88d50bb9mr28291315e9.30.1797166615308;
-        Sun, 13 Dec 2026 04:56:55 -0800 (PST)
-Received: from tmp.F0wy5Pnp1S ([187.13.132.50])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4d7a70sm150070015e9.14.2026.12.13.04.56.54
-        for <linux-bluetooth@vger.kernel.org>
+        d=1e100.net; s=20260707; t=1797171451; x=1797776251;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=muFgUuHyzzcbCW6ZChtNOWg+6pRJ3SFr6m78eVVRZKQ=;
+        b=2vpYXZWbqH4p+MxEoXuQ2LMydNF06iWljXtfFaDRQEAjhlGFr4eLGMJ3CEeqCGK0CN
+         uimsYMgl+Mp9QR0MEZUwlyXTI+mGkQuKV7LywHPYQM2vhrjjA4roLJjBihGLfUin56y4
+         bb7n7z0tt6zkWwvnjrKLe+Z1lvDrGISc5i0RD4IKRKhOsNRUfjY5CnXk3IoZZNApcmra
+         fXPtkh2d5B2L3Dw3FbV5HNfjdrmdKw6UqQJVwoCutF++kbez6DYHtty9UmmJvz50MUdk
+         bb16fZFMHnTAhWuH1lU5PLI5TTsTjetcdB6Ab5cmKTPsstX4DoORwZnTGCC8Y95VI20E
+         ao+w==
+X-Gm-Message-State: APuU4Z97J/Tg5vuwQPlYuXwNa0b/fVCbAeQjNakwysrbDkjmGrgtdNPr
+	lGpVBIUOWTDRKCtLHV9B3PJljKGApE0Aj2IIukegEHib9cfseSHUtKL97YbCzg==
+X-Gm-Gg: AZFdTZd2tAh/whcpg5JfrB0whnCiqzHM3LYOVbLTRp1FCbqCTlr78EmqDO+KvD0jmzT
+	CQ2TZ/9npC7UyQqWn5j8G5ulBu4YxF+8bRLfrRjs3cjuivUaTXA/MtWMS9Qk5OifFuos/o9pPvK
+	9fZJsSV4c48hPWj58KpULwdexkNE20amhNbFQAdtnhfUBiP7YjNP58Vtu0DXiF/KJrcXTQnACXm
+	sWT1qjK5ZJFBQtYJ3zs5/Tl5brX4J0CeTzlXfb0lUCExnN9VPcMYoVLhGOO0L5UdZ+rAIsxFHxs
+	9+yHP4jQcqvWkrbpX4MccOBCGS/HrgMByEx5T+66Huj+WCg/eqYb856F0ipSo2k4rn/76uFcf25
+	AgZl2d/fqRxCo67N2lQTKQn6Lvn0qn4ZFXKe6mgwaSZd8nfL7m84f03dvinCR83EGeV5/Wzra9P
+	aRp8atzMqc8QQHwTOfm3Az3DcGKrTL6ap57+vlcpmqgmzOmnOCQ9QKYZYytLebyoy6H+M0QB8Tt
+	AgUzkhu20/Dl+9V2yhDjT8II73s1LcODcu3VICI1B08RFoz7IFRhaYZbdXFsWQ=
+X-Received: by 2002:a05:6820:f02b:b0:6f3:61a3:9b46 with SMTP id 006d021491bc7-71c5fc3f2damr3589033eaf.75.1797171451599;
+        Sun, 13 Dec 2026 06:17:31 -0800 (PST)
+Received: from [172.17.0.2] ([40.74.204.247])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c6a0cdcb3sm2004865eaf.0.2026.12.13.06.17.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 04:56:54 -0800 (PST)
-From: Kyle Maclean <kyle@maclean.co.za>
-To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ] client: Report waiting for bluetoothd
-Date: Sun, 13 Dec 2026 12:56:49 +0000
-Message-ID: <20261213125649.4cfa909029d2@maclean.co.za>
+        Sun, 13 Dec 2026 06:17:31 -0800 (PST)
+Message-ID: <6b1ea8fb.6b960c6a.2f4dcd.b7d6@mx.google.com>
+Date: Sun, 13 Dec 2026 06:17:31 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============0176635331855650563=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -92,127 +88,54 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, kyle@maclean.co.za
+Subject: RE: [BlueZ] client: Report waiting for bluetoothd
+In-Reply-To: <20261213125649.4cfa909029d2@maclean.co.za>
+References: <20261213125649.4cfa909029d2@maclean.co.za>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-A non-interactive command such as "bluetoothctl show" waits silently
-while bluetoothd is not running, for example when bluetooth.service's
-ConditionPathIsDirectory=/sys/class/bluetooth is unmet. With an
-explicit --timeout the wait ends with status 1 and no diagnostic.
+--===============0176635331855650563==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-If the D-Bus name is still absent after one second, print the existing
-waiting message once on stderr; a normal start connects sooner and
-prints nothing new. If startup times out, report that the daemon did
-not become ready, and drop a waiting message still pending. Restrict
-both diagnostics to non-interactive commands to keep the interactive
-prompt behaviour.
+This is automated email and please do not reply to this email!
 
-Fixes: 0985a5943a29 ("shared/shell: Add non-interactive mode")
-Fixes: ae6dab107606 ("client: Respect --timeout when bluetoothd isn't running")
-Assisted-by: Claude:claude-opus-5-5
-Assisted-by: Codex:gpt-6.2-sol
+Dear submitter,
+
+Thank you for submitting the patches to the linux bluetooth mailing list.
+This is a CI test results with your patch series:
+PW Link:https://patchwork.kernel.org/series/1241919/
+
+---Test result---
+
+Test Summary:
+CheckPatch                    PASS      0.38 seconds
+GitLint                       FAIL      0.25 seconds
+BuildEll                      PASS      14.20 seconds
+BluezMake                     PASS      181.14 seconds
+CheckSmatch                   PASS      189.22 seconds
+bluezmakeextell               PASS      66.25 seconds
+TestFunctional                PASS      920.58 seconds
+IncrementalBuild              PASS      190.59 seconds
+ScanBuild                     PASS      615.65 seconds
+
+Details
+##############################
+Test: GitLint - FAIL
+Desc: Run gitlint
+Output:
+[BlueZ] client: Report waiting for bluetoothd
+
+21: B1 Line exceeds max length (98>80): "  base image: ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"
+
+
+https://github.com/bluez/bluez/pull/3040
+
 ---
-Tested on 736384fcdc45 in an offline Ubuntu 26.04 container, the
-release BlueZ's CI image is built on, with packages from Ubuntu's
-2026-12-02 snapshot:
-  base image: ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
-  CI image's Dockerfile: https://github.com/bluez/ci-image/blob/main/Dockerfile
+Regards,
+Linux Bluetooth
 
-Both trees build with the defaults, and bluetoothctl also with the
-configure option --enable-maintainer-mode, without warnings; make check
-passes 42/42 on each. checkpatch.pl (Linux v7.3, with the tree's
-.checkpatch.conf) reports only that it cannot look up the Fixes commits
-without a git tree.
 
-On a private system bus, both trees exit with the same status in each
-of these cases, and the patch only adds lines on stderr:
-- nothing owns org.bluez: "bluetoothctl --timeout 3 show" exits 1 and
-  gains the waiting line, then the timeout line;
-  "bluetoothctl --timeout 1 show" gains only the timeout line; plain
-  "bluetoothctl show" is still waiting after 2 seconds and gains the
-  waiting line;
-- the name appears after 1.6 seconds: "bluetoothctl --timeout 5 list"
-  exits 0 and gains the waiting line;
-- the name is there at once but GetManagedObjects is answered after
-  9 seconds: "bluetoothctl --timeout 3 list" exits 1 and gains only
-  the timeout line;
-- a stand-in answers at once with no controller: "bluetoothctl show",
-  and "bluetoothctl --timeout 3 show" running its full three seconds,
-  print the same as before and nothing on stderr;
-- the interactive prompt on a pseudo-terminal, with nothing owning
-  org.bluez, run with and without --timeout: the same terminal output
-  on both trees.
-
-Not run: the CI's functional tests (they need a VM image), and its
-smatch, scan-build and gitlint, which the container lacks; no real
-bluetoothd or controller was used.
-
- client/main.c | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
-
-diff --git a/client/main.c b/client/main.c
-index 1131c2ae3..8f1964c45 100644
---- a/client/main.c
-+++ b/client/main.c
-@@ -51,6 +51,7 @@
- #define PROMPT_OFF	"Waiting to connect to bluetoothd..."
- 
- static DBusConnection *dbus_conn;
-+static unsigned int wait_notice_id;
- 
- static GDBusProxy *agent_manager;
- static char *auto_register_agent = NULL;
-@@ -111,8 +112,18 @@ static void setup_standard_input(void)
- 	bt_shell_attach(fileno(stdin));
- }
- 
-+static void cancel_wait_notice(void)
-+{
-+	if (!wait_notice_id)
-+		return;
-+
-+	timeout_remove(wait_notice_id);
-+	wait_notice_id = 0;
-+}
-+
- static void connect_handler(DBusConnection *connection, void *user_data)
- {
-+	cancel_wait_notice();
- 	bt_shell_set_prompt(PROMPT_ON, COLOR_BLUE);
- }
- 
-@@ -4202,10 +4213,23 @@ static void client_ready(GDBusClient *client, void *user_data)
- 
- static bool timeout_quit(void *user_data)
- {
-+	cancel_wait_notice();
-+
-+	if (bt_shell_get_env("NON_INTERACTIVE"))
-+		fprintf(stderr,
-+			"Timed out waiting for bluetoothd to be ready\n");
-+
- 	mainloop_exit_failure();
- 	return true;
- }
- 
-+static bool wait_notice(void *user_data)
-+{
-+	wait_notice_id = 0;
-+	fprintf(stderr, "%s\n", PROMPT_OFF);
-+	return false;
-+}
-+
- int main(int argc, char *argv[])
- {
- 	GDBusClient *client;
-@@ -4276,6 +4300,10 @@ int main(int argc, char *argv[])
- 	if (timeout > 0)
- 		timeout_id = timeout_add(timeout * 1000, timeout_quit, NULL,
- 						NULL);
-+
-+	if (bt_shell_get_env("NON_INTERACTIVE"))
-+		wait_notice_id = timeout_add(1000, wait_notice, NULL, NULL);
-+
- 	g_dbus_client_set_ready_watch(client, client_ready, &timeout_id);
- 	status = bt_shell_run();
- 
+--===============0176635331855650563==--
