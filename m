@@ -1,63 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.204.71.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182765;
-	b=kqi7z0qxF8eX6t09ZWByBwfbnQ4vQLUiUHg0yicKdNuQPdCu3kjAZITMbOTMvwXY3m8U
-	 pTjyH/rHD7rf63xViRshDJQZ0Hc5b1D4sW3NP/P91Ku5Qj8S+owZrcQnlDZXHfxODvc56
-	 aTTsBzNC4no98GbTscqD+mCKEktVrtyKJzZU8UGzOt8kI8W+GdCFfr9FIrxusmkAkQ7Os
-	 gTuOyjzLWo+OAZWwdNia4KPdCNxidZZdn9hRLnjtEbhOb0hzVj4xpuOvsPGMyw+rtM1gw
-	 a3mLUPEcFyGVio5GkWKVZiWcaveDWqf3Mj+uFt6bMNZ7xTpJO7LMvIogznmDqlI61xw==
+	t=1797186421;
+	b=xwr1w4un5E/ovYNl0AmCCUDbf8SbN8Vx5Lw1Y12aY2oPmJvUT2wf5IO7T46+m+AzYC97
+	 3ItBVRsFDRHvg0sdBxlV7IR17QhQYcjZeq2A1jkum1RQv8Atz+ekSpgcokUdhalNpwBjX
+	 L/CUfVrLgn7LDnJpeJewypu2/YJzj2J4ob3QzPqp6OiFyRWgh/ciKKoZxHI2VGEbM4QC3
+	 i6wE/85Hmg05QOw7+aqmhBqCKTQSLmvAauO3Wqk1k4dKTWsb48ZP5BieSNz9aZWYOM+Xe
+	 EOof1rrEqOIvRvbPfCd/pI8WhTdCPHlou61kcUJ1HX8GT8i/O1IFICuJo10ERBIhT9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182765;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WK6nEtrrxuZBBq8Wp5s9MZNx98S6CQhOwmQ2iMRPk4M=;
-	b=J6tNN9eZx2WRkGCY+Tu3x/PlKCzRIF4Rfutq10Ekk2koBCuxgnC9xTJCETsEyUcGBRDO
-	 FGB1wuG86n7Dq8+spMAtex8m77hUfprGu2vU3tMe6Esrtoat6V8X/QRzo5B6h5M3MsSlP
-	 CpKR5QnS7XlLoyD8ya+s//Pvjh5DZRAa7374ctpqco8P9b/IzZnPnVPg1EWuix4mE4+ku
-	 1PEtBeAGkjbV/XJVSFFP9KTSBUkpqOzEO1kRVezKu2zYTHLdvwA92LLJ0kA/hsP43yk1n
-	 MMJhmlHfTuvvtxI2y5FwAM/3CnjqRXdQQMd04Ot/zmYIGzseGzTuIROLpIutZOymORg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797186421;
+	h=DMARC-Filter:Received:X-SECURESERVER-ACCT:x-originating-ip:
+	 X-CMAE-Analysis:Received:DKIM-Signature:Received-SPF:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-CMAE-Envelope;
+	bh=Zb/2C+XD6dqsJhbVZGphEjFF9HGhjdpOm+RHWhGD8VA=;
+	b=hgjgQwjpSrGc/VR2ggjmmvIAE7pgpm9/T4RtIvPEprI/3VgGlxGu8OHYf8mPXxmTjPm+
+	 ap3XhoN+IJv9NPWssx5aXF+nSkyQBkL9cswidUxvXA/1sAv5k2GKX8kQ1x+7Me5yuFmbY
+	 8z8/GIFyhHkOUyCDcYFdRX5YEfduU7hubCZ1jcXmwQtsL85CumjpXFMjr7SPRxf/4ryJb
+	 DwNaC0KaVc+xx3CZNWyfNkmatwVLGyrGiPjowcXZRl2GfpyQ1aqx5DeWNcz2iKSN5lKOO
+	 9TKj4UC49LI9YJ+k8TmOxWVP9B9EVF0RN6aUOjiQ2KJAFJFchx5j5Br1K0emyFK5Niw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eZgw/AQJ";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=mowerk.net;
+	spf=none smtp.mailfrom=mowerk.net;
+	arc=none smtp.remote-ip=92.204.71.171
+Received: from sxb1nlsmtp02-02.prod.sxb1.secureserver.net (sxb1nlsmtp02-02.prod.sxb1.secureserver.net [92.204.71.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FB8A606A31D;
-	Sun, 13 Dec 2026 17:26:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eZgw/AQJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FDBE1F00936;
-	Sun, 13 Dec 2026 17:26:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797182764;
-	bh=WK6nEtrrxuZBBq8Wp5s9MZNx98S6CQhOwmQ2iMRPk4M=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eZgw/AQJJuJ7U98rCNW5fPFfg93d0+xdvD7REJLHR+VUg905P0mn+HN/ftzO0X0JS
-	 yauPexzIjNIgf+2viaOiFSm2Xx6hSJGAUVwwByBBTKb+TTLsLH5Jc9PFah6rs13MKt
-	 RMcElUXWL3kq7yFYumTvc17pFlbrqxA3JEySc4vsITz9VrAIH+recAgHB2k2GIXAZV
-	 5LCCwORhaCkYhIw3BotUCZJYuIs+4pJUWsSItsz5FBGnKxPXeoi3pL7LfWFOvcWrsS
-	 kw6lVV9Knrh5mMTCX1pChehkhFWKHASXf/a9uycEWwRcQiHbr+YaUp84Cx0FljVcFd
-	 Rz3bCRI0sRNJg==
-From: Sasha Levin <sashal@kernel.org>
-To: "stable@vger.kernel.org" <stable@vger.kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
-	ZhaoJinming <zhaojinming@uniontech.com>,
-	"linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>,
-	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>,
-	Yun Wang <arsenova@a7snv.com>
-Subject: Re: [REGRESSION] stable 5.10+: hci_qca oops in qca_close() on unbind; please backport 21139b3ac62a
-Date: Sun, 13 Dec 2026 12:25:43 -0500
-Message-ID: <2026-12-13-1-daily-reply-0001@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <G3Xw3NyPAgmXZsDjQH4tU2uS8QdQspfzFZ7_gCKdCbvxt2UOiN87itpBBIrEBVvbcCqNSAy5pguTtfkeVdjuQUXKO8t46Xq3bloTNrM2fqI=@a7snv.com>
-References: <G3Xw3NyPAgmXZsDjQH4tU2uS8QdQspfzFZ7_gCKdCbvxt2UOiN87itpBBIrEBVvbcCqNSAy5pguTtfkeVdjuQUXKO8t46Xq3bloTNrM2fqI=@a7snv.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FD3F606A327
+	for <linux-bluetooth@vger.kernel.org>; Sun, 13 Dec 2026 18:26:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FD3F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mowerk.net
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mowerk.net
+Received: from 64.189.205.92.host.secureserver.net ([92.205.189.64])
+	by : HOSTING RELAY : with ESMTPS
+	id coGbxWXN6KRRWcoGcxeF2s; Sun, 13 Dec 2026 18:25:50 +0000
+X-SECURESERVER-ACCT: 92.205.189.64
+X-CMAE-Analysis: v=2.4 cv=I8rw19gg c=1 sm=1 tr=0 ts=6b1ee32e
+ a=CBZFPsu8XN3xZqRUUnmjPA==:117 a=CBZFPsu8XN3xZqRUUnmjPA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=hmkcLg2-ik4A:10
+ a=VwQbUJbxAAAA:8 a=-38Avk4fAAAA:8 a=EWZpLmXOoLH3w87rD7IA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=qEJGOrSQMkVTVZfT2C9t:22
+Received: from mo-e15-eos.fritz.box (p54b43e1f.dip0.t-ipconnect.de [84.180.62.31])
+	by 64.189.205.92.host.secureserver.net (Postfix) with ESMTPSA id EBAF9DED;
+	Sun, 13 Dec 2026 18:25:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mowerk.net;
+	s=default; t=1797186349;
+	bh=Zb/2C+XD6dqsJhbVZGphEjFF9HGhjdpOm+RHWhGD8VA=; h=From:To:Subject;
+	b=ZyKIp1xx+IWzFuSucapw/OQl7CM0fUWe0Kd2eL9IxXRAhPCQ1z58rLc11kHDRIYmd
+	 bxll1QxpkONzWFj7oExEMgQGw+o7DGFERSufgDOWiJtqe79v8ktXZje+BCe/+TIg+V
+	 IcNDEfMFH026bIyK48xcR/OR58TRom6s6RCUEWzmIAIgqPqdoJ5Gyu+OXxVeqDQbke
+	 qgsZ0Evza62xa3IwOffEeHMBkjoNComxZ9Z8INzawCR0J4RwcZC1iMOscRbHCOdADh
+	 Yq6SU50CcRuf6Nl8s/DzyH2DkRAB33EUrHcjmIgH2c5CHHaGa6pTovAh5G8RvNrpAK
+	 HQaA7JB7w3clw==
+Authentication-Results: 64.189.205.92.host.secureserver.net;
+	spf=pass (sender IP is 84.180.62.31) smtp.mailfrom=mo@mowerk.net smtp.helo=mo-e15-eos.fritz.box
+Received-SPF: pass (64.189.205.92.host.secureserver.net: connection is authenticated)
+From: =?UTF-8?q?Timo=20K=C3=B6nnecke?= <mo@mowerk.net>
+To: Michael McAllister <me@michaelmcallister.org>
+Cc: marcel@holtmann.org,
+	luiz.dentz@gmail.com,
+	brgl@kernel.org,
+	enderaoelyther@gmail.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	lumag@kernel.org,
+	markus.probst@posteo.de,
+	mka@chromium.org,
+	phone-devel@vger.kernel.org,
+	quic_bgodavar@quicinc.com,
+	shuai.zhang@oss.qualcomm.com,
+	zhaojinming@uniontech.com
+Subject: Re: [PATCH v4 0/4] Bluetooth: qca: Power off WCN3950 safely
+Date: Sun, 13 Dec 2026 19:24:52 +0100
+Message-ID: <20261213182514.1145238-1-mo@mowerk.net>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179571958163.81221.3368253997777320112.wcn3950-poweroff-v4-0@michaelmcallister.org>
+References: <179484638195.54009.1916641645532262287.wcn3950-poweroff-v3-0@michaelmcallister.org> <hvwqozj3r7n7igxw5qogu7xxya4fkhqanb334sroj37ufzdizu@qarvtlkkulmj> <179571958163.81221.3368253997777320112.wcn3950-poweroff-v4-0@michaelmcallister.org>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -67,20 +86,24 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CMAE-Envelope: MS4xfHJkcBdvR3DPmYDFqR/R6nrTryWTIwaSM82M0DjVl3P+LgSBA2TXosHIIE1qnNCUIM1ydeaJeqkdXs7R6FVXzpA5NqKdTRgmeLeqQEGb/Nz4W2ZFqqje
+ 19e+B3ravmxEK34ptgSGjvzXvTp0cJBxIhAdt8ZyuXSPUG9SjSmWJbxXj/lfZ6pRuWBjlxAVq8qhE+keXOpuVQBDzXmSok0YGQDlg3FPujDo4Y8idN9mRxYy
+ QAih8Q6pnnU8cwoX4rBpBckvRnzTXmbn2CKV5SoHSBJI5gEeTCGLTzrULEHEnvXjqMhATjDK0DuDVqQwcTFkWLiHwPHSUxPBXujWyvVfBq6mU3/aPjzSRSBI
+ tC74H5qFmeWuL6GXN5L2uS/pxhWHZmjJppYLA9tDDskwmMEQKhuY7Z26DeOjGwQoq0seolO1ldSDFor26eFRMKv9yTgLCDdXIHFlUQW3SynvA9+aw73lipqO
+ 9EFhBN1f2ymPlez+Bdhr85k8eGZ5fGeso+xR7ohSJmgfnWCOKJbSFXhXq9he9bLwIzxK//kH5uUiKCy8B/P4wEU5MH/8TGFqGvzJa93ezC/yWEWfbSS3cQGF
+ E4Ig6pycDzD9U+dOtFXaEaGCLcsHG0Qe5elVr3GxN/cimw/F2ow49U+6gI3RtwNE8P2WuJ1zjhZG0CzPOogge019YgTZED8++sFPUQbX1RCZZ+xww/6Tgbx+
+ 11J8V3nV1zM=
 
-> Please apply to the stable trees that have eeca795cec6d:
->
->   21139b3ac62ab1599d22e5b33cf571f9ea4193cf
->   Bluetooth: hci_serdev: Fix use-after-free in hci_uart_unregister_device()
+On Thu, 26 Nov 2026 18:59:41 +0000, Michael McAllister wrote:
+> Bluetooth: qca: Power off WCN3950 safely
 
-Queued for 7.3, 6.18, 6.12, 6.6 and 6.1, thanks.
+Tested on a F(x)tec Pro1-X (WCN3950), backported to v7.4-rc5: vddio
+drops on every power-off, 20 of 20 Bluetooth off/on cycles OK.
 
-> I have not run it on the phone
-> yet; I can test it on 7.3.y and report back.
+The retried firmware download is probably the late baudrate vendor
+event, fixed for the WCN3950 by
+https://lore.kernel.org/all/20261212220803.571116-1-mo@mowerk.net/
 
-Please do, a test on 7.3.y would still be welcome.
-
--- 
-Thanks,
-Sasha
+Tested-by: Timo Könnecke <mo@mowerk.net> # F(x)tec Pro1-X (SM6115/WCN3950)
