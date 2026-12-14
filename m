@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269334;
-	b=Dx479hFbGV0D5yEq7dJ/dGgF+kBrK4iUYyTQ8ANZYaMT7YJp1pH/P3FzW12//UPUbQZ5
-	 z7KlM1aXhl/tNXIlqrdRfm8TCaQ6OfeP71mPwLjqbqMuVQscEb8EkE46iYmf7lXlxQOHt
-	 5Ch2FMznPQOCcBgXiQ8AGS5Mrvg1b0l/Mlei+9kJ073vUpG61AJx21WIK2AMjPSnoGLA/
-	 2AL5najsXBGc4T5asZdgQQ+jc/2MlZAfgLOREwcIckfYYiWdZsZqpSqkK8CbKaAMd7qt8
-	 sl/MkchbnhMO+d3v1dSVCWuM8pdv7n4Jt5izRmP4WOeOzyl8mGtEr3gn1Cd5pttCkgA==
+	t=1797269335;
+	b=hNF9FkmuyOYT3UOAauwogu1SIEP+vQNrwmWsRfCVxmbBLzdWNVj6SBKW3zZ6hG33JqKT
+	 kOpDAj8d9IPUpE9Hp67dL8qeWAAXm0Pt8x50R+3KETbgZsfWJiAEcEFj/I/h/5/eWr2Q3
+	 IJlOn0mTo1IGc/u2TGHUWQPzm1W0f7G+Re+8MKEMI1I612oCXDelZBai2GHdGHyiZ92lI
+	 YWgVlHxIPfsMlWmsFE6NTkVqTjFi+sEI6KkYHSwrtczA/eRC0a49JWRx57rTTiPODPvGS
+	 +6clkRJ+jK11/t77nnhseTOUS3ZRyMsa6rqMtq+WO1NnRrjwObNASlMAOZjFp1kMASg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269334;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269335;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Rip9RC6v9SpIDzB9HnzI4yT3y6DcGUuRfRWNKvHLG2Q=;
-	b=dohSs4nB3LNbRkNT3eG0i7MACpy8FlqZavwswbtWAkiOhp+QwwpeyvcX0chg6nl3uMjn
-	 c5mPHhuPYGzpA78d2ACp7UC3ShzLuKCchlnGtGhm9pbpV+uC3AxIZb7ZoB+WalVoLuZK6
-	 vCFV7+Mqt3vgOgmaJMqxeKJ4W8YEuWX8iNI4S+MeH4WkqOV59qWiJ0tT8tIMlb1I95Mes
-	 hgzwLCb7HhfuneYmC/OJWBSc4lpe7WNFnMi/mWXQNtiGlR+rxfjxeAPxHEys1noHJO1v1
-	 Lrp+/S0zyCgE75mk+J4BRZwBaCtCXvGauMOj+hXqVUh82m8pgGQOXrtJBVUO5TN6veg==
+	bh=Hi9flXpxq7VWtSHN7wxF8Z4ZF7HDwKl+s7BqLk9Opq4=;
+	b=TNRcaxKjIfbL25hcXj1jNJzjCs2kFN7aJxrs2iz4tHr0rlVMPaCHVNKuQmvVUjVn7HTo
+	 brhangpejuiJx4NxdPhFF3T+6dZR+t4iBoFdAxjVFH0l59F/63UoJdEpAG9h3of3RTIQ6
+	 hq4piXzEyyiBxGLsXs9dYj75nOLRBEVO0G7rk2ZV5DfPF6/T7jSnN32TREQqivdMSRjWM
+	 nY6Z/zqOsvaL4RsKWF1bgTbO+X8JLwmmW5PEsamLDxB1EJPEb2Se5bP1TVZd4BtH0VVtV
+	 WVijMyc1youI9Xiitgj8Q8sF/UVfIntdcsdxa02NgdeLo9rpnWdg8kAT+pnU32lgLBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=erz1g8EZ;
-	arc=none smtp.remote-ip=209.85.217.48
-Received: from mail-vs1-f48.google.com (mail-vs1-f48.google.com [209.85.217.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ogbq9f0l;
+	arc=none smtp.remote-ip=209.85.217.50
+Received: from mail-vs1-f50.google.com (mail-vs1-f50.google.com [209.85.217.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 896F0606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A0F606A334
 	for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 17:28:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 896F0606A32F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33A0F606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=erz1g8EZ
-Received: by mail-vs1-f48.google.com with SMTP id ada2fe7eead31-745497ac8fcso1362420137.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ogbq9f0l
+Received: by mail-vs1-f50.google.com with SMTP id ada2fe7eead31-7db1ef651e3so2141726137.2
         for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 09:28:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797269333; x=1797874133; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797269334; x=1797874134; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=Rip9RC6v9SpIDzB9HnzI4yT3y6DcGUuRfRWNKvHLG2Q=;
-        b=erz1g8EZe+v1ECN6uYQbpYa74c79iC9edGv+ewpIViRFPYfQIOil5l9L9FKf/ckJu6
-         2kpTa1w6AFgBcIu3TFOJi24Q9+P9/J+k/UMyybwvv/w+rgyXK5anXVNogZul7kiuTtsI
-         WddDGAWUXk1plD44IasZT7nvdkfIhObte0WqPkakGyIvFbuOZ5Qgf7tOPNCIfvTLrMTb
-         solwQ0/+Gwz9dJIfW2it9DIuOWz7J8deiDdzZ2R5Xw+XAEhdHP5AIeFqJG4Lscc5B6lT
-         qjvTE5cAMxUxN+9R+NYTZC9sNbpGASwJYg966x8FWKJAzFl60CfUofZ3WyENwkUZ/tRu
-         qHXw==
+        bh=Hi9flXpxq7VWtSHN7wxF8Z4ZF7HDwKl+s7BqLk9Opq4=;
+        b=ogbq9f0lwVllyx88MsMd33zwRgduhJASDQWBf0VpmStZDjxm/kHxtXzsJoBWS2c9HB
+         WKsMzEaxpRASyOhLc1K/G7MJ8pWC5RFIt5LMzbWHhr5qsl7c7Zy2YUkFVFo24vuVQTht
+         qIIerrFKsbLUzqzkCL6zI+bz/rMtI44jihPxrxsBfcItj++1v/BiEDvJLcK+evp/kukF
+         bs+j2GUa5X7FjLKgVTWHDgmVyw3KL1oM2PcmGJFvruD3+p6bzm4hsxi4QwhyG68jPX/q
+         HFmDNMpZVxaJxZ3NwdrFkVRAHKJSE3rs3v64EWA+4a/5G99DtdbVuPGhw4hIizIoTSLm
+         Gwlg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797269333; x=1797874133;
+        d=1e100.net; s=20260707; t=1797269334; x=1797874134;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=Rip9RC6v9SpIDzB9HnzI4yT3y6DcGUuRfRWNKvHLG2Q=;
-        b=BJ5z4pdwrTl91C0IXcY1SfccFL6WPxhhYKMnze2PbLxcrIalV7By2Hkm0Gwz87O068
-         kV34c6Ly3RJPDzwAUSgvB/QW2EmfC91xV1oN6n0Lk6d3X1vJ2MMCpRDH40VV2fXyBwPl
-         mx7mugaTBvHrFUx7ukvk5sYQBd928wzCx402ygB9OIwTdFUMxYP6xVP4Ly9eVFErQHr9
-         oft+9V45Ax+OBYPi2gbw25JLc5cg+8XDuWHt7ZSeYYGS7gBp+Iu/6LPldPHMWJDY2xqF
-         0yxSJcZSzGqlNOatqUDZGiqzoAx98l6o9yG7WRB8kChrcyK7NeeVbRxIiBilrVQHr+Xp
-         Sqcg==
-X-Gm-Message-State: AB4q+uG7mz/fY5boU9Da+vD2Io4jgQw+mNaC68rprj2DUPJxQRQXNxVK
-	tmd20idwKgx0gzLZ6yxgvrJQSpvs3bhJrghRj0fPyo3RMDRzmuVGLECEBpdexJF0
-X-Gm-Gg: AZFdTZdf8PmaJXSbU5b/kmgoLrJOUvAEecj5tlSdc5wuF5AUHBPYMpzo8AUuCLl4x9M
-	6rSyXe+7vEvW5xIBkB0+z11GmBlNDdumQqnjX9RYJ/cNpbatD8xUUtfSsX1SK6efccsBsXSFzRh
-	fpfxvxQlFoJ3XO1p4szEcGqVKupbOWbKnofRx0wVQADS1ADD6XUWD6OYi+nwgAx4ldvg2o+pmU6
-	nI5ipeAT7aSUJ5EMx9FlXtmxGyYRhrwYJ2TDlRoKlt36JyottC7Qe1Nrsx7HjwipK5EfYCvskr8
-	WBSUBtnctXAXmTKmlOjkGoWcSnKjWVewiN34tjRxPuSIEIo3++Vx+1VRFfhEjKlagdcbn9xEaFJ
-	4IcPR9Wg+nxoWbdprCwlSRcojRs6AavZaJ+y7zvRa8gUCXigD9ASCFcDyhEhSTQ3FkoO82ExOj4
-	0GenHz0YnLLLKaSiDXgMGrKtLxlLsHTD5/rfxGvW1PzvRiPtTrV+YpOrVAEiE33baU8jyx12No9
-	mNQf4Y8pmXCwOEZzqfkJsmTqAaevqr0I6AxG+r4GBB2+f11Q8ggJ4l4Ww8Kw2o8Ulxz8O2m1Gi4
-	Tb0KwxcwNiGyWhJoWA9CbRe4BAHI1CzfdJpAr5BDkk2vRR1l7Fh/8rZnkd7FckehXTkrTwMvlA3
-	ug1Vui05f/qC4+Dxci5YIvlWpoAwTqFWdDAcro33+FBFqiNvQ8+lsIF4=
-X-Received: by 2002:a05:6102:50a1:b0:7a7:1db6:c769 with SMTP id ada2fe7eead31-7db8e14ce90mr3532995137.22.1797269333394;
+        bh=Hi9flXpxq7VWtSHN7wxF8Z4ZF7HDwKl+s7BqLk9Opq4=;
+        b=O+a6dR2VykbqtuCqz8PxJJ5yyS3PFZu2SzyNq77ax/TFE0+RSQrIATZgKBYbB6oS/2
+         HSQXU2UEQTK4iMGGWGbRJSNghRD8oM21NDgwE7y2cWnjY80xlEWxHHaSUW2SOXOXlo8x
+         GuStGxlLmAMhsgx03NjhTDO0zI/2sl6G+EJmrem3Q3BLYhGfmOyN25YEas9ZSI3zMTjp
+         kfZHaZH3QCCNFaWjOHXnzrTnFaosQv0noXt3BgAHPmKRVetdy9aOJNI1Gh9E3HAPaY3t
+         LejO31pqUGICKO2bVZUzoCu6HUkRT7eRkTdZ3jz7Wn8fJ51n6e+whpIZGhG/s2+6tfcB
+         7Lzg==
+X-Gm-Message-State: AB4q+uFNB5uk1OMoHGRds7qQupE/ivQfWNXzHq+2Lyfx+ueWL1JGjf9M
+	d1jsQdQBl9n2efowciSjw9qnHPSUoOPA00jBbyz8fZ02szFyt0Re1FlUxbR3jMVm
+X-Gm-Gg: AZFdTZc4q8ZkX4DkCKchhfku+9KBt0cZiuWBiMrXzyMh6amFlrPnWD6Ws6G1FKUj1qq
+	krBKRbqn4nbhMdq0OKg8sg5H/4n/CLpdR7Bw6LoMYsnJDP6w8oKjfALhl2nxN2QhsggDIN0OVqN
+	boeVT/uqNXYk1TVpgEbEOTIaLnGrO7jshicQvjr2k37FdpWGATAHhGvQ0ju8hhWo6+BkJTluAo7
+	CT5S4QbrwjxFhlKmIM4lKebbGBgPCt+TS/ElJbuXS1xBnEiRiK/diou7Wb2zJsZXPXzQRGgNhhi
+	TpPZ+No4OSAR/L+yS6iE1LnM31EDciVnXkA/XA13coh8NVx50ZWhPkmMHht6QySv1eymHsgEFnX
+	3iLv4i3XfYE7zbquxeOpTvKOqmGSAJC2wu+fnNe8THaKfxa7JFyGsDhJcHWZdzIaboZOopJPFkv
+	91slBN3eXao0e+3uXcUJMFqbl2A/akyzr036f6TGvB/xkzo9ziUa/5uqDL7OS1oDdap5wKYScWZ
+	5kxbD3LL5gLAuxswldZfgXDsLO7saSS7AnDhFkzmydWnDpD6mBWiL3Z4BMnd3LTSxcFLxFSflqX
+	Jvlii1vpxhpwjoOg7pqBSNu8PT0VCyjZBjwX/KOn5tkIupYNZPRFq1Q0ofU2nbbAKCfOAH+5HHQ
+	NZOfF89YY5jYvgLlJLJYFxJBt2HuWfjdRvV3qw443MjPitsurX3CJdcM=
+X-Received: by 2002:a05:6102:580d:b0:7db:2005:4c17 with SMTP id ada2fe7eead31-7db8e1a6419mr4060733137.31.1797269333998;
         Mon, 14 Dec 2026 09:28:53 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a147993d8esm2273169241.5.2026.12.14.09.28.52
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a147993d8esm2273169241.5.2026.12.14.09.28.53
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Mon, 14 Dec 2026 09:28:53 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH v12 1/3] Bluetooth: MGMT: Fix discoverable timeout not disabling Inquiry Scan
-Date: Mon, 14 Dec 2026 12:28:40 -0500
-Message-ID: <20261214172842.1053796-2-luiz.dentz@gmail.com>
+Subject: [PATCH v12 2/3] Bluetooth: ISO: Fix BIS receive QoS overwritten by the listener's
+Date: Mon, 14 Dec 2026 12:28:41 -0500
+Message-ID: <20261214172842.1053796-3-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214172842.1053796-1-luiz.dentz@gmail.com>
 References: <20261214172842.1053796-1-luiz.dentz@gmail.com>
@@ -100,52 +100,43 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-discov_off() queues set_discoverable_sync() with no pending command,
-which since the commit below fails the mgmt_pending_listed() check and
-returns -ECANCELED. HCI_DISCOVERABLE is cleared and New Settings is
-emitted, but Write Scan Enable is never sent, so the controller keeps
-Inquiry Scan enabled and remains discoverable once the timeout expires.
+When a BIS of a synchronized BIG is accepted, iso_conn_ready() copies the
+QoS of the listening socket over the one of the hci_conn, discarding the
+receive parameters set from the LE BIG Sync Established event. The socket
+then reports the SDU the listener was configured with, or 0, rather than
+the Max_PDU of the BIS, e.g. 0 instead of 120 for a 48_4_2 broadcast, so
+userspace sizes its reads wrongly.
 
-Queue a dedicated callback which updates the discoverable state without
-depending on a pending command, unless the controller was powered off
-meanwhile.
+Keep the receive QoS of the BIS once synchronized to the BIG.
 
-Fixes: 302a1f674c00 ("Bluetooth: MGMT: Fix possible UAFs")
+Fixes: 0a766a0affb5 ("Bluetooth: ISO: Fix getpeername not returning sockaddr_iso_bc fields")
 Assisted-by: OpenCode:claude-opus-5.5
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 ---
- net/bluetooth/mgmt.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ net/bluetooth/iso.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/net/bluetooth/mgmt.c b/net/bluetooth/mgmt.c
-index 24bab42e28ef..0bf9c923c64b 100644
---- a/net/bluetooth/mgmt.c
-+++ b/net/bluetooth/mgmt.c
-@@ -1058,7 +1058,14 @@ static void rpa_expired(struct work_struct *work)
- 	hci_cmd_sync_queue(hdev, rpa_expired_sync, NULL, NULL);
- }
+diff --git a/net/bluetooth/iso.c b/net/bluetooth/iso.c
+index e945bd2b33e5..1ce321c9afa7 100644
+--- a/net/bluetooth/iso.c
++++ b/net/bluetooth/iso.c
+@@ -2605,7 +2605,16 @@ static void iso_conn_ready(struct iso_conn *conn)
+ 		}
  
--static int set_discoverable_sync(struct hci_dev *hdev, void *data);
-+static int discov_off_sync(struct hci_dev *hdev, void *data)
-+{
-+	/* The controller may have been powered off meanwhile */
-+	if (!hdev_is_powered(hdev))
-+		return 0;
+ 		if (test_bit(HCI_CONN_PA_SYNC, hcon->flags)) {
++			struct bt_iso_io_qos_ext in = hcon->iso_qos.bcast.in;
 +
-+	return hci_update_discoverable_sync(hdev);
-+}
- 
- static void discov_off(struct work_struct *work)
- {
-@@ -1078,7 +1085,7 @@ static void discov_off(struct work_struct *work)
- 	hci_dev_clear_flag(hdev, HCI_DISCOVERABLE);
- 	hdev->discov_timeout = 0;
- 
--	hci_cmd_sync_queue(hdev, set_discoverable_sync, NULL, NULL);
-+	hci_cmd_sync_queue(hdev, discov_off_sync, NULL, NULL);
- 
- 	mgmt_new_settings(hdev);
- 
+ 			iso_pi(sk)->qos = iso_pi(parent)->qos;
++
++			/* Keep the parameters of the BIS reported by the
++			 * controller once synchronized to the BIG.
++			 */
++			if (test_bit(HCI_CONN_BIG_SYNC, hcon->flags))
++				iso_pi(sk)->qos.bcast.in = in;
++
+ 			hcon->iso_qos = iso_pi(sk)->qos;
+ 			iso_pi(sk)->bc_sid = iso_pi(parent)->bc_sid;
+ 			iso_pi(sk)->bc_num_bis = iso_pi(parent)->bc_num_bis;
 -- 
 2.56.1
 
