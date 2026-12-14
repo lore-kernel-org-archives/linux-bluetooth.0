@@ -1,85 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797288216;
-	b=ChtZhXXNvY8TJ3cb3Mh2SDbzBRwYyy2CJbMmPCgsGfa3Ar377S2CA1ipcWVcffOaUGR4
-	 w3ngflJBORw1Pxrma8lv1tmnIiDB22oMy3ZQks9QUaVUJ1s+QPHxV455K+PcZ/GsvP8WI
-	 ZdAo/3ksSQXFcnX5xojCPIGgrBs7PRROWZrwOMH+wupYsSJeaJjAtqH2+HoxpgvoNba2u
-	 NvcqzKxtb9UVeP3yIoHnFVu0UdYDcqBDSBAGJsLCaLdvhAssnVgt1e/td6H6n/u8kvzUx
-	 2RFnnjZcmH6cpKSbaxgrYwVoiZLq/t3RlcfcBe18qyD7xkwiI/1EIbFYZZCYNGExVJw==
+	t=1797292588;
+	b=Iwf4OaIL9rmQFyzOobDhID34/gMBsPVcRzwqLpDazQzO3It/iDjG46ozc0ihD3hqT/OB
+	 TMS8R+GO5XheVd8RYhuYVnRMY4YxhyFcDIXmUTPGmnBLK9eOQ/eKby2WYU/mg7GYFz/47
+	 cO+7y5jxquLeS6Wsz4zRStnhU1vzNmavcLyDP5LQrBJm6xlGOJP/rNLBo8SFrb6R5YHOY
+	 pmGmCB1l4wgAr8C7EGlZYUphGGw4/ioL35+VNwLrUkzFhCMnr+gbFIMs7e6TX3etwC+Kq
+	 1evJTlbypQ3wdJT3uH/ohFX1bIw6zAkMn4fwjd2Ef0g6P5jpwHrA/GJKSXus5iTKXxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797288216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797292588;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=8Ld80RtP5h2O2ZbNwMxE1PJvXRdM1FTz1BcjCAw8z3Y=;
-	b=S3lzMk+mlqKXmhhZPN4q/RrkAwr7y9/LMahHiKeuVPYXo9VSpZ7Xo0iWzf1sgKgOTDEA
-	 vltswKKj5iAU9bvsYzfcdeRIsnRqq1jwPeQBfgKBB3Eoh4fCmm0Tm9SuhBma3rTL9OYXb
-	 zk+ZAAECNSXwlHI6iBtHSTvCk9FDqiMqKaqpOvBEUXWj39toQTY46aMFRl6Nja/KxEx2S
-	 Ph43kOICGSmpRKY2/nMhEoSD96gZizYtsMzvoZE+o+CpP+y8QG1rvliqGGt/ri4q7Nt1/
-	 OKUvOWMT7N4qi4POBPhhELSD+t7LV1MXyY1PVQp0qWxgX7vKtzNoJf27zF8tX7fK6DA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=votmjT/yWMjwsL+aJigGcohHH0Lqw0O47u1oaXioJJg=;
+	b=c37qiledE+oxDPS7SHfHAJpgi48n8ipLEtXSnnSz4n7UrqdBUjXgbrMqpHQzhZ42NVTz
+	 jT5AkXGMGsFupTCSRAe/v95p4TOT9dzi+DyElFCsm/0i8YqN4CoiL8PY9GdpNi4sEbpOS
+	 tXGSd49nyWPfxT26KaNL7wubsV8qsBC1BSVpfZ0FNWyit2lp5U7cIysw4WekaIxCqlEPZ
+	 kw8Q4oeOJ7lEfuTWMr0AeV0NbLjcy4ZvAOLiNUfhCizG3tko+5H1VjzmFNIFDwh2yePwy
+	 qB81vdV2dmU4dgXKHiROJC4qIVPp4xzjAD7cudGLQTu/KXrabxRBJ61a+erYGH/ovMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="NY/WXa/v";
-	arc=none smtp.remote-ip=209.85.222.174
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=yoHbNszF;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8844C606A31D
-	for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 22:43:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8844C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B026F606A327
+	for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 23:56:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B026F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NY/WXa/v
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-94bc68130cfso12611685a.2
-        for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 14:43:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=yoHbNszF
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f03920c477so1436715ad.2
+        for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 15:56:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797288214; x=1797893014; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
+        d=kernel.dk; s=google; t=1797292587; x=1797897387; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=8Ld80RtP5h2O2ZbNwMxE1PJvXRdM1FTz1BcjCAw8z3Y=;
-        b=NY/WXa/vrJiv/oKiR3tqXoUHcFU8tTn+mYYDVsJwtGGQ1aaZBbvV/AOBCNrcmOjboZ
-         5Q9wix3MDhXY1QUPdSbVlFJUG+Vcge3UGzIYSxuNt6RIOSINO+8MSOx9LJ4tQj/bEoJF
-         nQa5PpV2ebk4TEpdCb5iyi09u6LqiuHKNps3uf8HVt51DYwqNmX3jVIPIto2AbRIrDQh
-         hZNrX0bKT3vEGo8qMxV9Wb0bLkuxxhxxZaE0hgYOJpgDVQCIgT2DaG0J7p/XTcOHpPP9
-         1jUBqEiwB46FlImtTGIQrQTtt357bWHMQu4TpRk7cl8XPCbs8LfEe4n5M4PLnzaHtRBb
-         yC+A==
+        bh=votmjT/yWMjwsL+aJigGcohHH0Lqw0O47u1oaXioJJg=;
+        b=yoHbNszFHYJRstJZlfsA4JuI7aEc+dqFbm/YLfz7D++3RAUcdNXs6GMPQF1a1F9ZHP
+         0fdxt1dWeAifOGk6WKFjnduziLs/PmYZ8hwyugm4zEM+RRu0qWWySu5jAqvt8yr4Gp3I
+         AuHubM/K8cMfH6096NSwFgiV9L60SjczijMXinleOaoOGuH+KtW5idklvBmgoLn7CxPa
+         TEJcc0r0m/GreVjpKah5ZMMJmE8wcKeOVY71XEo0zmF4ovWeSXRs5MtIXI4R8Q+hKbau
+         YsJlKTbNkJVmNJ17fsfBw6cxWBP3zIkGq3UNPIES8zrSRXcueH9+nXgZCdy5KMA6NkN/
+         QLaw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797288214; x=1797893014;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+        d=1e100.net; s=20260707; t=1797292587; x=1797897387;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=8Ld80RtP5h2O2ZbNwMxE1PJvXRdM1FTz1BcjCAw8z3Y=;
-        b=cedl15iQFY5/Ddc9JgjPhB4cLyz8f9Rw1ibIjbL21h2czjwiQ+gIvJS5xBB2M/b2Ne
-         FeY2KlAkf2djq1lUiVxwO8SMONHzgngIGr6D/wy/t014s1a8RTxXDwMNApGuJsQZ2R1x
-         g8CKuKfsm5df+fumvzVG5/siu9c2XHMTEH9TQUYWpZ2HhbE1j2qiCw1liphbxb5pwXTd
-         VMZuvssGrCztWXPzDEQWtOyYBbk8NUmcEQY/pZDaeNWwx6uYK/aDZZar371vY1suH1kc
-         r2Pxu5HbWLkDAdnF+5s2R6X66DDEIJvzWT93aTTN5hcpJ0B4owWQqngQURGqVcoeG7bv
-         1aLg==
-X-Gm-Message-State: APuU4Z995b/ZahTjf/bjw/I5p0n2TnnlU+9dOSRsmsFuHbrNs703lwVn
-	238W8p0awm83ciV14ZfUJWCIYIXGgEO+JBEH7kbbmiBW+a7QVbIOr9oq5dB9TQ==
-X-Gm-Gg: AZFdTZekyWdFo/6BkTmmsBGMGXkGb2DlT0Rem6lI/gMWFJhDJlClEl9Xheo9t/jYMGR
-	7zO+iEjtW1oX4LYUQtuxiZp3ldxg4brCXw2PF8xQnZQaKVgHaAsqjBE8sd6P3xIaFlUpq1n/DuV
-	WZVV1JiT/XWhFIe8vZOMl8hzE8oFXmHABC3TnVd/VA4PtFd+PSp5NzUbDCCbmfAuRHaygWJvudi
-	X4w7O2TdetgC3HRGC7UCfAI6vR1GvkYXR46ebivo+OWMNUlw8z/uBG+TucdYZeDWUYjIpG0SHnH
-	Il0cqzeo8/FXUvfnyWNFJd3LGcvL40X+GwsADJFcdEaNugn31hR6uoAyCkTllppPUediAsl6Q8j
-	MZ1StJlp2EVrCEF6JInmOZmj0pm5oBAw4JDYuVyxIxaFm7spEM7kkg2bV2vzZnoN0W+mUi/c8mA
-	25zkE+4EaOSH8AU7SfkDgpPkOojniGlbxkpm89oqPgtVJTANQbrW0BQTcLF41k5if5hRwOl3sjv
-	Kz67YBcfC4sV+7w/V0bN2SoXCWZb9jR2fXBdXfqKAzwrkM+pTVva6r3XZIsvKAc5IqBeJkYovmr
-	mTwwLQ==
-X-Received: by 2002:a05:620a:3b07:b0:94c:773e:aab8 with SMTP id af79cd13be357-94c773eaee4mr822096385a.66.1797288214339;
-        Mon, 14 Dec 2026 14:43:34 -0800 (PST)
-Received: from [172.17.0.2] ([20.55.87.51])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94cad73065fsm30580485a.21.2026.12.14.14.43.33
+        bh=votmjT/yWMjwsL+aJigGcohHH0Lqw0O47u1oaXioJJg=;
+        b=D5Hmx0A0aWRJbZbDzhK0SU1xQox00DKITi7Dw3rl6478t1oeAM8GgUtaNlYT+XCxed
+         SU/rdBmiWOtVs2bfRK61lQJ0nmMC0HJYrhURvYo+PA7GtS08MvR0VlvScHKq0DFsI5sw
+         6M/Fpp1eK1YrFTcd8CMaoQwoWoiVPKw1AyRD9i+PFwjPWsjln8Bsjud3/gaJuVMzyT2P
+         NZ4/cvnWfebqYSYzQrQvHfSaC0Ax9sR+a0mdhwUIxTTDIQK2aEI77osW7TmUG3cJZuFK
+         8n3D3q1FYdYMR/DJjFHiiI8KPnWb/wLwcAyaHBHbOvg1w5IcA2FHnwCxPofsY+/pOYxA
+         3tqA==
+X-Forwarded-Encrypted: i=1; AL+hErFU/Dnlw9QJSmKRmoF7RG/OHuUfyErWuHb5UqRwnmNzobhQK7tTnnUwuZYsEu/z+VMJImN8Nca2ixoBkSmMV2o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFAz3Dz0EwciJecaVGSzJzeoMm5LQ8EZ3oWb3gidlD6CFEunNA5
+	2GD134D2ZL0RE9AFtZxEKWjcYpygI95ViAx/wtznh97GBO7zRa96k5hF1o/OuQBcx9h3oLXRWNd
+	9tHlMuu4=
+X-Gm-Gg: AZFdTZefbCMzr4CW4uLaEO8syHcZOqqAIhpZ4We2j11xzMdkS1SuWw1NdpBbKEQjpAy
+	aPOwXtPuDjYujdJa1/ZBQ9Gs06pfG3WbyKURAqP20uyqtorQ8JAsb4HsUrv6kVl5KZj0JVxHeOp
+	lffkwkHjjWmDK5Z43ba1TqetOdBzFiV+GRavLrIVbaQhohNj6zbyEc4nT83saHM1x2oMNlYOqTE
+	uHu79UCrr/tKfzYF7SAgNLn78aEwTjczpoQHOv+pgQVqmCT/qgnBVQW1cUCT9uNPfylX2elwEYC
+	gko1WkFsEfb7kwADs6gx8o7uWxJy02qImXPrSSyqi7ppwvjll1L34Ix655Twp9EmpgToPPDQH1t
+	g3Rv1zxJCXEmDILiGyJ8dRAokg2JpQ5KRFfR7JofAX0yyYs3xm3Gaus5KNUyHAHCqjeGAjhiSYl
+	ktsI5B1/jC14JtroktqJcGvGM552wfUeBRYY4lqk8CVsmi+rPqm74EtQTiHjGIDAIWrBLebrYxy
+	Q+txfJpjo2r5W9XlngcCrfCTd9AQnp450lel7dg7VZA5hLLKo3/IvZOP3wJlpcPJC4XP7352VSM
+	do4vMsXADgTA3AKIirjsd61IDApFyauTqh5pUvXRgKliRQVh0AWrkkeU2uylG69Ud6EJQ6K1xNX
+	OheQ9+jFhmtkts8t3vwKsm40ad5Vg/CyTjaDRrSJZrKb0Q0bh
+X-Received: by 2002:a17:903:4b28:b0:2ed:352d:c619 with SMTP id d9443c01a7336-2f4a92d8b75mr63499265ad.46.1797292586813;
+        Mon, 14 Dec 2026 15:56:26 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cc9d12sm380935ad.63.2026.12.14.15.56.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 14:43:33 -0800 (PST)
-Message-ID: <6b207115.8f6c3373.2ad190.f7d1@mx.google.com>
-Date: Mon, 14 Dec 2026 14:43:33 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============5295360103641744311=="
+        Mon, 14 Dec 2026 15:56:26 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+Subject: [PATCH v3 0/6] tty: support IOCB_NOWAIT for reads and writes
+Date: Mon, 14 Dec 2026 16:56:24 -0700
+Message-Id: <20261214-nowait-tty-v3-0-cdb54db6d94f@kernel.dk>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,151 +93,126 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, luiz.dentz@gmail.com
-Subject: RE: Bluetooth management and broadcast sink fixes and tests
-In-Reply-To: <20261214192527.1170503-2-luiz.dentz@gmail.com>
-References: <20261214192527.1170503-2-luiz.dentz@gmail.com>
-Reply-To: linux-bluetooth@vger.kernel.org
-
---===============5295360103641744311==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ7CIBQFr2JYiwFKIHXlPYwLoB+LNdQAok3Tu
+ wt1UxOXk7yZN6MIwUFEx92MAmQX3egLNPsdMr3yV8CuK4wYYYIyIrEfX8olnNKEtTVCakGlMgQ
+ V4RHAuvcaO1++HJ/6BibVQl30LqYxTOtbpnX3N5wpJhiMtoJyylvbngYIHu6HbkA1nNlWbX9UV
+ lSpmo5xw1XRt+qyLB/1DYc28QAAAA==
+X-Change-ID: 20261207-nowait-tty-bfc67b617ac0
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+ Daan De Meyer <daan@amutable.com>, Christian Brauner <brauner@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Marcel Holtmann <marcel@holtmann.org>, 
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ David Heidelberg <david@ixit.cz>, Simon Horman <horms@kernel.org>, 
+ Willem de Bruijn <willemb@google.com>
+Cc: Jens Axboe <axboe@kernel.dk>, linux-bluetooth@vger.kernel.org, 
+ linux-input@vger.kernel.org, linux-ppp@vger.kernel.org, 
+ netdev@vger.kernel.org, linux-serial@vger.kernel.org, 
+ oe-linux-nfc@lists.linux.dev, linux-kselftest@vger.kernel.org
+X-Mailer: b4 0.15.2
 
-This is automated email and please do not reply to this email!
+Hi,
 
-Dear submitter,
+ttys have no way of being told that a single read or write shouldn't
+block. IOCB_NOWAIT is never looked at, and the files don't set
+FMODE_NOWAIT, so RWF_NOWAIT fails and io_uring either punts tty IO to
+io-wq or issues it inline once poll says the tty is ready, where it can
+then sleep in io_uring_enter().
 
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1243400/
+Patches 1-2 are prep. The line discipline read and write ops get the
+kiocb rather than the file, and the read op becomes an iov_iter based
+one, which gets rid of the 64 byte bounce loop and the cookie
+continuation in tty_read(). Patch 3 makes the tty core, n_tty, n_hdlc
+and serport treat IOCB_NOWAIT like O_NONBLOCK, and patch 4 sets
+FMODE_NOWAIT on tty and ptmx files. Patch 5 stops n_tty_write() from
+failing a nowait write with -EINTR because io_uring task work is
+pending, and patch 6 adds a selftest for the io_uring case.
 
----Test result---
+One behavior change to note from patch 2: with VMIN above 64, a
+non-canonical read no longer returns after the first 64 bytes.
 
-Test Summary:
-CheckPatch                    PASS      2.07 seconds
-GitLint                       PASS      1.35 seconds
-BuildEll                      PASS      21.38 seconds
-BluezMake                     PASS      330.41 seconds
-MakeCheck                     PASS      15.17 seconds
-MakeDistcheck                 PASS      157.90 seconds
-CheckValgrind                 PASS      380.37 seconds
-CheckSmatch                   PASS      333.57 seconds
-bluezmakeextell               PASS      105.88 seconds
-TestFunctional                FAIL      1381.16 seconds
-IncrementalBuild              FAIL      11.09 seconds
-ScanBuild                     PASS      1256.33 seconds
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+---
+Changes in v3:
+- n_tty: track if the read took data out of the read buffer, rather
+  than compare read_tail to where it started. A flush can reset it
+  while termios_rwsem is dropped (Sashiko)
+- n_tty: don't call n_tty_check_unthrottle() twice when a read is
+  done (Sashiko)
+- n_tty: only be on the wait queue while waiting for input, not for
+  the copies to userspace (Sashiko)
+- n_tty: IOCB_NOWAIT on a file that isn't O_NONBLOCK doesn't return
+  less than VMIN with VTIME set either, it can't wait for the timer
+  (Sashiko)
+- n_tty: use wq_has_sleeper() for the wakeup when atomic_read_lock is
+  dropped, and issue it for a packet mode status change or a closed
+  other end as well (Sashiko)
+- Issue a wakeup when a line discipline change is done, nonblocking
+  I/O gets -EAGAIN while it's pending (Sashiko)
+- Don't set FMODE_NOWAIT for the VT console, its write takes the
+  console lock (Sashiko)
+- selftest: the read with VMIN and VTIME must return all of VMIN
+- Link to v2: https://patch.msgid.link/20261209-nowait-tty-v2-0-7a3d24c4a141@kernel.dk
 
-Details
-##############################
-Test: TestFunctional - FAIL
-Desc: Run test-functional
-Output:
-FAIL functional.test_a2dp::test_a2dp_open_collision[hosts1-vm2]: pytest_bluezenv.rpc.RemoteError: <pexpect.popen_spawn.PopenSpawn object at 0x7f829ae66a50>
-    searcher: searcher_re:
-        0: re.compile(b'Device 00:AA:01:01:00:42')
-    <pexpect.popen_spawn.PopenSpawn object at 0x7f829ae66a50>
-    searcher: searcher_re:
-        0: re.compile(b'Device 00:AA:01:01:00:42')
-    Remote traceback:
-        Traceback (most recent call last):
-          File "/usr/local/lib/python3.14/dist-packages/pytest_bluezenv/../pytest_bluezenv/rpc.py", line 102, in server_stream
-            result = method(*msg["a"], **msg["kw"])
-          File "/usr/local/lib/python3.14/dist-packages/pytest_bluezenv/../pytest_bluezenv/env.py", line 256, in call_plugin
-            return getattr(self.plugins[name], method)(*a, **kw)
-                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
-          File "/usr/local/lib/python3.14/dist-packages/pytest_bluezenv/../pytest_bluezenv/host_plugins.py", line 441, in expect
-            ret = ctl.expect(*a, **kw)
-          File "/usr/lib/python3/dist-packages/pexpect/spawnbase.py", line 354, in expect
-            return self.expect_list(compiled_pattern_list,
-                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
-                    timeout, searchwindowsize, async_)
-                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-          File "/usr/lib/python3/dist-packages/pexpect/spawnbase.py", line 383, in expect_list
-            return exp.expect_loop(timeout)
-                   ~~~~~~~~~~~~~~~^^^^^^^^^
-          File "/usr/lib/python3/dist-packages/pexpect/expect.py", line 181, in expect_loop
-            return self.timeout(e)
-                   ~~~~~~~~~~~~^^^
-          File "/usr/lib/python3/dist-packages/pexpect/expect.py", line 144, in timeout
-            raise exc
-        pexpect.exceptions.TIMEOUT: <pexpect.popen_spawn.PopenSpawn object at 0x7f829ae66a50>
-        searcher: searcher_re:
-            0: re.compile(b'Device 00:AA:01:01:00:42')
-        <pexpect.popen_spawn.PopenSpawn object at 0x7f829ae66a50>
-        searcher: searcher_re:
-            0: re.compile(b'Device 00:AA:01:01:00:42')
-FAIL functional.test_a2dp::test_a2dp_open_collision[hosts1-vm2]: failed on teardown with "pytest_bluezenv.utils.SanitizerWarning: [btvirt] ==217745==ERROR: AddressSanitizer: heap-use-after-free on address 0x77ab51be0f50 at pc 0x5d6b0206c7ce bp 0x7fff31dfd020 sp 0x7fff31dfd010
-    READ of size 4 at 0x77ab51be0f50 thread T0
-        #0 0x5d6b0206c7cd in timeout_callback emulator/timeout.c:47
-        #1 0x5d6b0207b875 in timeout_callback src/shared/mainloop.c:271
-        #2 0x5d6b0207c9a6 in mainloop_run src/shared/mainloop.c:125
-        #3 0x5d6b0207f2ca in mainloop_run_with_signal src/shared/mainloop-notify.c:196
-        #4 0x5d6b01fba1a9 in main emulator/main.c:417
-        #5 0x7b6b52c16600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
-        #6 0x7b6b52c16717 in __libc_start_main_impl ../csu/libc-start.c:360
-        #7 0x5d6b01fbb024 in _start (/home/runner/work/bluez/bluez/src/src/emulator/btvirt+0x155024) (BuildId: 3e85a20d31752213bfb7402f3b36f5a1f25c952b)
-
-    0x77ab51be0f50 is located 0 bytes inside of 40-byte region [0x77ab51be0f50,0x77ab51be0f78)
-    freed by thread T0 here:
-        #0 0x7b6b535543ff in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:51
-        #1 0x5d6b0207b5ca in timeout_destroy src/shared/mainloop.c:252
-
-    previously allocated by thread T0 here:
-        #0 0x7b6b5355560f in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:67
-        #1 0x5d6b0206ef25 in util_malloc src/shared/util.c:46
-
-    SUMMARY: AddressSanitizer: heap-use-after-free emulator/timeout.c:47 in timeout_callback
-    Shadow bytes around the buggy address:
-      0x77ab51be0c80: fa fa fd fd fd fd fd fa fa fa fd fd fd fd fd fa
-      0x77ab51be0d00: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fa
-      0x77ab51be0d80: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd
-      0x77ab51be0e00: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fa
-      0x77ab51be0e80: fa fa fd fd fd fd fd fa fa fa fd fd fd fd fd fd
-    =>0x77ab51be0f00: fa fa fd fd fd fd fd fd fa fa[fd]fd fd fd fd fa
-      0x77ab51be0f80: fa fa fd fd fd fd fd fd fa fa fa fa fa fa fa fa
-      0x77ab51be1000: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
-      0x77ab51be1080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
-      0x77ab51be1100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
-      0x77ab51be1180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
-    Shadow byte legend (one shadow byte represents 8 application bytes):
-      Addressable:           00
-      Partially addressable: 01 02 03 04 05 06 07 
-      Heap left redzone:       fa
-      Freed heap region:       fd
-      Stack left redzone:      f1
-      Stack mid redzone:       f2
-      Stack right redzone:     f3
-      Stack after return:      f5
-      Stack use after scope:   f8
-      Global redzone:          f9
-      Global init order:       f6
-      Poisoned by user:        f7
-      Container overflow:      fc
-      Array cookie:            ac
-      Intra object redzone:    bb
-      ASan internal:           fe
-    ..."
-##############################
-Test: IncrementalBuild - FAIL
-Desc: Incremental build with the patches in the series
-Output:
-
-error: patch failed: doc/org.bluez.MediaTransport.rst:332
-error: doc/org.bluez.MediaTransport.rst: patch does not apply
-hint: Use 'git am --show-current-patch=diff' to see the failed patch
-hint: When you have resolved this problem, run "git am --continue".
-hint: If you prefer to skip this patch, run "git am --skip" instead.
-hint: To restore the original branch and stop patching, run "git am --abort".
-hint: Disable this message with "git config set advice.mergeConflict false"
-
-
-https://github.com/bluez/bluez/pull/3047
+Changes in v2:
+- n_tty: call n_tty_check_unthrottle() when the read is done, the loop
+  doesn't get there if the read filled up (Sashiko)
+- n_tty: return what was read if the input is flushed while
+  termios_rwsem is dropped for a copy, rather than wait (Sashiko)
+- n_tty: don't skip the pending input flush for IOCB_NOWAIT. poll does
+  it anyway, and skipping it could return 0 with VMIN and VTIME both 0
+  or lose the last pty output on close (Sashiko)
+- n_tty: IOCB_NOWAIT on a file that isn't O_NONBLOCK doesn't return
+  less than VMIN when VTIME is 0 (Sashiko)
+- n_tty: wake waiters if input is left when atomic_read_lock is
+  dropped (Sashiko)
+- Reword the FMODE_NOWAIT commit message (Sashiko)
+- selftest: add read_with_vmin, don't rely on a sleep in
+  write_without_room, skip on -EACCES, use KHDR_INCLUDES (Sashiko)
+- Link to v1: https://patch.msgid.link/20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk
 
 ---
-Regards,
-Linux Bluetooth
+Daan De Meyer (2):
+      tty: n_tty: don't fail IOCB_NOWAIT writes on signals
+      selftests/tty: test that io_uring doesn't sleep on a pty
 
+Jens Axboe (4):
+      tty: pass the kiocb to the line discipline read and write ops
+      tty: turn the line discipline read op into a read_iter
+      tty: honor IOCB_NOWAIT like O_NONBLOCK on read and write
+      tty: set FMODE_NOWAIT on tty files
 
---===============5295360103641744311==--
+ drivers/bluetooth/hci_ldisc.c                   |   7 +-
+ drivers/input/serio/serport.c                   |  10 +-
+ drivers/net/ppp/ppp_async.c                     |   6 +-
+ drivers/net/ppp/ppp_synctty.c                   |   5 +-
+ drivers/tty/n_gsm.c                             |  15 +-
+ drivers/tty/n_hdlc.c                            |  60 ++---
+ drivers/tty/n_null.c                            |   6 +-
+ drivers/tty/n_tty.c                             | 258 ++++++++++++++-------
+ drivers/tty/pty.c                               |   1 +
+ drivers/tty/tty_io.c                            | 112 +++------
+ drivers/tty/tty_ldisc.c                         |   3 +
+ drivers/tty/vt/vt.c                             |   3 +
+ include/linux/tty.h                             |   8 +-
+ include/linux/tty_ldisc.h                       |  16 +-
+ net/nfc/nci/uart.c                              |   7 +-
+ tools/testing/selftests/tty/.gitignore          |   1 +
+ tools/testing/selftests/tty/Makefile            |   4 +-
+ tools/testing/selftests/tty/config              |   1 +
+ tools/testing/selftests/tty/tty_io_uring_test.c | 296 ++++++++++++++++++++++++
+ 19 files changed, 569 insertions(+), 250 deletions(-)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261207-nowait-tty-bfc67b617ac0
+
+Best regards,
+--  
+Jens Axboe
+
