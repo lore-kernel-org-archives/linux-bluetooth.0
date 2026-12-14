@@ -1,49 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270013;
-	b=JrovNu7O6PxBpcG1LwETnxHhsjKmeuTWMb2I7XHzape6rqlzwMsJMpeum7vzKkaNecu9
-	 vxL+P4cL54bLjGAweP7uqNsi4y5B5ACumN+bZds7HPPP+60Qn9h9vXgx7Uay5dwgupQ5k
-	 GLhAwCiejoASQvaPhuLtGidOIIrrE4hmZtGOzhoxqRw5IbaIBUuPQHDmIzYrMETcY+D0s
-	 TXN7JGojZW0rPWS7fX7HW9qQVKVIIDvqRTykPNsX4h0CJdMb1F09FSyrHCLwDEfufbFNP
-	 UjQb1aA6ZRzfAyn18aC2e2uhl9Pr7q9Pts2Y4DyO9Upnt7bB2WR+Q9HD0r/U8JEWbbw==
+	t=1797270881;
+	b=TnveWu72vAE27LPH6PAVYufaTuet2sKVAATahktJIo014wlMA1C1HYrr9MgaAQb1gWcD
+	 avSmMJK7K9hECi6AQRclEE8EFrW7a0/up+YYp9S9viZXqbbJKIUYzvqq/kGMtoSxjQPt3
+	 wAkKrT2tPXF1CWKkRl5tNCmHv6Wm53vqQSf9mirI2+dWEy0ICt0jAcd+aYrFMjvAXodfa
+	 b08ua0GJe/iTTbNn+ZrvSEqWi8ld41aBQqwlW3ax0Zg6F+iClbhKOJnPikyvE2AKY/0X9
+	 YEOpHNz7/AykmOZX1xjVsLVMRt0YiMoJY6ZwiM3v43esQCVNqDl5GSzs/1pgItFwz1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270013;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=M8TmJUiZJFXi7irTv9EbqC+glmOtajJkw3i322C3KkY=;
-	b=gREi1Ojh0XGRAL+ke6yrvVfc2QfPUbGKShfSdeFRM5jekIrVLXwfCEaeXDdoGCTZaFp1
-	 pF3+d98e2AELDYikP6iylxNcEp5BugXi6YQ7vyCZmQjR+hWeXtclJQi+vExo/RruajDBQ
-	 kURgveE5bCMFQLMpeNbQceNaAITKRDT1lT2p2IFOr+l+1cDm/Pw5ZE5QQo5f8gPsmmNme
-	 RJy3Dke5VoPh5cIGaAsHBUa6Js59nKU+wyTMqOcRhczBFUNJ4czFov0YrpVBJKAsO4vws
-	 akWhx0GG30Ui+cyXwvNorS9FVVbvoAbozjJ9j7iMIxWvMAIT+bH9D7blb0rYwgOdjkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270881;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=4iPa6WTzPDQIOsJjj6pYYZU/Gs2zZbM2HqrYuLo5iOQ=;
+	b=M+fk10BEPXGvKsKuTK79t8+XIPktcNaVKnjanuP3TiXNl3R4lASTDbItm3UoLM2AYFDi
+	 KMi24Qapd2BslVrywD62GbbQDvFp5UdVLwI8wTWFahRhpUYyMUlt8bBdG8ub++oeO2uVs
+	 NRdgoOc4CvdUNepxKbELNUv4uRuyfAWVyLVRR35JH/7rq4+7bWqBGiFUCkyQ2hR0PNTCB
+	 fbSsAvIv9hQebY71j0Uy2/IKn/y0s74sufEyW/zYSaXlwlWyhnERlsglxc9Lm5898QmXE
+	 SAxek2TXR0+ZbXogktg4wpH7YVPsXFtwXIJISFQgOfFnzktBvrUWMixZKl65euhkW7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HwLCsXAn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=empyreal.works;
+	spf=pass smtp.mailfrom=empyreal.works;
+	dkim=pass header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=X9QwRiPJ;
+	arc=none smtp.remote-ip=79.135.106.100
+Received: from mail-106100.protonmail.ch (mail-106100.protonmail.ch [79.135.106.100])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AE83606A31D
-	for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 17:40:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3174E606A326
+	for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 17:54:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3174E606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=empyreal.works
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=empyreal.works
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HwLCsXAn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC8EE1F00936;
-	Mon, 14 Dec 2026 17:40:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797270012;
-	bh=M8TmJUiZJFXi7irTv9EbqC+glmOtajJkw3i322C3KkY=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=HwLCsXAnnx4Pch3IRArkUU8g+y9SwAmLLyTAS64qOkhF06mNN2njUS4GESRb6+uXW
-	 vtQDjS5kSRVyDXlrz/qirLzNEcR4BVHp8sYLHdw0lmhaSVCiJjvF/qZ67zdixXCvVa
-	 KbOCZbhqJwywC7qRnH8WEP1M/VuHeY+AfODXDXkLBU3q5ucUphDJnm+gBEksLCeOCj
-	 paQ7+Hqqma2lXHcUnlfiGk+dMFhLqyjnoWTWgkxC2yJ6ZjzT//4ag7oQ/wLkfak7TJ
-	 i2NUTRUSiW5oxwZ+YMMT/pGcJAIg3zfahHCN/1Mnm00RX9lKccQoH3jyj/Sl5AIYSf
-	 iZ5KxS9l+/kxw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BF338068C5;
-	Mon, 14 Dec 2026 17:40:12 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=X9QwRiPJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=empyreal.works;
+	s=protonmail2; t=1797270864; x=1797530064;
+	bh=4iPa6WTzPDQIOsJjj6pYYZU/Gs2zZbM2HqrYuLo5iOQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=X9QwRiPJQ6mtyeMFE301hOOwtpQDh1XM4fQ5Wl0nSIG8jUnX2quJZBzHnsZEisBQD
+	 8twQ9D1hCAE70xmiL1Nipbm72eCui2TcuN8kckQmbUk2uvryXHJRExIi+e5Ifqt6em
+	 jqgjegfQlJE9zdhgMYv7o143zYtV5Lc7aqgQ8PYU5CG61pn8NsFZ44Eccf4Be/YzOc
+	 CPgSck3+7oYQj9MzG8PNwu16hYEs9UqGPh7Rbn4vk0JAWDvzV4eu4iDSLFdwH8lXuy
+	 BtlMn/+quLB+uS+yDVbsSU1+IYz00mhkcFxuPQjT5ODtiV/YeQgBaIfNSUehu+1jmg
+	 50pGtIOGmKDEg==
+Date: Mon, 14 Dec 2026 17:54:20 +0000
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>
+From: Andrei Rusu de Castro <arc@empyreal.works>
+Cc: Xiuzhuo Shang <xiuzhuo.shang@oss.qualcomm.com>, Kevin Dewald <kevin@simpleble.org>, linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH] Bluetooth: MGMT: Fix discovery stuck in STARTING on failed start
+Message-ID: <20261214-bt-mgmt-start-discovery-c4128f6b@empyreal.works>
+Feedback-ID: 182420409:user:proton
+X-Pm-Message-ID: e7a09db050725eac28fd2805e6db1c572b3918c9
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -53,39 +61,72 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [BlueZ] SECURITY: Update security policy for recent changes
-From: patchwork-bot+bluetooth@kernel.org
-Message-Id: 
- <179727001141.3080375.13735456037145133902.git-patchwork-notify@kernel.org>
-Date: Mon, 14 Dec 2026 17:40:11 +0000
-References: <20261211085830.38120-1-hadess@hadess.net>
-In-Reply-To: <20261211085830.38120-1-hadess@hadess.net>
-To: Bastien Nocera <hadess@hadess.net>
-Cc: linux-bluetooth@vger.kernel.org, mbenatto@redhat.com
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hello:
+Start Discovery sets hdev->discovery.state to DISCOVERY_STARTING before
+queueing start_discovery_sync(), and start_discovery_complete() advances
+the state without holding hdev->lock and returns early when
+!mgmt_pending_valid(hdev, cmd). If the queued start fails after the
+pending command was removed, or races another hdev->lock holder,
+discovery.state remains stuck in DISCOVERY_STARTING and every later
+Start Discovery or Start Service Discovery fails with MGMT_STATUS_BUSY.
 
-This patch was applied to bluetooth/bluez.git (master)
-by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
+Follow commit 60b10121db60 ("Bluetooth: MGMT: Fix discovery stuck after
+a failed Stop Discovery") on the start side: update discovery.state
+under hci_dev_lock() while it is still DISCOVERY_STARTING, resetting it
+to DISCOVERY_STOPPED on failure even if the pending command is gone, and
+update the state before replying so a client acting on the completion
+sees the settled state. Keep the -ECANCELED early return before
+hci_dev_lock() because cancellation from __mgmt_power_off() via
+hci_dev_close_sync() already holds hdev->lock and resets discovery state
+itself.
 
-On Fri, 11 Dec 2026 09:58:21 +0100 you wrote:
-> bluez will now exclusively use a single CNA, prior to advisories
-> being published so that:
-> - CVE ID can be used to identify security issues immediately after their
->   public disclosure, with no gap
-> - the CNA can be responsible for disclosing issues to third-party
->   distributions, freeing BlueZ developers of that work.
-> 
-> [...]
+Fixes: abfeea476c68 ("Bluetooth: hci_sync: Convert MGMT_OP_START_DISCOVERY"=
+)
+Cc: stable@vger.kernel.org
+Signed-off-by: Andrei Rusu de Castro <arc@empyreal.works>
+---
+ net/bluetooth/mgmt.c | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-Here is the summary with links:
-  - [BlueZ] SECURITY: Update security policy for recent changes
-    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=d7919e260bfe
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+diff --git a/net/bluetooth/mgmt.c b/net/bluetooth/mgmt.c
+index 24bab42e28ef..483ed75fd98d 100644
+--- a/net/bluetooth/mgmt.c
++++ b/net/bluetooth/mgmt.c
+@@ -6276,15 +6276,26 @@ static void start_discovery_complete(struct hci_dev=
+ *hdev, void *data, int err)
+=20
+ =09bt_dev_dbg(hdev, "err %d", err);
+=20
+-=09if (err =3D=3D -ECANCELED || !mgmt_pending_valid(hdev, cmd))
++=09/* -ECANCELED can arrive from __mgmt_power_off() via
++=09 * hci_dev_close_sync() with hdev->lock already held; power-off resets
++=09 * discovery state itself.
++=09 */
++=09if (err =3D=3D -ECANCELED)
++=09=09return;
++
++=09hci_dev_lock(hdev);
++=09if (hdev->discovery.state =3D=3D DISCOVERY_STARTING &&
++=09    (err || mgmt_pending_valid(hdev, cmd)))
++=09=09hci_discovery_set_state(hdev, err ? DISCOVERY_STOPPED :
++=09=09=09=09=09DISCOVERY_FINDING);
++=09hci_dev_unlock(hdev);
++
++=09if (!mgmt_pending_valid(hdev, cmd))
+ =09=09return;
+=20
+ =09mgmt_cmd_complete(cmd->sk, cmd->hdev->id, cmd->opcode, mgmt_status(err)=
+,
+ =09=09=09  cmd->param, 1);
+ =09mgmt_pending_free(cmd);
+-
+-=09hci_discovery_set_state(hdev, err ? DISCOVERY_STOPPED:
+-=09=09=09=09DISCOVERY_FINDING);
+ }
+=20
+ static int start_discovery_sync(struct hci_dev *hdev, void *data)
+--=20
+2.56.0
 
