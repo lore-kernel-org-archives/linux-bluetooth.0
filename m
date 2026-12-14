@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797276340;
-	b=JOT9qKvIOKGAjm44eGaL3lBMUpEYJhzAkpUWoO+ggufmCoG3f7f5U91IQerpzmXzFAhW
-	 vVODmWoipQR8w0pkJZKZyJ4tN93eojf5GcyRqN1XjxDQY6tnpIgLRAwV2QpOgULULEXAw
-	 HaufnocvBTxiSKC5vRF0gLOu3GpM5NgpDUuitVrzSKNIzfrISztKKcr3aLHwzAwQkwzII
-	 6YR0fr23pYMPxL9KfDieP9jaZzi/sBCqf9FieWIofckta4v0F9fnQ2tcwNeR7Gz4WRB5E
-	 jVnIWhpBwFx6QIVFKcD4BOx7w91fPg7FR6FZG5YAsD/czfsZMEzxjPKiKldyeL4iNIQ==
+	t=1797276342;
+	b=a4AGV3hhbZf1Z4sffepChDMfXnyHQQC09dLywjKqVxLNB0uy47oo4f4GNxTwrBFGNeKe
+	 1vP80YIikdhP3oTdi2o/T+lrqBo9GWWu5Zccu4/DnOinNOJ5JqIqNISB/gR6x0wNLWAVd
+	 ANpwWhAVD9aWGGUX1F2IXyT+Gh6y0fzeOBV/2ZcPKarU0EIsV45vyEGjKj5VUq6D0tFd9
+	 R5LHDeAS3GEf28QoaMmCayGVxcXR0JXxVtx640EXBtSOZEkNL5xa2MDaG2zykCWE85Olx
+	 Zp6u9nMtNxuI4FE+VS3vpOXeIxD8t+XUEXFeVuf3FEODv/XJeKk3q28nILakNC1upCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276340;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797276342;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=JLoyRZMgThl1onNjOgNzbKibtATp/EpUu7NedM208IY=;
-	b=1dO6tshYspBLERdEhuzG1eSj5Q/4MuGawo1p4JnI3Am4wiO5xYazoipk+vD5QiBQS+f6
-	 fpmC6/Q4Igl9iZI6Wy/e2s/B05talajwE68c61cPE4kYDWGFwNbo4ERs0saFIMwvS7HEf
-	 87/TlLCnWziyMCBfMOmsEDFOsXvCxMbIkx5poE5O262rJqStIPEwnJD3Do+dUWu4LkLtR
-	 jximrnEQnD9gCZj7sWoQIiWJZTspl3xxsNO8cFxTlZjsDn0sRzE9Y+IsfqGy1Mh0D8FCG
-	 irZIMNROMKuhEcWgnUUM6u8FZqL8/AvxxLtiK9nFhY54LWAf8BQJeX+jUi9e6uyLSng==
+	bh=OO4VBpdlY9yY3ESMGjWzjkJdQ7KRTWnJ1Zpi6EJOt28=;
+	b=pYWSae01lYXlmxrFz7BTU10PXQwfJrZ3t943KOLPX4WXOYAdhz30Ttu0MeSx7sGgTpZk
+	 fMEcB4XqU7Hm/7HQwEalrejcs5tHFTFzt88QSPtmbIBBGA+MvnXAMgjCXQrvLnDruQiH7
+	 J2rvZHdPwoZ9v14yfjgnmK9tvUCfhQM5H4Nl7IYpw3wUXo8y3QXhDURy1P10ZKYclDJhX
+	 5TR660Y43eb528pEHqDLqEj0xnpeFrdLdVikhohNsDKCmbq1gCu5hEgU3PY1lTOpBb3Eq
+	 fFYcodcF4xhduzzXM18LR2XdIOKlBGNlvGBkHE4O+prjnvo5+ZNmSOjFLUGzGzEczig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ESxRkBsF;
-	arc=none smtp.remote-ip=209.85.221.182
-Received: from mail-vk1-f182.google.com (mail-vk1-f182.google.com [209.85.221.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nt5agEhF;
+	arc=none smtp.remote-ip=209.85.221.179
+Received: from mail-vk1-f179.google.com (mail-vk1-f179.google.com [209.85.221.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5348B606A322
-	for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 19:25:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5348B606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF3BA606A31F
+	for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 19:25:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF3BA606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ESxRkBsF
-Received: by mail-vk1-f182.google.com with SMTP id 71dfb90a1353d-5f0390b0faeso1695378e0c.0
-        for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 11:25:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nt5agEhF
+Received: by mail-vk1-f179.google.com with SMTP id 71dfb90a1353d-5ee36376a0dso1848211e0c.0
+        for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 11:25:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797276339; x=1797881139; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797276341; x=1797881141; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=JLoyRZMgThl1onNjOgNzbKibtATp/EpUu7NedM208IY=;
-        b=ESxRkBsFiu8lcVBYMPT3iv1gJAJZ5mma3jHBN9GP8JDLBxMadS/zk35uL2F8UxCxFF
-         Rly+JjVrdWnWGKCb0ZGRvpk3srVnEKqeEQD9yg2sUxe7rfbixBe21Kq0rzJIuchs8gX8
-         f0TaWXfL1f+CdWHVtyuRIlsPAgVvojt9Azf+AvCZ7ve+zVpHcOzcDL5rk9Wu3y3u16Lb
-         KdzAcxlZ4CmAt3j+wc1UoM9/R/KxhTLbQ+Px4dZgoAnI1TAya4IhOlZszpSVcw8nED7V
-         4xrOi9YDZRLqdscTOLlbMlw2wp+3amNcZzcdpaGF+iVYKRCtTyJwTHbuvIH9B08rC/N+
-         jjSA==
+        bh=OO4VBpdlY9yY3ESMGjWzjkJdQ7KRTWnJ1Zpi6EJOt28=;
+        b=Nt5agEhFAGgbLQwfXyUDATbMdknBGoXwVEgi0xIGyXsXSfyDEcLQOBVj6emegioW6T
+         cvA6S3eZXDQzLG5d7FMJT5GKn3jC3PQ3n9ZRmqs+0nNUh7ePhEXe+/x/nZKnz9oLIpSx
+         vm3b2/gJPneNWNp6LsLcdPM2SjYkPTYR1NX0gi8/FMv5s7LL7ss/fmf2t5xiqn3I1Lpz
+         LVgnxPcabRkyYEl7cl6XGQ2UIdqtS9DdwJn9dZlV3m6u1hYBshW/0zV7A6rE8E17QdEK
+         RZJTZz25fzKxfeODKU4bw6zo9sPuzIrm5RnhgTHkqpBn3Grv8IVqZbkZLdncnWjT2tuf
+         02Jg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797276339; x=1797881139;
+        d=1e100.net; s=20260707; t=1797276341; x=1797881141;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=JLoyRZMgThl1onNjOgNzbKibtATp/EpUu7NedM208IY=;
-        b=SLhUBWUuYvt994mK4CfkCNT4gkJPOnSiURprj4azGxiQDQhTbCrNpzKhXx+PHCe1NP
-         dCKevYVbMtcSCkt2DML+YZ3bEQ1RFsShiS8AYoZ5oOrb5ZZ6QM+SlMOUyw0DvtaITfZ0
-         XSUm+6fHRS/5z1WfzEaUkuLmF1aReFz6X1AtG6/Tx7rZjO1/vsO1TWefMQIfaz2bOn7h
-         s0oQhyDXsr4r+kF6XdCIC8P100q6bCUjlwV84IKXz2a4YhAS1mng5Pha4ev6AhDMiAfu
-         OnAUMAvFO+5F6LuuxwM8o2gNrQZowvfAmX/6IxGmznGU5UfzrBiCsoYTENeWvJj9CVbt
-         nMKA==
-X-Gm-Message-State: AB4q+uEEYoZjc863UBFe9T5QBhQyiPSE2TKZQCp/pJ3nyk/35ySmkhYg
-	GMQ90DDkz45v2ULMqPznbx+C34T0gfrxcGCaw+8IjsD8ms+XuhU/BaMZKCXUjwyG
-X-Gm-Gg: AZFdTZdpzS09wY69AzbqRW+gSosYn7ayk7/ExpyuKAmMdZfvuKt3rp8nW6zfwhXxZzb
-	U0c5KQpZU2crim5GhKZ8ns5B3Zh2TFi2dd9wqRB3BMI83kQNadJWsmYhhCA3W4VCk/+dYnTVxd5
-	YuvP6/bEJCK5/azkYGQBquKfACcIeMtxEDff+qW6EkdOWR7hJZtyKi/8+Fbc+Ka4F+3VMGJVJP9
-	2eQlv3Zu5SS6G+RJgS49KUgbjUTWXBwfyJgKGKm3FhNBMkPqzRdqdDVs40q1wADpmxjHSwQMZqb
-	Grwr+ARZgAsbm2XlVjAhgVuYiWcoVWLSdhRNzGzpOo1YeX349aTWQ1E+UOI72SFx1lOuLdjYLyc
-	LUEvnIGwm6wrqXq/j7oEyHtUpFcEmZz+Y0EU2x1HT8CurEa7kBpOf1gN5Gonzj87krEekr9Hk8T
-	RbhgKIspxj4IVFCYVGfrmxT9RHe7xkaAPtvkO6qMboXd3m/Hm50QVpHcsNyYvhkTUh3IELAvwch
-	z2EGup+cvpfd24kzs0UItUlud+FVwKATjSy2fPFL8sniJULAa822RQS24j/g4tHlRYMZoWJBB6n
-	pi7UgsnDHe+fUKa6Ofe/B4BeRGCRAzMPsSXvCe+sMRDJYtEVM6psV6EESPjmr7qbIOFQNRV5LHx
-	OfOgvI/E0yeLTtgjr9mMaWc7yqrJJ3rabgN7m1k1TLIYMzen4E00Ii9I=
-X-Received: by 2002:a05:6122:130e:b0:5f0:46f8:57de with SMTP id 71dfb90a1353d-5f17eaab73amr4222227e0c.14.1797276339310;
-        Mon, 14 Dec 2026 11:25:39 -0800 (PST)
+        bh=OO4VBpdlY9yY3ESMGjWzjkJdQ7KRTWnJ1Zpi6EJOt28=;
+        b=hg76WosVWmdfQ/UU0aREjwuaWDBNOS+lSRis8HUaBha/M8R60xKEbjqaCzoSjqRQUI
+         TFUBiy6i9eR/YVLvcUi3n5T5zZKDSPPeB6x0Wp3NvqR1Mm1gDhSlN8cW2dr1O6aqFs+w
+         YayQKinic+iv4/5IJXWy/gEUakY+ZDBOufZwVAw1hgSXSlEaZO89IjhkDyclaKIECRJp
+         PExrWxsSU2MRng1jahn08sIZCJti+w/L55fM7sdZmOHAHyv04+pt+jIaRGneZhYGTRzL
+         CrGop970M/DexPw6Kd2tGTvvWKgUB+fx3z9WIjjvzuu2n6L0hE4I1115x/9WRP2fZuo1
+         uF8Q==
+X-Gm-Message-State: AB4q+uEZTW/4/4O8iY0+48f6BeBxxjL4uzIhq2fyfK4bYgbhigo2TbRr
+	BlZES1RjY4FZHtXa5gNA2l60XwPu/Eam7KzO6ljRW/EGgYLv1Q+znngFslPakgQU
+X-Gm-Gg: AZFdTZe9QlvTwvTLD3Ft283YFz3/u2wHoJCFpQT4C7xVX8Nprrk6vubCgitmGd4ZyxR
+	+Ei5SitHQQ+wnWZw1r5xJnMBeXE56AtF+8SH3IyMdX1G0xPzsPV96BIlpUFSA+9VRvk864uI0dh
+	hQSwNNcbuhTlIyHRTu5vUDAiS3ohUz6+3Jb4fEDQiSHbzo8iXZTzLK+FNaI5YVvz07eBfXhtK4Z
+	Cs/sMeheZodMzHiJNpmO5vdeqjdgwkAAZzhQmtBKlTOR0Tqgl84A9Z94I+XBvHUxZqpRkK571Md
+	uPsLoirmNZkSrlu+udqpP7BL8tdkrNgA9a5Ki7NT3NFVeAX130YTVwYs/JdpqIGmHuYAw/5A+7L
+	qsLxKb6QdrGhWsQVgPLMsVEWwav3NcXQ/2HLmASYcHoMCu4XiW8UbSbpvz86zn1MYrjD4KdX2wO
+	OvbJdrcdQMcMoKbqrd5tQhPB56scc4JguGJ7JeiDUK3otV3aLyeFGzakjIUv2RqBQZM1m+OoZFg
+	vOrNAOfMylbFBNwlaxftu+2RH/K28oc50FtXWv85A3o1UbQZjPqStPGaM6/os/Y2k0mVR3hu8Nn
+	FuvYx+YTvtQTgMerE3cSIZr8KWqP9dnB4g5wR7Rbydmfi8DCaXEdKBM2uwxIfEntPG6iM1vVfX4
+	kRoUK/qOXHYbPepQv9LBdbAlDVBqDtA0//iW4vQtLSlpCT477Ro3vaqc=
+X-Received: by 2002:a05:6122:3113:b0:5e8:c908:d60a with SMTP id 71dfb90a1353d-5f18027749cmr3821290e0c.9.1797276340880;
+        Mon, 14 Dec 2026 11:25:40 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f17df326f9sm2109327e0c.3.2026.12.14.11.25.38
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f17df326f9sm2109327e0c.3.2026.12.14.11.25.40
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 11:25:38 -0800 (PST)
+        Mon, 14 Dec 2026 11:25:40 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v2 2/4] transport: Omit Latency and Retransmissions of a Broadcast Sink
-Date: Mon, 14 Dec 2026 14:25:25 -0500
-Message-ID: <20261214192527.1170503-3-luiz.dentz@gmail.com>
+Subject: [PATCH BlueZ v2 4/4] mgmt-tester: Test discoverable timeout during suspend
+Date: Mon, 14 Dec 2026 14:25:27 -0500
+Message-ID: <20261214192527.1170503-5-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214192527.1170503-1-luiz.dentz@gmail.com>
 References: <20261214192527.1170503-1-luiz.dentz@gmail.com>
@@ -100,53 +100,201 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-The QoS of a Broadcast Sink transport reported a Latency and
-Retransmissions, which are the defaults its PA sync socket was set up
-with, or 0, as the ones of the Broadcast Source are not sent over the
-air.
+Let discoverability expire while suspended with limited privacy enabled.
+Check that the controller receives no discoverability updates until
+resume and resumes advertising with an RPA, without discoverable flags
+or Inquiry Scan.
 
-Omit them from the QoS of a Broadcast Sink.
-
-Assisted-by: OpenCode:claude-opus-5.5
+Assisted-by: OpenCode:gpt-6.3-astra
 ---
- profiles/audio/transport.c | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+ tools/mgmt-tester.c | 146 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 146 insertions(+)
 
-diff --git a/profiles/audio/transport.c b/profiles/audio/transport.c
-index 77bc5929d358..ef6ad1bacf86 100644
---- a/profiles/audio/transport.c
-+++ b/profiles/audio/transport.c
-@@ -1346,6 +1346,14 @@ static void append_io_qos(DBusMessageIter *dict, struct bt_bap_io_qos *qos)
- 	dict_append_entry(dict, "Retransmissions", DBUS_TYPE_BYTE, &qos->rtn);
+diff --git a/tools/mgmt-tester.c b/tools/mgmt-tester.c
+index acf40b8a2aad..c06b60cd72ec 100644
+--- a/tools/mgmt-tester.c
++++ b/tools/mgmt-tester.c
+@@ -80,6 +80,11 @@ struct test_data {
+ 	unsigned int settle_id;
+ 	int sk;
+ 	struct simult_discovery simult;
++	bool suspended;
++	uint16_t suspended_cmd;
++	bool advertising;
++	bool discoverable;
++	uint8_t own_addr_type;
+ };
+ 
+ static void print_debug(const char *str, void *user_data)
+@@ -371,6 +376,7 @@ struct generic_data {
+ 	const uint16_t *setup_settings;
+ 	bool setup_nobredr;
+ 	bool setup_limited_discov;
++	bool setup_limited_privacy;
+ 	const void *setup_exp_feat_param;
+ 	uint16_t setup_expect_hci_command;
+ 	const void *setup_expect_hci_param;
+@@ -7851,6 +7857,9 @@ proceed:
+ 		}
+ 
+ 		if (*cmd == MGMT_OP_SET_PRIVACY) {
++			if (test->setup_limited_privacy)
++				privacy_param[0] = 0x02;
++
+ 			param_size = sizeof(privacy_param);
+ 			param = privacy_param;
+ 		}
+@@ -14276,6 +14285,139 @@ static void test_suspend_resume_success_10(const void *test_data)
+ 	tester_wait(2, trigger_force_resume, NULL);
  }
  
-+static void append_bcast_sink_io_qos(DBusMessageIter *dict,
-+					struct bt_bap_io_qos *qos)
++static uint16_t settings_limited_privacy[] = {
++	MGMT_OP_SET_LE, MGMT_OP_SET_PRIVACY, MGMT_OP_SET_BONDABLE,
++	MGMT_OP_SET_CONNECTABLE, MGMT_OP_SET_POWERED, 0
++};
++
++static const struct generic_data suspend_discov_timeout = {
++	.setup_settings = settings_limited_privacy,
++	.setup_limited_privacy = true,
++};
++
++static void discov_flags(size_t i, uint8_t len, uint8_t type, uint8_t *value,
++							void *user_data)
 +{
-+	dict_append_entry(dict, "Interval", DBUS_TYPE_UINT32, &qos->interval);
-+	dict_append_entry(dict, "SDU", DBUS_TYPE_UINT16, &qos->sdu);
-+	dict_append_entry(dict, "PHY", DBUS_TYPE_BYTE, &qos->phys);
++	struct test_data *data = user_data;
++
++	/* LE Limited or General Discoverable Mode */
++	if (type == 0x01 && len == 1)
++		data->discoverable = value[0] & 0x03;
 +}
 +
- static gboolean get_ucast_qos(const GDBusPropertyTable *property,
- 					DBusMessageIter *iter, void *data)
- {
-@@ -1695,7 +1703,14 @@ static gboolean get_bcast_qos(const GDBusPropertyTable *property,
- 	dict_append_entry(&dict, "PresentationDelay", DBUS_TYPE_UINT32,
- 					&bap->qos.bcast.delay);
++static void discov_timeout_cmd(uint16_t opcode, const void *param,
++					uint8_t length, void *user_data)
++{
++	struct test_data *data = user_data;
++	const struct bt_hci_cmd_le_set_ext_adv_params *params = param;
++	const struct bt_hci_cmd_le_set_ext_adv_enable *enable = param;
++	const struct bt_hci_cmd_le_set_ext_adv_data *adv = param;
++
++	switch (opcode) {
++	case BT_HCI_CMD_WRITE_CURRENT_IAC_LAP:
++	case BT_HCI_CMD_WRITE_SCAN_ENABLE:
++	case BT_HCI_CMD_WRITE_CLASS_OF_DEV:
++	case BT_HCI_CMD_LE_SET_ADV_SET_RAND_ADDR:
++	case BT_HCI_CMD_LE_SET_EXT_SCAN_RSP_DATA:
++		break;
++	case BT_HCI_CMD_LE_SET_EXT_ADV_PARAMS:
++		data->own_addr_type = params->own_addr_type;
++		break;
++	case BT_HCI_CMD_LE_SET_EXT_ADV_DATA:
++		/* Non-discoverable advertising may omit Flags altogether. */
++		data->discoverable = false;
++		util_ltv_foreach(adv->data, adv->data_len, NULL, discov_flags,
++									data);
++		break;
++	case BT_HCI_CMD_LE_SET_EXT_ADV_ENABLE:
++		data->advertising = enable->enable;
++		break;
++	default:
++		return;
++	}
++
++	if (data->suspended)
++		data->suspended_cmd = opcode;
++}
++
++static void discov_timeout_resume(void *user_data)
++{
++	struct test_data *data = tester_get_data();
++
++	data->suspended = false;
++	trigger_force_resume(NULL);
++}
++
++static void discov_timeout_suspended(uint16_t index, uint16_t length,
++					const void *param, void *user_data)
++{
++	struct test_data *data = user_data;
++
++	data->suspended = true;
++
++	/* Let the two second discoverable timeout expire. */
++	tester_wait(3, discov_timeout_resume, NULL);
++}
++
++static void discov_timeout_resumed(uint16_t index, uint16_t length,
++					const void *param, void *user_data)
++{
++	struct test_data *data = user_data;
++	uint8_t scan = hciemu_get_central_scan_enable(data->hciemu);
++
++	if (data->suspended_cmd) {
++		tester_warn("HCI command 0x%04x while suspended",
++						data->suspended_cmd);
++		tester_test_failed();
++		return;
++	}
++
++	/* Resume with an RPA, no discoverable flags and no Inquiry Scan. */
++	if (!data->advertising || data->discoverable ||
++			data->own_addr_type != 0x03 || (scan & SCAN_INQUIRY)) {
++		tester_warn("Expected private, non-discoverable advertising");
++		tester_test_failed();
++		return;
++	}
++
++	tester_test_passed();
++}
++
++static void discov_timeout_adv(uint8_t status, uint16_t length,
++					const void *param, void *user_data)
++{
++	struct test_data *data = user_data;
++
++	if (status || !data->advertising || data->own_addr_type != 0x00 ||
++						!data->discoverable) {
++		tester_warn("Expected discoverable advertising with public ID");
++		tester_test_failed();
++		return;
++	}
++
++	trigger_force_suspend(NULL);
++}
++
++static void test_suspend_discov_timeout(const void *test_data)
++{
++	struct test_data *data = tester_get_data();
++	const uint8_t discov[] = { 0x01, 0x02, 0x00 };
++	const uint8_t adv = 0x01;
++
++	data->own_addr_type = 0xff;
++	hciemu_add_central_post_command_hook(data->hciemu, discov_timeout_cmd,
++									data);
++	mgmt_register(data->mgmt, MGMT_EV_CONTROLLER_SUSPEND, data->mgmt_index,
++					discov_timeout_suspended, data, NULL);
++	mgmt_register(data->mgmt, MGMT_EV_CONTROLLER_RESUME, data->mgmt_index,
++					discov_timeout_resumed, data, NULL);
++	mgmt_send(data->mgmt, MGMT_OP_SET_DISCOVERABLE, data->mgmt_index,
++				sizeof(discov), discov, NULL, NULL, NULL);
++	mgmt_send(data->mgmt, MGMT_OP_SET_ADVERTISING, data->mgmt_index,
++					sizeof(adv), &adv, discov_timeout_adv,
++								data, NULL);
++}
++
+ #define MAX_COREDUMP_BUF_LEN	512
  
--	append_io_qos(&dict, &bap->qos.bcast.io_qos);
-+	/* The retransmissions and maximum transport latency a Broadcast
-+	 * Source sets up its BIG with are not sent over the air.
-+	 */
-+	if (!strcmp(media_endpoint_get_uuid(transport->endpoint),
-+						BAA_SERVICE_UUID))
-+		append_bcast_sink_io_qos(&dict, &bap->qos.bcast.io_qos);
-+	else
-+		append_io_qos(&dict, &bap->qos.bcast.io_qos);
+ static const struct devcoredump_test_data data_complete_dump = {
+@@ -16473,6 +16615,10 @@ int main(int argc, char *argv[])
+ 				setup_suspend_resume_success_10,
+ 				test_suspend_resume_success_10, 6);
  
- 	dbus_message_iter_close_container(iter, &dict);
- 
++	test_bredrle50_full("Resume - Discoverable timeout during suspend",
++				&suspend_discov_timeout, NULL,
++				test_suspend_discov_timeout, 7);
++
+ 	/* MGMT_OP_READ_EXP_FEATURE
+ 	 * Read Experimental features - success
+ 	 */
 -- 
 2.56.1
 
