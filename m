@@ -1,84 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797287100;
-	b=FDWEUYFv/y3yrcbubKoeOdBSxvwSkTgN+MGNT1qGdlHMiZ8u4qv8jKF+PRcBmGMkpg10
-	 b4DoZt5+f0e/r+EWozgdfaMoVoab0ng6BrAUIl5Ts8ujK3d9H8n9nU5mz1opCegg46BvN
-	 F8+xazFBHzXWNwJIhDE4JN0EI9tW6m9o6lLtV7dhNrnXcKRACVxCK1pxgOLr5jiI5Naw7
-	 fFYIJdgk3qB8pPtrYnaLvrZ6HkJnyt3j55RalET9dJMfFckv+ZUJQz1F1aQ8+5B3SDaRL
-	 yUTssqpNSKS9QOS23IA4+qJy3EksffQGKzqlA/U73zbLFBw6LJ/tj83rsswbAf6p0ng==
+	t=1797287994;
+	b=LL1fHvl1OpFjDr1Tf5HfbWVNJ4Nigihut8kM6jjuHMmyxUryuiY8m5DMk0nMelcY4fnW
+	 o0wCoKvfAvPfCn+XpQKj8JMvciEL+rnQaCc2x3VMpmKDuhHVyoCYwbaN/Yp+zqZzG1Tvk
+	 7VBodbQL/CfXbldYJj9pvEVdv7NhbRi+UW4WW8ABzzdi62tUYEhTOnIWp9YkhLT50uRSV
+	 S2kwYTKJTyTqyHgy5W6C2WmwkV0/H1GGz9+x6zWsnOWgIbAjKf6Csb9O4mi2SrGerLc07
+	 PHDUCCZq9xnYTc3YH5LrOgaHh+qn19xQocpgfjlUW3udz52/k4cRATTVqG4e7WnurEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797287100;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=8xMd3Z+BglT6Ad7P9xUkg6+kqTAz1FwjNjWpEutbcc0=;
-	b=5KrsJg3kCVJpa895SXsSqxkYK+6H5z7IRMjZbrGmvV+pC3yrItrmMQY7Lg89aIMx44vG
-	 n+mBc/r3j08Jq3ZB6BA7OtMvaDBRIs99T3Y/QAstOxI/IOzje955qQ4EO4Qq4cT0Jaaq1
-	 ZSgESTm9PIkl76bxSQN9yrnPDAhmZySvPIq6QcqxHvyCCk5+tfyYuFe2Kv5nNjC330/aC
-	 xOzicQEvA788OlEUjYYb9Od5YphuP8mS+IyFhTt8Wri9GWVF6b09svUHCIDHLi4JkmZyd
-	 ulJjhCykrqJ86Ww55ChED4MDJLueQ3ZztDY0KOA5qnhWgYVXCSC450u+RFLmYTuewLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797287994;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=NZFyfJg9AFH70uBXgVPmEDU5DjgTRh2R25jXeYX4eRc=;
+	b=wqmOW830pWOXD0BxR8B+ckj7GipQ+hpC6v2xQIRxfKt8TDXUyaRAQz5culq2Z3hnLGKL
+	 V7N9kn/9ybYIg4vJGb1NBXni1GY1AzG7fuqfbfyxLCXArrxnouBplNQmIhgX6Zfsd3ezF
+	 5oY8vgsuDiscJcsPvUCJ7l2PlM2hDksrCBjifM0z21Kzcv+La2WGM5CaCSH0ncHfB7fQz
+	 +VfHigcR01yiv3XindDNpBtxfhlzj3iu4pEmdlBSi8LJ818e0WRzeWiOv4VegUeC5ByCV
+	 qSSJMpgbjM1AYIZMk0+Y0klljtBSOBoJ7nc61+cJl1LiZyk6v6n2+SpxWDizxLAar2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pukNkkL+;
-	arc=none smtp.remote-ip=209.85.210.48
-Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WxQ097lL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FAA2606A31D
-	for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 22:24:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FAA2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E3A1606A31D;
+	Mon, 14 Dec 2026 22:39:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pukNkkL+
-Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-86156cf8a7eso412257a34.1
-        for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 14:24:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797287099; x=1797891899; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=8xMd3Z+BglT6Ad7P9xUkg6+kqTAz1FwjNjWpEutbcc0=;
-        b=pukNkkL+kZV+8t6eAIr8+UigV4+N9pHf5nbo9peM1gzCvU8noaYrBM3nF35dXwvp33
-         eclVF6o6jcoxkVtEfZgyaiz2iI7+LfBhbK6emAAups4P/Ljf//RTuSov2b4e+ApTwt0q
-         uxvyK2csgGVqHnZhOqadyyKuvuGB1X5LU9oZWAJoZ3Uok1UNJlpk3hCzyQyMKgeN9aVc
-         DbJhuWknp0TNYP2ptBFQv/uONMiF54ByPlBBguQMPpKSUvT2gHauUiSFldeCJWmLjbim
-         tgYZNrnSCFdveowRYVF1Sb1oQGalu9egir8SsjRV3rr+I90Awh65Z9/hSFt4oP6xm3SV
-         wXcA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797287099; x=1797891899;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=8xMd3Z+BglT6Ad7P9xUkg6+kqTAz1FwjNjWpEutbcc0=;
-        b=JgSn45nQ15QyudUH2xXuNY6sAOfsc6hFyfMmm3Fqww5A5abBF03Fgxym4cPnneBnNy
-         6jLZBcCbTlAZ8eIxh3DHlExHEbffiqNYHbpWrgLqJgyRQ63TZE3ZyttDRLx2I+7/qYsd
-         eBbtFp38G3gaFLvuXrPVQI0gRr9N0dDKOL+EHWsmPOjmZzrSKHj+qbZB1S+BVvY+W7Ay
-         rStI/2MBR4SZPPAnFETZ8P4uxtjRp4rFPBxHa5atdFVYF2Y4HR3Hz7QZNaV94/+JZUgV
-         V5idtzSUcVEaTJvKPSvQlN30UXE0bdR8UiiMw0BaFGmO27PGEjxA1CAPIHJ10/J7DWgi
-         rBFA==
-X-Gm-Message-State: APuU4Z+b+H/EAZ26EY0lAia2Q5ALdfx62MTtNDt8voD0NlX9wYIX8uYE
-	zqLTSgAuQp/Dte7n/u6oA9W5tnditglE7hk6azFh5UeaHrwEll80MaW/Y3AvUg==
-X-Gm-Gg: AZFdTZdlPFKIVwNGyKLMsuQHYxdHt2abMbgloo9v8ou7WNmN4dX2P70fJwzIt/I/2iI
-	SRlgOdfTmp+0K32G6lEM0XC9l8N5Ser30RzNetbsIEShIcCN2yc+J71vjGDhVARtErHpS/s80AP
-	uRanY6mX270Z4Z99hUidg7WCMfooPQMvEufKTggLWQNPecP/j0bNtnge5qDqziGqtly4TUSfB+C
-	65xjtIui93HTr5wSQQfX2Im33qNyG76Djeym4vMCW3R9ZvQVy7pgUjt5U5AF9SkStqIbaybrbXm
-	j7apc3FGvXIPbHNxG/BHYNVFm6TZVqHX/ZkVI0gXJigHuA4ZvLzqwsmoA5/AX1ROJUtc7vcES4X
-	0SnPma6R3VpPU+ZRnjfsEwBM9QifMHyhaGA19C1uahGNjl5Z9aITfjHeDAtKkrgj4nmtoUJpBry
-	+XePIuUrXobbRCMuvlPGiZZ9BsTRt6ge/DHi8YaANOYSwfRLyYeCCCIFzqUW/8doK2ZDfNwxSHc
-	3zLt+mmRwhpsq414RzBR6XRqfHNDnvb1oX/FxpwiBFqJztL9tTYFln72FHjVg==
-X-Received: by 2002:a05:6830:3497:b0:862:c9e7:2d9e with SMTP id 46e09a7af769-8654b661afemr371704a34.2.1797287098938;
-        Mon, 14 Dec 2026 14:24:58 -0800 (PST)
-Received: from [172.17.0.2] ([4.150.197.84])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961dd837sm81831a34.19.2026.12.14.14.24.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 14:24:58 -0800 (PST)
-Message-ID: <6b206cba.ed0b4dca.13c0b8.1a3e@mx.google.com>
-Date: Mon, 14 Dec 2026 14:24:58 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============0829321569921920778=="
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WxQ097lL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0EED1F00936;
+	Mon, 14 Dec 2026 22:39:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797287994;
+	bh=NZFyfJg9AFH70uBXgVPmEDU5DjgTRh2R25jXeYX4eRc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WxQ097lLr4kgHTykquHWySDhzdbh0GQVX42HTRUpa4dslk/w5YddcPKRboZ6do6WX
+	 Cg0yGFm+uUYPqDBNQf4kRxVVbrmdWJoHliEW9Zn6/5yCbZp4etDOYvM0r7fOpTq1nB
+	 tOMqGdr3ufwFtjBxKP/IINaoWO5BWkcGlzXTk0kLP9UURw5aWHxjbhNRHpggPphU54
+	 vtenjwugNccfJf6PSWo71WFoWowhN0X/+iPo+B0DmHw+3ekeOjAPgC67Kw5wYCie+T
+	 oe63I4Xt6o4uadH5DvYjAxmaRYMyE/FBPeg0P9qHeLP8WkIevWQVkHzc0lsAoMvk8o
+	 25qyV6J3LzMxw==
+Date: Mon, 14 Dec 2026 14:39:52 -0800
+From: Drew Fustini <fustini@kernel.org>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+	patchwork-bot+bluetooth@kernel.org,
+	Thomas Gerner <thomas.gerner@muenchen-mail.de>, marcel@holtmann.org,
+	luiz.dentz@gmail.com, guoren@kernel.org, wefu@redhat.com,
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu,
+	alex@ghiti.fr, linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v3 0/2] Enable bluetooth on BeagleV-Ahead
+Message-ID: <ayBwOFS94cq/0Px/@x1>
+References: <20261130152100.164892-1-thomas.gerner@muenchen-mail.de>
+ <179640060590.1250723.3545398333493615094.git-patchwork-notify@kernel.org>
+ <f05587b1-7906-441b-9f15-c7394dc9bf3e@kernel.org>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -88,57 +65,47 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, luiz.dentz@gmail.com
-Subject: RE: Discoverability across suspend and resume
-In-Reply-To: <20261214205026.1370609-2-luiz.dentz@gmail.com>
-References: <20261214205026.1370609-2-luiz.dentz@gmail.com>
-Reply-To: linux-bluetooth@vger.kernel.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <f05587b1-7906-441b-9f15-c7394dc9bf3e@kernel.org>
 
---===============0829321569921920778==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Wed, Dec 09, 2026 at 07:35:08AM +0100, Krzysztof Kozlowski wrote:
+> On 04/12/2026 17:10, patchwork-bot+bluetooth@kernel.org wrote:
+> > Hello:
+> > 
+> > This series was applied to bluetooth/bluetooth-next.git (master)
+> > by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
+> > 
+> > On Mon, 30 Nov 2026 16:20:49 +0100 you wrote:
+> >> The single board system BeagleV-Ahead uses a Ampak AP6203BM chip for wifi
+> >> and bluetooth. Wifi is already enabled for this board. The bluetooth
+> >> module of the chip connects by UART and PCM to the TH1520 SOC. The PCM
+> >> interface is currently not used because of missing I2S drivers for the
+> >> SOC and may be added with a later patch.
+> >>
+> >> This patch set enables bluetooth.
+> >>
+> >> [...]
+> > 
+> > Here is the summary with links:
+> >   - [v3,1/2] Bluetooth: btbcm: disable read tx power for BeagleV-Ahead
+> >     https://git.kernel.org/bluetooth/bluetooth-next/c/878acc0cafde
+> >   - [v3,2/2] riscv: dts: thead: Bluetooth: Enable bt on BeagleV-Ahead
+> >     https://git.kernel.org/bluetooth/bluetooth-next/c/c682d192a77e
+> > 
+> 
+> Please do not take DTS patches. This probably should not have been
+> reviewed by Drew, but nevertheless, DTS is different subsystem and MUST
+> stay independent of driver code.
 
-This is automated email and please do not reply to this email!
+Hi Luiz,
 
-Dear submitter,
+Sorry that my Rb mave have caused confusion. Please drop the dts patch:
 
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1243450/
+[v3,2/2] riscv: dts: thead: Bluetooth: Enable bt on BeagleV-Ahead
+https://git.kernel.org/bluetooth/bluetooth-next/c/c682d192a77e
 
----Test result---
+Otherwise there will be a conflict during the merge window.
 
-Test Summary:
-CheckPatch                    PASS      0.76 seconds
-GitLint                       FAIL      0.55 seconds
-BuildEll                      PASS      15.65 seconds
-BluezMake                     PASS      207.41 seconds
-MakeCheck                     PASS      13.10 seconds
-MakeDistcheck                 PASS      118.00 seconds
-CheckValgrind                 PASS      281.72 seconds
-CheckSmatch                   PASS      208.26 seconds
-bluezmakeextell               PASS      72.31 seconds
-TestFunctional                PASS      1025.77 seconds
-IncrementalBuild              PASS      219.22 seconds
-ScanBuild                     PASS      693.92 seconds
-
-Details
-##############################
-Test: GitLint - FAIL
-Desc: Run gitlint
-Output:
-[BlueZ,v1,1/2] doc/mgmt-protocol: Define discoverable timeout handling on suspend
-
-1: T1 Title exceeds max length (81>80): "[BlueZ,v1,1/2] doc/mgmt-protocol: Define discoverable timeout handling on suspend"
-
-
-https://github.com/bluez/bluez/pull/3048
-
----
-Regards,
-Linux Bluetooth
-
-
---===============0829321569921920778==--
+Thanks,
+Drew
