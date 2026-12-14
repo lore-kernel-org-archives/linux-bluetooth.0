@@ -1,88 +1,92 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797283361;
-	b=uRjj97lqnnP1eBC8ZZiJ43nlQ/fdNFf0KMZI/vv9RWGF8eTZEde6QvmALKL1T0Ee9O3B
-	 M4L3tnGT1rjfw8SO91TzzfKW1amQozNU0/vgEOKlye/CJ0SgzenMVjDfGScNPoEM3eB+R
-	 yBF2m1iiYNcnQyyjEs2ASCfkROfqKI4kiPlrTxat0yRNq1yz+485Dtlz80pqSztnxkxj5
-	 4GYy53xx6agBRlSnFikEtcS36EZmg2cr7fw9NC9J2Gt9QxoztzbOE42wjt84f91MqLN0M
-	 uvlqxjx4Z6y23YK+fLpe6opvU/aZiwvtutoVC8814oy2FKDjQ2+O34JTH+MmBCHY60w==
+	t=1797283364;
+	b=iu1qTRjyzYa6fGe8rON2CeKO647UOa0H1/k9EY346M//lFSFMJZZDqTMIH3IX97F0YLt
+	 rPonaicjAnkfLs2h1yBIMBi6TuIUN6PIl/1Dkrow3tH0GQ9w1G5hAebbHZxDOrsyL0Pje
+	 8OGIM2Q3C4rLI9R8Bp3UwWt3Uu7mRBSXsG78KpF6/r327jA308ubsIEoWQdgY/BD0x7Fz
+	 ycBrsJymvFmbDekww1T9vBlV9WXYMTOTvURd09oDzdBikvWniWP3+foYh00QuN9qzVeTn
+	 GrGEMKxfDC68tBHoclm++GRc4SPZiiAxu9kmJit3ZnuFTEUS+qzmuNogR/gZNXjGZWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797283361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797283364;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=fJJUHM3+qi14eZbVcj3XCJISDYDUC7m6b2SpMR2dc4s=;
-	b=0uGLYBCz6YAPbKb7Y8t22YYxRPzEVXMPfUrVLJYZ8ZdUsNODaWMPOh5dxaOt2y4UebqN
-	 eYfeqMaN7bXzJl6Y5vI5sxz0jxPHTGyqS3jpT+JLdp5BlFGUW/QNfaafUwSSYaddc32hq
-	 wJfvlVkZhMG+sfwLPDGwZkMlVf91+OgYWIEjcsJRhIHXbofKXzPMkNWbN4vF16l4LT1Dp
-	 0r+3HSdwLlitMtFLABn1sJjK5NvV0oduE6XRVQnpSX6uL/s1ukyjO1cAUQfYQ4qupc+sv
-	 Z5yapLK0HqvQtXut6wGNN5jrfBFbQqr4UHERxeBF7h/4Qszo1abbijX1XekkeD3R/eg==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=EJ6zOJlUmlyfEFmd8hZM+GHZfZCdF5Ld+WbcPtRu74k=;
+	b=hxG6l+yOryo8TSPJ3Sw4Ge/QPp7wwZ6B5FOT2A8kPXlBUnSiW5NS1JudPyct9u5N6loy
+	 p0DUZgkKz1D+euY4Qn7IAcETNohp0eLnUKXRwfbrA5fc2/g8BsI1U7YTrTM9HpRnawKXG
+	 Pvwn9dkGnxLHdgQOqRtYx55BuqJMgDjUNTbIZCgHMQ81hVhyHilcRQl10+Ozo0+apDb1q
+	 U+PvM+DhA934EE0LCxg9ucdcQ+9Pkjqwj50AEeeVMQ0HIMnQXW1tKHIYMrUkw/A/yITRI
+	 xcAHHALcp6xZxvCczmlCXUglkWxVDVxrfb4SJz5lSUFHYDD9ZWh8iyQtzWVAX4UuOmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rS5Tn6FA;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gwhwAxVG;
 	arc=none smtp.remote-ip=209.85.222.50
 Received: from mail-ua1-f50.google.com (mail-ua1-f50.google.com [209.85.222.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 853FB606A31D
-	for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 21:22:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 853FB606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C345B606A327
+	for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 21:22:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C345B606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rS5Tn6FA
-Received: by mail-ua1-f50.google.com with SMTP id a1e0cc1a2514c-99e145569c6so647334241.2
-        for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 13:22:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gwhwAxVG
+Received: by mail-ua1-f50.google.com with SMTP id a1e0cc1a2514c-99e1408dc59so1942376241.0
+        for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 13:22:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797283360; x=1797888160; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fJJUHM3+qi14eZbVcj3XCJISDYDUC7m6b2SpMR2dc4s=;
-        b=rS5Tn6FApDp5NbBVZmIEm975lRmaBhnWiVAH1soSsAAqGsdzSjzHhEByBoMGhxWSHz
-         cv5X9aBF0vrKL/80kKj17ekErUMPTz0YCj9z8tRqYrjjnHXjkQ+DtilcE4NUNoYBTKqA
-         iKqBiMBeTfHoa6qBFs8DhB5kIVRn7XuQKmk80KspUiDil9bAVdrcN3yzd2zdpVQ/NwQv
-         PiMZjSb4u2fneqR6zqlEVDNc8nIckoRjdXfgerx+q4nvWhjN3Wb84+8JFx2NkAY5iF+j
-         Q6LutEYFns961SeGuZ3F4W0rXQIMQHPE7IrsViVgsUaYK4802Ej7/N8TARVzojYds7K/
-         V26w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797283360; x=1797888160;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=gmail.com; s=20260707; t=1797283363; x=1797888163; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=fJJUHM3+qi14eZbVcj3XCJISDYDUC7m6b2SpMR2dc4s=;
-        b=xs8nKis3fZapP314qcclzIr9bLBljpZ+0Efwsy/2rhskvwa4voomuqXPrv2a5iUQ3u
-         6ZqmkpWKHzE7f1JfwuKIn3WUEzieQSzYKPRZBD+VI/va1zJV1qaueRv90Q++JRQ7Fddt
-         pUun+EUZDti2xvOnbn0M1qSTg5hvchapQ2cwDLLwlIwwLBrNqb6vW8b4WafTIs+1uT23
-         YWJaOOKSDLPzwEhZt8gvfmL/y9lxpT2c9C0KGvfGn+giox4yhodOyr5cnT7mmbnjYZWz
-         XvRw6Ss3iirx08ZsbMcb7Ms4cKbhi/uA3OpaDOL3MIIqBnUuZQ3hQbHENk27H9cGfhXr
-         ZO2Q==
-X-Gm-Message-State: AB4q+uH7ASPV1M58pQAKUrRkRuTjG/cA6mDhzRGia/E0pp8FodQOZHvv
-	5ln2haRUxBvFvvGOjd3Fm6ED3+AbO866MYj4fuJzbIE+Zb6WNpJFgkCOFaj9ZF1T
-X-Gm-Gg: AZFdTZdkCufin9bpm7afrQOk+hqsBktSOwOl28EErAGvbPbHMcENK0I2PTfJ+x52JUl
-	X7jlmAmf2xrQYBzYUij/bozVMs72f6Mk1PXNHztk+jTPl61BzMPIfTuLPUtEuSNDR//sVB/903P
-	lrHLEFm2INEmVMHTOhLfxhym56BrptC+nn9SP9z2wF5yiuBOUSBFe/aLlVM+YNrhTCGgh4+L3U2
-	V4jADh/cWzW3deU1uZhOrdvYHO8guRWICMU6aeUpviUyqouys+NdugIP0jFirPnHJATW+015hzN
-	5hKlJCTVUtNL9Fs8BFbZkNMUQIyJnFcD2OOlZH2hJmDSTrxE9FW2QduTUfksUsSPZMg96hp/Rud
-	roFoVK3+ePprW8VHSBWzWl4r2p37rq9lAswfC5TVbFtNYUEa3ZIvLrIGyMGXF8jTEq7QOeUE1qF
-	U07wh03yrj7EcWwrXbNm8NSVIlgL9fR3kDBG1VLnY+b1vIKzZ7XKoeKx1NL9qoSUOwKTk7lNjpF
-	expwp0F0XDjmHEkJDt7VxmcO/ERjAphQEs+alMgp5G3DoAo0wvJjGtmzfOfXSgM/PsSbXaq+0II
-	yYUPfiJqZzAscVHzkZE3otVfO3u/IzI4gD2U5y0RbpCxKvM5zI2SDCFijM629R6JX/OzR/OJ/8N
-	1ningodzCyXePSPIE4Xh4ToSNl8V2P8jHiC4/SRFiSN9meCOzylN9lw0=
-X-Received: by 2002:a05:6102:b04:b0:7db:19e5:ca04 with SMTP id ada2fe7eead31-7dbbf0f922bmr8282137.1.1797283360322;
-        Mon, 14 Dec 2026 13:22:40 -0800 (PST)
+        bh=EJ6zOJlUmlyfEFmd8hZM+GHZfZCdF5Ld+WbcPtRu74k=;
+        b=gwhwAxVG3y0yiQSseb/IaEYL6QDzZnAwq8JsnDPArdqdRLwcOHvigsmNERPSIZIiyn
+         1SERwoaX6rcEjb4Zu/89mOO5l5tBTROSUIPR59VpTAIhPzxgIjgl+3Y34Tu/fHnQtDhN
+         IxWu2rUWCDr8hQbWreqoF/4kSohRciO/+nG787T/m74nPW99xgr8qNcLS6nN+sIYDpQt
+         5j5dhk/xWHNhGmBtc+BfMx+o8YRmbdO/SN/nKhqaxBLMLfOu8znW8UPyMAoT/VY55zkp
+         4X/dOtESR7FpAF3orVm03KLmGtCmdaTDEDIz2/eSQvyHqw3TsNLwxacFF+w5RF6J0CJQ
+         YTwA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797283363; x=1797888163;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=EJ6zOJlUmlyfEFmd8hZM+GHZfZCdF5Ld+WbcPtRu74k=;
+        b=axflR1bMJzOEZqMN2hJPnbN+CV681CQtg/7KEcl4ffj7HNqggdNSiUUJPUV3SfKV6g
+         DeVj9kdM2yLc3pNEDQJODi4mU1+DoyzZivMrHsKkPkSKZ6bO5xfmrwde0rqtVGoAS0gZ
+         fabAOrPWjfNdHXDa9wYsKTwQntZCmEM3s8aTPcoWO/cDJgzHmhrC0C/D47LfTJLG5kOS
+         6sCGcWqG2eMJzZI3ontX6gw5NuMobOF0JYuzPX9/FJgFATnXjYC01XmvIQ+pcuV0vNb4
+         +8iqEPG6j0AwdTPYFMVCzN17fMc9EIr9v4h8GIy5DO7Uq/XUiPgHCZSuX/Sr4F8VnvAA
+         oEOQ==
+X-Gm-Message-State: AB4q+uFiSc5mUB+KcQZDPWQQZ5oPW4ooraSu0tUbn4ushJpwzsSiSYzu
+	zwTvAEVDGE1Fvwo8qPAxZ2o4iqkqq8whUac1LYuuUyOm0VtphUN0leUnek6jKRPl
+X-Gm-Gg: AZFdTZdii4PIhe7PJy52wB1KRhi6aIZ7mkYXakladGGCjlol7mYU+8QXqXlMTAaQYfw
+	38FglEdZ9AbjjDF4nYw4mE5F2mqF2JU16gpm8cET5THko59GMZ3PXM9Yp00MJi5VHAYAQByDKA3
+	kN2aEBkwgXcBenoSWXApks8J5bGq2H19YbtK5RO7XeGJIS0XvfipDPFKUDfAaVgDf9R661ibi27
+	rcHc18G6pyqiNnASPqYPXe4etLm9akF1KUtWhygGOMN8C3WqzkGG1lmTCGprwu4QRqFwxh+7vR2
+	7H46rSdRSfTSAk932zP6+Bce+v8oMXVHW6pZn7QZ/AQKeUYLtBdH++0SPb/JgCUZuNr1iVyOa3L
+	zcOQP9yC2JsKf7IUhSVmlxKSOwfQcnp3XeBwzp4sK7wtSO30SIdp4Z+CTLH6wpjjOA2m6Lh7U7Q
+	IBL1ig4U6djUtRpSe0d/crUNYq49SoHffGxw/p1XEmgCssJxT+xdcvfF4D2DrqblRu9QhwFswDd
+	Yh/7VxZ9Aotqlv3e2Nx0ZgB+4VkxLoMhE0iSZBNlqIFDisQ48O/XHlTv4mp+VT7eyCScLFlIsa6
+	9wMj+n0376RyaV6sW71ETd2as/ElhU4ouVtuJOXZZEzxZecBWL2P7CRmIdUm/IxRFYnL3JnHPb7
+	nYOypy3E7sC8ts2vt/miiHFTYzsd8XAZMDkANWaJX+rH6up7kHaovfwA=
+X-Received: by 2002:a67:e705:0:b0:7ce:62a0:6a14 with SMTP id ada2fe7eead31-7dbbf2f0badmr2422137.9.1797283362632;
+        Mon, 14 Dec 2026 13:22:42 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dbbeb00a04sm52889137.11.2026.12.14.13.22.39
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dbbeb00a04sm52889137.11.2026.12.14.13.22.42
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 13:22:39 -0800 (PST)
+        Mon, 14 Dec 2026 13:22:42 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH v21 1/4] Bluetooth: hci_sync: Wait for RX submissions on failed open
-Date: Mon, 14 Dec 2026 16:22:28 -0500
-Message-ID: <20261214212231.1399584-1-luiz.dentz@gmail.com>
+Subject: [PATCH v21 3/4] Bluetooth: btintel: Add TOP silent reset hooks
+Date: Mon, 14 Dec 2026 16:22:30 -0500
+Message-ID: <20261214212231.1399584-3-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261214212231.1399584-1-luiz.dentz@gmail.com>
+References: <20261214212231.1399584-1-luiz.dentz@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -94,24 +98,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+From: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
 
-A driver can pass the HCI_INIT check in hci_recv_frame() just before
-initialization fails. If it queues a Hardware Error event after the
-failed open has flushed rx_work, the subsequent purge of rx_q can
-silently discard the event and prevent recovery.
+Add an INTEL_TOP_RESET flag so that btintel_boot() returns -ECANCELED
+before the Intel soft reset and the transport can run a TOP silent reset
+instead. btintel_boot() clears the flag when it stops. Cache boot_addr
+in struct btintel_data so the transport can replay the soft reset.
 
-Wait for the readers that observed HCI_INIT before flushing work, as
-close already does for HCI_UP. Successful opens need no grace period.
+btintel_bootloader_setup_tlv() keeps the flag across its flag clearing.
+Return -EALREADY unless the controller is in the bootloader so the
+transport falls back to PLDR for IML, operational or unknown images.
 
-Fixes: d0b137062b2d ("Bluetooth: hci_sync: Rework init stages")
-Link: https://sashiko.dev/#/patchset/20261214203457.1348942-1-luiz.dentz%40gmail.com
+No change until a transport sets INTEL_TOP_RESET.
+
+Signed-off-by: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 ---
 Changes in v21:
-- New patch. Wait for RX submissions before failed open purges the
-  receive queue. Sashiko reported the race during review of the Intel
-  PCIe recovery changes. OpenCode assisted with the fix.
+- No changes.
 
 v20: https://lore.kernel.org/linux-bluetooth/20261214203457.1348942-1-luiz.dentz@gmail.com/
 v19: https://lore.kernel.org/linux-bluetooth/20261214194728.1197352-1-luiz.dentz@gmail.com/
@@ -134,41 +138,100 @@ v3: https://lore.kernel.org/linux-bluetooth/20261027054408.318002-1-chandrasheka
 v2: https://lore.kernel.org/linux-bluetooth/20261023094033.212251-1-chandrashekar.devegowda@intel.com/
 v1: https://lore.kernel.org/linux-bluetooth/20261014114752.174669-1-chandrashekar.devegowda@intel.com/
 
- net/bluetooth/hci_core.c | 4 ++--
- net/bluetooth/hci_sync.c | 5 ++++-
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ drivers/bluetooth/btintel.c | 29 +++++++++++++++++++++++++++++
+ drivers/bluetooth/btintel.h |  2 ++
+ 2 files changed, 31 insertions(+)
 
-diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
-index 024960e9af66..e48231e29dee 100644
---- a/net/bluetooth/hci_core.c
-+++ b/net/bluetooth/hci_core.c
-@@ -3081,8 +3081,8 @@ int hci_recv_frame(struct hci_dev *hdev, struct sk_buff *skb)
+diff --git a/drivers/bluetooth/btintel.c b/drivers/bluetooth/btintel.c
+index ca98bd106b86..fc147773c201 100644
+--- a/drivers/bluetooth/btintel.c
++++ b/drivers/bluetooth/btintel.c
+@@ -1323,8 +1323,13 @@ static bool btintel_firmware_version(struct hci_dev *hdev,
+ 				     const struct firmware *fw,
+ 				     u32 *boot_addr)
  {
- 	u8 dev_pkt_type;
++	struct btintel_data *data = hci_get_priv(hdev);
+ 	const u8 *fw_ptr;
  
--	/* Pairs with synchronize_rcu() in hci_dev_close_sync(), so rx_work is
--	 * not queued once the workqueue is being drained.
-+	/* Pairs with synchronize_rcu() on failed open and close so rx_work
-+	 * is queued before those paths flush it.
- 	 */
- 	rcu_read_lock();
++	/* Invalidate the cache, a different image is about to be parsed */
++	if (hdev->bus == HCI_PCI)
++		data->boot_addr = 0;
++
+ 	fw_ptr = fw->data;
  
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index ece4d8e44713..4670e1489bd4 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -6169,7 +6169,10 @@ int hci_dev_open_sync(struct hci_dev *hdev)
- 			mgmt_power_on(hdev, ret);
- 		}
- 	} else {
--		/* Init failed, cleanup */
-+		/* Wait for hci_recv_frame() callers that saw HCI_INIT to
-+		 * finish queueing rx_work before flushing it and purging rx_q.
+ 	while (fw_ptr - fw->data < fw->size) {
+@@ -1342,6 +1347,9 @@ static bool btintel_firmware_version(struct hci_dev *hdev,
+ 
+ 			*boot_addr = le32_to_cpu(params->boot_addr);
+ 
++			if (hdev->bus == HCI_PCI)
++				data->boot_addr = *boot_addr;
++
+ 			bt_dev_info(hdev, "Boot Address: 0x%x", *boot_addr);
+ 
+ 			bt_dev_info(hdev, "Firmware Version: %u-%u.%u",
+@@ -2150,6 +2158,18 @@ static int btintel_boot(struct hci_dev *hdev, u32 boot_addr)
+ 	ktime_t calltime;
+ 	int err;
+ 
++	/* Let the transport replace the Intel soft reset for a TOP reset */
++	if (hdev->bus == HCI_PCI &&
++	    btintel_test_flag(hdev, INTEL_TOP_RESET)) {
++		bt_dev_info(hdev,
++			    "TOP silent reset, skipping Intel soft reset");
++		/* The transport tells this stop from a cancelled command by
++		 * the flag being gone
 +		 */
-+		synchronize_rcu();
- 		flush_work(&hdev->tx_work);
++		btintel_clear_flag(hdev, INTEL_TOP_RESET);
++		return -ECANCELED;
++	}
++
+ 	calltime = ktime_get();
  
- 		/* Since hci_rx_work() is possible to awake new cmd_work
+ 	btintel_set_flag(hdev, INTEL_BOOTING);
+@@ -3949,6 +3969,7 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
+ 	struct intel_version_tlv new_ver;
+ 	struct btintel_data *data = hci_get_priv(hdev);
+ 	u8 hw_variant = INTEL_HW_VARIANT(ver->cnvi_bt);
++	bool top_reset = btintel_test_flag(hdev, INTEL_TOP_RESET);
+ 
+ 	bt_dev_dbg(hdev, "");
+ 
+@@ -3965,6 +3986,14 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
+ 	for (int i = 0; i < __INTEL_NUM_FLAGS; i++)
+ 		btintel_clear_flag(hdev, i);
+ 
++	if (top_reset)
++		btintel_set_flag(hdev, INTEL_TOP_RESET);
++
++	if (top_reset && ver->img_type != BTINTEL_IMG_BOOTLOADER) {
++		bt_dev_warn(hdev, "TOP reset needs the bootloader, doing PLDR");
++		return -EALREADY;
++	}
++
+ 	btintel_set_flag(hdev, INTEL_BOOTLOADER);
+ 
+ 	data->unlocker = false;
+diff --git a/drivers/bluetooth/btintel.h b/drivers/bluetooth/btintel.h
+index 71d91e2e3dcc..750b563d1a7c 100644
+--- a/drivers/bluetooth/btintel.h
++++ b/drivers/bluetooth/btintel.h
+@@ -267,6 +267,7 @@ enum {
+ 	INTEL_ACPI_RESET_ACTIVE,
+ 	INTEL_WAIT_FOR_D0,
+ 	INTEL_UNLOCKER_LOADED,
++	INTEL_TOP_RESET,
+ 
+ 	__INTEL_NUM_FLAGS,
+ };
+@@ -276,6 +277,7 @@ struct btintel_data {
+ 	int (*acpi_reset_method)(struct hci_dev *hdev);
+ 	u32 cnvi_bt;
+ 	u8	guid_lock_status;
++	u32 boot_addr;	/* PCIe only; 0 if the firmware has no BOOT_ADDR */
+ 	bool	unlocker;
+ };
+ 
 -- 
 2.56.1
 
