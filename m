@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239277;
-	b=wtydbfT8dthMSOT1EE4arwtguxpH/RqypcVvuP16/rPhsmyqYbzTKaGbXTp0MMFE17+1
-	 9D52hZNFwkYBXyjx4o+XLkrAIlcDBHgKlShGaEG7rvzRiAxOpmaRvHULNRaz3qhgTfz92
-	 KufvqXstugBPIh2GVXJq2KJMaHVRUUeRO99MsHg+R52whBcu40vQyTkj64AxcYkydn7U0
-	 ml2jTW5JsY3jaTe+eI5cves8wTsbbcD6dg+dM90VEnms39djCFm4WsEJSZSVIZkDASn/o
-	 Z3Dp76de7bug5GUyDxJ6IQTFfRqLV8rtQDEApEIQqUGJWunq0Xi03vfzSpSmHDXjyyQ==
+	t=1797239282;
+	b=DHXHUPFofEX5+2zriUHv3nNRWFhzAEj8WtEyUFNHPa4B4uwzMvPNSRhenk5R9c/hTBqx
+	 H4Jhxl4jyN1zdcd9lbKsqAAW98CugMa56CeQFHdQVT4BJ8dOpjCTTMkkaAg0i/NFlsukK
+	 7CEnrYYvkK2oib/0IDs4Lh6noiGNFNK2RFEZnfxswzc++g2ijeoBWpYlOCfk2GzKkGuMr
+	 NLViX+pSticmeqhKomAm55BRIVsRtUCrMyZ0cp0m5dn0H5ZS/3QakO1oUk/qMrwM3mcnA
+	 zFKF+PWNmC0ho8m53S1T/ibQQViahXVqoH5xCDUKJepGHLY3ppw11ziUWqL9GDnOO9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=c3Qn1fD8/W5KAG1K+3Irgq3SXYhNkINb1IEyTGbQOVA=;
-	b=z8Bxcz2zW7l8rFXbg7uZkQ3BTIvwQ2D54uyPWsrcgfs/sncWlqvb1kxku0yNnn5q8jKS
-	 JtPJOgcp1mj5zscVfdr22yal3/C3ZH82vbWliDm+N4gKBlLfZ6dwXi0DKWNvWNtpb/3IC
-	 BqBmIZupgrHiN3pAPSRvpRTW3Awoe0zwYKk+8v+MozixtqPaYgfEQWgVLmeuIANPCs0xX
-	 uWOvfBqlRlQDahnoX1j9e6LUoUlJt08qMd0YbKn7XlXvuzNBX0Lvz2pTJmteK8kjumwQC
-	 AmMvbUEOqz7iiRIiNpgUjTSeVBh960rbbXNcNy4O5Otk5v4jJvD/x/RKRhsEaOepRzA==
+	bh=GoPdGuByAk5k8Qq96+PClBwALOnnl5F6Co4Bb8tB8jI=;
+	b=bfLAlx3f9aGYbdss3OyqHSFB7HJ5IsudOGhxRFVj0mPr1kIXFDPqyM/vouXpcZTsVvVH
+	 hhZ944uTC6oq05I/ncaAmh5FoLZpSkc/S66t0L/B45NA8j9NmzVRf9OfvcWPRu5umC6SK
+	 ZV7iNMg7Y/gvcgV79FtnrUCjFvwvI6U5O1u0fKT0WoVh9L6MDMWAuqDRPVbWD97qj0w+s
+	 ZzZlUxQWpetdhdOF+sW285mbB6gBT3e4lbnrnLI98P5b6Snh8IBKaDyorzJx/FkfJVTrP
+	 Wvj46AGePQ1kNTGHxZuWWoa/9Yg0YjWhQAwfBini2xup7vuiZssTXmasMutBZiCFwqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aURjrtOv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Va1cW2/N";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65559606C822;
-	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D04C8607238D;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aURjrtOv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A72DB1F01577;
-	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Va1cW2/N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CD8C1F02822;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239277;
-	bh=c3Qn1fD8/W5KAG1K+3Irgq3SXYhNkINb1IEyTGbQOVA=;
+	s=k20260515; t=1797239282;
+	bh=GoPdGuByAk5k8Qq96+PClBwALOnnl5F6Co4Bb8tB8jI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aURjrtOv92PnJs9okXJrmTqEjT73UYFYA+Qaa7uZe72Ly0JRBuXTZ7gjd8HjE6HsE
-	 p5EUsUdm6nB4w0Mo5NbLiC500JxGXxTYwJlRkfcnfdYCA+JbM20GYIJjAiWy9SJZPV
-	 qD5VJbPKirZY/3CJbBsoFdeTibKnpO9tFIhAfSGqaMhZxUuBPbDJIE47rktfXR7c1i
-	 w7MK73BIRUfQxglj0YOawKSRg5kd7EWV2DnCv6H0MVwMZDrqunZqwsir6UJcAJlTDQ
-	 8VjZTD4S7LCRH96PwIDun9XkGiGdU1txiS8rzPbpNX9qtMZiUFQgbT8lmKqT4OBWIY
-	 9enXQyT88CB5Q==
-Date: Mon, 14 Dec 2026 10:07:54 +0100
+	b=Va1cW2/NwdNyjRPy01VYcdQTRLDmpY6x9rtOniqfQMPSw5q6xC6fU3sO6pEmf6lu/
+	 PZ+alGiZSdbXjL7KKkL+sHglH54DMcRPs11O9FCKTVDgB9EQJ+0ed2RCwjnrdPz/vN
+	 ALgZcqLCgWqpkbaklwKDoNy9qtlEoTa2yOGnEdpEdVauvOqHFsaI6T3UGxlEHjr4JS
+	 GJE+bZyl2/RgqWk9rcqLEST21/mqARCvv1hKu93mqHy6m+8uyEhi8FKiE2SQoKEb3N
+	 K8mVBoAGRZv/MXkXgzLkWAcEO3Y2/ooghr6ufDvtYYK9iMVot0rnVZT0h0x+I1y4/t
+	 Jy1N40bHClINg==
+Date: Mon, 14 Dec 2026 10:08:00 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-bluetooth@vger.kernel.org, Marcel Holtmann <marcel@holtmann.org>, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, Alex Zhou <alex.zhou@nxp.com>, 
-	Amitkumar Karwar <amitkumar.karwar@nxp.com>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Neeraj Kale <neeraj.sanjaykale@nxp.com>, 
-	Song Xue <song.xue_1@nxp.com>
-Subject: Re: [PATCH] Bluetooth: btnxpuart: set up power save before
- registering the HCI device
-Message-ID: <20261214-huge-sensible-frog-e29cb6@quoll>
-References: <20261212041846.2913522-1-yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org, David Vrabel <david.vrabel@csr.com>, 
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, 
+	linux-bluetooth@vger.kernel.org
+Subject: Re: [PATCH] Bluetooth: btsdio: set drvdata before hci_register_dev()
+Message-ID: <20261214-umber-wildcat-of-renovation-b0cbe8@quoll>
+References: <20261212073940.3135841-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -62,70 +59,99 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212041846.2913522-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212073940.3135841-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 12:18:45 +0800, Yuanfu Xie wrote:
-> nxp_serdev_probe() calls hci_register_dev() before ps_setup().
-> hci_register_dev() queues the power_on work
-> (queue_work(hdev->req_workqueue, &hdev->power_on)), so the open ->
-> setup chain starts on a workqueue before the probe thread has returned:
-> hci_init_sync() sends the first command (HCI Reset), nxp_enqueue()
-> queues its skb for btnxpuart_tx_work, and btnxpuart_tx_work() calls
-> ps_wakeup(), which takes mutex_lock(&psdata->ps_lock) while ps_setup()
-> -- which does the mutex_init(), INIT_WORK() and timer_setup() for
-> psdata -- has not run yet. nxpdev comes from devm_kzalloc(), so the
-> mutex is all-zero.
+On Sat, 12 Dec 2026 15:39:39 +0800, Yuanfu Xie wrote:
+> btsdio_probe() publishes the HCI device with hci_register_dev()
+> (drivers/bluetooth/btsdio.c:332) before sdio_set_drvdata() stores the
+> driver data on the SDIO function (:338).  As soon as hci_register_dev()
+> adds the device it queues the power_on work item, which calls
+> btsdio_open() -> sdio_claim_irq() and enables SDIO interrupt delivery.
+> If an SDIO interrupt is dispatched in that window, btsdio_interrupt()
+> (btsdio.c:167) reads the driver data with sdio_get_drvdata(), gets
+> NULL, and dereferences it: the first load of data->func in the inlined
+> btsdio_rx_packet() reads offset 8 of a NULL pointer, and the kernel
+> oopses.
 > 
-> With CONFIG_DEBUG_MUTEXES this hits
-> DEBUG_LOCKS_WARN_ON(lock->magic != lock) at
-> kernel/locking/mutex.c:625 from btnxpuart_tx_work. Without it nothing
-> warns: ps_wakeup() -- which has no guard on this path -- simply takes a
-> mutex that mutex_init() has never run on, so the driver's power-save
-> locking is not established. The natural window is about 1 s (the first
-> command goes out after nxp_check_boot_sign()'s 1 s boot-signature
-> timeout); the trace below was taken with a test kretprobe that delayed
-> the return of hci_register_dev() by 8 s:
+> Move sdio_set_drvdata() ahead of hci_register_dev().  Clear it again on
+> the hci_register_dev() failure path, before hci_free_dev(), so that the
+> function does not keep a stale driver-data pointer to the
+> devres-managed btsdio_data after a failed probe.
 > 
->  DEBUG_LOCKS_WARN_ON(lock->magic != lock)
->  WARNING: kernel/locking/mutex.c:625 at __mutex_lock
->  Workqueue: events btnxpuart_tx_work [btnxpuart]
->  Call Trace:
->   <TASK>
->   btnxpuart_tx_work+0x4d/0x1f0 [btnxpuart]
->   process_one_work+0x59e/0xd00
->   worker_thread+0x30f/0x5b0
->   kthread+0x1dc/0x220
->   ret_from_fork+0x3ca/0x530
->   ret_from_fork_asm+0x1a/0x30
->   </TASK>
-> 
-> Move ps_setup() before hci_register_dev(). ps_setup() only uses nxpdev,
-> hdev (allocated earlier by hci_alloc_dev()), the serdev device and OF
-> properties, all available before registration. On failure before
-> registration there is nothing to unregister, so the new
-> probe_fail_cleanup label runs ps_cleanup() and then the common
-> probe_fail path (reset_control_assert() and hci_free_dev()); a
-> hci_register_dev() failure takes the same route.
-> 
-> Fixes: e4db90e4eb8d ("Bluetooth: btnxpuart: Resolve TX timeout error in power save stress test")
+> Fixes: ddbaf13e3609 ("[Bluetooth] Add generic driver for Bluetooth SDIO devices")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/bluetooth/btnxpuart.c | 16 ++++++++--------
->  1 file changed, 8 insertions(+), 8 deletions(-)
 > 
-> Tested in a QEMU guest on a v7.3 test kernel with KASAN, lockdep and
-> CONFIG_DEBUG_MUTEXES (CONFIG_BT disabled; the bluetooth core was built
-> out-of-tree from the same v7.3 source), with the btnxpuart module built
-> from an unmodified v7.3 source and bound to a stubbed serdev controller;
-> a test kretprobe delayed the return of hci_register_dev() by 8 s so the
-> power_on work ran within that window, producing the report above in 3/3
-> runs.  With this patch applied the same test gave no report in 1/1 run
-> and probe completed normally.  The order is unchanged on
-> torvalds/master e844957d87c06463, where the patch applies.
+> Trace from a v7.3 KASAN test kernel with an unmodified btsdio module
+> and a virtual SDIO function provided by a test module.  The natural
+> window between the two calls is a few instructions; the test module
+> held the probe thread for 1 s right after hci_register_dev() with a
+> kprobe.  The trace below is from a run in which the natural
+> ksdioirqd/mmc0 SDIO IRQ thread dispatched btsdio_interrupt() inside
+> that window:
+> 
+>  BUG: KASAN: null-ptr-deref in btsdio_interrupt+0xe3/0x280 [btsdio]
+>  Read of size 8 at addr 0000000000000008 by task ksdioirqd/mmc0/86
+> 
+>  CPU: 1 UID: 0 PID: 86 Comm: ksdioirqd/mmc0 Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>  Tainted: [O]=OOT_MODULE
+>  Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+>  Call Trace:
+>   <TASK>
+>   dump_stack_lvl+0x68/0xa0
+>   kasan_report+0x96/0xd0
+>   ? btsdio_interrupt+0xe3/0x280 [btsdio]
+>   btsdio_interrupt+0xe3/0x280 [btsdio]
+>   ? __pfx_btsdio_interrupt+0x10/0x10 [btsdio]
+>   ? __pm_runtime_resume+0x61/0xc0
+>   ? __mmc_claim_host+0x22d/0x440
+>   ? __mmc_claim_host+0x3b1/0x440
+>   ? __mmc_claim_host+0x128/0x440
+>   process_sdio_pending_irqs+0x1d3/0x300
+>   ? __pfx_process_sdio_pending_irqs+0x10/0x10
+>   ? __pfx_default_wake_function+0x10/0x10
+>   ? lock_release+0xc9/0x290
+>   ? __pfx_sdio_irq_thread+0x10/0x10
+>   sdio_irq_thread+0x19d/0x300
+>   ? __pfx_sdio_irq_thread+0x10/0x10
+>   kthread+0x1dc/0x220
+>   ? kthread+0xcb/0x220
+>   ? __pfx_kthread+0x10/0x10
+>   ret_from_fork+0x3ca/0x530
+>   ? __pfx_ret_from_fork+0x10/0x10
+>   ? __switch_to+0x2c4/0x6c0
+>   ? __pfx_kthread+0x10/0x10
+>   ret_from_fork_asm+0x1a/0x30
+>   </TASK>
+>  ==================================================================
+>  Disabling lock debugging due to kernel taint
+>  BUG: kernel NULL pointer dereference, address: 0000000000000008
+>  #PF: supervisor read access in kernel mode
+>  #PF: error_code(0x0000) - not-present page
+>  PGD a442067 P4D a442067 PUD a63a067 PMD 0
+>  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+> 
+> Tested in a QEMU guest on that kernel: with the unmodified driver this
+> setup produced the report above in 4 of 7 runs; the other 3 runs did
+> not land a dispatch inside the window (one was aborted by an early bug
+> in the test environment before the interrupt was ever enabled; in one
+> the test thread never observed the registered interrupt handler before
+> the probe resumed; in the last one the dispatch was still waiting for
+> the SDIO host lock when the probe resumed).  Three of the four hits
+> were dispatched by the test thread and the fourth (the trace above) by
+> the natural ksdioirqd/mmc0 SDIO IRQ thread.  With this patch applied, the
+> runs whose trigger landed in the window completed without the null
+> deref (one fully clean run; two earlier runs showed only warnings
+> caused by an early bug in the test environment itself).  Both driver
+> builds are warning-free with W=1; checkpatch.pl --strict reports only
+> the missing Signed-off-by, which is added before sending.  Applied on
+> top of b83b037f934e (torvalds/master, 2026-12-08) with git am.
 > 
 > A reproducer is available privately on request.
+>  drivers/bluetooth/btsdio.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
