@@ -1,89 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269617;
-	b=ggTTNBt/ruPTOWTmzjKGzgjmCRkoHQTS4VaTPPk3st++qZTp1uK/R21fBp2ScxZTke4g
-	 IskhAKA2SzOoBoMl0mK/WTd8ZK8zWQHYZLsOslEdsZVqtbNtsm+DmfBD2EpXbzfblq0d8
-	 AASR06Y2HL0TNiRT4n6pVDXFH0NTIRUu7RI7ilzi8CCgvvJzCKJz0aEAobbVBbBYylUkv
-	 GLyT3FH5eVabgvA609Qwxp7BCH8S34d3I8KA0h4NYNaRQ5h8O5ReROFG3oCuZd3/dcn+v
-	 AjZ2YGa+fD1AOHEJU7MF9l9Dtw4ugzNHUH8ewDKlcRI+15dvFw6hZEyPbWZFWSxkEcQ==
+	t=1797269618;
+	b=LLW4oQsJnGGZFy+jeXJ97FCmo4XJgMk5nQumgGazcaIlbJdODbODDIO2lc/x0Wt39yWJ
+	 91GrVc0Ks0uNpQJ3dopaI6a0a0zk8t5LNqQE5FnDwR1Cr75/RIWLCbUxm9HlA8SnV6mqg
+	 GE1BSbV+cM17RKD5gurN89a3mrvoQkMDbBHXCaDyQtfIddD9JSHJROrCOhdBnGrggMrWX
+	 u/WIWtoFxQw+MtijOoFu4TycI32uFO5UKVdLp+dtLwPXQQ4qowMXg1kPEyv4SdVjcEsMU
+	 2QVhiCiZAFkc1Eu3Qg7CuuSvt+hAuq8LvLu1hwcs7T3TInBp+Nz2eOax3mLaItwcUJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269617;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269618;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=CraWPEHi5mDhcY4/d/tnibO3dh4Bw1fvqY/iHS9RVL0=;
-	b=yCrLI8IvrUrmXAm14EBlbj9mxfXi8rbFxa7nrCxa45A4eYlSxcz9CXT7R9QCnKXDLBUV
-	 rmIqn7P9XLBsHp6n3nmECYnhpp87MJfZueHBesoVEAIwi1spKf90yAEC8+55+hSjZzEqx
-	 uWyg7AW0JwL2/f2ebqRTFSDNQHpXOg/9oM/t4xBAGHEox7C9gQibw418OxFjRO3yOYsyf
-	 slCl0neBJR0S+57uZH1IQlqZc7k826yetDfyrMFJfbBFUycPVp628/ZYljavm/M0B8ZXe
-	 cyfNZBWjiMAEQjIjdZycn4woAEyXZOyLOt2/sLQnj9jrEBqiAEBsyjCA8P4eW1P5kEg==
+	bh=K1i8DPQmfVNQlUdJG1QvLiddAIDVWiKdeV1nLkdHN/Q=;
+	b=1JGhTvHtpVi262hZrK561HGTz898syTp9b6KDlQQt1bBg4QjFSa24mLy23rOC4bz8Hwn
+	 Adhk7D4GVv8InIBb+2fXEc8OPDNhr8851UUHLpRdkcMgDf5Tl+c/54yw0pdCxNrCiXUzD
+	 fnSIUPOIBcSYQzzABm6ilAmIYDXkRnfkh8+i8Qqv1gMPw32icRGM0Uy7BkhjgJzd30ytM
+	 zplyqaKbyCYuzV8E7PMlffFSxP2+SibzIn8lPOI265gpIss9akyDrV0rSQtfZ0w05osjn
+	 DyMSLVj9SOpXco/WG7b2nCwYuQgp05Ec8KHcNpnOF79uJYvDWEWNphwUr1RiDtZSoSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JusduLIG;
-	arc=none smtp.remote-ip=209.85.217.50
-Received: from mail-vs1-f50.google.com (mail-vs1-f50.google.com [209.85.217.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ru+NNpW8;
+	arc=none smtp.remote-ip=209.85.217.53
+Received: from mail-vs1-f53.google.com (mail-vs1-f53.google.com [209.85.217.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31174606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E055D606A331
 	for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 17:33:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31174606A33E
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E055D606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JusduLIG
-Received: by mail-vs1-f50.google.com with SMTP id ada2fe7eead31-7db1ef651e3so2144434137.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ru+NNpW8
+Received: by mail-vs1-f53.google.com with SMTP id ada2fe7eead31-7db1ef651e3so2144439137.2
         for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 09:33:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797269616; x=1797874416; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797269617; x=1797874417; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=CraWPEHi5mDhcY4/d/tnibO3dh4Bw1fvqY/iHS9RVL0=;
-        b=JusduLIGNYNzPd+FLk8Ni5oMcBDcbYPGItGG97Kp/v8oTV1BI20JpN7RbwowF2jmpu
-         u1nxu2KVSzaWxhf8ZlvnUq9xStQ+0D3nGY8AEOGmWxA3eDld+w8BaZpMExKIjwVQ2gaV
-         CZ8V1ZlPnqCkPrTK1ROxKZ4Jh2NGPRaeFyjEJOFAbE6A3EUyzo4dACPJxez04ugpB/5k
-         1jxBzwWXDbgM5yawMH3appggG8aHD11IshNyLDiKP0EKmo6Qhg3QYYaOUc4udlowlVo5
-         RNjnDOJR6qCJH0zPIkIw3+7YnMyZ/E6p6QVzvQI0NqxSgvIf6mXugKG/RDJJDgEpQpuL
-         IlsQ==
+        bh=K1i8DPQmfVNQlUdJG1QvLiddAIDVWiKdeV1nLkdHN/Q=;
+        b=Ru+NNpW8oPprUZR1LNIYDB6vVIuiP5eba70JZt2/LK2baXHoQVtgxDC9g1TpzHf+It
+         CkFiYQK6WsMn+frJwXl+1S6A+AI/jxVw6VzEmarLSdctBsfLThqtVDvjAC5Jj5Ul/BTS
+         PDAOmt0EDICwcQ7QRxt+N5Q7rug/ohB+oRN73y8JQoOpVCLHn4qbf2yCDj6yZuUhfUr1
+         TGxOt4LFsWHKTMQCnawccnb2UZSwTHvb9InCpnfFwwxXRITScs9DmHTULeEEXMw2SCdc
+         V/0PEykRrF46J4eGseKfr4LC/cmOL86nga658mYn41mH411iTSms7LImdgdKMlS79leP
+         vU+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797269616; x=1797874416;
+        d=1e100.net; s=20260707; t=1797269617; x=1797874417;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=CraWPEHi5mDhcY4/d/tnibO3dh4Bw1fvqY/iHS9RVL0=;
-        b=weZPjHDjN9mwFYpWu4ZuAIOb2aM8JUhDW05t3Sm8Bs1J6lc0eRN3I3O/EUQj+cK+fy
-         nfe0nPxI3JTEutgMmrVFLbzFfpcO1C9gOOW4Iis/f3/ithWaEg57Osgkk371oc/LGAe7
-         7h0wHaq0UteVbe6f0jaHSdrQSXW/3wk8qzUwG0i/Jktx9U2+96M/8y6OCiPiss8v55qn
-         6fhjHdAAfI7CgAi8T1VJcC3q2n1jTk8wB+4nfYHqHSeNLb3mL2RDI5DhaX6IxcbawjCW
-         vIOuzx9ccnmNQeFRfsIzZCoiiVA6Jr5CxsH2fiMJk4z6QNIzlxg+dNh2AKPs5wLjOuqD
-         d+aQ==
-X-Gm-Message-State: AB4q+uGCs/DhMMyWcwr+KPVr7ExpignP1ZCzNyYyH9NFIrt6Ly0J3u9a
-	aAub3fQFGNJ20eLu3+vutCvnzHRHRTWqps1RwdgozdK55lMnpHVjfspHupMzRqUv
-X-Gm-Gg: AZFdTZf2TkWihja2LcA2rM7jg1ajfCdRfK8sMLffYky9JGtzJhRziMlCZAEgjZI2cnx
-	3gtzgpx2C4QIkAB1S1PeB3SnpG9dhyt69na4uQdOaebQTmdEev5B+SSjQ3aAUU/y7TmXS9IEruT
-	rUu4yAzG5uO1PY6W1Sk4e4eRTefnuZ2ZeX6JXDipCOX9TYDR9sEa5NAaaC2Gr69e36lcWFgrsQ1
-	VFdyQeA3qFUCZOaw+1aBUwxJzUGZbWEWilLEe7y7o3ptwuzjjNLvI3N7pBI3dABT7BUN7d97m3s
-	8ocL5A4d5Ia9IYH7w9y+on/RVyzh0GXE+JaiZY678DOgD6X4/JvBwrjyJtA3o9q1gqsJPxjym3G
-	s9wSgON2qah63j0Z6bS4s3gULX+CMVECW1qYzWyYV6WVwscwmCzNSiuqFBRMbQO4A72q/1CYd0j
-	Hax9cEm4Sur1/T+GAMlPlRJnY5XmbbMKha8z0xNJcIswjyLKQSb52kfWnDkN2Q4Qb+5gJtmWx9L
-	MuY3QC2GInEzVGASMNN2gYvcvwl3lwEk8JpoBC3wX67XoUBdOlIs/+U7v9nL+8tXee/szlJiRaB
-	SbyZxWu1JGY+cCmzJUv93hAZy6z7UfT5Ics3WZaKz61I1x4uvsMaKQDSs4RnbbV44ENd8QDz/Ko
-	IMguBeLody6X3y+oAF5nu9ZnrRXM96wOZpVeu6z38kNqfVg9AMq8HQG5q
-X-Received: by 2002:a05:6102:c13:b0:7cc:2712:caf2 with SMTP id ada2fe7eead31-7db8e17bc10mr4018128137.23.1797269616123;
+        bh=K1i8DPQmfVNQlUdJG1QvLiddAIDVWiKdeV1nLkdHN/Q=;
+        b=gVvWwJ/ob2m7Bq/M0tPqOO/dZdqigKScUmedotDRw1tM/ew9FXJfb7SbJo8nVzqzG3
+         IMQk71quQf/JUFvdPArXBp/dOMhw+apNYQMQynFaMn5Ynu4MDN1l9SMvv/1HacXzWGow
+         UPWXCNoyuNLb32r4ZE6NP0bidM3TUX0Pb1FQQ6Ky4x1tK3dZ5fGp7eullkmzRctxrAZz
+         y4Be1k1sjexXBALnWlxAM3Hsv5Xv8xpdATegSXWTFCyMK/K9NsloJjXc3hcAPUyCAB2L
+         RFabXUmkHEdGrf3YrY0q8bUb2yMEjhSX9yjCUSeO9dA6/ya+/rPE0Xx5GJlcrl2L8kWP
+         owSg==
+X-Gm-Message-State: AB4q+uHFiV07cmYdGLB36heXDLrnWiOQ30nSlP5bNRZlPptMijTrS8w3
+	Li+Yvv2+8mVsFnpix3QyU/oX1IoKLELjRA8dRCioFfFlchDjoI5RNHO6XkgQDH+b
+X-Gm-Gg: AZFdTZcVaoL+PO5F7BJtBsNt6OojLiQBEfjbSDV7H0JsQySGgMI044kYatRE6EcBiew
+	sBFGv/b5oPWCiDbHiazgZx5azB/FOxClP9zCQ0fvtilaz0fS4FUjw4JT/glfGDCT8yB6Lygixwq
+	jhtPOCgV1P+hl5ZBj53A7jxLXBUPWnE/JvcyjdRxDfUorhI9IcmiEK9awm5hQNIDBTF9SfzzWBj
+	Y1t6DdkujBnptUQ4rX7Kvc34Hvc0YvVVE0Fx5OIAmqJxVGDM7gO/Lb7WZ1jeRJMPp/G+W+P6DQc
+	2W7dlrxZeWd3TFPZAOnB6MJHpnnoVch1udDdcPd/uE9s7eD4aTRYLZlclICJrr/uXqwlElKVsAX
+	XwbOY5mQ6x55n/oGX1gWHyiNz81j3xti8SBnHwO1uaikwAJXOUJsdRDCByqELB2pDj53ATMIYFs
+	rEQdTyqBda0aOBf2X+KAGldfqbdKGJLZ8LH7XoUhzfHzLNu7yg2ELdGjgg5rGRACk4739M/Lhxo
+	EORTph7G0sbTqMWjY8zWlbdRMj5AKrw3Z2Go3MvVTANRSoKi1w7YbMT71TcBZD3/ph+ynfexXC/
+	GM43NJ0y5NaHDvlu/+YR8eNIW9a9G7s7vpI7GZT6ihRJ4rbCflp9xogZ4A6i+3evEvvbbydLEtd
+	FDPknOWJFUeJwV25vBE5vrGjPJtOPeZTkQ4Y2zBaw1r+sO5e+oW1EQ38qqomnAw4rDi8zGWDV/G
+	zw
+X-Received: by 2002:a05:6102:2ad0:b0:7d5:c1e0:2482 with SMTP id ada2fe7eead31-7db8df36b63mr3888167137.11.1797269616817;
         Mon, 14 Dec 2026 09:33:36 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a1479d7b00sm2152637241.9.2026.12.14.09.33.35
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a1479d7b00sm2152637241.9.2026.12.14.09.33.36
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 09:33:35 -0800 (PST)
+        Mon, 14 Dec 2026 09:33:36 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v5 37/39] doc/functional-gap: Document controller mode test case
-Date: Mon, 14 Dec 2026 12:32:52 -0500
-Message-ID: <20261214173255.1070867-38-luiz.dentz@gmail.com>
+Subject: [PATCH BlueZ v5 38/39] test: functional: add controller mode test
+Date: Mon, 14 Dec 2026 12:32:53 -0500
+Message-ID: <20261214173255.1070867-39-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214173255.1070867-1-luiz.dentz@gmail.com>
 References: <20261214173255.1070867-1-luiz.dentz@gmail.com>
@@ -100,41 +101,71 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-Describe the controller being configured in the mode ControllerMode sets
-even if it was left powered in another one.
+This adds test_gap_controller_mode, checking the controller reports the
+settings of the BR/EDR, LE or dual mode bluetoothd is configured with,
+the controller being powered on before bluetoothd starts.
 
 Assisted-by: OpenCode:claude-opus-5.5
 ---
- doc/functional-gap.rst | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ test/functional/test_gap.py | 41 ++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 40 insertions(+), 1 deletion(-)
 
-diff --git a/doc/functional-gap.rst b/doc/functional-gap.rst
-index 28ff371adfd3..acb6b9732d49 100644
---- a/doc/functional-gap.rst
-+++ b/doc/functional-gap.rst
-@@ -255,3 +255,22 @@ test_gap_rfcomm_power_cycle
+diff --git a/test/functional/test_gap.py b/test/functional/test_gap.py
+index 24c5cddcfa43..e7e6a70a0fee 100644
+--- a/test/functional/test_gap.py
++++ b/test/functional/test_gap.py
+@@ -9,7 +9,13 @@ import time
  
- :Notes: As for test_gap_discoverable_power_cycle, the controller is
- 	turned off with ``power off`` rather than **rfkill(8)**.
+ import pytest
+ 
+-from pytest_bluezenv import Bluetoothd, Pexpect, find_exe, host_config
++from pytest_bluezenv import (
++    Bluetoothd,
++    Pexpect,
++    find_exe,
++    host_config,
++    parametrized_host_config,
++)
+ from pytest_bluezenv.utils import bluez_src_dir
+ 
+ pytestmark = [pytest.mark.vm]
+@@ -358,3 +364,36 @@ def test_gap_rfcomm_power_cycle(hosts, paired_ctls):
+     client.expect("Done")
+ 
+     assert rfcomm_receive(server, frames * RFCOMM_FRAME) == frames * RFCOMM_FRAME
 +
-+test_gap_controller_mode[dual|bredr|le]
-+---------------------------------------
 +
-+:Setup: One host, running `bluetoothd` with ``ControllerMode`` set to
-+	the parameter, and `bluetoothctl`. As for every test, the controller
-+	is powered on before `bluetoothd` starts, and may have been left in
-+	another mode by a previous test.
++# Controller modes, with the settings the controller is expected to report
++# and not to report once bluetoothd has configured it
++CONTROLLER_MODES = {
++    "dual": ({"br/edr", "le"}, set()),
++    "bredr": ({"br/edr"}, {"le"}),
++    "le": ({"le"}, {"br/edr"}),
++}
 +
-+:Steps: ``mgmt.info``.
++controller_mode_config = parametrized_host_config(
++    [
++        ([Bluetoothd(conf=f"[General]\nControllerMode = {mode}\n"), Pexpect()],)
++        for mode in CONTROLLER_MODES
++    ],
++    ids=list(CONTROLLER_MODES),
++)
 +
-+:Expected: The current settings include ``br/edr`` and ``le`` with
-+	``dual``, ``br/edr`` and not ``le`` with ``bredr``, and ``le`` and
-+	not ``br/edr`` with ``le``.
 +
-+:Notes: BR/EDR can only be enabled or disabled while the controller is
-+	powered off, so `bluetoothd` has to power it off to switch the
-+	mode, which it did not do, leaving the controller in the mode it was
-+	found in, e.g. BR/EDR enabled with ``ControllerMode = le``.
++@controller_mode_config
++def test_gap_controller_mode(hosts, request):
++    (host,) = hosts
++
++    mode = request.node.callspec.id.split("-")[0]
++    present, absent = CONTROLLER_MODES[mode]
++
++    ctl = spawn_bluetoothctl(host)
++    ctl.send("mgmt.info\n")
++    _, m = expect(ctl, r"current settings: ([^\r\n]*)\r?\n", timeout=REPLY_TIMEOUT)
++    settings = set(m[0].decode("utf-8").split())
++
++    assert present <= settings, settings
++    assert not absent & settings, settings
 -- 
 2.56.1
 
