@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270010;
-	b=OB1t0QqTRkBo0zBd+wsgrdPh67ji2bE8tvlNX+t1U3Tlb6rOglrgnfAEh1O2vEEEA3uo
-	 /yJHKufLjWyNJPDlaJocBJ7atZXRQqBRYWpuRtOb6FOo0wP+FlnTcm5HJm20oHejKdZ2E
-	 Xnfsz6I7EU1a2kTyccB1zHWI7UzTBGqj9RZFtGm2uwR0PeakdOqNPVMQnP22q+6Y5q4Kz
-	 /qSBFPlJuWayE32rWq1MHjgKXsL3f9trrSjNkjXujTF8OV6EcE2rvD+zhgtz3BLw9lfLr
-	 fcdxiwfGpk1iIT8ZAiM3LVR1clIj0PCGC5ndpsAdHtZ4H4e+Gi0DXqzZGti7BE0yglQ==
+	t=1797270011;
+	b=2Y2+7hs9dKy4ipSiUa2/Cw+nJ5yDWGFIDI7mHFTzegTpwEnW0jUAlN7xFmKHSo0brrfv
+	 0pcJ0RhyW2ZiMwl12KiPi6OWrABF4wekz8CYnVkfZ3fojigDehkSZ8Xlr7wvflK0F2Sq2
+	 MmXYiTez2yaxTLMgG8X0LV8fgylgAKQ24MAur0FoeAUSiaTGqd2kMS+fjUuR1w0pxWNfx
+	 nRpZgSop2Ir1ZnkiZo6svJLwXRBnnp5U2l5V9d5LahspjcHdX3gzrbnuZitUb4jF6x4HW
+	 iT9AHW5oBkTcfUkMDAH0wF4NxGD7QW4YZDmpqs+T6uJJvgVptFg/NBiQuHpJhQ3UHag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270010;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270011;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=Slm29coSz0eVBem6zs2FPW4NYxl8cvSLXjnxiJPs+14=;
-	b=g4HEomWhau0wy3t4Yu+YOkV156Fa5EkMk/HrPAwwzMMH9RZhzQkwwzUscv0QFN3GZkrG
-	 JcMaPRW7PhrkB9RJcCY8VciKg2mLZqq6XsTsdSsvUiJhlQoKfyMMcn4EAZRI4xP21aX+/
-	 P8vxkiZt+PSlxsk3Ra8TCmP1jX9xGzi2UIsXE8D6EY7rYlZdF74LfWQBpWmchgm3Nc6tR
-	 HNfx8IVpcgW/1VVRyVeUwsf5h2tK78oWaUSdZWpm81bUuRrlAaJrHMec/bWa+lfsHXoEX
-	 IHq24bDRQc32/Un19ze1QJnJPeUdh7aSzNF2eO2TOgrCRxDyAk8hMDGvWMyNGIICT/w==
+	bh=AxpEPmVvRk2v2v302SvwCWjUtS1yxnNy0tdOnEyinbE=;
+	b=Tv/GBgIKJFGCeQ1SjrdceDJ4nVcoYf49niJjR/t2tJiJGYCUGMQu6lFBl0q/81gIykEf
+	 rX6ZjRhqRMcNnYFN9/MfeikEPBTUd3ztxrbmK8pah93vbSSaEe4AGlbUQTyCxHH7YyD4J
+	 OzBK0Y00uYd0hAINbe4Yw4zNea62D7aLZaZ6jGoSU8iLZxQrtXyG+9YBKYGmvRrwhuKHi
+	 s/J2OinN1wOxYtSoa4MlZG1Vh54h5RAznhqn6AblWA/zva3bvZdClzcX6RExg81eM6FKC
+	 L1VR2E4kd68sYmSTvmBf4qP2NzzhtSYw2XiMIE+/6OUPz/I2EZoi83GsjOcJjLMDQGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DRB1vtXf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWjR6JYg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99B35606A31D
-	for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 17:40:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4F4E606A31D
+	for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 17:40:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DRB1vtXf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 272CB1F01564;
-	Mon, 14 Dec 2026 17:40:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWjR6JYg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A46A1F01564;
+	Mon, 14 Dec 2026 17:40:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797270010;
-	bh=Slm29coSz0eVBem6zs2FPW4NYxl8cvSLXjnxiJPs+14=;
+	s=k20260515; t=1797270011;
+	bh=AxpEPmVvRk2v2v302SvwCWjUtS1yxnNy0tdOnEyinbE=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=DRB1vtXf4vstljn3kOTx4oZJ/0QxIhdpDMjNJpqZJnQT7rOrQoY0ScxgEjslbECWf
-	 Ba0VJ+pV9nhiIuOCnfvG558q6d+c1/VWrdzlldjZFv8uwxOQaQoeu18EMhKvf/KpDL
-	 P1m/2JDZIZUKr0KYRSu5kHTCqn1bGeA5o42VtBT3UGM7Bt9JY7v4ocWnBu9Du4B9b0
-	 ednokJSWDVbQ4UaqwIYkEO+LIsMKLdTX1JX2viJhhYGkzDrXY0eYphguEbTZcmv22P
-	 Zbz1mB3IwKHz9S8j+ro4A7tEEBYpAjCSyOnDTm92725iUen8lfoAfAiErn0ZCePdwB
-	 vEhL6lj4YAW6Q==
+	b=bWjR6JYgKcPk+MjHDDuSCmDATyYsL1+SVd6fvnhKVd43oqbL7yW64EmbA22Uoj1cB
+	 r6ibKKpU8X+hPZadYCBcN7l8zFypoSnxlgFDZWpgEP+fG07WEcu3MHd6DfIH+pjLGv
+	 3GKdsAfoGAT4cAMc3yIwmI+OJ/aIqiT2h2kCTtCG+YtmyAjlgEEj0rpf8EaMS3oi15
+	 zUN3otG4YQe/pb9UDUXQbc+itTn0ryB+l6hqN8fmQ28lTdT7bR6039m3oEsXXeuJZ4
+	 OnKKJElMzJWXX61bcyy3JBMvKYno7Ubjc4Vp/RFKYOqM51iT4i098Xoq3stVB/5jdC
+	 6UIi5UyPj5/vw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA9D38068C5;
-	Mon, 14 Dec 2026 17:40:10 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 5E8C838068C5;
+	Mon, 14 Dec 2026 17:40:11 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
@@ -54,14 +54,16 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH BlueZ] client: Report waiting for bluetoothd
+Subject: Re: [PATCH BlueZ] emulator: Fix RFCOMM data length encoding
 From: patchwork-bot+bluetooth@kernel.org
 Message-Id: 
- <179727000866.3080375.9661905687467430991.git-patchwork-notify@kernel.org>
-Date: Mon, 14 Dec 2026 17:40:08 +0000
-References: <20261213125649.4cfa909029d2@maclean.co.za>
-In-Reply-To: <20261213125649.4cfa909029d2@maclean.co.za>
-To: Kyle Maclean <kyle@maclean.co.za>
+ <179727001014.3080375.6184934863953281331.git-patchwork-notify@kernel.org>
+Date: Mon, 14 Dec 2026 17:40:10 +0000
+References: 
+ <FRWP193MB27602CF34F84E1E3AAFADCFCA2522@FRWP193MB2760.EURP193.PROD.OUTLOOK.COM>
+In-Reply-To: 
+ <FRWP193MB27602CF34F84E1E3AAFADCFCA2522@FRWP193MB2760.EURP193.PROD.OUTLOOK.COM>
+To: William Burton <will.burton.linux@outlook.com>
 Cc: linux-bluetooth@vger.kernel.org
 
 Hello:
@@ -69,24 +71,23 @@ Hello:
 This patch was applied to bluetooth/bluez.git (master)
 by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
 
-On Sun, 13 Dec 2026 12:56:49 +0000 you wrote:
-> A non-interactive command such as "bluetoothctl show" waits silently
-> while bluetoothd is not running, for example when bluetooth.service's
-> ConditionPathIsDirectory=/sys/class/bluetooth is unmet. With an
-> explicit --timeout the wait ends with status 1 and no diagnostic.
+On Sat, 12 Dec 2026 11:23:04 +0000 you wrote:
+> bthost_send_rfcomm_data() includes the frame header in the advertised
+> information length but copies only the requested payload bytes. The
+> two-octet form also leaves its high length octet unset. Kernels that
+> validate RFCOMM frame lengths therefore drop the emulator's data frames,
+> and both rfcomm-tester read-success cases time out.
 > 
-> If the D-Bus name is still absent after one second, print the existing
-> waiting message once on stderr; a normal start connects sooner and
-> prints nothing new. If startup times out, report that the daemon did
-> not become ready, and drop a waiting message still pending. Restrict
-> both diagnostics to non-interactive commands to keep the interactive
-> prompt behaviour.
+> Encode the payload length alone and write both octets of the long form.
+> Reject payloads above the length field's 15-bit limit with a debug
+> message. Against the same kernel, the stock tester passes 11/13 cases
+> while the corrected tester passes 13/13.
 > 
 > [...]
 
 Here is the summary with links:
-  - [BlueZ] client: Report waiting for bluetoothd
-    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=c1c56a90c0e2
+  - [BlueZ] emulator: Fix RFCOMM data length encoding
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=b25db6c850f3
 
 You are awesome, thank you!
 -- 
