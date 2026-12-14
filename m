@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263297;
-	b=LqnyY04VeAd8pu5ttk6Orsty6z5EWYKCz2Qj16NNyuKqbFcfuTJIzsZI9/EO97wGEavE
-	 wEvgJsUFj2400ka/DPWsntX/mOBccg3e0Xi1WTqbDEojYrkVB09M9tLLCfoMm9fGGh9Ay
-	 BHbiKL3WZDFJblxWGW+EkBVjS0G6Zu4MPr4V+u0oIvTHxJJYdym7DV2dD1b6bKNOkMLgx
-	 qrDEC2UKUAPukNkk0qirEfJhgxPj9tfx0GRr7J/C8OHK5orijT5XH+AG9J6DDC/iq3ljI
-	 O/MtwBWQfJwHbIK8KDlDTqPwlkBC5ailZPeH/WLpDKxCf3eJYzJ3EaPOjA24VvJMQNA==
+	t=1797264254;
+	b=T0T4JOcuC07v0cAbwbLYdkeVWn+wTJel7+FqNrUSBTV3pOYPcVkce3e39KbgSRqhbnoY
+	 ti5KAgzSQvl122SMYNlzT/BzwNYZwCES8lbchs0oAo/FKVw2dNJRvk6dWEDO9IK4zFNEO
+	 /lQKdSOJLTBMgmh+XRK9cDbLCSwDnwUG5knf7hdviQnduudsrGqQEGg+SnUQ6oJYKAfTq
+	 9NEbXFFN56Q4gMJw2ia85mvxWh9ZZXbsoYzI9Rz9P8sG8jfCjD6YZVvry2O9teWcsLJKa
+	 r/WP30RvUaMn8BBc0pcYRC8AjX3ktirUCJ+toMAijj12VsgAoJe1IB2SkAzQPSQ0CTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264254;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=vkLoK9ORa8FYankC563g65N2NzP7f0gCFdm4BOEnwU4=;
-	b=JRqJCEL0FLM909frRCE/DdstxLgrevS7+wEDEDZLCLoQcAbT101cvLYmj7EFKQbP2irU
-	 8h1pYZ52USkt8nAr6SzGNN1JgZbbGp+CrBvvSE82TymNs9k+Sngu+VD2YHqrWa0xCNXHX
-	 fJWtkOPPaDJD9Y6BSG6x1t6xlXwnezVhJLkd6jwzMHbOLNQZvCX5ipfE7pjPLSy+4aYpO
-	 ndOsxTcymiz7gIIGH58wGKIJIfQiK+thLRYAUn8MY4ddzN46MiCA5jjRF1hh5vW3t1qBC
-	 qIrDLcapzFUuq+XeFIQkif+Glt4T6z0GBUL58ayX7CwAPSfXn14usgTe/lplyi7ehhQ==
+	bh=Lg6e3fBRndUPU91rGbkLEBfXGezOQ5F9ULY3D1BMSA0=;
+	b=UvLhl6Di0IkCJ1qpOjMgvztOYqLjAz+i4mioXa0pBBguFhTilG2kgQ5qzwvyUwB3Xlzc
+	 LMOfLH0oFOuXS+j3gTXGjKrgaBpnW7jjRWgLSnlalFv02Nr1KgemQucz+4cm4nabQTjd6
+	 lv+zlrYw/IhtKTx1vowJepl5AqolDKcVHbtitBPFxJ8WsJUVmWjRXdWMPGREp611A2e+G
+	 HNQsu9KefJm5nyRsXMwIvCdDJ4YDfR8mpProrVG44ioTmXz/moI0CsV+OAmOlGMmK+sFM
+	 qH4mSPVW2D6plthnqpKVhwvSihLI7QYywMHg+JLfDpey//FtWmyhKiGacq0sHUTWD8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QS8UXigZ;
-	arc=none smtp.remote-ip=209.85.217.43
-Received: from mail-vs1-f43.google.com (mail-vs1-f43.google.com [209.85.217.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BJiXef81;
+	arc=none smtp.remote-ip=209.85.221.172
+Received: from mail-vk1-f172.google.com (mail-vk1-f172.google.com [209.85.221.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38D1B606A680
-	for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 15:48:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38D1B606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABDCE606A329
+	for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 16:04:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABDCE606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QS8UXigZ
-Received: by mail-vs1-f43.google.com with SMTP id ada2fe7eead31-7db2037c561so1594044137.0
-        for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 07:48:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BJiXef81
+Received: by mail-vk1-f172.google.com with SMTP id 71dfb90a1353d-5f0339ec561so1120712e0c.3
+        for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 08:04:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797263296; x=1797868096; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797264253; x=1797869053; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=vkLoK9ORa8FYankC563g65N2NzP7f0gCFdm4BOEnwU4=;
-        b=QS8UXigZCymz27z+2ezE5QlqfKMZiyWqiSOAk0DRv/Xkh2BlFS8a8IJjoXvv72/aDw
-         duWSitKRNpcjbnm97WI+RAFzZ6xQuIlPxMu+yVOnqLaGiCirDQlIDt25F0AbRZAzPFVw
-         dDBAgJxvyH+HNbmNnNvozXITb+cBI5t78NP8rVdPtTb/zuQyqJ+/DMNgjKA5XrvcHySS
-         JES4iSnY5OqDjh1vChTx/K4QAm5oTGKeq4Jzw9bHyEZ3QyI7uTYbtva/ifuTmBkADHAA
-         tR1dHRJagGEB1G8bQX8JTFyNMlFHArWCWuH1baHmVhSqGeMtdb1d56zefFpjgBK9Ra7A
-         vCKQ==
+        bh=Lg6e3fBRndUPU91rGbkLEBfXGezOQ5F9ULY3D1BMSA0=;
+        b=BJiXef81HKTvUwJc775BWakHlB9rRWvQCp/ABHdp6g6YhxAW9s28lmJ57fIXfXIAmi
+         S5g3yk1pOU/CIZlnrN6HqwYtQpdkFc172Y7LYtOylrTdh60SQN9pTerXpWA6lv7yqdd3
+         m0QKjzMzwXL0mVL+T2gaSkUjmIlmWlDfRtb0XS1gOiMebvm3HvJhgqC4qNwUi2yEnDky
+         QuHf+vC4/jPKijwaSMntHIxn+JDuQ5PvwNqQJAgVMtGQiyK4mKVJU6Ub7N9B/4t3K4UY
+         AyrzInNddsa76NVIAkC/8acKivwvNqTJkUBwKx+24HNPEeI8iGe9pwEVx0TO270TIVks
+         eQUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797263296; x=1797868096;
+        d=1e100.net; s=20260707; t=1797264253; x=1797869053;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=vkLoK9ORa8FYankC563g65N2NzP7f0gCFdm4BOEnwU4=;
-        b=vcIcpKpir6nAkCXIRPzT6xHc7IX8cw43eW9w7tzIWn6drl4m4dUplN1NnQWr/5AdfU
-         NVOpH5VuDlATDRoYDEXhQBTsTzju0eLF94nfqAjzIdkDmuIS3bnJI7GetmJcQmAOLAkF
-         6YeHZyLmz6+WAeUOo6k2quXSPe+bq0MhYLz+s6+w4lrkC4M6yrkmWBh8/k1j+O5YPiQK
-         s7Gq8vUdifDCMs8fY1evZUrep6RYINj2DRA9fbBgWU4j1Xq/Z4I/sscppBndn0WDXlBj
-         IK6v8iCcDeoWQ/cfCtmbFt9PLKhWm7mzrlaA5SUWQsG46QvTGzNMCRPEwAZY1iKhRBiM
-         yniw==
-X-Gm-Message-State: AB4q+uHoWzcb3hkRKAwgh2XpfNi1dSSmBO3E+qu4/AudezVllPzPhj8+
-	cP5e6eNOR0nB3lifDE2Eod7G9MMvVDeu3kvPpPx7ipHRXZYshVN5rHmJ5oY+a9TT
-X-Gm-Gg: AZFdTZcdW3odBbvlU1nT6MG+u44LWnwz/xyTtYs2Z4FYvhXmsSan3AdFW56zi6K3zVL
-	aRwHqtM9XgWUlBVpo5rds90gk+jwp+uzOzlRIpsrwTRN9rCZF2p8qsN2QTuoUEQ/BLNFWWU5YQG
-	62Pgm2+jDf4lGLN5JgavSMor+QL1DQfnrOILWnifDpTj2io4BRt2fw7TCa0eQ2RDjO4cf0VQCso
-	WnfAMXGz6Ww5EeROnOZOwqq8otm2g3OtGwvX9k144ugzNLhvO1jCvBeMxBrZsfW3m6Whq8e2vhm
-	ZEAu0NRAk7/RwnIkUFlxFKpviwAXga23GLlVlw9xXNksZXozKm+22hbMV7mvQIE7bzO9pGWhmQ5
-	MNg2o5yxabbB9m8By9SE05i5VbvBTtvxxHqxYaXkbvw48wRd/5So/GBsV4XgMzSK8kLzPBEiPdh
-	EIt20WyLJJAYkWE2YO1OkSJSk6LOl8AoNrZktNXuSAfh4MonO+ztqXjaaIQhcbghWuvfbtIw9iZ
-	ax6CuFLOoI3YypxXJ3BiMCw/SSyrO4uLv5AvAhlGAQIRyblAD2DF3DXmUZbZP5svj6d/t0Qrf4K
-	3FbDLEAUg6aw3S4Nis5zs65TZUPcn/4xlo+vxZLIh9khFL01G6xpBbohXcd5IR4ehjFmBYHGoNs
-	mgkFEEw5hXFO8SyO7MYHjAtSZIIZcQnp3gCErDFkj27l9dIPUbfOkh5M=
-X-Received: by 2002:a05:6102:f85:b0:7d0:6cf3:d8f3 with SMTP id ada2fe7eead31-7db88ccbb99mr4183014137.18.1797263295756;
-        Mon, 14 Dec 2026 07:48:15 -0800 (PST)
+        bh=Lg6e3fBRndUPU91rGbkLEBfXGezOQ5F9ULY3D1BMSA0=;
+        b=mO/s6GmUDW5B3PBrpK7ejjmFW3fZ62k9VVCdHMLp3OR8eW9an9i9nr9b0ddMLqDrQy
+         cVc92gay1dOfoKUsMSsTTb/jjYpCxTd4LNKWnG+pL4P0X2c1aNuQ3yMYx12i+J8QN4wH
+         Zd3Ak1H1cRy4TOliPdHILaliZKD18TnILpWxjx0lqaZfuua22ym6/Dx/o1Nfz62iEvt2
+         tRo1GotoPCxPnlOS9LR9EM7Tw2laqE36BIcqWM5A9mAt0eA4sy2G3KnajUMMmAv98oE2
+         kvHqm2gzPlTkeWDb007FH2bHcubCq/2gr/kC04mWSHpJqpFKmPrKsUNEi9GpzaO5oxCi
+         4t+w==
+X-Gm-Message-State: AB4q+uFvoC+7SMfyLlmsw7nV82qBRrBXdiBrX8W4um6JvZ0gvjNCidMP
+	6m06OuLqOYg/OSKle6tL1F5HYv6zdOidyM7qmqfVvdiQgE8/6FMaXVVzvVisdXJi
+X-Gm-Gg: AZFdTZfdIGy13WduifMYd7zI9lZaAI6EUvTzR+F9dUy75t7J9M/1bOieQovMl6RlB+0
+	nbcuD91xQ6lIMoSeAQRPxMU1qARp9uriUNwNsyZha5fOXBlcFraad8R2xVToh4A4OoAJYaeMroX
+	0SDIzCMaV/A9KT6ymRdHDlBWV69j4+iYeaMyEgQ4QkmuqIcaW7CDIYSCaWPrzvSpH2gOBuadUoB
+	LFSr5/06/4go6mHbsW+LtEZh2GmUpNZCJvn46gMCirUBofup27hptAE4ctHJlLeAsbrsHeqYC5p
+	dAONo8BZX4OATulSAUV/AIas0v5HVBwBcHKTga10ECNIadNgzZrTbxFJg2H0ERbGK50d+Xwcmgf
+	r2TegrXuMTv/llZEq2EnH/oBfj6/hbHpS/Vsv4c55FYXfmAhc0wJqj9YcXaSQa0iecq2LrPl4xk
+	4j0qfMLP6SoghjuuQ02Z3reaXG03MyGukt58gHUxgGdGVdqmXdzDHDoEdtXr6g1MSCU7hTVQaEO
+	Y0vrBJJeG92aFvDQoOZRuGlgNsHw0AsGhxUQQLUyb102sfPdX39mNFi2S+Rzr2QGJ9L0cKcUQDT
+	/o3Mq+1VZC6/v5SZT7iTDCM3gc/9ZLlfht/lrmwmswXjxIk0wIm1dmHUSoK5fTEqDao0Y2uH2CY
+	rkrcG92Top6XqMo8orKGeWeTYzslrYB9SiSRiQ6Ic/G2vm5V4KR9qPcg=
+X-Received: by 2002:a05:6122:469a:b0:5f0:2081:696a with SMTP id 71dfb90a1353d-5f17eaba5femr3248797e0c.17.1797264252304;
+        Mon, 14 Dec 2026 08:04:12 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db91b47281sm1404575137.11.2026.12.14.07.48.15
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f17df55010sm2058662e0c.12.2026.12.14.08.04.11
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:48:15 -0800 (PST)
+        Mon, 14 Dec 2026 08:04:11 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH v11 3/3] Bluetooth: ISO: Report the QoS of a broadcast from its BIGInfo
-Date: Mon, 14 Dec 2026 10:48:04 -0500
-Message-ID: <20261214154804.910407-4-luiz.dentz@gmail.com>
+Subject: [PATCH v15 2/3] Bluetooth: btintel: Add TOP silent reset hooks
+Date: Mon, 14 Dec 2026 11:04:00 -0500
+Message-ID: <20261214160401.927726-2-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214154804.910407-1-luiz.dentz@gmail.com>
-References: <20261214154804.910407-1-luiz.dentz@gmail.com>
+In-Reply-To: <20261214160401.927726-1-luiz.dentz@gmail.com>
+References: <20261214160401.927726-1-luiz.dentz@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -98,277 +98,133 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+From: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
 
-A broadcast sink only copies the encryption from the BIGInfo report into
-the QoS of the PA sync socket, so the SDU interval, maximum SDU, PHY and
-framing it reports are the defaults the listener was set up with rather
-than the ones of the broadcast, e.g. a 40 octets SDU instead of 120 for
-a 48_4_2 broadcast. Once synchronized to the BIG, the BIS then takes the
-Transport Latency as SDU interval and the Max_PDU as maximum SDU.
+Add an INTEL_TOP_RESET flag so that btintel_boot() returns -ECANCELED
+before the Intel soft reset and the transport can run a TOP silent reset
+instead. btintel_boot() clears the flag when it stops. Cache boot_addr
+in struct btintel_data so the transport can replay the soft reset.
 
-Set the receive QoS from the BIGInfo report and keep it for the BIS once
-synchronized, with the Transport Latency as latency. Values neither the
-BIGInfo nor the BIG Sync Established event report are cleared: the RTN,
-which only applies to a Broadcast Source, the HDT rates, an unknown PHY,
-and, until synchronized, the latency. If no BIGInfo was received before
-the BIG sync was requested, the BIS takes the one its PA sync socket
-received since, if any, otherwise its receive QoS is unknown but for the
-Max_PDU as maximum SDU. The PA sync socket reports its own QoS, which
-the BIG sync is requested with, rather than the one of its connection,
-so the BIGInfo report no longer writes the encryption into the latter
-without the socket lock. Setting the QoS of the socket keeps the receive
-QoS and framing of the BIGInfo.
+btintel_bootloader_setup_tlv() keeps the flag across its flag clearing.
+If the controller runs the operational firmware, return -EALREADY so the
+transport can fall back to PLDR.
 
-Fixes: eca0ae4aea66 ("Bluetooth: Add initial implementation of BIS connections")
-Assisted-by: OpenCode:claude-opus-5.5
+No change until a transport sets INTEL_TOP_RESET.
+
+Signed-off-by: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 ---
- include/net/bluetooth/hci_core.h |  1 +
- net/bluetooth/hci_event.c        | 31 +++++++----
- net/bluetooth/iso.c              | 89 ++++++++++++++++++++++++++++++--
- 3 files changed, 107 insertions(+), 14 deletions(-)
+Changes in v15:
+- No changes.
 
-diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
-index a5a759e8f257..41070da03748 100644
---- a/include/net/bluetooth/hci_core.h
-+++ b/include/net/bluetooth/hci_core.h
-@@ -729,6 +729,7 @@ enum {
- 	HCI_CONN_CREATE_BIG_SYNC,
- 	HCI_CONN_BIG_SYNC,
- 	HCI_CONN_BIG_SYNC_FAILED,
-+	HCI_CONN_BIG_INFO,
- 	HCI_CONN_CREATE_PA_SYNC,
- 	HCI_CONN_PA_SYNC,
- 	HCI_CONN_PA_SYNC_FAILED,
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index 98070f5e8285..7148b4a18217 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -8056,7 +8056,7 @@ static void hci_le_big_sync_established_evt(struct hci_dev *hdev, void *data,
- 
- 	for (i = 0; i < ev->num_bis; i++) {
- 		u16 handle = le16_to_cpu(ev->bis[i]);
--		__le32 interval;
-+		__le32 latency;
- 
- 		bis = hci_conn_hash_lookup_handle(hdev, handle);
- 		if (!bis) {
-@@ -8076,12 +8076,27 @@ static void hci_le_big_sync_established_evt(struct hci_dev *hdev, void *data,
- 
- 		bis->sync_handle = conn->sync_handle;
- 		bis->iso_qos.bcast.big = ev->handle;
--		memset(&interval, 0, sizeof(interval));
--		memcpy(&interval, ev->latency, sizeof(ev->latency));
--		bis->iso_qos.bcast.in.interval = le32_to_cpu(interval);
--		/* Convert ISO Interval (1.25 ms slots) to latency (ms) */
--		bis->iso_qos.bcast.in.latency = le16_to_cpu(ev->interval) * 125 / 100;
--		bis->iso_qos.bcast.in.sdu = le16_to_cpu(ev->max_pdu);
-+		/* The SDU interval, maximum SDU and PHY are the ones the
-+		 * BIGInfo reported for the PA sync, if it was received
-+		 * before the BIG sync was requested, otherwise they are
-+		 * unknown and the maximum SDU is at least the maximum PDU.
-+		 */
-+		if (test_bit(HCI_CONN_BIG_INFO, conn->flags)) {
-+			bis->iso_qos.bcast.in = conn->iso_qos.bcast.in;
-+			bis->iso_qos.bcast.framing =
-+					conn->iso_qos.bcast.framing;
-+			set_bit(HCI_CONN_BIG_INFO, bis->flags);
-+		} else {
-+			memset(&bis->iso_qos.bcast.in, 0,
-+			       sizeof(bis->iso_qos.bcast.in));
-+		}
-+		if (!bis->iso_qos.bcast.in.sdu)
-+			bis->iso_qos.bcast.in.sdu = le16_to_cpu(ev->max_pdu);
-+		/* Convert Transport Latency (us) to latency (ms) */
-+		memset(&latency, 0, sizeof(latency));
-+		memcpy(&latency, ev->latency, sizeof(ev->latency));
-+		bis->iso_qos.bcast.in.latency =
-+				DIV_ROUND_UP(le32_to_cpu(latency), 1000);
- 
- 		if (!ev->status) {
- 			bis->state = BT_CONNECTED;
-@@ -8173,8 +8188,6 @@ static void hci_le_big_info_adv_report_evt(struct hci_dev *hdev, void *data,
- 	if (!pa_sync)
- 		goto unlock;
- 
--	pa_sync->iso_qos.bcast.encryption = ev->encryption;
--
- 	/* Notify iso layer */
- 	hci_connect_cfm(pa_sync, 0);
- 
-diff --git a/net/bluetooth/iso.c b/net/bluetooth/iso.c
-index 1ce321c9afa7..57bfb6309775 100644
---- a/net/bluetooth/iso.c
-+++ b/net/bluetooth/iso.c
-@@ -60,6 +60,7 @@ static void iso_sock_kill(struct sock *sk);
- enum {
- 	BT_SK_BIG_SYNC,
- 	BT_SK_PA_SYNC,
-+	BT_SK_BIG_INFO,
- 	BT_SK_KILLED,
- 	BT_SK_CONNECTING,
- };
-@@ -647,6 +648,10 @@ static int iso_connect_cis(struct sock *sk)
- 
- static struct bt_iso_qos_ext *iso_sock_get_qos(struct sock *sk)
+v14: https://lore.kernel.org/linux-bluetooth/20261214151932.893281-1-luiz.dentz@gmail.com/
+v13: https://lore.kernel.org/linux-bluetooth/20261211202238.46312-1-luiz.dentz@gmail.com/
+v12: https://lore.kernel.org/linux-bluetooth/20261211191533.14764-1-luiz.dentz@gmail.com/
+v11: https://lore.kernel.org/linux-bluetooth/20261211153355.4081218-1-luiz.dentz@gmail.com/
+v10: https://lore.kernel.org/linux-bluetooth/20261210194453.3777417-1-luiz.dentz@gmail.com/
+v9: https://lore.kernel.org/linux-bluetooth/20261210163235.4149575-1-chandrashekar.devegowda@intel.com/
+v8: https://lore.kernel.org/linux-bluetooth/20261207143213.3804076-1-chandrashekar.devegowda@intel.com/
+v7: https://lore.kernel.org/linux-bluetooth/20261119174014.3355314-1-chandrashekar.devegowda@intel.com/
+v6: https://lore.kernel.org/linux-bluetooth/20261113052538.3030771-1-chandrashekar.devegowda@intel.com/
+v5: https://lore.kernel.org/linux-bluetooth/20261111193103.2992252-1-chandrashekar.devegowda@intel.com/
+v4: https://lore.kernel.org/linux-bluetooth/20261027151930.386971-1-chandrashekar.devegowda@intel.com/
+v3: https://lore.kernel.org/linux-bluetooth/20261027054408.318002-1-chandrashekar.devegowda@intel.com/
+v2: https://lore.kernel.org/linux-bluetooth/20261023094033.212251-1-chandrashekar.devegowda@intel.com/
+v1: https://lore.kernel.org/linux-bluetooth/20261014114752.174669-1-chandrashekar.devegowda@intel.com/
+
+ drivers/bluetooth/btintel.c | 29 +++++++++++++++++++++++++++++
+ drivers/bluetooth/btintel.h |  2 ++
+ 2 files changed, 31 insertions(+)
+
+diff --git a/drivers/bluetooth/btintel.c b/drivers/bluetooth/btintel.c
+index ca98bd106b86..318354ff7342 100644
+--- a/drivers/bluetooth/btintel.c
++++ b/drivers/bluetooth/btintel.c
+@@ -1323,8 +1323,13 @@ static bool btintel_firmware_version(struct hci_dev *hdev,
+ 				     const struct firmware *fw,
+ 				     u32 *boot_addr)
  {
-+	/* The QoS of a PA sync is the one its BIGInfo reported */
-+	if (test_bit(BT_SK_BIG_INFO, &iso_pi(sk)->flags))
-+		return &iso_pi(sk)->qos;
++	struct btintel_data *data = hci_get_priv(hdev);
+ 	const u8 *fw_ptr;
+ 
++	/* Invalidate the cache, a different image is about to be parsed */
++	if (hdev->bus == HCI_PCI)
++		data->boot_addr = 0;
 +
- 	if (sk->sk_state == BT_CONNECTED || sk->sk_state == BT_CONNECT2)
- 		return &iso_pi(sk)->conn->hcon->iso_qos;
+ 	fw_ptr = fw->data;
  
-@@ -1866,6 +1871,18 @@ static void iso_conn_defer_accept(struct hci_conn *conn)
- 	hci_send_cmd(hdev, HCI_OP_LE_ACCEPT_CIS, sizeof(cp), &cp);
- }
+ 	while (fw_ptr - fw->data < fw->size) {
+@@ -1342,6 +1347,9 @@ static bool btintel_firmware_version(struct hci_dev *hdev,
  
-+/* Tell whether the QoS the BIG sync is requested with carries the BIGInfo */
-+static void iso_big_info_flag(struct sock *sk, struct hci_conn *hcon)
-+{
-+	if (!hcon)
-+		return;
+ 			*boot_addr = le32_to_cpu(params->boot_addr);
+ 
++			if (hdev->bus == HCI_PCI)
++				data->boot_addr = *boot_addr;
 +
-+	if (test_bit(BT_SK_BIG_INFO, &iso_pi(sk)->flags))
-+		set_bit(HCI_CONN_BIG_INFO, hcon->flags);
-+	else
-+		clear_bit(HCI_CONN_BIG_INFO, hcon->flags);
-+}
-+
- static int iso_conn_big_sync(struct sock *sk)
- {
- 	int err = 0;
-@@ -1905,6 +1922,7 @@ static int iso_conn_big_sync(struct sock *sk)
- 	}
+ 			bt_dev_info(hdev, "Boot Address: 0x%x", *boot_addr);
  
- 	if (!test_and_set_bit(BT_SK_BIG_SYNC, &iso_pi(sk)->flags)) {
-+		iso_big_info_flag(sk, conn->hcon);
- 		err = hci_conn_big_create_sync(hdev, conn->hcon,
- 					       &iso_pi(sk)->qos,
- 					       iso_pi(sk)->sync_handle,
-@@ -2219,6 +2237,14 @@ static int iso_sock_setsockopt(struct socket *sock, int level, int optname,
- 			break;
- 		}
+ 			bt_dev_info(hdev, "Firmware Version: %u-%u.%u",
+@@ -2150,6 +2158,17 @@ static int btintel_boot(struct hci_dev *hdev, u32 boot_addr)
+ 	ktime_t calltime;
+ 	int err;
  
-+		/* The receive QoS of a broadcast is the one its BIGInfo
-+		 * reported, which userspace cannot change.
++	/* Let the transport replace the Intel soft reset for a TOP reset */
++	if (hdev->bus == HCI_PCI &&
++	    btintel_test_flag(hdev, INTEL_TOP_RESET)) {
++		bt_dev_info(hdev, "TOP silent reset requested, skipping Intel soft reset");
++		/* The transport tells this stop from a cancelled command by
++		 * the flag being gone
 +		 */
-+		if (test_bit(BT_SK_BIG_INFO, &iso_pi(sk)->flags)) {
-+			qos.bcast.in = iso_pi(sk)->qos.bcast.in;
-+			qos.bcast.framing = iso_pi(sk)->qos.bcast.framing;
-+		}
-+
- 		iso_pi(sk)->qos = qos;
- 		iso_pi(sk)->qos_user_set = true;
- 
-@@ -2606,14 +2632,26 @@ static void iso_conn_ready(struct iso_conn *conn)
- 
- 		if (test_bit(HCI_CONN_PA_SYNC, hcon->flags)) {
- 			struct bt_iso_io_qos_ext in = hcon->iso_qos.bcast.in;
-+			__u8 framing = hcon->iso_qos.bcast.framing;
- 
- 			iso_pi(sk)->qos = iso_pi(parent)->qos;
- 
- 			/* Keep the parameters of the BIS reported by the
--			 * controller once synchronized to the BIG.
-+			 * controller once synchronized to the BIG, unless
-+			 * they lack a BIGInfo the parent received since the
-+			 * BIG sync was requested.
- 			 */
--			if (test_bit(HCI_CONN_BIG_SYNC, hcon->flags))
--				iso_pi(sk)->qos.bcast.in = in;
-+			if (test_bit(HCI_CONN_BIG_SYNC, hcon->flags)) {
-+				if (test_bit(HCI_CONN_BIG_INFO, hcon->flags) ||
-+				    !test_bit(BT_SK_BIG_INFO,
-+					      &iso_pi(parent)->flags)) {
-+					iso_pi(sk)->qos.bcast.in = in;
-+					iso_pi(sk)->qos.bcast.framing = framing;
-+				} else {
-+					iso_pi(sk)->qos.bcast.in.latency =
-+								in.latency;
-+				}
-+			}
- 
- 			hcon->iso_qos = iso_pi(sk)->qos;
- 			iso_pi(sk)->bc_sid = iso_pi(parent)->bc_sid;
-@@ -2621,6 +2659,11 @@ static void iso_conn_ready(struct iso_conn *conn)
- 			memcpy(iso_pi(sk)->bc_bis, iso_pi(parent)->bc_bis,
- 			       ISO_MAX_NUM_BIS);
- 			set_bit(BT_SK_PA_SYNC, &iso_pi(sk)->flags);
-+
-+			/* A BIS reports the QoS of its connection instead */
-+			if (!test_bit(HCI_CONN_BIG_SYNC, hcon->flags) &&
-+			    test_bit(BT_SK_BIG_INFO, &iso_pi(parent)->flags))
-+				set_bit(BT_SK_BIG_INFO, &iso_pi(sk)->flags);
- 		}
- 
- 		bacpy(&iso_pi(sk)->dst, &hcon->dst);
-@@ -2692,6 +2735,39 @@ static bool iso_match_sync_handle_pa_report(struct sock *sk, void *data)
- 	return le16_to_cpu(ev->sync_handle) == iso_pi(sk)->sync_handle;
- }
- 
-+/* The receive QoS of a broadcast is the one the BIGInfo reports */
-+static void iso_big_info_qos(struct bt_iso_qos_ext *qos,
-+			     struct hci_evt_le_big_info_adv_report *ev)
-+{
-+	qos->bcast.encryption = ev->encryption;
-+	qos->bcast.framing = ev->framing;
-+	qos->bcast.in.interval = get_unaligned_le24(ev->sdu_interval);
-+	qos->bcast.in.sdu = le16_to_cpu(ev->max_sdu);
-+
-+	switch (ev->phy) {
-+	case 0x01:
-+		qos->bcast.in.phys = BT_ISO_PHY_1M;
-+		break;
-+	case 0x02:
-+		qos->bcast.in.phys = BT_ISO_PHY_2M;
-+		break;
-+	case 0x03:
-+		qos->bcast.in.phys = BT_ISO_PHY_CODED;
-+		break;
-+	case 0x05:
-+		qos->bcast.in.phys = BT_ISO_PHY_HDT;
-+		break;
-+	default:
-+		qos->bcast.in.phys = 0x00;
-+		break;
++		btintel_clear_flag(hdev, INTEL_TOP_RESET);
++		return -ECANCELED;
 +	}
 +
-+	/* The BIGInfo doesn't report the latency, RTN and HDT rates */
-+	qos->bcast.in.latency = 0;
-+	qos->bcast.in.rtn = 0;
-+	qos->bcast.in.rates = 0x0000;
-+}
+ 	calltime = ktime_get();
+ 
+ 	btintel_set_flag(hdev, INTEL_BOOTING);
+@@ -3949,6 +3968,7 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
+ 	struct intel_version_tlv new_ver;
+ 	struct btintel_data *data = hci_get_priv(hdev);
+ 	u8 hw_variant = INTEL_HW_VARIANT(ver->cnvi_bt);
++	bool top_reset = btintel_test_flag(hdev, INTEL_TOP_RESET);
+ 
+ 	bt_dev_dbg(hdev, "");
+ 
+@@ -3965,6 +3985,15 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
+ 	for (int i = 0; i < __INTEL_NUM_FLAGS; i++)
+ 		btintel_clear_flag(hdev, i);
+ 
++	if (top_reset)
++		btintel_set_flag(hdev, INTEL_TOP_RESET);
 +
- /* ----- ISO interface with lower layer (HCI) ----- */
++	if (top_reset && ver->img_type == BTINTEL_IMG_OP) {
++		bt_dev_warn(hdev,
++			    "TOP reset requested but the controller runs the operational firmware instead of the bootloader, falling back to PLDR");
++		return -EALREADY;
++	}
++
+ 	btintel_set_flag(hdev, INTEL_BOOTLOADER);
  
- int iso_connect_ind(struct hci_dev *hdev, bdaddr_t *bdaddr, __u8 *flags)
-@@ -2775,7 +2851,8 @@ int iso_connect_ind(struct hci_dev *hdev, bdaddr_t *bdaddr, __u8 *flags)
- 			lock_sock(sk);
+ 	data->unlocker = false;
+diff --git a/drivers/bluetooth/btintel.h b/drivers/bluetooth/btintel.h
+index 71d91e2e3dcc..750b563d1a7c 100644
+--- a/drivers/bluetooth/btintel.h
++++ b/drivers/bluetooth/btintel.h
+@@ -267,6 +267,7 @@ enum {
+ 	INTEL_ACPI_RESET_ACTIVE,
+ 	INTEL_WAIT_FOR_D0,
+ 	INTEL_UNLOCKER_LOADED,
++	INTEL_TOP_RESET,
  
- 			hcon = iso_pi(sk)->conn ? iso_pi(sk)->conn->hcon : NULL;
--			iso_pi(sk)->qos.bcast.encryption = ev2->encryption;
-+			iso_big_info_qos(&iso_pi(sk)->qos, ev2);
-+			set_bit(BT_SK_BIG_INFO, &iso_pi(sk)->flags);
- 
- 			if (ev2->num_bis < iso_pi(sk)->bc_num_bis)
- 				iso_pi(sk)->bc_num_bis = ev2->num_bis;
-@@ -2783,12 +2860,14 @@ int iso_connect_ind(struct hci_dev *hdev, bdaddr_t *bdaddr, __u8 *flags)
- 			big_sync = !test_bit(BT_SK_DEFER_SETUP, &bt_sk(sk)->flags) &&
- 				   !test_and_set_bit(BT_SK_BIG_SYNC, &iso_pi(sk)->flags);
- 
--			if (big_sync)
-+			if (big_sync) {
-+				iso_big_info_flag(sk, hcon);
- 				err = hci_conn_big_create_sync(hdev, hcon,
- 							       &iso_pi(sk)->qos,
- 							       iso_pi(sk)->sync_handle,
- 							       iso_pi(sk)->bc_num_bis,
- 							       iso_pi(sk)->bc_bis);
-+			}
- 
- 			release_sock(sk);
+ 	__INTEL_NUM_FLAGS,
+ };
+@@ -276,6 +277,7 @@ struct btintel_data {
+ 	int (*acpi_reset_method)(struct hci_dev *hdev);
+ 	u32 cnvi_bt;
+ 	u8	guid_lock_status;
++	u32 boot_addr;	/* PCIe only; 0 if the firmware has no BOOT_ADDR */
+ 	bool	unlocker;
+ };
  
 -- 
 2.56.1
