@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520653;
-	b=L0w4u6xh7pDofzYEPnox7pT6Pwm3S/m7n1u61I8RGbwbTLvBGGFGYMhpu/mukVW1o8a4
-	 m2Ocnkc1kPwuM2ywKer8HElmTApuOM/pB/9WvAKSC9Krz9IErttEqk7EOQ99PSDWu85r5
-	 2yvtDQ+i3oVlTVGmGNmDoscC968LLcTQUEuD0htpc0835kg4KT0z/ci5NHjTe5w9rgVGj
-	 iU1plit4yFc/LV6nQPNdgM02AIu6z06q95dreTg4d6i+EEazNdofXd+HZuzK2rH0V0jVF
-	 wdKa0mhiOzgG08/qOYhsrSXk6/NmVZHKRz+kPQZFevMVk7q9hocofjXBdziwiE9cbfQ==
+	t=1797520663;
+	b=Z8mxdYwC6YLdDGhwQU4hePlbG6+pbakmLdOoUzFbr+PUmvEKB3NoJ1hCGB3ckHA9ACMd
+	 mrQRt3+wIt07ZbVoy67YvOWOQ7/u+jtX862MgCqipTAxFcT1Ulym+VChk0gPs2XMdyRU+
+	 eZS95Rpf7je7lyDhbCjsrHTE89lxPf8e67Aa+Ysp9IP+nLFF4/D+2NX25SvhxQ0NnVcf6
+	 vyyMAxxpOZ3dVckaA8bbx6iIO7Rc5v1Np+tUrK2XG8zPLEDS2CdrueCY9lFetmQjgZTns
+	 NOP/n2ZtPxVyJPH2eSH4O6QjcE4IJ8Gi+I6GZFuHbx3Mt7kH+w0y4elUUdRQ2dXlL1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520663;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Date:Message-ID:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=hy2NzoOyor5A8d3stOVIzPe3buV+K81mnRjc9z5D7Rw=;
-	b=5Liptysy3djA1w/HBRF7DyAmq1FY92L5tCseZiLkH27/9vlyCG6N0cOG9EvNEKZ155Oi
-	 xJgJqACBW0pWz5p4ekb+zUQSrmHbz+ioB1Z4I6vKuBpR2myQpuA1VooV2qnhVb6MfdxFJ
-	 9vGhtzvpgdnV7KxAFhygOSTKOJ3JAns07/D6P7LOaOfYh7fmQOOLFmQUIvAttP5wWaSOL
-	 JERIwYqlZ01xd31zBhq1EpofbaVEr/5GK/v6/sOAEr27IfRrIr8ieSXfdcIkDmt/bmnNZ
-	 DSDFi+wwXNg5swbMPzK6A6jGsGEsYdAfEaDLIlxB+kZDfnbpT66RM7iAaMAl9fkIoMA==
+	 From:To:Cc:Date:Message-ID:In-Reply-To:References:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=PuCF+gyj62EfOS2NGxDP4YDlqjLtaz7b9StIIOKIaEU=;
+	b=MdUMWKcxMP/8L3VM5S+H3mLRhDIyQuP/Tnl+CRJabISLJf+P5YTHGNXOMFVAVvEFQetc
+	 /1aM3/6jJm5L9ZGImcyT4+qCHk2AGEA0yLCPjMgndBCebF4lLYXf63ob+CSZEp6K/JdCU
+	 6G1e4RSnQwGQYfuIqhjZ31s2pUV6LQ+g6x6nSlIz0ua5+D0sZ9cNk+Rp1xjRSkcKk0DhO
+	 i8X4xRvQ/C/s95NAskAbvu3Aq+sX7vj3DMOii23dcpMZ47A412wlMXmrqNemSKheJFBoS
+	 njnWKJwcwHpjBvjD5EgjM4coztsFTukhvo9bdeNoGyNTFqg3s5T+dtrsmPsydQqP6ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FfgkUXgB;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UDCZoIVq;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0CBC606A32D
-	for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 15:17:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0CBC606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E240606A31D
+	for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 15:17:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E240606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FfgkUXgB
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so431600a91.1
-        for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 07:17:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UDCZoIVq
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f53ed6a424so5824425ad.2
+        for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 07:17:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797520652; x=1798125452; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797520662; x=1798125462; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:subject
-         :message-id:date:cc:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=hy2NzoOyor5A8d3stOVIzPe3buV+K81mnRjc9z5D7Rw=;
-        b=FfgkUXgBdOLh7QPTNfko31FE7ZqycN6u1Wh4PG2pGd+ZAxK37lHU6pduwkBvaUTyWZ
-         B7E1Tu+coKNIC1YUZqXrqT795R5Jyg8a7zssEVMEbubUTDQRCmwNDn+QB3E+0jhaT+TC
-         f8dqvSkXICo3CUzTJY9N3ZQXVBKeVdrcfVZLGBcfGaq+PRolSqLvKpkKswhV38YrKrN5
-         x1W4wfG8Ix6o7IDRua/dw4c91MD8Q57ZxSJQmQjjLQTJ2hdf+2+fUSqHasI9vJjudRqP
-         V75M+JYyOBrgCFcIpK/cpPJN9tNzeAd0jiePZzymdRi9pjdllntWMQhsNrvVnZ3Tcb0+
-         ztwQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797520652; x=1798125452;
-        h=content-transfer-encoding:content-type:mime-version:subject
-         :message-id:date:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :references:in-reply-to:message-id:date:cc:to:from:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=hy2NzoOyor5A8d3stOVIzPe3buV+K81mnRjc9z5D7Rw=;
-        b=lmOpJ6zAKITlbuF5RlaE1ijHfh3fR35iwiua+1pm/XQtRZp/b3YnNdbqrOrjEc6N31
-         MdLdxbJVRJNOYFou9XYFC6mfxPwHrBwqnUNCot8mk6Ee+BtekatPUbiupDV5MCUFAigL
-         p5GiiC6fCm2Ox8bnNG7qcwKzSkProHc83EEuF7Z14J0HyIJbZ8lVLFuFsfIl941cGe+k
-         X8w8B04hv45dXY33LozBMj78DnnKUy9SLsI78x7bQkIXoopfW+2xgoz/7e2F3GJUjAcb
-         kunZKqoOdP8okeupdV0A7pmoYkDU3LVyqhXjnw3WLmbjOFxV8TJuYAGU8O6RQQHV3z2n
-         rBLg==
-X-Forwarded-Encrypted: i=1; AL+hErETZylwZaGEBteXo2sclGNuH54DZfn4yXa1mHjO6111CQCDMTAesFs/KMRH+lUdPu+SqiJqX2l1kcAjxIqPW2U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDI45kt4Z9vDeWQjreEOPUquWuOSPNnxGEEoHcZcj0rTc6IveV
-	6ZNWbKFH8L9UrKOT4xdn2N9ZAAZrXymXbPWbxm3bXUW2dOcO93edsIuZ
-X-Gm-Gg: AZFdTZfxD2IJgfpCn3ZCOpGS5LBdQZof5NcLokEJix80pht7zNuYNbp5QgP8FmX0eJv
-	fKAcb0dM+CCIwWsxHuCYYCGK5qDnMzpzchAxGZP2k5GLttF5iyOOL9asELV7srnApc+eCdvb2OR
-	W1Ajzm2BbdNyYGJEAAxkidefth7VlfXrySddqbeRRGdzTNTBjAUO0IGljbIhwCGRQ4dr7PwfHeZ
-	w4EAQgBNfcqpcFMZkEzpKn+gerLQPXGzzdOSszDyIzBk9kqiztjmrK3SscmLbQttL7o1ygqBp1D
-	J2MakbXzIZ28kbr2mZmeFw3BVCfSQB3Q5NX1mY3sGBQWdQSpPb98OL0z5SKRyaLCuRRY3MuUFCB
-	DLNbinXfiYZLwAxB7TfpLCg+df00ImehY7IvjmYlqquXs2q/6acBVHilo/yKPoTJzvHU8WLLobf
-	CY20fo9fc6iy0+X5gKKw91DC4/8uHDy18ShL8ocYPVljQ9YGRomSiWIvcU2tsqyK42biwbEnIka
-	/J45qqlD+QoS8hok5lUIZxYr5zx2WZ9q49LgJJdkJuy/83U3tr3oY3Iq6UMtfUCkfE3WZiIOZPE
-	6+5bmRSt3zUKFgpyJ+gDM0TO/Sbyi5s0aCwdtd6V8yK47tOoqXOJ4PxuuwcbSi8AOQWJHn2TraE
-	UBew+qWgusQbUcCF3PREhuI4sIxmR7zc=
-X-Received: by 2002:a17:90b:3908:b0:3b9:461b:5f6f with SMTP id 98e67ed59e1d1-3b96ffd55f5mr1878320a91.45.1797520651390;
-        Thu, 17 Dec 2026 07:17:31 -0800 (PST)
-Received: from cover.eml (n058152022226.netvigator.com. [58.152.22.226])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b93531975csm17328004a91.15.2026.12.17.07.17.25
+        bh=PuCF+gyj62EfOS2NGxDP4YDlqjLtaz7b9StIIOKIaEU=;
+        b=UDCZoIVqdBm0Qsrq327FCyZUMo8gxo592U05rVnlDnT4Qhsl7dLpn+fZFHa/7nVN/D
+         LRb2DWn6YqC4m/5JAGhCLBLcT2VM7IeTLQlBURzPSxO+pQ8Pzhs3PsBC4i5eUehVCxlN
+         n07ELqwrX4TfuqPy14PF8atdHKBPOJL2Gv8GBR2EYUR6FMOFqMQcO36+SDRq15XL59le
+         Wp/bUy8VxXrYaeUy5uSbhaqsev3RtmnP6mK5yrJ/hT9Nd6mBvMuFJh+2wW983JtvDg1a
+         FbBp79YmGOWnyXkcwa+oUVg5ao3P+9GIQdyZpaoiioB8VcdQSO0nJR0oLla+UHyZiJwj
+         vmiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797520662; x=1798125462;
+        h=content-transfer-encoding:content-type:mime-version:subject
+         :references:in-reply-to:message-id:date:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PuCF+gyj62EfOS2NGxDP4YDlqjLtaz7b9StIIOKIaEU=;
+        b=vLWudRYMFZvTiIuOIsiUlxoejXdutpknKi6okFLsvTt3iLvfh39HEsUeQwhv0visBM
+         c/w1VRRkReLs6h971ScPyrq/HXfca8jg/isUaDUS/NEoFVBBLBy3n8c85D/EIh7kaQf1
+         naJk+Bz+pzgvCO9ZWB4Tvfb2ZwrdPeSN4P0q4JOuMECS5lbeheJMMNKpWuoch085qBfO
+         WfMbNuqwntf+H5O2tCKEY05je0vBCtyqIbfgzUQIiRnJu0YHpbFrDQYFP9qCi54kFa0Y
+         5n28pKbgVuEesnANlJcmL/FfG8BFMPd++EIgloE/CoK4DAssi76SfWwXMryYx2yQU5dx
+         v3vA==
+X-Forwarded-Encrypted: i=1; AL+hErEn/SW5BQ5IZA2DKZHKvgwuH+q0vT67qqt9ij61nh78aOTcg6nWFOD7zLmEW9JLMnfZA1xN4JrqV7C7jbrp0NA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8BWxyZhi4xxEhe8hH13tbIHVuGB0EzMzMHGNBNm6Xm3tNxyA+
+	l9ZDWn6nwu12x2TcZZMiQdiuU5CKik6Q/4ja8Ze7KW2MnMe1UkJiVB9P
+X-Gm-Gg: AZFdTZfRLNaARbqcgeNx1yXUnPc7OcrZueEneVS/ULaz1v6LcdZA+mrCRnwpb2rrX9M
+	jEa75gk3FAROMdfjcz9xVwUqtAW0Ko8hYeJ52ZxgWk1wGU+Me/gT0VezXYxtCGrA36AGngrlm9E
+	bn8W4hZ/hOKxyX59ZUSvE4HmaXcgGCbDjCd47K2KlVqtANwBOXLxfzyMJW513B/2Y/enTanBFEG
+	bB8QJ4nYTwsfzBs7RnRc9jiSkKs86hq3ZBjGfHFGFii7GHFC7v/+hsqgJs5NHNDY8YdIYubjl5e
+	tgAcHD1V/o27WBQReNYhIOkpVJZ1BUSciiHBfDQJCNkpqX6dHmmvOc2hwf1Mrv7DKsahQDc8+O3
+	BOrfHK4hckw9X5GaLIZ30bWFmjFwV3WrR/Qsba1eUIxzXkleCFWk2bdBZaEzuD3vDv5466KkhKn
+	g0b4rsf+Z2wx8Yt2R8Bqz/h90TFqu9gq3cXXAXLY3eD2uXphFaItKcBgAHYpb5Ef3Ro2euL74po
+	HoJcJYrmHRyVQzshY4345+1uzvEEystwVrOWt2aNmK/YC+qPbLXt3HRRG58AxOi8QMYQcJVCF/V
+	lyV1pyCcIisxEjHShRkWozCYsuAl/hFx6jmUd6fJGUpS4gZtMCbt3ijOE1X3Y+xlFdAqe+943v+
+	zPWnPlO0t6ZZx+85gT0cGRwikCjxkYy4=
+X-Received: by 2002:a17:903:324d:b0:2f0:3e48:8cdd with SMTP id d9443c01a7336-2f548c9bb86mr20023315ad.46.1797520662175;
+        Thu, 17 Dec 2026 07:17:42 -0800 (PST)
+Received: from patch.eml (n058152022226.netvigator.com. [58.152.22.226])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9cac2sm77365345ad.50.2026.12.17.07.17.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 07:17:31 -0800 (PST)
+        Thu, 17 Dec 2026 07:17:41 -0800 (PST)
 From: Yuqi Xu <xuyuqiabc@gmail.com>
 To: netdev@vger.kernel.org,
     linux-bluetooth@vger.kernel.org,
@@ -97,9 +98,11 @@ Cc: Alexander Aring <alex.aring@gmail.com>,
     Vega <vega@nebusec.ai>,
     Ren Wei <weir@nebusec.ai>,
     xuyq21@lenovo.com
-Date: Thu, 17 Dec 2026 23:02:00 +0800
-Message-ID: <cover.1797519720.git.xuyuqiabc@gmail.com>
-Subject: [PATCH net 0/1] 6lowpan: validate the headers used by IPHC
+Date: Mon, 14 Dec 2026 11:44:34 +0800
+Message-ID: <702a3867a84661386b85220a24eb45a0f0290076.1797519720.git.xuyuqiabc@gmail.com>
+In-Reply-To: <cover.1797519720.git.xuyuqiabc@gmail.com>
+References: <cover.1797519720.git.xuyuqiabc@gmail.com>
+Subject: [PATCH net 1/1] 6lowpan: validate the headers used by IPHC
  compression
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
@@ -113,233 +116,191 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Linux kernel maintainers,
-
-We found an issue in net/6lowpan/iphc.c, net/6lowpan/nhc.c,
-net/ieee802154/6lowpan/tx.c and net/bluetooth/6lowpan.c.  The reproducer
-requires root: it needs a 6LoWPAN netdev on top of a mac802154_hwsim
-radio, which is not tied to a net namespace.  Valid frames from the IPv6
-stack and AF_PACKET SOCK_DGRAM keep taking the same compression path.
-A frame with a missing or non-linear header falls back to the inline
-nexthdr encoding or is rejected, and a transport header supplied at a
-different offset is ignored in favour of the header directly after the
-IPv6 header.
-
-This bug is tracked at: https://bugtracker.nebusec.ai/f/10805
-
-We will provide detailed information about the bug
-in this email, along with a PoC to trigger it.
-
----- details below ----
-
-Bug details:
-
-lowpan_header_compress() parses the IPv6 header and then decides whether
-to use NHC compression based on hdr->nexthdr.  Neither step checks that
-the bytes exist inside the frame or lie in its linear area.
+lowpan_header_compress() parses the IPv6 header and, after looking at
+hdr->nexthdr, may take the NHC compression path.  Neither step checks
+that the bytes exist inside the skb or lie in its linear area.
 
 The NHC compress callback reads the transport header and
 lowpan_nhc_do_compression() then pulls nhc->nexthdrlen bytes.  A frame
 that carries only an IPv6 header, or that keeps its transport header in
 a fragment, therefore has the callback read past the end of the linear
 area, and the pull that follows is charged against bytes that do not
-hold a transport header.
+hold a transport header.  Measured with dynamic debug on a 40-byte IPv6
+frame whose nexthdr is UDP and which carries no UDP header at all:
+udp_compress() runs, logs "UDP header: can't compress", and encodes the
+source port, destination port and checksum that it read past the end of
+the frame.  The IPHC header for that frame is 41 bytes instead of the 35
+bytes the inline nexthdr encoding needs.
 
 The callback also trusts skb->transport_header:
-lowpan_nhc_do_compression() only set it when it equalled the network
-header, and AF_PACKET can already set it through PACKET_VNET_HDR with a
-csum_start near the end of the frame.  Checking only the network offset
-would let udp_compress() read past the linear area.
+lowpan_nhc_do_compression() only sets it when it equals the network
+header.  AF_PACKET can already set it through PACKET_VNET_HDR with a
+csum_start near the end of the frame, so checking only the network
+offset lets udp_compress() read past the linear area.
 
-Measured with dynamic debug on a 40-byte IPv6 frame whose nexthdr is UDP
-and which carries no UDP header at all.  udp_compress() runs, logs
-"UDP header: can't compress", and encodes the source port, destination
-port and checksum it read past the end of the frame.  The IPHC header
-for that frame is 41 bytes instead of the 35 bytes the inline nexthdr
-encoding needs.
+Validate the IPv6 header with pskb_may_pull() before it is parsed, and
+in lowpan_nhc_check_compression() require the transport header to be in
+the linear area.  Both checks are relative to the network header, not to
+skb->data: lowpan devices reserve hard_header_len bytes, so an AF_PACKET
+SOCK_RAW frame reaches compression with a non-zero network offset.  Drop
+that link header after validating the IPv6 header, so the pulls removing
+the IPv6 and transport headers start at the network header instead of
+removing the link header.  If the transport header is not linear, fall
+back to the inline nexthdr encoding, which needs no transport bytes.
+Check linearity with skb_headlen() instead of calling pskb_may_pull()
+after hdr was taken: a pull there can move skb->head and leave hdr
+dangling.  Set the transport header to the position directly after the
+IPv6 header before calling the compress callback; that is the position
+lowpan_nhc_check_compression() validated.
 
-The same happens on the AF_PACKET SOCK_RAW path.  A lowpan device
-reserves hard_header_len bytes, so an 80-byte raw frame with the IPv6
-header at offset 40 reaches compression with a non-zero network offset,
-and the transport header lands one byte past the last byte of the
-frame.  An 80-byte raw frame reproduced the same "UDP header: can't
-compress" line on the unpatched tree.
+Both callers ignored the result, so a frame that failed compression was
+still transmitted.  Propagate the error from the ieee802154 transmit path
+and from the Bluetooth setup_header() path, and validate the IPv6 header
+in the Bluetooth path before it dereferences it.  The ieee802154 caller
+also subtracts the link header from the datagram size it reports before
+compression, so the fragment header size and offsets describe the IPv6
+datagram.  On the Bluetooth side this also means a frame that fails
+compression is now dropped instead of being sent unmodified, which is
+the intended behaviour but a change from before.
 
-The fix validates the IPv6 header before it is parsed, drops the link
-header ahead of a non-zero network offset so the pulls that follow start
-at the IPv6 header, requires the transport header to be in the linear
-area before taking the NHC path, and sets the transport header to the
-position directly after the IPv6 header before calling the compress
-callback.  The header is still pulled in with pskb_may_pull() before hdr
-is taken; only the later linear-area test uses skb_headlen(), because a
-pull at that point can move skb->head and leave hdr dangling.  Both
-tests are relative to the network header, not to skb->data.  The
-ieee802154 caller subtracts the dropped link header from the datagram
-size it reports, so fragment header size and offsets describe the IPv6
-datagram.  Both callers now propagate the compression error; on the
-Bluetooth side a frame that fails compression is dropped instead of
-being sent unmodified.
-
-Farhad Alemi posted a fix for the same missing checks in September
-(https://lore.kernel.org/all/CA+0ovCgMrVBnn+0d198i0th0bcr0EAwNZ=0juh1ug8DdJX5mPw@mail.gmail.com/).
-It added a caller-side pull, but also pulled again inside
-lowpan_nhc_check_compression(), where a pull can move skb->head under the
-caller's hdr pointer, and it did not change the two callers that ignore
-the error.  This patch keeps the pull in the caller that owns hdr, tests
-the linear area with skb_headlen() without reallocating, and updates both
-callers.  The six Fixes tags point at the commits that introduced the
-missing checks, the ignored errors, and the dropped link-header
-accounting: IPv6 header dereferences without a linear check in the
-ieee802154 and Bluetooth code, UDP header compression reading the
-transport header without a linear check, the ieee802154 and Bluetooth
-callers discarding lowpan_header_compress()'s return value, and the
-ieee802154 datagram size no longer subtracting the link header.
-
-Reproducer:
-
-  # modprobe mac802154_hwsim
-  # ip link set wpan0 up ; ip link set wpan1 up
-  # ip link add link wpan0 name lowpan0 type lowpan
-  # ip link set lowpan0 up
-  # gcc -O2 -static -o poc poc.c
-  # ./poc lowpan0
-
-  poc.c sends one 40-byte IPv6 header with nexthdr set to UDP and no
-  transport header at all.  packetdrill cannot express this trigger: it
-  depends on a 6LoWPAN netdev created over a simulated 802.15.4 radio.
-
-We reproduced the behaviour on the unpatched tree and on the patched tree
-in the same x86 QEMU guest (2 vCPU, 2 GiB) with CONFIG_KASAN=y, loading
-mac802154_hwsim, and dynamic debug enabled for the 6lowpan and nhc_udp
-modules.
-
-Observed on the unpatched tree.  The frame enters compression with
-skb->len = 40 and the transport header at network_header + 40, one byte
-past the last byte of the frame.  The DBGENTRY line below comes from a
-temporary print added to the test kernel, not from this patch:
-
-  DBGENTRY len=40 data_len=0 headlen=40 th=136 nh=96
-                  nexthdr = 0x11
-                  dest    = 2001:db8::2
-  UDP header: can't compress
-  header len 41 skb 73
-
-The final length follows from the pulls: 40 - 8 (the pull keyed on
-nhc->nexthdrlen, which removes the first 8 bytes of the IPv6 header) = 32,
-the pull of the 40-byte IPv6 header is a no-op because skb_pull()
-returns early when len > skb->len, and pushing the 41-byte IPHC header
-gives 73.
-
-With the patch the same frame does not take the NHC path, so no
-transport byte is read or pulled and the inline nexthdr encoding gives a
-35-byte header:
-
-                  nexthdr = 0x11
-  header len 35 skb 35
-
-Both lines above, and the patched raw line below, come from a kernel
-built from commit 702a3867a84661386b85220a24eb45a0f0290076 (version
-7.4.0-rc6-00241-g702a3867a846).  The unpatched raw line below comes from
-the baseline test kernel.
-
-The 80-byte SOCK_RAW frame reaches compression with the same IPv6 header
-and network offset 40:
-
-  unpatched:  "UDP header: can't compress", "header len 41 skb 73"
-  patched:    "header len 35 skb 35", no NHC line
-
-  The raw variant is the same program with SOCK_RAW and a 40-byte link
-  header prepended to the IPv6 header.  The patched run drops the 40-byte
-  link header after validating the IPv6 header, then removes the IPv6
-  header and pushes the inline 35-byte header, so skb->len is 35.
-
-Neither kernel reported a KASAN splat for these frames.  The read lands
-inside the skb head allocation for these producers, so the bug is
-visible through the encoded header rather than through KASAN.  The other
-nexthdr blocks in the logs are unrelated IPv6 traffic on the same radio.
-The trailing "Kernel panic - not syncing: Attempted to kill init" in the
-logs is the test script powering the guest off, not a crash from the PoC.
-
-------BEGIN poc.c------
-#define _GNU_SOURCE
-
-#include <arpa/inet.h>
-#include <errno.h>
-#include <linux/if_packet.h>
-#include <linux/if_ether.h>
-#include <net/if.h>
-#include <netinet/ip6.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/socket.h>
-#include <unistd.h>
-
-static void die(const char *msg)
-{
-	perror(msg);
-	exit(1);
-}
-
-int main(int argc, char **argv)
-{
-	const char *ifname = argc > 1 ? argv[1] : "lowpan0";
-	struct sockaddr_ll addr = {
-		.sll_family = AF_PACKET,
-		.sll_protocol = htons(ETH_P_IPV6),
-		.sll_halen = 8,
-	};
-	struct ip6_hdr hdr = { 0 };
-	unsigned char frame[sizeof(hdr)];
-	unsigned char bcast[8] = { 0xff, 0xff, 0xff, 0xff,
-				   0xff, 0xff, 0xff, 0xff };
-	int fd;
-	ssize_t ret;
-
-	addr.sll_ifindex = if_nametoindex(ifname);
-	if (!addr.sll_ifindex) {
-		fprintf(stderr, "if_nametoindex(%s) failed\n", ifname);
-		return 1;
-	}
-	memcpy(addr.sll_addr, bcast, sizeof(bcast));
-
-	fd = socket(AF_PACKET, SOCK_DGRAM, htons(ETH_P_IPV6));
-	if (fd < 0)
-		die("socket(AF_PACKET)");
-
-	hdr.ip6_flow = htonl(6u << 28);
-	hdr.ip6_plen = htons(0);
-	hdr.ip6_nxt = IPPROTO_UDP;
-	hdr.ip6_hlim = 64;
-	if (inet_pton(AF_INET6, "2001:db8::1", &hdr.ip6_src) != 1)
-		die("inet_pton(src)");
-	if (inet_pton(AF_INET6, "2001:db8::2", &hdr.ip6_dst) != 1)
-		die("inet_pton(dst)");
-
-	memcpy(frame, &hdr, sizeof(frame));
-
-	ret = sendto(fd, frame, sizeof(frame), 0,
-		     (struct sockaddr *)&addr, sizeof(addr));
-	if (ret < 0)
-		die("sendto");
-
-	printf("sent %zd-byte IPv6 header-only packet on %s\n", ret, ifname);
-	close(fd);
-	return 0;
-}
-------END poc.c------
-
-Best regards,
-Yuqi Xu
-
-Yuqi Xu (1):
-  6lowpan: validate the headers used by IPHC compression
-
- net/6lowpan/iphc.c          |   12 ++++++++++++
- net/6lowpan/nhc.c           |   21 ++++++++++++++++-----
- net/bluetooth/6lowpan.c     |    8 +++++++-
- net/ieee802154/6lowpan/tx.c |   11 +++++++++--
+Fixes: 44331fe2aa0d ("IEEE802.15.4: 6LoWPAN basic support")
+Fixes: 3bd5b958c2a2 ("6LoWPAN: UDP header compression")
+Fixes: 8df8c56a5abc ("6lowpan: Moving generic compression code into 6lowpan_iphc.c")
+Fixes: 18722c247023 ("Bluetooth: Enable 6LoWPAN support for BT LE devices")
+Fixes: 36b3dd250dde ("Bluetooth: 6lowpan: Ensure header compression does not corrupt IPv6 header")
+Fixes: 187625e18498 ("ieee802154: 6lowpan: remove tx full-size calc workaround")
+Cc: stable@vger.kernel.org
+Reported-by: Vega <vega@nebusec.ai>
+Assisted-by: LLM
+Signed-off-by: Yuqi Xu <xuyuqiabc@gmail.com>
+Reviewed-by: Ren Wei <weir@nebusec.ai>
+---
+ net/6lowpan/iphc.c          | 12 ++++++++++++
+ net/6lowpan/nhc.c           | 21 ++++++++++++++++-----
+ net/bluetooth/6lowpan.c     |  8 +++++++-
+ net/ieee802154/6lowpan/tx.c | 11 +++++++++--
  4 files changed, 44 insertions(+), 8 deletions(-)
 
+diff --git a/net/6lowpan/iphc.c b/net/6lowpan/iphc.c
+index 37eaff3f7b694..861e33574c7f7 100644
+--- a/net/6lowpan/iphc.c
++++ b/net/6lowpan/iphc.c
+@@ -1135,11 +1135,23 @@ int lowpan_header_compress(struct sk_buff *skb, const struct net_device *dev,
+ 	struct ipv6hdr *hdr;
+ 	u8 head[LOWPAN_IPHC_MAX_HC_BUF_LEN] = {};
+ 	struct lowpan_iphc_ctx *dci, *sci, dci_entry, sci_entry;
++	int network_offset = skb_network_offset(skb);
+ 	int ret, ipv6_daddr_type, ipv6_saddr_type;
+ 
+ 	if (skb->protocol != htons(ETH_P_IPV6))
+ 		return -EINVAL;
+ 
++	/* The IPHC encoder reads the whole IPv6 header. */
++	if (network_offset < 0 ||
++	    !pskb_may_pull(skb, network_offset + sizeof(struct ipv6hdr)))
++		return -EINVAL;
++
++	/* AF_PACKET SOCK_RAW leaves a link header ahead of the network
++	 * header.  Drop it so the pulls below start at the IPv6 header.
++	 */
++	if (network_offset)
++		skb_pull(skb, network_offset);
++
+ 	hdr = ipv6_hdr(skb);
+ 	hc_ptr = head + 2;
+ 
+diff --git a/net/6lowpan/nhc.c b/net/6lowpan/nhc.c
+index a4dde85664f2f..ddf5e3b1f1010 100644
+--- a/net/6lowpan/nhc.c
++++ b/net/6lowpan/nhc.c
+@@ -47,7 +47,16 @@ int lowpan_nhc_check_compression(struct sk_buff *skb,
+ 	spin_lock_bh(&lowpan_nhc_lock);
+ 
+ 	nhc = lowpan_nexthdr_nhcs[hdr->nexthdr];
+-	if (!(nhc && nhc->compress))
++	/*
++	 * The compress callback reads the transport header at
++	 * skb_network_offset(skb) + sizeof(struct ipv6hdr), and the
++	 * transport header plus IPv6 header are pulled afterwards, so those
++	 * bytes need to be in the linear area.  Fall back to the inline
++	 * nexthdr encoding otherwise.
++	 */
++	if (!(nhc && nhc->compress) ||
++	    skb_headlen(skb) < skb_network_offset(skb) +
++			       sizeof(struct ipv6hdr) + nhc->nexthdrlen)
+ 		ret = -ENOENT;
+ 
+ 	spin_unlock_bh(&lowpan_nhc_lock);
+@@ -79,11 +88,13 @@ int lowpan_nhc_do_compression(struct sk_buff *skb, const struct ipv6hdr *hdr,
+ 		goto out;
+ 	}
+ 
+-	/* In the case of RAW sockets the transport header is not set by
+-	 * the ip6 stack so we must set it ourselves
++	/* The NHC header directly follows the IPv6 header.  Normalize the
++	 * transport header here so the callback reads the bytes checked by
++	 * lowpan_nhc_check_compression(), not an AF_PACKET PACKET_VNET_HDR
++	 * supplied value.
+ 	 */
+-	if (skb->transport_header == skb->network_header)
+-		skb_set_transport_header(skb, sizeof(struct ipv6hdr));
++	skb_set_transport_header(skb, skb_network_offset(skb) +
++				      sizeof(struct ipv6hdr));
+ 
+ 	ret = nhc->compress(skb, hc_ptr);
+ 	if (ret < 0)
+diff --git a/net/bluetooth/6lowpan.c b/net/bluetooth/6lowpan.c
+index 68ca2f49dadc9..d668fc3e1b0cc 100644
+--- a/net/bluetooth/6lowpan.c
++++ b/net/bluetooth/6lowpan.c
+@@ -389,6 +389,10 @@ static int setup_header(struct sk_buff *skb, struct net_device *netdev,
+ 	u8 *daddr;
+ 	int err, status = 0;
+ 
++	if (skb_network_offset(skb) < 0 ||
++	    !pskb_may_pull(skb, skb_network_offset(skb) + sizeof(*hdr)))
++		return -EINVAL;
++
+ 	hdr = ipv6_hdr(skb);
+ 
+ 	dev = lowpan_btle_dev(netdev);
+@@ -420,7 +424,9 @@ static int setup_header(struct sk_buff *skb, struct net_device *netdev,
+ 		status = 1;
+ 	}
+ 
+-	lowpan_header_compress(skb, netdev, daddr, dev->netdev->dev_addr);
++	err = lowpan_header_compress(skb, netdev, daddr, dev->netdev->dev_addr);
++	if (err)
++		return err;
+ 
+ 	err = dev_hard_header(skb, netdev, ETH_P_IPV6, NULL, NULL, 0);
+ 	if (err < 0)
+diff --git a/net/ieee802154/6lowpan/tx.c b/net/ieee802154/6lowpan/tx.c
+index d346e906e41e2..94f80e40c8852 100644
+--- a/net/ieee802154/6lowpan/tx.c
++++ b/net/ieee802154/6lowpan/tx.c
+@@ -226,12 +226,19 @@ static int lowpan_header(struct sk_buff *skb, struct net_device *ldev,
+ {
+ 	struct wpan_dev *wpan_dev = lowpan_802154_dev(ldev)->wdev->ieee802154_ptr;
+ 	struct ieee802154_mac_cb *cb = mac_cb_init(skb);
++	int network_offset = skb_network_offset(skb);
+ 	struct lowpan_addr_info info;
++	int err;
++
++	if (network_offset < 0 || (unsigned int)network_offset > skb->len)
++		return -EINVAL;
+ 
+ 	memcpy(&info, lowpan_skb_priv(skb), sizeof(info));
+ 
+-	*dgram_size = skb->len;
+-	lowpan_header_compress(skb, ldev, &info.daddr, &info.saddr);
++	*dgram_size = skb->len - network_offset;
++	err = lowpan_header_compress(skb, ldev, &info.daddr, &info.saddr);
++	if (err)
++		return err;
+ 	/* dgram_offset = (saved bytes after compression) + lowpan header len */
+ 	*dgram_offset = (*dgram_size - skb->len) + skb_network_header_len(skb);
+ 
 -- 
 2.56.1
+
