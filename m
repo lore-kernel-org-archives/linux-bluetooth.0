@@ -1,89 +1,90 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269614;
-	b=3M1j/RP61NXWLqY1laxXZeO1kEcwBsPuPuCGkLtK4+MpUYTdbVTc3xMMO6kH6efMt5gl
-	 GC08SuEs174aa4OgVzCk1fcx/B0yagmt+AiBy4dA3q6LAvEVaL2P4kSr4fKuHWzFlO/yE
-	 7E5+3+VR7mdIB8DpDnl4lxfy2/xdiMruTWRyeqP2nEW1CW6ojaV9kkpmzXopAqAVovOnJ
-	 4aC3II7WJJEjOEPHLZiP2op9+/BREQl68x7M/6K97swipR2Jug4gZzPZNzZdYziCvu2kX
-	 +cQ5V61MhaaQD2YsWUfv7+HwdsXxLLEALbIGgwtBoj49xis5mMgE1ZW7zI2Apt5iJ6w==
+	t=1797269615;
+	b=K3NpRXLadtwftM6kwwubZAB3NBF1o+w9b2oDrs6BKMVIgLFDLa3AxzChvcm5EhFYCnus
+	 3T06N21rCrOh1p4SJYC/l3Qurm4y8BGS7gCAQdO+9qvt6TaySEfx8TKHGLuqWB5o8pZyU
+	 t70dIcoZ8zsvPKPOEATgkvXPWK7qNA/sUoG//mcH6eVKJ3TTlZL1QpVEo41B1nZmhOvT2
+	 NweP4phLnARSM5mq+bU8jRb7PhR0Ja+SddCHZOChpKeN6gkEcalXhisLqLuqOA1fqCqoP
+	 57H3sKbJBeq1jXfQjX3UYV9tbupVDuXvBsoV1dUQ1hnjlMPhWTfqS2qATg0UIHDMDNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269614;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269615;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=S19N5A3U1E+v4Sm94y8ezVfAn6O0fWF6HVlIGo/cTXY=;
-	b=QglnXg+E3nzSM9PZgWh19SAxiRAaLlWOIZAB7mQMCAweuXn8c+tubH+K9EouvV1lk4W4
-	 KIAZa6VRNFkKHDCi7A/LB4Ij1Vi5S/HJMAEhRUHxliXcqDdsGB87BEorD2voys9bxPJDp
-	 7bXEcpe7gYWyF2EiMBmJs8mhJkS9eNI3nDyrnNw5w0zcDi7dc4YzYHDi8vr4qUoRedjDX
-	 AtFhYtmPLxQlz7PI594Yhxbq3tHnXfGez/EZtsaKhESolFiAdhgLdKxLJy6h0SqqfT/uv
-	 I6+AkoIwfHGLEMKo5TvM6Gwk0eBJr+pP1KR5KelIcuMAnLNddzw9exNH07mw7S48z9w==
+	bh=JKmMwnf1hcfhTIJoxgZeZb1xViJix/C6kQYjTFgFh0s=;
+	b=km5IEUe0hPEW0Mh+fvPkKVBLT0+g9Do+gQBoILw7flrPd5Cv8zNCAIr226QfHihlUy0N
+	 xJd+LgfJNedebYTKoQ9JzgV9bZ6t6iZUETcElXVObI+ZwODAqsjxlY3/o9SeIo96FlC3k
+	 id2b5c0dy/dmOdmYDzQe5xY3EdIle4QWO9dtvfUc0eA0i1Y2BkfzxlE7j8vxNFJKkpeJF
+	 Dto+Z06yewRMZTbXizZVwBKNvH1wzgdHRAB52ajn8LztMsxOlk2QMFMeXsWbKDnTKNL65
+	 /ZDw69uGlOZEZUJ/bEkWLhMcZ9nIakdwmYmxr11JnV3ZyrBZozqlVf3BN1zYJLApFXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QGuzk0SS;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a4SREop1;
 	arc=none smtp.remote-ip=209.85.222.47
 Received: from mail-ua1-f47.google.com (mail-ua1-f47.google.com [209.85.222.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48F0B606A33C
-	for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 17:33:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48F0B606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82DA0606A334
+	for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 17:33:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82DA0606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QGuzk0SS
-Received: by mail-ua1-f47.google.com with SMTP id a1e0cc1a2514c-9906a5410f5so249011241.0
-        for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 09:33:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a4SREop1
+Received: by mail-ua1-f47.google.com with SMTP id a1e0cc1a2514c-9908c849564so949637241.3
+        for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 09:33:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797269613; x=1797874413; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797269614; x=1797874414; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=S19N5A3U1E+v4Sm94y8ezVfAn6O0fWF6HVlIGo/cTXY=;
-        b=QGuzk0SS5RwI9UoTg4aoLJP0WFYVhUBTBsEbMpRm2IQx4pYYoehts+WePV0Su+dTuf
-         XFsZpyXQd8esjS+XMx+FC43UBsYoZnuVU6SLZluoerComa8EuM0n53vzy3bnpVzP8YUs
-         zIlEY8/ln+mODCWk1SxlKOoVaKYT6hXArEo2ZtxjNRQwraVw7VlRoMnCPYUFZwvVWTHW
-         kf647z9iCAMke0mSGu+PCSXRWsUnIk/B6SnXJhDf92eHaiGMfyzzWRvcCdJcaz3BpXGy
-         i8yH2oTTA3ijTEdYVjMl7mvG40XS1mZD2hkHAoRvmfzDde47FeE+GFhgXLfxlqyVPZ2M
-         CJVw==
+        bh=JKmMwnf1hcfhTIJoxgZeZb1xViJix/C6kQYjTFgFh0s=;
+        b=a4SREop1y1g9ZTK7oE7ylQArawfTIw6d4nf3EK+uswGjukDqUQPWPLJn9yn27RNRSA
+         smNlvq9hLWUQ/OR38iHqmi8HkEhy04JfPEqcvg23IjhflVtVxAxZVEJMNYOHT87lWz2C
+         TgzspZI4YS/TiXbAPFg7GDBjFVQuA8RlhiiXQKmcV6dLXu+wkk++ywUR6MOCJaGJyMUE
+         xBl74BrFbSX3Yic+cNsQgxZdMXtX6ziw4lyAKLo09jxhFCQzRANuKLVJ4VnJI2WwqMsv
+         I7LOFEwMnBpqfabvcXHI0fjQcqrEyumOReWWQksJ81225Yhi2UDJxAqh1OZCpBo+ZX00
+         mTnw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797269613; x=1797874413;
+        d=1e100.net; s=20260707; t=1797269614; x=1797874414;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=S19N5A3U1E+v4Sm94y8ezVfAn6O0fWF6HVlIGo/cTXY=;
-        b=g1DyzjBtoS+xO8By4UkeLv51De9mabNvXkajNDeYE7ZIjFRQ5ozoumOZ2JhjgcPt8g
-         TzQ9AbK0WzXDbsGR24IV4AZ/JSIPBXqf2RYaS8g18mNOOGUmzL4vv/LPw2DFvE/eIkam
-         1LsDO+Kb6SNKSEGE+ivFANoQNpghuCBpu4LGJ9WGFi7XeCTCqltzXu/zXlAo4dKFTc5K
-         a73aosbDvT7OLvQvYNeBW0rBR40OxIq/g4O5g/8S05fTuH55tgMyPPNr7q+ymjI6xYwt
-         mf6skEJE1lbBF6GK149OGFpLemoL9fcEfVmqiehi4k7Hg/21O0feVHidv27Q2BF5MQrl
-         ZVqw==
-X-Gm-Message-State: AB4q+uEDbQTYtF1+4Og2S3SpZAS3VIPE2EeoGgy0yFK0EhoJttkktCC1
-	KWDA80zQu7pksHECT+uozsDyn9pj20BZsmBBjul/j9nkB4BeEUh1XrlOo9waGB4Y
-X-Gm-Gg: AZFdTZcCzrwjC0F088qEPk3YHpwsWWiSGXU5z7eATTlIvpF209WtOY1ji5go5cxAccv
-	nRCrFbs8RCPhsjsYDTDe8MqwY4NICT3Y04bkR0PsWA58kVQBN4wShTY51HklGghhDSbGC7uCxJa
-	wck9vIkienod9H3SRpaIYi/uUSXLG/eh/ibfoV2k56arXrm4V9BUKmnR8L77Ar7Mkx2bIDN/UzT
-	fKrnVtqPn/ZsDh6PE8R4hZ1IZu/MNN9PFhpZM3cUdBScjrY2Stg+EqfLZ0JsIoCWwDHQuhDHBFC
-	x/s8qEC+lSqWkufaxtDHV/dmx1e0UoFp1d7/qjSDWj/GNHYzPa347x8qpy9JUBBKldQVmqivFAw
-	OTG10K/5iE1+DKZeJhT+LLvWvdP/nSXCDIW7pNdoYDf8iRgX5SJbyt/8OiMh3OKVHFYnLE+m1fh
-	U9WERxWzkHeHcvTK79BToeSJF4tyY4812L0BvTPLsLQXywDUpDMKysYy4lSBO3bjFlCrtEIbsqb
-	vcNNZztFc89k05x2GULeCdLbJfs6ELjENmeorwLVGee8BM4d8vFdqtTGjs0IwzwGG/q3J+X316x
-	ewvnGkjwFYqqWenHH64m+KFxt0eyhdN4nKe6bx171zdTXDcA8kfVLTs7QhhiWh3o1JbmRfgZpAt
-	eDFeCHuR+V4I9i2JFhy2letvhTK1hr8vPW2qeY7x4FFa96U4nF0J+yuI=
-X-Received: by 2002:a05:6102:50a6:b0:7db:4bdc:fd19 with SMTP id ada2fe7eead31-7dbb7db9e0cmr299579137.5.1797269613178;
-        Mon, 14 Dec 2026 09:33:33 -0800 (PST)
+        bh=JKmMwnf1hcfhTIJoxgZeZb1xViJix/C6kQYjTFgFh0s=;
+        b=xjTCPzWThEl5OgVMuigmohnSqVyBiSaQLsCL4G+zWwISOVqJfCHzuky8K+yGvMERFq
+         8TAma7oZJgT5IsFvwGoXXq3XaqJPdZUmDe+0Su9Xcw80rQlHg+Z8hwpF+xZ1I0MTLO2a
+         q0jLjoVWtSq2u37Pr95k8GJxUId4jHJK7YsPEAC7ViNU5j0wFXfyrVZ64Psxfq0/3yWH
+         kmpAS6t2rdBKew6Fhok0Po6LG8sfeETIrbrlk6ylbhjsLVDG6YyRlUZyIYLu9V/kNUZD
+         ivYEGxql/8Hj4XZZFBgkECsMw+qDkTYBJrw7A4loBrW559Vwa286eKIpCTI0o+kJoih8
+         nRrg==
+X-Gm-Message-State: AB4q+uGTVU/WTDLuefIlmjI6kJZ0acceTH5ug0a0kX9sI4+3Z8MjOIIQ
+	/0PpdNNNfLVDoZFdl/JvCyqigli6jnzOGvPqmhzAZEhXHUz+GF/wFTeNVMnS8J+d
+X-Gm-Gg: AZFdTZff1PA+web9I/s/ZPl9O5AocObhK4RWy1Igdcx9yfZnWYj59qDkyFro1jiMbar
+	32yCjEA3O147qiGssci8ht3i6JY1vEeF2Dvv9O6M8vsxAG4iGQBqERB8Z0r7NR3MhmUamKe8ZCQ
+	bFxQLgymbcSGDVvElPzKgF9cWyGk5fDyT8SSh/fhM6/o+26kdeGP8DgFa5oq+BZ/d9tmHbfmCDG
+	aEtMS6jr2krVqiY2MKDNzh1p5d0shWfIntAlL+u0UCLkSaLSsSUXwS89V/ppJcvSwrEfQzBLPrR
+	Z6ZFZKsUhR5frG6bFQIAMkUVbx3elehGVE3Jc2KrdYx2JYjf3SnbQco+8j0hSJ6HRYwt6hG1wjE
+	lWQH5XPkPKQ4Hhx4Tfq6Y37Ie/ZZFdYB75iyIGWyyqVOz8hh8IgjdHgZRmMoucyG7fW/mMlcRzR
+	aqfyttmI1aJXBNQlc8YHySkfPFOodgEGRdYjn+LIl2CaEAYbRRn4RQczAWGOZmN1l64qHskubL6
+	GHi+mJ6Qn6NanNMWm/enegEuWJvJBKUVL5YRVB8CroUV6CgnCQWK8NtCgD8RsajRipxBZPuLM1s
+	PBdFPDFhSy0Splw42a6j9PbjXnpwkq/mfB2X23MOw1gaAeoR9jo2wEzr5Y6OC6e43TKH36kn7Rl
+	8Q7JySJW4xf9CoNqefzau+GqRRW/yTSWfbDQ+Y6pZzFtWyuPCVYtJ0DAHY/ELPrT3Sq6mDP1/JM
+	IljQ==
+X-Received: by 2002:a05:6102:3f07:b0:7d6:48c4:ed56 with SMTP id ada2fe7eead31-7db88f37f06mr4063866137.6.1797269614424;
+        Mon, 14 Dec 2026 09:33:34 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a1479d7b00sm2152637241.9.2026.12.14.09.33.32
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a1479d7b00sm2152637241.9.2026.12.14.09.33.33
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 09:33:32 -0800 (PST)
+        Mon, 14 Dec 2026 09:33:33 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v5 34/39] test: functional: add broadcast restart test
-Date: Mon, 14 Dec 2026 12:32:49 -0500
-Message-ID: <20261214173255.1070867-35-luiz.dentz@gmail.com>
+Subject: [PATCH BlueZ v5 35/39] doc/functional-bap: Document unicast with inquiry test case
+Date: Mon, 14 Dec 2026 12:32:50 -0500
+Message-ID: <20261214173255.1070867-36-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214173255.1070867-1-luiz.dentz@gmail.com>
 References: <20261214173255.1070867-1-luiz.dentz@gmail.com>
@@ -100,89 +101,48 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-This adds test_bap_broadcast_restart, restarting bluetoothd of the
-broadcast source and checking the sink loses the BIG and synchronizes
-again once broadcasting resumes.
+Describe a unicast stream of a dual-mode initiator running while it
+inquires for, or is discovered over BR/EDR by, a third host.
 
 Assisted-by: OpenCode:claude-opus-5.5
 ---
- test/functional/test_bap.py | 66 +++++++++++++++++++++++++++++++++++++
- 1 file changed, 66 insertions(+)
+ doc/functional-bap.rst | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
-diff --git a/test/functional/test_bap.py b/test/functional/test_bap.py
-index f16e4dacfc6e..bb5eb1835c0a 100644
---- a/test/functional/test_bap.py
-+++ b/test/functional/test_bap.py
-@@ -1888,3 +1888,69 @@ def test_bap_unicast_power_cycle(unicast_hosts):
+diff --git a/doc/functional-bap.rst b/doc/functional-bap.rst
+index 2be6aefe339f..0eb60d5c8996 100644
+--- a/doc/functional-bap.rst
++++ b/doc/functional-bap.rst
+@@ -306,6 +306,29 @@ test_bap_unicast_power_cycle
+ 	through the mgmt interface rather than **rfkill(8)**, as the
+ 	emulated controllers cannot be blocked.
  
-     transports = list(expect_transports(initiator, configured=True))
-     acquire_all(initiator, transports, cis=2)
++test_bap_unicast_inquiry[inquiry|inquiry-scan]
++----------------------------------------------
 +
++:Setup: As in `UNICAST`_, except the initiator runs `bluetoothd`
++	without ``ControllerMode = le``, so it also uses BR/EDR, e.g. a
++	phone or computer, and a third host runs `bluetoothd` and
++	`bluetoothctl`, see **functional-gap(7)**.
 +
-+def broadcast_restart(hosts, restart_bluetoothd, source_script, num_bis):
-+    """
-+    Each sink syncs to the first BIS of the broadcast, then the stack of
-+    the source restarts and the sinks sync to the broadcast again.
-+    """
-+    source_host, *sink_hosts = hosts
++:Steps:
++	1. Pair the initiator with the acceptor, and acquire both
++	   transports.
++	2. With ``inquiry``: host2 runs ``client/scripts/gap-discoverable.bt``
++	   and the initiator ``scan bredr``. With ``inquiry-scan``: the
++	   initiator ``discoverable on`` and host2 runs
++	   ``client/scripts/scan-bredr.bt``.
++	3. Initiator: ``transport.show <transport>`` for both transports.
 +
-+    def sync(sink):
-+        """Sync to the first BIS only, returning all the transports."""
-+        transports = []
-+        for bis in range(1, num_bis + 1):
-+            _, m = sink.expect(CONFIGURED + BIS_TRANSPORT.format(bis))
-+            transports.append(m[0].decode("utf-8"))
++:Expected:
++	1. Both transports move to ``State: active``.
++	2. With ``inquiry``, ``Device <host2 bdaddr>`` on the initiator.
++	   With ``inquiry-scan``, ``Device <initiator bdaddr>`` on host2.
++	3. Both transports are still ``State: active``.
 +
-+        sink.send(f"transport.select {transports[0]}\n")
-+        sink.expect(r"Enter bcode\[value/no\]:")
-+        sink.send(f"{BCAST_CODE}\n")
-+        expect_all(sink, [ACQUIRED, f"Transport {transports[0]} State: active"])
-+
-+        return transports
-+
-+    source = start_bluetoothctl(source_host, source_script)
-+    source.expect(ACQUIRED)
-+    sinks = [start_bluetoothctl(host, "broadcast-sink.bt") for host in sink_hosts]
-+    transports = [sync(sink) for sink in sinks]
-+
-+    # Restart the stack of the source: the broadcast stops, so every sink
-+    # loses the BIG and its transports go away, including those that were
-+    # not selected
-+    restart_bluetoothd(source_host)
-+    for sink, paths in zip(sinks, transports):
-+        expect_all(sink, [rf"DEL[^\r\n]*\] Transport {t}" for t in paths])
-+
-+    # The endpoint of bluetoothctl is gone with the daemon, so it is
-+    # started again to broadcast, and the sinks, still scanning, sync to it
-+    source.close()
-+    source = start_bluetoothctl(source_host, source_script)
-+    source.expect(ACQUIRED)
-+
-+    for sink in sinks:
-+        sync(sink)
-+
-+
-+@host_config(
-+    [Bluetoothd(conf=BAP_CONF), Pexpect()],
-+    [Bluetoothd(conf=BAP_CONF), Pexpect()],
-+)
-+@pytest.mark.parametrize(
-+    "source_script, num_bis",
-+    [("broadcast-source.bt", 1), ("broadcast-source-ac13.bt", 2)],
-+    ids=["1bis", "2bis-select-1"],
-+)
-+def test_bap_broadcast_restart(hosts, restart_bluetoothd, source_script, num_bis):
-+    broadcast_restart(hosts, restart_bluetoothd, source_script, num_bis)
-+
-+
-+@host_config(
-+    [Bluetoothd(conf=BAP_CONF), Pexpect()],
-+    [Bluetoothd(conf=BAP_CONF), Pexpect()],
-+    [Bluetoothd(conf=BAP_CONF), Pexpect()],
-+)
-+def test_bap_broadcast_restart_two_sinks(hosts, restart_bluetoothd):
-+    """Two sinks synchronized to the same BIS both lose it."""
-+    broadcast_restart(hosts, restart_bluetoothd, "broadcast-source.bt", 1)
+ DUPLEX UNICAST
+ ==============
+ 
 -- 
 2.56.1
 
