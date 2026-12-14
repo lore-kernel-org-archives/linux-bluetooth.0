@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797260141;
-	b=qi+s/nS1lWvYlI4WwjJ9dIqleEz7645nCoCrgmAPHlOoH0q5qPIxm7U8mN63etwC0J8M
-	 selLqF73mt7AQIDepwNVbJMGcN73lWejfWRhw3h+lX9t85QUAx2EcY0WLdM2UYaeK6a6q
-	 BddqMLonXK6IsTWbKqz5nlnsf1L8ZlJDzbqCE1ArP6gyRDl8Z8oQ/BBz38HDjkFg0ePDL
-	 jfxzY3r5gQmabhmPMn1DQH9wp3ID6p7dyRl377SfVj0vc9LWc55YS0M/yuBqr3M6LRQSA
-	 /JhYpWmxfQRoMMuWfjfoF1lVoAWz2HkVo+8Luhb6zF8lWA8gk8CqQUggNG0k+UGLALA==
+	t=1797260530;
+	b=wP1hfH5vLenMsxueOUkM2egjAP69BglweUmH9tW3vr6cTmQcYSOiVLMrvUZs0sh0L2+P
+	 47nCwclhKPRGeU5EnzZzzMschdVqdhiEjkobslvOpBsX+plOzvEjunPCQl6zXEO2MpUrp
+	 9a8w3lRV/kQv0MzgvG25UQiEcy1Edi1uSze6JoqNNviWu5o+vWxsliHtZBeNDtEh77HeP
+	 /jLLS33hfUkzqcGHMbEec9yM1GHWkFMSaKvyZEck2QZWUiKAmWHPWiOV7c1HWMp/HwRS6
+	 2Gkf9112gI4lDGZqAEZ047TFZWYqnmWkoBvF1R5TQvtyxvNzM9538yDe57QnePYW3HA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260141;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260530;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=GJxty6wkS4emnmf3XZgfrjekaoTpAMY58q722USVg0E=;
-	b=AHxQHMWfWdtCTXqBMMNeJQZ9Bhnd9EfryEf9xGaDicitahNADpwO5ztjoevp/M/+/+lN
-	 O/4bYMrF+TdoQJiH38XpCGIP03CsQPVSPwt+iJAiB0GetIs2tp3qDaSTPqtVQ224yzzxn
-	 WE3mZdNC+H/vxEFyv2ZU0SR2TXaWjwbgXKGbpC5SSdYUotATx95JD0rEm5aI+jXcrbbfZ
-	 a3AiCOgMQXlkcG/xU9Pxv/s2JLf2j8g3kYh0w6tP4/cpaRxixv1+SLrQBh02XUdBgb8t7
-	 22cXTYd1AeykXyVcJ9MOUq8gF48NM2eMssZqhzrCko/ZpijvoesTM4enQUzfHflSCTg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=hJjsui/igxqCFUx2yqNxJDFrrSelIeBrG9xrsqQBzjY=;
+	b=WtW4OoylqRkSuIRnGeSjMZP5OseecTyhSWqEBMv0mTHnjs0DA5/uJNuXroi0+Um1Axo+
+	 nG9ARBW0Gck9knZ8fQTHCOiuMK56ROggpzCqVyXKO4TrccKAmLDdxXOmcDn5BTpOqYaWj
+	 DbfR3yDqbnMi6Q1kjiTLxJT1zAjxYNOxd6zebQ8VMfOaqnsakNufco1D49CQJ1DSr6Hm+
+	 VjHFMlWGIfFgxVOz/BCgjnx77PZh7+o7wJFE4tinbj4Kef1vr7A2Vi8j8XAhbWnEKD4Fm
+	 Oi0ktM/HFi+3H8s+RU9R5CX9pk0dkW9lQJlYN9ETMGwpR+uFgqkWX1xSqH0WjTSUnxg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="bMuP/6lI";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z0CfaDJL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
+Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEA0F606A31D
-	for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 14:55:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEA0F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A76BF606A6A6
+	for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 15:02:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A76BF606A6A6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bMuP/6lI
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b5c0d8a835so28174897b3.2
-        for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 06:55:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797260140; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z0CfaDJL
+Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b4d07494b0so1738877b3.0
+        for <linux-bluetooth@vger.kernel.org>; Mon, 14 Dec 2026 07:02:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797260529; cv=none;
         d=google.com; s=arc-20260327;
-        b=UK8JeXHmG32cARkOpyIO93mO0GLxP3f7P4WbbKAQMDMXD6UO/Yt/E0qOMk7UQG2gsh
-         FRJ7s/Ha6Y6ZpGmlmP2FGMaBjBHwS8FfWMAHwO5DrBA5qH7Br/kjizzyq802LckWbkdp
-         cEv8JTQvVaTABoV2Ao5b8cxRVks5kLJRr5zL6Xm0F2+uG9IdeS1wTUy3Ox3tEwpxz1CK
-         LDaD+9UqKQF3EA+qjGAnh74YLkc32rbWC5ZsScgtn4qlBqLRfHz9OkaRgTybrixEW0ne
-         sptssen0QEqYPVNDvHZp0JqoisE1xiXgQt1wZcQ3yLmo5A9Bn5BlZ0fqMScHSkE9PCQj
-         xhLw==
+        b=lR/9f6cfPJiBpZBfgQvuQPu3utVMyPp5eZ2x0Rt7z18/NLVwHVOy8myscx+XbPh4iH
+         m8kAmR1GaZ9CiJgZOgLpoch62aURB4P8RTLwpI6Z+iBvdLCO1PxZV+HwyYbqms9WAeJW
+         R05MVRZGFKAwwWkkUBBTnzJVxMSXzCrJrKu/DAxvmTOGRs739XnzhlYJj5p/vtZRzdL1
+         MCQG1GcVf2ujbd7AfdC8eNoi1QzpPQk4BkW7beHb59x6QeA01z+ex49J+5w1CjJO1bor
+         Sg1vxbYzCNjSK4lM9ZTrBN6VshZ3nh+f2xQvIG+ILpLICZgKMD11xpO4L5dZqCxeRWZc
+         ZQZQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=GJxty6wkS4emnmf3XZgfrjekaoTpAMY58q722USVg0E=;
-        fh=cD3f2YF7ZlgVTlWV0WuOmx13FlTP8qyY8CAtxoSi25o=;
-        b=TcaiRRpd1yc4Z7GwvWYpifWm5sIwB48gH8X6yUoAuGegMY953DeuxAvevi7vSEpDPo
-         Klg69vxSfZib7TvO3iuDImqP+ibojQMsO2Bp3u1u+iTSGjpyL8l41GaUKxX1uSgjGQAA
-         7wIRHb3AkPbEVe/wl2ieFVn8U3wzjFnh7xcRgWrOFntaC5II0qCVJ8N2yfMtfSPopPqx
-         xMa+vfWDZ5zK4jjTDn4vUsrEu2YS9c+YS+Cei6LOK/ZpWmojpCb4QIL/k0rQsL54jKuK
-         1lGFpqBLMgf9E+pSPa0bUhUxpaPAGHqkUCdyz2S17ANHPi6DmEBDricg1xujXntKNBVI
-         cWtw==;
+        bh=hJjsui/igxqCFUx2yqNxJDFrrSelIeBrG9xrsqQBzjY=;
+        fh=1NfgM67IkuAUquK73yYevsojtaDuzrdeq5zK9r3pk/c=;
+        b=rkxDS4mQ0Q6rMgElLdqDFzw+lp0g70rEfsMu06hQURPq8I7eKiy8XqUnNoLexf7fIT
+         BpSKg7K8MOUnYrTxlNdDoN/Y7nOAvEs3fiVChhF7X84I2n86SqyJC+2fr0+9xWU+CyRZ
+         72Udmlrix/1xiIKZJY35VaggLt8B6cBNWM7US2I1qbhuVPHQOzd9fOPk6jQeidv9uKTf
+         +t5mRmp+mvBomL3adx4qd8l0zQs8fFWovoX4IEJ8FhyQvIyOl/0yk0XyY1JwYGyr2Chq
+         2wDzSoW7VLhkcM99QzfyclnClFIYh3mj05pMKB5kHdQhhn7TXGCdp+9apX1pFcG09E0I
+         +YPA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797260140; x=1797864940; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797260529; x=1797865329; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=GJxty6wkS4emnmf3XZgfrjekaoTpAMY58q722USVg0E=;
-        b=bMuP/6lIDjJ+G4Yr2AqkgMBTyoszCgA40QeIAJhM0vd/R6wa8T0SGEW4S6SpkGOJxu
-         9hL/LjdIZSQG6V8tsWisKRumm5gFvtGvjbsxAYVBHQv5d0kVfsiRhTawI0BVsckFwUn4
-         hwjHL4liSb5HQ+g1X5FdSc1p+RA3ZMLmpopUBb/krI7nQGjj7RzsVeqJ/BcG6mfM6p7k
-         x08At6/zw8Gk6WLkBjf6itPq3+atCge6GGqoNicFburdbCIbmO7qePyURHHmyYZrPqmb
-         3Dcss0BjCdSy7zDFyD7arw/gRgsog9NHbqTyWEMcIXWqdaeL9X72//dye27oLhvLqD8p
-         s9DA==
+        bh=hJjsui/igxqCFUx2yqNxJDFrrSelIeBrG9xrsqQBzjY=;
+        b=Z0CfaDJLIJSQCL4ZoOblbd93y6ShKmnmsR1+gHtkZXI7iWJqXTD/sB3cHJP7UykUpK
+         cQqf5SxnWXr8ROau2rHTn87TNuf1PyTRB8txZfoDFkYFBcWt7Dv7fIIMBpfAJF82r0nF
+         fxAR3XWqOgdQCzrn6xbJBy/4hFe2IKI3rqV66l3MSyFLDCILv8OhxZY3l7herbckp34b
+         Y35H7Yk3N4VRCIeVosl482VxRKymTJL9VAHK4MhaQOUeLTworXNHIaQsaHSAQLVSrG8T
+         sWazzoLPUloQaRRpv0OZ7OIvPJW4reMSLndXKI2otDuprhdvuqgKwt/cuPVtuZgtPBx9
+         h5ZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797260140; x=1797864940;
+        d=1e100.net; s=20260707; t=1797260529; x=1797865329;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GJxty6wkS4emnmf3XZgfrjekaoTpAMY58q722USVg0E=;
-        b=SCmcr0L+Wrq00+0J6LPlW7ebFo7pL4T258m3coH90mN+d2tKOAkXdAkKAGf1pkqSfp
-         282jx8q4QcTbQDriP6MyKE68lTl6w2oryWfugsoJ5BmJddGLazMQlTRbHPXI/c6coAyo
-         X6UeOi00yRh+zZCNhfrmWwJpW+RTBGr/ysfBP9SdufS1SzO2pFzotzI46SsXJ4lxTzqm
-         ny7oS2HrmH78ZUU3360LNsdnd0DyAnDUGxqRZgre1k8WFeNSMTXARvtkWH1DBym6xJls
-         1WVdg+MQ9NBjAhbpTF735O87NWoeBBYVorC4NwPAlznIeHRNZbjNfXLRTVGfJj/N2Zrs
-         r93g==
-X-Gm-Message-State: AB4q+uE/vJ70VrxsZiS2RyLGZcf6pSi3Ijt8AlT62drNQBItCCzRftg7
-	/iU2oIZAv2guHNrSEOjOkq0mWNsq0HHxal5T3MlY2qWSbaf4DSiWSYGM4NVgxLr94QKCMNjByf8
-	fguDBH5vvGfkrUFHAHlvZ6ELvOiuKV5c=
-X-Gm-Gg: AZFdTZdsgrOsF2+5n5ToaPmwevxmZWThUveJ20XnO8Vbl3sEA1ejCNa0EdUt6MpDZco
-	vw48cDqUt8SwTr1d85taJG4j7l9ZECKwr5LKX9zspVP4pwiS+44Qu8jsbIrttxEB/V2/PvGIEbc
-	aWS73qJTo2rOb9hJ+Tyvlc8VJvTlCJx9Vk7Nll32RV20h9RqhK1NwemmD0uMS0SRA0gQiGywv/R
-	XI9wOPJjsukQg4MwsNddksOwIrB2QbzBXof+MLdfgiMx+gxZrsqCKtnd7auAlZVpG2WDW/gZ9bF
-	5Q09YLrBsVyR3TzTS8uy8zuPNrmQKSXH51ksiG2t5Zo/9ErK+GOVmHL7qEP0VjCkj0kAFGHpXta
-	oG9MDZbc7HPi6xHAG/+5JSGKNPp51+EG99iuryVodP4huhQAhioB4uAUzLI83Sup1zMM6rmJsIs
-	Tv+uIY9pceQu+sFafqzexQVTdiOo1FRsc8aX1Vi2UACOakhCElOtEFh39hUBw=
-X-Received: by 2002:a05:690e:1444:b0:67d:9d2b:91c7 with SMTP id
- 956f58d0204a3-680644cadcbmr3787564d50.54.1797260139819; Mon, 14 Dec 2026
- 06:55:39 -0800 (PST)
+        bh=hJjsui/igxqCFUx2yqNxJDFrrSelIeBrG9xrsqQBzjY=;
+        b=C7tFuD70sB024Ypnjxpg9HYYxot/SB3h6wsvbbrhqVgwC7uiKpiI6Y1pVfqqc2dnvL
+         nIU4TeLa9ygn5oxCuO3gChnOqPM07LtVBrjk0WWRhb/A1MVfx8hJ1BqL2gJPBiF8ezHy
+         p+TPWxKBQIFLlQobqG5RKbKpoTyKWxD8sByox1Xlp2UJBGuDVa0MbWScfLtdOLzYYGvI
+         e7QBKcVJhYUephFH7Y8+R/Xnk0tu+tqrGH1XXj+svZE52OC2SXd+IdwJyR2gF6BOmPre
+         By47ZTxfj3Mi/bpwOFZsDAh/zYJWIs/ezxcCMNLo59wy/XTcpd1hqkRmKz/xnt6SW4x1
+         fDXA==
+X-Forwarded-Encrypted: i=1; AL+hErFJdHgyl3xhvnNBYpE15algNp9m0Qt+8C+cHMiePl5Z8i6bh6PExkuWksVCnZtGNC+dSeT8Le50WM/awzXhwLI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHjl7EyGIdCu+AP4lTzb0UYu86H7GLPfSdXxGWVWXszuFyLseX+
+	Aj92zeVJg5lfy+lTRTzvUJThL/7PLRkqM8Bb3qcI8FuQ0QI5dJTfKaqyUIxbEZJqyT0Rwb2Ypd6
+	pKPoCTJyhD85dSd7tOxNz49vp0Rbsh1E=
+X-Gm-Gg: AZFdTZfRhwi6nsDCY7vuldY/kUgbpyWEpAgXYRAmElVj5weijT6AqRFapTnpNP9KCho
+	3qc+Vo2x9XzNYjeMPOPRXqI2WAtR29M7MFILAO/XZs1RbQvot0zrJ56vbfOUkYuAf3/A9tNxte6
+	REKYg/qTMPFM6S3sIydMzM4oLK3+eVmNQRsuELHOguxOJMta2Z25rnyWwTV/T+HnScGUbMhcQf6
+	Ix7lSliEekV0diCPXFpEThho7VtwvO6IeGj4auFdcXAYcIFQwIHDDgND2l7oS623pJ/eEVzSaPe
+	RPlBtA++1Yj6hi4VjAF+VlCfTNOqXiLAG0W8AoeyS+Ujh6aQ3dd3LwQAPEwGIuAGWkXXDiBtTm4
+	Yz3RiloAmFwYq9QFW9tFj5+MvS+e1zxg9QPK2bSlWcLzlXcmdT7c/Q074obyfswlmiZTVgOr6WH
+	4fm3Ec2kENV8zLuyM+WD4AWsC54t0bD71f8fbCmdld7UJnxl7iciZNqoySEso=
+X-Received: by 2002:a05:690c:370a:b0:8b7:31e9:68cf with SMTP id
+ 00721157ae682-8b7a0c9e74dmr1048027b3.28.1797260527531; Mon, 14 Dec 2026
+ 07:02:07 -0800 (PST)
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -104,161 +105,91 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211062837.22768-1-cochcoder@proton.me> <cover.1797037665.git.cochcoder@proton.me>
- <8d9189b77a33ba6c0f5554979bb497c262312bcb.1797037665.git.cochcoder@proton.me>
-In-Reply-To: <8d9189b77a33ba6c0f5554979bb497c262312bcb.1797037665.git.cochcoder@proton.me>
+References: <20261212-bt-phy-fix-v1-1-f876603b5d19@lvkasz.us>
+In-Reply-To: <20261212-bt-phy-fix-v1-1-f876603b5d19@lvkasz.us>
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Date: Mon, 14 Dec 2026 09:55:27 -0500
-X-Gm-Features: Aa3M54pk7tot7Siuyj8lzlGVSQ9ISjoLGc3RIb7phc8NsGN40K21L_CfwjWAfYY
-Message-ID: <CABBYNZJ6TwZ_b-coZF1v1YAydF3ECnpGxw_nzfjOAeTwB+F0zQ@mail.gmail.com>
-Subject: Re: [RFC PATCH BlueZ v2 2/2] profiles/audio: Request LE 2M PHY when
- ASHA attaches
-To: Kyle Pepper <cochcoder@proton.me>
-Cc: linux-bluetooth@vger.kernel.org, Andrea Mastellone <artu72@gmail.com>
+Date: Mon, 14 Dec 2026 10:01:55 -0500
+X-Gm-Features: Aa3M54q937GJARaIOulGbJfdt7ksPYsWBbF4pxAcsNpQj3Zt6H_e4byFTve2tZs
+Message-ID: <CABBYNZK2FUK3hg7CPjYjzcSeXHs18_D-cYpsqMLxhf7HUg0qzA@mail.gmail.com>
+Subject: Re: [PATCH] Bluetooth: hci_sync: skip LE Set Default PHY if only 1M
+ is supported
+To: =?UTF-8?B?xYF1a2FzeiBMZWJpZWR6acWEc2tp?= <kernel@lvkasz.us>
+Cc: Marcel Holtmann <marcel@holtmann.org>, linux-bluetooth@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Kyle,
+Hi Lukasz,
 
-On Fri, Dec 11, 2026 at 10:51=E2=80=AFPM Kyle Pepper <cochcoder@proton.me> =
-wrote:
+On Fri, Dec 11, 2026 at 10:58=E2=80=AFPM =C5=81ukasz Lebiedzi=C5=84ski <ker=
+nel@lvkasz.us> wrote:
 >
-> Request LE 2M in both directions on the ATT socket at ASHA attach so
-> the controller can start PHY negotiation before the audio CoC opens.
+> hci_le_set_default_phy_sync() sends LE Set Default PHY whenever the
+> controller lists the command as supported, even if the controller has
+> neither the LE 2M nor the LE Coded PHY. All it could set then is 1M,
+> which already is the default.
 >
-> A cached reconnect can attach before GATT is ready. If the first ATT
-> request fails, retry at GATT readiness while the audio CoC is closed.
-> Keep the existing CoC request when ATT could not submit the preference.
+> The BCM4345C5 on the Samsung Galaxy A6 lists the command as supported
+> but rejects it with Invalid HCI Command Parameters (0x12), even for a
+> plain 1M request (all_phys 0x00, tx_phys 0x01, rx_phys 0x01). Its LE
+> features are ff 00 00 08 00 00 00 00, so there is no 2M and no Coded
+> PHY. The init fails with -EINVAL as soon as the controller is
+> configured, and the controller is closed.
 >
-> PHY negotiation is asynchronous. Leave START timing unchanged.
+> If the controller has neither the 2M nor the Coded PHY, skip the command
+> the same way it is already skipped when the controller does not list it
+> as supported.
 >
-> Assisted-by: Codex:gpt-6.2-sol
+> Verified on a Samsung Galaxy A6 (BCM4345C5) running v7.4-rc6: hci0 stays
+> powered with a configured address, and scanning finds both BR/EDR and LE
+> devices.
+>
+> Signed-off-by: =C5=81ukasz Lebiedzi=C5=84ski <kernel@lvkasz.us>
 > ---
->  profiles/audio/asha.c | 50 ++++++++++++++++++++++++++++++++-----------
->  1 file changed, 38 insertions(+), 12 deletions(-)
+> This came up while bringing up the Samsung Galaxy A6 (Exynos7870) on
+> mainline. Without it the BCM4345C5 controller fails to initialize, so
+> hci0 is closed and scanning does not work.
 >
-> diff --git a/profiles/audio/asha.c b/profiles/audio/asha.c
-> index 8a118e3aa..0d8c81d3d 100644
-> --- a/profiles/audio/asha.c
-> +++ b/profiles/audio/asha.c
-> @@ -66,6 +66,7 @@ struct bt_asha_device {
+> HDT is configured by a separate init step and is not touched by this
+> change.
+> ---
+>  net/bluetooth/hci_sync.c | 8 +++++---
+>  1 file changed, 5 insertions(+), 3 deletions(-)
 >
->         unsigned int resume_id;
->         unsigned int gatt_ready_id;
-> +       bool att_phy_requested;
->  };
->
->  static void asha_request_interval(struct bt_asha_device *dev)
-> @@ -77,14 +78,36 @@ static void asha_request_interval(struct bt_asha_devi=
-ce *dev)
->                         0x0064 /* 1s timeout */);
->  }
->
-> +static bool asha_request_att_phy(struct bt_asha_device *dev)
-> +{
-> +       struct bt_att *att =3D bt_gatt_client_get_att(dev->asha->client);
-> +       uint32_t phys =3D BT_PHY_LE_2M_TX | BT_PHY_LE_2M_RX;
-> +       int fd =3D bt_att_get_fd(att);
-> +
-> +       if (fd < 0)
-> +               return false;
-> +
-> +       if (setsockopt(fd, SOL_BLUETOOTH, BT_PHY, &phys, sizeof(phys)) < =
-0) {
-> +               DBG("Could not request LE 2M on ATT: %s", strerror(errno)=
-);
-> +               return false;
-> +       }
-> +
-> +       return true;
-> +}
-> +
->  static void asha_gatt_ready(bool success, uint8_t att_ecode, void *user_=
-data)
+> diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+> index ece4d8e44713..cc0abfc6a3d8 100644
+> --- a/net/bluetooth/hci_sync.c
+> +++ b/net/bluetooth/hci_sync.c
+> @@ -5739,9 +5739,11 @@ static int hci_le_set_default_phy_sync(struct hci_=
+dev *hdev)
 >  {
->         struct bt_asha_device *dev =3D user_data;
+>         struct hci_cp_le_set_default_phy cp;
 >
->         dev->gatt_ready_id =3D 0;
->
-> -       if (success)
-> -               asha_request_interval(dev);
-> +       if (!success)
-> +               return;
-> +
-> +       if (!dev->att_phy_requested && !dev->io)
-> +               dev->att_phy_requested =3D asha_request_att_phy(dev);
-> +
-> +       asha_request_interval(dev);
->  }
->
->  static void asha_cancel_gatt_ready(struct bt_asha_device *dev)
-> @@ -138,8 +161,6 @@ static void connect_cb(GIOChannel *io, GError *err, g=
-pointer user_data)
->         struct connect_data *conn_data =3D user_data;
->         struct bt_asha_device *asha_dev =3D conn_data->asha_dev;
->         GError *gerr =3D NULL;
-> -       uint32_t phys;
-> -       int fd;
->
->         if (err) {
->                 error("%s", err->message);
-> @@ -157,14 +178,17 @@ static void connect_cb(GIOChannel *io, GError *err,=
- gpointer user_data)
->                 g_error_free(gerr);
->         }
->
-> -       /*
-> -        * Allow LE 2M with LE 1M fallback. Older kernels may lack BT_PHY=
-.
-> -        */
-> -       phys =3D BT_PHY_LE_1M_TX | BT_PHY_LE_1M_RX |
-> -                       BT_PHY_LE_2M_TX | BT_PHY_LE_2M_RX;
-> -       fd =3D g_io_channel_unix_get_fd(io);
-> -       if (setsockopt(fd, SOL_BLUETOOTH, BT_PHY, &phys, sizeof(phys)) < =
-0)
-> -               DBG("Could not set LE 2M PHY preference: %s", strerror(er=
-rno));
-> +       /* Fall back to the CoC if ATT did not accept the request. */
-> +       if (!asha_dev->att_phy_requested) {
-> +               int fd =3D g_io_channel_unix_get_fd(io);
-> +               uint32_t phys =3D BT_PHY_LE_1M_TX | BT_PHY_LE_1M_RX |
-> +                               BT_PHY_LE_2M_TX | BT_PHY_LE_2M_RX;
-> +
-> +               if (setsockopt(fd, SOL_BLUETOOTH, BT_PHY, &phys,
-> +                                                       sizeof(phys)) < 0=
-)
-> +                       DBG("Could not set CoC PHY preference: %s",
-> +                                                       strerror(errno));
-> +       }
+> -       if (!(hdev->commands[35] & 0x20)) {
+> -               /* If the command is not supported it means only 1M PHY i=
+s
+> -                * supported.
+> +       if (!(hdev->commands[35] & 0x20) ||
+> +           !(le_2m_capable(hdev) || le_coded_capable(hdev))) {
 
-It makes no difference which socket you apply, the BT_PHY is ACL wide
-so it affects all channels using it, that said perhaps we should
-automatically requests 2M if supported so this tells me that something
-is either broken with the likes of HCI_OP_LE_SET_DEFAULT_PHY send by
-the kernel or the controller simply doesn't honour it thus you have to
-request it again via HCI_OP_LE_SET_PHY? Also this doesn't force 2M
-since you are enabling 1M as well the HCI_EV_LE_PHY_UPDATE_COMPLETE
-may come back with only 1M, and btw I think we would like to have HDT
-enabled and I don't think a profile has any bussiness doing the
-request manually like this, like I said this applies to ACL so all
-profiles are affected.
+This needs to check hdt PHY as well.
 
+> +               /* If the command is not supported, or neither 2M nor Cod=
+ed PHY
+> +                * is, it means only 1M PHY is supported and there is not=
+hing
+> +                * to set.
+>                  */
+>                 hdev->le_tx_def_phys =3D HCI_LE_SET_PHY_1M;
+>                 hdev->le_rx_def_phys =3D HCI_LE_SET_PHY_1M;
 >
->         asha_dev->io =3D io;
+> ---
+> base-commit: 683a8aa7362c3f582dae07ffc7ffe2cfe8c6c845
+> change-id: 20261212-bt-phy-fix-7a8310192157
 >
-> @@ -529,6 +553,8 @@ static int asha_source_accept(struct btd_service *ser=
-vice)
->                 return -1;
->         }
->
-> +       asha_dev->att_phy_requested =3D asha_request_att_phy(asha_dev);
-> +
->         /* Cached services can be accepted before discovery finishes. */
->         client =3D asha_dev->asha->client;
->         if (bt_gatt_client_is_ready(client))
+> Best regards,
 > --
-> 2.56.1
->
+> =C5=81ukasz Lebiedzi=C5=84ski <kernel@lvkasz.us>
 >
 
 
