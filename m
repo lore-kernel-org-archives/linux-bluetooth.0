@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797358211;
-	b=o5LzKzw2XeUmTHZ8OzTtGndkSch/pcjbDaBVHHd9hBvNg+SvBiKQ3RozSmskYn3ZKvDk
-	 QdDrE8Hqay217Gzf9Q169wEtLaHTqoInbd9YNuFK9M0OWoJOQ/caLqt4Zwc+0YypoKHG8
-	 EQR3id6B/CkJA2qu4U2+a3ujMsIoeQ12u2xUs5fd5ZryzFmN8W3OM9miDAnqw3FCjOgaH
-	 0jSEkO3YnOxJfpVXsMSLRfMIXaKZcFR3e6bALHKnpwTL59OdsOiiYZMx+dyH2OdXO4UzX
-	 VWylV5OBgV7QGi0xIMuphw3JIdD9WoCnwSrYZ3qgcXYc8CjwsM9sT+Evd57kQZmk3Og==
+	t=1797358212;
+	b=gb1jiJ/i4az+FJ5myRtJxKSbfzikWul6kSt/njTajIKdzzgDYOA4ZAtvzN1Mk60m0I2F
+	 J6eJroASw58pdFst00w7KQJVRHLTHuU9zWqe42cxtgBT7kmbI7aUJQSwVywSAeRVSV2PW
+	 Y3iP0hTpBB0XN9DrEuqjgiNfg0m+P7SOBgd+B3Vy6eAKQXd260DYgZ43AqohTWCWiuQJV
+	 tRQggBE5VvfZ/RZcE5zW+xqcBlwHoQehLMD+DhmswdyMVk1E6JS/Hamf33NkSywykbFnJ
+	 0R84yHQ8FhnGFj/y9MoonJkOwMJjvX9wYXj33o4oWJdzvWLqLRmPVCBeTOS82eJ7BFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358211;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358212;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=J5nWtHwVzWyOcJ2pE8mWCJp62gqBuirtQRIrVPaYKuo=;
-	b=ovr9pXE5sXERPRmuhtx5AH68lYCqxRus2SYgWTF+2RfGhwQHO/vJ9qPuY6h6MfZyC9fN
-	 XC8qqx9eyjTVqEEQDBbQlnkg7kTjP6J7eMShWJiInTQaECBBVIP8dciyFZMOpiBR0K/RW
-	 VpDySBY7BV+zp6TuyuQng+rqVmEPQXA6dsmHaYZQOnsBwDsP1mgayQZ0JX4ukOumqhbzo
-	 6sj+eMcqmaRJgqqLLRkQZBO+xqYuecGGhxOA48kZDr5R1NV0AHYCYVk5ld8XGRN/MZ4vO
-	 Xj5nfvcTePNQSfZLsqn9M85c6pztheyX/gBAOefmeG0M6xl+42WN5SSzNTKkGt+3H2g==
+	bh=LZvVSJ2T2rX0gJTLnIbwHFG2xvr8894geSkPC10wc5g=;
+	b=ylFDl1bSO6j/Tp/cutR/YBWB+0TrYYgfMb/3ChCdW1Y3MKlggZfctvOi47fz0emLDWyz
+	 gUebCP/cElpqU81wYmERXVe5BHLTgGOkMPfduhhvyXujIjz0DJo6Pl5BeWzTfPsqhy4p0
+	 xzkBql/3SmGsqr/4CvpImCUhOpZLVX7CXWCy+FkIzg0nPZGPWdcB29f9GQ6mNxrb2vDmo
+	 xirzTwAw3XgEJG2rLcPyiYKfpSq/XKbh+B5gYyc4GztFYOQipTpihX2C+OIa+3/RKqLG0
+	 9Jbg6l0u3VzEZs1q4XB3vxVuKrGeFZCvweKDOPnHkT+dJQCEwkGXoPhf/LxvtId1/DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=naGGTcTt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jzjuCEP9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11CD5606A31D;
-	Tue, 15 Dec 2026 18:10:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64885606A324
+	for <linux-bluetooth@vger.kernel.org>; Tue, 15 Dec 2026 18:10:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=naGGTcTt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1C051F00936;
-	Tue, 15 Dec 2026 18:10:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jzjuCEP9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 428561F00936;
+	Tue, 15 Dec 2026 18:10:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797358210;
-	bh=J5nWtHwVzWyOcJ2pE8mWCJp62gqBuirtQRIrVPaYKuo=;
+	s=k20260515; t=1797358212;
+	bh=LZvVSJ2T2rX0gJTLnIbwHFG2xvr8894geSkPC10wc5g=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=naGGTcTtw7YZMBD2ifBClX2yAEjflwvtciY7/S//Qink3bMsY7T//M7vAFUkMGMwL
-	 rvgU81MFRfvR/BPn1UTjlyBveh96fVc5e7pzlDgJVUr2iYo8lH3XGAJMGkoGQxdhFu
-	 Mmx9hIgk6rLN3+SvPHkdaYYxFgbG0Ewu0/gSJAu6+uOCLbugravsfNMVWwLWwW5GNw
-	 wPaAfHiUz5VNLQNQJrXh7Wb+p3lnFAgclIG/2Y3b6p9bneduY4IToUGY0Z0By+Oqat
-	 VAj+IWoVqHjjispXNvCuMq69Kh8e+eihnSr8oZIrtSKFNEK1LaEJ77verOBPmNKSaN
-	 8AFGrH/Qa66gQ==
+	b=jzjuCEP90rx+qdx3Sai0DhMaD4w8aNW6yFRa/MlLiP6ipd9I/MTEZaDhCPxbd+j0J
+	 RzE7Lh7lhEWxoEqskfgj5diV/8NpfISJ+ITI+tGCMZJr7tJhqMeg9ElI7yMF8eZePs
+	 Zn7nWYsdkSQnalOE/7N3tpgNEJKDDM/lNS6UttGKbPSNif/2zWR52Kc+/6DIo9W4MP
+	 VWa6DYlsXaAGOgvYVf2PYVlBU8zNjP/egX4GRSOfkB0IRT22ZKBQBsioYzR5jhaY2a
+	 jF0oDvnYnTD33f5JGfygOiQXkp6b6NrwRYOoMAb31BtUQYPrkm7UOfk+RUVwpv6S8X
+	 /mTR4iUA1gj7A==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BA6392ED10;
-	Tue, 15 Dec 2026 18:10:10 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 37E0B392ED10;
+	Tue, 15 Dec 2026 18:10:12 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
@@ -54,40 +54,38 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v3] Bluetooth: hci_qca: WCN3950: Drop baudrate change
- vendor
- event
+Subject: Re: [PATCH v2] Bluetooth: RFCOMM: do not match listener sessions
 From: patchwork-bot+bluetooth@kernel.org
 Message-Id: 
- <179735820939.581697.4753948642242027414.git-patchwork-notify@kernel.org>
-Date: Tue, 15 Dec 2026 18:10:09 +0000
-References: <20261215123444.2595003-1-mo@mowerk.net>
-In-Reply-To: <20261215123444.2595003-1-mo@mowerk.net>
-To: =?utf-8?b?VGltbyBLw7ZubmVja2UgPG1vQG1vd2Vyay5uZXQ+?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
-Cc: brgl@kernel.org, marcel@holtmann.org, luiz.dentz@gmail.com,
- lumag@kernel.org, shuai.zhang@oss.qualcomm.com, majidhhdri@gmail.com,
- linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org, bartosz.golaszewski@oss.qualcomm.com
+ <179735821089.581697.10383034564888508215.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 18:10:10 +0000
+References: <179716486536.51964.6363875139685110250@gmail.com>
+In-Reply-To: <179716486536.51964.6363875139685110250@gmail.com>
+To: Zheng Shuhao <viennaoffh@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org, marcel@holtmann.org, luiz.dentz@gmail.com
 
 Hello:
 
 This patch was applied to bluetooth/bluetooth-next.git (master)
 by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
 
-On Tue, 15 Dec 2026 13:34:44 +0100 you wrote:
-> The WCN3950 sends the vendor event for the baudrate change late, and it
-> is taken as the answer to the last firmware segment:
+On Sun, 13 Dec 2026 20:27:45 +0800 you wrote:
+> rfcomm_session_get() matches sessions by address without checking the
+> session state. The wildcard listener uses BDADDR_ANY and has a zero
+> destination address, so a connect to the all-zero Bluetooth address can
+> attach an outgoing DLC to the listener.
 > 
->   Bluetooth: hci0: QCA TLV response size mismatch
-> 
-> Drop it in qca_recv_event() and wait for it in qca_set_speed() on the
-> WCN3950, as already done for WCN3990, WCN6750, WCN6855 and WCN7850.
+> The RFCOMM worker handles BT_LISTEN sessions only for accepting
+> connections and never processes their DLCs. A DLC closed on the listener
+> can therefore retain its disconnect timer until the listener is removed,
+> allowing the timer callback to run after the RFCOMM module has been
+> unloaded.
 > 
 > [...]
 
 Here is the summary with links:
-  - [v3] Bluetooth: hci_qca: WCN3950: Drop baudrate change vendor event
-    https://git.kernel.org/bluetooth/bluetooth-next/c/d01a7af308a4
+  - [v2] Bluetooth: RFCOMM: do not match listener sessions
+    https://git.kernel.org/bluetooth/bluetooth-next/c/cb3bb88c94da
 
 You are awesome, thank you!
 -- 
