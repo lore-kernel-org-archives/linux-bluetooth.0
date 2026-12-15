@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797358540;
-	b=FnW6bg25aGp/ZgYaMDRwzSp2umuIXDBrss0d4DwaWVVYvfHv1reOnnELje/1Nywvot7o
-	 1nYR6kVq+e35Yx3bMxvzTaMxX68Mvag06GCrQNuPh5JfvyyNDY0FXVAFgoQl2RQI3uWtt
-	 7GPOu4nXP7fMa2SUS6AN9i3w6D+ExIq33Tbi5/TDfPXHGypn3nTiqD1sXg120PhQOMk6D
-	 FD3g8b2aw3XhVrEsCPg0x6tZVxf7QUOb7OzWfzCYFW2f1KhT/cfqXKTbXAD5u7HHoRoQ/
-	 kDHBzrUwM7K3jzC/PTMzXh3aXCLd9qVulUXPdhH0VfpanC6PSNdR6Td1kJv1g0xas5g==
+	t=1797358542;
+	b=3wM4fKg0ipTPB51YtNKfjMoUqfEwT85JA1/JSbAVFbNs1ZNXPgMAxpY1JW2ZN+0hK2xr
+	 uqRNbQTIkoByCxYeZdy8ix3gSIJnjJA0yKSy4AqH0HgnAlwXWTKVH7l6XEu9g11WZlIM4
+	 QSLYxaZUI8bTIkr68u42kNy5Gq/oPm0y+EEN6UzAz+vj07KhWn4wK+PRKqLS276+h5omh
+	 uolKfuUpnsuqJbICoLEo2HCbXCP6Kkx5VDpEv44BibK8bI/2FwY0NliTOGgYyMULi03iv
+	 +QsZy8g43J5sVpxwkBjcRwGYKmGKD4/cCiZlbM+guD/vjJJzKlLTphLrafkBb38852w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358542;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=HIStQ/rBQ5WAjeafhkKdm1MIFFurauTEvYE9ierSgVY=;
-	b=EKUUjsaNTUE/L8wtVJWRxjU9CXWxxs7dgiylmR78suQJQ51GePkc01yPe893G2bTIMvo
-	 3Ruqp+F09WzB4U9R1o93al7gEQPDXXCp7jN0xwZaDk+f5M5aPFGbfOmuagLIlnWCx1cVe
-	 83cb6KQrWE5LQveXC4d9FKGFR8CNBZe93xyE2dfqZUGgulOdDIuiERE/INaAV4pIbfBMT
-	 0ZRtZUojtMweoZ5bCuIXCTq4F1C6pDzjE2DZqECYjvyB+IVcUVet7DD2QALY6PtGpe2h5
-	 a6bIuWOw2wE5qjmm2adG85K7y12uY1mAK8SzwAvJ+oDWTO/7l+OgyYmDv1jdTmm4RDQ==
+	bh=IC74VbrupSNpIE/6t0ybdqWF5dJfD2VJxidJRAxTjhg=;
+	b=C/WIN+wxLvesGxIxTYoOb7NbG+WjJJHmlRQ/11e6KBoVY0XZOYMfLJg73HvLeClpvCIO
+	 QGwIXZ2xF7ozTRxqOwH87ov7anVicgP2RigF80gE10DIhJjNWmgHmo+HKP18SfCJ1lhmW
+	 dF25z70q59FzUG5HAARwXylh0cNHu2QLzBnyoL7554xJ1p8t3c/YT3hkNmeEb9E1iUYbW
+	 +iaDOgmbfBcmi6YDG2u2Lpww3Qv2oW3Ypv4mus/gd0toE7QoD7dcmrb1P3JrMUUPBhJRg
+	 PpdLlQg2hBwSc+H0WtK7mvlBZo8QkzKNcwXhjcth/wMp3btnROgK1d2STw2Us2ZwZkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="thH55/ll";
-	arc=none smtp.remote-ip=209.85.221.182
-Received: from mail-vk1-f182.google.com (mail-vk1-f182.google.com [209.85.221.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cnv7W2FV;
+	arc=none smtp.remote-ip=209.85.221.169
+Received: from mail-vk1-f169.google.com (mail-vk1-f169.google.com [209.85.221.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B709606A31D
-	for <linux-bluetooth@vger.kernel.org>; Tue, 15 Dec 2026 18:15:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B709606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B16D9606A31D
+	for <linux-bluetooth@vger.kernel.org>; Tue, 15 Dec 2026 18:15:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B16D9606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=thH55/ll
-Received: by mail-vk1-f182.google.com with SMTP id 71dfb90a1353d-5ee36376a0dso540635e0c.0
-        for <linux-bluetooth@vger.kernel.org>; Tue, 15 Dec 2026 10:15:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cnv7W2FV
+Received: by mail-vk1-f169.google.com with SMTP id 71dfb90a1353d-5f0207f83a3so960486e0c.0
+        for <linux-bluetooth@vger.kernel.org>; Tue, 15 Dec 2026 10:15:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797358539; x=1797963339; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797358541; x=1797963341; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=HIStQ/rBQ5WAjeafhkKdm1MIFFurauTEvYE9ierSgVY=;
-        b=thH55/ll7pDOQn3P7rucAuTbVliFooQHZ6Sn11WVwj9VGreZ5SS4GCY+4xmpUfUk4h
-         IgNwL+HVtP2Nc5xsZ9A+ZT4HGnJ85cqfiYwUs4XmJ1ZFu5FJghYlCMbWD3XsTILFSv6Y
-         GmkKb82ea4CdsrGOZAYC1Lpl22rUNEfM+opwYF0zUdAPmXmw/jSUkRLyN3rZuxhs/OoJ
-         xq/2FU61eBwXOny0o0du7BJusq1YbAVjp6hw77vAEj3D7HSbnEFSPL2DnTyYP2VrwzQW
-         r7WiYYpZ5gJasY9VpblPt9ptsFPNbxLnTOSPmdSc9Ke1KHoZFibcJtjiCRnoZZxJVeOu
-         fepQ==
+        bh=IC74VbrupSNpIE/6t0ybdqWF5dJfD2VJxidJRAxTjhg=;
+        b=cnv7W2FVgugZU78yS871VZz8KLd1gbFZXIzlJOUpsTt5g/zbsAl4rlYvkkFpOioIb7
+         lVd0VsobrIMI6zV39EwyVvqz4QmbU77Ts30szjhKRwJpxNrTHim03jsKw4exaBXgOmm1
+         tZRe3Xwpa3WwaN37qqxFz7YUeBo3JE2RAWGfPkUtWNTBi+b0Fgp6wLzSg1RWmlJnjMTd
+         3all2vJWrSiwh+jLe/B0r9hrvUOOSazXsERpeRJPzoPbG8xa/D0J267IwQtSq9AFtn9V
+         E+y0CIKFjhpF5aqV0ywLQB3WtXmF9f2yZx8F5YDxpd2iy31JYNo0VyN+ahvRgdwKzgXL
+         EiqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797358539; x=1797963339;
+        d=1e100.net; s=20260707; t=1797358541; x=1797963341;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=HIStQ/rBQ5WAjeafhkKdm1MIFFurauTEvYE9ierSgVY=;
-        b=cq1qgGs7w3bn+y326yxipispKehJjVkTrWbamSips0GoJp2JFQ4OhHfmsdOiRPVugx
-         BOvSr3QJfwYZs+o0cRJxEsbJyZzMBp3kU4GDgFGR2kxsoqgCC0zgymfG5i5GXSE7+yCA
-         b3zaFRO1/1jqw8rzsWiQlOw0xrMUDF6d9z0qz8iZC8UnHbEk2b6z5TxxBgK3JNy7AZgu
-         UkPPoDZXjVTVkUSJDhIjqk5I7sPrukimkioAhQGKJgHMXS7zM13P4PjB5VXKWiq/3PoZ
-         QVfaK/9CKYFhjuvQq6de9ubLLMofNM6FTD61liiAVqB9EY/OBrZsVUqYm072SGICfZI5
-         eeYw==
-X-Gm-Message-State: AB4q+uGVk9FuRQRIyMbNu8Lv0D2CK9JnHkSbLmBocP9bAZ+Qd7cTggni
-	/01nRubqs8iN4IOZTvy6DO59VAZrRRWW00Nq/xocrnq/BSGXKFmNG98EwdgPBFr5+pU=
-X-Gm-Gg: AZFdTZeHrNdsY1fX7A7qO6osYompx4R6WVGvQ9xVpEQU5k/SYc50bOFTdrbwRfm5PbS
-	9R3l4OCmzKo4a1Jlem1ab/yBgdeQDx9q1/xsmTTyYUXnwTvS+CMND/mPKY8pSDK9tkA9pibPNaz
-	c1K6dRZoN6faY7JNLUdt/fieEG1GW+bfTx36XRoNv0W7qvU/RvGxfy+uFqjc5AYJ62XVI0oHRt+
-	Frl2WbO28gVDDC8cyhn0QfNqwsboiKh/1qNa1/iY1xF+BxOqXXbrgRcblZzfv2+jPuc7GuBAkzu
-	quCh/0ji8vHciL7QUDCdUuIgQffjZpDIhi+koHAazhCq9njVfle242JY2JXugnJpizBU/ZY+jls
-	i9e31n4HXfqCkUKIpS0dNFEvk5dfzcttIjSqgrJn/b8CKdx9NvTdMYW3NmYlDRr3ND4Wd7XQIgU
-	FoIV76KtX7OKW3bsEGj5pOTQcd+0Nedk3/GKXUYyOZhdIO0xQOtEvEoSWH+xMKzshXZi/oJmECt
-	rTm+gvNoJP3hzkZHleHRqn9p3P6xiqfivoWGAPUi7BvAEeIuIjZ/4jXzBIoR3Ml4hiUEsIvGV4P
-	UBZXSabwsu5qKq+QhGZFC3alfnk0CrUU/1LxEE6h5tgsXTdxYw2qczy3XuaKC1YxGWrDxpdiGP0
-	U51+DxkVTFZT3pHXw3POpT+S7h9bszi/gK96O8i/z5EcGM6iuzdiLdP4=
-X-Received: by 2002:a05:6122:e443:b0:5e8:c908:d60a with SMTP id 71dfb90a1353d-5f1ab69bacemr517128e0c.9.1797358539297;
-        Tue, 15 Dec 2026 10:15:39 -0800 (PST)
+        bh=IC74VbrupSNpIE/6t0ybdqWF5dJfD2VJxidJRAxTjhg=;
+        b=WQSHglrIm2lK44VW4alttDINmms4LEbaYjpIvmWtoAZFqQDAClYa2bbUCyM1c1PV9A
+         GQqhHRb0QqACEglgCbjKIWXIEleQQhcuMqanRTMNLZCC/sfZKB4XBl1ec4T7ms1kbytW
+         3n6+ddiK+OUjPb7ra5JpkznTBK6EL/wvJpKwOY86TrKLXcpa9GMRs5+HlHxa3vEm46wg
+         i6is+KQYbIx7tPbcl4jyIFWGyhG/1kEorOzHmz9MHeUluukj29/g7XDfn5VJUF9hPnxs
+         +o4RWdPSUGHlW+vDvKHhrlUjg0yBgK2k0ePKm8JPeWAe2M6R399nHJ63wVj6Tpq9YeTN
+         4MkQ==
+X-Gm-Message-State: AB4q+uH/XYJUVYvB56Gxq+HJh6kZhLgWseZYHTh0gwOZq0TAoTw+/ioj
+	V8webJKHsMDSgfFQFpYwu5H3tV8/9hh16SDJTtzAt2o3wlnAtGgsLEzqrNAT7IInpZo=
+X-Gm-Gg: AZFdTZfbv4mK61L0PufoGArrH4GDsXf0mF4tk5bU3gOhse0Hk8FtNtOJWki2f2mSOfy
+	Zgm01N1AGEFJeGw3lCp252OS4c6UNQB2mqFKETdAMYOBdA/JhY92lUWNx7Du9/v0R9Q4+OF57av
+	sLckI1tBC7tDWcjI/SO5qzeMtpcbT3lDHY+LWdxCg6JWbjPIpBSNvW0VZYpfEK1j4LMvEpr0r9N
+	43nGYvw8mnYViSYuPPJdzw+5+sXfd9siquHKv5X6aEESKHTkpq0z4Z73SwQKMIAPlbXvBE1NU3p
+	m1YUiuZZJHahtdWc4qvA6RFsPXysgLYGqNfhG21qcq0LbucznNTCrbhI79CVQ21c7Kejh79hTUz
+	h6m+KCpkY0O6spLD8XtMj/qtSHfBFVkvWwCjt12KSmSDir0Fi8CNKUyldOZkP7UGh7e6z3dcBao
+	uEB6egPJoJznAt5poIe5Sl4ucSix5/NvZWmTBHxnzKLD9j9vzCembfPl4l6a5VSppp5mqGptZBH
+	xzGlMBaOmgSiAbLWeMi0ok69dBtiRoUZJOV1lUnO2i656hht2HbCVtuUckP3yIk6H+BGktlEIfo
+	ATpvx4K1sAY7kkrhOEyem4CGnXyT3R1GRjLT+0wsjpYKwcWcJaeqj9OXH7plISoDt0TAsnrYUQn
+	FDeBK1Ohm4L26a9JyBgIPy8nLAwJs6RXppoEeqDVuLVj+K2v/PV2THbg=
+X-Received: by 2002:a05:6122:3b14:b0:5ed:e8fc:b13c with SMTP id 71dfb90a1353d-5f1a1427128mr826949e0c.8.1797358540469;
+        Tue, 15 Dec 2026 10:15:40 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1a1b357c2sm738982e0c.17.2026.12.15.10.15.38
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1a1b357c2sm738982e0c.17.2026.12.15.10.15.39
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 10:15:38 -0800 (PST)
+        Tue, 15 Dec 2026 10:15:39 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v1 02/13] doc/functional-hog: Document mouse reports during inquiry
-Date: Tue, 15 Dec 2026 13:15:14 -0500
-Message-ID: <20261215181525.1730655-3-luiz.dentz@gmail.com>
+Subject: [PATCH BlueZ v1 03/13] doc/functional-a2dp: Document HoG mouse variants
+Date: Tue, 15 Dec 2026 13:15:15 -0500
+Message-ID: <20261215181525.1730655-4-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215181525.1730655-1-luiz.dentz@gmail.com>
 References: <20261215181525.1730655-1-luiz.dentz@gmail.com>
@@ -100,44 +100,67 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-Describe how to verify mouse notifications over LE while the host
-inquires for a BR/EDR device.
+Include the mouse reports to send during SBC playback and after the
+source restarts.
 
 Assisted-by: OpenCode:gpt-6.3-astra
 ---
- doc/functional-hog.rst | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ doc/functional-a2dp.rst | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/doc/functional-hog.rst b/doc/functional-hog.rst
-index 6697a22f4e17..1ec82c1887c2 100644
---- a/doc/functional-hog.rst
-+++ b/doc/functional-hog.rst
-@@ -271,6 +271,25 @@ test_hog_discovery
- 	the connection to the HID device being dropped or its reports
- 	lost.
+diff --git a/doc/functional-a2dp.rst b/doc/functional-a2dp.rst
+index 20927648009a..59e3854b27fa 100644
+--- a/doc/functional-a2dp.rst
++++ b/doc/functional-a2dp.rst
+@@ -220,13 +220,14 @@ test_a2dp_inquiry
+ 	2. ``Device <host2 bdaddr>`` is reported.
+ 	3. The transport is still ``State: active``.
  
-+test_hog_mouse_inquiry
-+----------------------
-+
-+:Setup: As for test_hog_mouse, with host0 in dual mode. A third host,
-+	host2, runs `bluetoothd` with ``ControllerMode = bredr``.
-+
-+:Steps:
-+	1. Pair the mouse and enable Report notifications as in
-+	   test_hog_mouse.
-+	2. On host2 start `bluetoothctl` with
-+	   ``client/scripts/gap-discoverable.bt``.
-+	3. On host0 run ``scan bredr``. Once host2 is found, send the
-+	   reports of test_hog_mouse from host1.
-+	4. On host0 run ``show``, ``scan off`` and ``info <host1 bdaddr>``.
-+
-+:Expected: host0 finds host2 and receives every mouse report in order.
-+	``show`` still reports ``Discovering: yes``. After inquiry stops,
-+	the mouse remains connected.
-+
- test_hog_idle
- -------------
+-test_a2dp_hog
+--------------
++test_a2dp_hog[keyboard|mouse]
++-----------------------------
  
+ :Setup: As in `SETUP`_, with the central also running `bluetoothd` with
+ 	``ExportClaimedServices = read-write``, and a third host running
+-	`bluetoothctl` with ``client/scripts/hog-device.bt`` and
+-	``ControllerMode = le``, see **functional-hog(7)**.
++	`bluetoothd` with ``ControllerMode = le``. On the third host run
++	`bluetoothctl` with ``client/scripts/hog-device.bt`` for the
++	keyboard or ``client/scripts/hog-mouse.bt`` for the mouse.
+ 
+ :Steps:
+ 	1. Pair, connect and acquire the transport, as in
+@@ -235,7 +236,8 @@ test_a2dp_hog
+ 	   ``default-agent``, then ``scan on`` and ``pair <host2 bdaddr>``
+ 	   once found, while streaming.
+ 	3. Central: ``gatt.select-attribute 2a4d`` and ``gatt.notify on``.
+-	4. host2 notifies the keyboard reports of test_hog[no-sci].
++	4. host2 notifies the reports of test_hog[no-sci] or test_hog_mouse
++	   in **functional-hog(7)**.
+ 	5. Central: ``transport.show <transport>``.
+ 
+ :Expected:
+@@ -248,8 +250,8 @@ test_a2dp_hog
+ :Notes: Checks a HID device can be discovered, paired and used over LE
+ 	while an A2DP stream runs over BR/EDR.
+ 
+-test_a2dp_hog_restart
+----------------------
++test_a2dp_hog_restart[keyboard|mouse]
++-------------------------------------
+ 
+ :Setup: As for test_a2dp_hog.
+ 
+@@ -262,7 +264,7 @@ test_a2dp_hog_restart
+ 	   ``client/scripts/a2dp-source-sbc.bt``, then
+ 	   ``connect <host1 bdaddr>`` and acquire the transport.
+ 	4. Central: ``gatt.select-attribute 2a4d`` and ``gatt.notify on``,
+-	   then host2 notifies the keyboard reports.
++	   then host2 repeats the reports of the selected device.
+ 	5. Central: ``transport.show <transport>``.
+ 
+ :Expected:
 -- 
 2.56.1
 
