@@ -1,80 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797323530;
-	b=5iQLPA1f4iLGwkel/NJ5q7jKSpwGkDK0hLMd/ej+suvGegoXlco9QQO2j8zMXGsoytye
-	 zo+XZByuX1b1DHEnRz3/Rnz9JZy2Cf0P2cYdXnsFOXeZuJiwwmTgkUFTnlymcwax5x41c
-	 6UIQconEHEQePVDiBpucLcfAWyXp6ro6MfzNTpzj/rABJ34T3hE8kJeEaWs5TwuuX5mJN
-	 tyoIHPBQZrjebGkTkTQQCwIQei1bvvnWHpw7jVhxDgr93fVQHIi65t6krNrH5GNnGnBkg
-	 tXxBfrnJ+phUgIROOKwVBIatSku2nIJhAuPeEmnrBg0f78v48wN6UXYK57x/OYfDbRw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797323530;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=NSPyJ1soboHE6YbCn5dEV/aoWs6uLRkYR81ET4SK6Ws=;
-	b=4JTuT7s3AS0LuUi3XWq9zlYqxe5ZQSoCWYCP5/COb/ioWvxoOi9DpNuZiTT1Rs4vstdv
-	 mo7gAHZ5MheF196XUM/1FXN3Ojomgw274x5fKnpmMNrOamFTY/F33XVTgRyb6VXo2d0do
-	 y8z5d0RkSZqeBEYeMpuOl14i8Mj/RETrmHX6YNQnUKBk4VwmnIbKAeY7ewjYS3KZ3r0rW
-	 d9bRnPWNUEr54aULRM1v7G5uijBECkZE5oPJHqpmtLjqZpuB4J5yqhQekdKIPsX05vwjG
-	 iiERtkkn80EHAb4jkrEjtupY99wp+do/alaEB/Zih6hm3OYu7BAv1BtWz0h4eP12udw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnoAW0y1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD34E606A327;
-	Tue, 15 Dec 2026 08:32:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnoAW0y1
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797323530;
-	b=e4Rqw6/FlFwiTKuVyn7vU2Z6ydMjZUT7ZEDnRI+W4YbJVYnPQS+yNlkh9NbtsMjliTRo
-	 2zhMkQjuwJrfExbv4wa7e7FZiUik5HTN3z6FhA1wPoU9UUkojjclvDGYO8uZdE3EUrfv7
-	 6ChAed5NM5qHGn3sKA0zELo/MIO6ZoAJAPk/ReDx/WVpMmK4UVa0eEmbJTamxMHAH7/Xj
-	 bL+6HkNbgZhheQOXMSt8pKY2tmLVjjh0W/fOhmzCzimO8Lm3J0TvyZsTCRDlU3+SsyD1t
-	 dtk/oF9UYNU4JpbfLdQYpYP7anTZ6ydgKUaj2q5UPVuwufqiHYBptRPQ5RkCjxAKOiA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797323530;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=NSPyJ1soboHE6YbCn5dEV/aoWs6uLRkYR81ET4SK6Ws=;
-	b=HVopzkEgfcsqpOV+NZwpdL+5dK0mKQihwdgOydzmM/a0jx5J2f720S/iior2o5ZQxgWb
-	 R0rbcicqLnnDpkiZ9YQIxCpBSnu85KYNyfsPDFaAi9X48UhKoUvG5ylI1171rpwq+Lc3X
-	 FkahWCPrgNr1rMAGYQm5XFUwOwPjT2g+1DzWVeXyYJmG/vE8qJ0qo0FVRGP4VHewZ46V6
-	 22Olcy8AaiX1pyPcb8uOYFL/8at9LF7A3YdrYBhC4WT8LZ8KOqBSIaeNvISbs483/qa6i
-	 DvJClHzOLwTXHf2SvzFigxHrRjitGBpd0h2+bkkLL4OZoKQ1OuMDqkzJfD0nSFAEWSw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797323979;
+	b=DQhEE+JIwNOC9hwSOMoJelSyRRkAdiYToLJ9i2v1/PTuKd7CbK3MNlpPML81IE36UxxE
+	 GkCGr+IvQIKNz1JPFjOT46Jvmw+2rQGh5EWeRk7Bj3rI7xLNsxq/DZzbuL4hZmBBfoMO5
+	 OaHngMIe1r5NLLl774nGvesrfRFrmBae/4garj2Q7vi21OaXcAwYhXSDhn2S7AJcLrBL0
+	 FY0YZSrJ+/YtsUlpy4F0Vzi0JzDfr+9ryrAjuFWHvwko/jmplXkS9Kz2+YNuPxdd8IqgJ
+	 4dUul6uYF9rwo+YCnAck7jm3miLV6C0xs/pRD0c2wCYQbXzhoZ++y9xtnz5X+Kd1LoQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797323979;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=pql/SAEgfKg/2ltTFXpHX7tvbcrU2uBsoXpoVEW+4/0=;
+	b=FZIEuiE07PV2SRvIb75v0yXQ57zYgvTBTSSV/nAiIUp37/RRlWTCGDtGlBcE+VY76tUd
+	 9/GZGs12lNvHKl2Ph4cvlz+LDsRGQdtYEpnZXXTnXE3G8L9hoYlI85veMJRBjX90+mlWW
+	 4tJ1fWQ2qdEl3Sz7kGLvcIDL+t5DCMdaQqX4g9ELtSrTwNcWqUKeo6U72kFYXTmfQIDSH
+	 +Rd93M9F1VcZ3Fe/PHRMvykml4awqhGwSMMIrtf4D6t8g4gsQOhoIbdICv4VkS/kqo+IA
+	 46q3ZFuDlM+j2YnHDACnbYCqxOA5wk35AIhFQxndJZRPqadYMY0pO+UT2wH+6siLQrw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DR4d9Y3h;
+	arc=none smtp.remote-ip=209.85.160.174
+Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1D3F21F00936;
-	Tue, 15 Dec 2026 08:32:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797323530;
-	bh=NSPyJ1soboHE6YbCn5dEV/aoWs6uLRkYR81ET4SK6Ws=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=cnoAW0y1MdLxl+N89/erofZL9CYc97mLzwEQrn86QG+JmgT03qD9P0Xd5FVTvoQbn
-	 J+yUcGoTBoMzIRl7loiBjIf6u2dfqU4DK2jHb4oyA+96SNppxEegVnhuA29yHbOI+a
-	 iq7Upn/M4QtZaY8JuZZps8dkUqwin3iuQCNvHIu3d+xA+azm/mnUX52qDjYZQE0xlH
-	 xYcCVJ45gdmj89IWJ/4y5goWGEiywjyo5lchFUUsgNSYW1Ob0dQnBaxQdsDeaLxyg2
-	 CTwKyU7WFvuWLW7+nzE4peG/V4NTljPgrE40Ry/Q2lmk9VZfdj8hMvfGWIoRzw78q1
-	 huFd6UtbHACfQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6EAEE54040;
-	Tue, 15 Dec 2026 08:32:09 +0000 (UTC)
-From: Manivannan Sadhasivam via B4 Relay <devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org>
-Subject: [PATCH v3 0/5] Rework M.2 Bluetooth instantiation using the
- auxiliary bus
-Date: Tue, 15 Dec 2026 14:02:02 +0530
-Message-Id: <20261215-pci-m2-bt-rework-v3-0-f4b4640f886c@oss.qualcomm.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18CAF606A32E
+	for <linux-bluetooth@vger.kernel.org>; Tue, 15 Dec 2026 08:39:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18CAF606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DR4d9Y3h
+Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-5361e313e63so4159281cf.3
+        for <linux-bluetooth@vger.kernel.org>; Tue, 15 Dec 2026 00:39:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797323978; x=1797928778; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=pql/SAEgfKg/2ltTFXpHX7tvbcrU2uBsoXpoVEW+4/0=;
+        b=DR4d9Y3hz4ddVszrnFGjJSi8HCHvNnOs+zaNMzeXxcLIuC7x4lNty3NDcFIWwVBV+1
+         uhLiQ1CZ2+Zb/nr/eqvTmh29Lk0XOW3FKxj7Qm+9t7p6XseIhQtguhBKo1k9xAvdiroX
+         fd7anX3X0O35U0R703QsUWeUa7BRlwMCO8cKo7NkIabZh84mU78QBOmAodA5Qu6iRbKl
+         AzEVE3ff9CKDau5GU3mXVLdWJ/2wNpLH4v7hG2QeKuQxYVkD53C86GvU3WNmzuqQtYmN
+         Rbnim/I+l9PVX73WSMJQjhhDqSQsJmiy+l3mrZu003tnRq+Ka3A22Jx/1i5MQBvtnoFF
+         X3VQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797323978; x=1797928778;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=pql/SAEgfKg/2ltTFXpHX7tvbcrU2uBsoXpoVEW+4/0=;
+        b=dDPXM2HJ7/8RFOMAG7KANplMdDVLhm87GEnFADsEIsp+p0q1b3CYQJv8uzfJY/Bqu/
+         IyzksfH2erAn2uVeZwmHaUDbcYCVutkValPnXTA43MHLtqMNhRD2g+VgQCOLDgFDCoaY
+         z/WcsovUiZjMQEZmCIQQ9uRSYuaOSEB0u72frozGSn0Rjt/W33u7QJXPwnGlfUffPcf8
+         BpU14pzvdiTBE1R0/Pnaeq3hTwE1fc4hQ7TGY9YK7EQNgfAwyRYocWQHB/aWuCPCho77
+         j8EgpUzom9oxjkxdsn4WfBf0MIB/cSskNox6crxx9wtz0TLYTbNyKoRSrl1JKgdms76A
+         yU4g==
+X-Gm-Message-State: APuU4Z/Cg84v/GdmG/xzBAA0vQlh2GiH4IA2Qo9Y7TDAsv0oA9RdXB35
+	O412OQ6FgmR8y9PZAzob4lkqIGil5xr8dje8gSQpxBfEBsXEy5YUhgjkguwscw==
+X-Gm-Gg: AZFdTZc93kZf7rAV49NcmY5/MB8PYnmP53LfQi1xUcXTUnNoF5E1S/dgODV9Qe1yzFy
+	iKAT4nPF3bGT6u1V3d8aHaFg3JncjCmRzFbZYYvKRCsKw+vO2slEBhqqk6uSCB/yPVRzyTKs2Uc
+	n05dqh3M8bt7V3vQ10PD5aZuLOgc7jZ7O8+COBUxrWR2onpba4lOl0/nsuavgfoSnO+opDlXxOi
+	uuxyZZBC17SYmJnNfK26EIxjdhBhTACdzPyNLaYQRXJvDroJjsLPdShPQDTR9yOlpyGhP4ldr1M
+	MtrTmGqvsLD3KWrT4iyh8AhZ0inFpgH7N2BoQHHVfEnjCgIVWdCD3Nq0ZXu92IX6FcQOyImIjSl
+	6xnsL5tMpkPJhuj5Dz28E8G+ReZuEd361yLwKsIns/gjoL6uqa5vxrp2lZTBPS2/JRumufD2lQo
+	bJNGCe02nsvf3EfcMTKDDYmOk/pXXouAau/QsWMq1/r0Y3TrIaut6qLmsfxjXlqrRt5F0tduXPy
+	KujAmDMcHNPYc2VgUmdAgmHcF2z4/rB4cEvemNk80HvvymfvCQiW0LKKU/yibE=
+X-Received: by 2002:ac8:5a0b:0:b0:560:357c:e2fe with SMTP id d75a77b69052e-560357ce517mr6695261cf.10.1797323977914;
+        Tue, 15 Dec 2026 00:39:37 -0800 (PST)
+Received: from [172.17.0.2] ([57.152.44.133])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603305ec1asm6937401cf.3.2026.12.15.00.39.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 00:39:37 -0800 (PST)
+Message-ID: <6b20fcc9.716f5c2f.183a82.b9f2@mx.google.com>
+Date: Tue, 15 Dec 2026 00:39:37 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============3973015318484999310=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -84,114 +88,58 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WNwQ6CMBBEf4X07JK6JFA8+R+GAyyLrArFFlBD+
- HcLHr1M8pKZN4vy7IS9OkWLcjyLF9sHSA6RorbsrwxSB1aoMdVGpzCQQIdQjeD4Zd0dMlMTUo5
- po7UKs8FxI+9deSl+7KfqxjRunq3Rih+t++yfM269XX88JvpfPyNoyBEbKmtjcpOdrffxcyofZ
- LsuDqGKdV2/JUT3oMkAAAA=
-X-Change-ID: 20260806-pci-m2-bt-rework-78dc2c926f00
-To: Marcel Holtmann <marcel@holtmann.org>, 
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
- Bartosz Golaszewski <brgl@kernel.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Song Xue <song.xue_1@nxp.com>, 
- Alex Zhou <alex.zhou@nxp.com>, Amitkumar Karwar <amitkumar.karwar@nxp.com>, 
- Neeraj Kale <neeraj.sanjaykale@nxp.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-kernel@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org, 
- linux-pm@vger.kernel.org, Wei Deng <wei.deng@oss.qualcomm.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Rahul Samana <rahul.samana@oss.qualcomm.com>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
- Sherry Sun <sherry.sun@nxp.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2878;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=KUY9yNRB/LjoLaVQssk8klrIvelhBeQncIod9/zwtqc=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrIPsEtqfBnDgSH0wEaAKbxnvH5sfpQj7OtmfP1
- uIqTs0o/ZuJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCayD7BAAKCRBVnxHm/pHO
- 9Z3rB/0VxEzA5sq5VXabOcBFhKFZgSRm+OHsg4Db/T9Nzw9CkBUrwHIhMIlzw1f7D0r38MPW+Vv
- qM3sMB1F+YSKqKDkEJpOVP7gkF6afX5TNQF9Gwl4luiYvedDqP58qF5PAZBBHSDQATZPbMBG9Sn
- 6rhnTNa5NaVQPvnMhwdEVPFiwBIUpsxG5XifHcvo9lAYXmtRX47A2qhQdAejeHUbP6NyAuEC8+l
- ILoKp6vpZ93rY1JwO7ybDhys1a+oOXN4gUW0EsS+75EcgOlgrI+1XKQErQb91oUaUYyAZupIY0w
- hc3EKbaV1Fb/FGaPchyB9FV9URazcx2f2nVwN9eC67URKw2m
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
-X-Endpoint-Received: by B4 Relay for
- manivannan.sadhasivam@oss.qualcomm.com/default with auth_id=461
-X-Original-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Reply-To: manivannan.sadhasivam@oss.qualcomm.com
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, volcmen@gmail.com
+Subject: RE: [v3] Bluetooth: btintel: Avoid completing an exception dump without payload
+In-Reply-To: <CAP_gZfKz6hLTsYB2r+32i3FYnRcGL+v12-MnfhHjsokRBvnQRA@mail.gmail.com>
+References: <CAP_gZfKz6hLTsYB2r+32i3FYnRcGL+v12-MnfhHjsokRBvnQRA@mail.gmail.com>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-Hi,
+--===============3973015318484999310==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-This series reworks the PCIe M.2 Bluetooth instantiation using the auxiliary
-bus.
+This is automated email and please do not reply to this email!
 
-The Bluetooth interface of the QCA2066, WCN6855, WCN7850 and NXP 88W8987
-M.2 modules is accessed over UART, but the modules show up at runtime over
-PCIe and are not described in firmware like devicetree. To make the serdev
-bus match the Bluetooth driver, the power sequencing driver creates a
-devicetree node at runtime using an of_changeset. But, creating a node just for
-driver matching is not recommended as per Krzysztof.
+Dear submitter,
 
-So this series reworks the instantiation to use the auxiliary bus instead. The
-power sequencing driver still allocates the UART serdev, but now hands it over
-through an auxiliary device along with the power sequencing target. Add
-auxiliary drivers to hci_qca and btnxpuart that bind to this device and
-bring up the controller over the existing UART transport. Then drop the
-serdev based M.2 code that is no longer reachable.
+Thank you for submitting the patches to the linux bluetooth mailing list.
+This is a CI test results with your patch series:
+PW Link:https://patchwork.kernel.org/series/1243364/
 
-Dependency
-==========
+---Test result---
 
-This series applies on top of bluetooth-next/master.
+Test Summary:
+CheckPatch                    PASS      0.63 seconds
+VerifyFixes                   PASS      0.12 seconds
+VerifySignedoff               PASS      0.12 seconds
+GitLint                       FAIL      0.30 seconds
+SubjectPrefix                 PASS      0.11 seconds
+BuildKernel                   PASS      21.68 seconds
+CheckAllWarning               PASS      24.80 seconds
+CheckSparse                   PASS      27.14 seconds
+BuildKernel32                 PASS      22.58 seconds
+CheckKernelLLVM               PASS      22.33 seconds
+TestRunnerSetup               PASS      517.44 seconds
+IncrementalBuild              PASS      20.93 seconds
 
-Merge Strategy
-==============
+Details
+##############################
+Test: GitLint - FAIL
+Desc: Run gitlint
+Output:
+[v3] Bluetooth: btintel: Avoid completing an exception dump without payload
 
-All patches should go through bluetooth tree due to dependency.
+1: CC1 Body does not contain a 'Signed-off-by' line
+3: B6 Body message is missing
 
-Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
----
-Changes in v3:
-- Fixed NULL deref in qca_dmp_hdr()
-- Added the missing PM and coredump callbacks to both auxiliary drivers
-- Held a serdev reference for the lifetime of the auxiliary device
-- Checked the registration return values in qca_init()
-- Rebased on top of bluetooth-next/master
-- Link to v2: https://patch.msgid.link/20261130-pci-m2-bt-rework-v2-0-922fcad88987@oss.qualcomm.com
 
-Changes in v2:
-- Rebased on top of bluetooth-next/master
-- Incorporated comments from Andy on patch 2 and implemented the same for patch
-  1
-- Collected tags
+https://github.com/bluez/bluetooth-next/pull/1374
 
 ---
-Manivannan Sadhasivam (5):
-      Bluetooth: hci_qca: Add auxiliary driver for PCIe M.2 modules
-      Bluetooth: btnxpuart: Add auxiliary driver for PCIe M.2 modules
-      power: sequencing: pcie-m2: Create auxiliary device for the M.2 BT interface
-      Bluetooth: hci_qca: Drop serdev based M.2 power sequencing code
-      Bluetooth: btnxpuart: Drop serdev based M.2 power sequencing code
-
- MAINTAINERS                               |   1 +
- drivers/bluetooth/Kconfig                 |   2 +
- drivers/bluetooth/btnxpuart.c             | 220 ++++++++++++++++++++----------
- drivers/bluetooth/hci_qca.c               | 198 ++++++++++++++++++---------
- drivers/power/sequencing/Kconfig          |   2 +-
- drivers/power/sequencing/pwrseq-pcie-m2.c | 151 +++++++++++---------
- include/linux/pwrseq/pcie-m2-bt.h         |  38 ++++++
- 7 files changed, 406 insertions(+), 206 deletions(-)
----
-base-commit: 9e5794dc5cbaf0469998cc094aa6c567e73c7484
-change-id: 20260806-pci-m2-bt-rework-78dc2c926f00
-
-Best regards,
---  
-மணிவண்ணன் சதாசிவம்
+Regards,
+Linux Bluetooth
 
 
+--===============3973015318484999310==--
