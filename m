@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797319744;
-	b=pZ0kyc0AoKd8on7DI0GuUTRSKbkNgFh4xjcUItnYw7kNotzYAnce8o39poodfTYrsJwS
-	 dvAe20rdkro+zheW2QK2xxLWx6zjPNc2RR0ON1K8PAVR9A9tjrmqFCM0eKgTLaCjOQBa/
-	 kMN/eX75m1BenClGrGtt4QInkuN7k5gX1VC/bjNUfU/ekmmsMhRwEhn+DAvsjdw+9sHZb
-	 QmNe0FYNbibNwMtvY/y3PvphvNt5ky76yEe2cvg44KiZBzRjrmHSUhpqHv+u656UydJf5
-	 tKUTmiIm8q84PleZYzmHEgKH8e7Vu1A7+CzRfXIRv0vMcH7z+qHoCVF+VUfq6I3MBMg==
+	b=tFy5L3taGd+4smYi233ERkiirTW6M80+GkRg6bbPh0x2HUYVUi3Wca9SyQ3CxaduGWVd
+	 xTATiA153mqw8GCG/PVzuTi8749br1GkuepGvOz+ulyaQ2XHr0lX/sP9oB5bb3HevSs4x
+	 leMzi1J+lm68w1L4s0UHTPFP65bGiHRA1GVH+W83l5JY1z5R+y1Tq5VTYc6TCGcLGZa9z
+	 tokXD5j4hx9OQEYX8xGdk07z91A5n17aAgTXoadcqH2vcYqBgx09U3jceNcJ10py66H/U
+	 ANR5KzGE+a2sjG4DxQRi61jxCkvohIy+l+1y2xtaoQcSLQSPzZe3B1zolf9+4QhEYiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797319744;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=wKZLRmbJ4vmFLEK4bxeMXmlwR+b7e5lN5rN+le8nxgQ=;
-	b=Q3Y6DgCfWDyPkQUcxTk9xnSUO3PEbrWUfHhvt5sSbqMEZgRBcT2XkarQSC7rYVbL1XFA
-	 tvbJDhnqvNixIc2B7ZR/weXWEDXXX/5cLDDIcjwqFjLBXCb3rjK7NOvexOfazWv6WgUdy
-	 Jmv80XPAL8dJeG/IeasMdoeVQ5h61GPBn4RVXAmP8qjPEt+x+h8OHuCv4DXVD6cFUFcWP
-	 KXxZ3CTfXVxlVJ6u/Mff9w0DkQzI3f0uQJe3HFriG1dlP2v8m0iyl1VdaoY2RAK0Pn6tF
-	 Hp20EuEa0q8S5tBjxEhQapMxoCZGh0Qdh0etbrjCZgcihIte31F0eqPR7xmf3hkor6Q==
+	bh=aMLnHq5dbUSeyMdf6ss6i2jFKeRhDq68MWySFXEsMY0=;
+	b=XHV+T5t4x58eBZLbhjUNxyNyCCkVKMCCwh/AjVEJdUc88qm1mRZdHgYdsJMFu1YlxYqM
+	 5iazDz09430o0BNB5o2gJf9ZIhLvRzJh2qGWyCC3igI4MsSIrv+QNSBW+EV4x13TpW7NU
+	 Ocw31F+cWrZbEDbThIGyQlFK85IPTQSiGSn/Kc/Exq02PzFYEi8BsSHDQBP0yBx9oEG/V
+	 6uvIFLesXxPJQZ40PkTjKfOLoSmC/Btpx0uypDy+ivREvcPIv8edBaoNpVmrZXL5J6LjM
+	 rNn+DUS3D2A0qHNJtFlrz3HHLoIBvwuBlksbLgxnWPHDZ2oiClK1v5nP/cOW34Q8ASg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b="dZmuB/PA";
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=KEdxXU2+;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50720606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DF2B606A327
 	for <linux-bluetooth@vger.kernel.org>; Tue, 15 Dec 2026 07:29:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50720606A31F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DF2B606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=dZmuB/PA
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=KEdxXU2+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797319741;
-	bh=UZ32O5jvEuU1+1NhkXL+XtUrwayuvZyvNfND9Huq7s4=;
+	s=mail; t=1797319742;
+	bh=6WBl7uHTqzt/P+uCeu16opKqTb/VeSiMZ3gbJqGM5lc=;
 	h=From:To:Subject:Date:In-Reply-To:References:From;
-	b=dZmuB/PA63kcOm0mkCpVryZtrDB7/kJPvsg9w902BeKgnfQCDiBYVCS2yXOWhYG3M
-	 KMOelNwbAHGLOH9oIBcAqcvw6TL+v0bn7BQV0j9Gu/ZZIa9RSBgmJGfZXQVLE+tFzm
-	 aiVXuVQ3FQyKQoBXmazAIXZsHiGSwNUnzTqbwIgvR5jR6hlwa2OnMXkaZUCBZbAGZV
-	 uUCqtw3bSJTDaJhwTW5ZVEMLn+jcWGcYwT1qoj3NTPKuTcBZ9/bARZrERXS5Rp3bCL
-	 j0AoRVWGGi7eNUVl8gsi1tpfadHPJ4mVz5PixDjWk0JrWaHcZUGLyUarwWawlyo8Fi
-	 7tKLiPjyfAuIg==
+	b=KEdxXU2+8FmS21pJ3vFMYYo9XGw73GlKHXrD9Pj1Px/SAbECji/FQBemU9i7ySwxG
+	 zeQeALm7DG6xJyhnW89BPLpwGxxlY4kcHKKuEsmZqTl8qGyvBxKZmru+NEEpaB80ec
+	 PDkFD7yEzk8kHXT2ynwsSjNmOCyRoSn3RiTmZp5Du+eV2H0SZFoUHUrSwi6LgRwymf
+	 Or8zaxyLu1pgtxFALbDqHygIAOYzKuNDzi7ofes9+4fIgDzZqKZJRbWpiHK19lByX6
+	 k/fa9Cr/OtJXHxbFxSlIboZqJqWE40whB5ak5B7+1zmMo5vWZ2BuAbgkifc5gFwRxs
+	 4crURk3JXgn8Q==
 Received: from fdanis-ThinkPad-X1.. (unknown [100.64.1.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: fdanis)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 4494717E034F
-	for <linux-bluetooth@vger.kernel.org>; Tue, 15 Dec 2026 08:29:01 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 1139417E1090
+	for <linux-bluetooth@vger.kernel.org>; Tue, 15 Dec 2026 08:29:02 +0100 (CET)
 From: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Danis?= <frederic.danis@collabora.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v8 1/5] device: Provide Security Level props when kernel supports them
-Date: Tue, 15 Dec 2026 08:28:45 +0100
-Message-ID: <20261215072849.2932468-2-frederic.danis@collabora.com>
+Subject: [PATCH BlueZ v8 4/5] device: Reset Security Level and Encryption Type on disconnect
+Date: Tue, 15 Dec 2026 08:28:48 +0100
+Message-ID: <20261215072849.2932468-5-frederic.danis@collabora.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261215072849.2932468-1-frederic.danis@collabora.com>
 References: <20261215072849.2932468-1-frederic.danis@collabora.com>
@@ -70,80 +70,47 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-The SecurityLevel and EncryptionType properties should be available in
-org.bluez.Device only when kernel supports MGMT_EV_SECURITY_LEVEL_CHANGED
-events.
-This allows applications to check those properties when they are
-meaningful.
+SecurityLevel and EncryptionType are retained across disconnects, so
+replaying them for a later unsecured reconnect could report the
+previous connection's security state. Reset both to zero, with a
+PropertiesChanged notification, once the last bearer disconnects.
+
+Assisted-by: Claude:claude-sonnet-5
 ---
-v1->v2: Retitled from "device: Provide Security Level related props when
-  supported by kernel" (subject line was exceeding the mailing list's
-  80-character limit with the series prefix).
+v5->v6: New in v6.
 
- src/adapter.c |  4 ++++
- src/adapter.h |  1 +
- src/device.c  | 13 +++++++++++--
- 3 files changed, 16 insertions(+), 2 deletions(-)
+ src/device.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/src/adapter.c b/src/adapter.c
-index b1ce32523..c3b174229 100644
---- a/src/adapter.c
-+++ b/src/adapter.c
-@@ -11489,6 +11489,10 @@ static void read_commands_complete(uint8_t status, uint16_t length,
- 			DBG("kernel supports suspend/resume events");
- 			kernel_features |= KERNEL_HAS_RESUME_EVT;
- 			break;
-+		case MGMT_EV_SECURITY_LEVEL_CHANGED:
-+			DBG("kernel supports security level events");
-+			kernel_features |= KERNEL_HAS_SECURITY_LEVEL_EVT;
-+			break;
- 		}
- 	}
- }
-diff --git a/src/adapter.h b/src/adapter.h
-index 63016c8e1..74e866108 100644
---- a/src/adapter.h
-+++ b/src/adapter.h
-@@ -294,6 +294,7 @@ enum kernel_features {
- 	KERNEL_HAS_RESUME_EVT		= 1 << 4,
- 	KERNEL_HAS_EXT_ADV_ADD_CMDS	= 1 << 5,
- 	KERNEL_HAS_CONTROLLER_CAP_CMD	= 1 << 6,
-+	KERNEL_HAS_SECURITY_LEVEL_EVT	= 1 << 7,
- };
- 
- bool btd_has_kernel_features(uint32_t feature);
 diff --git a/src/device.c b/src/device.c
-index 2d385ed04..9b4ea62b6 100644
+index 9b4ea62b6..b67830902 100644
 --- a/src/device.c
 +++ b/src/device.c
-@@ -3798,6 +3798,13 @@ static gboolean dev_get_encryption_type(const GDBusPropertyTable *property,
- 	return TRUE;
- }
+@@ -4166,6 +4166,24 @@ void device_remove_connection(struct btd_device *device, uint8_t bdaddr_type,
+ 	if (device->bredr_state.connected || device->le_state.connected)
+ 		return;
  
-+static gboolean
-+dev_security_level_exists(const GDBusPropertyTable *property,
-+						void *data)
-+{
-+	return btd_has_kernel_features(KERNEL_HAS_SECURITY_LEVEL_EVT);
-+}
++	/* Security level and encryption type are only meaningful for the
++	 * current connection: reset them once both bearers are disconnected
++	 * so a later reconnect doesn't report a stale value.
++	 */
++	if (device->sec_level) {
++		device->sec_level = 0;
++		g_dbus_emit_property_changed(dbus_conn, device->path,
++						DEVICE_INTERFACE,
++						"SecurityLevel");
++	}
 +
- static const GDBusPropertyTable device_properties[] = {
- 	{ "Address", "s", dev_property_get_address },
- 	{ "AddressType", "s", property_get_address_type },
-@@ -3843,9 +3850,11 @@ static const GDBusPropertyTable device_properties[] = {
- 				dev_property_set_prefer_bearer,
- 				dev_property_prefer_bearer_exists,
- 				G_DBUS_PROPERTY_FLAG_EXPERIMENTAL },
--	{ "SecurityLevel", "y", dev_get_security_level, NULL, NULL,
-+	{ "SecurityLevel", "y", dev_get_security_level, NULL,
-+				dev_security_level_exists,
- 				G_DBUS_PROPERTY_FLAG_EXPERIMENTAL },
--	{ "EncryptionType", "y", dev_get_encryption_type, NULL, NULL,
-+	{ "EncryptionType", "y", dev_get_encryption_type, NULL,
-+				dev_security_level_exists,
- 				G_DBUS_PROPERTY_FLAG_EXPERIMENTAL },
- 	{ }
- };
++	if (device->enc_type) {
++		device->enc_type = 0;
++		g_dbus_emit_property_changed(dbus_conn, device->path,
++						DEVICE_INTERFACE,
++						"EncryptionType");
++	}
++
+ 	device_update_last_seen(device, bdaddr_type, true);
+ 
+ 	g_slist_free_full(device->eir_uuids, g_free);
 -- 
 2.43.0
 
