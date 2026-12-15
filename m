@@ -1,88 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797358537;
-	b=E3M1slle65IIc4hmRqc/+jXE5szME4hDWG0cU7MRFINcDAT94iLrPmmWPJ8AEPlsdaXY
-	 eyVuN2G+Vk0qjWHsUX+i1EQM106MEWT9wZ+zMbmrjPKw6SHOgu5kf/omoO7jpSRphHIlo
-	 IyqB/uU5N0/F3QJh97qMiSz2wNLar84twynssRJjqK+BppBUFz7wXzZIghXIG+J+kI/o3
-	 lIKK+ByOcPl3e9JRh1ZQ7jlSIWekwCI3K/9BIi0V2ferXz63QsD4GBW7avrTgI597+z2v
-	 vaoO7FOHRmZreX3hr4OZd3RG/sETlZl3TRgYByXLhjJXkPZnI1b/7SrEY0aw6EKUA/w==
+	t=1797358539;
+	b=zEgH9z19cRuc2M61mh6LK66hkX8qa2RAHa8C0k3MaxqwdigVdsO97uQUpSlELcoeJt/t
+	 v3kH2v6ShElAfe9q7qS2QHFLrfno+Zt83MBTK3VcCUi/fDNXu2u4bYA0fzZbWNk25Ut+w
+	 jQ83Dgvi+lj4MX7JLSKfZ2n4j4MQhdpYjxhwSNWP0mcZF7SawYgMtE9gz8rfSfY8tWCpg
+	 qJ5BapX6VDjamAc3O8/+tOAFO/MjzsnCA7LpCMBEWkUGSxJAnNTOANgburP7YMt8HHeLQ
+	 iZIU8rFOJSFJ8sdfG1pa/kaO9Tj0nB0aBfKNMFqY/tPOUTA9h3Pi7GhQWOLQy7IJJdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358537;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358539;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=TOH2W3VIAVFHgOPQpX4jgbabD9wEMMpM95RzvZHPHmI=;
-	b=KQ1KZofZywRaCfnKrAvRWUMJgryl/B+mHBWHEAZj7fRZyEuXA+sRUcchzG0zfUL4G9Js
-	 zRCMjvFiFNzJR3yJVdSstak7cSzQUgQQkIK8L8EG8URA4Rpwb2DGjSLmwJdf8fFZHuNIo
-	 05u77Bih+FxLmlS+jtVaF7zHet+bL0LWthuHpaFBzQdvCUOxTdFmU4fTBrbCXDrdz/sbO
-	 463v8Pxm+ElBa54slZvhOWtf+mPerR3ggQcCtAIyTFBerjm4SMrWuo+YAGQzwJfujC/O8
-	 nFRWWYgpF9Gs55iBhF1swHDKx90yBIhkE/BMkTVLAX1IFNzA2LzahcleYurwmc59i0Q==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=bBqe1VAYmJNBGSm/+M++RpaKvcGspb2cvQyqh3nzFpo=;
+	b=cXYKPWbdh0kdrQdgyro3azxPWWSEk8cLn4MgB1SEzFlF37hf6U8hXucAgei+9UXPfr8l
+	 kVMn3L4V6ub3AIg5tIJBbH6OcJldEccvEr1y/CVXck7vNrjy1TULiNa2WO5CwXT5gqJu6
+	 lLeO6jiYPPvu2kbqLVL7R9kLyhdCKiIvrEyQumwUaCt7eGbUIUD+mkttWcWZ/iP3M7f4J
+	 xRRAPUlf1EWOYWMjXdngVoR3igeUpr1XU3CJqLn/DiErRTjoha0CzA/LBRTTRVlfuSYnv
+	 vm7OeRQJMPblDjvksPrxRyxIVYqI7e5WU4UZXs+kOrqxdZG5ktPvvvtxwwUnX68eM5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cXBcxi2m;
-	arc=none smtp.remote-ip=209.85.222.48
-Received: from mail-ua1-f48.google.com (mail-ua1-f48.google.com [209.85.222.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uKDTyvUw;
+	arc=none smtp.remote-ip=209.85.221.178
+Received: from mail-vk1-f178.google.com (mail-vk1-f178.google.com [209.85.221.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFE8F606A31F
-	for <linux-bluetooth@vger.kernel.org>; Tue, 15 Dec 2026 18:15:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFE8F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8B97606A31D
+	for <linux-bluetooth@vger.kernel.org>; Tue, 15 Dec 2026 18:15:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8B97606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cXBcxi2m
-Received: by mail-ua1-f48.google.com with SMTP id a1e0cc1a2514c-990fbae94f5so496151241.3
-        for <linux-bluetooth@vger.kernel.org>; Tue, 15 Dec 2026 10:15:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uKDTyvUw
+Received: by mail-vk1-f178.google.com with SMTP id 71dfb90a1353d-5f0339ec561so385277e0c.3
+        for <linux-bluetooth@vger.kernel.org>; Tue, 15 Dec 2026 10:15:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797358536; x=1797963336; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TOH2W3VIAVFHgOPQpX4jgbabD9wEMMpM95RzvZHPHmI=;
-        b=cXBcxi2msDbIi6dtjmvYzXCuPMZRCFXnnIlksiyTBCYBybGyYtNsLqV5DIanLMpoKI
-         BvLaJAiOXm3/iuPXMWPdXqxUEd0wl2Gt9kglbjyrY0d5FU/4Q9RATcYwZY0LPIeA3R24
-         X03DKsWwKbLhytd4qqmkza+yOPtrdxuquLcb3CydCKEReH5N/m5YMWw7+DEqDKTK0X5l
-         BFHo4pqpeYOSQxfIgivVsBpZ+/TNmlnUhRa7U+/xvdi+3bzyYdHGHX247Eg+rpK4WSyB
-         u8hqTjt9cEC8rHi3dQ48qYMErXWRyZXTd9rdwnEkx0dqCYhtAcihY2KFgGGcJyhEZGHd
-         loIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797358536; x=1797963336;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=gmail.com; s=20260707; t=1797358538; x=1797963338; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=TOH2W3VIAVFHgOPQpX4jgbabD9wEMMpM95RzvZHPHmI=;
-        b=PPGqz+Q+Syh2TXTP+Nrmr8hy0+YDD6RjilbM8JxI1JWD2jMH5wRtu6Wv/LYpGOv3HQ
-         1WrFUhsoxb7HQwjRugJHNSUPU8QKWDj+6Qxqk45P+xG0aGTWakRUprvCUYdR6ULN95xo
-         dKNkoAxoEGCjjNFHiAl58HMJdvszCDQIsaVNmlfpmxSStLHoS4+Ko/8ukzRKO1MfsXT7
-         ciixxnvqisOQYcRPWUS74QuyRuVJYXB4FxLEW1Gj6s+Hgb9xnpBuB2eu/AmPW69/ejsF
-         7IjXxg7gahVlIeHNCsiftkIKYwf/N2Id0nVguQHOszfONGkaOriz9ZLFBqQdTrYKLcqr
-         yjeg==
-X-Gm-Message-State: AB4q+uHvQO7xAQneLs7HYGRQz1CZVOLLesyFWk5I5GHA2uSe6m9PLhLI
-	Io9Qxo8eM2nXgAPwXFDQLMsX1oxL3//turzH5q/oNCv+ZWKiS+fiwbPIqVepFTMXQoU=
-X-Gm-Gg: AZFdTZfh3cN9kR1JWOZTEomn7glue4bnrn/wLCmoVy5Dx1YhKFosEDZub+NKKnVgKH3
-	vyukn7VVhfNm/knOXLho8bZ7sDNlI1ZKxIqkaN/IHA+svK5aXuULwBkATpK6ekOrcEVgOnvxCqS
-	T3FepESTUpX60agSAPBLDF8Cw3skm5oWRmEEPuKNUhSH1O/8JVCtAB3BdczUjDiD2+ThCOS4orn
-	ARWTA+6MWo4+0LM/51OQ1Og+P85cqfY0q09uV0BkghDNkpNwXtY7DegTd0mqBOOmtIgPAl658oE
-	NJa8x72uduP93vUF2yK0O1xkaMwcD8z41yRbdlOQ2kXgCV6V+AwVI4wZebV11JwyDr/mbsjaDh9
-	LA9BugGsY/3XTmCqUQRPEnHyydjc1KZoz3XRki2M6AgJAyz3VFiZxi1RanvYwdmK8ACC2OA30+L
-	Qr4dbz7ePBj0TC9p5Hed+Exmhwy7UxBCkdA04+oBZaW8FsqfrqheXXtyilsnrCY11A0llBiB6+d
-	k0bc38rzoGrmPp8yG5nfJ4XnT3GTHTKDTKZQWRr40J4YFNhLH1otAqjOBpTKh19GnKjNtKILHdZ
-	CK3ObhrQ/NQlDqAHmzhDX0wpPZoCKYVU2h63xd6MXt16i9JlWcZn0Vq/59YsC9eCV0yeFUnR1nz
-	QRlTafnJa5Bz4txNnlX/weEqo7n9R4kzRk5W0tcUdZzbckDgCaIkR7hU=
-X-Received: by 2002:a05:6122:8185:b0:5ea:9ec6:72b1 with SMTP id 71dfb90a1353d-5f1ab6d80f7mr355938e0c.23.1797358535572;
-        Tue, 15 Dec 2026 10:15:35 -0800 (PST)
+        bh=bBqe1VAYmJNBGSm/+M++RpaKvcGspb2cvQyqh3nzFpo=;
+        b=uKDTyvUwgwzMu02L3BGzixxFAWk07bYSdSUWtgI5rOhsLdQHdQbbd3NQmYiEoT/Yye
+         ECL7VHP+fFlHhJQixTxDb+2L038xKiB9q4PFJDAL0w+lf6GfAhwjpiCow15hD3U9mhIy
+         UpGuJTVxBGEzjidp5tMLQTGitFlzj714TP5/PI8G3BJXMDGPlPsn4Zwq+EuZdRq0Jsz/
+         J0VwoFO6UBFk6Sv79QsCibzt7xMoEsS/2+So56XOauzOyoc//sZ6PDLM3rjLp8zET76a
+         nsePxN5Pjiaon2IMdj0byuI0ICP7aP3zo17PljD8O+Iwt8ib3oLJki1lv2BXQbWLzD0c
+         I2PA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797358538; x=1797963338;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=bBqe1VAYmJNBGSm/+M++RpaKvcGspb2cvQyqh3nzFpo=;
+        b=swkY/CFg1QQ3Bi+Y/tk4f5FdDQcvyHgETejbldUx103OIekFld1MA/8uiVya1pwxD1
+         tdCqp2i+AKDeZOluniq7LwuThZd03po8v3FBAzGJ3tJW1ePY3K273hL7skAbv0VnJZ0l
+         3csJN4fQhqGBSyp9DD586iMR73lvoGuyf/NkBGPu7myfTIb825TTSArO5WoutvEG7Ty3
+         LCv1fC6vRtY8Is7o1UZiq2mSYtLlspvysXyrK9zOF+pSJqOh0jOQ1Bbg4Y7W/DiXoPfM
+         kokbENmcLsjrnK7HHnIKfZkgwIA6DTQt+DSd7fX+SvkxBiPilhHaWxo8CY/zGWSj6UqS
+         0LSA==
+X-Gm-Message-State: AB4q+uFAhn/KPuoRxy1uSpqagBuqty/rhVrA+TfrMVrkp0W7xakO1hGi
+	6Us4vkS6R1L5XGgqXPSH5BZowPUtTceZeO79IiLFyMRxcirpoPEcUty1yDpX2mJ+IL8=
+X-Gm-Gg: AZFdTZcxmgXef2L9fhMDdbZ1zEpk0nsx8RN6pAj5GQ9ORRtfS92TgF2VZDBx5xVkH3x
+	hDZR6pogem1R/g8YsBLQtRgVq/jxFdNddqP42J/BZjI+ickjjpm4c1uf0nhVP1IQ59KQ2Vs8nMw
+	wN7FEQzPB4teQJAzBkvp3tertlB5a+rDjG5Ci2qT2LZyae5KQFU9k42swyOwI67CZX7A/ZTdlPa
+	cAK5hlaRaEOqj8b5UuHXZN/GxQsdx51EkGDROXiFnvBkzDiGPyXqkt1yK2YHNfZ15QoSHnx2pYm
+	sH86eGo1PjqttFObtF50fvrYyRPkJFstZczXdciFNJAMRIZxWrVw2Dw+3CDDiEeDEm1WY81EaaM
+	fwY5eaW5iqICa5GMej3aAtqKoIA/YiUHLGyq0UrJh+lTIGg/puEK1abEZv0koZz/KFPqX+Nb4bQ
+	Ih7Us8yRNUVtO0PKQA2JK5j/qKyw6OusH1oR9p6n2+vybkggzfkDI/Oi4+q0K+SUPyMSZ8KCeQ5
+	m/QKS/j9nhpr1As9AnWLOALBvDRGpJdftqiNX1r80QaG6UssqLTKGraCrqSrWaQIi1slWiYgkBm
+	o9FGuYvT2GowgWWyF/DNAUsxDjzbWG217P/ZGyZSBGDni0w6nxTRYAzIh1TvW/EJgBJwKJizqfS
+	eM/lQKVMOJbu9TaJ1rHuli6qfEoz4pIt0HrH8JnC7EErswP9BlT9jnPw=
+X-Received: by 2002:a05:6122:4011:b0:5f0:460c:c4b4 with SMTP id 71dfb90a1353d-5f1ab6bd9a1mr442307e0c.15.1797358537809;
+        Tue, 15 Dec 2026 10:15:37 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1a1b357c2sm738982e0c.17.2026.12.15.10.15.34
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1a1b357c2sm738982e0c.17.2026.12.15.10.15.35
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 10:15:34 -0800 (PST)
+        Tue, 15 Dec 2026 10:15:36 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v1 00/13] test: functional: Extend discovery, HoG and LE Audio coverage
-Date: Tue, 15 Dec 2026 13:15:12 -0500
-Message-ID: <20261215181525.1730655-1-luiz.dentz@gmail.com>
+Subject: [PATCH BlueZ v1 01/13] doc/functional-gap: Document timed discovery
+Date: Tue, 15 Dec 2026 13:15:13 -0500
+Message-ID: <20261215181525.1730655-2-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261215181525.1730655-1-luiz.dentz@gmail.com>
+References: <20261215181525.1730655-1-luiz.dentz@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -96,53 +100,43 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-This adds 17 functional test cases, including parameter variants.
+Use a second client to observe when the scanning client exits and
+releases its discovery session.
 
-Observe a timed BR/EDR scan from a second bluetoothctl client and check
-that discovery ends when the scanning client exits. Exercise HoG mouse
-reports during inquiry, during SBC playback and after a daemon restart.
+Assisted-by: OpenCode:gpt-6.3-astra
+---
+ doc/functional-gap.rst | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-Check LC3 presets in both directions of a voice call and with SMONO.
-Exercise coordinated sets during BR/EDR discovery and adapter power
-cycles, checking the channel assignments, negotiated QoS and transport
-states. Also check that both members can disconnect independently.
-
-The manual steps use bluetoothctl and the scripts in client/scripts.
-The four-host cases use a dual-mode initiator, two LE Audio set members
-and a BR/EDR-only peer.
-
-Luiz Augusto von Dentz (13):
-  doc/functional-gap: Document timed discovery
-  doc/functional-hog: Document mouse reports during inquiry
-  doc/functional-a2dp: Document HoG mouse variants
-  doc/functional-bap: Document voice presets and set tests
-  test: functional: add timed BR/EDR discovery test
-  test: functional: add HoG mouse test during BR/EDR inquiry
-  test: functional: add mouse variants to A2DP and HoG tests
-  test: functional: add duplex and SMONO voice preset checks
-  test: functional: add disconnection of both BAP set members
-  test: functional: add 32 kHz duplex voice with HoG input
-  test: functional: add power cycling with BAP sets
-  test: functional: add BR/EDR inquiry with a BAP set
-  doc/test-functional: List the new functional test cases
-
- client/scripts/bap-duplex-lc3.bt |   4 +
- client/scripts/bap-source-lc3.bt |   5 +
- client/scripts/scan-observer.bt  |   4 +
- doc/functional-a2dp.rst          |  18 +-
- doc/functional-bap.rst           | 135 +++++++++++++--
- doc/functional-gap.rst           |  18 ++
- doc/functional-hog.rst           |  19 +++
- doc/test-functional.rst          |  12 +-
- test/functional/test_a2dp.py     |  36 ++--
- test/functional/test_bap.py      | 272 ++++++++++++++++++++++++++++---
- test/functional/test_gap.py      |  24 +++
- test/functional/test_hog.py      |  32 ++++
- 12 files changed, 522 insertions(+), 57 deletions(-)
- create mode 100644 client/scripts/scan-observer.bt
-
-
-base-commit: 7ee714ce58a25b5c350294d80d34b7428ac50706
+diff --git a/doc/functional-gap.rst b/doc/functional-gap.rst
+index 4dfdd929ede4..0539d1c71206 100644
+--- a/doc/functional-gap.rst
++++ b/doc/functional-gap.rst
+@@ -137,6 +137,24 @@ test_gap_discovery
+ 	3. ``Controller <host0 bdaddr> Discovering: no``.
+ 	4. ``Device <host1 bdaddr> (public)`` with ``Paired: no``.
+ 
++test_gap_timed_scan
++-------------------
++
++:Setup: host1 runs ``client/scripts/gap-discoverable.bt``. On host0
++	start `bluetoothctl` with ``client/scripts/scan-observer.bt``.
++
++:Steps:
++	1. On host0 run ``bluetoothctl --timeout 5 scan bredr`` in a
++	   second terminal. Let it exit without issuing ``scan off``.
++	2. On host1 run ``show``.
++
++:Expected:
++	1. The observer reports ``Discovering: no``, then
++	   ``Discovering: yes``. The scanner finds host1 before its
++	   timeout. The observer reports ``Discovering: no`` again when
++	   the scanner exits.
++	2. host1 still reports ``Discoverable: yes``.
++
+ test_gap_discoverable_power_cycle
+ ---------------------------------
+ 
 -- 
 2.56.1
 
