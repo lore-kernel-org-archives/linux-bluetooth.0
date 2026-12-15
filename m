@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797326454;
-	b=BqbBFp/B0Y9skNKugo0Q6S1cCNUZNB7XjL94uFvFGw8K+2WMzZB24Dea5B6WBDBC17vX
-	 pRwKVaDzTSTfDjCKhHoCFk/kALlBdhDHBryS/NX/JP/6vh6LBZSwntm11MnzV695vFR3F
-	 S5GnAttH69b1z6bU91MNi6VtHnayJRUzLrtF97SNkcIzeE2sYmYm+cKtPzIgKfMsAP8wD
-	 AD/V0QXIaWVEwTAqKf7U8H6Xe6aA5b761G+QBssXo8tLR3yabNtv/Fc3manPEO619pYkW
-	 4sDcZZKbkmeB7X1FW1zbvvg/jeER20D2LgNq/apoMr/kxrJN1/ZnRzsyryTMfC10Wig==
+	t=1797330023;
+	b=eDwTsHP0N+KY3If1m8r9huX4Dq1ryZLNmQOekVYRy8IxgCQtXjqONBAXeGFxY8yw11xe
+	 TrIlu3Uluh3X5TyZm7nrJhJ2hZt+vWotpuXIQDaCTcw/hsTa/gAKZhru4ZRzG3iL+ODwi
+	 GborChZoex5Al/sQ7m/+BZm1wYNFkTB3elmaLA1TqtPS838wkX3yKudnqW9DZftCgAcep
+	 tqXo+QzgNN+gxsMZNXQGfLB5gScYmmzXlS6DQsJ9iw3c5RgnxTsFocQL0D7GLH+34T9Xo
+	 HUhrVpqab/ej8Om/y7WchD/X4RbqduEnwISk5Fo9HKU5PSRH5Qe4jxt/eGdkQVULNmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797326454;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=BWuIbSQBzHky2GQFIxHlTylOTAu7H/kbr8BmK5QqPtU=;
-	b=z7HZhJ81X6VPmBbB/+PmTSzw4t2QQHdoOWUeHr9rg6TonzK823MHTWpBKI3ZH4Mz7GzQ
-	 wLSe77ndN8LH/sNMY/ptv42OWsO42tU33YIL4/o7LcoNj1INT6RvUZG90YNXoQnzJaLs1
-	 Pa/UD3N0BUHAa/ZID0IYnJZ4AUQD7NOPFJeew4IMlsb2LgofE6Lc3azZVkH4Xkz61AGzM
-	 hCfvBeI9/r+FGgsBAfSeSb7xfz4CrHyAMrRXBiNwao8ieFiZ1pwB8yP8RbJ+6VBg912oj
-	 Ysl9MYs96jaCYBvCgiVwgGV7iSVI7Lnd9dpuOa3hi82qC24UrmiGVcVfPA5ZA/v9kUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797330023;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=876ukdughoQXmqMrEigTu6IVhE5y4GQSASycI7K9BHQ=;
+	b=xz/vHC4Iy1ic1TOfHYVdVtTfGUft9AL9sz++XRabYzWthGDTPFlsYSdA/L7FWu3q06Ys
+	 CQWv3tbj9HoxbS9JGZKkZzCCrPTGKPHBs85K7mPKJuFDiQU2rXuXF8zK9UIcAeOCsNrbD
+	 IQ1S1TiGW4huNvlxLniyjEaW+o0db8x5qQH7m8oI+2zhzuFodhmjqL1tKvEfTxcKugqYq
+	 P8NhoK1Hu/md+pqfAW4DNNzRjx8wUbl17xMOQaYx8Ju3m0PTpcRZSBu9aXl/aQpwusf+g
+	 wsRBcvDULYOAllb2OFvr3tinrgrsfJN1MWtWDZ2KN0KcklwIemj9aXgPjKPXwVi2jDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=mcvksiSb;
-	arc=none smtp.remote-ip=185.70.43.166
-Received: from mail-43166.protonmail.ch (mail-43166.protonmail.ch [185.70.43.166])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IrG/Mpsi";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6FAE606A31D;
-	Tue, 15 Dec 2026 09:20:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6FAE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2B677606A31D;
+	Tue, 15 Dec 2026 10:20:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=mcvksiSb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797326451; x=1797585651;
-	bh=BWuIbSQBzHky2GQFIxHlTylOTAu7H/kbr8BmK5QqPtU=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=mcvksiSbJ9zU3uq7meU0VmIMwDXLR8i5NXBJntr2yviLq5qGuiX6Bmi/SOY/bP0GQ
-	 brvI6LCLl7U6OtXF0pJg9wf9Nvd2r6Uf6KVOVbI97f2G83xOkSRf5XJ+45imPo+DoV
-	 hgZM3Whqupg7E/B2bcUI2RhLKUfmJMjDZH3HfeO4oTBhJ7IhA/s5y6kzv8IzpRQN+F
-	 NgfjQbXvhotXoulFR5m76FA9224O0kJbREQfxYAgF29+1Lo7OozHGQPoZuD3ZhKnEi
-	 x8QvPdNDwV7eF54YLD7fVQP1E1aUPfsTWatLJZVmsALLRMcw/jLPiEcX6nirEUS2s/
-	 zXDN5sFN5JPRw==
-Date: Tue, 15 Dec 2026 09:20:47 +0000
-To: "marton@martontoth.dev" <marton@martontoth.dev>
-From: mobrodykares <mobrodykares@protonmail.com>
-Cc: "gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>, "linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>, "luiz.von.dentz@intel.com" <luiz.von.dentz@intel.com>, "patches@lists.linux.dev" <patches@lists.linux.dev>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>, "sashal@kernel.org" <sashal@kernel.org>, "stable@vger.kernel.org" <stable@vger.kernel.org>, "thomas.zeitlhofer+lkml@ze-it.at" <thomas.zeitlhofer+lkml@ze-it.at>, "zijun.hu@oss.qualcomm.com" <zijun.hu@oss.qualcomm.com>
-Subject: Re: [PATCH 7.3 0291/1005] Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for HCI data path
-Message-ID: <OjoBytfrecrMubsFXfp6DmQH7eaj0PZ9Bb9dNQQTFt1MvCzPw0EcnuPqIMrMAO7_gQgEhDB4nHF3Kkat5OBDRyiZzvm_spSAL6cN5D1zjNQ=@protonmail.com>
-Feedback-ID: 43179369:user:proton
-X-Pm-Message-ID: f504e5285f88c0e853446130dc9405b00146ba02
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IrG/Mpsi
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 30B741F01564;
+	Tue, 15 Dec 2026 10:20:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797330023;
+	bh=876ukdughoQXmqMrEigTu6IVhE5y4GQSASycI7K9BHQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IrG/MpsiQmD9btk70keGvOUPkz51rpNaBtcefVf0QqLWplmzNJU9aMX3YlzX8+lpC
+	 RyVz+9I+w+yBt+0Gs2usTVfxXObtudNxd6s1Dlitb7C1LnJ2qxRvYs7cfylJjysEaM
+	 8TOehe2BIrvP2GU4giMy1P59f/+91BrfMOm84xZLp6shMkqeePXczqvGVSTx0w1l3n
+	 YHz7+IL+JNyc5TAU2sJ9qCVKw6rDOVdyPFBmTlNJTqFzZbO9ckharkWP7q/+k6prKw
+	 T4eSKgOcdpCAPWE7PX+/55Ob/g1jFlXl9kJ1c1QLvjWYxLYN+w9e0mlxLRG1D6mh7b
+	 4Cy97LrdJ9NHA==
+Date: Tue, 15 Dec 2026 11:20:19 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Timo =?utf-8?B?S8O2bm5lY2tl?= <mo@mowerk.net>
+Cc: Marcel Holtmann <marcel@holtmann.org>, 
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Dmitry Baryshkov <lumag@kernel.org>, 
+	Shuai Zhang <shuai.zhang@oss.qualcomm.com>, Majid Hajiheidari <majidhhdri@gmail.com>, 
+	linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] Bluetooth: hci_qca: WCN3950: Drop baudrate change
+ vendor event
+Message-ID: <mrxntm577zpy73kbmmq2zgrraotk5thj2xbraxjvj4nreplevf@qst5saziaz64>
+References: <20261214170334.2009473-1-mo@mowerk.net>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -61,56 +60,29 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261214170334.2009473-1-mo@mowerk.net>
 
-In reply to:
-https://lore.kernel.org/stable/1796755965.e9e408db17dc@martontoth.dev/
+On Mon, Dec 14, 2026 at 06:03:34PM +0100, Timo Könnecke wrote:
+> The WCN3950 sends the vendor event for the baudrate change late, and it
+> is taken as the answer to the last firmware segment:
+> 
+>   Bluetooth: hci0: QCA TLV response size mismatch
+> 
+> Drop it in qca_recv_event() and wait for it in qca_set_speed() on the
+> WCN3950, as already done for WCN3990, WCN6750, WCN6855 and WCN7850.
+> 
+> The problem was found and the fix written with an AI coding assistant
+> (Claude).
+>
 
-Hi,
+You don't need this in the commit message.
 
-Adding another affected Intel controller to this regression.
+> Fixes: d5712c511cb3 ("Bluetooth: qca: add WCN3950 support")
+> Tested-by: Majid Hajiheidari <majidhhdri@gmail.com> # sm6125-xiaomi-laurel-sprout
+> Signed-off-by: Timo Könnecke <mo@mowerk.net>
+> ---
 
-Hardware: Intel Wireless-AC 3168 Bluetooth (USB 8087:0aa7)
-          "Legacy ROM 2.x revision 5.0 build 25 week 20 2015"
-Headsets: Sony WH-1000XM6 (HFP fails); Sony WH-1000XM5 works on the good ke=
-rnel
-Distro:   CachyOS (Arch-based)
-
-Good: 7.3.6, 6.18.65
-Bad:  7.3.7, 7.3.8, 6.18.66, 6.18.67
-
-Bisected with btrfs snapshots to the update that moved 7.3.6 -> 7.3.7 and 6=
-.18.65 -> 6.18.66; the only relevant hci_conn.c change between those is "Bl=
-uetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for HCI data path".
-
-btmon shows the controller rejecting Enhanced Setup Synchronous
-Connection (CVSD, HCI data path). The 59-byte commands are identical except=
- for the transport unit size fields:
-
-  good: ... 02 02 00 00 00 00 10 10 0a 00 80 03 01
-  bad:  ... 02 02 00 00 00 00 00 00 0a 00 80 03 01
-
-  7.3.8:
-  < HCI Command: Enhanced Setup Synchronous Connection (0x01|0x003d) plen 5=
-9
-  > HCI Event: Command Status (0x0f) plen 4
-        Enhanced Setup Synchronous Connection (0x01|0x003d) ncmd 1
-        Status: Invalid HCI Command Parameters (0x12)
-
-  7.3.6:
-        Status: Success (0x00)
-  > HCI Event: Synchronous Connect Complete (0x2c)
-        Link type: eSCO (0x02)  Air mode: CVSD (0x02)
-  (followed by normal SCO RX/TX traffic)
-
-Userspace sees this as PipeWire "Failure in Bluetooth audio transport" and =
-falls back to A2DP; the headset mic never works.
-
-Happy to test the v2 btusb fix (20261213-fix_hfp-v2-2-2c796cdbe391@oss.qual=
-comm.com) on this hardware and report back, and can provide full btmon capt=
-ures if useful.
-
-Thanks,
-
-John
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com> 
