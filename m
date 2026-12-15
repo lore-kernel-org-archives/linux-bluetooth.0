@@ -1,75 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797333962;
-	b=jj+w3YJnzrgHTG4k4MIBqnWgvUy8JXKtbClxJPGDImoGSD+2m8YtQy14NQzrFoF9ItW3
-	 qxF8zvWOGO54+8hNuCRjvVhVKD3zMeCO6Z8YPqtnUt0hEqEkyaxrMeCLkQgWCL8ZQnANZ
-	 x6Hxn96l5LBVM+CMQsm8C7MU6/Ns1FcPtE0N08ezqutr0ZS92bxgwYmdAb9GkD/3VJ450
-	 5onkLqW/sv8qWMb5ip4+eN1UKPeEcwKnDRpe8ZqSeYSao045GlMXj0j558rFS1QerjlLs
-	 RfPoKWCcxPVKYl8MWGddJLZ9VhZ84sB6x0AnZ27wv/ExsNPRhhIKCdek7PQCXKQXMIw==
+	t=1797335261;
+	b=dSP5WSVMDpF1JvK06stdRqhtoF2h2oFJAZxwsbVIa3HGfBXkqejuEYbPDMa/8OlG7YCM
+	 t4R+ch8I3hYzgWny+13yGJ+r85U4AzefFAeWuHNyxUX2o13fI2lffttJPUxJR4E9bmGf0
+	 KjuIlcFfoVpTc9JfxhsPJoqKHFIA44eSFDjaBSxemmri1LVQmunASN+rI6IKZVe3Uo7TP
+	 C5iPRxlyekI80PT/1/6siFJTM9e6W5/r7W1hB3aQZqPCcWjbnLANq18XzZ7djU//JtXoV
+	 t2hL3cVC8cDr9PjtdouhG3U5K1iyg+Ah+Pw7Ybtp22FVMPRl263zGZm9cXPfpF74cxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797333962;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=AE77HWue0pqjdtBgJUFtOfizZ64WzRe2Jpd7YwmXoeE=;
-	b=E1ND/szA2+R0AsVeSGE6y1nZo4WAFFf8sBjS0RZ+JkxdVOXxv4TinBOvPpYhHmiATYYS
-	 XCzEGnm/qpEy5AsJ5ZPonH5ntkfobvLCp3VBIKxr+5AnoN0xtqA97Ik4E6R21jNOxcs9T
-	 naU4b1pzjtaZVl7TCAO0LYgY9xiffEuX/f2n/fHuDFMT3fmHuY56ldJmeDEnsOqqYgV3j
-	 rVj9OXnuOZxEjT2wHpiNIP5T9XxZ9LqRY6dSTLiP7I96ggVb5G2DYLen7fO4Mdd38wl8L
-	 0sdW4R/ryrta2KGunItdRRh8i1304OiBTHMd9u5fgXh8UGeTLe5SVFTykn4a601/eRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797335261;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=svKZRGqki21l+BBQCRElj274cFvH8aisieurYWZQZSs=;
+	b=QGJ9lNrSybT/LVPBGsisEnKDshj3CjRvxfI6gRVq4XJ8DfS59yg9M74Ry+f++uBr+hON
+	 lc9MBlb0AXsGt8YgPYqjSC3/axy9TmlFSzLy+CphjZdoFKYOvKpqW868sKhgX46xfAnLh
+	 h0o+7mb7pJke5tT6WZiJ73Y6EseGQaXzjwKD1eUngNMQ+sFzEuIcFtxdBhqoAOAuBa7E3
+	 wGg9JZFhZgeEpxIkntZaXRcX7oyjYdd64LUKEIeV8FHBvhsWP5ZPBQrmHz5NBIZZ6SQTZ
+	 qjyhVpDepqiRhDqZsB6Xup9tqYOl1ivQo922b5zFFVcgpxyV3pJLPuUuywwYCb1hIgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=M4TLBVVV;
-	arc=none smtp.remote-ip=188.68.63.166
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=RMjBZJPI;
+	arc=none smtp.remote-ip=185.70.43.20
+Received: from mail-4320.protonmail.ch (mail-4320.protonmail.ch [185.70.43.20])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A48AB606A33A
-	for <linux-bluetooth@vger.kernel.org>; Tue, 15 Dec 2026 11:26:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A48AB606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57DC8606A31F;
+	Tue, 15 Dec 2026 11:47:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57DC8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=M4TLBVVV
-Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jpZTB5NSWz47dD;
-	Tue, 15 Dec 2026 12:24:46 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1797333886;
-	bh=76mvXVO7sbBzanX90R7SX928pDzUa1MjhOkkgmnFRhk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=M4TLBVVVkQN5dS/Y0lnDmluF8+AqeZvKSqMox1tIpHzaW9BCnkzAMMzudoAnDNU9r
-	 xQhuxtJFJmYnLyT2QkRlkGsb5u9B5En2y3HWAD2GcAQILK92jlffWBWhNwOTjHPhwI
-	 l6PgGC46NIeUymsJbi00VGJLBON/lbTJ+PS3azn/ym1nab1xOPa6gBR9IJSuuiVXE6
-	 Jzrt8Pro3lVv1weyQpiwhWNCjBV3hjp1LaBjTwu4cwcy0jxE8277/zA9LVfTzw4iWV
-	 P9H7ZYuLgKKu1miCm1/refPt9Enjqn/XexRftC45HJ2T5uQLzBmVHVbrJywqi5lMcp
-	 zXh101lLXXLxQ==
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jpZTB4gBPz47cC;
-	Tue, 15 Dec 2026 12:24:46 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.898
-X-Spam-Level: 
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jpZT9651Zz8vKB;
-	Tue, 15 Dec 2026 12:24:45 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 0F2905F792;
-	Tue, 15 Dec 2026 12:24:41 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <f703b15d-eac4-4967-b0c8-204cde7b7b13@leemhuis.info>
-Date: Tue, 15 Dec 2026 12:24:40 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=RMjBZJPI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1797335258; x=1797594458;
+	bh=svKZRGqki21l+BBQCRElj274cFvH8aisieurYWZQZSs=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=RMjBZJPI/odwZfGTzkTykZSDNDfmCfFHQYWzgTr5V/Zc8lSMakZ+TMdA6G+7kwbfc
+	 +clls/1tN0RY/CQeWAYQot2viD3Uidd9CC9RAdPX7RHfvDyC8orkfhZROT9KylIjrW
+	 JGzlMPpIoOdh1ipEpU3WXRTVrqnIDMogAtLfPq+FOlYJpC5lpU/m0n5GxIKxvN8puB
+	 wzwCM646RyTY4VOgfbD7k7V/AOhRdStBBG/y4Kf+aTZuhV1eb84hXkQX/nvodfQhsC
+	 hwabqZOibN9VH9EHkdQYd21Pft7AAEKub0fhg8jXSTYeP7Vfvb+WU+Xd23f59RA6MF
+	 3BcEOhdKPTKCQ==
+Date: Tue, 15 Dec 2026 11:47:32 +0000
+To: Michael McAllister <me@michaelmcallister.org>
+From: Yun Wang <arsenova@a7snv.com>
+Cc: marcel@holtmann.org, luiz.dentz@gmail.com, linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, brgl@kernel.org, zhaojinming@uniontech.com, stable@vger.kernel.org, regressions@lists.linux.dev
+Subject: Re: [PATCH v4] Bluetooth: hci_serdev: Unregister HCI before freeing the TX buffer
+Message-ID: <20261215114701.4050742-1-arsenova@a7snv.com>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: 0a935dd689330ef77826953e5113c6b78b8db637
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -79,152 +61,56 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] Bluetooth: no MGMT Device Connected when encryption
- completes before remote features
-To: =?UTF-8?Q?Utku_Helvac=C4=B1?= <utku.helvaci.tux@gmail.com>,
- linux-bluetooth@vger.kernel.org
-Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
- Marcel Holtmann <marcel@holtmann.org>, regressions@lists.linux.dev
-References: 
- <CAAjxo7GbpbPe-TXto73g0n9bXZ8z3LeOF7OB-+DWzR7zLWJ_KQ@mail.gmail.com>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: 
- <CAAjxo7GbpbPe-TXto73g0n9bXZ8z3LeOF7OB-+DWzR7zLWJ_KQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: <179733388137.3093273.1927743785039821902@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 0F2905F792
-X-NC-CID: xwtVWS6Y/vAi8pzSRXVKyWR8G1guZQuGgXB/DWAo3rs/WhksSlM=
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 12/3/26 20:58, Utku Helvacı wrote:
-> 
-> When a paired BR/EDR device sets up encryption before the kernel has
-> finished reading its remote features, the kernel never sends
-> MGMT_EV_DEVICE_CONNECTED for the link. My TWS earbuds do this on every
-> connection they start themselves (after leaving the charging case):
-> they authenticate before Connect Complete. A2DP, AVRCP and HFP all come
-> up, audio plays and the battery level is reported, but
-> org.bluez.Device1.Connected stays false for the whole session.
-> bluetoothctl and the desktop (Plasma here) show the headset as
-> disconnected while it is playing, and pressing Connect in the UI fails.
-> 
-> It happens on every such connection, on 7.2.15 and on 7.3.6. Other
-> devices that connect on their own to the same machine are announced
-> normally, for example a DualShock 3 over BR/EDR, which is not bonded
-> and does not authenticate.
+On Thu, Nov 26, 2026 at 06:59:41PM +0000, Michael McAllister wrote:
+> Unregister HCI first, before clearing protocol readiness and cancelling
+> write_work. Skip the HCI flush and close callbacks during unregister;
+> the transport teardown frees the frame and closes the protocol and port
+> once setup and HCI close have finished.
 
-Thx for your report. Not my area of expertise, but FWIW, there is a fix
-incoming for the change you identified as the culprit. Is that maybe
-related or does it even fix your issue?
+This also fixes a crash that is new in v7.4-rc4: unbinding hci_uart_qca
+while the controller setup is still running.
 
-Bluetooth: hci_event: Fix not emitting Device Connected event
-https://lore.kernel.org/all/CAAjxo7GbpbPe-TXto73g0n9bXZ8z3LeOF7OB-+DWzR7zLWJ_KQ@mail.gmail.com/
+  __mutex_lock
+  tty_lock
+  ttyport_close
+  serdev_device_close
+  hci_uart_unregister_device
+  qca_serdev_remove
 
-See also: https://github.com/bluez/bluez/issues/2485 (or is that even a
-report of yours? then sorry!)
+Since 45e28b01e4d0 ("Bluetooth: hci_qca: Don't use the serdev port after
+a failed reopen"), hci_qca sets HCI_UART_PROTO_READY again when setup
+reopens the port. hci_uart_close() then closes the port, and
+hci_uart_unregister_device() closes it a second time because of the
+proto_ready value it saved earlier.
 
-Ciao, Thorsten
+Tested on arm64 QEMU with KASAN and lockdep, hci_uart_qca bound to an
+emulated WCN3990 on a serdev UART, up to 10 unbinds during setup per
+boot:
 
-> State after such a connection (kernel 7.3.6, BlueZ 5.88):
-> 
->   # hcitool con
->   Connections:
->           > ACL B8:F7:A5:xx:xx:xx handle 256 state 1 lm CENTRAL AUTH ENCRYPT
->   # btmgmt con
->   (empty)
-> 
->   org.bluez.Device1          Connected   false
->   org.bluez.Bearer.BREDR1    Connected   false
->   org.bluez.MediaControl1    Connected   true
->   org.bluez.Battery1         Percentage  100
-> 
-> btmon trace of one such reconnect, trimmed to the reconnect (attached
-> as trace-reconnect.btsnoop, plus a decode of its start as
-> trace-reconnect.txt):
-> 
->   > Connect Request                      #2   337.626
->   < Accept Connection Request            #3
->   > Role Change                          #5
->   > Link Key Request                     #6   337.772
->   < Link Key Request Reply               #7
->   > Connect Complete                     #10  337.914
->         Encryption: Enabled (0x01)
->   < Read Encryption Key Size             #11
->   < ACL: L2CAP Information Request       #12
->   < Read Remote Supported Features       #14
->   > Read Remote Supported Features       #21  337.927
->         page 0, "Extended features" set
->   > ACL: L2CAP Connection Request, PSM 1 (SDP), then PSM 3 (RFCOMM)
->   < Authentication Requested             #53
->   > Auth Complete                        #58
->   = bluetoothd: Authorization request for non-connected device!?
-> 
-> After #21 there is no Read Remote Extended Features, no Remote Name
-> Request and no MGMT Device Connected, although the headset goes on to
-> open SDP, RFCOMM, AVCTP and AVDTP channels. The trace runs 12 s past
-> the reconnect and contains no MGMT event at all.
-> 
-> The headset authenticates during connection setup, so Connect Complete
-> already reports encryption enabled. hci_conn_complete_evt() then takes
-> the "Link key request completed ahead of connect request" branch and
-> calls hci_encrypt_cfm() while conn->state is BT_CONFIG.
-> hci_encrypt_cfm() moves the connection to BT_CONNECTED and calls
-> hci_connect_cfm(), which is why the L2CAP Information Request (#12)
-> goes out before Read Remote Supported Features (#14) is even sent.
-> When the features arrive, hci_remote_features_evt() hits
-> 
->         if (conn->state != BT_CONFIG)
->                 goto unlock;
-> 
-> so neither Read Remote Extended Features nor Remote Name Request is
-> sent, and those are the paths that end in mgmt_device_connected().
-> 
-> bluez/bluez#2485 (closed by the stale bot, not fixed) has btmon traces
-> from two other setups showing a variant of this: an Encryption Change
-> event arrives before the Read Remote Supported Features complete event,
-> with the same result. Its traces also show host-initiated connections
-> being announced normally.
-> 
-> The fallback that used to cover both cases, calling
-> mgmt_device_connected() when ACL data arrives (in l2cap_connect() until
-> 333b4fd11e89 moved it to hci_acldata_packet()), was removed by
-> 55abbd148dfb ("Bluetooth: hci_core: Fix calling
-> mgmt_device_connected"), first in v6.13-rc1. With it, the headset's
-> first L2CAP packet (#16) would have announced the connection.
-> 
-> So this looks like a regression from 55abbd148dfb. I have not bisected
-> it; the conclusion comes from the trace and the code above, which is
-> the same in v7.3, mainline master and bluetooth-next as of 2026-12-03.
-> 
-> #regzbot introduced: 55abbd148dfb
-> 
-> Environment:
-> 
->   Kernel:      7.3.6-zen1 (EndeavourOS/Arch linux-zen), also seen on
->                7.2.15-zen1; the functions above are identical in
->                mainline
->   BlueZ:       5.88 (also seen with 5.87)
->   Controller:  Intel AX200 (USB 8087:0029, btusb), firmware
->                ibt-20-1-3.sfi, build 193 week 33 2024
->   Headset:     "Link-AP01" TWS earbuds, BR/EDR; A2DP (AAC), AVRCP, HFP;
->                DID modalias bluetooth:v004Cp2002d843D
->   Audio:       PipeWire 1.6.12, WirePlumber 0.5.19
-> 
-> Other reports of the same symptom and log line:
-> 
->   https://github.com/bluez/bluez/issues/2485
->       btmon traces attached; Fedora 44 7.1.12, Ubuntu 24.04 7.0.0
->       (Atheros USB), Debian 13 6.12.111 (Intel 9260)
->   https://github.com/bluez/bluez/issues/2056
->       Fedora 43, 6.19.11
->   https://bugs.kde.org/show_bug.cgi?id=515015
->       Fedora 43, 6.18.5; closed by KDE as an upstream problem
-> 
-> The full btmon capture is available on request, and I can test
-> patches.
-> 
-> Thanks,
+  v7.4-rc3:                      no boot hit this crash (12 boots)
+  v7.4-rc4:                      4 of 4 boots crash
+  v7.4-rc4, hci_qca.c part of
+  45e28b01e4d0 reverted:         0 of 4 boots crash
+  v7.4-rc7:                      14 of 14 boots crash
+  v7.4-rc7 + this patch:         0 of 8 boots crash, all 80 unbinds
+                                 complete, no KASAN or lockdep report
+
+The patch should also fix a hang that 21139b3ac62a ("Bluetooth:
+hci_serdev: Fix use-after-free in hci_uart_unregister_device()") added.
+Once HCI_UART_PROTO_READY is cleared, nothing is sent anymore, and setup
+waits forever in qca_set_baudrate() for txq to drain. On v7.4-rc3, 2 of 8
+boots hung this way, and 0 of 8 with 21139b3ac62a reverted (both without
+the debugfs_remove_recursive() call in qca_close()). With backports of
+your patch to 7.3, 6.18, 6.12, 6.6 and 6.1, 0 of 40 boots hung.
+
+It would be good to have this in 7.4 final.
+
+Tested-by: Yun Wang <arsenova@a7snv.com>
+
+--=20
+Thanks,
+Yun Wang
 
