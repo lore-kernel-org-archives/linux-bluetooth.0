@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797358548;
-	b=Si1EiKy1y54fi+vgXA88kDFTHq/AbEpVi0u71bXdU0w1ZaKVFAjYykNcvi+AMiJl+D4Z
-	 W/B1INidbrI5Ii37iGYnPNrUE9CQFp6cpy7+0oHWnTj0MPZqKeDkhOE8tzDjaOPGKer1m
-	 JF0HHM/NRmy8ySJm2pzCZDaVM5czfM3+HMqw/D8NCRl29okZVRnIrOJqJiRI6CMJP866l
-	 lIlYr4zJwafcwpzdZ6PmwvHbTsNsKy9wKOb+hfjw4IOdctus8SSTbd+nC1dWUXXXJRH4y
-	 GZy5sf0oj48nqTI/JedARegQPB+4hzmE84w1iClT6/vvz8sMHUzZDa8gped1VMK2VbA==
+	t=1797358549;
+	b=dh59AsruvHBC6gW29NnIHaOjC8LvA6mOpS/+wErweGpZRnoP26FNxb9RyQ5g7jh8qFag
+	 LcyEnJQNQiEbnqLDmefrjHHay6o4sh0RCsa4r8Tmeay80JvOJD3ZL0QaybvbGKL4GL5pt
+	 kiDcYBfteFTieZtBnVjGlr4A2IxGfcdE+HPi3tuv1/0oWn8a2kc9ds8XNEZrfDwE6koj4
+	 3NVa+sVuonCqLbH3kMECim3fkUOWfsOfXryNCNs35K9JDUKa0OobfOaOnSiyb30kUCBl7
+	 txXr4GYDI3X6zGf6uWpaT6xW5ln1cL9+VoXIjJgLo2w7ThtJ1Fp+Jxnar+5g3u8u2fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358549;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ZZnEx85GA9rzy0Cjf7w94TDOV1k/CgvFGXrAwwv1A4g=;
-	b=4O58OyT4J14x6eossDllGKWW6waaAH7aKP4wOsz7+LhDRKuFyTtGCzUsRsQriXnXncVo
-	 RFLxdyQrMhH1oOI2N9/IRfqaOYqfiPFw50lblZLUAOUPOcDAfRfuzl1N5OEYAF1tjzfGV
-	 UAbtYCViI1F7nYMZYh5ffDOcRY6ysf8RDRwD9j1VvqHM8ryeJANkpbc6kRwZqbhJ3Mriz
-	 DuIT5LRmnuyBZpJ6bkKsDFAEiRp4o2IgjDOyP3mgJoSYXAyaXhm97X0ItU4hHMGcdIYqH
-	 1IsEI1x90ne51V6o4C/lVt7ZZnEyUwIqf1DyS83lL4oDHJRkCyHAgPD9PJq/anKKIOQ==
+	bh=cUlMRLtXSTsfTl8HAgDzPW5td5kiz3kmyjCWC5cN8Mk=;
+	b=4EXflmQ/oTIcfQ2BWyb8b0Y637NsTv7pv3m313wyCGDPKi29bUH5TGWAOlSN/X1sY0ts
+	 m27LZdvFqS+asnzAEo6E6/rX7m+QTxHrHGjzS5AKTj8QcEv16UW+irFXwApR5JS5pU4Tj
+	 ok/XSNHvYgvZVxNU5Kccfz3D/NoRbzZH9tVTJlJQGNaUydruHOoV/aHoyz/rlfskJraDY
+	 InLL39m0Jy9FgzMBRxKiH9ZZe9qVc2m620fZajal0SpCNHkxFVNEsQ1cSqCGLiRCVoQ/5
+	 OjgnclTSgAkh8/gz+pMIbUW3nGJLruakER3q5OIn4ZacJAjfVgaPXhMVWuVqDwyRolA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qSh4kJmI;
-	arc=none smtp.remote-ip=209.85.221.176
-Received: from mail-vk1-f176.google.com (mail-vk1-f176.google.com [209.85.221.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qmZ067dZ;
+	arc=none smtp.remote-ip=209.85.221.181
+Received: from mail-vk1-f181.google.com (mail-vk1-f181.google.com [209.85.221.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BB04606A327
-	for <linux-bluetooth@vger.kernel.org>; Tue, 15 Dec 2026 18:15:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BB04606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 294A5606A324
+	for <linux-bluetooth@vger.kernel.org>; Tue, 15 Dec 2026 18:15:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 294A5606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qSh4kJmI
-Received: by mail-vk1-f176.google.com with SMTP id 71dfb90a1353d-5f0253fb411so373169e0c.2
-        for <linux-bluetooth@vger.kernel.org>; Tue, 15 Dec 2026 10:15:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qmZ067dZ
+Received: by mail-vk1-f181.google.com with SMTP id 71dfb90a1353d-5f04986986aso374143e0c.2
+        for <linux-bluetooth@vger.kernel.org>; Tue, 15 Dec 2026 10:15:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797358547; x=1797963347; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797358548; x=1797963348; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=ZZnEx85GA9rzy0Cjf7w94TDOV1k/CgvFGXrAwwv1A4g=;
-        b=qSh4kJmI5FTQcLMJZo5I1tNlKep6D0A2dBnx94bgPxJZPhMqCYTXbEO/yGILwyviDN
-         U/T4WUuRjgOXOk4Juom48ZcetB0tibP6jkc0WcNqQEZIGlaTavCzHQ0e5Ln/ZnmLWLg3
-         IglNHJsrGuwu0pMgGpVyjDNOL8DffKfCsev1nAbxcFSm8KJiIMBT4LeFq08LIthWq1iY
-         7fDxmaE4RDd7tJLrgyAZkt4MfEIb9r5ordjXTy/PgjfdQn0gE/QZZt+xshYS5KM0u7QA
-         cf0SzPgr/DNbgb6rl+2lmfnZ5qbe6jqd320XxIUXcjAuRbx4R28VE7cShOjjem7VTdMN
-         75mg==
+        bh=cUlMRLtXSTsfTl8HAgDzPW5td5kiz3kmyjCWC5cN8Mk=;
+        b=qmZ067dZFWY0gcvmx6D2koqp3BVsbyafVGfrIVoeQIRCSDcF3HoZ6fDqti3Uyv8CMs
+         y7tKn9jJxBHg9NLGlw1oPUVVo2HHHtSH8jz/uAdAUI7IDIIQ6VhmyxkdybF01eVcXdI3
+         7ZTxAXYP7lZdx0KWQskyJGByWPP0oqArYCO4+LLvFcw3u5afWlkRvnY0SEm8R5OFkTXI
+         Yp+IaU1pTmyFTh+WWwYUmkzWybiUB1XW55eBUArlwTj7iomqYs385zaiIM6QmHbUhjtj
+         rntdrR7V0ZOECxH1gYOA0/+BgoO09JjkMqbyAd3dEMqH9O8F2Pa2CgV34eSk2D2JOgff
+         PbpA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797358547; x=1797963347;
+        d=1e100.net; s=20260707; t=1797358548; x=1797963348;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=ZZnEx85GA9rzy0Cjf7w94TDOV1k/CgvFGXrAwwv1A4g=;
-        b=w1I5rlmmX9RZfsvayFVT0k/vU95gpg+Us/279gI4RAE1bCuQ2PV8JS7Nz14nnDHs9I
-         7M9gWl7YOdmvNhKqSNQdDCEVt6iM8v5tllKtTbirMMRhSapckgB2x61W5HfrXdOkhzKT
-         PYDzFRxQAw27DnUxkRRMOxkODYvjGCn7wME3A1nIz/D15pOUiaKXywS2zl+IVl7BjYXG
-         ifqnKUK8uZMNkNP9zCbQGDGEC2GyrbcDtORmyZfwaDP/xDle3bjAHkXRSMIvDC0QxiWZ
-         yS2lQl/HYolNzTwclPIz9Rl8P4q/bc21aLHJca4C0DyenLgjUwYiPlZETaem90H2g+bG
-         t9UA==
-X-Gm-Message-State: AB4q+uHGb1OsT4+I2Gs0Ik2dVse07MCDEuZzDLZNvdZst9M/vT+gPRjD
-	WxFVME23KzUHKaWeAlZRVOmFHK6Y9XzWLEyFvDj4nSKlNK8IVTDmhzgbPajEG2t8v3g=
-X-Gm-Gg: AZFdTZefAPcegSJIw4MhVHk4ghCxD1fSUQKVuZJ9Ek9b5oeDYDxkNMpRsm1oCiDGVUK
-	AJ68strQYSBnAR+A2gDPF/EveJ0MwMRI7RMcGFs1dKfdg3/R3060qhzuBkxifh+Rs/5EOPT/cgP
-	VOpkkCetWLlFpnBUYiPcFLgnXEVLny6U5WiaR43WbCNcwljR9GDij9ftV2lgcaYnwmkrXl3cBSR
-	79jUq914TyRSma4qYYJ72rvnvHmKOEZduSYOZAB6RjAZyw2eN7PLoJMKcEZVKQWYywHbkHNxrx4
-	S1MpT8mnEpmuG8Kn9L32d47hbpGVwTbLrbFPOEOEZ1S9GdIFiSgXoE6opOCJ2Ko0hzH6pbylGh6
-	/5csiJN7VpSkfnqBx+CljNhGYv0cJJbs/QTkx9qNLXYU4NZv1jcuNBuevSIZI9sgvkVTu9ZYqzu
-	PVmI4w5qKpR3+mIbv7GNS+PHZzDbsYbKSCfjFDndTt6x+zfgyyE+T3W7qcJy1bH0eor7Gluz2iz
-	GbzH+5q9+JoXhgcAfdMF+AxIA8FZ+fyyv+D9JjBKFNTxFYWy47TfrXrBxzjhZ7/f6GaPu1618GD
-	2dfebmlNdhMARtTZyeAstAWtsZKk3FdxSjTTV39kCHWjo4zwM/l5vyFEfg3UOdAw5ewClakejBS
-	3A1DrbvQRr9hwtviOsSAHtvhX2IGAklKwVCtnwQWe368pZq1jzt5Dikc=
-X-Received: by 2002:a05:6122:4a11:20b0:5f0:424b:dbef with SMTP id 71dfb90a1353d-5f1ab57a36dmr251054e0c.8.1797358547015;
-        Tue, 15 Dec 2026 10:15:47 -0800 (PST)
+        bh=cUlMRLtXSTsfTl8HAgDzPW5td5kiz3kmyjCWC5cN8Mk=;
+        b=2lQJqf4QJlf9+R/w7cqMIEz4NsfcPbEUxpz2xFKDBfmldvstSwoTzLx1lrJ2869usY
+         RhfnrRKN8lkM2Zop+1QNzpTKJsAV4A1N+vmA5jGgKzHYjnXfbhdvLXhDL5bR8+QZXfTN
+         ncY1QlXSfUm7os9GD2NbW34jXUYsTloZ8iNmgxUNN8JPng8QxLHXxuDZLaDSlMMxQJlH
+         WCXMNlsZ+sCssBxyGG0F3kRX++UeiPGWqWJ6afjfMPnD4l1MF6XAUW0cBw5vZEAiJeVJ
+         o8DNXcxhMfF7Wdx3zzq5jjlvuSHwDMjR3Jv1Ny1ZGoeU/FSnjVQN9kODEAoY06pnA+U+
+         K5Ig==
+X-Gm-Message-State: AB4q+uEN5CbR4BHiU27EkugOSqk7plDw38rHpdtlaLGOHAbmH3lkUqcx
+	RWgghiBv1bOFQWe44kzfqoK0pz9h5/JzgQTFL5YVlfaVjUFLE/lY5L5jK4nItaxrHio=
+X-Gm-Gg: AZFdTZflL3kpU15AkaIFRk9gnmyCJb8LC2pPBySixRKE6gjjIXJ5QzTMBf3rnqsr681
+	oyFcV7HshSCQ5hr6ZUb9+cEKljERxAVI2gYtvXxntAup9hODHRPyYzzbVsaIg4eM5QmuJi2qi7L
+	AhMuj5vl8LKYc547Ctpn+raxOVZ8Lkw6gPonHVhn7C23KoAR9d2xOuVeed9m5rIiKjuIZtbc5g7
+	a3VXqooyveVJTxXjTGDJDpBv3SgkS0kYNM4+pvDZsYfRhhAAUD1gfLsdFXhDmKM11fuksMVXqJC
+	wZMSjFcz0FGfbE+0snrFxyx49yz8GP6GVnsLzDiI0V5sfIOwA0DYXgO76d1QKcYjeeiL5QRvAsr
+	oSxtbcpexjb6sBVjnATZrfYYaBwEhH7w1/olrrY7g+TGdORgD2DqEElG5UGVvkKO24PyS/XZz78
+	dB0JqKXW3950bw8F66itbmbc/xbe9Nr0nJHZayJLv01vWRGxb5VT9khyamy8lX9S9HjqJE1/FfO
+	dG4A3kY354V0N7ODq/7VoY5naqFSOaiiD4VPIn2NQTRTSaEfMhoH6SNuiKolLxNiLDrYDx3Haxg
+	ObFo+Rxvs9s2W2Ug9YgrI+ZzaYmgvDd+GZe77JWNuSwtDbDg5Nk5JCJJt6p/e32W8JYh0SCwKgT
+	wyuqhwn4WOkRtb6qtx6T+FeEWDdJqIUqdTXnfSlQKqsrPVE8PvEXV4A0=
+X-Received: by 2002:a05:6122:8d5:b0:5f0:4b46:683 with SMTP id 71dfb90a1353d-5f1ab687238mr486976e0c.7.1797358548068;
+        Tue, 15 Dec 2026 10:15:48 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1a1b357c2sm738982e0c.17.2026.12.15.10.15.45
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1a1b357c2sm738982e0c.17.2026.12.15.10.15.47
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 10:15:46 -0800 (PST)
+        Tue, 15 Dec 2026 10:15:47 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v1 09/13] test: functional: add disconnection of both BAP set members
-Date: Tue, 15 Dec 2026 13:15:21 -0500
-Message-ID: <20261215181525.1730655-10-luiz.dentz@gmail.com>
+Subject: [PATCH BlueZ v1 10/13] test: functional: add 32 kHz duplex voice with HoG input
+Date: Tue, 15 Dec 2026 13:15:22 -0500
+Message-ID: <20261215181525.1730655-11-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215181525.1730655-1-luiz.dentz@gmail.com>
 References: <20261215181525.1730655-1-luiz.dentz@gmail.com>
@@ -100,48 +100,49 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-Stop each member advertising before it disconnects so the initiator
-cannot reconnect to the first while the second disconnects. Check that
-both transports disappear and both bonds remain.
+Select 32_1_1 on both endpoints and check the interval and SDU size
+on the active transports after keyboard or mouse notifications.
 
 Assisted-by: OpenCode:gpt-6.3-astra
 ---
- test/functional/test_bap.py | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ test/functional/test_bap.py | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/test/functional/test_bap.py b/test/functional/test_bap.py
-index 28d73439177e..0b87c429dbf1 100644
+index 0b87c429dbf1..e24be0f17173 100644
 --- a/test/functional/test_bap.py
 +++ b/test/functional/test_bap.py
-@@ -1707,6 +1707,28 @@ def test_bap_unicast_set_disconnect(set_hosts):
-     info(initiator, host2, [rf"\tSets.Key: /org/bluez/hci0/{SET_PATH}"])
+@@ -2002,6 +2002,7 @@ concurrent_host_config = host_config(
+ UNICAST_STREAMS = {
+     "music": ("bap-source-lc3.bt", "bap-sink-lc3.bt", 2),
+     "voice": ("bap-duplex-lc3.bt", "bap-duplex-lc3.bt", 1),
++    "voice-32": ("bap-duplex-lc3.bt", "bap-duplex-lc3.bt", 1),
+ }
+ 
+ # HID devices, with the reports each of them notifies
+@@ -2028,6 +2029,9 @@ def test_bap_unicast_hog(hosts, stream, hid):
+     initiator_script, acceptor_script, cis = UNICAST_STREAMS[stream]
+     initiator = start_bluetoothctl(host0, initiator_script)
+     acceptor = start_bluetoothctl(host1, acceptor_script)
++    if stream == "voice-32":
++        set_duplex_preset(initiator, "32_1_1")
++
+     pair_le(host0, initiator, host1, acceptor)
+ 
+     transports = list(expect_transports(initiator, configured=True))
+@@ -2052,7 +2056,11 @@ def test_bap_unicast_hog(hosts, stream, hid):
+ 
+     # The stream is not disturbed
+     for path in transports:
+-        assert show_state(initiator, path) == "active"
++        props = show_transport(initiator, path)
++        assert props["State"] == "active"
++        if stream == "voice-32":
++            expected = {"QoS.Interval": 7500, "QoS.SDU": 60}
++            assert qos_values(props, expected) == expected, props
  
  
-+@set_host_config
-+def test_bap_unicast_set_disconnect_both(set_hosts):
-+    host0, host1, host2, initiator, left, right, transports = set_hosts
-+
-+    for member, host in ((left, host1), (right, host2)):
-+        # Stop advertising so the bonded initiator cannot reconnect.
-+        member.send("advertise off\n")
-+        expect_all(member, ["Advertising object unregistered"])
-+        member.send(f"disconnect {host0.bdaddr.upper()}\n")
-+        expect_all(
-+            initiator,
-+            [
-+                f"Device {host.bdaddr.upper()} Connected: no",
-+                r"DEL[^\r\n]*\] " + TRANSPORT.format(dev_addr(host)),
-+            ],
-+        )
-+
-+    assert list_transports(initiator, (host1, host2)) == [None, None]
-+    for host in (host1, host2):
-+        info(initiator, host, [r"\tConnected: no", r"\tBonded: yes"])
-+
-+
- def discover_set(source_host, source, left_host, right_host):
-     """
-     Scan until both members of the set have been found.
+ @unicast_host_config
 -- 
 2.56.1
 
