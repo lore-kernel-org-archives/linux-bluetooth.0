@@ -1,70 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797320641;
-	b=Z/NRzCyfaPOBh8pXmvmA4nI12HnCXicsoncqWbIFmHSt9zkF4tVDpv/JOGlYGIE67mhj
-	 R4R1NoA70qY34r8adt0qXtzbWRubept6hGmbQY8K8RFJSlBLpuuMd7JvtUVVYA+UFxf+W
-	 MGuw00ac/uNdy+1VAspCffWoSIT/ue5hMomT+DutcnNBGJMdetkF2VCpTwsOext4cCjZ4
-	 RvPAgJVT7Of1uHDgmChdcf5iJ68RAmvk2AznwAxuQy6pdFQtsS8fkQ1sppe2EwW1jvk8Z
-	 SYnGZ473AWw5FaTF7XHfNzeYgQKC7S8my4Nq9Arp8FQt8W8Qd5GBYTVSYaIt6Gxa9YA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797320641;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:Cc:
-	 References:From:Content-Language:To:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=fn1Xo3C1TYDdT2rP7Uea9r4FOUjYykSqs2Mz6+Vo790=;
-	b=MpjcCPLtxV+ORftdUe35IYORyuPxoTuc10dwsmMhY+jvJUCENdaGKMoG5xlyyfrz9MnF
-	 enLHES4zyEffJ1atcXFzGg/BD+zAl3DQoSCsJ4cBqCRP+N0CmC7qEsIudbVkbR5PWFzQq
-	 mcPz3kdkIedjFQHOqKUpxdYj9hkMLuDoircAdUR46dds1gVSQCRqw+7MqlWahdZxabuuk
-	 4lTtbVT4PXDwmtR7IKDbQuLaKivEifS52wMwpcZOF94uHM+Q40+3Rw6MGIfblh9gcYUQz
-	 gCSRXyOyqtcv1HnBaply6CyrmDXINZ7p561Rl+EEfXPNVxiO5Voxg5VqSbhynrsBN5A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=PDj24fTI;
-	arc=none smtp.remote-ip=188.68.63.174
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.174])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797323533;
+	b=lqizxacY3gDELT7wPzy0nrvrnpsBZ/VTOR8TOR2VBhdBsW3AtK6XG7SOZ6V+3VR3W3o4
+	 BkplH3Ubb5jFsL5XUmpFIqWubuFgul7ReXT2jTI/1+Pt62IRf1tVeRxJhqNeFddO3aTXU
+	 iocY7pEyzrj4c4oXQ2naCYoF4hT/V3xUUieWQN4NwzDGlKaeIvhof5rpKuJ6rbg/c/ti4
+	 azuEKhXeziXMbqv0jpwKvGmxL4sljOI9oLRUg5OZepGrxkuzkRZzif5EwtaaJeQjqslnV
+	 ViUBfmiTYohHkhJY6ryuSE5cOw4QrxhK0nGMUeGbJZIN2C4nhzZFmKlFg3zLJtkXVag==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797323533;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=4FSYxEd2bjLXdf8VH4TcrDaTI6ERlFU3CmIerRHqLR0=;
+	b=PMFyzykVdVkkgMViLhYsQkdEyOgQ1qUJFXeu8XSTx9CmFpvKTROlhzvut2zmoDbaot96
+	 hMRwxsJESsvb0idLUxTvb0ImiJrgtjBHhIhT5CCfjf0uKSYzdZGID2MIrlQzM3xTbb3PB
+	 KPMZ1PD+S6D0ufGtQJudcbIQ1iFjF/YTpd4cLSJANwEvLX8GTPu7BaTHAevWkTevx2xnY
+	 TgzAmjqEUHwjB5s+qaEggYttSSbL6Xz1y3Mr1DDI4zcTn8FdqMYoNPthS5R9dennGiDj/
+	 GOsBmOtefgPdNu/MEb2HNbJBEOhEbUx5ZTm5mi/5xb3FWqOPW0tB4kObGyKMACAsCmw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eoKwo43S;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3681606A68A;
+	Tue, 15 Dec 2026 08:32:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eoKwo43S
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797323532;
+	b=1xRv8flRsIGVb7yxV6Ozy55FqyoLRGzn3Uf9uOmM/d1+GV3IyA1KE1NaeUxta+zTYUDs
+	 SqHF7vmwqYn2X89Y/hgxuLbZPu11nnETdLe3N0Z501FOAl3shj+cNNeMKV0JyNVGo8PzN
+	 ZhlxSCmMPLaJhqE8EjHEjJRltp2TuxiDt7weOesACnjoLwNEGImDJw7/AAgtx2dJqDpLX
+	 47B31gpddNvYG8r4t6+9Hc5fndZCRclMsUCm79ZV4fg0fI4c73CRbeSfWaLIpSZatQXRf
+	 2yt2zToYu/RItDzR1D+xjk1vH9CP9XmPENWqCxMkQo3QL/JDqGN5qVJuwV2tJALTwQw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797323532;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=4FSYxEd2bjLXdf8VH4TcrDaTI6ERlFU3CmIerRHqLR0=;
+	b=q66uEWuYhXCtR/2IEvMbHLRNn2CCpsHa3IMDI1MRoVxOadOn8KIsd5e0wArdturazppQ
+	 ECBV60igzJHBO46Bmv9PZNphxlOuzpiXiAFMonik+g4dGECNy9XFTrPKFOcfL4UkZfgGj
+	 QjYcecn6LKUuwkH4FTqRu0RVQ9Y20m7TgEokGCqnIH1aMlbCtaziDG9GDNnsmFHnqJueK
+	 pQPzvsO76vIxyT7AxN3KfPq55dc+hMii/pODB5jEko7i/ghv1GTnTD/wdjwaHewp5n22H
+	 FBw1nJ24idlYsd01ZFoRWc7nnlRGU4aVAlGUyRq8pneSB6xaejOy/tYvT72Bwoc6d5g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79A11606A31F
-	for <linux-bluetooth@vger.kernel.org>; Tue, 15 Dec 2026 07:44:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79A11606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=PDj24fTI
-Received: from mors-relay8204.netcup.net (localhost [127.0.0.1])
-	by mors-relay8204.netcup.net (Postfix) with ESMTPS id 4jpTZH6tplz8r4X;
-	Tue, 15 Dec 2026 07:43:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1797320632;
-	bh=WhmDuR5CZreMA9CS4g/oEKiO/h2+01mn5z4JmRWPSS8=;
-	h=Date:Subject:Cc:References:From:To:In-Reply-To:From;
-	b=PDj24fTI3uBrzUFWJe9zUXN3Y2DihbOirHg5CFG11f/jvM/SjUJnIeFNzqaEGSo1v
-	 L3YHxCKSX5QM7DJX2E64qkjyaOZlcSO0FmalMj85+VJDw+vJdTiStN2BTXa20io8SL
-	 ko6CKQgGVOaq3McrlwfUMODK7vV+P40wS+nbifpxfFxnBIUB37TjFJGOdbqGhJFf5A
-	 e+Za3NMRfjYRid74NJEuzVAWu5gP7isy9YOTgtXHEBqOE8jiwZhcognPjBdj/s7MRP
-	 4mvacKCT8Wf2yXYA9D74rdGzdKMxHZF6nVG4svtLmLppAwf4Wcz0nqEF7TxdHS6WIm
-	 F82WK5YBvQtwQ==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay8204.netcup.net (Postfix) with ESMTPS id 4jpTZH6BQSz8r4N;
-	Tue, 15 Dec 2026 07:43:51 +0000 (UTC)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jpTZH23xmz8sb7;
-	Tue, 15 Dec 2026 08:43:51 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 750EB5F989;
-	Tue, 15 Dec 2026 08:43:46 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <cc3493c0-53f4-4342-8952-90d487de0547@leemhuis.info>
-Date: Tue, 15 Dec 2026 08:43:44 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 8F6731F01569;
+	Tue, 15 Dec 2026 08:32:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797323532;
+	bh=4FSYxEd2bjLXdf8VH4TcrDaTI6ERlFU3CmIerRHqLR0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=eoKwo43Sqqw1OdrysdRBN3t8OMT6ywdxilCMY5CgVecgbGyrMCNXmbpBw870jNDS7
+	 ykz6Epd5x2sFvqnvOipGV6Tms6V2oAWhfDc8etG4nd+Mv9Hz6kvqVgX3bxCpa3sOzi
+	 V3OWqbWlsrfY9vilYGA+dSUkb+WQwnhvVxsHmS8iRtZPg9hIDMr/7hJmHB1v7ey/gQ
+	 MFN4pdaVvyzB8HV0k3LsMHe0xJB+whJVCCJGkLUUFOP/kSvL5hk3mAIFA3LAKYShMJ
+	 UomUuo7IZh2njhFpJgepVnM47NH519v9DClYHzTWgwYkz5MuuqH+OeWtBD7pPq9e2d
+	 i1+d8HhjMJfXA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1B09F5404F;
+	Tue, 15 Dec 2026 08:32:11 +0000 (UTC)
+From: Manivannan Sadhasivam via B4 Relay <devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org>
+Date: Tue, 15 Dec 2026 14:02:07 +0530
+Subject: [PATCH v3 5/5] Bluetooth: btnxpuart: Drop serdev based M.2 power
+ sequencing code
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -74,93 +83,141 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] Bluetooth: L2CAP: MTUsig (48-byte) check breaks
- Huawei FreeBuds 3
-Cc: "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
- "linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>,
- "luiz.dentz@gmail.com" <luiz.dentz@gmail.com>
-References: 
- <TYCPR01MB1202199450BAB1E7DCC3E5578A0512@TYCPR01MB12021.jpnprd01.prod.outlook.com>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-To: liao ken <lparam@live.com>, Pavel Statsenko <past80@gmail.com>
-In-Reply-To: 
- <TYCPR01MB1202199450BAB1E7DCC3E5578A0512@TYCPR01MB12021.jpnprd01.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-pci-m2-bt-rework-v3-5-f4b4640f886c@oss.qualcomm.com>
+References: <20261215-pci-m2-bt-rework-v3-0-f4b4640f886c@oss.qualcomm.com>
+In-Reply-To: <20261215-pci-m2-bt-rework-v3-0-f4b4640f886c@oss.qualcomm.com>
+To: Marcel Holtmann <marcel@holtmann.org>, 
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
+ Bartosz Golaszewski <brgl@kernel.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Song Xue <song.xue_1@nxp.com>, 
+ Alex Zhou <alex.zhou@nxp.com>, Amitkumar Karwar <amitkumar.karwar@nxp.com>, 
+ Neeraj Kale <neeraj.sanjaykale@nxp.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-kernel@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org, 
+ linux-pm@vger.kernel.org, Wei Deng <wei.deng@oss.qualcomm.com>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Rahul Samana <rahul.samana@oss.qualcomm.com>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
+ Sherry Sun <sherry.sun@nxp.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3281;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=1XID9+9oC+LbALOme1y/t9qghpwtMXfwbOM3+/HnkAY=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrIPsHawy+VY0p+bKJuAMJPKLGx60NLyqEdQCFn
+ lZqoKbTUVyJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCayD7BwAKCRBVnxHm/pHO
+ 9W9RB/9I2FXthS+oRJtpSq7Gp363vQzV0bsN9IUvWwarp2x43umK36RQd3dOm8HQntJDZdVElEp
+ tr6Zbguz8QGxIgCglRGHYSoYbnRc9m0mi3rnh/g1SZyi1CuCmVDCskx+q87HxywRzKx8mEZocDC
+ UEYd3gtekEXqcO3Zgilc5eeoKjmmZDtZu86Kqacvn+IN55+yUky+Igmy3Gxf2cU74VxLhBtUDBi
+ hXpZ56e/ntQf2H/mSsCWMR2rZdz/Gc7WooL4FXCFEqwt0XJecbxg/r/izBLh3X2L44/BFg18Zeg
+ ot0s8LInxCQv6adixJ/hD2jmBYvvimrDjffQnPwmOiq2oAsb
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
+X-Endpoint-Received: by B4 Relay for
+ manivannan.sadhasivam@oss.qualcomm.com/default with auth_id=461
+X-Original-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Reply-To: manivannan.sadhasivam@oss.qualcomm.com
 Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: 
- <179732062677.2615172.13436194828753699874@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 750EB5F989
-X-NC-CID: deWsG6n77WmJvqE+ODmOS1WfEbQTyCGCllSCP8yG5tncwt6eQwA=
 
-On 12/13/26 06:49, liao ken wrote:
-> 
-> After upgrading to a kernel containing the commit:
-> 
->   Bluetooth: L2CAP: reject BR/EDR signaling packets over MTUsig
-> 
-> my Huawei FreeBuds 3 headphones can no longer stay connected and audio
-> playback is completely broken (endless connect/disconnect loop).
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-Thx for the report. CCing Pavel Statsenko, who reported a similar
-problem in October:
-https://lore.kernel.org/all/CAO+L2eoKQOemBKE+DpT+a5CsREhrmW16kGamN0CgtaRAAXM_ug@mail.gmail.com/
+Bluetooth interface in M.2 modules is now enumerated using an auxiliary
+device instead of serdev. The power sequencing driver now allocates an
+auxiliary device for the Bluetooth interface whenever a compatible
+M.2 module shows up over PCIe. And the auxiliary device gets bind to this
+btnxpuart driver using the existing auxiliary driver matching logic.
 
-The problem with both of your reports: they use heavily patched vendor
-kernels that from a upstream perspective are ancient and EOL. You likely
-need to test if vanilla 7.4-rc7 or later are still affected if you want
-help from the Linux kernel developers.
+Earlier the same modules were brought up by fabricating a bluetooth
+node under the UART controller, so that the serdev bus matched this
+driver, and nxp_serdev_probe grabbed the "uart" sequencer when the M.2
+connector was reachable over the OF graph. That node is no longer
+created, so the serdev driver never binds for an M.2 module.
 
-Ciao, Thorsten
+Hence, remove the connector helper and the serdev power sequencing code.
 
-> Environment:
-> - OS: Ubuntu 24.04.5 LTS, BlueZ 5.72, PipeWire 1.0.5
-> - Adapter: Intel AX201 Bluetooth (8087:0026, ibt-1040-4150.sfi v60-48.23)
-> - Last known good kernel: Ubuntu 6.8.0-142-generic (also 6.8.0-144-generic)
-> - Broken kernels: Ubuntu 6.8.0-146-generic, Ubuntu HWE 7.0.0-44-generic (7.0.14)
-> 
-> Symptoms & HCI/L2CAP trace:
-> Right after ACL authentication and encryption succeed (Encryption Change [v1]),
-> the Huawei FreeBuds 3 sends an L2CAP Echo Request on CID 0x0001 with L2CAP
-> length 68 bytes (command payload 64 bytes):
-> 
->   1. FreeBuds 3 -> Host:
->      L2CAP Signaling Channel (0x0001), Length: 68
->      Echo Request (0x08), Identifier: 0x81, Command Length: 64
-> 
->   2. Host -> FreeBuds 3:
->      L2CAP Signaling Channel (0x0001), Length: 8
->      Command Reject (0x01), Identifier: 0x81
->      Reason: Signaling MTU exceeded (0x0001), Maximum Signalling MTU: 48
-> 
->   3. ~230 ms later:
->      HCI Disconnect Complete (0x05)
->      Reason: Remote User Terminated Connection (0x13)
-> 
-> In bluetoothd logs, A2DP/AVCTP/HFP all fail with:
->   profiles/audio/a2dp.c:connect_cb() HUP or ERR on socket: Connection reset by peer (104)
->   profiles/audio/avctp.c:avctp_connect_cb() HUP or ERR on socket: Connection reset by peer (104)
-> 
-> Verification:
-> I rebuilt bluetooth.ko for 7.0.0-44-generic with the following one-line
-> workaround in net/bluetooth/l2cap_core.c (l2cap_sig_channel):
-> 
-> -	if (skb->len > L2CAP_SIG_MTU) {
-> +	if (skb->len > L2CAP_SIG_MTU &&
-> +	    !test_bit(HCI_CONN_ENCRYPT, &hcon->flags)) {
-> 
-> With this change, FreeBuds 3 connects immediately and A2DP audio works
-> stably again, while unencrypted/unauthenticated oversized signaling
-> packets are still rejected.
-> 
-> Would it make sense upstream to either restrict the 48-byte MTUsig check
-> to unencrypted links, or raise the accepted BR/EDR signaling MTU above
-> the 48-byte minimum so existing devices like Huawei FreeBuds 3 do not
-> regress?
-> 
-> #regzbot introduced: Bluetooth: L2CAP: reject BR/EDR signaling packets over MTUsig
-> 
-> Thanks!
+Tested-by: Sherry Sun <sherry.sun@nxp.com>
+Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+---
+ drivers/bluetooth/btnxpuart.c | 48 +------------------------------------------
+ 1 file changed, 1 insertion(+), 47 deletions(-)
+
+diff --git a/drivers/bluetooth/btnxpuart.c b/drivers/bluetooth/btnxpuart.c
+index 482992e64477..cec8a9496f28 100644
+--- a/drivers/bluetooth/btnxpuart.c
++++ b/drivers/bluetooth/btnxpuart.c
+@@ -10,7 +10,6 @@
+ #include <linux/auxiliary_bus.h>
+ #include <linux/serdev.h>
+ #include <linux/of.h>
+-#include <linux/of_graph.h>
+ #include <linux/pwrseq/consumer.h>
+ #include <linux/pwrseq/pcie-m2-bt.h>
+ #include <linux/skbuff.h>
+@@ -1820,28 +1819,6 @@ static void nxp_coredump_notify(struct hci_dev *hdev, int state)
+ 	kobject_uevent_env(&serdev->dev.kobj, KOBJ_CHANGE, envp);
+ }
+ 
+-/*
+- * Check if the remote M.2 connector device linked via OF graph is present
+- * and available. This is used to determine whether the pwrseq path should
+- * be taken. When the remote connector node is disabled (e.g., by a DT
+- * overlay switching from PCIe WiFi to SDIO WiFi), the pwrseq path is
+- * skipped, allowing the BT driver to use a direct bluetooth child node
+- * instead.
+- */
+-static bool nxp_m2_connector_is_available(struct device *dev)
+-{
+-	struct device_node *ep __free(device_node) =
+-		of_graph_get_next_endpoint(dev_of_node(dev), NULL);
+-
+-	if (!ep)
+-		return false;
+-
+-	struct device_node *remote __free(device_node) =
+-		of_graph_get_remote_port_parent(ep);
+-
+-	return remote && of_device_is_available(remote);
+-}
+-
+ static int nxp_register_dev(struct btnxpuart_dev *nxpdev)
+ {
+ 	struct serdev_device *serdev = nxpdev->serdev;
+@@ -1964,30 +1941,7 @@ static int nxp_serdev_probe(struct serdev_device *serdev)
+ 		return err;
+ 	}
+ 
+-	if (nxp_m2_connector_is_available(&serdev->ctrl->dev)) {
+-		struct pwrseq_desc *pwrseq;
+-
+-		pwrseq = pwrseq_get(&serdev->ctrl->dev, "uart");
+-		if (IS_ERR(pwrseq))
+-			return dev_err_probe(&serdev->dev, PTR_ERR(pwrseq),
+-					     "failed to get pwrseq\n");
+-
+-		nxpdev->pwrseq = pwrseq;
+-		err = pwrseq_enable(pwrseq);
+-		if (err)
+-			goto err_pwrseq_put;
+-	}
+-
+-	err = nxp_register_dev(nxpdev);
+-	if (err)
+-		goto err_pwrseq_put;
+-
+-	return 0;
+-
+-err_pwrseq_put:
+-	if (nxpdev->pwrseq)
+-		pwrseq_put(nxpdev->pwrseq);
+-	return err;
++	return nxp_register_dev(nxpdev);
+ }
+ 
+ static void __nxp_remove(struct btnxpuart_dev *nxpdev)
+
+-- 
+2.53.0
+
 
