@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797446651;
-	b=o9jStSr2muglVce6EGsjtFXMX4JtDvB+UTDoh7FLbqMYYrwo205QkFNtO5gWtArm0UG1
-	 749ZC0KjfkcPrtjslEqTBXN6lM5l1Yl8PoJuCM9xj5ohxAkbqV1ivLt5NafGsomsf1KrE
-	 hjKJN/hTT2GbwYYbuxORABNtJCJI86s6xtltwP/TiyGEjCMzuIToGqdhPj6bxa0RSP+t9
-	 ej1IyJEOGHcVvnz4nWSHsuO0qTaqvpmN+Mw7+w9lEtrkp0jGRTHPGRQOydNk5eR119P3k
-	 oel8jPWlvT6f+aJyq8gyCGgepwZKIDnw9zVkwgswSheZknFPChS70Yh+mm2kVXLLA2w==
+	t=1797446688;
+	b=ojwIQ2WaR5iCnwQ3fyeK2Euub+AWQKlg5ywCqoCKCp0JzlYjYMefBUL9fWI+PokG3RMU
+	 0AM0PRYv4oRBaHJcHHzNz8pOJtX5ndQFd7Ph/CvX0xdXpRo6a36CZDscyZRac8qrocbLU
+	 878MGQYfpQwJJzqVcv5+WULzyM9GEDrqWdzJxUBYfl6iA/nMjFV2ZIqe2vUDpd+qo/hpV
+	 r5C1E0tAU6qssMsFie/LpSSPMf31n3jhH6FlKMGqmhDYosHi0EPEvO/1VV1t+87b0FOiJ
+	 Z4fkgoPn/I6NyYj4/hzO/ojxIzSDuKKYifc2pW9gBAisHLK7GcKK9Ujzt0E77JMT6LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797446651;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797446688;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xDiqyJlJ0g36XG2k0TDrJLuURQ8U00ZKaRqd2X9QswY=;
-	b=b4FfxS0I8xjRaN7/Sw34PBsrdC/aUK/daiiEPSB61HX15zGnH25+oEg1xIkrfl6ZraId
-	 4vYbqdDlLNS38oLQIdoHE1VzJfQ5SI6xeWBZI7Eb/CH1to/eCUQO0YMBcpZ2X77cB6UKX
-	 u3Wkvz7JHa6r+nrB/NwZ6CDYU0fnIMewdkF8dIFrSOBzlpLNr5k31K1ur/nMBfBLA5vCg
-	 OFs9mKSb1pO2k9o50kNwg6r+hVkMSPNLVs/NbYS44oHE43oTEQMl7eTOs/g/+4FYZ6gDo
-	 YjV9ID027nNnVb63y3ILA/W+sXRxZdBgAE4gSATd62L75b/Co/rXmZzzCSFhx9ssc7w==
+	bh=EsQ0sigOEKPUYx3yhWt1CJnKWdBjUlCtqbS+rTZm5nM=;
+	b=ocyn3OzA1HLHeriGluM848Wkqb5LXWLcq9GoLNXYIodblD5GnmWG74g5y92rjr755Xrq
+	 uExqWkrmaBsmf6b47MbeDiprncS62UaI/Z64i97v9So22RR7/vss73HltqB8kfnx/zrTJ
+	 eYFAZDhsZd6XBTDVnjgiISyhucKwHzd3ZY5mLFTyu8dLOgSLU2QFMRlGbN4Tgpit6RGVK
+	 hyJ1S+LgFN89fEv8lW8YjL91YZyq0zK/0WGcpK2dCEz0rX63/jGLzRLdUY406Sqs6aK44
+	 rx8TMyBAZ4OCzDT14bSXYG8Hn4EJQjVXfs7A/zwWLR/IFdj26646QVdPe9XwUFnkwyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X83wUEPW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="b/zvG+2+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 276CF606A31D;
-	Wed, 16 Dec 2026 18:44:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65456606A320;
+	Wed, 16 Dec 2026 18:44:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X83wUEPW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C640A1F00936;
-	Wed, 16 Dec 2026 18:44:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b/zvG+2+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 569671F00936;
+	Wed, 16 Dec 2026 18:44:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797446650;
-	bh=xDiqyJlJ0g36XG2k0TDrJLuURQ8U00ZKaRqd2X9QswY=;
+	s=k20260515; t=1797446688;
+	bh=EsQ0sigOEKPUYx3yhWt1CJnKWdBjUlCtqbS+rTZm5nM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=X83wUEPWUFw1QoG6kIRtoWo9FaXAkB+rm/hA2RBhkSFlgXyeztPDSipkZTBEqXt6N
-	 +cYTNhO2jXWydiuPn9CAhR5IR/vYCZmX8wMqZrrGwBOzluNarbhcDEpWchEYiY0xhE
-	 TqnMCfiQv5dPU57Q3i3RPFFA4kmtKY7J6vFvI5S1PkC03yDo9iuF0LH5SPoRJIcNV6
-	 axWeQeDgRhhWJ5/l9o8j458ClHZrUK6w1K30KfrmF4W+xVFWo2CIE40XIUwgvz4sY5
-	 ZOHidm4N46ajkd4d8KkoRoEWQS4Q1CLkJcaOXSHHQwQswNyPHPg7WBdFOKl+WA5mgn
-	 Uf7ln1kLJ0Tow==
-Date: Wed, 16 Dec 2026 18:44:05 +0000
+	b=b/zvG+2+8S040WRrmw5vC+yLJN0bMf0IvMxA2dwuwuCSeCkwuGYhlUPZ1WXx0I+By
+	 ILK/Mvtf6x6w2JKvVqnTxv/O9+kXE0f6OJJx/x/xhRqMr5I/dfD8MIXoaTfm2Q0G7Z
+	 PUAElFVgX4W1nKtTmFz1DDgjlJt4zt36ESFnp6XW0W+uwGbJYznP5UqUtY5J/nqZdd
+	 ffg119/tDJbx6dV5HKi7NIr5NjmnQITpa9d3i9puJvvV3pMRAFgAsl4yLvzTTtjC0x
+	 FH/V4Jius5fm5cBzag4ZfRpMqt2Ou1XY/rT27RNx0w0iCp8r2LiAlEKlnE9Mf+JDhE
+	 w+ZgT1cNCe0Eg==
+Date: Wed, 16 Dec 2026 18:44:43 +0000
 From: Conor Dooley <conor@kernel.org>
 To: Weihong Guan <weihong.guan@gmail.com>
 Cc: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>,
@@ -53,10 +53,10 @@ Cc: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org, linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/4] dt-bindings: vendor-prefixes: Add YourLand
-Message-ID: <20261216-scotch-richness-b5003fe6564e@spud>
+Subject: Re: [PATCH 2/4] dt-bindings: arm: rockchip: Add YourLand CodeBook
+Message-ID: <20261216-preset-alkalize-4de78c11741b@spud>
 References: <20261216135757.2179563-1-weihong.guan@gmail.com>
- <20261216135757.2179563-2-weihong.guan@gmail.com>
+ <20261216135757.2179563-3-weihong.guan@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -67,64 +67,26 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="HXdlDyRLI9sOBM2H"
+	protocol="application/pgp-signature"; boundary="sQ5jbqH1/7B+Uc0d"
 Content-Disposition: inline
-In-Reply-To: <20261216135757.2179563-2-weihong.guan@gmail.com>
+In-Reply-To: <20261216135757.2179563-3-weihong.guan@gmail.com>
 
---HXdlDyRLI9sOBM2H
+--sQ5jbqH1/7B+Uc0d
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Wed, Dec 16, 2026 at 01:57:54PM +0000, Weihong Guan wrote:
-> GEDU Tech (https://www.nanocode.cn) of Shanghai makes the YourLand
-> CodeBook, a laptop built around the Rockchip RK3588. YourLand is its
-> brand.
-
-Compatibles should be for the company, not the brand.
-Company appears to be called "Gedu Information Technology (Shanghai)"
-not GEDU Tech.
-We typically use the website url for compatibles in these kinds of
-situations, so this would become "nanoland,.*"
 
 pw-bot: changes-requested
+(cos of the vendor prefix)
 
-Thanks,
-Conor.
-
->=20
-> Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
-> ---
->  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
->  1 file changed, 2 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Doc=
-umentation/devicetree/bindings/vendor-prefixes.yaml
-> index 20a3b24319..aacef48553 100644
-> --- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-> +++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-> @@ -1981,6 +1981,8 @@ patternProperties:
->      description: YSH & ATIL
->    "^yones-toptech,.*":
->      description: Yones Toptech Co., Ltd.
-> +  "^yourland,.*":
-> +    description: GEDU Tech (YourLand)
->    "^youyeetoo,.*":
->      description: Hong Kong Cybodev Tech Limited (youyeetoo)
->    "^ys,.*":
-> --=20
-> 2.47.3
->=20
-
---HXdlDyRLI9sOBM2H
+--sQ5jbqH1/7B+Uc0d
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLb9QAKCRB4tDGHoIJi
-0pW7AQCmxri8c46OPIRRd7/zvR+UoJalwCLbPntFci3QW1mmlwEA/T0sFXPPpaGE
-F1a4onQCLUJlu6paWHhQDeW8eBAukQE=
-=mWJi
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLcGwAKCRB4tDGHoIJi
+0sZmAQDkjbTHDQn9tLjqMXTxJh7hIe0r//rMudkfvgY3XWeC1gEAm1Ap/kIwTnS9
+Tent3RH+C56zkCUSr+4cvxDjwrSkkQw=
+=Ygit
 -----END PGP SIGNATURE-----
 
---HXdlDyRLI9sOBM2H--
+--sQ5jbqH1/7B+Uc0d--
