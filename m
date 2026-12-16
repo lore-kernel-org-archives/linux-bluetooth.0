@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417546;
-	b=3xz2UOfn444M12A8e86Leb23yg4rV2vzS8MUSQAx7Vn3Fp/gzOrekFwbvULgCk+Rmyew
-	 dm7Ta/22n4Z2Wcp9ndfWSTcXlolW+GXHThMu176EU5sWRa5qmzUOAj31VX4BXloWEgFQ7
-	 EAfAFcCKciZVQjS4xuXWlsKDX5DIgckbi6MV8P0JxeuhjecdoMVBh9sd82OmohtH/hvh0
-	 0PDRlYtFeHQrzWokMZdqRxVSwijl18suwOJiLdWQdwxVnh+jFy/RpnMRUPcZn15CnZoeG
-	 yLv2AFmpcLHAuBJo+pazdtkDOql3kqN5V5zhc+fJ/BONNWYt7DizyBGYFNDTXU4a7zg==
+	t=1797417547;
+	b=scTxH8VBNJ6IOhcMIjjcUUb7SC4lCwO7eRom5GtjXyEMmSDpdGulP4x+VDLvfqb7hYgN
+	 Uxu7qEBq+bc63uiWcpiWnMecM6vIjM0EoR+Kcmf8PgMQhtI+tuhWlZwgnT1+Vcsw7zFA7
+	 8X/L4WgN10+vfqBA0AKxSV4LUqFxaafW07xfkIt/4+6KUDnfz2HBg1VW/DrAk6cjKLtLe
+	 QnkjhYjeyIobrIsyflM9I7TvaoYiLNMFetgnnYJykOL2KXh92HZ5KY/ScyYGzbiy5evHZ
+	 CrkoQskfEYPiRHJYKtPVBipsG2F5muk68rsT+OFlRa6itR3uR8uVBqEN/U9W7DEA5vQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417547;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Yt9CRR9EsS6q5nCYzF2XuO29NrTHxZw+AG2u5F2PYQE=;
-	b=Ew8Fr3EfGvxjG2Yu5J83Z4cvar5mHXLUlDYkmbeGFErIBuhJuMT9XALKPnsfZzPIB6xV
-	 lJslmm7NcLA8eDcMke1t4BTjlfHe+Pucf13Ive1V5TOpHJ1n1SQ+HPZeSf8GeZm5Q1/jr
-	 myoUT5fVxjRbyULITsVp5+tPoDSmGVlEbKJL65Sl96MYHuQIDhZVdnWpWHuSv1vP9eDsv
-	 PAFMTq0zD38PVxg+ZcrBvmZo/64fBeQlBaaZouuJj/YvbJHA93noPyKcbETbPn5ax1nCa
-	 7xeJ4l2Oabb9ZamMhbKXvMENA1dkm+8TOh279feWbwF/mSUB6vXlIG6d2fy62Flt1cw==
+	bh=SX5fGuUcqq6CU74GyjjkyEZ5cVOkFit8gTj/arneNDY=;
+	b=3Qc/n5tDRLgI//7R0vRxVqpPRIsW0tShnXckbVu73C/EOzuXXW8KnegB6D5OkJS2SQDC
+	 RlIgVBwD5KQGAVwDXEse43ODzSdEEgw1uEOwIV0pA2fJDDwzv4v3ymUTXel++Od9dC8Vs
+	 6glAL2wEZH/3J3ul8wue3mzcYFiFKHoD4dbtlQi9mcuR3O9aSCV9mxnacU0nAAyrB3EE4
+	 2sc6Lm0FwEmGl1JzltGdtGCT0S1qU6xKQOvu1qYAITlKGwrVSqPrHNMDXuyx42UjBpmpW
+	 IgG99M9FybfgUnZmX+Z/L60x5bo8tJtg48H7jZsR+T3CkFpmx9Glssdi/udwcrY5ciA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xI6m3Vgw;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BajhJvnb;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E66E360A2602
-	for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 10:39:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E66E360A2602
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C55A606A334
+	for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 10:39:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C55A606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xI6m3Vgw
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so2314621c88.1
-        for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 02:39:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BajhJvnb
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1aefd1bf74aso1417132c88.1
+        for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 02:39:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797417544; x=1798022344; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797417546; x=1798022346; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Yt9CRR9EsS6q5nCYzF2XuO29NrTHxZw+AG2u5F2PYQE=;
-        b=xI6m3VgwUabcCYtnDC01/gYrQ4W3IVPPQxi64KoDEdwPnfKpZTyR7p7U81gZc/IFD5
-         fRTdya7wK6ifsr5+jfM+ayqXDOFI5T98kUW1VnUp4SmonjrN3fKKf249Wwbqa/qAMqni
-         dbTTu0/4hwmFRpHp9249bRTHVX8FeJCWyXitd1IQa9jXW4RtSJJqUrbIgszSkldqCZ97
-         kONJIF8KQXBN3Dbgwk68MtmcVWHBteESq0c5PmKLg9zApI4vp00w374AFM8QEEv18h4O
-         HvkTtqEtpk8cih+59TCpu5+0Rjsi+wuU6giXkIn79kOFLtvnCwj5xLRdocVPx62JQJpH
-         I+SQ==
+        bh=SX5fGuUcqq6CU74GyjjkyEZ5cVOkFit8gTj/arneNDY=;
+        b=BajhJvnbfUzwqFH4Zbg9UcAUKh3DPAyUc7UThrCMXMwbySACVXXejCIgI50O9GGN9I
+         Ih/73jg/pZ5AKoBd+B9OhGY8eOEovSymO0pY3GqAU602xulWb4LgWTyCSrcXRi0A4UeB
+         QRyzZdk6w7igheRGdU21zi3DW+qYeVWbLuOG2Jgta4aLkcCEUTjetTzSZ3kxteo5tv8B
+         dnrlHf5NltjGCfqCbAs0cC43NJbeBCzaayLHMXd55Xe92Xbj7djpgo2tB1Y2cUMx7ZbF
+         9Ij85xLIiDUKJKu12b/0qUQfMjHhzEsOnjIFUitFRML7442QmWzbUnQ3QJl5rv1yf6Vl
+         ux+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797417544; x=1798022344;
+        d=1e100.net; s=20260707; t=1797417546; x=1798022346;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Yt9CRR9EsS6q5nCYzF2XuO29NrTHxZw+AG2u5F2PYQE=;
-        b=0PVRcWi/obyQQKIZAJrciFTvQpUaPRZIUmbuywPNoBlx3NQWxQ2Vk9Bvp8jjq+IfHC
-         iPTOq8dHhWx7bki3S19B3/+cO9zBqmowHFoaxgASooVRLRdQ17cree357CtLeFQ1hSlx
-         F7sZ8RQ6/OjXkPY7FezifwLV7zZCuj9qpLXi48hY48WtX8OjOilT2AuEAA/8XZt4Pbe4
-         OBsC6GG36C0ksZM4uEAz52c+lE1sKKbVL6z6KGqk3ZtgtPn7EtNjRAvTD0Oh9fO0nUJy
-         ljLQ9Izo/NeGiSX7x1LE7SxVjBPRLeQGnl2ukt7kD7Dspb2qUc85Ta12/Hoex7KXxaN3
-         DoyQ==
-X-Gm-Message-State: AB4q+uEP9qf2ZE/5OwX0Xx+7Vfoh3+SGIliTOO8UfNeMDieZieTdgBAX
-	tbWfF3/EeOL+Szt7quS7qI3/aIG3O2vVjpwfOOxMUUTA1+JUmPsQjunIpHbGsbuN
-X-Gm-Gg: AZFdTZdh+zsKxqhiwQ6jAJjfrH/PDBVI86gLC376LLZOBCURmVkTurEdQ4RFziaKd7t
-	s5dsoaimz0sOr75P0tm5rRDdeYwBeExzbMg+mJafTZ8CHTp7bxOISwwdoZ470In/uGaWzMg6sgb
-	Z2eAp393ooS5BJDq3tYDZF93ZM86/k7UmHJv8jW7vv2zDzXrUzLTy8JNKnTBBgY0gmZhZ0xwjh6
-	BOJZqXzknwvW74CnzkY2IFp524QLqVI7WhE4b8KzROMgZ8KgOpphnjUVM+a6chl5rN3hbcbUZ5v
-	hNZq8lwwz/xOqnUskBKAQjTleGbbIWRWrrb+IFHTumqiA+IjFGGcqD/KwUblor7bfcr+o7ekXR7
-	k85KzeVYfGFukS7qCESA+0HRArlfiISVt3WuW9tgql9oYxuqBkeBhi972bqjVhjPiPmzeygHJLe
-	wxLwyjPx9e4p7ZYqk5j3gDH5kmI1nkS8BPVKM04Qq6HyfZ6zr6ToLIiYESuviMkI+HckF11OGKR
-	jJJS5uSMbHnosxRfXHHrP3n4MNKAsWPZl1wBh8tGItMA7x52JTpRB9R00qZrF34g5J/0WRjoRac
-	Vad/DVMIUKWVqalkrWDsvW079RB9B4Fj21Oe4mRfKnUZYCtJk1k7QnuUGRF4jhyro+zr9fN3tdg
-	0JjMUZ/4ODg==
-X-Received: by 2002:a05:701a:cc4a:10b0:1b6:2b65:a576 with SMTP id a92af1059eb24-1b8ebb08e90mr1837778c88.17.1797417543859;
-        Wed, 16 Dec 2026 02:39:03 -0800 (PST)
+        bh=SX5fGuUcqq6CU74GyjjkyEZ5cVOkFit8gTj/arneNDY=;
+        b=WWguC9q7xiBnj6yqsd/jtgxntK90E7ttvFz+cnvsf2mmdsjwSOI/cs/74zOS6y/Rx3
+         P/OGSicSsvG9lUaoGqYL8R9b1F/X9x1vf5RyZwblHh8cRKzb2Rl6p1FYuc3xVdIq8eBL
+         K0WGc3/xoHzgBvXJkHEkO6rH51buIwhgzITmbWeth5yudyN5POm7Ax5bbefpQFyFySbF
+         qzXDb2IdQByaR4D9vjK1i9/dbgzsQ9CJIHW7OHS6UhpaS62iDVfkoN0DL3mFOCzYNEgq
+         Mh0CjZXTk/U0IFiRMiN5g7gnMh0J7yYBpRdi4zFxZeZY9sRwlhT/n3KSLzlrpK6M6oMO
+         EsxA==
+X-Gm-Message-State: AB4q+uHiDco1VELwXZd7FebYaSfvD5Qn5DsKduPHbvu7PxX6oCDFZa4Q
+	QeE+1cwrSklVMpxr9lBEWFGHCZYibYYYWTt8UNXcvWkqSn0kw206l9DfOSREsd+G
+X-Gm-Gg: AZFdTZf+OZZmDYdNO9dZfNXwjkYPWuic0XUdSGRuSP7DW7YHEjsEoH/OpDJL1I+pTE0
+	iuEALUWLLNP3oiLDsq/PSejWkeZJT3UDlyV6RIZvbbqU7p9eJmXAyhp1aZw/BJbJ++D8mPBmfvW
+	FVJ2sGoLDP0Gva5bDiWQBfeMLObn+oiuQDvhIfGxs17LEYSw1XAvdwY7VAfDj4NC2FdvrFEoorN
+	if0mu9z/PjlcptOJZJEN3/8xE9/9wZOGmPFPR9d2RcwbDOgBwIpclzMLTOow8/lgge+9OSCbaYE
+	S5fF9pYy1Qb9HKelC563fVLgUGVhQfzgYd1JUgz4Jq4paJF1/hpA/AhaY5BXW/9blanA4Nfuquz
+	vZlE19+LTaAAUCXnM6jhBTlet2KbKeIOFJw4TEUx6YA5aA6R2/kjW214Vbitw2AwZh1UWbRVlSr
+	DDj9BkI5HowSUtAuK31xLgk1c/HMAxsKm1nQ6tOvxGcYIyLdLyqLmVg7WWrKEUZKuj/c8cvEosb
+	41R7xPmJofuwu5mwGTMnNKzem1KeoTW8ddVruPmqWqOx/FQjQi0WlEtX4M88kzowzYq3E2fqFO1
+	Ck27jUH52frVT7RxVHt/+aQHtyy7h5Ce3hXOCaznLtGQfjIoLXWDoZmBmMm8tOjOumdAKa/4HpY
+	D4F4Wgc4xKIkaLYwSIXCZQOTWtoFQgg==
+X-Received: by 2002:a05:701b:4306:10b0:1b6:f9b:bdf9 with SMTP id a92af1059eb24-1b8eec8bccfmr1645473c88.11.1797417546357;
+        Wed, 16 Dec 2026 02:39:06 -0800 (PST)
 Received: from Notebook35 (167-250-30-148.b3dns.com.br. [167.250.30.148])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841d8409sm9645961c88.12.2026.12.16.02.39.01
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841d8409sm9645961c88.12.2026.12.16.02.39.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:39:03 -0800 (PST)
+        Wed, 16 Dec 2026 02:39:05 -0800 (PST)
 From: Diego Francio <dfrancio@gmail.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: marcel@holtmann.org,
 	luiz.dentz@gmail.com,
 	Diego Francio <dfrancio@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/2] Bluetooth: Add HCI_QUIRK_BROKEN_LL_PRIVACY
-Date: Wed, 16 Dec 2026 07:38:56 -0300
-Message-ID: <20261216103857.52989-2-dfrancio@gmail.com>
+Subject: [PATCH v2 2/2] Bluetooth: btusb: Disable LL Privacy on Intel JfP (8087:0aaa)
+Date: Wed, 16 Dec 2026 07:38:57 -0300
+Message-ID: <20261216103857.52989-3-dfrancio@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216103857.52989-1-dfrancio@gmail.com>
 References: <20261216103857.52989-1-dfrancio@gmail.com>
@@ -101,51 +101,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a quirk that makes ll_privacy_capable() return false for such
-controllers, so that the resolving list and the related commands are
-never used, mirroring what le_coded_capable() does for
-HCI_QUIRK_BROKEN_LE_CODED.
+The Intel Jefferson Peak controller (Wireless-AC 9460/9462/9560,
+USB 8087:0aaa) reports LL Privacy support, but since commit
+e209e5ccc5ac ("Bluetooth: MGMT: Mark LL Privacy as stable") the kernel
+uses it whenever the controller claims it. With BLE HID devices paired
+(Logitech ERGO K860 and MX Vertical), the controller firmware then
+crashes every few minutes:
 
-Cc: stable@vger.kernel.org
+  Bluetooth: hci0: Hardware error 0x0c
+  Bluetooth: hci0: Exception info ...
+
+The reset drops every connection, so keyboard and mouse stall and
+reconnect over and over. Older firmware builds (2022.50 build 97 and a
+2022.22 build) behave the same, so this is not a firmware version
+regression.
+
+Tested on an Intel 9462 (CNVi, Alder Lake PCH) laptop running mainline
+builds: 6.1.190 and 6.12.70 are fine, while 6.17.12 and 7.0 crash every
+3-15 minutes. With LL Privacy forced off in hci_sync.c on top of
+Ubuntu 7.0.0-38, the same hardware and devices ran for 9 hours without
+a single Hardware Error. With this patch applied on the same kernel, the
+controller then ran for more than 4 hours with the keyboard and mouse
+connected and no Hardware Error. The exact HCI command that crashes the
+firmware was not identified.
+
+Set HCI_QUIRK_BROKEN_LL_PRIVACY for this USB ID so the resolving list is
+not used on it.
+
+Fixes: e209e5ccc5ac ("Bluetooth: MGMT: Mark LL Privacy as stable")
+Cc: stable@vger.kernel.org # 6.14+
 Signed-off-by: Diego Francio <dfrancio@gmail.com>
 ---
- include/net/bluetooth/hci.h      | 8 ++++++++
- include/net/bluetooth/hci_core.h | 3 ++-
- 2 files changed, 10 insertions(+), 1 deletion(-)
+ drivers/bluetooth/btusb_main.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/include/net/bluetooth/hci.h b/include/net/bluetooth/hci.h
-index 50ba26f77..a189f264d 100644
---- a/include/net/bluetooth/hci.h
-+++ b/include/net/bluetooth/hci.h
-@@ -392,6 +392,14 @@ enum {
- 	 */
- 	HCI_QUIRK_BROKEN_READ_PAGE_SCAN_TYPE,
+diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
+index 1390dbd09..d9e504c40 100644
+--- a/drivers/bluetooth/btusb_main.c
++++ b/drivers/bluetooth/btusb_main.c
+@@ -72,6 +72,7 @@ static struct usb_driver btusb_driver;
+ #define BTUSB_BARROT			BIT(28)
+ #define BTUSB_BROKEN_HCI_TU_SIZE	BIT(29)
+ #define BTUSB_QUALCOMM			BIT(30)
++#define BTUSB_BROKEN_LL_PRIVACY		BIT(31)
  
-+	/*
-+	 * When this quirk is set, ll_privacy_capable() returns false even if the
-+	 * controller reports LL Privacy support. Use it for controllers whose
-+	 * firmware crashes, or does not resolve addresses, once the resolving
-+	 * list is programmed.
-+	 */
-+	HCI_QUIRK_BROKEN_LL_PRIVACY,
+ static const struct usb_device_id btusb_table[] = {
+ 	/*
+@@ -534,7 +535,8 @@ static const struct usb_device_id quirks_table[] = {
+ 	{ USB_DEVICE(0x8087, 0x0aa7), .driver_info = BTUSB_INTEL_COMBINED |
+ 						     BTUSB_BROKEN_HCI_TU_SIZE |
+ 						     BTUSB_INTEL_BROKEN_SHUTDOWN_LED },
+-	{ USB_DEVICE(0x8087, 0x0aaa), .driver_info = BTUSB_INTEL_COMBINED },
++	{ USB_DEVICE(0x8087, 0x0aaa), .driver_info = BTUSB_INTEL_COMBINED |
++						     BTUSB_BROKEN_LL_PRIVACY },
+ 
+ 	/* Other Intel Bluetooth devices */
+ 	{ USB_VENDOR_AND_INTERFACE_INFO(0x8087, 0xe0, 0x01, 0x01),
+@@ -4633,6 +4635,9 @@ static int btusb_probe(struct usb_interface *intf,
+ 			btintel_set_flag(hdev, INTEL_BROKEN_SHUTDOWN_LED);
+ 	}
+ 
++	if (id->driver_info & BTUSB_BROKEN_LL_PRIVACY)
++		hci_set_quirk(hdev, HCI_QUIRK_BROKEN_LL_PRIVACY);
 +
- 	__HCI_NUM_QUIRKS,
- };
+ 	if (id->driver_info & BTUSB_MARVELL)
+ 		hdev->set_bdaddr = btusb_set_bdaddr_marvell;
  
-diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
-index 41070da03..c3acafaae 100644
---- a/include/net/bluetooth/hci_core.h
-+++ b/include/net/bluetooth/hci_core.h
-@@ -2113,7 +2113,8 @@ void hci_conn_del_sysfs(struct hci_conn *conn);
- #define scan_coded(dev) (((dev)->le_tx_def_phys & HCI_LE_SET_PHY_CODED) || \
- 			 ((dev)->le_rx_def_phys & HCI_LE_SET_PHY_CODED))
- 
--#define ll_privacy_capable(dev) ((dev)->le_features[0] & HCI_LE_LL_PRIVACY)
-+#define ll_privacy_capable(dev) (((dev)->le_features[0] & HCI_LE_LL_PRIVACY) && \
-+				 !hci_test_quirk((dev), HCI_QUIRK_BROKEN_LL_PRIVACY))
- #define ll_privacy_enabled(dev) (le_enabled(dev) && ll_privacy_capable(dev))
- 
- #define privacy_mode_capable(dev) (ll_privacy_capable(dev) && \
 -- 
 2.53.0
 
