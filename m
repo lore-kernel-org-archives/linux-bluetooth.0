@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=167.104.49.167
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797390518;
-	b=fxMuRrGpzH6VL+YKKAFylAqfcv2pfJIPhuff11OSNK3F/rskSy1MZTjtR/3yxOo/2BGD
-	 BTgq72y3F19rpXfFo/cv2Uh3NZKQxbZKteqfjuu1Z0j44WT7/jWmrLF99RKTVaTKT41GL
-	 WcY5pnEbX7/hpjHKn6Ur5hVw2vB1wizgw0kZU1sM/bFmqqTeEM/k7zbD2oUb1qG60HNPK
-	 BBSbE6w1lndnl4pUi2V6BFH+H9O/pwr8p8PsTWyAaWAe749/w4u0QKuadA+bvYCd24rem
-	 yNK8sOAB2rGxkQEUvqhD16Xtic5SNOLY9WFvEE8Gv256gbpB3WNPcIV/mxlZcpnXnEA==
+	t=1797390636;
+	b=SHwNmBqqpOa28eU4ZTO2z8pnzMrhUeB5WpA3JLo1uQdC9iXcIXR0BR1kki+ae5Z13tRs
+	 Rx0fZNFHI59+2qvOupFLHUsDLlfnhuufFl3fZf2db8P4sFug5GnEr2/b1qtrdwYSB9tgi
+	 QR0PRkCQqnA+CJTuY0y2vVXFHw7CC570w/LUN5as0QCncYwe90dbb8uZhSHvXu2TlMhRc
+	 Q6jZFwYwGoq8iIYJjhNwnz1jXxDltGpdUZVBhMu5SROy1lriOlcxxXrzcoZiZeyXyNsBl
+	 HshCN41cV0yX4yrezgn7aQCrgcBlysLZwXFLl1uaiSoC69oJQ1cjxW70/X48rDv1mjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797390518;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797390636;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
 	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-MIME-Autoconverted:Content-Type;
-	bh=44BFnD/f2pRSJGCA1RYHJW5RHwXNyRf/cQRpQ56JXEI=;
-	b=O6dedrODZwU32ZMt8yBOR5yi+w7ZWk41L1iPDJ3vaKeglt/NkjAfWLQmga/edf5ESMVv
-	 decSYyLOVURLFTt2OJxI/x/PlFbFC2WXMQkaoRq4GIY6rUgYYYY9cxyq5dzXVWaB+IlbP
-	 r2KxwF62WogSW8psPw4Tv5kacxGi3hptpp+/Bzc/YRapheuj3TabmkHKPP6nDmWl8ZrI3
-	 V/Bz4k+BGhSfA0M/JGNGXAkuG1m31Y7AxS8uzFLk+G6xS2H0o9qwwsfhfnZCuCCRvUaZH
-	 Fo+IUc+RaEJ+5BTGKlk43IvAHcRluiP4AfAH9X1X/dz6WgtREhzIcBb2iEwfFMo34ig==
+	 MIME-Version:Content-Transfer-Encoding:X-MIME-Autoconverted:
+	 Content-Type;
+	bh=ahbjAaxuU/1DofPg3VXNeoR4wCwSw8S5zIBX3aYs2nA=;
+	b=jtXRdlagXN7Cd8zN5UHV+A1m1pJmvkov5LCuOLgnUAIYb4LyK5xh3rzGwGouX3DJ0uQJ
+	 DOm8HnszuXU7XWVBOVhK6OCfSRmSinp1ZJJhp++p0g1uGxOKXHWbkyCgmf7GZ0GPqgyu6
+	 ib0e8gokkKffVJDbjnPIBnHeKWLfN7YuXLid9yd4o2Ql/fjCysD7eyOVHENME/oKSsyQO
+	 qVj7y9odSb9Vs1pXXrnMHxNAKlY395SjLn2Al/d3n82IMX3UGTI2x2MhJhzxyvn4Ekn98
+	 cwLGbJSypPzkVS7cd82m2AvblZzgyxjmbwItkYmJ87kOXiOxkAY+ZEIEVbKiCEEDw2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=vincentlarkin.com;
 	spf=pass smtp.mailfrom=vincentlarkin.com;
-	dkim=pass header.d=vincentlarkin.com header.i=@vincentlarkin.com header.a=rsa-sha256 header.s=purelymail2 header.b=CGZkzfCK;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=hwsfNfsg;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dkim=pass header.d=vincentlarkin.com header.i=@vincentlarkin.com header.a=rsa-sha256 header.s=purelymail2 header.b="1/QFs87r";
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=UCwQL4uf;
+	arc=none smtp.remote-ip=167.104.49.167
+Received: from sendmail-50.purelymail.com (sendmail-50.purelymail.com [167.104.49.167])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFDB360A262E
-	for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 03:08:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFDB360A262E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD47B606A31D
+	for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 03:10:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD47B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vincentlarkin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vincentlarkin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vincentlarkin.com header.i=@vincentlarkin.com header.a=rsa-sha256 header.s=purelymail2 header.b=CGZkzfCK;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=hwsfNfsg
-DKIM-Signature: a=rsa-sha256; b=CGZkzfCKNu59SyzTcS1JKCBiADWjaJjQB/Ysf+12XXG94X/Kjwb4HniAI6Ivjhe96tIJoDVY+0XOBNpGZYQbWOV/v97GjLJE18Q27+vO/SwangYoG0mvgHZq2aDXPQlDIK5PjEdlfdnOmdO9/ZKZTNpRZrcjMQ6A3WDwifhzZCKXqxnX7eGkYGlDZrQYclBr0asaRGhKRlyjFx2NzX68MoCV0pCZLgxyOZygF5bcHpF5joweXUBWeRj8nC70VK58t/+pUf405R/LOUvAe41fib6aXS/twqunXEED6e07yaflqoQWrtJaKne1KaBdpstZFDMtcTAe5UfoZewa0wbxxQ==; s=purelymail2; d=vincentlarkin.com; v=1; bh=44BFnD/f2pRSJGCA1RYHJW5RHwXNyRf/cQRpQ56JXEI=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=hwsfNfsgusr8NZZjZcTBByMosMGI3tb2s6wh3VFcdSuiq4Z9zWKpj3w6cKGR6QYKDf9HRkRt7RO3qmsGrc6DgIidS8XvACgoNr1e/9LvuZcTMgJ2Tuvm1KFzprptsyi7HIJ0Z5NaFepQ71sQZlyG2hwUyj4sJL6TpSgtF6vdtiS3D9807vnsfREaGxq+bjCo3ievMhTctU9/pqTEpJPRAZYk8kagjHAWJogvEnVMs8PwhTi+0KqLSi2WKm2OangVfLpJJcHjH4N6jjP59CK+oKiWvzmISqeyieMg860VtNqk1wEfg0GP7ahSXfR8vz9qIZnhLON4wbmx6jGAriybdQ==; s=purelymail2; d=purelymail.com; v=1; bh=44BFnD/f2pRSJGCA1RYHJW5RHwXNyRf/cQRpQ56JXEI=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+	dkim=pass (2048-bit key, unprotected) header.d=vincentlarkin.com header.i=@vincentlarkin.com header.a=rsa-sha256 header.s=purelymail2 header.b=1/QFs87r;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=UCwQL4uf
+DKIM-Signature: a=rsa-sha256; b=1/QFs87rtsTxooxbGNoBpNpUkNy1RUaL3+6eazaVGQ8uWhDZrzoKozVhSab7iwHt+ekG2NzFTUxgU2zk19KwdAbO2bBk13qoeYXTxlxqkA2eLdxSrpmYNrgCi60fvfaWi+M/StulauUjoh7adQqp4qgK7qTMg7uJuL8qHfwjL/cMnKzZkWcDuZB8SGkVPhcm6TDRvcHUrfjy6RxCWA/mnylrdAvw7R2x2YpNCjnoYfZtoKdK8xllzoXLfXwCYvxWkAOTZd7gV+EzrM2u+IABWLk9qn8Ny9A4WQxz3UD0Iiqiib8VSfn/hg5eAkuoWMCCQ0XwhDkEwwMirjvXuGRxUA==; s=purelymail2; d=vincentlarkin.com; v=1; bh=s8uZSxqJfXsX3t5Y1W/ZEqROqU/Wo6zW2WVnycnFIyg=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=UCwQL4ufgbj2LX89agWKiHkHog1AR71shJO7IcSVGUpgPFHU46oGepVm5sYb3fFYiWtDgKjg0qPc9MFXabay7i5z7Iw3cp2YqFJE3tXr1+OITWlPLZDwF7oihtMiEV/+JZubA5a7V6jgrVmVuZpUlfQBeSb+YBQFYYwb7EzWii+lysRumjDDJoes/rd50tY6rOBI4lnlcCbpgjGS3jCwvSKNl/yJmyluin7KgSoXq8crilPsjMMEiT1BJY+Wq+31fQgUGmB+m0dX8fvdgYJ2OFekaLgj71q8KqojEA5NMnuUqtfOpZkqLzhZOYKxDEpSnOdxf8nFnmh2SVcT5OJm+A==; s=purelymail2; d=purelymail.com; v=1; bh=s8uZSxqJfXsX3t5Y1W/ZEqROqU/Wo6zW2WVnycnFIyg=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
 Feedback-ID: 378115:29859:null:purelymail
 X-Pm-Original-To: linux-bluetooth@vger.kernel.org
 Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1944130122;
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -635454263;
           (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Wed, 16 Dec 2026 03:08:31 +0000 (UTC)
+          Wed, 16 Dec 2026 03:10:23 +0000 (UTC)
 From: Vincent Larkin <vincent@vincentlarkin.com>
-To: Diego Francio <dfrancio@gmail.com>
-Cc: luiz.dentz@gmail.com,
-	marcel@holtmann.org,
-	linux-bluetooth@vger.kernel.org
-Subject: Re: [PATCH 1/2] Bluetooth: Add HCI_QUIRK_BROKEN_LL_PRIVACY
-Date: Tue, 15 Dec 2026 21:08:06 -0600
-Message-ID: <20261216030819.26282-1-vincent@vincentlarkin.com>
+To: luiz.dentz@gmail.com,
+	marcel@holtmann.org
+Cc: linux-bluetooth@vger.kernel.org,
+	dfrancio@gmail.com,
+	stable@vger.kernel.org
+Subject: [PATCH] Bluetooth: btusb: Set HCI_QUIRK_BROKEN_LL_PRIVACY for ATS2851
+Date: Tue, 15 Dec 2026 21:10:14 -0600
+Message-ID: <20261216031016.26470-1-vincent@vincentlarkin.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261027164359.460369-2-dfrancio@gmail.com>
-References: <20261027164359.460369-1-dfrancio@gmail.com> <20261027164359.460369-2-dfrancio@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -68,37 +67,64 @@ Content-Transfer-Encoding: quoted-printable
 X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 Content-Type: text/plain; charset=UTF-8
 
-On Tue, 27 Oct 2026 13:43:58 -0300, Diego Francio wrote:
-> Add a quirk that makes ll_privacy_capable() return false for such
-> controllers, so that the resolving list and the related commands are
-> never used, mirroring what le_coded_capable() does for
-> HCI_QUIRK_BROKEN_LE_CODED.
+The Actions Semiconductor ATS2851 (USB 10d7:b012) sets the LL Privacy
+bit in its LE features, but address resolution doesn't work. With a
+bonded peer's IRK in the resolving list and address resolution enabled,
+the controller still reports the peer's advertisements with the raw
+resolvable private address (address type 0x01), never with the identity
+address. When the peer's IRK is in the resolving list, the host connects
+to the identity address and expects the controller to match it, so a
+bonded device that advertises from RPAs, like a phone, can't reconnect.
 
-Thanks for this patch.
+The controller also lists LE Set Privacy Mode as supported but rejects
+it with Unknown HCI Command, so every passive scan update logs:
 
-The Actions Semiconductor ATS2851 (USB 10d7:b012) needs this quirk too.
-Its firmware doesn't crash, but address resolution doesn't work. With a
-bonded phone's IRK in the resolving list and address resolution enabled,
-the dongle reported all 73 of the phone's advertisements in 30 seconds,
-but always with the raw RPA (address type 0x01) and never with the
-identity address, so the phone can't reconnect. It also rejects LE Set
-Privacy Mode with Unknown HCI Command, even though it lists the command
-as supported.
+  Bluetooth: hci1: Opcode 0x204e failed: -56
+  Bluetooth: hci1: Unable to set privacy mode: -56
 
-I tested this patch on 7.3.8 with the quirk set for the ATS2851: an Xbox
-Wireless Controller reconnects and works, and the Set Privacy Mode
-errors are gone. I'll send the btusb patch for the ATS2851 separately,
-on top of this one.
+Both problems started with commit e209e5ccc5ac ("Bluetooth: MGMT: Mark
+LL Privacy as stable"), which made the kernel use LL Privacy whenever a
+controller claims it.
 
-Also, if there is a second version of the patch:
+Set HCI_QUIRK_BROKEN_LL_PRIVACY for the ATS2851 so the resolving list
+and LE Set Privacy Mode aren't used, and the host resolves RPAs itself.
 
-The comment in hci.h only mentions the Hardware Error case. Maybe say
-"whose firmware crashes, or does not resolve addresses, once the
-resolving list is programmed" so it covers both controllers.
+Tested on 7.3.8 with "Bluetooth: Add HCI_QUIRK_BROKEN_LL_PRIVACY"
+applied: an Xbox Wireless Controller reconnects and works as a gamepad,
+and the errors above are gone. An earlier test build with the same
+ll_privacy_capable() change also reconnected a phone that advertises
+from RPAs.
 
-Your 2/2 and the ATS2851 patch are both marked for stable, so this one
-also needs Cc: stable for them to apply there.
+Fixes: e209e5ccc5ac ("Bluetooth: MGMT: Mark LL Privacy as stable")
+Cc: stable@vger.kernel.org # 6.14+
+Signed-off-by: Vincent Larkin <vincent@vincentlarkin.com>
+---
 
-I used Claude (claude-opus-5-5) to analyze the final traces.
+Notes:
+    Final analysis and test scripts drafted with Claude (claude-opus-5-5).
+   =20
+    This depends on "[PATCH 1/2] Bluetooth: Add HCI_QUIRK_BROKEN_LL_PRIVACY=
+"
+    from Diego Francio, which is not in bluetooth-next yet:
+    https://lore.kernel.org/linux-bluetooth/20261027164359.460369-2-dfranci=
+o@gmail.com/
 
-Tested-by: Vincent Larkin <vincent@vincentlarkin.com>
+ drivers/bluetooth/btusb_main.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.=
+c
+index 1390dbd09..7c6de034a 100644
+--- a/drivers/bluetooth/btusb_main.c
++++ b/drivers/bluetooth/btusb_main.c
+@@ -4757,6 +4757,7 @@ static int btusb_probe(struct usb_interface *intf,
+ =09=09hci_set_quirk(hdev, HCI_QUIRK_BROKEN_READ_ENC_KEY_SIZE);
+ =09=09hci_set_quirk(hdev, HCI_QUIRK_BROKEN_EXT_CREATE_CONN);
+ =09=09hci_set_quirk(hdev, HCI_QUIRK_BROKEN_WRITE_AUTH_PAYLOAD_TIMEOUT);
++=09=09hci_set_quirk(hdev, HCI_QUIRK_BROKEN_LL_PRIVACY);
+ =09}
+=20
+ =09if (!reset)
+--=20
+2.56.1
+
