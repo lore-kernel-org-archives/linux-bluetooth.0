@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418857;
-	b=CLZ8XESfUIbtdMjdkIuJ6aMMT1tfysitvRYLKUimrL0fI7+w0qEOwkzXji8IwqAPJl+k
-	 qoGzJLy3FxaxYC8T9ZtEyu29gMRl3f8fnuLWR2sZg+NF9iYCRLBm+UWaL8NiImt67kRgf
-	 LCfFdcpOKgxYWRa1Yx6zXgTi19pHqcNiDRBChvBXYewoDbr5WFmjsQho0KSqlj4Czngwv
-	 4y0u02J9Gh8/np7CKwMwEzeBJ2bEkXx+VJAmKwmrthA0eLeo1JzSys+fVaTeqEPZ8lPVH
-	 tw6HHlhtTauqzx8U2YISCk+9bcLpiZaDh1Elq6FFxw6dkDmLn6JGiboCYhjEsn9MaEg==
+	t=1797426433;
+	b=2yq3kF3BYrskedwOz/aqvFcxitH3tbQs6qWbp+xve8FfMLwEdXWVdypS3UTvKuJQyAJ4
+	 9xED4JvZNcE9S/oBLZ3zB/aGurvcdZxXGi8sf9aTK90vhiOg98/zl0nncn6bM9jP0mRsP
+	 xgOqHJ4VTphqEiLkPrb/pR89KmfZ11PzbpcrH0SBsZFnQNYKOLXN+7QiCmgN4YWCjfOWW
+	 DIEI84Tqp4wpKEGQpTpTzl6+wvcm7LIIrcuDlQb4MKBkeum3Gz/kp43B4CeegzwrGQf0/
+	 vp/cnswdqORAQqkgDY2qxUieI18icd68AcYKmlV+bB/VUZkGJq1cjJfbnVPy/M1QREw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426433;
 	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
 	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
 	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
@@ -16,43 +16,42 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
 	 Message-ID:In-Reply-To:References:Content-Type:
 	 Content-Transfer-Encoding:X-Bugzilla-URL:Auto-Submitted:MIME-Version;
-	bh=JfVcn9UvXggs2Hg+NZ2S2XELKWB8XGIGH62Gbsxn+fM=;
-	b=v3OdmsZIjImKXETjFp1R51WKKwH4FnDqsNT549tokn4uOEQu/ZXF5uUbmNAzMLl1Jreq
-	 bej5dU80OrW0gTA1fnj+6jPzwOR8va8KxRcxDnBrHWKlh2kj1wK6yhjsVGBtdYFrwsg6+
-	 2oE3ZG8dfamoqghr8NC8OFqne1xTroJDQQBNFx19iPD7qJ+M0drzqm+2m559Ht7pxsk7T
-	 4w10YyOYFuxiVcmIhBFXX2zqpQ39U3D74pIo+NMTILR/jTxn8gBfANJZj+zE/1Bog/ymB
-	 wVsSKRdmbfRKEuaFsCOn+wv8jZCWuSsnbCWZLPH8Jnh4VY8HzjZvy4unV/UUEk7JDsQ==
+	bh=8G4ZprvRK2w9NcW3ruMfx21M9r/oJqfpObxlKbn7uHQ=;
+	b=HOPbgbs22V+nu+O8t1RA1i7/ZQep+0HULuL297Pdqd7ZJTdr/uYWaiQUbdtQSDR60K4m
+	 NLYw3bB5XcwgTf41maDTTD7zE+d0fB5fsLGP5JVrVubwWXcpsEYKSC+ReGyCMHB4e/kt5
+	 iqJ2nbvapmLg67hrA8bqcO6//IWriXwec9cErBHy1NLPzvxAc7TsGEC8vKUJdUnm8eykH
+	 o5JVO2FO/9FbRpSg8qUrlt87yeIdJTB1FXR7tp9n9xo9i+hhYDIIaHomquiVh+f7lhrFv
+	 bDMkjREEtviDka5FQYgETqyD07JrZYuIGzO6JoDHybVyxBebr1jUiHwdvO6xfQ4JNiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J8hJtEGB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l6R2fMs8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5D00606A320
-	for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 11:00:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08F77606A320
+	for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 13:07:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J8hJtEGB
-Received: by smtp.kernel.org (Postfix) with ESMTPS id 823291F01562
-	for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 11:00:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l6R2fMs8
+Received: by smtp.kernel.org (Postfix) with ESMTPS id A000A1F00936
+	for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 13:07:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797418857;
-	bh=JfVcn9UvXggs2Hg+NZ2S2XELKWB8XGIGH62Gbsxn+fM=;
+	s=k20260515; t=1797426432;
+	bh=8G4ZprvRK2w9NcW3ruMfx21M9r/oJqfpObxlKbn7uHQ=;
 	h=From:To:Subject:Date:In-Reply-To:References;
-	b=J8hJtEGBoOh3JO0gX7BR0cTbNUTxqVkrM733RQyOONpK2f4oPbNvbLyjEqZ1NZUkB
-	 tpamDj/DdwblWMTwwg30hXBNW4WiFnS9Cw1WPBzqakox2lQJ1XcZXvqAJbd2wd7nNa
-	 YoPce39kAypWRdKbOqYXsaLg5jBIJYlBJsgmlgVnB2Qq5sqjUyi1Fws8tqzRAQx+vn
-	 yHcwJILEb2MuyuW+f81NhkOw1HHANY6tglGG30sRpoD2YHEUo6A0ZJFzRz2F1Qwm8I
-	 qATcaGCF5JA+uHa+t0LLIdvF2xAwWhT1jZa49sA94OC+Tl3uCq2x8+rDew2UTbbN7O
-	 //P5Qd65Fyk4w==
+	b=l6R2fMs8OXa7fi7QEKW6E7VT5xC20uJZPuOA7ODC8avBfcWU4av7D0/CAFKFHmDiG
+	 ystXpq2X30GF2HXoB/gBwZcTAO6hUg0C5sWz3ggcxYdNSS0BWfj+0i0hbw+vLzn07H
+	 px133ys1cMu6lNSmQvGgIotdsExt6BEM/rlgJSm1OLgept1oE03RWCm701pSF2zmz6
+	 sl4kg/fC6MovSTrsWJknxf4OPfJ4W8q5lzh5C9tf+JMxCnM02W/PKNYGC5CefACqUX
+	 3fK28+WlQAHglanGb1awZsuceghk1YhbI6iJXtXjvgqntZN9x1vh6AHTlJM2c9js4Q
+	 Rh5m55R9BL0Bw==
 Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
-	id 748FD240040D; Wed, 16 Dec 2026 11:00:57 +0000 (UTC)
+	id 95A44240040C; Wed, 16 Dec 2026 13:07:12 +0000 (UTC)
 From: bugzilla-daemon@kernel.org
 To: linux-bluetooth@vger.kernel.org
-Subject: [Bug 221754] RTL8852BE Bluetooth (0bda:b853) fails to init: Opcode
- 0xfcf0 failed: -16, hci0 never registers with mgmt (BD Address
- 00:00:00:00:00:00)
-Date: Wed, 16 Dec 2026 11:00:57 +0000
+Subject: [Bug 222383] Bluetooth: btrtl: RTL8852AU (0bda:385a) disconnects HFP
+ headset after 30s with LMP Response Timeout (0x22)
+Date: Wed, 16 Dec 2026 13:07:12 +0000
 X-Bugzilla-Reason: AssignedTo
 X-Bugzilla-Type: changed
 X-Bugzilla-Watch-Reason: None
@@ -60,17 +59,17 @@ X-Bugzilla-Product: Drivers
 X-Bugzilla-Component: Bluetooth
 X-Bugzilla-Version: 2.5
 X-Bugzilla-Keywords: 
-X-Bugzilla-Severity: blocking
-X-Bugzilla-Who: virtualfoxyloon@gmail.com
-X-Bugzilla-Status: REOPENED
+X-Bugzilla-Severity: normal
+X-Bugzilla-Who: tunamert@mail.com
+X-Bugzilla-Status: NEW
 X-Bugzilla-Resolution: 
 X-Bugzilla-Priority: P3
 X-Bugzilla-Assigned-To: linux-bluetooth@vger.kernel.org
 X-Bugzilla-Flags: 
 X-Bugzilla-Changed-Fields: 
-Message-ID: <bug-221754-62941-4lvT4mRT8j@https.bugzilla.kernel.org/>
-In-Reply-To: <bug-221754-62941@https.bugzilla.kernel.org/>
-References: <bug-221754-62941@https.bugzilla.kernel.org/>
+Message-ID: <bug-222383-62941-BIYECPNndY@https.bugzilla.kernel.org/>
+In-Reply-To: <bug-222383-62941@https.bugzilla.kernel.org/>
+References: <bug-222383-62941@https.bugzilla.kernel.org/>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-Bugzilla-URL: https://bugzilla.kernel.org/
@@ -85,35 +84,24 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-https://bugzilla.kernel.org/show_bug.cgi?id=3D221754
+https://bugzilla.kernel.org/show_bug.cgi?id=3D222383
 
---- Comment #14 from FoxyLoon (virtualfoxyloon@gmail.com) ---
-After installing the latest linux-firmware updates (release 20261124) on
-CachyOS, the Bluetooth issue is still present.
+--- Comment #2 from Tuna Mert (tunamert@mail.com) ---
+Update after further isolation tests:
 
-Before installing the update, I first removed the drive containing the
-temporary fix I had been using to get Bluetooth working. I then restarted t=
-he
-PC and only afterwards proceeded with the update.
-
-Unfortunately, after installing the update, the problem remains unchanged:
-Bluetooth is still not working.
-
-The commit mentioned in the previous message was merged into upstream short=
-ly
-before this release was published, so I assumed it would be included in
-linux-firmware release 20261124. However, even after updating, the issue
-persists.
-
-For now, I will revert to the previous workaround by reinstalling the Windo=
-ws
-Bluetooth driver using the repository mentioned earlier, as this was the on=
-ly
-solution that allowed Bluetooth to work correctly.
-
-I have a Lenovo LOQ 15ARP11 with, Realtek Semiconductor Corp. RTL9210 M.2 N=
-VMe
-Adapter
+1. Headset hardware verified healthy: The Soundcore Life Q30 stays connected
+indefinitely without drops on a phone/non-Linux device.
+2. Kernel version ruled out: Reproduced identically on LTS kernel
+6.18.67-1-cachyos-lts (as well as 7.3.7-2-cachyos).
+3. Secondary adapter & A2DP-only timing: Testing with the TP-Link UB500
+(2357:0604, RTL8761B) and with WirePlumber set to bluez5.hfphsp-backend =3D
+"none" / bluez5.roles =3D [ a2dp_sink a2dp_source ] also resulted in Discon=
+nect
+Complete with Reason: LMP Response Timeout (0x22), though after ~118.7s ins=
+tead
+of 30.0s.
+4. BLE coexistence ruled out: Disconnecting/powering off the BLE mouse
+(IWM-242S BT1) had no effect.
 
 --=20
 You are receiving this mail because:
