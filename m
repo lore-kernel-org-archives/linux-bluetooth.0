@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797395113;
-	b=K+r8iPoEDp7ceRorKxAp5NaL5+GFodIZ3g+DeO/v0ofYLUXZSkmoe03UIx9tG0bLfpTs
-	 5sUVIb9wBU9QAr79U9qvs87Ux4NFdaUN0bx/YnxFV/Eq4baOgXp0eDMY2pHbtVx7KMc/R
-	 wGOTsmbaiWKZWwrm0j2BZusGqtR5z5s4xs1iUN3iL6nu0NHM3roiS3SKqJTvciTZaBt5T
-	 4nBRidP3QBhEMXY4uF3V7WooLaHUilTOMoFJffkmoFcOpxUvdPldX2JOCafdpm+uh6NsK
-	 STY/GqSy/iBJSlsQ+TwWO9UN6ZoNjAlkzFwX2fh7T3bW5iRfweldWYD8fFSD0lbAVHA==
+	t=1797395817;
+	b=wmNdZD+EybzdfcnsKw58otwEdpoiMzKiMSPDOJDb40rYnnmx5cETjJytnemSgpCSpa8D
+	 B3qL2XxZmYbEn8MEI/6a0jafOC4wMAKFLL90YQaIbWsf4QzaG9dDboAE8Yl1wO1/n6xeb
+	 F2BJbBmiR9fNy+jBllW+De6UNuNGtCd8YIteta93wcNorEkN2XEtwcjtplg8lKU1SkfB0
+	 LCKuX08bXGqwWiW8Opb8HIdVlknxQhvaxr0285ezvxpvoQCtdvruCbM6eoqTu6eVEFAfB
+	 7IdXTjoSFXTssu+wcKtQQ7rWSqI/zrGW0JlTvEP+jpdjX4x/HYE0hTTCd8DpQSeqPVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797395113;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797395817;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=fo2BNcLgRp0JDryO8Gwj716XBP0RKXnZCR5380iBSKw=;
-	b=QIbooXDwKPjtPDfZ3RAQwSZ8lEY0KHYQQl7RQC/yigPd+Q1qM2BDXW45ZdLpBsWFLlhM
-	 yNwPoqJ6UnJnG1tUmVfvutUuUV493Smvu49EVSGxf9nqtVyOaqxvSLxxJac+F/boDD/PU
-	 8kt1HPawY551ZK0Czjaf9sazX5gyoTLzyMM6F/mZ+ocGLIoHTOLRJHngdgioLOcUmPocl
-	 p53d5dPirdgt2WRd25y/piufyWvHypTVDudFoUVB9kby5X97hVEAHK0gHR34188JGm6vg
-	 rY0MnFeme2u9h59kjwXC9qt9Cu3M/VDbJSwbqk3KsbKn/KcEIBOHCfpjLWbZtZhGLmQ==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=5m1GOTdd9S+qGgqJJNCmuRYomho2zlYo+TfCCEKDaX4=;
+	b=zeP+41PBTm5wb94HSlYJ9zS1yc+TM+QEfMjofJj2tydAUJLmQjx6yiHnwIcXq9pc8Bp1
+	 g8ztRU26n54CfsmgKvUrgHzg+RaQy620MxsYVy8gDRWyIvdVO8tbM1X+u7MJB+trmAvrn
+	 lP2NCl/OvnOw5EDqMws1xfWi82D4s/jwK+qdQtaANQRYCzdxkbniDCx6Rq25x0135b7ob
+	 qamFuu2Qwuobv2LaObTR45ZZPLydWsluDUV+S8UraDMocgxQJ3nXiInQo9qnDZ2y13GP7
+	 sQIDowRUVAEj268STCWs3kDmmRiEKreUAdH/f7oIjMD8v8N8MbCX1iH3KCUpSZBd18Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=oSDmS+hK;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E142C606A31D
-	for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 04:25:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E142C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=I3TM7v22;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD176606A31D;
+	Wed, 16 Dec 2026 04:36:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD176606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=oSDmS+hK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=fo2BNcLgRp0JDryO8Gwj7
-	16XBP0RKXnZCR5380iBSKw=; b=oSDmS+hKiE9vFEjVi+jzOKeCQG26JrPvSiv/o
-	0jExdLRyBK9EtBy+Ge2qJrMhKndNz8N2JiCNs0Y9BFQnTlvjB/9tMLRQ+JnLjBtJ
-	T9gBRKD+Wavf4s2WPBVS+KPZYkKaJ/KQf0gZnYNGConiK9kYRpJKYi7d+39ONSEH
-	lRJQVU=
-Received: from [127.0.1.1] (unknown [114.214.190.185])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgBn1SmmEiJrAzhrAQ--.253S2;
-	Wed, 16 Dec 2026 12:25:10 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org
-Subject:
- Re: [v4] Bluetooth: dt-bindings: qcom,wcn7850-bt: add WCN7861 fallback
-Date: Wed, 16 Dec 2026 12:25:10 +0800
-Message-ID: <179739511004.3586291.7152947429855740453@mail.ustc.edu.cn>
-In-Reply-To:
- <CABBYNZKHtV2cmnQLw=JUZQf9FVt2d3sBQp79J3kcxBja3RP2Ow@mail.gmail.com>
-References: <20261207052222.211349-1-xiaqinghuan@mail.ustc.edu.cn>
- <CABBYNZKHtV2cmnQLw=JUZQf9FVt2d3sBQp79J3kcxBja3RP2Ow@mail.gmail.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=I3TM7v22
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=5m
+	1GOTdd9S+qGgqJJNCmuRYomho2zlYo+TfCCEKDaX4=; b=I3TM7v22Wxbj2q58Jb
+	U4nugqkLfdWgVKgZ57Z19/+dwnsw/CuFkTU8SUHPN2u1/ckq22yt6jXW1aR+n9HK
+	9Jz+nvcFwXc3Nx2iUmeo7lo9x1lR18wHn+ckJ3R9FwecLRxyUAJ7BV23/IiCr52G
+	X0DWT186ZHm0HxwGtNvPgJrkM=
+Received: from DESKTOP-8BCJEBG (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3_2NXFSJr1tEgOg--.15096S2;
+	Wed, 16 Dec 2026 12:36:39 +0800 (CST)
+From: Yi Lu <cod2643377464@163.com>
+To: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Yi Lu <amatri@whu.edu.cn>,
+	Jing Chen <chenjing@whu.edu.cn>,
+	Cong Wu <cnacwu@whu.edu.cn>,
+	Ruichao Liang <ruichao.liang@ntu.edu.sg>,
+	linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] Bluetooth: hci_sync: Hold hdev->lock when checking adv_instances
+Date: Wed, 16 Dec 2026 12:36:40 +0800
+Message-ID: <20261216043640.877-1-cod2643377464@163.com>
+X-Mailer: git-send-email 2.55.0.windows.2
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -64,33 +64,164 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:3pYKCgBn1SmmEiJrAzhrAQ--.253S2
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUU5R7k0a2IF6F4UM7kC6x804xWl14x267AK
-	xVWUJVW8JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
-	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26ryj
-	6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE14v26r
-	xl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv
-	0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z2
-	80aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVAF
-	wVW8XwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14
-	v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jrv_JF1lIxkG
-	c2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI
-	0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4U
-	MIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07joeHgUUU
-	UU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREDB2shzaUf6wALsJ
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3_2NXFSJr1tEgOg--.15096S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3JryUAw45CFWDAry5Cr45ZFb_yoW7Aw4fpr
+	90kFyrAryUAF4fXryjvF4IgF4Fkr4xX34UJr47CF9aqw4YvrZ7t3y2yw13KFyrJrWvgF1U
+	JF4qv3y5ur4UXw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jx5rcUUUUU=
+X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC8xe9q2siFVfbWAAA36
 
-Hi Luiz,
+From: Yi Lu <amatri@whu.edu.cn>
 
-All three are addressed in v5:
-- example: qca/ prefix dropped (the driver prepends it).
-- firmware-name: minItems 2 for the WCN7861 pair, else the driver falls
-  back to the WCN7850 rampatch.
-- fallback: in software this is the WCN7850 (same vregs, same UART and
-  patch path); only image names differ, and they come from
-  firmware-name -- which is what Krzysztof asked for on v2 ("why it
-  cannot use same fallback since driver code is THE SAME").
+hdev->adv_instances and hdev->cur_adv_instance are modified by management
+commands and HCI event handlers under hdev->lock, whereas
+hci_cmd_sync_work and power-on req_workqueue callbacks run under
+hdev->req_lock without holding hdev->lock.
 
-Drafted with an LLM assistant; I verified every claim, decisions mine.
+Commit d7e77168da34 ("Bluetooth: hci_sync: Fix remaining advertising
+instance UAFs") serialized the hdev->adv_instances list walks and
+instance lookups in hci_sync.c under hdev->lock, but four sync callbacks
+still read list_empty(&hdev->adv_instances) and hdev->cur_adv_instance
+unlocked:
+
+ - reenable_adv_sync()
+ - adv_timeout_expire_sync()
+ - hci_powered_update_adv_sync()
+ - hci_update_connectable_sync()
+
+In particular, hci_add_adv_instance() links a new adv_info onto
+hdev->adv_instances before finishing its field initialization under
+hdev->lock, and reenable_adv_sync() / hci_update_connectable_sync() read
+hdev->cur_adv_instance multiple times without locking, allowing a
+concurrent removal to clear cur_adv_instance to 0 between the check and
+use.
+
+Snapshot list_empty(&hdev->adv_instances) and hdev->cur_adv_instance
+under hci_dev_lock(hdev) and drop the lock before issuing synchronous HCI
+commands.
+
+Fixes: cf75ad8b41d2 ("Bluetooth: hci_sync: Convert MGMT_SET_POWERED")
+Fixes: f056a65783cc ("Bluetooth: hci_sync: Convert MGMT_OP_SET_CONNECTABLE to use cmd_sync")
+Fixes: c249ea9b4309 ("Bluetooth: Move Adv Instance timer to hci_sync")
+Fixes: 8bedf130c265 ("Bluetooth: hci_sync: Move handling of interleave_scan")
+Reported-by: Jing Chen <chenjing@whu.edu.cn>
+Reported-by: Cong Wu <cnacwu@whu.edu.cn>
+Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
+Signed-off-by: Yi Lu <amatri@whu.edu.cn>
+---
+ net/bluetooth/hci_sync.c | 53 +++++++++++++++++++++++++++++-----------
+ 1 file changed, 39 insertions(+), 14 deletions(-)
+
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index 23e151c..701b69f 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -439,15 +439,21 @@ static int hci_le_set_scan_enable_sync(struct hci_dev *hdev, u8 val,
+ 
+ static int reenable_adv_sync(struct hci_dev *hdev, void *data)
+ {
++	u8 instance;
++	bool empty;
++
+ 	bt_dev_dbg(hdev, "");
+ 
+-	if (!hci_dev_test_flag(hdev, HCI_ADVERTISING) &&
+-	    list_empty(&hdev->adv_instances))
++	hci_dev_lock(hdev);
++	empty = list_empty(&hdev->adv_instances);
++	instance = hdev->cur_adv_instance;
++	hci_dev_unlock(hdev);
++
++	if (!hci_dev_test_flag(hdev, HCI_ADVERTISING) && empty)
+ 		return 0;
+ 
+-	if (hdev->cur_adv_instance) {
+-		return hci_schedule_adv_instance_sync(hdev,
+-						      hdev->cur_adv_instance,
++	if (instance) {
++		return hci_schedule_adv_instance_sync(hdev, instance,
+ 						      true);
+ 	} else {
+ 		if (ext_adv_capable(hdev)) {
+@@ -566,10 +572,15 @@ int hci_clear_adv_instance_sync(struct hci_dev *hdev, struct sock *sk,
+ static int adv_timeout_expire_sync(struct hci_dev *hdev, void *data)
+ {
+ 	u8 instance = *(u8 *)data;
++	bool empty;
+ 
+ 	hci_clear_adv_instance_sync(hdev, NULL, instance, false);
+ 
+-	if (list_empty(&hdev->adv_instances))
++	hci_dev_lock(hdev);
++	empty = list_empty(&hdev->adv_instances);
++	hci_dev_unlock(hdev);
++
++	if (empty)
+ 		return hci_disable_advertising_sync(hdev);
+ 
+ 	return 0;
+@@ -3883,6 +3894,7 @@ static int hci_powered_update_adv_sync(struct hci_dev *hdev)
+ {
+ 	u8 ids[U8_MAX];
+ 	size_t i, n;
++	bool empty;
+ 	int err;
+ 
+ 	if (!hci_dev_test_flag(hdev, HCI_LE_ENABLED))
+@@ -3902,8 +3914,11 @@ static int hci_powered_update_adv_sync(struct hci_dev *hdev)
+ 	 * advertising data. This also applies to the case
+ 	 * where BR/EDR was toggled during the AUTO_OFF phase.
+ 	 */
+-	if (hci_dev_test_flag(hdev, HCI_ADVERTISING) &&
+-	    list_empty(&hdev->adv_instances)) {
++	hci_dev_lock(hdev);
++	empty = list_empty(&hdev->adv_instances);
++	hci_dev_unlock(hdev);
++
++	if (hci_dev_test_flag(hdev, HCI_ADVERTISING) && empty) {
+ 		if (ext_adv_capable(hdev)) {
+ 			err = hci_setup_ext_adv_instance_sync(hdev, 0x00);
+ 			if (!err)
+@@ -6675,6 +6690,8 @@ int hci_update_discoverable(struct hci_dev *hdev)
+ 
+ int hci_update_connectable_sync(struct hci_dev *hdev)
+ {
++	u8 instance;
++	bool empty;
+ 	int err;
+ 
+ 	err = hci_update_scan_sync(hdev);
+@@ -6685,15 +6702,23 @@ int hci_update_connectable_sync(struct hci_dev *hdev)
+ 	 * by-product of disabling connectable, we need to update the
+ 	 * advertising flags.
+ 	 */
+-	if (!hci_dev_test_flag(hdev, HCI_BREDR_ENABLED))
+-		err = hci_update_adv_data_sync(hdev, hdev->cur_adv_instance);
++	if (!hci_dev_test_flag(hdev, HCI_BREDR_ENABLED)) {
++		hci_dev_lock(hdev);
++		instance = hdev->cur_adv_instance;
++		hci_dev_unlock(hdev);
++
++		err = hci_update_adv_data_sync(hdev, instance);
++	}
++
++	hci_dev_lock(hdev);
++	empty = list_empty(&hdev->adv_instances);
++	instance = hdev->cur_adv_instance;
++	hci_dev_unlock(hdev);
+ 
+ 	/* Update the advertising parameters if necessary */
+-	if (hci_dev_test_flag(hdev, HCI_ADVERTISING) ||
+-	    !list_empty(&hdev->adv_instances)) {
++	if (hci_dev_test_flag(hdev, HCI_ADVERTISING) || !empty) {
+ 		if (ext_adv_capable(hdev))
+-			err = hci_start_ext_adv_sync(hdev,
+-						     hdev->cur_adv_instance);
++			err = hci_start_ext_adv_sync(hdev, instance);
+ 		else
+ 			err = hci_enable_advertising_sync(hdev);
+ 
+-- 
+2.55.0.windows.2
 
