@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440212;
-	b=flBO4cKwYDZrJaypEWahr/MV6+WCm6DyCbw+JthR9Uo6BJnFrnULZhIZETR2W/fs33Kp
-	 z6ImT/fDvXm0lBaa0wNQjywrp/l32IatTXcxYod3s0UNaPvuTSu7QlEbQVxHhjo+ts+0f
-	 3KLmd1llSyVLwkqO/sksDZ3SFKq6ZrUk/14tO6Bbgr6HZ+r/2Bvi6r61asGfyS6L3pDLr
-	 ofAJ+8hfxf2jS2jJe1BrgKIwh+bGdG6MCJMAHJAhAp02rhUAFaoT3mAIJjfx4Jtj8Cnf0
-	 /Y4OM2poaV76zd8+5Aoo/mob7RqJewtFEJCfPrkqJHsunmNIBtyJdnskAwye6A7hZUQ==
+	t=1797440225;
+	b=WHYRaDIynxlznyKChlduMIhyhdxJx3BzTghZMfDgDQLItzkPcXMhYvEe16JGu/GOpUEj
+	 0zkXFJp40OtYbqsRHQX8FHsEQacacFMSVybxAxhQFJJ/hF6ECW9nmOeNzTh0FqUj5hhoO
+	 Gm+KJ6NHiMeIiLkS6WN9v/gM2BSDp/EeHw8NslVS0CR6gDvQ1uq6negiNh3K0SsAVsnTp
+	 OFEO+QzgAOpZWEaFDUH9SWYcR2OtAGwWAToelPqC6fAdyeONRr1Mgny5lXFYatQhun9/Z
+	 y9gohCKj/g6nUoqRYeOuvCZd4p4Mb1bmrvOFbrv31VL7R3zV48KMYzcKQQFx942l12Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440225;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=GX3k/yvLLpPBUvCdBQg7fAxkT9P4BE3TrARoKLvsmNk=;
-	b=Q9S8evxH/ZD/PIGq+b5orG/1rFvq/JpuAEOiO0elFurM3j41+ebxUjP3m+lfpsc+T+ee
-	 5V9//92Ud0N6I/wjdy7tFfogRxKHSqcDG03a1pwdZfvvrkpoTX8V81ueEJR3Sq91quahH
-	 SzqHFhqeFZo40r6DjBBhQ7nZ2Fzv34lJt4MpRHTnsjii0PWgVZvzNvLQF5uvLRc2Ds3z9
-	 JGhz6p90ks/oyQ2AYCnPwcxAF9pxNhifSkIPVsGsDWzjptnFHf/ga9WS7XA7r8FCpA3lH
-	 AN+axkvWTjWsM6cJH5yIzbvTA/jrGZ7x493b5AGypdZrsJNHQvkA4ZqHFZlqvtbgtZg==
+	bh=WCIQAzfZxk+3wH9rDl/boTJuHKegfsbvJfOLIy6r3VI=;
+	b=0JbjuzyGqi5EWejHR7gXhXKSpGPpzuxU+xSP5ShTYjNshvunr3d3lOK3D/8WoaVl78fN
+	 hzitKNJRcs+P8l0qFnqpPcexUnJs0mP96muKf27NQiK26PDC+mhvccv2GSusAk5zgVr0T
+	 E3DKB5Aima+wqDKyEI0gG447C1O5XFx0/rRT4XR7UkyaVRwWawDk0EKSPt8Ajqe0+z0dr
+	 gllq11bmiEWuEb4GsK5bEZ4haTsJP+9JX4sUewX/SQgeLrlNWHCvr4k0x3svUmFJsPhyF
+	 Woy46tD2TreAYqYXx8OhEEJms++un1IUQA2Yc9fjU3uk+OcAGY9K+NmQ0lgp2Dl9Cug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BXANFWZY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o26FKcP9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C45AC60A2617;
-	Wed, 16 Dec 2026 16:56:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D3D1606A331;
+	Wed, 16 Dec 2026 16:57:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BXANFWZY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA6141F01562;
-	Wed, 16 Dec 2026 16:56:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o26FKcP9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4178F1F00936;
+	Wed, 16 Dec 2026 16:57:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440212;
-	bh=GX3k/yvLLpPBUvCdBQg7fAxkT9P4BE3TrARoKLvsmNk=;
+	s=k20260515; t=1797440225;
+	bh=WCIQAzfZxk+3wH9rDl/boTJuHKegfsbvJfOLIy6r3VI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BXANFWZYdcoNYnzCdTuEHXFtkdRKoP7BcBHO0i4OePq7MbClWQnyeQHdIzawlY1LM
-	 WBJ6gey7FXXJsIdBCxqn7TsLbm10tcOfg+6P08whgEmkq7udm51nb+Ubr7N+OoH7ex
-	 5GZM7VDPjfuLkr98m+anPn70X4pZlWYsj2ibcKGpqiVUlgPgR2kVMdj84+u1GJ93Hf
-	 nsQir4MHJj+xx7cgFxe+MuxrQTNhZByNio3PhVJ/9gTMRVYN1R/+ZnehLhnz3KeCpD
-	 PQPT5g3xddCqhCQb1Fw9hfEFcI9YPURZeMPpC6uaqgOb90Rfgcmr7QwRBF3AI+D3oG
-	 KqZLezqOlzGAg==
+	b=o26FKcP9b+G/q3hMxgzOcIxeNWDu+tPgIYSX7p6ezAxAz9rSMSGSF8AxA55wQS+GQ
+	 6M74v6p8Bh5usc0EWcUbyXxSvMj+Y6gikxY2opPPcOBRQh/zc/Dsh+1na6Go2ZmHmy
+	 w4bVvXzj5lC1DwTqo9g5z3F79ODtHT5107Ts0yLMCt0yFHxKXRC+VifLin5QL6QyW2
+	 uClLStMHqYV06WBHE5uF/TszY1xwe3C7GF+HQWK4BhrUHlwN83WYFiPNnAqe8Sccmv
+	 Uu2CXuhMBYjh46J7N0gN37NKmB/GwcCJGgU1YaVb92GPiGme4nBdky+Yq+5G7KMNnz
+	 7aw/lG9Y4UpYQ==
 From: Leon Romanovsky <leon@kernel.org>
 To: Johannes Berg <johannes@sipsolutions.net>,
 	Marcel Holtmann <marcel@holtmann.org>,
@@ -76,9 +76,9 @@ Cc: linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	driver-core@lists.linux.dev,
 	linux-input@vger.kernel.org
-Subject: [PATCH v2 12/19] USB: Unwind interface claims after registration or binding failure
-Date: Wed, 16 Dec 2026 18:55:32 +0200
-Message-ID: <20261216-usb-fixes-v2-12-a9e33604eecc@nvidia.com>
+Subject: [PATCH v2 19/19] USB: Drain usbfs when a device is unregistered
+Date: Wed, 16 Dec 2026 18:55:39 +0200
+Message-ID: <20261216-usb-fixes-v2-19-a9e33604eecc@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
 References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
@@ -97,114 +97,73 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-A successful USB-audio control probe can claim unregistered playback and
-capture interfaces. If playback registration fails, releasing its claim
-alone leaves the card active, its disconnect callback returns immediately.
+Only the generic USB device driver tells usbfs that a device is gone.
+A device without that driver bound, such as one unbound through sysfs,
+is unplugged without any notification. usbdev_open() does not check for
+a driver, so a process can open such a device and sleep in poll() on its
+idle descriptor. The unplug never wakes it or sends its disconnect
+signal.
 
-usb_set_configuration()
-  device_add(control)
-    usb_audio_probe()
-      snd_usb_create_streams()
-        snd_usb_create_stream(playback)
-          usb_driver_claim_interface(playback)
-        snd_usb_create_stream(capture)
-          usb_driver_claim_interface(capture)
-  device_add(playback) [fails]
+Drain usbfs from usb_disconnect() before device_del(). The device is
+already marked as not attached, so no new user can open it. The later
+drain from the generic driver finds nothing left.
 
-Configuration removal skips unregistered claims. Binding failure can
-clear dev->driver without disconnecting the claimant, and disabled
-autoprobe leaves the claim unbound.
-
-Release every claim that driver core left unbound, remove the
-configuration if sibling claims remain, and disconnect unpublished
-claims before freeing interfaces or dropping the module reference. A
-bound claim is on the driver's device list, so unload waits for its
-disconnect.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Fixes: 86d30741e480f ("[PATCH] USB: Usbcore: Don't try to delete unregistered interfaces")
-Fixes: c6a46696f97ff ("driver core: don't fail attaching the device if it cannot be bound")
+Fixes: 782da727b0d59 ("usbcore: make usb_generic a usb_device_driver")
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- drivers/usb/core/message.c | 41 ++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 40 insertions(+), 1 deletion(-)
+ drivers/usb/core/devio.c | 4 ++--
+ drivers/usb/core/hub.c   | 3 +++
+ drivers/usb/core/usb.h   | 1 +
+ 3 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/usb/core/message.c b/drivers/usb/core/message.c
-index cfb4cbdbe76f..e7a23e406f8a 100644
---- a/drivers/usb/core/message.c
-+++ b/drivers/usb/core/message.c
-@@ -1489,6 +1489,9 @@ void usb_disable_device(struct usb_device *dev, int skip_ep0)
- 			device_del(&interface->dev);
- 		}
+diff --git a/drivers/usb/core/devio.c b/drivers/usb/core/devio.c
+index 1491ba015bcd..a881f06361bf 100644
+--- a/drivers/usb/core/devio.c
++++ b/drivers/usb/core/devio.c
+@@ -2862,7 +2862,7 @@ const struct file_operations usbdev_file_operations = {
+ 	.release =	  usbdev_release,
+ };
  
-+		for (i = 0; i < dev->actconfig->desc.bNumInterfaces; i++)
-+			usb_release_unregistered_interface(dev->actconfig->interface[i]);
-+
- 		/* Now that the interfaces are unbound, nobody should
- 		 * try to access them.
- 		 */
-@@ -2020,6 +2023,25 @@ int usb_set_wireless_status(struct usb_interface *iface,
- }
- EXPORT_SYMBOL_GPL(usb_set_wireless_status);
+-static void usbdev_remove(struct usb_device *udev)
++void usbfs_notify_remove(struct usb_device *udev)
+ {
+ 	struct usb_dev_state *ps;
  
-+static bool usb_has_claimant(struct usb_device *dev,
-+			     const struct device_driver *claimant)
-+{
-+	struct usb_host_config *config = dev->actconfig;
-+	int i;
+@@ -2889,7 +2889,7 @@ static int usbdev_notify(struct notifier_block *self,
+ 	case USB_DEVICE_ADD:
+ 		break;
+ 	case USB_DEVICE_REMOVE:
+-		usbdev_remove(dev);
++		usbfs_notify_remove(dev);
+ 		break;
+ 	}
+ 	return NOTIFY_OK;
+diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
+index 199d3f535a89..372bd6368cc9 100644
+--- a/drivers/usb/core/hub.c
++++ b/drivers/usb/core/hub.c
+@@ -2379,6 +2379,9 @@ void usb_disconnect(struct usb_device **pdev)
+ 	if (udev->usb4_link)
+ 		device_link_del(udev->usb4_link);
+ 
++	/* usbfs is otherwise notified only by a bound generic driver */
++	usbfs_notify_remove(udev);
 +
-+	for (i = 0; i < config->desc.bNumInterfaces; i++) {
-+		struct device *intf = &config->interface[i]->dev;
-+		bool claimed;
-+
-+		device_lock(intf);
-+		claimed = intf->driver == claimant;
-+		device_unlock(intf);
-+		if (claimed)
-+			return true;
-+	}
-+	return false;
-+}
-+
+ 	/* Unregister the device.  The device driver is responsible
+ 	 * for de-configuring the device and invoking the remove-device
+ 	 * notifier chain (used by usbfs and possibly others).
+diff --git a/drivers/usb/core/usb.h b/drivers/usb/core/usb.h
+index 1b2de58fd6ce..cbee73183747 100644
+--- a/drivers/usb/core/usb.h
++++ b/drivers/usb/core/usb.h
+@@ -195,6 +195,7 @@ extern const struct file_operations usbdev_file_operations;
+ 
+ extern int usb_devio_init(void);
+ extern void usb_devio_cleanup(void);
++void usbfs_notify_remove(struct usb_device *udev);
+ 
  /*
-  * usb_set_configuration - Makes a particular device setting be current
-  * @dev: the device whose configuration is being updated
-@@ -2270,6 +2292,7 @@ int usb_set_configuration(struct usb_device *dev, int configuration)
- 	 */
- 	for (i = 0; i < nintf; ++i) {
- 		struct usb_interface *intf = cp->interface[i];
-+		struct device_driver *claimant;
- 		struct module *claim_owner;
- 
- 		if (intf->dev.of_node &&
-@@ -2285,10 +2308,26 @@ int usb_set_configuration(struct usb_device *dev, int configuration)
- 			intf->cur_altsetting->desc.bInterfaceNumber);
- 		device_enable_async_suspend(&intf->dev);
- 		device_lock(&intf->dev);
-+		claimant = intf->dev.driver;
- 		claim_owner = xchg(&intf->claim_owner, NULL);
- 		device_unlock(&intf->dev);
- 		ret = device_add(&intf->dev);
--		module_put(claim_owner);
-+		if (claimant &&
-+		    usb_driver_release_refused_claim(intf, claimant)) {
-+			bool unconfigure = usb_has_claimant(dev, claimant);
-+
-+			get_device(&intf->dev);
-+			if (unconfigure)
-+				usb_set_configuration(dev, -1);
-+			module_put(claim_owner);
-+			put_device(&intf->dev);
-+			if (unconfigure) {
-+				usb_autosuspend_device(dev);
-+				return ret ? ret : -ENODEV;
-+			}
-+		} else {
-+			module_put(claim_owner);
-+		}
- 		if (ret != 0) {
- 			device_lock(&intf->dev);
- 			intf->unregistering = 1;
+  * Firmware specific cookie identifying a port's location. '0' == no location
 
 -- 
 2.56.1
