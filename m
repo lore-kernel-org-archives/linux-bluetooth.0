@@ -1,85 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.162
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410995;
-	b=odB+BvyEsnLPOnMOKMiNGMuojcoUTniQxAZVMbkAdWWZaxHpXZuksmpmfSAA9f8WTPwM
-	 vLhC97b91AwI8fg9stwsvPvUk+B8mZVoa603AyIjF6Lov/1psO/EGnaertRZQHpQl32Yq
-	 3Ga3fIKt1zWHPyR8r1D3icYs4N9Up1ty19TeV+gsMOR7QCBH7IGqEOBQ4MmUZ8EwUUp7d
-	 ejopBRoneqOX25UwwVP0vNThOZLEQNs1Jac4PEyo6RY7QK22weTjOsKBX41rgbfkiHGrz
-	 Q51C6TlvOoez9dIDaqbcx6UljE19iKmQ3DFwMdYnTcimlPv4Bk504DGvaUFjpPYaMhA==
+	t=1797412784;
+	b=zf4zvC9UgMvJAI877KTSO+DXSjDYP+XzP6JYVjdoDnf39VziWpOrZ5jlokvvxLQpeqVC
+	 2vCRyO0y+m186dYTC5cL5ADm4orHOs6juyTmwB9OKPWFkzWDd2wPeukEWNsvy/z1WELMb
+	 swsR2jaCGwi5uLuNh5/pM+k2qkfEOr/0yOeOQpGocONWa48/AksSYzyJopN1Weg9pHgIR
+	 8kuuHm2I6qbgvOwxUYPU9mEpwtVH8swRohVkinHNg0tgJTSG5Ghxajs4/QNF02V0X2W8I
+	 eG0KdT4atmGL6yP9z/9m6TRFxqhDic7E5TJFiXog44oQhNV/RQ8yiM74Yhkx8SYcBIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410995;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=G7gUi8m1gvKJ0AtSuF4/9AzgFuWBr3R970ZjCo5kDs8=;
-	b=t1t0U2fpxM/VBjPZ3ZpykjXm3BWLGRJKgSfJc4/chD4PzntF48tLZUop6TlCmVMZQGmo
-	 9gbCOJUk68hHUaAnUBwch5Kqi8b99OaCbEiQfEDCkukbLOqX3nY+MLqvN5MHEQM2kqzt2
-	 PIe7u7cxhEp2cNAcQgaoDmN8X6DwTrUh/DlMbHcbkJMofc6xjL11kt+fHwnTNxtPL96vh
-	 hEeXuSDevtZyVk2pdQ+0i8TcDCpmVc6WBG8ugMzBjUJPZb5OLSSuStH1m3WKFpW+HwW1l
-	 wipccv6fFA3mf7TwtHZ5YlLNHq/HN9dGkckGono3g/BsTYu3PzG5BZ/LVgnRbjswykg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412784;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
+	bh=Ubjrc/id7W1kVKtFpo4xkPMSlfo3eL9xdkdPpY+bpGQ=;
+	b=sUFOepIg0jY1NQVGt/FXyXh9qwZyPLJ5UulTaqEVPDNE+5IiaPIff4UUfrqChVayplW/
+	 2PzIoR3UlTyNVvfLaQPY83JS9DKBBp8mbrm8i3sMY2bOkW6cPgAKBcrMe6G8Ir1FNEUe4
+	 HrCUxbT8HXI1Nlqz0AAamSgRJX25ebI4vnMx2z2fLgxQM4KxxhWZp4q5lt28Nis23HFbf
+	 8Rjb1dBRP6ZuZmUqip6hvtHIE8bYIQaACaX6nWxz4Qp+LkadXfMg+NcyT7+2EDLOzAovS
+	 vCDnK/vpVLCUFmMGv3cUxioeLyfvdwCce9w29ePvjn6y7vID5vegJaNP8DzHOZ6E7+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YGA0i3UU;
-	arc=none smtp.remote-ip=209.85.222.176
-Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=Tj8U6nRB;
+	arc=none smtp.remote-ip=188.68.63.162
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.162])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EBA7606A31F
-	for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 08:49:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EBA7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C46C606A320;
+	Wed, 16 Dec 2026 09:19:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C46C606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YGA0i3UU
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-94bc68130cfso156715885a.2
-        for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 00:49:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797410994; x=1798015794; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=G7gUi8m1gvKJ0AtSuF4/9AzgFuWBr3R970ZjCo5kDs8=;
-        b=YGA0i3UU/A3yQjknvy9a4Fc2PB7r3qCyEl1p143lyF795fHuIc0+Sz0yyP6a9/TE3J
-         M8NMp7q7mDK00PlqRJXZ2s0ZPA1+a5vI4ftPML5+Ld9ApM3g3Z/WLPtEv3GOFsB3a7K8
-         70AXXQC4CpD4C8Yp0v+F4xdk0Ch96kpPvI7iNkKOV3dOTOQkVSoCFGXQBkfOY6OR7E+e
-         hG5tqpTzqKLWSpRrIeyktvz6Zs+A7BG4H/QCovqWSp6BTkqAE8VoZlaJwKFIa+Sd6yUq
-         bahQZZvjR/fXi4g/sgFt/H6u2zkwEJP+3ID/JkQZYcIDCR7AKlOQUHIXKArxoG8EbVcK
-         QCUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797410994; x=1798015794;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=G7gUi8m1gvKJ0AtSuF4/9AzgFuWBr3R970ZjCo5kDs8=;
-        b=BePaGHMYwQEghwvld6Clu7Y0ofQE7bCxD9z0I86eazXfmtpYeholpNe0TucnuHLzWl
-         Y3JNgL+Csv1Lc7gmoY0BPxfi5arEc+L63J1tF9DAMA5UK3olGaEoRxiInzUW8aD6uDO8
-         RPZkHCl2bZm2dmJRDscrKpaBAHygz42SXZz1rPuSvAJoH9pHFaoYBSg3vkwSb3p6udqb
-         RwEKp8Cva6IrwX8wiZsERNkOVnFiWazgRtmS8liTaBzTTDhmKWO9uWD+qkhaLN8exPH2
-         cvL6KYRO0DYpqOtH3ivIUdHUv+bssOEvLBVcb2qs5v/m6RAwrgIFY1h2djjDAJ84+rKG
-         oujw==
-X-Gm-Message-State: AB4q+uFubCGyfzgyaZt5aCeGXfq2f1OyXknfALJ90pBPeOMx0LS74un8
-	5mhto72NxcoPCTGrrkHl/PQQjHOLsfi+aUYG3wZVFJDcMSH/jRNsL+U4m7O6eg==
-X-Gm-Gg: AZFdTZcdl+W1yTpQVFpft9CmUyXAN4Xb3QLYAUYFAcZhjNJ0o03oQzP1CFM/XDAmQTq
-	W5BEeEF8ctyjUq1N0B8YgGrcQMSH8S0adj/74D2hcMntQSM3E5UoyZGEXjJDrVfW/HrPqMMMA6d
-	1dA3OkToXgrxnRgK6IjrpVuHsU6P0ihNZWLrOGJgx61fGnGNhknctBm0EwIvADBW9vYplXw8H+l
-	lzZC/KnuFA9cVuQBKWmu/C58oa1udrKmOqQMcPWRBaEZHbk2+H/FwXKHE0ADTpgRaCHrwRXn8hB
-	Pt1gL1OMHbph0Wa5i+8qDHk/HkViMmKeTUYsHKEjs1+3Tzrt1H5pgOXiqAZITXXE15n4H+MiQUd
-	TmonP2EUrKdDNQV1L/GqSMPpmZGYaIFTz9Z+hy5WjMlx6JVLu9aB0xG9v/WIVgcpR2G5F0dZBhS
-	kqBvKgYEhN5oXf/GSzjbpsdgS/6Pkx1prle22qaTnr3/hbb/oQaZtVmtI6nDIyuKSQXfOW6Oqpz
-	yiSQQas19jNro7V93wFhjtZ+DrK+iOR9hWexViS0Ugd0ZtlPyF2uboUbsXVT8jJ86M0a056QEf/
-	r33rLmk=
-X-Received: by 2002:a05:620a:414c:b0:949:ba11:9612 with SMTP id af79cd13be357-94d80c01a36mr249426385a.69.1797410994421;
-        Wed, 16 Dec 2026 00:49:54 -0800 (PST)
-Received: from [172.17.0.2] ([68.154.93.56])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f5a6ac2sm133418485a.42.2026.12.16.00.49.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 00:49:53 -0800 (PST)
-Message-ID: <6b2250b1.b6f8c87d.19aa74.134c@mx.google.com>
-Date: Wed, 16 Dec 2026 00:49:53 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============5237167687375091114=="
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=Tj8U6nRB
+Received: from mors-relay-8201.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jq7fN21Djz436n;
+	Wed, 16 Dec 2026 10:19:40 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1797412780;
+	bh=eg4G9FnujXm4io7BioBSva8zxbtItWFsS2HIIs+rAfs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Tj8U6nRBdv/yj02dxEjydSTclKapaHAhF+6PlQA8PbBASV1G0BTiC3Zlkgh6S9E7f
+	 IZe2oAnXyb9WVNFk5vC6jjlhFK/tD9Om79CCyYpqBd2M3Q79oITsqheSuNUJJY6TED
+	 8Z8tRxvJ28+hQLTtZEivDINPDeoxNFozDxUygCjKFOkDLZUXURaA8Oumr/5Sxr/KKa
+	 1dD4JmnR79LlH1vGjCxu2eQ2A1bA78oPRSURYwF9/kFyRSiFNT8nalqoAZ5B03bG0H
+	 8MMywufdX4DIOtBcLsgobBWC3jTdsn+fU+HQGducF4GC/+lvHZnDqQV50upsV4yDna
+	 bJ6+vCV64qCqg==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jq7fD4xXgz4NTt;
+	Wed, 16 Dec 2026 10:19:32 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.901
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jq7fC2gP3z8v5n;
+	Wed, 16 Dec 2026 10:19:31 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id BD2575FB65;
+	Wed, 16 Dec 2026 10:19:22 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <c83f740c-eab3-4cc9-b9e8-a540a74b7eb9@leemhuis.info>
+Date: Wed, 16 Dec 2026 10:19:21 +0100
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,57 +78,96 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, luiz.dentz@gmail.com
-Subject: RE: test: functional: Extend discovery, HoG and LE Audio coverage
-In-Reply-To: <20261215181525.1730655-2-luiz.dentz@gmail.com>
-References: <20261215181525.1730655-2-luiz.dentz@gmail.com>
-Reply-To: linux-bluetooth@vger.kernel.org
-
---===============5237167687375091114==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] mt7925e: Failed to start WM firmware on 7.3.8, works
+ on 7.3.7
+To: Mirian Shilakadze <mirian@msh.ge>, linux-wireless@vger.kernel.org
+Cc: regressions@lists.linux.dev, linux-bluetooth@vger.kernel.org
+References: <7da849d9-0030-4562-aef7-7c065bc67dcd@msh.ge>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <7da849d9-0030-4562-aef7-7c065bc67dcd@msh.ge>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179741276306.3213970.8634004386226152436@mxe9fb.netcup.net>
+X-NC-CID: 6VRrcPoWIN3bfP5uC02TotFc75eGnDmWf075rpe0f1eTmFfynSs=
 
-This is automated email and please do not reply to this email!
+On 12/13/26 04:15, Mirian Shilakadze wrote:
+> 
+> After upgrading from 7.3.7 to 7.3.8 (Arch Linux, linux 7.3.7.arch1-1 ->
+> 7.3.8.arch1-1), both functions of my MediaTek MT7925 combo card stopped
+> working:
+> 
+>   - Wi-Fi (PCIe, mt7925e): "Failed to send firmware" / "Failed to start
+>     WM firmware", followed by AMD-Vi IO_PAGE_FAULTs and "hardware init
+>     failed". No wlan interface is created.
+> 
+>   - Bluetooth (USB, btusb): the device never enumerates. Repeated
+>     "device descriptor read/64, error -110" and "device not accepting
+>     address, error -71". This also delays boot by about 60 seconds.
 
-Dear submitter,
+Thx for your report. FWIW, reporting mulitple problems in one mail most
+of the time is a terrible idea -- unless they have the same cause, which
+might or might not be the case here, as it lacks a bisection. The report
+also lacks a crucial information: if mainline (7.4-rc7 or later right
+now) is affected, too. All that can cause nobody to reply -- which is
+the case here.
 
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1244543/
+To sort this out, please test latest mainline -- and if it is still
+affected, bisect 7.3.y:
 
----Test result---
+https://docs.kernel.org/admin-guide/verify-bugs-and-bisect-regressions.html
 
-Test Summary:
-CheckPatch                    PASS      5.60 seconds
-GitLint                       PASS      4.24 seconds
-BuildEll                      PASS      20.48 seconds
-BluezMake                     PASS      319.41 seconds
-MakeCheck                     PASS      14.87 seconds
-MakeDistcheck                 PASS      150.52 seconds
-CheckValgrind                 PASS      362.18 seconds
-CheckSmatch                   PASS      325.13 seconds
-bluezmakeextell               PASS      102.80 seconds
-TestFunctional                FAIL      1806.46 seconds
-IncrementalBuild              PASS      324.30 seconds
-ScanBuild                     PASS      1239.82 seconds
+Ciao, Thorsten
 
-Details
-##############################
-Test: TestFunctional - FAIL
-Desc: Run test-functional
-Output:
-FAIL functional.test_bap::test_bass_past_earbuds_transport_acquire[hosts17-vm3]: AssertionError: Failed to acquire: org.bluez.Error.Failed
-FAIL functional.test_bap::test_bap_unicast_hog[keyboard-voice-hosts19-vm3]: AssertionError: Failed to acquire: org.bluez.Error.NotAuthorized
-FAIL functional.test_bap::test_bap_unicast_hog[mouse-voice-hosts19-vm3]: AssertionError: Failed to acquire: org.bluez.Error.NotAuthorized
+> Booting 7.3.7 again fixes both immediately. linux-firmware was not
+> changed between the working and broken boots, so this looks like a
+> kernel regression. Reproduced on two consecutive boots with 7.3.8.
+> 
+> Hardware:
+>   Board:      ASUS PRIME X870-P WIFI (BIOS 1006)
+>   CPU:        AMD Ryzen 7 9800X3D (IOMMU enabled, default settings)
+>   Wi-Fi:      MEDIATEK MT7925 802.11be 160MHz 2x2 PCIe [14c3:7925],
+>               at 0000:07:00.0
+>   Bluetooth:  13d3:3602 IMC Networks Wireless_Device (MediaTek),
+>               USB on xhci-pci-prom21
+> 
+> Software:
+>   Working:    linux 7.3.7.arch1-1
+>   Broken:     linux 7.3.8.arch1-1
+>   Firmware:   linux-firmware-mediatek 20261124-1 (same on both)
+>               HW/SW Version 0x8a108a10, Build Time 20261016232915a
+>               WM Build Time 20261016233029
+> 
+> Log excerpt from 7.3.8 (broken):
+> 
+>   usb 8-2: device descriptor read/64, error -110
+>   usb 8-2: Device not responding to setup address.
+>   usb 8-2: device not accepting address 4, error -71
+>   usb 8-2: device not accepting address 5, error -71
+>   mt7925e 0000:07:00.0: ASIC revision: 79250000
+>   mt7925e 0000:07:00.0: Loading firmware patch:
+>     mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin
+>   mt7925e 0000:07:00.0: WM Firmware Version: ____000000,
+>     Build Time: 20261016233029
+>   mt7925e 0000:07:00.0: Failed to send firmware.
+>   mt7925e 0000:07:00.0: Failed to start WM firmware
+>   mt7925e 0000:07:00.0: AMD-Vi: Event logged [IO_PAGE_FAULT
+>     domain=0x0014 address=0xffa30040 flags=0x0000]
+>   (about 40 IO_PAGE_FAULT lines)
+>   mt7925e 0000:07:00.0: hardware init failed
+> 
+> On 7.3.7 the same USB device enumerates instantly (idVendor=13d3,
+> idProduct=3602) and mt7925e initialises normally.
+> 
+> Attached are kernel logs from a broken and a working boot, filtered to
+> mt7925 / USB / xhci / btusb / IOMMU lines. Full logs are available on
+> request.
+> 
+> I'm happy to test patches or a newer kernel.
+> 
+> #regzbot introduced: v7.3.7..v7.3.8
+> 
+> Best regards,
+> Mirian
 
-
-https://github.com/bluez/bluez/pull/3056
-
----
-Regards,
-Linux Bluetooth
-
-
---===============5237167687375091114==--
