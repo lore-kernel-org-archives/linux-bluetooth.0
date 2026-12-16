@@ -1,85 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428056;
-	b=aUYfQU9ylBT5kSOkPMtx9eUZ7pJgpTh3EDuamm+KZcDDx/3DWkCDtVrso01N5R/JIfXJ
-	 egUvrtibLb7qc06Anwx2fozCqe4oRHbEwxKb3fdik+qvHZknVUJktFyBIei+TwfX6OGyX
-	 THCa71MLeRvrsupGQXl/mBTDnv1qv15GiI9KMe4jSU0+TBehsoMVAlohU9NnkjP3Y2yds
-	 5o7RdqP7Yl8ccP2u1+qXIBuU2x6q5C4DgoOmXbDXLUiX4wGUAx/z20u3wcjjX+AtBLE6K
-	 x1mXx2OboAtrqmFO9l1539jJmmN5lxACFfzuvqs8v73QoOs+6cIU70CfWAlG6nPX5uQ==
+	t=1797428307;
+	b=JA+vJxATK9DRsc558vE6PWnund4fEoiYesnSYfQxWlDUNbzlfXYJeUkqHHODiECobfaI
+	 53dW8vm8Et8U8SsEIYlc69yMrHt98IT1g3fOon4KGgtQRcvjumY3gJ2hpmxHETRqP+pnI
+	 R4auAr2KPrzNYdlJeLQXF+3JsBaDX5UX44ubQiFi6ZZuiUVubR67xDGb8xjEjlf98z+0p
+	 GzwKpH9uwVR36v//T2e19xW1G1MWCl37zCkRZ9A5Begr6d6kxPxK+JhmKZQYQVUmOLnBU
+	 Tz94FTE+TogGN9zOanJ2QACZTdO7PuN5PKwUIvhWQW4tWHzHPfoWeyjBZFkXhAOF5kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428056;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428307;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=89ectauhYDCK8N5VSr3ZvBKND+paemuw21Ofxohb8QE=;
-	b=GCHb2M+K+rY/cKRsPvlaiLksTgIylfB3+6uGLG6GtejR01gL6bKQaYCh5yNnjskyHSG6
-	 F1dv4eqsC/hdsrdYnkL4LzF9jHdMxoR+Yljvpe9KK48d7JVTyJMI2z7RskvpzTYdmhiPp
-	 /gs5c2tsODw1ioxmvpl/2jhKFjtGBiPDQfwUUVPBWWkXPVUlgkKkLEqtf5cevgFPpUrkM
-	 iwLnV6r6t3vT84pvYeqYG53dw2ui84Kt7rLqh1ks9nscSus9/8Bk69aP1OyWZ3cM9UgZl
-	 j63Ecd4fytkFNqFKDe40j9LLP5cIFenLZGjCgFYr70eOOhhL118EZxNTbd1+t9zaWCQ==
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=QljlLMLAGhnm6ECBBCTiuMHWNIzGUZDKRb3Wo9WhQHY=;
+	b=IqGXoLpF1GMRdbjx5WqI0YWBwrXNc8NF+CX5fq/qEZo5m1mPYMbsD3l6JhAuHO6WjL8E
+	 zspFpeGXHkuxHKxxOiypWUc/S5EcU+Xss8wGm2EZSvrLUtg6YijtZYdiCwbiFcHO+Kul5
+	 +Oci/DdKieeSwvGWwhXAZAbvBM3LTdBhSGBYZ8/dXUAYaVNLKm5blIlLEuKHvGWMB6HzF
+	 xySXRCN7yxpXnrDkXas7RfUJtgMkiz93BTMIe+7/Xl78o0usXU+xMO+O13aiZTTYSzIRA
+	 8MWz1sGpEkDyQxGOrMahPwtsLe8kQSbc4gs9ZODx9ifX0UZ+0ZXK/DMdZfOyaFM0GBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hanafjedle.net;
 	spf=pass smtp.mailfrom=hanafjedle.net;
-	dkim=pass header.d=hanafjedle.net header.i=@hanafjedle.net header.a=rsa-sha256 header.s=google header.b=Bqn8HAxL;
-	arc=none smtp.remote-ip=209.85.167.48
-Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
+	dkim=pass header.d=hanafjedle.net header.i=@hanafjedle.net header.a=rsa-sha256 header.s=google header.b=DUGpFDIk;
+	arc=none smtp.remote-ip=209.85.167.50
+Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED36606A31D
-	for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 13:34:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ED36606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE1B5606A327
+	for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 13:38:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE1B5606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hanafjedle.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hanafjedle.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=hanafjedle.net header.i=@hanafjedle.net header.a=rsa-sha256 header.s=google header.b=Bqn8HAxL
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c37939f91fso21874e87.0
-        for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 05:34:15 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=hanafjedle.net header.i=@hanafjedle.net header.a=rsa-sha256 header.s=google header.b=DUGpFDIk
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c3a4128725so1384101e87.3
+        for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 05:38:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=hanafjedle.net; s=google; t=1797428053; x=1798032853; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=89ectauhYDCK8N5VSr3ZvBKND+paemuw21Ofxohb8QE=;
-        b=Bqn8HAxLd9hIBSQJUn3bUqpWg9PULX8CwVGRhmrwcQNqX0bcHWE3akg2wQdYTqBaKI
-         RGhd4h62CgUlX8Jdk/ouF1TVO2Jy5o7DEIjRmcdvPM6mDnuipI5NGgKqIiYBiYcfO0Le
-         7cCzPen7MXIes/Vg9gbOr1TmtEuHLPaBDoXhg=
+        d=hanafjedle.net; s=google; t=1797428305; x=1798033105; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QljlLMLAGhnm6ECBBCTiuMHWNIzGUZDKRb3Wo9WhQHY=;
+        b=DUGpFDIkg+xdgoaQMA5CxZL917RM4RAJ/g2yMlMQfqMXF/QcHIKgKdj6ZOyC6+ZEoz
+         VO59ilua0KpKDK3NrRqrXa+wotlj13ezHL+ulByMkt2gwp5PnkeTfkUErSL2Elb2JVwu
+         b57Kj2gglkZqRiSke7MGzMY+I5anKMxXhsYXk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797428053; x=1798032853;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=89ectauhYDCK8N5VSr3ZvBKND+paemuw21Ofxohb8QE=;
-        b=aAz3yG8Qz66WkmQxUBJFbFO1r8/A/tbXkc0birE/+0SjCT9xl06DLQv7l/pI6jgety
-         XHDjWsPppmn9bZPJHiWje5NSmKe6LuI+MhyRGrBoLcEElgKj65SYi04QE8CHnQXxZ9YL
-         XIM3YiCsyQCJsZfh81gnVKGQBJVLp6OIFQKt/pH/iaOU2ffE6FU5bt7SLO/SIQaMCaY4
-         rwpJE00xC5K4WifxH84V30MyFyg/uxwCh4aGSOXdD8w4X+VHhQitUiXwp36pOwgGkp3f
-         LUHgFAA62IdhvmYZBbPXXAEWvD3/0kIXK7+O0QDLNf6BtXZpJnrNtsOHQdTXMHXurYE5
-         CFbw==
-X-Gm-Message-State: AB4q+uFC9LqApA0aDBvGkimDRD9XvqAbRoZV5qVgANbXV3ociKZT7NBJ
-	elJFH0sA73Gajg8/bJzLcZ0p/bhVuYYRX+icbPijSevy+ALDtgwIb9mbevEo/4o5yupKaUWLwmW
-	XJQ5w08pn+w==
-X-Gm-Gg: AZFdTZcxxoc8HCxucutCbgGkyYr0esaxw+Ryp59dPEq9NhSsTKZyRKmRqLVXMBF5QhS
-	uHUxX/ttq8MSgPhhrcSDLC7QqcbhRtkVeKmb39PcCxiIEqnK4FcVOVQxCk4IoNntV9NgGBzxsnc
-	+qhweAinXUFmuyjM/mD943dEjHShpQUbVwvusVY/QKCfgaZew4ibkSnQgBsSsmgi7lJV93IpMRD
-	x/8wX2UDSzUtd6Niy39v7VXmdqOt8cX2GvyE2cr23T8/yMF+UbaLfjT1Erv7n4NxU7sua015saq
-	fgfNyNPBeb9TpuezkIFuV3EJfVO+bK5T5Kdvl3WM+zwnu5hvWUKsKlDHpriQ7vVA5Z/XNOic7Ma
-	edOu5cTJuhIgTHw5YW10UvgpUN0ypU3RLdtxiAWbK/zb5XD+NQP4stubBSD2ylhJ47qK+UycExU
-	NkKz1z71Ejh9YsjtPPWB2m5Xf/9C8+Mn8B0y/Lfshgd+OYSIZ/HZXUZLmmqZTpNHUYErfmX2aJz
-	DBrNLcs6IzLdP9PxnQZkBWcJgzLkR7Ao4OYQLXFh5sro7UR1xJM7CSOxZ4XfQTxB/e8L/gunRiA
-	I4CnyyNbcqDQsi3e+sa6SPaQ6frXmuI4HxIK/LR3mQqWx9hpYzq8oAI2TvlxjtG9Ih+OmhRCXV5
-	MUxuLkBYLFwFZxd2YQSOCApvPTz38Ma3XUWimLgU0HtmwrlHY+i0MsZ0=
-X-Received: by 2002:a05:6512:2250:b0:5c0:62:7fe7 with SMTP id 2adb3069b0e04-5c54dd50a1emr792362e87.43.1797428053364;
-        Wed, 16 Dec 2026 05:34:13 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797428305; x=1798033105;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QljlLMLAGhnm6ECBBCTiuMHWNIzGUZDKRb3Wo9WhQHY=;
+        b=1hLZJ0b60WFI2ZXJcAb8yf3g1uCY0fDl6BES+Lx/QMbbT7CxXnDV6MkJ7lQ2eU9U8z
+         xn+ctWzphB8NTsOW+FUsd9yLBPYpR/Uosj27H+smS84k1ACj7zN+HAGtB6pRzP1JOgWb
+         cP6zxplEN1GYyT+UUAvoEEadQWVoW2czJ/dMuFXYJfQRu9g71ZHDepVm7FH7WQvXE4UK
+         HkNiYxZglOqE9MTIFNcltESO6y4lsWs6oYdNeRM2ZbAbvqi522dQHUQFx5GN4ide3jy1
+         82kKKSed74SqVts/Y6LGLJT827rSPm+YU1DEosqJbflmjuXPprcNARMOTdt2GtKtxTf2
+         xM5Q==
+X-Gm-Message-State: AB4q+uF01pzpgsLjFuyd/mLZ29MNUcJEMI3swG43zQ65xst3AxCwT3bZ
+	AwPgyv1aNVQKl2eijdPjl3UJjKv+qkHYDgbqfsS9xuA5/v6ueyinsudrGBue8ICi9VB++VS70UC
+	6OGyGxbiUBA==
+X-Gm-Gg: AZFdTZe/gcNPbkeRBgzvd9a+WN/YM785k76Rqr9St4DqcdAAQn3/SlIgqj+/z4ajNW6
+	ZEWppLSGeg3mAxNU8rg3MLdPTAf5Oij1E08taGH9Q2jivU4Li6YkAoSHeyNtNXgOMmc28cVphd0
+	miJ/JXHCtygFmR3rgGryhKW3JlcBbFA414jC58/PYgr8yimhqs3pzZCs+LsTJf93wqaiVv7rGsP
+	G5nETdkSD9LoS4CxotCmLiksxtN8yPQVc+waSRTF/fahELSo2uSneAtQKb7pyMbgdgPqxoHKzzF
+	hz40uDbU+JE9+2/h8+MGPBZsv8MH5IrudWuwZ4icKECHTZRe07ZV26ubL/tdeCSseuR2e4pGw3v
+	11DER8da5fcQgwqrziTfz7VQMvwv57q1FoAfFf5YSIg2aJeFzXLqc8tUh8UrtNEOir4G9L8tunN
+	WjQcTXyCWRcP83jitiO5tZ53zWAgwP7MV/jWQ5gx/pBUilcdkIlydIEf2FLXzVkgJfwJ3l/UJ3q
+	7qzwQ4z5SqWOVyTwjy4WfICi/fEqkmWGpbRZYTryeJs+GmaVYxjZBBbcaytstD50VX4ITGK+OuE
+	w9J60jQu5V8+Clh0et0BUM/BzICe9RXRHhs/UNDNWf7ytCQ4SI+orEc2oGH0EPqXlltXyk8DOaB
+	7/3toHHGxfqlai9jCxhPm0LltiL0q8tdSB9Bc/avlxAoLz1HIqO8Vdz0=
+X-Received: by 2002:a05:6512:1242:b0:5c1:4552:26cc with SMTP id 2adb3069b0e04-5c54c035e99mr822793e87.40.1797428305119;
+        Wed, 16 Dec 2026 05:38:25 -0800 (PST)
 Received: from odin (59.92-221-47.customer.lyse.net. [92.221.47.59])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9df373493sm6228921fa.37.2026.12.16.05.34.12
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9def7e34csm6446171fa.33.2026.12.16.05.38.24
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 05:34:13 -0800 (PST)
+        Wed, 16 Dec 2026 05:38:24 -0800 (PST)
 From: =?UTF-8?q?Asbj=C3=B8rn=20Enge?= <asbjorn@hanafjedle.net>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ] avrcp: Fix byte order of Addressed Player Changed notification
-Date: Wed, 16 Dec 2026 14:34:12 +0100
-Message-ID: <20261216133412.4002086-1-asbjorn@hanafjedle.net>
+Subject: [PATCH BlueZ 0/2] avrcp: Target fixes seen with a car
+Date: Wed, 16 Dec 2026 14:38:22 +0100
+Message-ID: <20261216133824.4013567-1-asbjorn@hanafjedle.net>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
@@ -90,34 +92,29 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The CHANGED response to an Addressed Player Changed registration copied
-the player id and UID counter in host byte order, where AVRCP sends them
-big endian (as the INTERIM response, which uses bt_put_be16, does). After
-SetAddressedPlayer(2) a car got PlayerID 0x0200 back, took it for another
-player and showed no metadata of the one that plays.
+Two fixes in the AVRCP target role, found while a car (Tesla) would not
+show what a Linux phone played.
 
-Assisted-by: Claude:claude-opus-5-5
----
- profiles/audio/avrcp.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The car sends SetAddressedPlayer for the player that is addressed
+already, and BlueZ then completed every player specific notification
+with Addressed Player Changed; the car never registered for track
+changes again. And SetBrowsedPlayer got a General Reject, where the
+specification has a response for players that cannot be browsed.
 
-diff --git a/profiles/audio/avrcp.c b/profiles/audio/avrcp.c
-index 8e60ca670..1620fb51b 100644
---- a/profiles/audio/avrcp.c
-+++ b/profiles/audio/avrcp.c
-@@ -816,8 +816,8 @@ void avrcp_player_event(struct avrcp_player *player, uint8_t id,
- 		break;
- 	case AVRCP_EVENT_ADDRESSED_PLAYER_CHANGED:
- 		size = 5;
--		memcpy(&pdu->params[1], &player->id, sizeof(uint16_t));
--		memcpy(&pdu->params[3], &player->uid_counter, sizeof(uint16_t));
-+		bt_put_be16(player->id, &pdu->params[1]);
-+		bt_put_be16(player->uid_counter, &pdu->params[3]);
- 		break;
- 	case AVRCP_EVENT_AVAILABLE_PLAYERS_CHANGED:
- 		size = 1;
+With these (and the byte order fix of Addressed Player Changed, sent
+separately) the car shows title, artist and album and follows track
+changes.
+
+Asbjørn Enge (2):
+  avrcp: Keep notifications when the addressed player stays the same
+  avrcp: Answer SetBrowsedPlayer in the target
+
+ profiles/audio/avrcp.c | 39 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+
 -- 
 2.53.0
 
