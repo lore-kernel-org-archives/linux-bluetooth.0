@@ -1,87 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.181.183.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440225;
-	b=WHYRaDIynxlznyKChlduMIhyhdxJx3BzTghZMfDgDQLItzkPcXMhYvEe16JGu/GOpUEj
-	 0zkXFJp40OtYbqsRHQX8FHsEQacacFMSVybxAxhQFJJ/hF6ECW9nmOeNzTh0FqUj5hhoO
-	 Gm+KJ6NHiMeIiLkS6WN9v/gM2BSDp/EeHw8NslVS0CR6gDvQ1uq6negiNh3K0SsAVsnTp
-	 OFEO+QzgAOpZWEaFDUH9SWYcR2OtAGwWAToelPqC6fAdyeONRr1Mgny5lXFYatQhun9/Z
-	 y9gohCKj/g6nUoqRYeOuvCZd4p4Mb1bmrvOFbrv31VL7R3zV48KMYzcKQQFx942l12Q==
+	t=1797440798;
+	b=iJ3jsUZXXfrP7i+rdhEr4sBwFKldI2YtB6zlKf4LFcBzhRXxQWMTovZBySJ0WJWy2bgg
+	 zilphEBSsM4x+6pDyCNQ481qgRQ13kQWHtkUwrQ1sMshBrrkyhun5DxyGhQ30g9jV0yyG
+	 FYF+zGqFTy/vTEsF1Dumri9hszYNfpYL4BMPJZiHcNDaJfm6jhsVwXTLzCMJdl6bzb7mE
+	 rAlJ+Av4/QOoHoSg1rBMnVLDJZKZx8Qx3SHs7hRxbyvA7+llDh2tHp6pHJkVaQ9nbf15d
+	 467BoQNiZbYjz9/6P4Q5Dbiteu4qEBwhdFb24bZDGl0qaAROWQLr0hvN9Khw6CsmwdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440225;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
-	 Content-Transfer-Encoding;
-	bh=WCIQAzfZxk+3wH9rDl/boTJuHKegfsbvJfOLIy6r3VI=;
-	b=0JbjuzyGqi5EWejHR7gXhXKSpGPpzuxU+xSP5ShTYjNshvunr3d3lOK3D/8WoaVl78fN
-	 hzitKNJRcs+P8l0qFnqpPcexUnJs0mP96muKf27NQiK26PDC+mhvccv2GSusAk5zgVr0T
-	 E3DKB5Aima+wqDKyEI0gG447C1O5XFx0/rRT4XR7UkyaVRwWawDk0EKSPt8Ajqe0+z0dr
-	 gllq11bmiEWuEb4GsK5bEZ4haTsJP+9JX4sUewX/SQgeLrlNWHCvr4k0x3svUmFJsPhyF
-	 Woy46tD2TreAYqYXx8OhEEJms++un1IUQA2Yc9fjU3uk+OcAGY9K+NmQ0lgp2Dl9Cug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440798;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-KSMG-AntiPhishing:X-KSMG-AntiSpam-Auth:
+	 X-KSMG-AntiSpam-Envelope-From:X-KSMG-AntiSpam-Info:
+	 X-KSMG-AntiSpam-Interceptor-Info:X-KSMG-AntiSpam-Lua-Profiles:
+	 X-KSMG-AntiSpam-Method:X-KSMG-AntiSpam-Rate:X-KSMG-AntiSpam-Status:
+	 X-KSMG-AntiSpam-Version:X-KSMG-AntiVirus:X-KSMG-AntiVirus-Status:
+	 X-KSMG-KATA-Status:X-KSMG-LinksScanning:X-KSMG-Message-Action:
+	 X-KSMG-Rule-ID;
+	bh=gK/Pfrf4ShaocF04bJJHS1YtQmr7gnlML4i/WUOP3BE=;
+	b=kU7Txq9IFzR15Bd1lMRi3gtx8uFc3xkmUXJNAaRGoTTmICZ5QcO7g1v41vKFcuYKvl6X
+	 qVyaIizRSBTsYQ7BlYYIqHIpR6cYrS5HpCQagAHdiGA13XbAlaYhdiJgpx5eDy/yITLp2
+	 GCHak2v4Fl7wLkwyONtOKc9bC28ICrI5nL+8+4UL6uGtiJyXWrGbXPUOfNQ39KZeCiUOJ
+	 LC+wtpS0QV2U8iujPrk4p5vhnfrv2mQJ1swcqLvc4FuzXtecedclDLdIyuSvSFu+WYdik
+	 zKObvzVtaLiOQ1mxi5lfeeU5fOkTyOe5Ykhm9mMT/+KZ4y7atNTPukILhqyZo4Q5lPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o26FKcP9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=salutedevices.com;
+	spf=pass smtp.mailfrom=sberdevices.ru;
+	dkim=pass header.d=salutedevices.com header.i=@salutedevices.com header.a=rsa-sha256 header.s=post header.b=nrh4l9Mb;
+	arc=none smtp.remote-ip=95.181.183.35
+Received: from mx5.sberdevices.ru (mx5.sberdevices.ru [95.181.183.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D3D1606A331;
-	Wed, 16 Dec 2026 16:57:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36F3E606A32E;
+	Wed, 16 Dec 2026 17:06:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36F3E606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=salutedevices.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sberdevices.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o26FKcP9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4178F1F00936;
-	Wed, 16 Dec 2026 16:57:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440225;
-	bh=WCIQAzfZxk+3wH9rDl/boTJuHKegfsbvJfOLIy6r3VI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=o26FKcP9b+G/q3hMxgzOcIxeNWDu+tPgIYSX7p6ezAxAz9rSMSGSF8AxA55wQS+GQ
-	 6M74v6p8Bh5usc0EWcUbyXxSvMj+Y6gikxY2opPPcOBRQh/zc/Dsh+1na6Go2ZmHmy
-	 w4bVvXzj5lC1DwTqo9g5z3F79ODtHT5107Ts0yLMCt0yFHxKXRC+VifLin5QL6QyW2
-	 uClLStMHqYV06WBHE5uF/TszY1xwe3C7GF+HQWK4BhrUHlwN83WYFiPNnAqe8Sccmv
-	 Uu2CXuhMBYjh46J7N0gN37NKmB/GwcCJGgU1YaVb92GPiGme4nBdky+Yq+5G7KMNnz
-	 7aw/lG9Y4UpYQ==
-From: Leon Romanovsky <leon@kernel.org>
-To: Johannes Berg <johannes@sipsolutions.net>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Chris Lu <chris.lu@mediatek.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Johan Hovold <johan@kernel.org>,
-	Mans Rullgard <mans@mansr.com>,
-	Dan Williams <djbw@kernel.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Andrew Morton <akpm@osdl.org>,
-	Jeff Garzik <jeff@garzik.org>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-wireless@vger.kernel.org,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	linux-bluetooth@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@suse.de>,
-	linux-sound@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org
-Subject: [PATCH v2 19/19] USB: Drain usbfs when a device is unregistered
-Date: Wed, 16 Dec 2026 18:55:39 +0200
-Message-ID: <20261216-usb-fixes-v2-19-a9e33604eecc@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
-References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
+	dkim=pass (2048-bit key, unprotected) header.d=salutedevices.com header.i=@salutedevices.com header.a=rsa-sha256 header.s=post header.b=nrh4l9Mb
+Received: from p-antispam-ksmg-gc-msk01.sberdevices.ru (localhost [127.0.0.1])
+	by mx5.sberdevices.ru (Postfix) with ESMTP id AF797240018;
+	Wed, 16 Dec 2026 20:06:27 +0300 (MSK)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx5.sberdevices.ru AF797240018
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=salutedevices.com;
+	s=post; t=1797440787;
+	bh=gK/Pfrf4ShaocF04bJJHS1YtQmr7gnlML4i/WUOP3BE=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type:From;
+	b=nrh4l9Mbl72tRgQplBVFP14CWC1+AhqvR6IiFik1nKKLYIFZTUij+VFoPzMUIC765
+	 jIaKpfbpDDL7PEkoRYUJbzFTaggLTkiwcWHxV2bv+5SowyEvq4cV5uwNvJnoAU5ldn
+	 gZ63eU8XWKgyRn5irau9qk6qJzgUf09UOrAcanPPm3R5RTAsnD9FbFjNmkNoEzHybZ
+	 UzJNgPsZ3ikxRNY9pf/0kuEKf7QcQh4o9R3Mos34tu3J/psjRuQ/LTUQOMI/0myHb1
+	 2DPWlvgCyLNSnLfj0I8VDYqhrxyh7FHUDvY8VV5aud9lDwpAHfeqMaTe3vzdS9W9uq
+	 UurPLy6i8Ebmw==
+Received: from smtp.sberdevices.ru (p-exch-cas-s-m2.sberdevices.ru [172.16.210.3])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(Client CN "*.sberdevices.ru", Issuer "Russian Trusted Sub CA" (not verified))
+	by mx5.sberdevices.ru (Postfix) with ESMTPS;
+	Wed, 16 Dec 2026 20:06:27 +0300 (MSK)
+From: Pavel Shpakovskiy <pashpakovskii@salutedevices.com>
+To: <marcel@holtmann.org>, <luiz.dentz@gmail.com>
+CC: <linux-bluetooth@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<kernel@salutedevices.com>, <rulkc@linuxtesting.org>, Pavel Shpakovskiy
+	<pashpakovskii@salutedevices.com>
+Subject: [PATCH v1] Bluetooth: hci_event: keep unrelated replies from waking event waiters
+Date: Wed, 16 Dec 2026 20:05:10 +0300
+Message-ID: <20261216170531.409171-1-pashpakovskii@salutedevices.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -91,80 +77,113 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.17-dev-d2b70
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: p-exch-cas-s-m2.sberdevices.ru (172.16.210.3) To
+ p-exch-cas-s-m2.sberdevices.ru (172.16.210.3)
+X-KSMG-AntiPhishing: NotDetected, bases: 2026/12/16 16:21:00
+X-KSMG-AntiSpam-Auth: dkim=none
+X-KSMG-AntiSpam-Envelope-From: pashpakovskii@sberdevices.ru
+X-KSMG-AntiSpam-Info: LuaCore: 138 0.3.138 1cb7477389d6c54661f6462440612b22bd165dc4, {Tracking_smtp_not_equal_from}, {Tracking_uf_ne_domains}, {Tracking_from_domain_doesnt_match_to}, 127.0.0.199:7.1.2;sberdevices.ru:7.1.1,5.0.1;d41d8cd98f00b204e9800998ecf8427e.com:7.1.1;salutedevices.com:7.1.1;smtp.sberdevices.ru:7.1.1,5.0.1;lore.kernel.org:7.1.1, {Tracking_smtp_domain_mismatch}, {Tracking_smtp_domain_2level_mismatch}, {Tracking_white_helo}, {Tracking_test_seen_ips_negative}, FromAlignment: n
+X-KSMG-AntiSpam-Interceptor-Info: scan successful
+X-KSMG-AntiSpam-Lua-Profiles: 208499 [Dec 16 2026]
+X-KSMG-AntiSpam-Method: none
+X-KSMG-AntiSpam-Rate: 0
+X-KSMG-AntiSpam-Status: not_detected
+X-KSMG-AntiSpam-Version: 6.1.1.29
+X-KSMG-AntiVirus: Kaspersky Secure Mail Gateway, version 2.1.1.8310, bases: 2026/12/16 14:20:00 #29121350
+X-KSMG-AntiVirus-Status: NotDetected, skipped
+X-KSMG-KATA-Status: Not Scanned
+X-KSMG-LinksScanning: NotDetected, bases: 2026/12/16 16:22:00
+X-KSMG-Message-Action: skipped
+X-KSMG-Rule-ID: 5
 
-From: Leon Romanovsky <leonro@nvidia.com>
+The host can disconnect before LE feature discovery finishes. This
+hcidump shows the advertising reply just before the disconnect.
 
-Only the generic USB device driver tells usbfs that a device is gone.
-A device without that driver bound, such as one unbound through sysfs,
-is unplugged without any notification. usbdev_open() does not check for
-a driver, so a process can open such a device and sleep in poll() on its
-idle descriptor. The unplug never wakes it or sends its disconnect
-signal.
+  < LE Read Remote Used Features (0x2016)
+  > Command Status (0x2016) status 0x00 ncmd 1
+  < LE Set Advertise Enable (0x200a)
+  > Command Complete (0x200a) status 0x00
+  < Disconnect handle 16 reason 0x13
+  > LE Read Remote Used Features Complete status 0x00 handle 16
 
-Drain usbfs from usb_disconnect() before device_del(). The device is
-already marked as not attached, so no new user can open it. The later
-drain from the generic driver finds nothing left.
+Command Status returns a credit while the feature request still
+waits for its completion event. The advertising reply matches
+sent_cmd, but hci_req_cmd_complete() takes the callback from req_skb
+and wakes the feature request too early.
 
-Fixes: 782da727b0d59 ("usbcore: make usb_generic a usb_device_driver")
-Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+When a reply matches sent_cmd, check HCI_REQ_SKB to see whether the
+command carries the synchronous completion callback. If it does not,
+leave the event waiter pending. Continue processing command credits
+and queued commands.
+
+This change is the improvement of
+https://lore.kernel.org/all/20261125130828.18441-2-andreiab9019@gmail.com.
+
+Fixes: 2615fd9a7c25 ("Bluetooth: hci_sync: Fix overwriting request callback")
+Signed-off-by: Pavel Shpakovskiy <pashpakovskii@salutedevices.com>
 ---
- drivers/usb/core/devio.c | 4 ++--
- drivers/usb/core/hub.c   | 3 +++
- drivers/usb/core/usb.h   | 1 +
- 3 files changed, 6 insertions(+), 2 deletions(-)
+ net/bluetooth/hci_event.c | 32 ++++++++++++++++++++++++--------
+ 1 file changed, 24 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/usb/core/devio.c b/drivers/usb/core/devio.c
-index 1491ba015bcd..a881f06361bf 100644
---- a/drivers/usb/core/devio.c
-+++ b/drivers/usb/core/devio.c
-@@ -2862,7 +2862,7 @@ const struct file_operations usbdev_file_operations = {
- 	.release =	  usbdev_release,
- };
+diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
+index 2f5e21ff97529..399eba9bb2612 100644
+--- a/net/bluetooth/hci_event.c
++++ b/net/bluetooth/hci_event.c
+@@ -4298,6 +4298,20 @@ static u8 hci_cc_func(struct hci_dev *hdev, const struct hci_cc *cc,
+ 	return cc->func(hdev, data, skb);
+ }
  
--static void usbdev_remove(struct usb_device *udev)
-+void usbfs_notify_remove(struct usb_device *udev)
- {
- 	struct usb_dev_state *ps;
- 
-@@ -2889,7 +2889,7 @@ static int usbdev_notify(struct notifier_block *self,
- 	case USB_DEVICE_ADD:
- 		break;
- 	case USB_DEVICE_REMOVE:
--		usbdev_remove(dev);
-+		usbfs_notify_remove(dev);
- 		break;
- 	}
- 	return NOTIFY_OK;
-diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
-index 199d3f535a89..372bd6368cc9 100644
---- a/drivers/usb/core/hub.c
-+++ b/drivers/usb/core/hub.c
-@@ -2379,6 +2379,9 @@ void usb_disconnect(struct usb_device **pdev)
- 	if (udev->usb4_link)
- 		device_link_del(udev->usb4_link);
- 
-+	/* usbfs is otherwise notified only by a bound generic driver */
-+	usbfs_notify_remove(udev);
++/* Check whether a reply can complete the pending request. While the
++ * request waits for an event, another command may use the same opcode.
++ */
++static bool hci_req_cmd_match(struct hci_dev *hdev, u16 opcode)
++{
++	if (READ_ONCE(hdev->req_status) == HCI_REQ_PEND &&
++	    hdev->req_skb && hci_skb_event(hdev->req_skb) &&
++	    hdev->sent_cmd)
++		return hci_skb_opcode(hdev->sent_cmd) != opcode ||
++		       (bt_cb(hdev->sent_cmd)->hci.req_flags & HCI_REQ_SKB);
 +
- 	/* Unregister the device.  The device driver is responsible
- 	 * for de-configuring the device and invoking the remove-device
- 	 * notifier chain (used by usbfs and possibly others).
-diff --git a/drivers/usb/core/usb.h b/drivers/usb/core/usb.h
-index 1b2de58fd6ce..cbee73183747 100644
---- a/drivers/usb/core/usb.h
-+++ b/drivers/usb/core/usb.h
-@@ -195,6 +195,7 @@ extern const struct file_operations usbdev_file_operations;
++	return true;
++}
++
+ static void hci_cmd_complete_evt(struct hci_dev *hdev, void *data,
+ 				 struct sk_buff *skb, u16 *opcode, u8 *status,
+ 				 hci_req_complete_t *req_complete,
+@@ -4337,13 +4351,14 @@ static void hci_cmd_complete_evt(struct hci_dev *hdev, void *data,
  
- extern int usb_devio_init(void);
- extern void usb_devio_cleanup(void);
-+void usbfs_notify_remove(struct usb_device *udev);
+ 	handle_cmd_cnt_and_timer(hdev, ev->ncmd);
  
- /*
-  * Firmware specific cookie identifying a port's location. '0' == no location
-
+-	hci_req_cmd_complete(hdev, *opcode, *status, req_complete,
+-			     req_complete_skb);
+-
+-	if (hci_dev_test_flag(hdev, HCI_CMD_PENDING)) {
+-		bt_dev_err(hdev,
+-			   "unexpected event for opcode 0x%4.4x", *opcode);
+-		return;
++	if (hci_req_cmd_match(hdev, *opcode)) {
++		hci_req_cmd_complete(hdev, *opcode, *status, req_complete,
++				     req_complete_skb);
++		if (hci_dev_test_flag(hdev, HCI_CMD_PENDING)) {
++			bt_dev_err(hdev, "unexpected event for opcode 0x%4.4x",
++				   *opcode);
++			return;
++		}
+ 	}
+ 
+ 	if (atomic_read(&hdev->cmd_cnt) && !skb_queue_empty(&hdev->cmd_q))
+@@ -4457,7 +4472,8 @@ static void hci_cmd_status_evt(struct hci_dev *hdev, void *data,
+ 	 * (since for this kind of commands there will not be a command
+ 	 * complete event).
+ 	 */
+-	if (ev->status || (hdev->req_skb && !hci_skb_event(hdev->req_skb))) {
++	if ((ev->status && hci_req_cmd_match(hdev, *opcode)) ||
++	    (hdev->req_skb && !hci_skb_event(hdev->req_skb))) {
+ 		hci_req_cmd_complete(hdev, *opcode, ev->status, req_complete,
+ 				     req_complete_skb);
+ 		if (hci_dev_test_flag(hdev, HCI_CMD_PENDING)) {
 -- 
-2.56.1
+2.43.0
 
