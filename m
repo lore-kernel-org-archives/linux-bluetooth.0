@@ -1,77 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428310;
-	b=ILH+0JjwqFG8vhsEJriVfZRNq+o3leEhkHvefTW9CGq8he/nHH7q0YXX+hHDtAc976aV
-	 fTwJ2pcSEqygNvTuJOIzwAXNvQuOaxa/8OPk5UywflBKfo/nIVHS93OKRWAq7Qva1kMXF
-	 fRIPlgR1S64QEfMcS4bkMPpaY9kNleE3dqe+OKdf/rNZNXtifvv1g8A1W4RKkuMMScHAm
-	 K0Ppz6/qEHG+8iduHsXa1bZNtBv/NsMsJqMVXfa+T8KBoLP1LOmMbJpkYP1ZJUsBAHJJF
-	 BtFt/1M/2dA56dpIPJlKesafsnkacpj2tqBke1IKfat9Zn8rlR4wgHNdKmHyLs8mN1w==
+	t=1797428311;
+	b=3VSggOafjiNJieg0s1kPZ4SIrXa4PSFmmNdTjS0lXueCmQfYrI+yM2zygYnheQT1ItuR
+	 Fcg9d2vngyDdd26/xBOmkBCNJdGoG5IZezW8BYbVNlopvTAJrPGHHB0qZhSnR9rsIasOj
+	 9N0iyQXVyuiAqrdeTHGXMrQ7pEmAHbMyrO0sLqCEphj1+5oP3KwePiaWSdUqTPvyFhKYR
+	 2ZMY+FzhRGp4nLWdDuepL9S8+sU18bi7Gve6Gteb97oMrGYDOb0vEtRgha4LNl65otE96
+	 wQlwRtL8RCfl1ZoubVk44Jbym+FvdjGwBURt6W31AO3lYkcNNyjJfS+PM8wLnZHPwFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428310;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428311;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=6HaSRb+D8y7PI3gxN9X8g8lodZ+p60zReg2kSLTLwXU=;
-	b=CXl42ml4SESuDoBK7OvzwlaLgOg4mF9KUgIUXBObX/VGra9FbwcMdk2FC2Ixw2dgIhui
-	 92lxYXuY5ilwRY6cIJQcfY1Ht4NiMF6QBFY+A1gJ2DUP93y0X5YKUP3THyAXPrOcnlb9Q
-	 fN/Ff4XRbdYDqIquPfQMFaj7HU+EroJJzTAYOuxPX1jRvNppSC8ZKDFC4B/PV51a8DVtR
-	 fRcvzcJ96dV2eeHqupD89TKvWlyGGdgW8k0n01YUaSyIGInwepe17diXXADQqRyHPD7F8
-	 gwZtku5feC1FDveEaGW3Tk7/4ax9xKWRTKWu9lGIFxCjNHZ2VEqOr7HuGnC7fhi+3WA==
+	bh=jVFsBhQRYgumG27gTGaMHz6WCBJOHttBNltGcz01JEc=;
+	b=Vsb0C13ubLUx1MmcHoGd6e3Pnnj455In5i65HUUuCEgQsOqs/2NGD1RTvY0/oVtPzwhK
+	 PiHMgM3ettRsJR7tMr1Fofug7gk9nifHfNGwT3aiMOKVaRQju3V1uhuQjrFiD0ElYj8Jv
+	 DTxSqQm1CfrEjCGxDMkYBVHV8RfyNoCBIXTLyN0vertiRZCP5+UA+77E3ErFjBgxvzBHx
+	 AjeTJLMINzmKfhW93zjV7TmzZfN9MUihiAKeSbMHUVYYWPwkQT5kXINyvKylMhh7nd8up
+	 RxFtYLUWNTtpdNKk26G1yI41bpa7xiFCLBphI+Ky46dFDSutYxieC4TEGOeMnNtZKUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hanafjedle.net;
 	spf=pass smtp.mailfrom=hanafjedle.net;
-	dkim=pass header.d=hanafjedle.net header.i=@hanafjedle.net header.a=rsa-sha256 header.s=google header.b=Gah84j35;
-	arc=none smtp.remote-ip=209.85.208.169
-Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
+	dkim=pass header.d=hanafjedle.net header.i=@hanafjedle.net header.a=rsa-sha256 header.s=google header.b=LakTlFpC;
+	arc=none smtp.remote-ip=209.85.208.175
+Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 558C4606A334
-	for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 13:38:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 558C4606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 834B7606A332
+	for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 13:38:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 834B7606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hanafjedle.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hanafjedle.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=hanafjedle.net header.i=@hanafjedle.net header.a=rsa-sha256 header.s=google header.b=Gah84j35
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3afdc36f3abso19141271fa.0
-        for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 05:38:30 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=hanafjedle.net header.i=@hanafjedle.net header.a=rsa-sha256 header.s=google header.b=LakTlFpC
+Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3b04c79c9b6so324401fa.0
+        for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 05:38:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=hanafjedle.net; s=google; t=1797428308; x=1798033108; darn=vger.kernel.org;
+        d=hanafjedle.net; s=google; t=1797428310; x=1798033110; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=6HaSRb+D8y7PI3gxN9X8g8lodZ+p60zReg2kSLTLwXU=;
-        b=Gah84j354ZNWbGV0IDvP6oVf1USudCjnu0UrJaeVDmk3Wg8th23kZEtiLXSSMp1UM2
-         eeq3Q4R8zWcLPAWOOpPLzQhdgmydqZUFJ2M4ITCI9BliUsvR5Gs9K6GMSye/iHuzqMXh
-         rIejuhJFsITx9bCrbZioA9r2lz8IDc2uJjIyM=
+        bh=jVFsBhQRYgumG27gTGaMHz6WCBJOHttBNltGcz01JEc=;
+        b=LakTlFpCOboX1akE7sHe1tYEkbYXwG/yDjrw/0qG/lGEPnSowWBZ8p5WLR+Qv8SM4o
+         Vt6gc88gLRL+FIAcRelVKceYxO/jYj/UdMMMez5LaxcA3904JA+dFzx/8DpRjcSOo3H/
+         hG14M+8lO12wbnDVh2PgIjaZlOM0f9bY7miKw=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797428308; x=1798033108;
+        d=1e100.net; s=20260707; t=1797428310; x=1798033110;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=6HaSRb+D8y7PI3gxN9X8g8lodZ+p60zReg2kSLTLwXU=;
-        b=LZlj4YsYwoi0eBHSmXJWxucb5mdlyNmKPd8ABe9L7HOYO3MJc3gDzAnU19lIT1z9zF
-         6FVjn/S6BTIkdy6Jghl7TLvaN6wwWCdFjG3JVMKQzNVRJDayx5pINcX4cdEz7AVsd56U
-         GRO+ZP22+/o4AFwe5pvjSQWyooYHSboMdp73vAm9VxwlQcPCxBLeL3KXTvTyEBdIG3T4
-         CB7ex/ruQoAL1N8xrvV39VNQlSaD6nNMAZZAnf+uLK32+PxyjMRALpn1u20AWZEZB0g4
-         8xIQXR3cpxgmXok/jrehOa/6aMLW50LCxbsIa5GI7+CBIUyxtW8Dj6/IDfC8/XoGzID5
-         vfmA==
-X-Gm-Message-State: AB4q+uGY02T8LFI04SmYltmZG/Rw6ki6aXXUenDet4+Rh9UYUM66B0CK
-	gZBh/h3sxIem/8Xm/rE45+HmvddM6eJbBfC0vNAntG682J1Cj7xTqNuRuhsxItYEJfa89nUrqvn
-	9xCPqo/L13Q==
-X-Gm-Gg: AZFdTZcTptoFp+1bHWFRzH+hu5vG7yjMzbSt8nmaf45BryanaKBEUKijFGX+R5pWuf9
-	ANRCUaI1RYB2WwlM8CM5JfHPWf/uOMmhz6+qXmVqpFSir2K/v76AcuNxUyueUXPYO6w5npsD4nc
-	t5joYLgdXMr4grrZq8YQOH2l+zHGi2ufTq6bDGY0DlxWnNY2hH8NIgxzR+N2dcXIlxtlFrKXpUx
-	RQFyDg6zAal6II0F3+/2ck5QcsT3Ld+xpHEbnGho1K3oUQIrfcMKZTj82dbIL7tD5U4lBXQkgG3
-	Oqzg69Kll7+SfLzCgUGq9Po5EgpO8NTPVyoE4iu1EsIKeuJB1L/fRPgLQwaUjTOMy70zzwD+4JU
-	fYeaDO9Mck6XCls5KqKWZzkGPBuhb3twpOXXlXzwjNBIDO6riQj/fGOehBVlecX8ac2/NJxNAB0
-	neiVEWz1psoUhprkcpaWzn9pgA49c4k/RNFeowPTOeCQx1VvVkOL2EHa+n/fHrd3VUPksbWOq2y
-	+K4gA2q2QUUD5VS4J58Kcye8K4sIhfTODADi6jYls2WJSzzzPDBHdhaV/rwyrDeDm8AAI2f4Qup
-	cqd6r4A/8QCL8tJK5ZQodl3FtWcfHnOQJFQ8o6mUa9x0859sSuWMOVPhWj3rrFk4WC0jFTppiUy
-	6/plcvWXnWD0Gv5hCRPD0klwR+MAGgj7SEgXOWfam1dqW6SOlBuksUcs=
-X-Received: by 2002:a05:6512:3991:b0:5c3:9936:bab2 with SMTP id 2adb3069b0e04-5c54dd46915mr625924e87.62.1797428308499;
-        Wed, 16 Dec 2026 05:38:28 -0800 (PST)
+        bh=jVFsBhQRYgumG27gTGaMHz6WCBJOHttBNltGcz01JEc=;
+        b=c9gkSFZy+hAe3MFviVYC0Beai9wR6eexKO9moRO8D2M2Ze/ThkfoPVWKQF81lQeNB8
+         eCA2v/57FDvl48qUKRiJpr6GlseiG2QYIpt74DRZHpjXB8WisQj7Tz1PYaXBxuvyQr5B
+         7isc+m+uSQLfUYFRJhKAk5ORLlLwvjdq8W96rw+9DAXtUmvTqAmz/H/Js6mnt1aPh0So
+         XiOuFqCqN3G1MHUxzzw7Toy5/ehMNBTRDmszU4K01TzUm2SK+DJP0P0IM2Db/GuhPx59
+         WwQxDu/viVmjAAkiPK9bF/Cfg1U6bFApd/qSjE+GFrhZqqc5J3VBuMb0MPpME8ktJEtO
+         g9jQ==
+X-Gm-Message-State: AB4q+uHLpFnt74Qpacj/MpQpMvO8rc7jABGFKkB7oqOnaSyjf82fvL4K
+	7ot+Cz8cO6Wqm4F/Stywa/AJmvE6djnHTbhVLb4tQfmCkuphyDtF9ToTmQiT+wM+2oMpJJKmkso
+	bh9xnNkQ60A==
+X-Gm-Gg: AZFdTZfoNGMFHZ9cQQXTVSvUD8GsAs03wKBP3Ne382Vyko4PZdS8CofZY/pm2snMegI
+	MjYPMAXBdOfERzmNs0MiWA9iN3UTWmThpQEm4LegwFq2T8d1cYjSl2JJEyNKDrxQb9PKX0MWuqR
+	h2lyePAwScYXshTpEhfW/jQkEZ30VpgWQt8+G7qeFAUfbL7sm88mMCcteiDL/KxXPgahnxqlbUG
+	rWeVkPV+GZDxga75l4xB3tnO6wfGdGy9Jfs0LpO8i1vtm+6KXuHcXgELeSTnGLYfaDn60d6AQOg
+	CCFHnhOVlirpdhpz4Zzy+WrmUs7V8o8DWadeLXeldC0rBDyDZWpwcjiEVXGVHkOYUrCD4n9maoW
+	VzFPlZw1yb+8zC9HR592yxn65CWjXg4rhsEuEHdjtxGgmn+t3pmmBy8peCTaLbxyjxrA5phIpF3
+	C4HkGnKQl4uqbyQG9vPHp+mMkIfMCuMKy757LozC6A9yPJaAUq73nIz14tFOZxq/I5IHxceihL3
+	mcuMwIrSHkODl1tnRBpJSSZSkniz24MhVC35mzw+KH0gXdPptNB1+OHzPQs8gu5kwIwiLiDI0+Q
+	bKJrs0BgG62olPhb2M7ijuMK0xFJPKVdjdI5swcPsxxmXerxsq2szoTaNujXJEpN6JCoA9JdjhF
+	oyC4GU+wFSbNE4SIfFD66rZhs8RUIDpUEvS2PAL6oEOj7s67ldVyxSiQ=
+X-Received: by 2002:a05:6512:3f01:b0:5c3:549d:7cd4 with SMTP id 2adb3069b0e04-5c555587099mr1215e87.24.1797428309703;
+        Wed, 16 Dec 2026 05:38:29 -0800 (PST)
 Received: from odin (59.92-221-47.customer.lyse.net. [92.221.47.59])
         by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5402723f6sm1219368e87.3.2026.12.16.05.38.28
         for <linux-bluetooth@vger.kernel.org>
@@ -79,9 +79,9 @@ Received: from odin (59.92-221-47.customer.lyse.net. [92.221.47.59])
         Wed, 16 Dec 2026 05:38:28 -0800 (PST)
 From: =?UTF-8?q?Asbj=C3=B8rn=20Enge?= <asbjorn@hanafjedle.net>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ 1/5] media: Parse mpris:artUrl of local players
-Date: Wed, 16 Dec 2026 14:38:22 +0100
-Message-ID: <20261216133826.4013638-2-asbjorn@hanafjedle.net>
+Subject: [PATCH BlueZ 2/5] main.conf: Add CoverArt option to AVRCP section
+Date: Wed, 16 Dec 2026 14:38:23 +0100
+Message-ID: <20261216133826.4013638-3-asbjorn@hanafjedle.net>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216133826.4013638-1-asbjorn@hanafjedle.net>
 References: <20261216133826.4013638-1-asbjorn@hanafjedle.net>
@@ -96,131 +96,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Keep the local file named by mpris:artUrl of a registered player as the
-cover art of its current track, so that it can be served to remote
-devices. Only file URIs of readable regular files are kept; any other
-value is ignored without failing the rest of the metadata.
+Allow disabling the AVRCP target Cover Art feature, which is enabled by
+default.
 
 Assisted-by: Claude:claude-opus-5-5
 ---
- profiles/audio/media.c | 56 ++++++++++++++++++++++++++++++++++++++++++
- profiles/audio/media.h |  1 +
- 2 files changed, 57 insertions(+)
+ src/btd.h     | 1 +
+ src/main.c    | 5 +++++
+ src/main.conf | 5 +++++
+ 3 files changed, 11 insertions(+)
 
-diff --git a/profiles/audio/media.c b/profiles/audio/media.c
-index f1c8906e4..15ae1032b 100644
---- a/profiles/audio/media.c
-+++ b/profiles/audio/media.c
-@@ -152,6 +152,7 @@ struct local_player {
- 	char			*path;		/* Player object path */
- 	GHashTable		*settings;	/* Player settings */
- 	GHashTable		*track;		/* Player current track */
-+	char			*cover_art;	/* Current track cover art */
- 	guint			watch;
- 	guint			properties_watch;
- 	guint			seek_watch;
-@@ -2182,6 +2183,7 @@ static void local_player_destroy(struct local_player *mp)
- 		g_hash_table_unref(mp->settings);
+diff --git a/src/btd.h b/src/btd.h
+index 45d107434..48a638272 100644
+--- a/src/btd.h
++++ b/src/btd.h
+@@ -125,6 +125,7 @@ struct btd_avdtp_opts {
+ struct btd_avrcp_opts {
+ 	bool		volume_without_target;
+ 	bool		volume_category;
++	bool		cover_art;
+ };
  
- 	g_timer_destroy(mp->timer);
-+	g_free(mp->cover_art);
- 	g_free(mp->sender);
- 	g_free(mp->path);
- 	g_free(mp->status);
-@@ -2334,6 +2336,11 @@ const char *local_player_get_metadata(struct local_player *mp, const char *key)
- 	return g_hash_table_lookup(mp->track, key);
+ struct btd_input_opts {
+diff --git a/src/main.c b/src/main.c
+index d7b878f69..0517bb31c 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -183,6 +183,7 @@ static const char *avdtp_options[] = {
+ static const char *avrcp_options[] = {
+ 	"VolumeWithoutTarget",
+ 	"VolumeCategory",
++	"CoverArt",
+ 	NULL
+ };
+ 
+@@ -1407,6 +1408,9 @@ static void parse_avrcp(GKeyFile *config)
+ 	parse_config_bool(config, "AVRCP",
+ 		"VolumeCategory",
+ 		&btd_opts.avrcp.volume_category);
++	parse_config_bool(config, "AVRCP",
++		"CoverArt",
++		&btd_opts.avrcp.cover_art);
  }
  
-+const char *local_player_get_cover_art(struct local_player *mp)
-+{
-+	return mp->cover_art;
-+}
-+
- const char *local_player_get_status(struct local_player *mp)
- {
- 	return mp->status;
-@@ -2603,6 +2610,50 @@ static gboolean parse_int32_metadata(struct local_player *mp, const char *key,
- 	return TRUE;
- }
+ static void parse_input(GKeyFile *config)
+@@ -1538,6 +1542,7 @@ static void init_defaults(void)
  
-+static void parse_art_url(struct local_player *mp, DBusMessageIter *iter)
-+{
-+	const char *url;
-+	char *hostname = NULL;
-+	char *path;
-+
-+	/* Cover art is optional: never fail the metadata because of it */
-+	if (dbus_message_iter_get_arg_type(iter) != DBUS_TYPE_STRING) {
-+		DBG("mpris:artUrl is not a string, ignoring");
-+		return;
-+	}
-+
-+	dbus_message_iter_get_basic(iter, &url);
-+
-+	path = g_filename_from_uri(url, &hostname, NULL);
-+	if (!path) {
-+		DBG("mpris:artUrl %s is not a file URI, ignoring", url);
-+		return;
-+	}
-+
-+	if (hostname && strcmp(hostname, "localhost")) {
-+		DBG("mpris:artUrl %s is not local, ignoring", url);
-+		goto fail;
-+	}
-+
-+	if (!g_file_test(path, G_FILE_TEST_IS_REGULAR) ||
-+						access(path, R_OK) < 0) {
-+		DBG("mpris:artUrl %s is not a readable file, ignoring", url);
-+		goto fail;
-+	}
-+
-+	DBG("CoverArt=%s", path);
-+
-+	g_free(hostname);
-+	g_free(mp->cover_art);
-+	mp->cover_art = path;
-+
-+	return;
-+
-+fail:
-+	g_free(hostname);
-+	g_free(path);
-+}
-+
- static gboolean parse_player_metadata(struct local_player *mp,
- 							DBusMessageIter *iter)
- {
-@@ -2623,6 +2674,9 @@ static gboolean parse_player_metadata(struct local_player *mp,
- 	mp->track = g_hash_table_new_full(g_str_hash, g_str_equal, g_free,
- 								g_free);
+ 	btd_opts.avrcp.volume_without_target = false;
+ 	btd_opts.avrcp.volume_category = true;
++	btd_opts.avrcp.cover_art = true;
  
-+	g_free(mp->cover_art);
-+	mp->cover_art = NULL;
-+
- 	while ((ctype = dbus_message_iter_get_arg_type(&dict)) !=
- 							DBUS_TYPE_INVALID) {
- 		DBusMessageIter entry;
-@@ -2662,6 +2716,8 @@ static gboolean parse_player_metadata(struct local_player *mp,
- 		} else if (strcasecmp(key, "xesam:trackNumber") == 0) {
- 			if (!parse_int32_metadata(mp, "TrackNumber", &var))
- 				return FALSE;
-+		} else if (strcasecmp(key, "mpris:artUrl") == 0) {
-+			parse_art_url(mp, &var);
- 		} else
- 			DBG("%s not supported, ignoring", key);
+ 	btd_opts.input.long_report_map = true;
  
-diff --git a/profiles/audio/media.h b/profiles/audio/media.h
-index c20238f1a..d329de140 100644
---- a/profiles/audio/media.h
-+++ b/profiles/audio/media.h
-@@ -66,6 +66,7 @@ int local_player_set_setting(struct local_player *lp, const char *key,
- 							const char *value);
- const char *local_player_get_metadata(struct local_player *lp, const char *key);
- GList *local_player_list_metadata(struct local_player *lp);
-+const char *local_player_get_cover_art(struct local_player *lp);
- const char *local_player_get_status(struct local_player *lp);
- uint32_t local_player_get_position(struct local_player *lp);
- uint32_t local_player_get_duration(struct local_player *lp);
+diff --git a/src/main.conf b/src/main.conf
+index 063e68532..c1d09b3da 100644
+--- a/src/main.conf
++++ b/src/main.conf
+@@ -427,6 +427,11 @@
+ # notifications.
+ #VolumeCategory = true
+ 
++# Serve the cover art of local media players (mpris:artUrl pointing to a
++# local JPEG file) to remote AVRCP controllers over BIP (AVRCP 1.6 Cover
++# Art).
++#CoverArt = true
++
+ [Input]
+ # Accept HID over GATT Report Maps longer than the 512 octets an attribute
+ # value may have, as exposed by some non-compliant devices, which other
 -- 
 2.53.0
 
