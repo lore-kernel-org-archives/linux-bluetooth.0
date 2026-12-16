@@ -1,101 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797438025;
-	b=PURJCOMjeNgg6ZjY3SDKIZ6rAAuC4ELeWLP4od489jg6HeTKSORu5XafCf9lzqTsjmgm
-	 uN5zpA1CXHzgKRexVCqVWwymeK4dyJcarg7zCa7pNj/FRhqBdO6yH4n4oMTfx7cL6ukSI
-	 RMx7Dg3qLWJld1SqtTpA5sqATWAPx9jylJpNFNJGymOVsElQad87bDn32l2Dha7B9+sIk
-	 DHjadNLBvmg+qUe22DX1b/CDtn35TlSZHCeEYep3aeI5keZSSR2b2cEhzJWCnKOFwKeZn
-	 Dcn5GM+n+vea3WPPob5CS9X/qW1wY7aGzrH4x/R+k1sANCKTh96SXtyP6Lm0Kvy9rww==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438025;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=SQpncdIsMgHyZloK8WeT0NwTNR1VdjlzqdPxfWo9jV8=;
-	b=Cv0EUxufkNICWzm7Z2E5c1UctGy3l0JPHWtpxN6o7Q9NTKOC+1h5QOEkOOYYKWxDTdlS
-	 XY/ZUMWq5yE0CLhcmSWGSPrk/vUlxX5ImmEnxOHvSPPN/DorrZYPs0UCOHN08YGBvH8hI
-	 PCTPOaOs2lI6GC9M7eLpzHylTjr4tDQTnXrCY6MfvgJO+WlyaeJv8sDyXYBr68/WhAvnN
-	 LMsYgqfS9F21EUZE7tz8e1TgWPzHZGlhwhyVUktd6mx1KMFrGDzp69I55oRyhjPLRLKMt
-	 ctwFqqdrug7wY5B4FuizV5u0hbYYSeJOw049TycynInUHNwtqE8Zf7DYMp+MFwKbqUg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gbtQR4RU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
-Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797440151;
+	b=PsOaVz7gB5Nr6+NpYulU+62MUEoDFrOtL7s6sDnpU84S+eeqhn5qCM6qdX+ll61AgDJW
+	 BmwQ84Mc74fhOXbIDX+rMczhH8bLIVeZTGdWkmvy2w6iYA3nVPDky1+fwd/CiHHFemKla
+	 0hzrso+glaFnv43mQ4iRn065tnfuaqzj7MVM3arsOM5+JkE5Z1nlP776LuVPisfv49Ku3
+	 v7HE0AgNSX3i9pfc9gDUJGyZmzZfS6MGSyeu5jgryuvufMtvKxDUyRdmMZhizXn0t2+/p
+	 HilI3AjoLmW9yOE+v1dwqwb4Q6ClM506FqiA1tRHepUE/i4IwePhrA9cRTZt2Yb8gFQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440151;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:X-Change-ID:X-Mailer:
+	 Content-Transfer-Encoding;
+	bh=8kFQt1ZdvLMtheBWSdBxfuYWwoZCEyVa0/roX6riL5g=;
+	b=hJjS7kBY1AaFKHi6/z3FAc9eLMc6qKYs6WKejG9PYKb6Wlir6nWX/8zfLxG9vAdCtM40
+	 M7o7W4i9uSv2S2V9nhP6hr/IQ0F/5SFaJAnI3ct0tRqE9RKB/bsXewTNvK3C5Pg7s/rDR
+	 DttVKNQZZfVJAVEohR3Qiowj0WOe0wd1hJ/hvGZ1cKSuLY8LXYqP1CouL4V9vNPRkN2Er
+	 SRyKl9dkPhZNogE9KdiCAWBVIsQOYtRNLX8DGI0HX65/n4GCuLVP68EULL5mZTTfUiS+p
+	 go/DzmHO5bnhAnb7o6I3pNWz3QFbIx4gol4qJ8s9DFpLGifLxgf9JHeA61f+Zk+HPOg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIlun5b9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D048606A320
-	for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 16:20:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D048606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AE9F606A331;
+	Wed, 16 Dec 2026 16:55:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gbtQR4RU
-Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-67da62357acso2402115d50.0
-        for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 08:20:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797438024; cv=none;
-        d=google.com; s=arc-20260327;
-        b=aPQcFzroMTOaeq+hAyoAqR9LfDsFC79ULMKq6fwRnuUBf0rEo1oZwllORjY+G2CykK
-         wtJRbAJwyaK69R/kHl6hXB75XUl4xUnGg3o6tTqFZTO3cXYx8PlkgklI+i/HWVMbHmaH
-         pq+aHehWpUbOMTBgZk2RCKQ7j4KaOtYXRwOwDTBiqP+Rkteuzoxvsueu6yRSpZ3Jk4g7
-         mP64HjxBW3ybZzcLTouGMgJpW6H8GJZTB4+DZSmNSccJVPAuPMR1BJKw2prS6P0KLle6
-         vJJPMgrQgXtSDn/WggcMjwX6Rj0zxET+u8g4ko6Yk9oHU2JEsTG4A/usrzUcyyVylrjf
-         D5QQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=SQpncdIsMgHyZloK8WeT0NwTNR1VdjlzqdPxfWo9jV8=;
-        fh=4MXihRXsOCDAUFFtolcIhQNJzvsPAjkBqnCtTodBrgI=;
-        b=CBCOJntoyz84rpy+miaQp5KS5vrH6qST6M6oREBEH/nxgkwproYAyEZJJQOfIQz+qu
-         O/nOKiEpB2hRXz/qQH1P3rmLtsmhPsawfaybbcTQlHZJyifqEklVqp+mpjb52kMmZS5/
-         yOovy24szFuUUdUzGk/UzRX/vtNGn/eEIKRwdyU8P3cQbAaB65l10ioZ/fG1DoI5AkOZ
-         xO0BIQDNqFz2bZB1gm8QIi/4THmYU8wxEYbZc7wSy8pgGBAFr8RR9q9zERG+VpS+BPTX
-         7WO1LUK27IoQ8ErCU1pMeTY+pRjrCd3N96JU6uCeTFacDlRhY1FDui8drGZfIofKcEML
-         3FZg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797438024; x=1798042824; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SQpncdIsMgHyZloK8WeT0NwTNR1VdjlzqdPxfWo9jV8=;
-        b=gbtQR4RUuyb+sciuC6AEw756Lqdfy3kuC4ZXDzb15UpSuf5hVyiIJGFmPwv+4qWdP7
-         vTwNk4xSHPq8TNJ1WweNsIHMxsQ5y5vzhk5xvp9OsuiFmZ/85XJPfMIW2f7RKR4i4AQu
-         LEXdKw3krD7USR5epflWXcxwCumVNpmjA2XEq4IVXqg+y2Uh1QuO4imPSA3l1iMvP4Rh
-         MFcMmIMS9BCV8fyv1YROiUSkDwmKwef56HujoccGqOZ6ZWS5ZtbCb0EkhmgeOJZMSBAE
-         cznz8Gl6ZTFpEK36GpeNzY+0eRU3g0H28B7nYQeCrJNbtkZTauT5u+/DhdtKSJ8rlHQ8
-         5Zcg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797438024; x=1798042824;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SQpncdIsMgHyZloK8WeT0NwTNR1VdjlzqdPxfWo9jV8=;
-        b=zKKUiBCp16YeTqBaMTE1WJ8eEpA0mrOFB2tJGroZvePT5w+T3CFxzh6TqnfGUFYtVi
-         Krdc9MOgvgfHy+kS8z6J1lDvsB8bJp795+i47C84CjMwD4thMFVeehTjTcfuwpKybz3z
-         SluIEbBt39BreYeCSk0J7VgYnKk208RH+hkQmI5zMrG5bEml0Ho2ggJZLWMRvb1rMAqA
-         JShd1hVpIF/8QmMmycIn1mYlMH3EeqGeEQeS5qqEM0dys1ZXuei+aRYHZkABnwgD8MDb
-         M/i7gwwuvb3hbRUQEqYKkxOtfCWqQrXFHoH3kG0ljxzqYPphpMni7y5xp9TrPRVPv1Jt
-         ESLw==
-X-Gm-Message-State: AB4q+uER7xuyOrBUyNXu12KwCwtp78MOapl0OmYmpJaC6w+9rp1QI+o7
-	AazdxnQGi6sm+Oh12jYSsqQyYhTsDL5QWFPozKqYk/ghK2MLAF/sIuaZDxdeqJt7ZnV3CtZCDYB
-	/uJADkKBvg01No9QO47XyOBp+6de2D5JxWsa9
-X-Gm-Gg: AZFdTZeVdMZrDTXbeCvqlTxYZ0+jLAHhGxTah6EVawYxhv8PE+aOjwp1hogVbDrQ3HR
-	2S2PrnD1iZVx2LHqob1uOfCJnG1SJdqFiAJW99iLCOQL3CFEuMxhQ0WkXak2DsW6QHxool3K1Rz
-	ur9Ar9tO3ggJhVYvtNcDvA/ijzNTAizo3hrHd+9jnG0qMi5UDmVLlyhwMA076M/abX0sn0DVOym
-	07vQLpbMaqVlA+62HZ/Hb4plSzkFW3LlQJP8EvwsVM2s8pbl+vkwNmqEoLHq8KD8jTZnCFYS1Nc
-	fyj/X++7zyeREV6JPS7Mf2EQA2eLprCsAyvE4SmIK3vTjnhOKowDrDBD5WsqOZvd4EX7OZ/oRIf
-	4bWvH5x1SXMcXek7841CuKhe/+xbT/5KZc2XLREybcHpZH8E+2+/x5i9Dd1p6vqlWE9TUNK+RHI
-	F9R+uYy23lesdtuYKRLlfbeIS83MBORU8mF5aVsxMxGye0hsxduV/knJ5KXPY6+BFBD81kPqNXK
-	Ir1MsrcAyQR6MP9teEwX4o0oRg3MQ==
-X-Received: by 2002:a05:690e:4005:b0:680:b23c:7510 with SMTP id
- 956f58d0204a3-680b23c77b4mr499429d50.93.1797438024346; Wed, 16 Dec 2026
- 08:20:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIlun5b9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BAAC1F01576;
+	Wed, 16 Dec 2026 16:55:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797440150;
+	bh=8kFQt1ZdvLMtheBWSdBxfuYWwoZCEyVa0/roX6riL5g=;
+	h=From:To:Cc:Subject:Date;
+	b=nIlun5b9O7zhRXEQ/mXoFazxkODDgtfDC1H/9Nxj+T/CFZoN2dsheZ1ZGAew/3Uq7
+	 TE0MhGMNHZ8KvIofk4jY5CnX8/+Tayel2SW5NKTY4T+L3whGzItFOAM//V02vt/hU2
+	 laTJhKszsMkRyydPao9xdCqhQGABticbAG8LuD8KxRpzJPybEr39GCVdl/GG3Qquf4
+	 /odaiwlu2SlVN2yRD3WpNKTMslYTH24VFBzhMUEQjbGHJV1X13WFU68O94+Gd1RA6N
+	 IwAvqBD4qBTqeV7sGSp3uFU5apNQ6Focl5nBcEjrzczjfW+GJnhjYkSyBFgIiLxABp
+	 9QPKwEQIF5UIA==
+From: Leon Romanovsky <leon@kernel.org>
+To: Johannes Berg <johannes@sipsolutions.net>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Chris Lu <chris.lu@mediatek.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Johan Hovold <johan@kernel.org>,
+	Mans Rullgard <mans@mansr.com>,
+	Dan Williams <djbw@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Andrew Morton <akpm@osdl.org>,
+	Jeff Garzik <jeff@garzik.org>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-wireless@vger.kernel.org,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	linux-bluetooth@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@suse.de>,
+	linux-sound@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org,
+	Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH v2 00/19] USB and other fixes from device trust series
+Date: Wed, 16 Dec 2026 18:55:20 +0200
+Message-ID: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -105,58 +90,115 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216084352.1144819-1-chris.lu@mediatek.com> <6b22af4b.3e00a709.65fd9.df88@mx.google.com>
-In-Reply-To: <6b22af4b.3e00a709.65fd9.df88@mx.google.com>
-From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Date: Wed, 16 Dec 2026 11:20:13 -0500
-X-Gm-Features: Aa3M54ooyiQBRe-Sax3RELaYkVHCyNmMVNKAL_y_ofGbX6-pzqUt8aa9vZtFI6k
-Message-ID: <CABBYNZ+iUD=p5+GYdbsYkP6Vf+Vj+V7AGvciaR_gRX+pfZBj0A@mail.gmail.com>
-Subject: Re: [v2,1/2] Bluetooth: btmtk: Move the UHW register helpers up
-To: linux-bluetooth@vger.kernel.org
-Cc: chris.lu@mediatek.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261208-usb-fixes-a47f5a040967
+X-Mailer: b4 0.17-dev-d2b70
+Content-Transfer-Encoding: 8bit
 
-Hi Chris,
+This is subset of the fixes collected and two changes
+during development of driver trust functionality in
+driver core [1].
 
-On Wed, Dec 16, 2026 at 10:34=E2=80=AFAM <bluez.test.bot@gmail.com> wrote:
->
-> This is automated email and please do not reply to this email!
->
-> Dear submitter,
->
-> Thank you for submitting the patches to the linux bluetooth mailing list.
-> This is a CI test results with your patch series:
-> PW Link:https://patchwork.kernel.org/series/1245143/
->
-> ---Test result---
->
-> Test Summary:
-> CheckPatch                    PASS      1.89 seconds
-> VerifyFixes                   PASS      0.10 seconds
-> VerifySignedoff               PASS      0.09 seconds
-> GitLint                       PASS      0.52 seconds
-> SubjectPrefix                 PASS      0.19 seconds
-> BuildKernel                   PASS      23.35 seconds
-> CheckAllWarning               PASS      26.81 seconds
-> CheckSparse                   PASS      28.99 seconds
-> BuildKernel32                 PASS      23.54 seconds
-> CheckKernelLLVM               PASS      26.18 seconds
-> TestRunnerSetup               PASS      555.42 seconds
-> IncrementalBuild              PASS      24.93 seconds
->
->
->
-> https://github.com/bluez/bluetooth-next/pull/1389
->
-> ---
-> Regards,
-> Linux Bluetooth
+Thanks
 
-Sashiko flagged 1 problem:
+[1] https://lore.kernel.org/driver-core/20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com/
 
-https://sashiko.dev/#/patchset/20261216084352.1144819-1-chris.lu%40mediatek=
-.com
+Cc: linux-wireless@vger.kernel.org
+Cc: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Cc: linux-bluetooth@vger.kernel.org
+Cc: linux-usb@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@suse.de>
+Cc: linux-sound@vger.kernel.org
+Cc: linux-acpi@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: driver-core@lists.linux.dev
+Cc: linux-input@vger.kernel.org
+To: Johannes Berg <johannes@sipsolutions.net>
+To: Marcel Holtmann <marcel@holtmann.org>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+To: Chris Lu <chris.lu@mediatek.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Johan Hovold <johan@kernel.org>
+To: Mans Rullgard <mans@mansr.com>
+To: Dan Williams <djbw@kernel.org>
+To: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+To: Alexander Duyck <alexander.h.duyck@linux.intel.com>
+To: Bart Van Assche <bvanassche@acm.org>
+To: Lukas Wunner <lukas@wunner.de>
+To: Alan Stern <stern@rowland.harvard.edu>
+To: Jaroslav Kysela <perex@perex.cz>
+To: Takashi Iwai <tiwai@suse.com>
+To: Cornelia Huck <cornelia.huck@de.ibm.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+To: Andrew Morton <akpm@osdl.org>
+To: Jeff Garzik <jeff@garzik.org>
+To: Nipun Gupta <nipun.gupta@amd.com>
+To: Nikhil Agarwal <nikhil.agarwal@amd.com>
+To: Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>
+To: Danilo Krummrich <dakr@kernel.org>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
---=20
-Luiz Augusto von Dentz
+Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+---
+Changes in v2:
+- Patch 4: Pass the module name immediately after the module owner in
+  __usb_serial_register_drivers().
+- Patch 10: Explain in the commit message how driver deregistration can
+  miss a CDC-ACM data interface claimed before registration.
+- Link to v1: https://patch.msgid.link/20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com
+
+---
+Leon Romanovsky (19):
+      wifi: mac80211_hwsim: lock device for manual driver binding
+      Bluetooth: btusb: Fix MediaTek ISO claim locking
+      USB: Lock interfaces during manual driver binding
+      USB: serial: Register USB drivers with their owning module
+      USB: Reject claims of DT-disabled interfaces
+      USB: Reject usbfs connect requests for unregistered interfaces
+      USB: Release interface claims according to binding state
+      USB: Reject claims after interface registration failure
+      ALSA: usb-audio: Release interface claims when probe fails
+      USB: Pin modules for unregistered interface claims
+      USB: Add helpers to release unpublished interface claims
+      USB: Unwind interface claims after registration or binding failure
+      PNP: Attach card devices through the driver core
+      cdx: Propagate DMA configuration errors
+      driver core: Report deferred probes through sysfs drivers_probe
+      driver core: Add a compatibility API for manual driver attachment
+      Input: gameport - use the compatibility driver attachment API
+      Input: serio - use the compatibility driver attachment API
+      USB: Drain usbfs when a device is unregistered
+
+ Documentation/ABI/testing/sysfs-bus-drivers-probe  |  14 +++
+ MAINTAINERS                                        |   1 +
+ drivers/base/base.h                                |   3 +
+ drivers/base/bus.c                                 |   9 +-
+ drivers/base/core.c                                |  32 ++++--
+ drivers/base/dd.c                                  | 117 ++++++++++++++++++---
+ drivers/bluetooth/btusb_main.c                     |  55 ++++++----
+ drivers/cdx/cdx.c                                  |   2 +-
+ drivers/input/gameport/gameport.c                  |  22 +---
+ drivers/input/serio/serio.c                        |  29 ++---
+ drivers/net/wireless/virtual/mac80211_hwsim_main.c |   2 +
+ drivers/pnp/card.c                                 |  12 +--
+ drivers/usb/core/devio.c                           |  12 ++-
+ drivers/usb/core/driver.c                          |  98 +++++++++++++----
+ drivers/usb/core/hub.c                             |   3 +
+ drivers/usb/core/message.c                         |  57 +++++++++-
+ drivers/usb/core/usb.h                             |   5 +
+ drivers/usb/serial/usb-serial.c                    |   6 +-
+ include/linux/device.h                             |   2 +
+ include/linux/usb.h                                |   2 +
+ include/linux/usb/serial.h                         |   6 +-
+ sound/usb/card.c                                   |   7 ++
+ 22 files changed, 381 insertions(+), 115 deletions(-)
+---
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma.git for-rc
+change-id: 20261208-usb-fixes-a47f5a040967
+
+Best regards,
+--  
+Leon Romanovsky <leonro@nvidia.com>
+
