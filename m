@@ -1,79 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507761;
-	b=k7PlS1lW3npm5TOjPSQewB9uJPCg8X4RBtIjJgdglQ7sj967YUdU+ETfI3FVuclUrHFL
-	 3f385UGYv5oY0SyFLOtAAVTTSrdMeXTBBpw/W870cvQkyuU3oMWD+8b/bwPsuKLbkQds9
-	 gY0jS3XVUJpdDJP8TZHEvrUzsYsR1ap/e0BVquwwD58b97e7oJZxzBczPyNRaAWJpDKDX
-	 dk00UdZ+Pkg4B5mkanw1gcneWaQweXKB2JidqrCz6RVs86iu5CNAn2Ydwv1DOfHwTwiym
-	 OngSUflzCD/ZFuxxSZBMHR2JtiCyb1ON9l2afz/jnr4WJPt/XylKxuMJtW/93E0j40w==
+	t=1797510575;
+	b=EHwKCSiErmPuPi4rbxSF7YrJ713nfXutdSK/ZSwq7mDq90McGARFT/aU5G4OaEzqBFQm
+	 URfeWATU4eEkBjEP97Jsv0Op7szDRm2tqscOz6MsJVyR9AXgd+EDB2g2YEXnmM0yx51sU
+	 vyXSZxOvtN5wYFYP17q9lMHj6Fk3yD/XMF5/1eBBr1z3Ih7Q8/sZ++hAPsyD7XG6NJ9Ji
+	 pjvwJnLGMRe2vsuGwRJJd28sj7awnmbuuA3r3cDN0GUhJ1f7QuBKQNa1CSBM7A4f6BvF3
+	 GVASZ+PSvLZZOATRQvZ4B4l2CfBjl86oUS116REa02r96hhaXIlB3r6I7CGv4BSkGWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507761;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6jd5htYeNaPyxBUQ3Ex9GUGOZSsfNyXFyWPGBMQ3c9s=;
-	b=N4Qct2vIrsSnuk2pdSgz1dXTYSYy8mQF2edjsFEUsqmv9jTzBRY85Jx+A2bwJgxi5Zpu
-	 YyBZPNb+OFmGFO8L0fonZ7k8qc7rPRwEPPGa/DQcQhUZBkfKaCtE/t6BgKJ7/Khm7+Kjf
-	 Jt7xfGg0ELc8SizeNTxVS6CbWGZV+Ra8dQ0PREuryruzgEB9sxr86tPncJG0/BoFieU+N
-	 hpZaxQ+iRZlsxnh07ytIW1BMJ2LNwdsuHNmx4E2omS4IQmOdLQG97ovcjSkgPDylC/H0d
-	 kh7VfEe399R++EVIDg5NrU0tBVHziprOhowxPNVjH218aoP3eY4vWOaFvY4+Rw4wFjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510575;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=U2RUBbV4NqlLMc2+HA0sCru1o+Bbu3u6DLN5HPhbO/s=;
+	b=M2EpVhS/tT7+nj1y/hNL3NXD3YdxqaDCVmaTwb2rpo5U6PTRfeMZPXHkiDR6+jhX48Tc
+	 /A7hG5Hiie7ojjES2aNgWnW4BTCAa8qvRh770qK8atn7/yCVFFMgarnT+ThlaUOzCj/dJ
+	 jZmiujVivBytrbjIhGH4KM2UY5pjvfDW9Plyz+7c6MkWlUBbXJqWG9oxCQjjeiNttSR6i
+	 iTbzGaaJeH/I4YjqzWpQXv5N8VNQAJYfCPEFRAExHADTlRBMYkEQJ9ynxIYJE7ecdHgib
+	 adLNZa4i1RbUoGYgZUjMd4NH3Nfw8HgUjCoPx3RRdDQegynW7gNciU0b5yhFtzSTI0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7xoJAIy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7wgNZY0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 758F4606A329;
-	Thu, 17 Dec 2026 11:42:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99243606A31D;
+	Thu, 17 Dec 2026 12:29:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7xoJAIy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46CF51F01565;
-	Thu, 17 Dec 2026 11:42:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7wgNZY0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64B6D1F00936;
+	Thu, 17 Dec 2026 12:29:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797507761;
-	bh=6jd5htYeNaPyxBUQ3Ex9GUGOZSsfNyXFyWPGBMQ3c9s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=j7xoJAIywwD3lK9xmldJzIhTQAuA38+Q+LzDDIC2qkFH7z8BPY5TwZgC5lVLVT/oO
-	 ckDwOUu63N5FqEPYNLM1Wofx18V4XxsZyDGDV1rpeQTpYj445VtITY/ULg4n+1Mej4
-	 0oRwqDcnzXgtSlD9qDpCcSxwgq+J0DekZ0FDultQodXnGgropLUODZThBDkSWsxao7
-	 IXpELOtZP0Zaw0DW0Q+S1ra85A/AiOr+CoJnRNZ1J2R/Q2dXKvbxbrr+TM4NEHuTqk
-	 7K0sPR+GYZIyhUz4ip+Zz4NzyZapFsYVExwC4e3dFfnd7v8FNNOd1YiADdyoQnfIOg
-	 pi6QDnCC+Pqrg==
-Date: Thu, 17 Dec 2026 13:42:36 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	Marcel Holtmann <marcel@holtmann.org>,
+	s=k20260515; t=1797510575;
+	bh=U2RUBbV4NqlLMc2+HA0sCru1o+Bbu3u6DLN5HPhbO/s=;
+	h=From:To:Cc:Subject:Date;
+	b=O7wgNZY0Jbn/a3+6+aTWPERfBliNQSVlTtDgk/0MRU2VatnID2Gkn4VPw6LLS7RRw
+	 7TpnP45DLWQ8xOCkMo+1I01GxXcrGItHkn3bBiQ/Cp6b7zjxEuGLJxRW+SThlQcF0e
+	 mZkEHNaZ0K9L1rTG4EIzWYMUCjjcn1tQ9x55Byq++9zI8K/9oMsVBP3BPnQ7v1nZ3v
+	 EBq0otmWynPyLajJeF+UwO9/m9oWlPVOfuD8DvKy1M4ypDVvA8HyO5HW8fd6Tao7E4
+	 e2olpknlpcEz78Nn3sv//psQkkFis0UnwRkbZy21EWBxyqR1QILYEpefIrsyKDyU9J
+	 4ng/Nw8pDUrFg==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	"Gustavo F. Padovan" <gustavo@padovan.org>,
+	Andrei Emeltchenko <andrei.emeltchenko@intel.com>,
+	Gustavo Padovan <gustavo.padovan@collabora.co.uk>,
+	Jakub Pawlowski <jpawlowski@google.com>,
+	Johan Hedberg <johan.hedberg@intel.com>,
+	linux-bluetooth@vger.kernel.org,
 	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Chris Lu <chris.lu@mediatek.com>, Johan Hovold <johan@kernel.org>,
-	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	linux-wireless@vger.kernel.org,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-input@vger.kernel.org
-Subject: Re: [PATCH v2 16/19] driver core: Add a compatibility API for manual
- driver attachment
-Message-ID: <20261217114236.GR32164@unreal>
-References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
- <20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com>
- <2026121705-math-reptilian-ef20@gregkh>
+	Marcel Holtmann <marcel@holtmann.org>,
+	Masatake YAMATO <yamato@redhat.com>,
+	Maxim Krasnyansky <maxk@qualcomm.com>,
+	Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>
+Subject: [PATCH v2 0/9] Bluetooth: Fix L2CAP, SMP, and HCI issues (batch 2)
+Date: Thu, 17 Dec 2026 12:27:34 +0000
+Message-ID: <20261217122930.2573814-1-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -83,53 +66,81 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <2026121705-math-reptilian-ef20@gregkh>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 11:44:00AM +0100, Greg Kroah-Hartman wrote:
-> On Wed, Dec 16, 2026 at 06:55:36PM +0200, Leon Romanovsky wrote:
-> > From: Leon Romanovsky <leonro@nvidia.com>
-> > 
-> > Manual attachment can race normal probing and removal, releasing another
-> > probe's resources. Callers cannot always acquire the device mutex under
-> > subsystem locks.
-> > 
-> > Add device_driver_attach_unrestricted() with a binding mutex shared by
-> > attachment, removal and deletion. Trylock it to reject competing
-> > transactions. Supplier-status reads must avoid sysfs lock inversion and
-> > private-state access after registration failure.
-> > 
-> > This compatibility API must not be used in any new code: it prevents use
-> > of the device trust authorization infrastructure. New code must use
-> > device_driver_attach().
-> 
-> I'm loath to add a compat function that will end up being used in
-> places, as we will get new users and we should not have multiple ways of
-> doing the same thing.  Why not just move all existing users of this to
-> device_driver_attach() instead, preventing the need for this at all?
+These issues were reported by Sashiko.
 
-I tried that approach, moving to a generic, common interface, in v1, but
-the maintainers responsible for the code objected.
+This v2 series addresses the review findings on the second Bluetooth
+batch, rebased onto latest linux-next.
 
-My proposal to change the input:serio code:
-https://lore.kernel.org/all/20261105-device-trust-core-v1-2-1e536825b4eb@nvidia.com/
-And the response:
-https://lore.kernel.org/all/auzno3uoL5Pfojfl@google.com/
+v1 => v2:
+ - Rebase onto latest linux-next
+ - hci_conn (patch 4): release params->conn before overwriting it in
+   hci_conn_params_set() so a replaced scanning connection reference is
+   not leaked
+ - hci_debugfs (patch 5): hold hdev->lock around the HCI_UNREGISTER
+   check and HCI_QUIRK_NON_PERSISTENT_DIAG handling in
+   vendor_diag_write()
+ - hci_sync (patch 7): keep routing BIS/PA links through
+   hci_disconnect_sync(), fall back to local cleanup for non-BIS/PA
+   connections with an unset handle, and disconnect connections that
+   acquired a handle while cancelling or rejecting
+ - SMP IRK list (patch 8): update existing IRK entries in place under
+   irks_lock (mirroring link_keys_lock in commit e428ab70fb33) so
+   readers holding hdev->lock across sleeping points cannot observe a
+   freed entry, make hci_add_irk() void, and call hci_remove_irk()
+   after releasing l2cap_chan_lock
+ - SMP LTK list (patch 9): make hci_add_ltk() void, copy immutable LTK
+   fields under ltks_lock, remove the newly added LTK on OOM in
+   smp_notify_ltk(), unlink active SMP LTKs and run hci_remove_ltk()
+   after l2cap_chan_unlock(), return key encryption size by value from
+   hci_conn_key_enc_size() under rcu_read_lock(), drop stale
+   identity-address duplicates, use kfree_sensitive(), and document the
+   locking rules
 
-My proposal to change the PHY code:
-https://lore.kernel.org/all/20261105-device-trust-core-v1-3-1e536825b4eb@nvidia.com/
-And the response:
-https://lore.kernel.org/all/9866a873-e71d-48cd-9153-be1bfce51eda@lunn.ch/
+Cc: "Gustavo F. Padovan" <gustavo@padovan.org>
+Cc: Andrei Emeltchenko <andrei.emeltchenko@intel.com>
+Cc: Gustavo Padovan <gustavo.padovan@collabora.co.uk>
+Cc: Jakub Pawlowski <jpawlowski@google.com>
+Cc: Johan Hedberg <johan.hedberg@intel.com>
+Cc: linux-bluetooth@vger.kernel.org
+Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Marcel Holtmann <marcel@holtmann.org>
+Cc: Masatake YAMATO <yamato@redhat.com>
+Cc: Maxim Krasnyansky <maxk@qualcomm.com>
+Cc: Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>
 
-I'm not in a position to overrule their decision, but I'm happy to proceed :).
-If you ask me to use a single interface, device_driver_attach(), and
-convert them, I will do so. However, I need to know that someone will merge
-the changes.
+Lee Jones (9):
+  Bluetooth: L2CAP: Set LE flow control mode for unbound LE CoC
+    connect()
+  Bluetooth: L2CAP: Unlink BT_OPEN child sockets during teardown
+  Bluetooth: SMP: Protect conn->smp lookup in smp_conn_security()
+  Bluetooth: hci_conn: Acquire connection reference when reusing
+    scanning conn
+  Bluetooth: hci_debugfs: Reject vendor_diag_write() on unregistering
+    devices
+  Bluetooth: Cache parent socket inode for bt_seq_show()
+  Bluetooth: hci_sync: Validate conn by pointer in hci_abort_conn_sync()
+  Bluetooth: SMP: Serialise identity_resolving_keys writers with
+    irks_lock
+  Bluetooth: SMP: Serialise long_term_keys writers with ltks_lock
 
-Thanks
+ include/net/bluetooth/bluetooth.h |   1 +
+ include/net/bluetooth/hci_core.h  |  26 +++-
+ include/net/bluetooth/l2cap.h     |   2 +
+ net/bluetooth/af_bluetooth.c      |   4 +-
+ net/bluetooth/hci_conn.c          |  47 +++++--
+ net/bluetooth/hci_core.c          | 138 ++++++++++++++++---
+ net/bluetooth/hci_debugfs.c       |  16 ++-
+ net/bluetooth/hci_event.c         |  57 ++++----
+ net/bluetooth/hci_sync.c          |  48 +++++--
+ net/bluetooth/l2cap_core.c        |  57 +++++---
+ net/bluetooth/l2cap_sock.c        |  24 ++--
+ net/bluetooth/mgmt.c              |   8 ++
+ net/bluetooth/smp.c               | 219 ++++++++++++++++++++----------
+ 13 files changed, 474 insertions(+), 173 deletions(-)
 
-> 
-> thanks,
-> 
-> greg k-h
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
+
