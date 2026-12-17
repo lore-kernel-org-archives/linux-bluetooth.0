@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524342;
-	b=AS4S1QPpQJRT50SVe4hvm551sz+1MQYFz64oVbDES60STMLWxgPIrdKwEQ5okwTTacgj
-	 6l9powM3rGXzHc7ZRK2QA+Hjc1XTxf1XTUaDDsmExy5AsviKkYqo500jZZHtxDyld5aHV
-	 K4o13SbFoyInYYnvi6wT9L08xgjfehMuw3NBKmuaq9vZFKlUPWITy3J++X54bma1vgoiA
-	 2PjuJCZpCEwOJvlFMN8m+j003V7wWA7Tb7EJjWY5+0T+S+Yw/0cleRDEAQY3xZaXM8QJy
-	 YoWfIesUDLxCwPDA1I0sI9NWqOOxkBd9guwGRbwtVcf9Zm4RO+9iriWoFDw+RgtpC+w==
+	t=1797524343;
+	b=saJN9ttd5dEYZs8wujzKqI/PRH5wJ7NIINW4i9Hq1Kyxg+Q5G2PNQHmyBHrVXrlY+BgC
+	 DItfcBMehbcWhPwM6rbHBXWEerH34I2EXv7KOZ8TAibT13LgGLrsF363+mIPUJjEAnyWT
+	 S+fGw16OLpzBL0UqhZgvhjp04AGoK+EVbOUZOK4oNHhjleFmJecLfMGyaITOABMf03mGR
+	 4HG/Z1ZGhEgvKKpxWjnZ8eLPp1VW7qwXN75w8qcIccViJc24jkdOkCNLkxa9BPXkxbwem
+	 ZspkrUQb5QwFAAnEd8VJmk42/f55AefKNlV9yT4m08fKv0jPA/E0BqoLOV4REfTmMqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524342;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524343;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Aid2MM3ACYZUFs+21ODlAj++9lGLTa/OEPnXAftT7N8=;
-	b=iF+pSMDuVl3xYNRB/Sh027uRxnK9I4NXcLYOYUPxLAfMf8TC7AlhQH+ZbFJzAKgElR6a
-	 OJIztHLn9j8itvTNCkA9Pk4oYjH7aJhpQxIqcbsZAnv35JKF5Fc/O5LQ0A8J/1kS9FLbK
-	 0BDqe4JqhvHGuzAAK99Uq013mUJjF4io6gF9EI1zfuXAMlHuufbIkZ3USGP6m4BcUW1de
-	 XFTsBNktLy099sa59xEhtA2ymeWhMlFlFTHzW5bp0VVPQ25TLNjkySIVcemc+C82RHbyf
-	 kKaNe1PdgCLnY6ilCLs0SQlakGxhp4jS5WSpuM1V1S8OY5bSTD41B5GIitRqWWlW7uw==
+	bh=eK8zYqVSKKsvf+6kXcs0CtaM2m0ZMJpaOfSu61iDEyY=;
+	b=h7gT0qkmqMsJca+W1wySGmiP6EijY/QgQN8oCjpyKq5ANHc2Qw5uV/Gj/wBaV43J2dY0
+	 AXmq80g331bSwn3mx8do2Lzs+MCfV+LjPTTXiE8opxu7zY8r2k7+2WtBy3EG8MkE+WCAR
+	 iO96a5Rrdq+ZMNPbLqxPi3stLuXZN6Fc/RDaJ++8OenfmyYfV634B7KUkfvENFuE5nGA7
+	 mXaO/l03fnEeEDNrqO3dd9PyKYPfifrLe+Zv2jS2oIZVimGCE75tFfQyaXpXqLfAeR56f
+	 UJIjB2D/c+o1DhvlW4YGXgi13Z5CzSnO11ZHN4MEuyj3v2vmiIBGi7O8xRlJc+hYiyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bc7KIlj3;
-	arc=none smtp.remote-ip=209.85.222.49
-Received: from mail-ua1-f49.google.com (mail-ua1-f49.google.com [209.85.222.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ghIu89zP;
+	arc=none smtp.remote-ip=209.85.217.45
+Received: from mail-vs1-f45.google.com (mail-vs1-f45.google.com [209.85.217.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5386C606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16F29606A329
 	for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 16:19:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5386C606A332
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16F29606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bc7KIlj3
-Received: by mail-ua1-f49.google.com with SMTP id a1e0cc1a2514c-9a184ef6f7eso566863241.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ghIu89zP
+Received: by mail-vs1-f45.google.com with SMTP id ada2fe7eead31-7cc2bb73cd9so282184137.3
         for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 08:19:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797524341; x=1798129141; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797524342; x=1798129142; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=Aid2MM3ACYZUFs+21ODlAj++9lGLTa/OEPnXAftT7N8=;
-        b=bc7KIlj3W4uDlPOzAglsGnx3kh6w3vhAMxj8PcprncY6hFLW6ewPw17yKyn6WtYqh2
-         yfUZuWiiJbgUzzXoZQaEETnoA7xS0qM22FhV/oLiNGtFYMKWZaGEA8lnK14bqBq3tSsP
-         JYxs+GqIHCJuCNS9XMI1gBODFWQLIf0H9FqhWFyKfB7qENt/X17mH0fj8598yIFDzzma
-         gWcYjH9+BYb1YTzrOT8aFRgIzVj20JI41e6/Jmzhc2Q7Z/UPpxF4z0czGaxzTeDMDWXS
-         O+gzuUmd387esRcKqPldbgdjLqplU4b6ZPzQubFjIoH98KVz4INRFyo3tcSjwN2B3IzE
-         8NgA==
+        bh=eK8zYqVSKKsvf+6kXcs0CtaM2m0ZMJpaOfSu61iDEyY=;
+        b=ghIu89zP5rqalP37DxzdIoz9VxfLTllBM45jBxS6YkvLFrZbQZGMLdFGpQCbUd6vlb
+         J0b7vu2a1zsAXGyEYo8qxaGX/FlJUppPJ6AYhYztjOO7o/PpFRy2LJXrf764livTvjk5
+         Qx6V0Zm7XgrEflaBLKTPDZDZCtQiOBRKwSF2Vu32r4WtepeZkgWxe1qNRxG7911H0fZU
+         ln+uOPjRzkESEqR4cavn62nZaHzfsqwF0JPmx1QfLD8i8/P6dJYF24t/FwyfPkpHwOOh
+         rEhju8gQRe6IrtNmOgM/pN42mwo/rjijRszYzUFVd6RcTI2TlH/dRQg+PP5uFyqZfnc2
+         zKUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797524341; x=1798129141;
+        d=1e100.net; s=20260707; t=1797524342; x=1798129142;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=Aid2MM3ACYZUFs+21ODlAj++9lGLTa/OEPnXAftT7N8=;
-        b=fNV4AvLdj/LtSVptChjYrlMAKkIHQ+Aglm5q+6dM0JdQJJ1CXcEokvbKxqcVA6h4+Q
-         uq8i6G2/gVB+ML0sj33I7f5M4bTeMNB2bMZ/394CjpmSibiC8SLZyf4RIJc1tMZYAxOM
-         d2T4Aoq9tEeBn2Rb3ADFtWxHUm8Ft2HRLB+z4x+PQjdKHJouao9Ic0ZnWs/6/bL/b49m
-         VGdUIOyyvIZWJHw21csRFtB5ns/CQzwuYyBYl4HS8jESnqu9SH4b98U1I0P/NnjGMctv
-         oCEEsP/yDt6sFrhVWdojSRQr3aL1LYSqb9aE6yqvXwOLDrpr6cvm50Eoyfn4DKnNYcSS
-         g35Q==
-X-Gm-Message-State: AB4q+uEbuMjqTNjrvBcaorlF5pfnevvKehnIWEeIptCxB47qBOhjE3j2
-	IxN02Z9/JpGZh4oUGrhtmngQLyou3spRa3lSEprtrR+FowwK32wwDZ6A66TWfzzctZo=
-X-Gm-Gg: AZFdTZe4uDG03iGdCC1BM5d1cDUGMobqDUBM1Wf3djrxueSfFy3BUSvOhMQDX5B0OBA
-	e5+wJYXC2i8jGnYJxS/8d7ZwMOIP/F7tRiU0PApM5Td+PAiUhiM4JIxJ4RPGop+d18rPwfZDdmY
-	Mb6VxjFVP8WIOpiG/YMOCgIBRsICWwi9NUiod01t58CUvWGNK8JW4e2Z9EdNwq4Y8uzoQ61vg0G
-	sQMOUR2EjpqoU1wNZZxTGcQWaAPTX/VpULwW5/9Ozk3SQIin8IFoTWUJRn9SmRnTMsedA6YLvEL
-	hCH+Uc0nwCBXO/YNHM9OO7dbVB63Syyxg9Uz9tIqfqmhtKGQy1x9gx+OpFf6ipc7YfP3zc35Uud
-	goRhnrDXWlRiSPXF9LYVeMEmiZVeIoe15R5Ur6qdS5agsQR66KKB+cAH0bunOqBOTTNa/3IKRA7
-	dqCKHkv/Pd12SEvHkqoggZmuCkVQhMr2hsWsFv2p3lDKoGB+6vERBQ+QQXhgOfD12+gAWRyipSt
-	uQMXncwG3R/j3AORK1hKNSa2tB4iQ0Rb83pd5rIN3H8PocmImGv0jSbr4mknx0KZpuJbv9L94Mc
-	uum1F0+Lv6DfyDI+59ucjQxqx/b9J33J7ZczhE6C6cnpSk1zMG3IaAr4BDgMS3OSaH6n8Ju6jhV
-	6PNdqzDziss6WbKiDC9QqHDMG1QCLXslDQFVMYhC5wvzZG1t2j9LNAwiuzDNl6xl2V5CBYj0JLu
-	xg
-X-Received: by 2002:a05:6102:508f:b0:7db:9530:8bab with SMTP id ada2fe7eead31-7dd5fbe2811mr1369793137.35.1797524341219;
+        bh=eK8zYqVSKKsvf+6kXcs0CtaM2m0ZMJpaOfSu61iDEyY=;
+        b=MiDr73KmFQLCfDUQi7HSim8CqeLBMbE2AbK4wCgtJ80hNus/o4LDSHA4OpXkavqG0C
+         EKEkHhV9rSMp7Jz8ocIYRQzpHJT/ANv7P7qHCmOXdniqCAid3h1AG2qz00XN1ghll1vu
+         ml0fkawtIL/dbvy2MqsVWvstn/kd0Xqc2i1/4EkIbDXKZUxcSWZQqOBnhKPsMz08XxVu
+         uXzC4xipmRRLLJ/zMuG1Ar92zrS14BtBwsZu8KY0I9vHgShWJrJz7WN5DsvW3BgL2sMV
+         F3haJBqjsm7/W4rPL/qy18h9vHRvtvqGqOy99Wjh0IJMwF3wNPeelipiAIc7cMP+BfVL
+         hO2A==
+X-Gm-Message-State: AB4q+uH5zLUKxCsFnavUY8fUwqwVdqaQ9dMIWRFbHb1L+QueXfp3dlUr
+	NirHojDlP35vMe/ShvDNSRnp+mZQmNgx+ZbCE0Nr7gwMBJ8VaHCS1zyqObE4kHOGBbo=
+X-Gm-Gg: AZFdTZe8sQTa5xGDg/WE7QAxhy0tdWJ8BolkvfW72zSOVwpftDjlGxdpl+feDPOqv1G
+	6bd/mP/e63uiQb90eq0xXtXIOjQLHBNo/ZLkuXq7/K1Kiznxnx7/40yFALDWTT8Fc4PJVzBL5HA
+	S3QYfastE+s2A6VJf40Lm7vHWuuE1CSrzGOICHgzxKIBOiN9U0qT19LLK9EwddMDhS5O/k1QtwP
+	buyAZbUpqwlYM1uW77nVfNv8zjTygYnsnQEU4vMl/M69PP4clC2YlTbu3CEmtSPhNt2fW5T9QSL
+	TPbNpdnrrHhQSzKw1kXsMfY7C/gW6RWlmx7X6aii8pt/1MNzaKAb94RlYEQJpt9ZI2vhzsjP0dQ
+	1JKnJxaAyGQYtt6Qmh/vTydluizV6AGWh86iQx9OWqu32hI7PSPOAO1RHSLRcWBbKwcbb+QVpd2
+	rWcKRTSNN60NKMW2dfQE8YKZTk0X8aSRQj+uocVaHPx036BrIgqAQTIwyWRwGC8Dq3jznLAE6CS
+	45g9tg71iERKB/C85UT8cBmhmE6p4uAtMqy1zI4iDLA/8z5xzMN5BZJLK1EBc54XQn5kHM3RBDb
+	jPUAYz5oAGSpOJhV1DLSB47DgdVPRNcCbx80GmuEBW8Lf03xfH4Ug37zW1JDxa7WhQQWC/yf9Jw
+	J2T4nTYI1x0xJvA2sSNM9osIvS74lC/8cjmBci1eCSU/qowrCB+cyXbEsU5dmWAIxb6ksl1vohF
+	T+lg==
+X-Received: by 2002:a05:6102:5347:b0:7db:320c:8f1d with SMTP id ada2fe7eead31-7dd6c1c1bcfmr1082722137.20.1797524341871;
         Thu, 17 Dec 2026 08:19:01 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dbc07ccfd2sm2829083137.7.2026.12.17.08.19.00
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dbc07ccfd2sm2829083137.7.2026.12.17.08.19.01
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 08:19:00 -0800 (PST)
+        Thu, 17 Dec 2026 08:19:01 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v2 2/4] mgmt-tester: Check discoverability across suspend and resume
-Date: Thu, 17 Dec 2026 11:18:47 -0500
-Message-ID: <20261217161849.754040-3-luiz.dentz@gmail.com>
+Subject: [PATCH BlueZ v2 3/4] mgmt-tester: Check Set Discoverable after a scan failure
+Date: Thu, 17 Dec 2026 11:18:48 -0500
+Message-ID: <20261217161849.754040-4-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217161849.754040-1-luiz.dentz@gmail.com>
 References: <20261217161849.754040-1-luiz.dentz@gmail.com>
@@ -101,260 +101,104 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-Suspend with a timeout longer than the test to distinguish expiry on
-suspend from normal timer expiry. Check New Settings precedes Controller
-Suspend, advertising resumes with an RPA and Inquiry Scan stays off.
-
-Cover both general and limited discoverability and verify that a zero
-timeout preserves general discoverability.
+Reject Write Scan Enable before the emulator changes Inquiry Scan.
+Require a retry to program the controller and a failed disable to
+leave the original limited discoverability timer running.
 
 Assisted-by: OpenCode:gpt-6.3-astra
 ---
- tools/mgmt-tester.c | 203 ++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 203 insertions(+)
+ tools/mgmt-tester.c | 71 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
 
 diff --git a/tools/mgmt-tester.c b/tools/mgmt-tester.c
-index 6b4271ef1732..205d3baaf609 100644
+index 205d3baaf609..b25037a4aba1 100644
 --- a/tools/mgmt-tester.c
 +++ b/tools/mgmt-tester.c
-@@ -80,6 +80,13 @@ struct test_data {
- 	unsigned int settle_id;
- 	int sk;
- 	struct simult_discovery simult;
-+	bool suspended;
-+	uint16_t suspended_cmd;
-+	bool adv_rpa;
-+	bool discov_expired;
-+	bool advertising;
-+	bool discoverable;
-+	uint8_t own_addr_type;
- };
- 
- static void print_debug(const char *str, void *user_data)
-@@ -371,6 +378,7 @@ struct generic_data {
- 	const uint16_t *setup_settings;
- 	bool setup_nobredr;
- 	bool setup_limited_discov;
-+	bool setup_limited_privacy;
- 	const void *setup_exp_feat_param;
- 	uint16_t setup_expect_hci_command;
- 	const void *setup_expect_hci_param;
-@@ -7877,6 +7885,9 @@ proceed:
- 		}
- 
- 		if (*cmd == MGMT_OP_SET_PRIVACY) {
-+			if (test->setup_limited_privacy)
-+				privacy_param[0] = 0x02;
-+
- 			param_size = sizeof(privacy_param);
- 			param = privacy_param;
- 		}
-@@ -14302,6 +14313,188 @@ static void test_suspend_resume_success_10(const void *test_data)
+@@ -14313,6 +14313,70 @@ static void test_suspend_resume_success_10(const void *test_data)
  	tester_wait(2, trigger_force_resume, NULL);
  }
  
-+static uint16_t settings_limited_privacy[] = {
-+	MGMT_OP_SET_LE, MGMT_OP_SET_PRIVACY, MGMT_OP_SET_BONDABLE,
-+	MGMT_OP_SET_CONNECTABLE, MGMT_OP_SET_POWERED, 0
++static const struct generic_data discov_keep_timeout = {
++	.setup_settings = settings_powered_connectable,
++	.setup_send_opcode = MGMT_OP_SET_DISCOVERABLE,
++	.setup_send_param = set_limited_discov_on_param,
++	.setup_send_len = sizeof(set_limited_discov_on_param),
++	.send_param = set_discoverable_off_param,
++	.send_len = sizeof(set_discoverable_off_param),
++	.expect_hci_command = BT_HCI_CMD_WRITE_SCAN_ENABLE,
++	.expect_hci_param = set_discoverable_off_scan_enable_param,
++	.expect_hci_len = sizeof(set_discoverable_off_scan_enable_param),
 +};
 +
-+static const struct generic_data suspend_discov_timeout = {
-+	.setup_settings = settings_limited_privacy,
-+	.setup_limited_privacy = true,
-+	.send_param = set_discoverable_timeout_param,
-+	.send_len = sizeof(set_discoverable_timeout_param),
-+};
-+
-+static const uint8_t limited_timeout[] = { 0x02, 0x0a, 0x00 };
-+
-+static const struct generic_data suspend_discov_limited = {
-+	.setup_settings = settings_limited_privacy,
-+	.setup_limited_privacy = true,
-+	.send_param = limited_timeout,
-+	.send_len = sizeof(limited_timeout),
-+};
-+
-+static const struct generic_data suspend_discov_unlimited = {
-+	.setup_settings = settings_limited_privacy,
-+	.setup_limited_privacy = true,
-+	.send_param = set_discoverable_on_param,
-+	.send_len = sizeof(set_discoverable_on_param),
-+	.expect_settings_set = MGMT_SETTING_DISCOVERABLE,
-+};
-+
-+static void discov_flags(size_t i, uint8_t len, uint8_t type, uint8_t *value,
-+							void *user_data)
++static bool reject_scan_enable(const void *param, uint16_t len, void *user_data)
 +{
 +	struct test_data *data = user_data;
++	struct btdev *dev = vhci_get_btdev(hciemu_get_vhci(data->hciemu));
++	uint8_t complete[] = { 1, 0, 0, BT_HCI_ERR_COMMAND_DISALLOWED };
 +
-+	/* LE Limited or General Discoverable Mode */
-+	if (type == 0x01 && len == 1)
-+		data->discoverable = value[0] & 0x03;
++	/* Reject the command before the emulator changes the scan mode. */
++	put_le16(BT_HCI_CMD_WRITE_SCAN_ENABLE, complete + 1);
++	if (btdev_send_event(dev, BT_HCI_EVT_CMD_COMPLETE, complete,
++							sizeof(complete)) < 0)
++		tester_test_failed();
++
++	return false;
 +}
 +
-+static void discov_timeout_cmd(uint16_t opcode, const void *param,
-+					uint8_t length, void *user_data)
-+{
-+	struct test_data *data = user_data;
-+	const struct bt_hci_cmd_le_set_ext_adv_params *params = param;
-+	const struct bt_hci_cmd_le_set_ext_adv_enable *enable = param;
-+	const struct bt_hci_cmd_le_set_ext_adv_data *adv = param;
-+	const struct bt_hci_cmd_le_set_adv_set_rand_addr *addr = param;
-+
-+	switch (opcode) {
-+	case BT_HCI_CMD_WRITE_CURRENT_IAC_LAP:
-+	case BT_HCI_CMD_WRITE_SCAN_ENABLE:
-+	case BT_HCI_CMD_WRITE_CLASS_OF_DEV:
-+	case BT_HCI_CMD_LE_SET_RANDOM_ADDRESS:
-+	case BT_HCI_CMD_LE_SET_EXT_SCAN_RSP_DATA:
-+		break;
-+	case BT_HCI_CMD_LE_SET_ADV_SET_RAND_ADDR:
-+		/* The scanner's random address does not configure set 0. */
-+		if (!addr->handle && !data->advertising)
-+			data->adv_rpa = (addr->bdaddr[5] & 0xc0) == 0x40;
-+
-+		break;
-+	case BT_HCI_CMD_LE_SET_EXT_ADV_PARAMS:
-+		data->own_addr_type = params->own_addr_type;
-+		break;
-+	case BT_HCI_CMD_LE_SET_EXT_ADV_DATA:
-+		/* Non-discoverable advertising may omit Flags altogether. */
-+		data->discoverable = false;
-+		util_ltv_foreach(adv->data, adv->data_len, NULL, discov_flags,
-+									data);
-+		break;
-+	case BT_HCI_CMD_LE_SET_EXT_ADV_ENABLE:
-+		data->advertising = enable->enable;
-+		break;
-+	default:
-+		return;
-+	}
-+
-+	if (data->suspended)
-+		data->suspended_cmd = opcode;
-+}
-+
-+static void discov_timeout_resume(void *user_data)
-+{
-+	struct test_data *data = tester_get_data();
-+
-+	data->suspended = false;
-+	trigger_force_resume(NULL);
-+}
-+
-+static void discov_settings(uint16_t index, uint16_t length,
++static void discov_rejected(uint8_t status, uint16_t length,
 +					const void *param, void *user_data)
 +{
 +	struct test_data *data = user_data;
 +
-+	if (length == sizeof(uint32_t) && !data->suspended)
-+		data->discov_expired = !(get_le32(param) &
-+						MGMT_SETTING_DISCOVERABLE);
-+}
++	hciemu_del_hook(data->hciemu, HCIEMU_HOOK_PRE_CMD,
++						BT_HCI_CMD_WRITE_SCAN_ENABLE);
 +
-+static void discov_timeout_suspended(uint16_t index, uint16_t length,
-+					const void *param, void *user_data)
-+{
-+	struct test_data *data = user_data;
-+
-+	data->suspended = true;
-+
-+	/* Resume well before the original ten second deadline. */
-+	tester_wait(1, discov_timeout_resume, NULL);
-+}
-+
-+static void discov_timeout_resumed(uint16_t index, uint16_t length,
-+					const void *param, void *user_data)
-+{
-+	struct test_data *data = user_data;
-+	const struct generic_data *test = data->test_data;
-+	uint8_t scan = hciemu_get_central_scan_enable(data->hciemu);
-+
-+	if (data->suspended_cmd) {
-+		tester_warn("HCI command 0x%04x while suspended",
-+						data->suspended_cmd);
++	if (status != MGMT_STATUS_BUSY) {
++		tester_warn("Expected Busy, got %s", mgmt_errstr(status));
 +		tester_test_failed();
 +		return;
 +	}
 +
-+	if (test->expect_settings_set & MGMT_SETTING_DISCOVERABLE) {
-+		if (data->discov_expired || !data->advertising ||
-+				!data->discoverable || data->own_addr_type ||
-+				!(scan & SCAN_INQUIRY)) {
-+			tester_warn("Unlimited discoverability lost");
-+			tester_test_failed();
-+			return;
-+		}
-+	} else if (!data->discov_expired || !data->advertising ||
-+			!data->adv_rpa || data->discoverable ||
-+			data->own_addr_type != 0x03 || (scan & SCAN_INQUIRY)) {
-+		tester_warn("Expected private, non-discoverable advertising");
-+		tester_test_failed();
-+		return;
-+	}
-+
-+	tester_test_passed();
++	/* Retry a failed enable. For a failed disable, send nothing and
++	 * require the original timer to turn off Inquiry Scan instead.
++	 */
++	test_command_generic(data->test_data);
 +}
 +
-+static void discov_timeout_adv(uint8_t status, uint16_t length,
-+					const void *param, void *user_data)
-+{
-+	struct test_data *data = user_data;
-+
-+	if (status || !data->advertising || !data->discoverable ||
-+			(data->test_data != &suspend_discov_limited &&
-+			 data->own_addr_type != 0x00)) {
-+		tester_warn("Expected discoverable advertising");
-+		tester_test_failed();
-+		return;
-+	}
-+
-+	mgmt_register(data->mgmt, MGMT_EV_NEW_SETTINGS, data->mgmt_index,
-+						discov_settings, data, NULL);
-+	trigger_force_suspend(NULL);
-+}
-+
-+static void test_suspend_discov_timeout(const void *test_data)
++static void test_discov_rejected(const void *test_data)
 +{
 +	struct test_data *data = tester_get_data();
 +	const struct generic_data *test = data->test_data;
-+	const uint8_t adv = 0x01;
 +
-+	data->own_addr_type = 0xff;
-+	hciemu_add_central_post_command_hook(data->hciemu, discov_timeout_cmd,
-+									data);
-+	mgmt_register(data->mgmt, MGMT_EV_CONTROLLER_SUSPEND, data->mgmt_index,
-+					discov_timeout_suspended, data, NULL);
-+	mgmt_register(data->mgmt, MGMT_EV_CONTROLLER_RESUME, data->mgmt_index,
-+					discov_timeout_resumed, data, NULL);
++	if (hciemu_add_hook(data->hciemu, HCIEMU_HOOK_PRE_CMD,
++					BT_HCI_CMD_WRITE_SCAN_ENABLE,
++					reject_scan_enable, data) < 0) {
++		tester_test_failed();
++		return;
++	}
++
 +	mgmt_send(data->mgmt, MGMT_OP_SET_DISCOVERABLE, data->mgmt_index,
-+				test->send_len, test->send_param, NULL, NULL,
-+									NULL);
-+	mgmt_send(data->mgmt, MGMT_OP_SET_ADVERTISING, data->mgmt_index,
-+					sizeof(adv), &adv, discov_timeout_adv,
-+								data, NULL);
++				test->send_len, test->send_param,
++				discov_rejected, data, NULL);
 +}
 +
- #define MAX_COREDUMP_BUF_LEN	512
- 
- static const struct devcoredump_test_data data_complete_dump = {
-@@ -16503,6 +16696,16 @@ int main(int argc, char *argv[])
+ static uint16_t settings_limited_privacy[] = {
+ 	MGMT_OP_SET_LE, MGMT_OP_SET_PRIVACY, MGMT_OP_SET_BONDABLE,
+ 	MGMT_OP_SET_CONNECTABLE, MGMT_OP_SET_POWERED, 0
+@@ -16696,6 +16760,13 @@ int main(int argc, char *argv[])
  				setup_suspend_resume_success_10,
  				test_suspend_resume_success_10, 6);
  
-+	test_bredrle50_full("Resume - Expire discoverable timeout on suspend",
-+				&suspend_discov_timeout, NULL,
-+				test_suspend_discov_timeout, 7);
-+	test_bredrle50_full("Resume - Expire limited discoverability",
-+				&suspend_discov_limited, NULL,
-+				test_suspend_discov_timeout, 7);
-+	test_bredrle50_full("Resume - Preserve unlimited discoverability",
-+				&suspend_discov_unlimited, NULL,
-+				test_suspend_discov_timeout, 7);
++	test_bredrle("Set discoverable - Retry rejected enable",
++				&set_discoverable_on_success_test_2, NULL,
++				test_discov_rejected);
++	test_bredrle_full("Set discoverable - Keep timeout on rejected disable",
++				&discov_keep_timeout, setup_command_generic,
++				test_discov_rejected, 4);
 +
- 	/* MGMT_OP_READ_EXP_FEATURE
- 	 * Read Experimental features - success
- 	 */
+ 	test_bredrle50_full("Resume - Expire discoverable timeout on suspend",
+ 				&suspend_discov_timeout, NULL,
+ 				test_suspend_discov_timeout, 7);
 -- 
 2.56.1
 
