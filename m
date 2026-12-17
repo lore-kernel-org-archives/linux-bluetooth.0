@@ -1,93 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797528408;
-	b=HnItMNCw6+hVYKjupvLjB53D7Vte1FYUxOx1YCD1L7SkaKf3AX+kSptBnrwMxxx014IQ
-	 bm5stnDPXapCVHius1azOXGpsU1xG++Sg5crjl4sUPxf1NnHOYLMzZJYkg6TRD8R73ZVc
-	 igs9GcXhSOkw2z6Ae4Y1/kXTyQYG7af9TS0TAbPaLlJRKhlx+l9CpH4tCeSInNSML6J/D
-	 7J4bUIArpl3NIu6VdU98u9JGphVErPk6bFp88mSTEN6r9UxdPhJz8p/9wtYbAvIQavKtM
-	 4gbpDRlByAfRDAJX0eVXxThDrD6Mu84E8h2glpJfTy6j09hTWKXa+pyInLRt4umrAnw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797528408;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797528638;
+	b=ieNkRDIY3Q/FsYCWCGSPyx/HTX2cvFcTwicVagSgia2/wHkLVlKQF4ZcvCIM4l5AjmMG
+	 qYClgxqcVHJ9he6mXeY3HjqaznEfIcd9994lKRbIkE2DzMiIbwaZPyeYXjqJZ6NOD9vVP
+	 LSjviLyInYLKtLhoPtkmKtlmbkAw0YIy5/w4eW3sC8PyvBfb6Ur10mZ4qy+tly0N9mZDn
+	 EagLWqSwT1ydlzWH3+jtlcNnqnayu2/O8ZXK4ocsvSl1w23mu/3c7Kb7UXNbdnjxYAcuV
+	 qa64ODsJd3quJilIypIfFWX2+rmEGdWfTrXy3xWDKickFGhPOUATYRqviH8wKI1B/PQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528638;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=oYuHab+jhsmqTA3at8VwgLpqmKyREWblfjPQ0NTUTk0=;
-	b=saMH8MOQ6vvJFVBN/S/401M4+0uEA/7ulJApd9b+vgz3jUnCG/2qMb7P0PKBpvhhzwn3
-	 7aRDXHntrT5pk4Qx9qFXu4UpAG3lmQL29VBcrtNQmck+5aIw5NOT1PNU+zA1fUkmExADr
-	 9hsoHFsb6f5qvJzTNTz9v2yVDnWaRDaEvl6mTEQ+kTOZvoGmrinA6s1dZKnj66cF7ZAws
-	 WYZJ0Yya5F+WuCInetr9VBjSfgN9wNCvbcqsi5YIVBnaCiEt37U67LDOcGCFBtOjVHgGG
-	 WQiswMqUgjQmda6CuPrKUwqmak/SLbY1fBUvMfMN5+WyNqpKCiAOwJjFb8BGpdYlXOQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=1vaYl1oXyiZV+AEGIppaqp44WB48Yda8xwNbEL+jbLw=;
+	b=d/ul4G68/jOGPrb24Gr0ZebjGUfI6aCgFZaS+hgmTS49d3CcaTsnubOOd0mcwFQ8mggg
+	 WMN/wyU0Sp0fPwJXnuvT8y2LMFK+g3oz6+0CG1CewV65V6o4f0aTTnrniiCZExV14tazd
+	 /Dg76SmOirN8od8y8rp2giikAnT5019O8lrWMiFLx/K6zlsJ/WQh4EmzyZNLnVZXkEQD+
+	 ln8DUsQ5W3f31b7fAX3txPpKlS1qw9emdlrPUepXXG02MJbQL2+03HDYJ+RkSkEXOMpB6
+	 0FPXwnAM3G7bE7knWHNZ6Y2HBBbc0O0TBz9VRX+0YSH8uLDL9a/aK0tTX7YiqHdC5rg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UDR1RGvb;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T3crofJJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
+Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11847606A32C
-	for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 17:26:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11847606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CF75606A695
+	for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 17:30:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CF75606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UDR1RGvb
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-3874cf7625cso1374861eec.0
-        for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 09:26:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T3crofJJ
+Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-680b0717916so1070957d50.1
+        for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 09:30:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797528637; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bBZaJHGIvm9V1aLWUUItsJZNsx64qz1QkKNqRHeTwZSuh634w9OuFNa0dibrW0Xpt8
+         3+o/z41Dsb6brqw98dTgz64trqFJ8dQb7mgk0FsCXhGmGVyA9FTKjlkQpghelHPj/SmD
+         +7Ce4q3j9jr5IpD54RAW/epMOKx/0WhFVurTWvGtJ/MD2UFt4j+ow4pdvrwjyF8Blq9w
+         PZVqcQWTPqC/twdYF8OQuXHwR/y9/RDac/buYYne8LUIxBArQeD2GLNv5OhweDEB137y
+         LakWJq41hWZBH9VVYrWp1FeClSpGaosETq9LN3mHPkyyUDv8CVc6OoJT+HiyGKrXeHMv
+         d2tQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=1vaYl1oXyiZV+AEGIppaqp44WB48Yda8xwNbEL+jbLw=;
+        fh=icQmjbvq9O3fzNh4LUkZ7ZVt/tkAK/xWnq6U5UjOs7Q=;
+        b=W87SI4A54/vOiM/igIPQR4guJgv8zd57x9LhX+1xOBj51+vxQnkX8ozp0fQ7xKIyCj
+         Mq5q/rd/uDDrOk0jwDBgFR29kFb6wCHkuvT6cLbipooyABotOX3bcKkKi69bJl1Eheir
+         tQTO5kB3I1c3QY/dzlafw5y/kNXgYnRw86S9bYDmv1oZcDRz5mMh1K2ymUoR+SOWtnB/
+         IcpJQjtM4FCyBM1trjhUwGy3wjNSUpsBnPOtQvUswyKSA7i4zfjzQFzeVYJhkLjn5hHY
+         uPsltO0vHDrse7oY/+GVzBQT7J3SAj0R7GOlD7eDBy1IqPF7XgMYP6FUKxkyTDiszpk5
+         NUxw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797528407; x=1798133207; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oYuHab+jhsmqTA3at8VwgLpqmKyREWblfjPQ0NTUTk0=;
-        b=UDR1RGvbXo3nklrmnsSscgswZjM3r/hfx6Hbjaqt+cIeH5VjhJc08kZM9uli03mE/8
-         OwR7g6lxSYLHt7Um93pZkoMhQBHUD4QpVK7hZdc99YWY4Wa8NL/H0dV+DgHZX2aSwYj+
-         nqx9vsMcsY+TgXDDeAyThCadDIRRXoy9RwoIgtF6EJTIsfviU5kqfWGQGvBv6RdQO8Os
-         hkv7NRDAuYf2M99jqCnIbVMHxESWMWC5P8FLjZHkHOGPLIbtBLSrTxV8oXLZKHQoWEw5
-         eXpElulEXUtNEvzrNoYJC3sDjFuYZ0FCVzI1ABvREvuheKiAyk0Ve6GyBaltWakOSYmm
-         +8cw==
+        d=gmail.com; s=20260707; t=1797528637; x=1798133437; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1vaYl1oXyiZV+AEGIppaqp44WB48Yda8xwNbEL+jbLw=;
+        b=T3crofJJRmJYz/VUPyc9sQhbMSQXlH4p2f6E2ttkEGOjbn7V4AI5rnBiyoTjXQmx97
+         EvsQzrAB34ZsB9c5lLDHPtnMfibkYA/vmSFhP3O+4UpSPjcaKEe79XCTF+DWivUaW+pz
+         MJX01Gwdk9A0vro0647Cecz6d5kb2hsPCjJcaMcOU0M5T8m1GhWmfA3c5ffDh19tyFYr
+         Z7Vf8IVbqNs7E/+jl50Ph0qiUDnmKH2BhxJmLsSprdFFjLGM135ew1gizhAxRClOQ8e6
+         M8cwSk98n+WBA/ZLt3xIYPd47OusMTQDrIih8ollpfEgqPClty2s2bzET0yo/YddXlZ3
+         ZU9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797528407; x=1798133207;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oYuHab+jhsmqTA3at8VwgLpqmKyREWblfjPQ0NTUTk0=;
-        b=0I1XRxnOVPBkiSFdaPAru5B7ElFu8oL3FSpuIEEKNo+ZTpMxKld7xhn/GMHmuPwp+N
-         RPOuuwIq5RVCf73UiA+Nq+KDZCnfLrx3Tu8547PE9ejSDAxKvDws7e0XteblSVVruPZM
-         Ojm+jjPjZFMkwGtaeOxnSBehoK2ma75jfe2pibpnCSSUkX2nlYSh8GMqbUNdGV+eAt9Z
-         xh2wtwB3yYPhCGL1it2ENcThET5U7dorLP80JgDtjJJJABkBVQq2wJdNmS/2tfJJJBIE
-         WHWd8He97aXnnAb7b8riCCS/i7r04TQtc4IVkAfNHw1FrK5JZLCxkyx69qAbHADiE+ne
-         nkpA==
-X-Gm-Message-State: AB4q+uE/6Lw8KipcF4qxg1M3zykKacUYoKzH7vwRsQH53LjrW461wwAX
-	hxvsnt5OWIwv8CMLNSuuVdpI3BIC0y9sP58eSFZpLNivtfBw271qzBxPiAGJyx1b
-X-Gm-Gg: AZFdTZfLwHOb3nQZAmMEZsz7zX9YcnqPS9P4j61dqAHhgbgaRvle9LUK86rrXWD2UEH
-	li2OA8L2yNqdmVPQmn+NBiwx61gsbuKURMQNAQA5yevLUNK9GE3v1rzEPDRxo4Rm3nH264HhNso
-	MACVdp9gT6d+3QQH+t4QEjh/zbG2zh3RMFP2Y0XcgMaZSiwXPSKDU1N68/W3wUEG8LtnTdf0M8+
-	RzvHfdBbB2bxaMwhmtqOqRj7Evzuwhe7gU3yU6/orNDgIcM9RUJRMUP3e3MBeFBFKiawHE5YD3j
-	5oin6xxE2bWgfreFlmeM18v8lf50up0Qegh1I/kW9m1Br6Koz8UFBQz1XlJ/0k9eUyzJhmhbGOI
-	YOWn+rPKTflonNdYXwWY9IQdHrtA+jaONdJfmkTK8GZLbBJiJsgzJSw0PvbZDVEH6tuG4l4p3zX
-	sDfqrNp9YYEYDLn8ZZxkUphw+tU4L/R8BijwrDAS79ZOOHb77F0eX4JMwB+0/zwGMqTW2nQhcEe
-	J8fqswXeoWy3utM+dCr+bKzEblLBxjX8slMjde7FwmJmQJQIhjOrOmmbFdA3VHXYhMVqZ4Ul4Iq
-	t4+fDHtsdyXtTmrlvPgGlRbAMw+k45i1CbDDNrTouaEX4FMhs43K+07J
-X-Received: by 2002:a05:693c:88d3:20b0:36f:4981:da16 with SMTP id 5a478bee46e88-38a726472b7mr1972245eec.25.1797528406948;
-        Thu, 17 Dec 2026 09:26:46 -0800 (PST)
-Received: from Notebook35 ([177.52.182.173])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a619ea61esm14235726eec.2.2026.12.17.09.26.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:26:46 -0800 (PST)
-From: Diego Francio <dfrancio@gmail.com>
-To: vincent@vincentlarkin.com
-Cc: linux-bluetooth@vger.kernel.org,
-	luiz.dentz@gmail.com,
-	marcel@holtmann.org
-Subject: Re: [PATCH v3 0/2] Bluetooth: Disable LL Privacy on Intel JfP (8087:0aaa)
-Date: Thu, 17 Dec 2026 14:26:42 -0300
-Message-ID: <20261217172642.1454635-1-dfrancio@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216214420.339615-1-dfrancio@gmail.com>
-References: <20261216214420.339615-1-dfrancio@gmail.com>
+        d=1e100.net; s=20260707; t=1797528637; x=1798133437;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1vaYl1oXyiZV+AEGIppaqp44WB48Yda8xwNbEL+jbLw=;
+        b=QmdaF8RzIGaZ6ORkEaHhU3U+TWr2y2v+Hvo0SNkabWi/tA7DSEFQhRMjSlbyScy576
+         Cssq5i4zTP+7hHI53brOr7SB4d4PqF+lSGllW8hpoel/+fSVoBL3mgrhB38ftA2bSyUN
+         lIIoyUZ2Qfm4xX3r8AO923m1icQnm7/qZ8Q5Hvoc1QyDJgQ/tPfxIEZVTqzVggOpKQob
+         6jnNXzpcpujzxW17ciklgUv3qETXwVcVBwfZeagKsAWbGnl6RurD8ZYAJuKOrMFZxf1f
+         V+e1s0/T9evU2Y2MJ16w18HyQrsRfl5FM1Rx9aPlhWtTFjldDaRTM2+cp5sR0PBYenQz
+         xOOg==
+X-Forwarded-Encrypted: i=1; AL+hErGpbpl4QK1kuxKmYMtVMzVxyG9pCZA3LB9+HYrTiV1bhfWDQ94GhzvZc3mUBpNMtuJmW81igekLYvvONG4GjkA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGrLf/uc0d+liTKAAxInh+33m/SO9mC8g/OpMfRLRkmuTBm6WLh
+	TByB60dgEiNJu019NhBJ3A7oMb/hnYrG2L7dsBCs+lz7PDx+AJ2tP3PSBgdDwpWwtT/QRPHX7M7
+	8flAe6dqoFMw8NQWAkHbEjG4BA6Rv8ms=
+X-Gm-Gg: AZFdTZerIChTBpfIN7mOqgP1JdA4cRHRvr7mdr6/GHTzj6zVYbtEc4RlyO+55ME8NjU
+	9toNOtgvWPbmv+b2jlNsDy8oiNdPGCwBXAC6Sj+lsXrJia8XZVgGBzQEfedmTYqdkXZJVXvAotR
+	0G3ytsAvijaXUZLZ4qpL+INTOdByaiX2LAaU8YW4s6woy1l78/GogoOctZK5z9IZ3A85dBNGg2X
+	6oN7SksUBBAdufglr2FojzxiWjZyTv6ws05ITPOTtz0Ybfz2WHyWqirtm52NJsEdFx25ICcyeeq
+	hVO5t1YaNziBFHMDzB6Q9Oh9s38oxx1mctTYdoPYxz0ZXu/2Jv+Pw95a8MgYU7UN8xnTscgBrL3
+	8WJv5Uc3szpHa6/jAl4fEzqGwzcqSGMQ4MsfwX4upWi4QXFv9L01+uqobtzy9NkjwQJ23MOPhPW
+	MOlGx/BCNvuaDmZKvi6bWnFj8vOH0gaS/4Zq+/39AWN/Jujw0EGmHnaPwYIFoWj7fOB5RLKGFsq
+	oTUFs+k
+X-Received: by 2002:a05:690e:1382:b0:67d:a221:7c5f with SMTP id
+ 956f58d0204a3-680bd5c682emr808436d50.79.1797528637018; Thu, 17 Dec 2026
+ 09:30:37 -0800 (PST)
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -97,12 +106,137 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261217122930.2573814-1-lee@kernel.org> <CABBYNZJ5NxUmbLNOcTA9YqqbuYNO6_PTW=A4gNf2R0dRutv1oQ@mail.gmail.com>
+ <20261217170512.GZ87716@kernel.org>
+In-Reply-To: <20261217170512.GZ87716@kernel.org>
+From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Date: Thu, 17 Dec 2026 12:30:24 -0500
+X-Gm-Features: Aa3M54oWpgAtX1Qw8gnLXzNfXFRD8qIj5JZ5tY8EBXyQwIRSVII05HEQe-CzZ_w
+Message-ID: <CABBYNZKd79X0d=4R0b+Tr4dK5n46njYkGs9mt8cWHUtQHbaXvw@mail.gmail.com>
+Subject: Re: [PATCH v2 0/9] Bluetooth: Fix L2CAP, SMP, and HCI issues (batch 2)
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org, 
+	Andrei Emeltchenko <andrei.emeltchenko@intel.com>, Jakub Pawlowski <jpawlowski@google.com>, 
+	linux-bluetooth@vger.kernel.org, Marcel Holtmann <marcel@holtmann.org>, 
+	Masatake YAMATO <yamato@redhat.com>, Maxim Krasnyansky <maxk@qualcomm.com>, 
+	Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Vincent,
+Hi Lee,
 
-Thanks for the review and testing on v1. The series is now in
-bluetooth-next (2eccc302ddc8 "Bluetooth: Add HCI_QUIRK_BROKEN_LL_PRIVACY"),
-so your ATS2851 patch should apply on top of it.
+On Thu, Dec 17, 2026 at 12:05=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
+>
+> On Thu, 17 Dec 2026, Luiz Augusto von Dentz wrote:
+>
+> > Hi Lee,
+> >
+> > On Thu, Dec 17, 2026 at 7:29=E2=80=AFAM Lee Jones <lee@kernel.org> wrot=
+e:
+> > >
+> > > These issues were reported by Sashiko.
+> > >
+> > > This v2 series addresses the review findings on the second Bluetooth
+> > > batch, rebased onto latest linux-next.
+> > >
+> > > v1 =3D> v2:
+> > >  - Rebase onto latest linux-next
+> > >  - hci_conn (patch 4): release params->conn before overwriting it in
+> > >    hci_conn_params_set() so a replaced scanning connection reference =
+is
+> > >    not leaked
+> > >  - hci_debugfs (patch 5): hold hdev->lock around the HCI_UNREGISTER
+> > >    check and HCI_QUIRK_NON_PERSISTENT_DIAG handling in
+> > >    vendor_diag_write()
+> > >  - hci_sync (patch 7): keep routing BIS/PA links through
+> > >    hci_disconnect_sync(), fall back to local cleanup for non-BIS/PA
+> > >    connections with an unset handle, and disconnect connections that
+> > >    acquired a handle while cancelling or rejecting
+> > >  - SMP IRK list (patch 8): update existing IRK entries in place under
+> > >    irks_lock (mirroring link_keys_lock in commit e428ab70fb33) so
+> > >    readers holding hdev->lock across sleeping points cannot observe a
+> > >    freed entry, make hci_add_irk() void, and call hci_remove_irk()
+> > >    after releasing l2cap_chan_lock
+> > >  - SMP LTK list (patch 9): make hci_add_ltk() void, copy immutable LT=
+K
+> > >    fields under ltks_lock, remove the newly added LTK on OOM in
+> > >    smp_notify_ltk(), unlink active SMP LTKs and run hci_remove_ltk()
+> > >    after l2cap_chan_unlock(), return key encryption size by value fro=
+m
+> > >    hci_conn_key_enc_size() under rcu_read_lock(), drop stale
+> > >    identity-address duplicates, use kfree_sensitive(), and document t=
+he
+> > >    locking rules
+> > >
+> > > Cc: "Gustavo F. Padovan" <gustavo@padovan.org>
+> > > Cc: Andrei Emeltchenko <andrei.emeltchenko@intel.com>
+> > > Cc: Gustavo Padovan <gustavo.padovan@collabora.co.uk>
+> > > Cc: Jakub Pawlowski <jpawlowski@google.com>
+> > > Cc: Johan Hedberg <johan.hedberg@intel.com>
+> > > Cc: linux-bluetooth@vger.kernel.org
+> > > Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+> > > Cc: Marcel Holtmann <marcel@holtmann.org>
+> > > Cc: Masatake YAMATO <yamato@redhat.com>
+> > > Cc: Maxim Krasnyansky <maxk@qualcomm.com>
+> > > Cc: Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>
+> > >
+> > > Lee Jones (9):
+> > >   Bluetooth: L2CAP: Set LE flow control mode for unbound LE CoC
+> > >     connect()
+> > >   Bluetooth: L2CAP: Unlink BT_OPEN child sockets during teardown
+> > >   Bluetooth: SMP: Protect conn->smp lookup in smp_conn_security()
+> > >   Bluetooth: hci_conn: Acquire connection reference when reusing
+> > >     scanning conn
+> > >   Bluetooth: hci_debugfs: Reject vendor_diag_write() on unregistering
+> > >     devices
+> > >   Bluetooth: Cache parent socket inode for bt_seq_show()
+> > >   Bluetooth: hci_sync: Validate conn by pointer in hci_abort_conn_syn=
+c()
+> > >   Bluetooth: SMP: Serialise identity_resolving_keys writers with
+> > >     irks_lock
+> > >   Bluetooth: SMP: Serialise long_term_keys writers with ltks_lock
+> > >
+> > >  include/net/bluetooth/bluetooth.h |   1 +
+> > >  include/net/bluetooth/hci_core.h  |  26 +++-
+> > >  include/net/bluetooth/l2cap.h     |   2 +
+> > >  net/bluetooth/af_bluetooth.c      |   4 +-
+> > >  net/bluetooth/hci_conn.c          |  47 +++++--
+> > >  net/bluetooth/hci_core.c          | 138 ++++++++++++++++---
+> > >  net/bluetooth/hci_debugfs.c       |  16 ++-
+> > >  net/bluetooth/hci_event.c         |  57 ++++----
+> > >  net/bluetooth/hci_sync.c          |  48 +++++--
+> > >  net/bluetooth/l2cap_core.c        |  57 +++++---
+> > >  net/bluetooth/l2cap_sock.c        |  24 ++--
+> > >  net/bluetooth/mgmt.c              |   8 ++
+> > >  net/bluetooth/smp.c               | 219 ++++++++++++++++++++--------=
+--
+> > >  13 files changed, 474 insertions(+), 173 deletions(-)
+> > >
+> > > --
+> > > 2.98.0.rc1.278.g4ba0cf19fe-goog
+> > >
+> >
+> > Sashiko flagged more problems:
+> >
+> > https://sashiko.dev/#/patchset/20261217122930.2573814-1-lee%40kernel.or=
+g
+> >
+> > I suggest you to move the clean ones to be in the beginning in next
+> > version so we can start merging them since it takes quite a few tries
+> > to clean everything with sashiko nowadays.
+>
+> This is all very frustrating.  Sorry for this.
+>
+> Sashiko runs clean locally before every submission!
 
-Diego
+You are not alone here. I'm not sure what is going on, but Sashiko
+started to be really paranoid lately, I don't see it flagging
+pre-existing issues anymore either.
+
+> --
+> Lee Jones
+
+
+
+--=20
+Luiz Augusto von Dentz
