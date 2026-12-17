@@ -1,49 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524410;
-	b=pcyFSKM9aNBIVxep/Vv9UcCViRPMZHAmBjW3PzybV2ITV4jH35WHxCxpwKz63wBCTKZ3
-	 ETKFQ1k2mrDV8zf5dFW7IU2fDEL4dfY/5BXaq5I4qOjD6JAyB4K/xtgK4MLF9NOaUmZJZ
-	 Blsfl0JLxphkJARFduDz3Lf1qh/+/ZPVKW9BUyAAwt1oZx1fZHahxFh0j8lCa5Syd1V4A
-	 0T/pv/g9pZIps5TSBDEHq3qya8IDv66Z2lYFRUw16cdLf9YAq/X2hJyJ6xMZlmisWDCeO
-	 a/FIotMirkbUm+SuNnlQzIkUKV/UK2ycMY4AamFgr36IFEYnRH71a2tK7jKohTPx+Pg==
+	t=1797524942;
+	b=pZcF4l5y8GHaCjJlmFR3uBwTZayfnXMZoNQ5AEd6jTnlyLQzn+oShafSWP9C5r9Y+Pwc
+	 I7NjXfTUX7RqFlBsnJQ5dhJuZmMoy1QXK3pSEWqOuMh4ixiMsLzI6AfX08yOZpBdCk+Yp
+	 nuFdOE0f3UoorCghsbGc24U5gs4Izv1lvUgAeDDs4Ie74tzYPTJf+ejn625Th3b18Qemo
+	 dN3orxIpwRy8HrALzN50QnLPmgnAWx8ghaHvWv6oG5YU5+RnrXFm93XkGUrpMW5C/chFx
+	 z7o41MiY/TaXNeOca6mW4rRafWkIBLM5gDVYROvOc91vtq0iY6qABOEi6plqTNYSKdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524410;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=dy0hjPurY2qIN6/PEyZvopfUenbOL97lF4cg8MZiYwU=;
-	b=K6r1RYLoahkVuAZP4K90ScLIwFwJbGmG7aBABIawpKYx/PKHejIPSefC+1N//0Kyec5Y
-	 tz4KJDZsAjtc0yoIz517pB71jsLrkjPGqsWUrjCVA9OU4Rw/J0Olg9yvZGGzxRjSRRjMD
-	 Py6ODp4dYhXXN8WjCqw+z2iN9fTn5ZfekZXydJ8fXhCAw4OH6KH3U12j2VUASsHLU2Yva
-	 f7sbK8y96DkP0vi9IpR/rPBWR8LOmYz/fXp2zMQ3TAtvkzwSvw7G018RZdrxutdbxh5Tk
-	 6kN7hHdmv+Q5RfTmJFxS891OQZ/xIMYF+XGMfIy1XftT7zfCAXM4MIdbGqaTorSETHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524942;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=VJwQCkSDi2QfAyB84Hvb/qVYZdgZuwnbgOUdh547JSg=;
+	b=GhQE0dgsi+LeKzpFeSSLxvYTl5YYRsNmJ4QnTCS/m4K/rCsqqS4RlzKdpWXKOtC5wNYd
+	 n2uMX9s5+hKVHkplKEQLO4amhJteIoz+y4C9ZeqAPVSclNiuDIs6xSjGijzaAHwLddLXI
+	 EOdluGMIPi1g0AsDQgRdSNbrl+eYb3Z27L6KrkzWF7p+Ans7w8FRn7Yb8FaoW+TwtMFDB
+	 P4PTzbnsO0WEAL8bppRAcxLZzFwTuDlgaJL6JpTkSnHqb10xIRKS/6acQCMBFpCdi4Sxi
+	 +6DJrBf+qjzzXcdZXIGLNci8S3oqHefocGJ77chLVmO1WXPWsklML5d0pzdNPrahygQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nv4kM4aI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="JV2UG/Gd";
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BF6A606A69A
-	for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 16:20:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 411D5606A32C
+	for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 16:29:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 411D5606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nv4kM4aI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B55171F000E7;
-	Thu, 17 Dec 2026 16:20:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797524409;
-	bh=dy0hjPurY2qIN6/PEyZvopfUenbOL97lF4cg8MZiYwU=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=nv4kM4aIlfuDKwkNRmIdrl+80HULJA+ZHXCgGuVFHhLP0ryVDFz7UW7DS3nrpdhQc
-	 GrKWxIVFvlJwELNYw5Cu57PhcbiT7US0BYezgtG58Lr7g9GrVyv3+7MvwoauNUSWNS
-	 px6lwzs5jxinsV0bAnituodR8PUccct9LbtvBut3VTf4w2p4TbwnkJwR5iIMxIoDKB
-	 U0dTNKXSP9gkCz7pwmxy/Ml3K72yRs3Fh4FmjsQt0AhJbp+yaOmYY12jtQOUg3gPG8
-	 MEAvoShcicQqA690PcCa+yAalJyB1XhzApiU6rKTRgy6hs7svEIGe1AchdhuydBwT/
-	 s3yKsABHugqzw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACB61380823D;
-	Thu, 17 Dec 2026 16:20:09 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JV2UG/Gd
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id B8F24C072A8;
+	Thu, 17 Dec 2026 16:29:11 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1AD6260439;
+	Thu, 17 Dec 2026 16:28:54 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C6A87103C1F4C;
+	Thu, 17 Dec 2026 17:28:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797524929; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=VJwQCkSDi2QfAyB84Hvb/qVYZdgZuwnbgOUdh547JSg=;
+	b=JV2UG/GdiQtbaWDTKb4ZIztPa8N+dkdz3ZIbFly8FO79vpIzDlPcH9pWz5WsQzSm3HVKhe
+	PfteKarNW4rDxaw0BTmwJaoji4R0jLiFb50KCde5AOFEVL0mwwNuGe+cqGr3g3oPPJlTL8
+	QeEuRfrBq9PXXX08vDizgnmes+WNSjyfj4ndRlWVQdsDecFLw/CXdjfn4vF5DBcUo6XxIj
+	OCvoz2NQZyLNP/TtQ1AC+NThcvuQpSdQew9EQwLD70CcNaajyDpqBtsIm/CS2S1fRT/5il
+	3ODxENFelhVkA0/Ke8OP+47uwY8brfJ06UaV6ZCvaWzjWHwMpo+BpomQangTLg==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Yuqi Xu <xuyuqiabc@gmail.com>
+Cc: netdev@vger.kernel.org,  linux-bluetooth@vger.kernel.org,
+  linux-wpan@vger.kernel.org,  Alexander Aring <alex.aring@gmail.com>,
+  "David S. Miller" <davem@davemloft.net>,  Eric Dumazet
+ <edumazet@kernel.org>,  Jakub Kicinski <kuba@kernel.org>,  Paolo Abeni
+ <pabeni@redhat.com>,  Willem de Bruijn <willemb@google.com>,  Simon Horman
+ <horms@kernel.org>,  Marcel Holtmann <marcel@holtmann.org>,  Luiz Augusto
+ von Dentz <luiz.dentz@gmail.com>,  stable@vger.kernel.org,  Vega
+ <vega@nebusec.ai>,  Ren Wei <weir@nebusec.ai>,  xuyq21@lenovo.com
+Subject: Re: [PATCH net 1/1] 6lowpan: validate the headers used by IPHC
+ compression
+In-Reply-To: <702a3867a84661386b85220a24eb45a0f0290076.1797519720.git.xuyuqiabc@gmail.com>
+	(Yuqi Xu's message of "Mon, 14 Dec 2026 11:44:34 +0800")
+References: <cover.1797519720.git.xuyuqiabc@gmail.com>
+	<702a3867a84661386b85220a24eb45a0f0290076.1797519720.git.xuyuqiabc@gmail.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Thu, 17 Dec 2026 17:28:43 +0100
+Message-ID: <87h5gbdg78.fsf@bootlin.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -53,47 +79,21 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v2 0/5] Bluetooth: btintel_pcie: Add TOP silent reset
-From: patchwork-bot+bluetooth@kernel.org
-Message-Id: 
- <179752440823.63488.10500683404101717162.git-patchwork-notify@kernel.org>
-Date: Thu, 17 Dec 2026 16:20:08 +0000
-References: <20261217023321.504760-1-luiz.dentz@gmail.com>
-In-Reply-To: <20261217023321.504760-1-luiz.dentz@gmail.com>
-To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org
-
-Hello:
-
-This series was applied to bluetooth/bluetooth-next.git (master)
-by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
-
-On Wed, 16 Dec 2026 21:33:16 -0500 you wrote:
-> From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-> 
-> Intel PCIe Bluetooth controllers currently request a product level reset
-> (PLDR) for hardware error 0x13. This also resets the WiFi function. On
-> supported controllers, a TOP silent reset lets Bluetooth recover without
-> unbinding the WiFi driver.
-> 
-> [...]
-
-Here is the summary with links:
-  - [v2,1/5] Bluetooth: btintel_pcie: Centralize reset admission and lifetime
-    (no matching commit)
-  - [v2,2/5] Bluetooth: btintel: Add TOP silent reset hooks
-    https://git.kernel.org/bluetooth/bluetooth-next/c/e2f15cb01d5e
-  - [v2,3/5] Bluetooth: btintel_pcie: Implement the TOP silent reset handshake
-    (no matching commit)
-  - [v2,4/5] Bluetooth: btintel_pcie: Coordinate TOP reset requests with WiFi
-    (no matching commit)
-  - [v2,5/5] Bluetooth: btintel_pcie: Add KUnit tests for TOP reset recovery
-    (no matching commit)
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
 
+> Validate the IPv6 header with pskb_may_pull() before it is parsed, and
+> in lowpan_nhc_check_compression() require the transport header to be in
+> the linear area.  Both checks are relative to the network header, not to
+> skb->data: lowpan devices reserve hard_header_len bytes, so an AF_PACKET
+> SOCK_RAW frame reaches compression with a non-zero network offset.  Drop
+> that link header after validating the IPv6 header, so the pulls removing
+> the IPv6 and transport headers start at the network header instead of
+> removing the link header.  If the transport header is not linear, fall
+
+May I also challenge this assumption? I believe this is not reachable
+through regular Tx path.
+
+Miqu=C3=A8l
