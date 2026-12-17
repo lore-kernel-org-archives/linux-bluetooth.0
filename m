@@ -1,85 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500074;
-	b=eMwzna1RGU8cnJ4kU7fGP+iyGhZHDV55mon70m+EdENVg22friWloZkAkig7+kdGELhx
-	 LiV1+l5My9SwvbHELi7dWjPeHHMx6t/hSp/A/1Kx/dZXj0IXXMQIWezfJMD0GI8uDmE5O
-	 PvMxYwv5YTNE6MbocsZrHPGwXncQh80rBiAWnig6KLH/ZQlEVbdk0Yv+oIibr63/e7Hp0
-	 yZPCm9z8I4HvEi2ulqVF2RFMqdmz+8d1lVQnUR/Mvrdqz5iwmDDJXyjiqoTb9YhmwmTAf
-	 A/3q++tfeb3KIpDJFPe4MDaL97GdhQs5LMjFmLPkBVC0Gjli2O68ioMS62hoaM7v/gQ==
+	t=1797500084;
+	b=jKqM4COqZIdB82gjccZYWAiTqeqSeRMX8Uk0h5ekqjdVqAI0LAGo3oEEVbUSRO/9yb27
+	 zFZ3cJ4ppjssLq5nNvOx1CyBip1G2p3jSHlqCsY2zhZzSnHrmmbyQnXMbhKKqrthi4oY0
+	 4p1z4CJcrYCrJRKjB9/yfYupDGT8WP6IJlQDEq0RhX/pVcFINOU+mntt5JM20zZjWln1h
+	 NBZ1zSXt1ruv6UJvh7ycXE2ZWiIJInymzctqXogrWMKjXDuBnmy6l0xLdeqrSjc99qLbi
+	 FsQyRuiIUUMANoS6pxs7k5dVu9QRUq82rTp59gwxZ+GDoU1nAOKkcBzXliy8CD/w6Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500074;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=mMVN/K4m6THtKMMbOYFZ1oT+BwMU485r10dNMhhn0cM=;
-	b=ZtgzzMI0KPirDLFDjhpvGYJCjK4447w3Hi8QPSQPTWnZ8VQgacsap9h+BrE+MY9yhDxN
-	 /q0hHWHxI90F+XzvUUPYgOegkl7+oQknoXjLTKRdpbbDCr/SGbLy8P6piMs4Y6aa3Xy1y
-	 bm+XnU7nwkFXBt0r6xnwsJ9BHhSdOuJelH/Q+Lg/CoA4vtfDnmdqfw6LrnHOYjdkk2Bmy
-	 PJ2KBll9A4A9dHaN/kNKPtGaQ8hIFWCXa+Wezh0dJqxOnmV/DJJ5bpJnpG88DD4TG2SyD
-	 yI4PqAKy5rmcxFkc4rkbUZXoLKau1wx+fswMhi2c5ZdgHP3XQbkNYjhQqv8UUvJBUvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500084;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=aTcpbX8JQ/fKxhhx1zLvfUoKv7wskUp0iMxJLSyi/sI=;
+	b=kx09GYmLN6lbh2pDTXBC/KQHWoCv1IR8C8B8BhIk+FfbnE1JT/PYAGr1eZixpPMeE37t
+	 YHgiedFU3ezY9R9TybtsX3X1KkFo0bQDJOofsVCy1rjLqSZ5v3wUYvukaJe+XKaq41ldy
+	 6TWlDHZxyTdlCQLKXWnrvO6kO4pJnf9n3fxFsiId3W0zkaf0N+CqyRFwiQjdu9+Q9p6pL
+	 pYtYzlaxFzSG4dPXvu9oVWP5O9IThX3zaSCrxc/FPDSYp8Xoem9UlH20DlSh80k6PKbSY
+	 54frLdJjgmsUA9/IbkrGcrCDnGLA4Nzb5LYhgp9hDW7jC0EpImRRKAJ2GABV7WpG2tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bNsZ7F1C;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=u4BmoWIW;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CA1F606A680
-	for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 09:34:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CA1F606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A2B6606A329;
+	Thu, 17 Dec 2026 09:34:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A2B6606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bNsZ7F1C
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2efe591a1f6so2064105ad.2
-        for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 01:34:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797500073; x=1798104873; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=mMVN/K4m6THtKMMbOYFZ1oT+BwMU485r10dNMhhn0cM=;
-        b=bNsZ7F1Cda53RpohUvknReBkbFuA7zxoairU3NHR5hZfsTjVNDXRgSIuUxT9ZXBez2
-         TbFwwqwknPXBVIbKURvg0kHdzQwOgCAu4jj5X/ezRx3I2myJy+o3eic2I5SN7xMVSwhW
-         3LkRUJ9C90dTGZWmaRRKwIPVZJI/YnZELKqg1crC8xKcZoPRNX3E3djlOOW44zEjwRZ5
-         1qoFcUMU0cGKxlg8agOG+QOZ3tk/eoMgNJ5Juzi0OerjXt+3x9tjz0ZPGBldoq5gMerf
-         Fq8oErBO1RpHCIIToCD9e5A8TifKYhMzX+KxzPq0tncjgsbTzcbSjjYKWjomffESG/6Z
-         9OEg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797500073; x=1798104873;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=mMVN/K4m6THtKMMbOYFZ1oT+BwMU485r10dNMhhn0cM=;
-        b=aEdQmaKOwdBFgmJNP7X8orBxypa8UPVjTnBAQzlEafAaKZlurOxWtwj36LKw37bL22
-         Q7/uvF0sKVcRhqspSsZJFObtN8Fy5hnRGCuF85Sp0Ztgdjsrwj3k3ErACoM87L9NF2hZ
-         1VpJ3UILfYwqrvCJTCF4zJ9DdG27ynjLSLPde4LMGVAqjvfYTLqFUVTkIvxvn49z2NzP
-         YnlcWGKQSbWHuXyz8ugVOV2k7Gizp4qUK/M1/FRC9R0dYeGbiOqrg5wGbS6aj5cwGnrG
-         nN08tQH1uxkx/mYeXevNU5hTH2Z4eg64iHt2aSiT3cCfAQAkEYihiEAdmYpyKfbXFU8a
-         w9Eg==
-X-Gm-Message-State: AB4q+uFQHORW0vf5qfG7KiORuxVK2XKWuuh/Rzgxap+ynq16UYzVmJb9
-	J6GmP9yppy/rSMCAYiKQV7TBpn016Ey8GQXD5wuI1QaR/T63mIFdvNydU0RywQ==
-X-Gm-Gg: AZFdTZeCerZlgK3fmfGMFKncAdScvRXdZ9PvihCY27P53CnT3N3XcuoKtIVGUj+T/zT
-	dGMpXxggxe4xGxJaZO0tKmBL/2Hcnd+IjVvwG8mnn61rjkqoxXM4/TUTJpPjo+GTQCAnufCDWyS
-	lOdQQPztFBKVQIDIY24TSTOACABSUPBtNv/5cvKyhBSIb4fkNw5e2ZnSbGjDM+//0aGutsSB8VR
-	V0mE091eo8jNxfWpfCmp80rO2HoRpT1BdUBUlXYLO/4a5jn14LodksOv35jVJW9jCIyHLuG9mre
-	Z/N+cXIhS19sXAx0zcIt/0b4xUs2g6FSM7bJSGShO0xnQ48Ds7FpxK9BoSukqsbFyfeZVwHS8Ui
-	i2yOsOHtngs7rFWoAvhvAXGM0plm/MQwEFlFMaa2jm3dtoLyjPtvt280ow0dNBdmBzzgNfQQt6D
-	c9tadgGnlrj8xosscgbpREdtOWv8cFJ6U6y2j/WPAbcGzyFT45YWVXonuIv7TtRzBHOs4KdT4ls
-	0JOoFWcag4Zf8/3Ym+AtjXyGnEU9w7zPs0432GvKdfGl8B/lCV6TpP2SztUOfHZHe+ASmcX8CQi
-	vd+ObFbvfA+Bje32DI0xeEBhWL38HkRH0SOeeZHk/gyU8PtJXCsQo/gEsUeo+Q==
-X-Received: by 2002:a17:902:e551:b0:2f0:4e5d:ff9a with SMTP id d9443c01a7336-2f5492c0588mr11408455ad.55.1797500073319;
-        Thu, 17 Dec 2026 01:34:33 -0800 (PST)
-Received: from [172.17.0.2] (ec2-3-42-157-137.us-west-2.compute.amazonaws.com. [3.42.157.137])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f52fce7268sm37598405ad.73.2026.12.17.01.34.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 01:34:32 -0800 (PST)
-Message-ID: <6b23aca8.ad70ce2f.b9680.66d5@mx.google.com>
-Date: Thu, 17 Dec 2026 01:34:32 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============2583535428875947360=="
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=u4BmoWIW
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=aTcpbX8JQ/fKxhhx1zLvfUoKv7wskUp0iMxJLSyi/sI=; b=u4BmoWIW9FXkdqY5qXRug+t32w
+	7iWKtWlHwZAEqk8cSnLN6F10VfdKNEdSQxQwdnuiFC1zW9VHak5bfe2LlTF2s+MdT2vBQYLaB8CMr
+	z28SQ2YTw94oPfjvQzYWEEp9bS8uTQ6c3Fh13vmWW6lLRCAcz2UqfSbQrjL5nDARjeVL2emvdvmDJ
+	q5DqPSATwJxbuaLuv7gxuxfYCcu0xkLbAvkahClYAvkBNzUAeGwGTMHaV+TqlMgiXHg/SydImHXeH
+	ROwblmroomAezryj+7oZIirlktanowBKxPJ9pj7Iew7cdSy/WHNjFAaF9RnZGXLQ4EiBSMSkRG9H4
+	NbRTqSgg==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Weihong Guan <weihong.guan@gmail.com>
+Cc: Marcel Holtmann <marcel@holtmann.org>,
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+ Linus Walleij <linusw@kernel.org>, Hugo Osvaldo Barrera <hugo@whynothugo.nl>,
+ Zhang Yinkui <yinkui.zhang@nanocode.cn>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Weihong Guan <weihong.guan@gmail.com>
+Subject: Re: [PATCH 4/4] arm64: dts: rockchip: Add YourLand CodeBook
+Date: Thu, 17 Dec 2026 10:34:34 +0100
+Message-ID: <sLQQKxCCQ_iefslWSo6VZw@sntech.de>
+In-Reply-To: <20261216135757.2179563-5-weihong.guan@gmail.com>
+References:
+ <20261216135757.2179563-1-weihong.guan@gmail.com>
+ <20261216135757.2179563-5-weihong.guan@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,68 +68,183 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, luiz.dentz@gmail.com
-Subject: RE: Bluetooth: btintel_pcie: Add TOP silent reset
-In-Reply-To: <20261217023321.504760-2-luiz.dentz@gmail.com>
-References: <20261217023321.504760-2-luiz.dentz@gmail.com>
-Reply-To: linux-bluetooth@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
---===============2583535428875947360==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Am Mittwoch, 16. Dezember 2026, 14:57:57 Mitteleurop=C3=A4ische Normalzeit =
+schrieb Weihong Guan:
+> The YourLand CodeBook is a 14-inch laptop built around the Rockchip
+> RK3588. Add a devicetree for it, covering:
+>=20
+> - two RK806 PMICs on SPI2
+> - CPU DVFS, the GPU and the NPU
+> - 1920x1080 eDP panel on eDP1 with PWM backlight, HDMI0 with audio
+> - NVMe on PCIe 3.0 x4, eMMC, microSD, SPI NOR flash
+> - AP6275S Wi-Fi (SDIO) and Bluetooth (UART1)
+> - ES8326 audio codec: headphones, speakers through an amplifier,
+>   internal and headset microphones
+> - an internal USB 2.0 hub on USB host 1 for the keyboard, touchpad and
+>   both USB-A ports; the camera on USB host 0
+> - HYM8563 RTC, lid switch, 12 V jack detection, charge LEDs
+>=20
+> The PMICs' rails are Rockchip's dual-RK806 setup, as on the RK3588
+> EVB1; the machine's vendor devicetree takes them from the same file of
+> Rockchip's BSP (rk3588-rk806-dual.dtsi).
+>=20
+> The eDP panel's 141 MHz pixel clock needs V0PLL at 2256 MHz: from the
+> CPLL the VOP gets 136.36 MHz, a 58.08 Hz refresh.
+>=20
+> The battery charger, fuel gauge and USB-C PD controller are left for
+> later.
+>=20
+> Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
+> ---
+>  arch/arm64/boot/dts/rockchip/Makefile         |    1 +
+>  .../dts/rockchip/rk3588-yourland-codebook.dts | 1394 +++++++++++++++++
+>  2 files changed, 1395 insertions(+)
+>  create mode 100644 arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook=
+=2Edts
+>=20
+> diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/=
+rockchip/Makefile
+> index 175c788e69..a740bb42e1 100644
+> --- a/arch/arm64/boot/dts/rockchip/Makefile
+> +++ b/arch/arm64/boot/dts/rockchip/Makefile
+> @@ -237,6 +237,7 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-toybrick-x0.d=
+tb
+>  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-turing-rk1.dtb
+>  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-vicharak-axon.dtb
+>  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-vicharak-vaaman2.dtb
+> +dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-yourland-codebook.dtb
+>  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-youyeetoo-yy3588.dtb
+>  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588s-armsom-sige7s.dtb
+>  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588s-coolpi-4b.dtb
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts b/=
+arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts
+> new file mode 100644
+> index 0000000000..57e1d1632d
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts
+> @@ -0,0 +1,1394 @@
+> +// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+> +/*
+> + * YourLand CodeBook, a 14-inch laptop built around the Rockchip RK3588
+> + */
+> +
+> +/dts-v1/;
+> +
+> +#include <dt-bindings/gpio/gpio.h>
+> +#include <dt-bindings/input/input.h>
+> +#include <dt-bindings/input/gpio-keys.h>
+> +#include <dt-bindings/leds/common.h>
+> +#include <dt-bindings/pinctrl/rockchip.h>
+> +#include <dt-bindings/soc/rockchip,vop2.h>
+> +#include "rk3588.dtsi"
+> +
+> +/ {
+> +	model =3D "YourLand CodeBook";
+> +	compatible =3D "yourland,codebook", "rockchip,rk3588";
+> +
+> +	aliases {
+> +		mmc0 =3D &sdhci;
+> +		mmc1 =3D &sdmmc;
+> +		mmc2 =3D &sdio;
+> +	};
+> +
+> +	chosen {
+> +		stdout-path =3D "serial2:1500000n8";
+> +	};
+> +
+> +	backlight: backlight {
+> +		compatible =3D "pwm-backlight";
+> +		enable-gpios =3D <&gpio4 RK_PB5 GPIO_ACTIVE_HIGH>;
+> +		pinctrl-names =3D "default";
+> +		pinctrl-0 =3D <&bl_en>;
+> +		pwms =3D <&pwm15 0 25000 0>;
+> +	};
+> +
+> +	/* The charge indicator by the power jack, white and green */
 
-This is automated email and please do not reply to this email!
+please drop comments that don't add value.
+The nodes below contain all the necessary information the comment
+provides.
 
-Dear submitter,
+> +	charge-leds {
+> +		compatible =3D "gpio-leds";
+> +		pinctrl-names =3D "default";
+> +		pinctrl-0 =3D <&led_charging_pin>, <&led_full_pin>;
+> +
+> +		led-charging {
+> +			color =3D <LED_COLOR_ID_WHITE>;
+> +			function =3D LED_FUNCTION_CHARGING;
+> +			gpios =3D <&gpio3 RK_PD4 GPIO_ACTIVE_HIGH>;
+> +			default-state =3D "off";
+> +		};
+> +
+> +		led-full {
+> +			color =3D <LED_COLOR_ID_GREEN>;
+> +			function =3D LED_FUNCTION_CHARGING;
+> +			gpios =3D <&gpio3 RK_PD3 GPIO_ACTIVE_HIGH>;
+> +			default-state =3D "off";
+> +		};
+> +	};
+> +
+> +	/*
+> +	 * The 12 V jack: it powers the system and charges the battery on a
+> +	 * path of its own, beside the USB-C's charger. Its detect is GPIO0_D1,
+> +	 * low.
+> +	 */
 
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1246154/
+in contrast, this provides additional information, keep it
 
----Test result---
+> +	dc-in {
+> +		compatible =3D "gpio-charger";
+> +		charger-type =3D "mains";
+> +		gpios =3D <&gpio0 RK_PD1 GPIO_ACTIVE_LOW>;
+> +		pinctrl-names =3D "default";
+> +		pinctrl-0 =3D <&dc_det>;
+> +	};
+> +
+> +	/* The lid's hall sensor: low with the lid shut */
 
-Test Summary:
-CheckPatch                    PASS      5.71 seconds
-VerifyFixes                   PASS      0.04 seconds
-VerifySignedoff               PASS      0.05 seconds
-GitLint                       FAIL      0.76 seconds
-SubjectPrefix                 PASS      0.20 seconds
-BuildKernel                   PASS      20.73 seconds
-CheckAllWarning               PASS      23.10 seconds
-CheckSparse                   PASS      24.65 seconds
-BuildKernel32                 PASS      20.44 seconds
-CheckKernelLLVM               PASS      22.08 seconds
-TestRunnerSetup               PASS      484.40 seconds
-TestRunner_l2cap-tester       PASS      14.85 seconds
-TestRunner_iso-tester         PASS      11.84 seconds
-TestRunner_bnep-tester        PASS      3.12 seconds
-TestRunner_mgmt-tester        PASS      84.71 seconds
-TestRunner_rfcomm-tester      PASS      4.42 seconds
-TestRunner_sco-tester         PASS      5.40 seconds
-TestRunner_ioctl-tester       PASS      4.48 seconds
-TestRunner_mesh-tester        PASS      4.43 seconds
-TestRunner_smp-tester         PASS      4.29 seconds
-TestRunner_userchan-tester    PASS      3.17 seconds
-TestRunner_6lowpan-tester     PASS      4.33 seconds
-IncrementalBuild              PASS      25.43 seconds
+again not providing additional information
 
-Details
-##############################
-Test: GitLint - FAIL
-Desc: Run gitlint
-Output:
-[v2,5/5] Bluetooth: btintel_pcie: Add KUnit tests for TOP reset recovery
+> +	gpio-keys {
+> +		compatible =3D "gpio-keys";
+> +		pinctrl-names =3D "default";
+> +		pinctrl-0 =3D <&lid_switch>;
+> +
+> +		switch-lid {
+> +			label =3D "Lid";
+> +			gpios =3D <&gpio0 RK_PD2 GPIO_ACTIVE_LOW>;
+> +			linux,input-type =3D <EV_SW>;
+> +			linux,code =3D <SW_LID>;
+> +			debounce-interval =3D <20>;
+> +			wakeup-source;
+> +			wakeup-event-action =3D <EV_ACT_DEASSERTED>;
+> +		};
+> +	};
+> +
+> +	hdmi0-con {
+> +		compatible =3D "hdmi-connector";
+> +		hdmi-pwr-supply =3D <&vcc5v0_hdmi0>;
+> +		type =3D "a";
+> +
+> +		port {
+> +			hdmi0_con_in: endpoint {
+> +				remote-endpoint =3D <&hdmi0_out_con>;
+> +			};
+> +		};
+> +	};
+> +
+> +	/* VBUS of the internal USB camera on USB host 0 */
 
-39: B1 Line exceeds max length (86>80): " create mode 100644 Documentation/networking/device_drivers/bluetooth/btintel_pcie.rst"
+again not providing additional information - you get the idea,
+so I'll not comment on the rest :-)
 
-
-https://github.com/bluez/bluetooth-next/pull/1400
-
----
-Regards,
-Linux Bluetooth
+Rest of the dts looks ok.
 
 
---===============2583535428875947360==--
+Heiko
+
+
