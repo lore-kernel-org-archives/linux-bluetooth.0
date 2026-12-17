@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510594;
-	b=vr1p81d07RIr1HqFnHE6td6uv6rfNUoCH0UHsY6R9BiUgfkAitZ57bm3LXdIoO/SFO2x
-	 5kleeSIXUaWF3EJ7qSTyiY9EaibPUGX7qgwbmum7j88DCjfUs6Q+VzYqtBfh1wFiGOpxX
-	 UI1Uy5ofgJ1UI8yOPcjwPxF4e7E9EWk0cGzffgfZ9ihKqCt8xOQePFYwNkXdUglLq7Zfr
-	 m3CriCRcNe2GVohA5oSs2r6XmRR5So6JcZQRi8RIqhKvygn00/I2AM1mHkHjLQXzxETNf
-	 /YYmHva6ZQZ2hUOrVBPf+gq6ulQS8pI3Z+bIBsN6+7DwRL82vValh17IGzQHxMRGZYg==
+	t=1797510610;
+	b=vDfXDaW7tsuI3SSieb9lKYV9IWwzd/tVZvweWdK8xdA/Eqq137gVq01M0jXlWyQsMB2o
+	 1VjvZv3ZVhYItCY1hDDRLmzN0D6VSXtGeaJqOsepRtARebjbAepCmLndjqKB4+MPKSzUL
+	 aKgacfUpGVS3bFR1dsDZnRspi4GouVnMGM/SCCiJaTM2ecVo67vYsDPCNgd1+pEpHUMaO
+	 2DdVebUSEx9IN8C67RkRbJT+fLdXTsL0sFQ6t3slzaH3Se9VZQ68/Z0QikhNarQK+C5/X
+	 z7U7l5EQ5lFqJ5Fh0u+I5AVwp4z1ZOyBiJGamhF8bZBJ2I5MbtvpQ+XiIqlSVANTfqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510594;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510610;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=RZZ2w6eySTRNa4KeiVT9i7EDI5QoLZkIR0gkfCYcP7Q=;
-	b=RQNkqaBBLKZ2PzMY/4iEVfOty0aFptAyP8cC+RzpUz3FqY77PhbEjwkA9nokrBUwSUH4
-	 Owm/WLGh1ykAQZSdBNDUSNEQ3OYQhO+ZTT2LFj/+oHm7V4tbb8W5CkWWnckStkVC2je/O
-	 904YhLvlQ/eY39Aj2OwG/sQ2WhBMLKyZ5RrRaKG414NY713X2Y5xJZHowwaVEEcUzr9z/
-	 4vHovvn/gz+wy4ljMYwZQaxOoriBVIMjpI/ol9BQygBNr0c789uu9VpeP0DCTD6QPDYfW
-	 uuKMOelhbP5VY9Olzvm+r3cnyRYvVs4EPVmvn2bu0PfZARJy6HUhETC4v+WN1ggIQXQ==
+	bh=jOeWkD1YnTInYyjSDJPkcpMhvyJCh0DyTcRLMeG/VE8=;
+	b=kuZrCHHVXqlxHGhm9li89esG3zGUpL1jYOl5wJJ9A+oWbr/OAUGSBHMuuLbsa1rp1WUy
+	 WyTmXA9/Axmolyyxs4NDBww6JYWro2ZkwBttB81U5nXfjDjlzUbfU5WSJaq+hi5Zoy2V4
+	 72ZBK//DdBtBmi3vPuM/SFDH96XBXLYY13uW2wf6dFMkbT3RX5lf9HoLjQFt05PrKYFRa
+	 S79JnQAwBT50I/u2wjR/B5rv8jBK1DdP0lam5+i3TKWlogAtzrMayLVF8NKm4QkJrZfxn
+	 e2Mt8JE/LxkhLB+0LJDbwgW/KqTWQWc0FH0/oB228SwlhHmtDgUXq5RnYVtTldcMFvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="X/B+J5p6";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F/8/GvAA";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74F82606A31D;
-	Thu, 17 Dec 2026 12:29:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCC29606A32D;
+	Thu, 17 Dec 2026 12:30:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X/B+J5p6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AA411F01564;
-	Thu, 17 Dec 2026 12:29:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F/8/GvAA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEBC31F00936;
+	Thu, 17 Dec 2026 12:30:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797510594;
-	bh=RZZ2w6eySTRNa4KeiVT9i7EDI5QoLZkIR0gkfCYcP7Q=;
+	s=k20260515; t=1797510610;
+	bh=jOeWkD1YnTInYyjSDJPkcpMhvyJCh0DyTcRLMeG/VE8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X/B+J5p6+GS6H9SEabcj4EHA2fkSVa7kqZtt7Ejx49wUPG/RwM3RQGocfEkLOKwXU
-	 EeVvD/sVd/G30IIoQUK6FyXQ9u0sgdTItgCKH2j7vu1p0FDMCAXaJgD3ltWrmqW2BR
-	 1rk81pPO9dcIdsom4sT7s0EU1VxdgulpvboSXe94KCcikRm8AM/l1Bf0j3cTd+xcoD
-	 K++Ufew66ssYtZCzn+/dhXiM3HKpYvgew9cuLBp+M0X1Peu9YVaf4zLBAtSaiZztQE
-	 5yzAR5q/ZfBjYgexm7Q20GxuibzAcFHW1L2c1mrxYecTlwmnCdqszgmv/FsvE1UbhF
-	 A8Kt8LUTLAbNQ==
+	b=F/8/GvAAl8KefX2YMowph6y/0yjzk9LiMdhzgG4mXvPmCEiCKc333B2Qyr1bRntr0
+	 HqRXIrNCUIkHhm+8L27tjwSW6bXi7ZpONEZIvQvyB8uRPMuZqmTyoDOXofRmQWR/Ni
+	 bAibxBIL6cUDys63/PhArqepvGu+Nmqu2btiSN2wJ79putg8YSr0GdomzX5GRe6Ude
+	 yo8TKGb6iSOFbWUdykKsZUaG/80D4wl8WhP27IflDBB4DC/dNuwyIs8Jx3qe1KxI5w
+	 iBVcGqkUjPJG7zSpxxU8tywOUTTsAPjruNeK5IxB0AntMW+vfz+OWYmXheO9DX+bPn
+	 BhCzPSIsXS65Q==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Marcel Holtmann <marcel@holtmann.org>,
 	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
 	"Gustavo F. Padovan" <gustavo@padovan.org>,
 	Maxim Krasnyansky <maxk@qualcomm.com>,
-	Gustavo Padovan <gustavo.padovan@collabora.co.uk>,
-	Andrei Emeltchenko <andrei.emeltchenko@intel.com>,
+	Johan Hedberg <johan.hedberg@intel.com>,
 	linux-bluetooth@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 2/9] Bluetooth: L2CAP: Unlink BT_OPEN child sockets during teardown
-Date: Thu, 17 Dec 2026 12:27:36 +0000
-Message-ID: <20261217122930.2573814-3-lee@kernel.org>
+Subject: [PATCH v2 3/9] Bluetooth: SMP: Protect conn->smp lookup in smp_conn_security()
+Date: Thu, 17 Dec 2026 12:27:37 +0000
+Message-ID: <20261217122930.2573814-4-lee@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 In-Reply-To: <20261217122930.2573814-1-lee@kernel.org>
 References: <20261217122930.2573814-1-lee@kernel.org>
@@ -67,18 +66,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A child socket queued on a listening socket's accept queue starts in
-BT_OPEN.  When l2cap_sock_teardown_cb() runs on such a socket, the
-BT_OPEN case breaks early without calling bt_accept_unlink() or
-transitioning the socket to BT_CLOSED, yet still sets SOCK_ZAPPED,
-leading to a use-after-free in bt_accept_dequeue().
+l2cap_sock_setsockopt() calls smp_conn_security() while holding only
+the ATT channel lock and socket lock, without holding conn->lock.
+smp_conn_security() reads conn->smp unlocked and calls
+l2cap_chan_lock(chan) while a concurrent l2cap_conn_del() ->
+smp_teardown_cb() can clear conn->smp and drop the last reference to
+chan, causing a use-after-free.
 
-Only break early in case BT_OPEN when parent is NULL; otherwise fall
-through to the default teardown path to unlink from parent->accept_q
-and close the socket.
+Add a leaf spinlock conn->smp_lock to protect clearing conn->smp in
+smp_teardown_cb() and taking a reference with
+l2cap_chan_hold_unless_zero() in smp_conn_security(), re-checking
+conn->smp after acquiring the channel lock and releasing the reference
+before returning.
 
-Fixes: c0df7f6e06e1 ("Bluetooth: Move clean up code and set of SOCK_ZAPPED to l2cap_sock.c")
-Closes: https://sashiko.dev/#/bug/linux-955b70e1-3576-4194-825e-af5a6bd7ac0b
+Fixes: fc75cc8684d2 ("Bluetooth: Fix locking of the SMP context")
+Closes: https://sashiko.dev/#/bug/linux-3afcf5d1-2211-4635-a704-8b7e78e213f7
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
@@ -86,32 +88,94 @@ Signed-off-by: Lee Jones <lee@kernel.org>
 v1 => v2:
  - Rebase onto latest linux-next (no functional change)
 
- net/bluetooth/l2cap_sock.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ include/net/bluetooth/l2cap.h |  2 ++
+ net/bluetooth/l2cap_core.c    |  1 +
+ net/bluetooth/smp.c           | 18 ++++++++++++++++--
+ 3 files changed, 19 insertions(+), 2 deletions(-)
 
-diff --git a/net/bluetooth/l2cap_sock.c b/net/bluetooth/l2cap_sock.c
-index 14c8f4fc88f9..4fc3de0b1f2a 100644
---- a/net/bluetooth/l2cap_sock.c
-+++ b/net/bluetooth/l2cap_sock.c
-@@ -1825,7 +1825,6 @@ static void l2cap_sock_teardown_cb(struct l2cap_chan *chan, int err)
- 	parent = bt_sk(sk)->parent;
+diff --git a/include/net/bluetooth/l2cap.h b/include/net/bluetooth/l2cap.h
+index 627b8c1f342f..96e835b0c173 100644
+--- a/include/net/bluetooth/l2cap.h
++++ b/include/net/bluetooth/l2cap.h
+@@ -660,6 +660,8 @@ struct l2cap_conn {
  
- 	switch (chan->state) {
--	case BT_OPEN:
- 	case BT_BOUND:
- 	case BT_CLOSED:
- 		break;
-@@ -1835,6 +1834,10 @@ static void l2cap_sock_teardown_cb(struct l2cap_chan *chan, int err)
- 		chan->state = BT_CLOSED;
+ 	__u8			disc_reason;
  
- 		break;
-+	case BT_OPEN:
-+		if (!parent)
-+			break;
-+		fallthrough;
- 	default:
- 		sk->sk_state = BT_CLOSED;
- 		chan->state = BT_CLOSED;
++	/* Protects conn->smp pointer lookup against teardown */
++	spinlock_t		smp_lock;
+ 	struct l2cap_chan	*smp;
+ 
+ 	struct list_head	chan_l __guarded_by(&lock);
+diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
+index e60795d3c272..0df82cc754f7 100644
+--- a/net/bluetooth/l2cap_core.c
++++ b/net/bluetooth/l2cap_core.c
+@@ -7823,6 +7823,7 @@ static struct l2cap_conn *l2cap_conn_add(struct hci_conn *hcon)
+ 	     hci_dev_test_flag(hcon->hdev, HCI_FORCE_BREDR_SMP)))
+ 		conn->local_fixed_chan |= L2CAP_FC_SMP_BREDR;
+ 
++	spin_lock_init(&conn->smp_lock);
+ 	scoped_guard(mutex_init, &conn->lock) {
+ 		INIT_LIST_HEAD(&conn->chan_l);
+ 	}
+diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
+index 62a6b1e8f7cb..3656b4270610 100644
+--- a/net/bluetooth/smp.c
++++ b/net/bluetooth/smp.c
+@@ -2431,7 +2431,11 @@ int smp_conn_security(struct hci_conn *hcon, __u8 sec_level)
+ 		if (smp_ltk_encrypt(conn, hcon->pending_sec_level))
+ 			return 0;
+ 
++	spin_lock(&conn->smp_lock);
+ 	chan = conn->smp;
++	if (chan)
++		chan = l2cap_chan_hold_unless_zero(chan);
++	spin_unlock(&conn->smp_lock);
+ 	if (!chan) {
+ 		bt_dev_err(hcon->hdev, "security requested but not available");
+ 		return 1;
+@@ -2439,6 +2443,11 @@ int smp_conn_security(struct hci_conn *hcon, __u8 sec_level)
+ 
+ 	l2cap_chan_lock(chan);
+ 
++	if (!READ_ONCE(conn->smp)) {
++		ret = 1;
++		goto unlock;
++	}
++
+ 	/* If SMP is already in progress ignore this request */
+ 	if (chan->data) {
+ 		ret = 0;
+@@ -2480,6 +2489,7 @@ int smp_conn_security(struct hci_conn *hcon, __u8 sec_level)
+ 
+ unlock:
+ 	l2cap_chan_unlock(chan);
++	l2cap_chan_put(chan);
+ 	return ret;
+ }
+ 
+@@ -3159,7 +3169,9 @@ static void smp_teardown_cb(struct l2cap_chan *chan, int err)
+ 	if (chan->data)
+ 		smp_chan_destroy(conn);
+ 
+-	conn->smp = NULL;
++	spin_lock(&conn->smp_lock);
++	WRITE_ONCE(conn->smp, NULL);
++	spin_unlock(&conn->smp_lock);
+ 	l2cap_chan_put(chan);
+ }
+ 
+@@ -3263,7 +3275,9 @@ static void smp_ready_cb(struct l2cap_chan *chan)
+ 	 * l2cap_core.c ensures that there's no risk this function won't
+ 	 * get called if smp_new_conn_cb was previously called.
+ 	 */
+-	conn->smp = chan;
++	spin_lock(&conn->smp_lock);
++	WRITE_ONCE(conn->smp, chan);
++	spin_unlock(&conn->smp_lock);
+ 
+ 	if (hcon->type == ACL_LINK && test_bit(HCI_CONN_ENCRYPT, hcon->flags))
+ 		bredr_pairing(chan);
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
