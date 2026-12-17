@@ -1,85 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797531001;
-	b=mQaRXl0zDlo6hYi2nY5hYUAT6G0dwuIvYXqzdnfrF5F8y6nzMOL1H4h+mwbvzgI63Im1
-	 +Ogbg7Lasxm0iRGqXzhfKdwrf4MSa/2DPfjDQ3mfHcr+BjraxHVRDwD4MVQB8G/EhnSuw
-	 ygwUjyGfkOOhgtA0iNxC+s4xnRNwnCYsM3nu1p4UAvfgzG0yzTG5PtcsCDV1RqmSn82AR
-	 btuaUH0hhSLaYSSzUOBrH0CENAYzlv9CUKkSATuBybVfFZUlbQcf6FFLF0c6I6LfMrJjA
-	 td3L2G5IR7LJsRj2fDZ26xXwe3RRMDiB/cg5WeOLlwLTN1Lr1HgGcKb2YHnpzTvcGEg==
+	t=1797531609;
+	b=EfrFIwwrcYyIhAiVVcJf7m2OK9Hs7WFnZs9tITlKzUqHFA7Ss0YUSvKBSYY7dJB9OYXB
+	 5eamA4cJXTN51eVmoGY1MSBMgHYFrWNvAiCXwDOUH/cziXUYVRliWSVnxtoWIXGOw0rmp
+	 m0DsTeyWwbDq+O/t5ndC8R7oZw/Ifvt8z25ZCvXkhCgyzNKAY+3biWVLFfhmR8N9n1p6Z
+	 1xBejJtmZlbeHpTso/fpZONLPkDCfQc3+aY2MJpl3KJLfMl+daUtsnkf9UxmWMW6mXmN9
+	 brcJ0/ACARoqNNfoC4WK1IBxv27zJ1xcIisk5IB0Gqhdd60A/QbHXAXIVeUH4p9kJbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531001;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=CYXkLD60Nznmnq43WPRPKYzGC5a9cKiRuL7uNW3Yr50=;
-	b=TjOSeoLenMlxcG3gCwEdFCuCxucd/4u2DyaUAOb0CmbXDsTspD4ar7jM1TLj+mkON6Ut
-	 n1CCEcpz4mtQHGDqg68tY/cX43oAHVN9JLG+8tQFOC9SrMuxPInYNLPbq8ZH6GoDOFZ6K
-	 9Y7VxUNgxlaSSDSa3QoohslESDdzm6ZMsCdjJV2A0xne8QuCMqFv+56H7jAeSxiqE5uP0
-	 KR5Q1A/YojzWHjkoL1tcbUUWTku7Ofy2wialZ7oO80dtzNyeMlXbwc0BWm1tsiKa3ps7s
-	 Do0bDHFupaUHobXt8B8TAZ3bBbsYGO+BPAMd0HOnFuJr7Kh1zIOsVx1xYKG252v8ZXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531609;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=WgZN11tN+3Z6hV5h3yb87jf6+rm2UTH7IuOvG703ONA=;
+	b=tfJW1EDCEaTKDMKctBNDIvlF0RbNsXxLKo6gNLGAv2HNECRLRa6DO6EbMX2uW+O9tCE3
+	 J/OozsPVx/whxd5DUEf8pwaiXwJ9RF8LWv312q1bTRoJ3WZDo3APCRnqO291p8UrETArm
+	 a5MBRlcznkDszWcNXt9/Ks/IBfm8fjUOoofVKIEsA5+ZfrQbbA7MykztNViY1C0Cdql+s
+	 dhEjbDivpsmi/XONkn36URjIBB8hB88xkOnyXoObrx9XNM/DqIL7w+rXyeHmn1VJxtl3A
+	 ZNXcuR20cNdlxNzvxmSg72hrRUrnfLd+T4z3BsZEbcJyysTd/aAqkBxiP/ON8UoqKXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rddX4VKq;
-	arc=none smtp.remote-ip=209.85.160.45
-Received: from mail-oa1-f45.google.com (mail-oa1-f45.google.com [209.85.160.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtCwEBFD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08D4F606A32D
-	for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 18:10:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08D4F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE269606A31D
+	for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 18:20:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rddX4VKq
-Received: by mail-oa1-f45.google.com with SMTP id 586e51a60fabf-50dc85a6d9fso329945fac.3
-        for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 10:10:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797531000; x=1798135800; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=CYXkLD60Nznmnq43WPRPKYzGC5a9cKiRuL7uNW3Yr50=;
-        b=rddX4VKqPQ411z/44SPRaxiyND0a113VoIBKlN2NfM/UxDdFJpcPbpOgio7PoWuWs+
-         lun7a/CjJhXAOXXVpb7gfmsy0kzAYmyqcI/y0/LFm8PMmnUgFRwmG70khbTmyCwXsFBq
-         dlYLtqPPOKW2MHG359qQ1sAtJHfc02JFmZp/gg/ErMpA0MBk5ZqUPeCdeXqOOaqBgtgt
-         kiEGbY5YM4EkAVM9Plz5zXw1PH/QEGiqh0s1Wq1VEjWwX21+y5TMD/PFtCQeE0zKuQrE
-         NLK0VhROozRUWDc+AuCXlY8wzY5y1by9t2Srr4mxGXrK6GKNJ3ON0uky4QHs20agL79+
-         lQlA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797531000; x=1798135800;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=CYXkLD60Nznmnq43WPRPKYzGC5a9cKiRuL7uNW3Yr50=;
-        b=ZPTlIqgrZqq8qF2f7lePwPYBy/ILxb6jsmglmqtCsdaXCMLDyUIkS2FUHdV6ULaPGQ
-         DwEv0MbsA/lcJxF6AspwThQqFECntn4gC4YLWzXmZwpcFxVqAWx2feXMH0kc4FIKVN9V
-         jFn9lJGxajUYme8/K95ePJRVb+9poVoXPuBoYws8Pgc3jLBQWqYSNgAFWBUVSVsPU312
-         IRsN+JKTjhd7nxy6LYYNKmpMm/AreXfcgRwi8lxECSYSPSJtNh3UH72bA/3THGdEPU0Q
-         nMYfwyGY0tqcTYV9rZJD8FXpewBs7WPKBEzBxtgqKhiJKQNSn0VvwrBKtP6eALF65cX1
-         wfrA==
-X-Gm-Message-State: AB4q+uHIz+zciRT3sWH/UEgGR7y9QGUVHrvbznRcXE/Q0adLJjFgwKqo
-	Rkrr5f7nBYy3qJFq9GsT+myS6pkJgWobyGUxmqq6o0Z4d7Sb3JHbQASufdY12w==
-X-Gm-Gg: AZFdTZf1ReHLlHJrS26uyL3220u2GA5CNjA/2KQj3jiPlEcvx6NSYvOquXo1dSigpnP
-	TS8IHcYQPhsumhIUkeR3p1wcYKT1RnzaNk0IlaLOX1UljTbZVLb0OvGzQFZ4iF0jYwNO3EBvvV0
-	AMXoXB0r/32AoJ4Qt1E82c8z0ZAipJQrKA3ebItQgqDTsk78/se00Z/bWVpXMeDeWPixBo4kZih
-	MumDS0vP8688lOMfQW1Gq2xkIayjlJoX46YR1LmFBHyhaFMlwcTHE8o7UQWcW1U2PNY3ZyF66tO
-	yJ/A6eQ8X5/WKjfbYJHOWogH+6pQ8sQpc7K7quUF4qztKHP5Yfd+Uil4UuNzS8Xm3wYTVL8kq7c
-	F6QHB1KYHJ6vqiAUSv0DOK5xaHttQoetaPg1Ac0QMwku54IHdI87M0CrylWeu/7EhS1i2fE8D7B
-	H+bToOX/8Bv9oyWRXy1T++gCG1x0zF+jaRhDMbwiB0Y1C24etjWh/czti2dqbFPdedauPsGWiVN
-	/gRSDdklNKvqFFwbJqwpghqEW5ip1FutAPqVvdUCb5qzvTY5c7mD2v9sl2GdU2/DrqC7Zc6YoIU
-	iLLH2fflng==
-X-Received: by 2002:a05:6808:c1d4:b0:56a:7702:b341 with SMTP id 5614622812f47-58272b9c1efmr1989528b6e.68.1797531000005;
-        Thu, 17 Dec 2026 10:10:00 -0800 (PST)
-Received: from [172.17.0.2] ([135.232.232.65])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58043cf5f1bsm7214075b6e.3.2026.12.17.10.09.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:09:59 -0800 (PST)
-Message-ID: <6b242577.2bb922dd.113af9.5525@mx.google.com>
-Date: Thu, 17 Dec 2026 10:09:59 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============1223144008700060205=="
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtCwEBFD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A5CA1F000D9;
+	Thu, 17 Dec 2026 18:20:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797531609;
+	bh=WgZN11tN+3Z6hV5h3yb87jf6+rm2UTH7IuOvG703ONA=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=QtCwEBFDVudcCHtTmSnyTfXJ5UQO+7udoikv6wEqEfSrILwIeG+F7xW7Wm0HscZcO
+	 Mh2P0bXtLEMlLapotAwBZoqmE+b32RrTQf531GKlyd6VVZ0HCw14Qo+5nMVkfYPjDk
+	 fKWlExxUgmCuMo5PV+2CMxf7ktVxNybaxZWcQVexigXhdT8B5vK+Vkhznzko+vwwFx
+	 Gew00dp365v0M6Kdg47Z1AeZ61dFfKynCpz0JD396vDgudI1ACHglGFuOYM4wsMnyu
+	 CGd55jDoWOZyfb2T+lloEtf9IhAZ5pU7GXMrtpafg0VHeuz45vECJigbdZibQAgsvG
+	 ByShCPDzgxLqQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FB6B380823D;
+	Thu, 17 Dec 2026 18:20:09 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,39 +53,69 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, cochcoder@proton.me
-Subject: RE: [RFC,BlueZ] asha: Wait for connection event length requests
-In-Reply-To: <20261202160403.226082-1-cochcoder@proton.me>
-References: <20261202160403.226082-1-cochcoder@proton.me>
-Reply-To: linux-bluetooth@vger.kernel.org
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH BlueZ v2 00/15] test: functional: Extend discovery,
+ HoG and LE Audio coverage
+From: patchwork-bot+bluetooth@kernel.org
+Message-Id: 
+ <179753160824.613645.2157270892935620240.git-patchwork-notify@kernel.org>
+Date: Thu, 17 Dec 2026 18:20:08 +0000
+References: <20261216155413.91596-1-luiz.dentz@gmail.com>
+In-Reply-To: <20261216155413.91596-1-luiz.dentz@gmail.com>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org
 
---===============1223144008700060205==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Hello:
 
-This is an automated email and please do not reply to this email.
+This series was applied to bluetooth/bluez.git (master)
+by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
 
-Dear Submitter,
+On Wed, 16 Dec 2026 10:53:58 -0500 you wrote:
+> From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+> 
+> This adds 17 functional test cases, including parameter variants.
+> 
+> Observe a timed BR/EDR scan from a second bluetoothctl client and check
+> that discovery ends when the scanning client exits. Exercise HoG mouse
+> reports during inquiry, during SBC playback and after a daemon restart.
+> 
+> [...]
 
-This series was picked up by the CI more than 2 weeks ago and the pull
-request created for it is still open, which means the series was never
-applied to the tree.
+Here is the summary with links:
+  - [BlueZ,v2,01/15] doc/functional-gap: Document timed discovery
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=05b3724ac30e
+  - [BlueZ,v2,02/15] doc/functional-hog: Document mouse reports during inquiry
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=674fc07b87c0
+  - [BlueZ,v2,03/15] doc/functional-a2dp: Document HoG mouse variants
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=48dddf5b4d69
+  - [BlueZ,v2,04/15] doc/functional-bap: Document voice presets and set tests
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=2345118ff0fc
+  - [BlueZ,v2,05/15] test: functional: Ignore stale SMONO transport removals
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=88a9025cb399
+  - [BlueZ,v2,06/15] test: functional: Acquire each unicast CIS only once
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=c14dbf98d7eb
+  - [BlueZ,v2,07/15] test: functional: add timed BR/EDR discovery test
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=e877eb02b3ac
+  - [BlueZ,v2,08/15] test: functional: add HoG mouse test during BR/EDR inquiry
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=466c05acf0dd
+  - [BlueZ,v2,09/15] test: functional: add mouse variants to A2DP and HoG tests
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=c3cb9e0bc7b9
+  - [BlueZ,v2,10/15] test: functional: add duplex and SMONO voice preset checks
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=c847a83c00de
+  - [BlueZ,v2,11/15] test: functional: add disconnection of both BAP set members
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=dc33de15d4a7
+  - [BlueZ,v2,12/15] test: functional: add 32 kHz duplex voice with HoG input
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=012220f583c6
+  - [BlueZ,v2,13/15] test: functional: add power cycling with BAP sets
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=9d16815eaffd
+  - [BlueZ,v2,14/15] test: functional: add BR/EDR inquiry with a BAP set
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=5e0a82f0c54e
+  - [BlueZ,v2,15/15] doc/test-functional: List the new functional test cases
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=3998c16c55fd
 
-   Series:       [RFC,BlueZ] asha: Wait for connection event length requests
-   Pull Request: https://github.com/bluez/bluez/pull/2964
-   Created:      2026-12-02 17:08:25+00:00
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-The pull request has been closed and no further action is taken on this
-series.
 
-If the change should still be considered, it must be resent to the Linux
-Bluetooth mailing list (linux-bluetooth@vger.kernel.org) so that it is
-picked up again.
-
----
-Regards,
-Linux Bluetooth
-
---===============1223144008700060205==--
