@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510638;
-	b=CXAMqQpJnw4/NAFdAokxxfI78prQWYnaLS7eSVsadTroRylmBMlnwdclhcrvQdtaB/VE
-	 UarybivbPNV0bHd0k8AMO1SnqliJXwmVOAwuwpUDaVnSc7SFOow5RKlncRDCkT0StL1Ep
-	 1H2VszvsF1+TMyczcmhCxvOTy+3iljLfBVpbBOghuZRm4S+uIznrvceU56ZLI+7qGiLj6
-	 B17dMJ9RxoRwRy7ceeTsHq4g4av5uIdl51zpVsvUqglhxKeluabhYM7CdGMHDFskw03qX
-	 oxfHlP3tpV+2e6LRKAUIELhV0kmOenYAY3SSOtpyABrB+zoRXHQjKEWxHiFFW+20oEQ==
+	t=1797510649;
+	b=yQGU9FrrFQqtFs0SmQSo3PE41dEPXHjK6/Xwzvn7taMjNqhVQtI+pvBgk9aUX0fbCMII
+	 Gg/zjFWHtZzKoibKhKr1vairUTR7GQB66vN4BJ1+lIJ+J3ef8FzZ2OuezIEj/diIWQSwn
+	 37iDu0KeRwBibYR8EUpNbvZBK2fF7eQDkHgS7hkc2H/CAKdehO+5MzY8GW9uVWcP3Lo59
+	 C4tFa6z1pfMFQapt3QlcNP+OYIOLaVzTegcpn4rV5VPJXT7TFfs8U5AFlfF6f/e5hwzG7
+	 NbEgAZ8Jirj27xV0I4AMRyTCbguSECwKMXoPmD98Lv55IygsbT4It2b2JwhS9aUxGlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510638;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510649;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=1mvylkd3RPkJlSg0t6rl4f+Jo/ZcCGBxpxTgU5QDxGM=;
-	b=UzDUvWe+3wRxQ2fCikmpmqVNQ45E1UEuMBMSPKTQ+It+U/o/gLVjPgRTLtiuND0+Dcon
-	 XoWZ/91Exg5yvWAbtfi1yI+FIxQsk7QhV59rCJ6pEgbdmfs1m8QF9jKVlk0+otb56pW4A
-	 B7HYFgNQpDq4qd3ZGhhjvKxoh9kVKqrFq1lzuboq66daG5jXuimS+gaCjjLRdK9pwG0ti
-	 B/QKlRt5zymn9bl6r4NsmR6dqZvIUAHE6qHZgw4Sw7VSf6hjv5UiNnrPq73atQRFwuQb+
-	 f4h8aTPCxdvwiKhEVoXpGv5upTp27D4zUTeuEzYEgo3TdtAom1jqADtCTkA0ZVaHGFw==
+	bh=NRCxFvBXyqRw7SH/SJ9Qf0lrd6R+YOurkUaiDs8ygxc=;
+	b=MbsX/qRj6vRmkFUWCkAup0FdqGCqZJTSb5Cr1J9mqFj+cBFnL/1mo6nTDAck89EgjFWm
+	 /1hcj0/K4KTMGH5ms9u5BL2HNf1Qne0JRagYyffvOfYxSt7/N+lxXUhv1tRaQoRM+DA+U
+	 LZkYPInEeHtixNTAXWoiRAXHErOjsmjbb1h4M6Ls/qGAuELNp5G5/7aKIjHxE1DnfLSJ1
+	 L5zTbRkfwICj2boMXlTGRWzadzfEQxe6Mtqwjrb5DaNuJzWqrSJoIvMb9NwljR62RzDCv
+	 m3WqnjiA0SU4yCFKtQtxcb2tfYvxYITWSLyhkZVEaPauaj9utSvbO7+bfKTRx8ZcYZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTiWQYlc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YT+OUUey;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D1F606A32E;
-	Thu, 17 Dec 2026 12:30:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D71A2606A32C;
+	Thu, 17 Dec 2026 12:30:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTiWQYlc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11DED1F00936;
-	Thu, 17 Dec 2026 12:30:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YT+OUUey
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E25F11F01564;
+	Thu, 17 Dec 2026 12:30:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797510638;
-	bh=1mvylkd3RPkJlSg0t6rl4f+Jo/ZcCGBxpxTgU5QDxGM=;
+	s=k20260515; t=1797510649;
+	bh=NRCxFvBXyqRw7SH/SJ9Qf0lrd6R+YOurkUaiDs8ygxc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZTiWQYlcirCt6jq47Z6ApOhnJadV6NDFS6dTyBUxpHbwv5gdTVnoL/FlRFKUiLbQ9
-	 vxvaqjJZT2ix71aBO6VBqxLEylUsmDhp+lKC/E8aadbz3locgix0GZyGeecHDodLz+
-	 FZivwx+7UUSH6/N+QLdAGQTx7BjeN3mgpsTCvyYq/E/MV0vG633INDcPpBEvQch+yp
-	 H4hHEhh4TGHT2i0qBPpICecMXziWFjGbbaTyS+uq34M55ulvqK3+2YnubSkzIX1AcD
-	 56lmQMFzRjA0mmudCvIeUzYsEYI2jcYzU4XsLXGRtDo5wJoku00I5xkRVdKe4DthfV
-	 FXcMikHavxyrQ==
+	b=YT+OUUeyPFv+CoupVC7GVl673efJFXwxKI0TxwZzKLHHDzOmBA44FtTlwRaQ8IwVd
+	 sw/82POglpdf+NxPRZtVI+rVrqx4OqC1oljDTA6SHajmPnaefb+RP4TzQqoGWhfSw4
+	 XSKBvGUIR+6MJ4O45sB2vmXzPmOz4c+nS5fr27XEX2HJogBcljNQraXSSlBWCZjgE/
+	 tCUF47PEj8SoA5DRVHCWoer2KY1yio223wF0lmeSj0jE986lDAW762JykhLJqFsF7l
+	 pNSxx9hFIugiZZdlwlWtUnpzj8A/9rqWs5YBX33oaORBEAdTu8r6pZtbqh8WLaakhL
+	 /8OVrRMkMQhBg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Marcel Holtmann <marcel@holtmann.org>,
 	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>,
+	Maxim Krasnyansky <maxk@qualcomm.com>,
+	Masatake YAMATO <yamato@redhat.com>,
+	Gustavo Padovan <gustavo.padovan@collabora.co.uk>,
 	linux-bluetooth@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 5/9] Bluetooth: hci_debugfs: Reject vendor_diag_write() on unregistering devices
-Date: Thu, 17 Dec 2026 12:27:39 +0000
-Message-ID: <20261217122930.2573814-6-lee@kernel.org>
+Subject: [PATCH v2 6/9] Bluetooth: Cache parent socket inode for bt_seq_show()
+Date: Thu, 17 Dec 2026 12:27:40 +0000
+Message-ID: <20261217122930.2573814-7-lee@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 In-Reply-To: <20261217122930.2573814-1-lee@kernel.org>
 References: <20261217122930.2573814-1-lee@kernel.org>
@@ -64,75 +66,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-vendor_diag_write() checks HCI_QUIRK_NON_PERSISTENT_DIAG and invokes
-hdev->set_diag() without checking HCI_UNREGISTER under
-hci_req_sync_lock().  Once hci_unregister_dev() begins closing the
-controller and tearing down transport resources, concurrent writes to
-the vendor_diag debugfs file can either race into hdev->set_diag() on a
-closing/unregistering device or bypass the unregistration check on
-HCI_QUIRK_NON_PERSISTENT_DIAG devices.
+bt_seq_show() reads bt->parent and calls sock_i_ino(bt->parent) under
+read_lock(&l->lock) without any synchronisation against
+bt_accept_unlink(), which clears bt->parent and allows the listening
+parent socket to be freed.  Taking a reference on bt->parent inside
+bt_seq_show() is also unsafe because dropping the final reference under
+read_lock(&l->lock) can invoke sleeping socket destructors in atomic
+context.
 
-Acquire hci_req_sync_lock() before checking HCI_QUIRK_NON_PERSISTENT_DIAG,
-reject writes with -ENODEV when HCI_UNREGISTER is set, and keep the
-HCI_VENDOR_DIAG flag update serialised under the same lock.
+Cache the parent socket's 64-bit inode number in struct bt_sock
+(parent_ino) using WRITE_ONCE() in bt_accept_enqueue() and
+bt_accept_unlink(), and read it with READ_ONCE() in bt_seq_show() so
+the procfs iterator never dereferences bt->parent.
 
-Fixes: e04480920d1e ("Bluetooth: defer cleanup of resources in hci_unregister_dev()")
-Closes: https://sashiko.dev/#/bug/linux-0b2507c1-7b56-4f76-9943-ffd21ca17939
+Fixes: 256a06c8a85d ("Bluetooth: /proc/net/ entries for bluetooth protocols")
+Closes: https://sashiko.dev/#/bug/linux-404d8e27-42e4-4f2b-a25b-b97d69a6c66b
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v1 => v2:
- - Hold hdev->lock around the HCI_UNREGISTER check before touching
-   HCI_QUIRK_NON_PERSISTENT_DIAG in vendor_diag_write()
- - Rebase onto latest linux-next
+ - Rebase onto latest linux-next (no functional change)
 
- net/bluetooth/hci_debugfs.c | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ include/net/bluetooth/bluetooth.h | 1 +
+ net/bluetooth/af_bluetooth.c      | 4 +++-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/net/bluetooth/hci_debugfs.c b/net/bluetooth/hci_debugfs.c
-index 1af68bfc2257..5f35c5dcfe6d 100644
---- a/net/bluetooth/hci_debugfs.c
-+++ b/net/bluetooth/hci_debugfs.c
-@@ -1370,6 +1370,12 @@ static ssize_t vendor_diag_write(struct file *file, const char __user *user_buf,
- 	if (err)
- 		return err;
+diff --git a/include/net/bluetooth/bluetooth.h b/include/net/bluetooth/bluetooth.h
+index 777bc1a0336b..5d6947fa6e3b 100644
+--- a/include/net/bluetooth/bluetooth.h
++++ b/include/net/bluetooth/bluetooth.h
+@@ -499,6 +499,7 @@ struct bt_sock {
+ 	struct list_head accept_q;
+ 	spinlock_t accept_q_lock; /* protects accept_q */
+ 	struct sock *parent;
++	u64 parent_ino;
+ 	unsigned long flags;
+ 	void (*skb_msg_name)(struct sk_buff *, void *, int *);
+ 	void (*skb_put_cmsg)(struct sk_buff *, struct msghdr *, struct sock *);
+diff --git a/net/bluetooth/af_bluetooth.c b/net/bluetooth/af_bluetooth.c
+index 103d61d13fbf..5b8cf1463360 100644
+--- a/net/bluetooth/af_bluetooth.c
++++ b/net/bluetooth/af_bluetooth.c
+@@ -225,6 +225,7 @@ void bt_accept_enqueue(struct sock *parent, struct sock *sk, bool bh)
+ 		lock_sock_nested(sk, SINGLE_DEPTH_NESTING);
  
-+	hci_req_sync_lock(hdev);
-+	if (hci_dev_test_flag(hdev, HCI_UNREGISTER)) {
-+		err = -ENODEV;
-+		goto unlock;
-+	}
-+
- 	/* When the diagnostic flags are not persistent and the transport
- 	 * is not active or in user channel operation, then there is no need
- 	 * for the vendor callback. Instead just store the desired value and
-@@ -1380,12 +1386,9 @@ static ssize_t vendor_diag_write(struct file *file, const char __user *user_buf,
- 	     hci_dev_test_flag(hdev, HCI_USER_CHANNEL)))
- 		goto done;
+ 	bt_sk(sk)->parent = parent;
++	WRITE_ONCE(bt_sk(sk)->parent_ino, sock_i_ino(parent));
  
--	hci_req_sync_lock(hdev);
- 	err = hdev->set_diag(hdev, enable);
--	hci_req_sync_unlock(hdev);
--
- 	if (err < 0)
--		return err;
-+		goto unlock;
- 
- done:
- 	if (enable)
-@@ -1393,7 +1396,10 @@ static ssize_t vendor_diag_write(struct file *file, const char __user *user_buf,
- 	else
- 		hci_dev_clear_flag(hdev, HCI_VENDOR_DIAG);
- 
--	return count;
-+unlock:
-+	hci_req_sync_unlock(hdev);
-+
-+	return err < 0 ? err : count;
+ 	spin_lock_bh(&par->accept_q_lock);
+ 	list_add_tail(&bt_sk(sk)->accept_q, &par->accept_q);
+@@ -264,6 +265,7 @@ void bt_accept_unlink(struct sock *sk)
+ 	list_del_init(&bt_sk(sk)->accept_q);
+ 	sk_acceptq_removed(parent);
+ 	spin_unlock_bh(&bt_sk(parent)->accept_q_lock);
++	WRITE_ONCE(bt_sk(sk)->parent_ino, 0);
+ 	bt_sk(sk)->parent = NULL;
+ 	sock_put(sk);
  }
+@@ -870,7 +872,7 @@ static int bt_seq_show(struct seq_file *seq, void *v)
+ 			   sk_wmem_alloc_get(sk),
+ 			   from_kuid(seq_user_ns(seq), sk_uid(sk)),
+ 			   sock_i_ino(sk),
+-			   bt->parent ? sock_i_ino(bt->parent) : 0ULL);
++			   READ_ONCE(bt->parent_ino));
  
- static const struct file_operations vendor_diag_fops = {
+ 		if (l->custom_seq_show) {
+ 			seq_putc(seq, ' ');
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
