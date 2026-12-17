@@ -1,101 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526358;
-	b=MBYICpNN2MWDDNaVzxV7OYsmf6EGsA3/HqPri/+8gCSYsCFmruwlxYWRjuhz02zy50Cs
-	 3OGQWbgYLeEFdvmnl5IE7ILGWIVPykL0j9odq92OQzr2xTzRocVlTDRM0qLunPXvMoIj4
-	 KS9nHkIygXiFX9ZTa2B2zkKEJU0n+DWAb7jBaGy7LOOu01GM7+N4Wz7SCsM+4LKvT337b
-	 MkrCCIWZvjEM2KVYiZc5jh7jldZHsQ368NbLxyy729vUl6uKIGGrB7mUy3EZGuVYo/IxY
-	 c2vCeZjj0+C0+Rk/KHl/+b6PBIiCQRR2SayFmajYxqU+48YxUbU647oARSQ/UJkONSg==
+	t=1797527118;
+	b=rOMyM1fpHiJeo614+x5c+mHlKwfW0kumj7whuBWMiep4MGfyn6mKZeRmUhTHPBno4Oyj
+	 K26c4ftu1cgJFc0Yrz3tYg28A7KIcejLD6zmQDGXSMex95XHitIXFiaPR9vWwAvqeXwg6
+	 K8jzf9TDFYMvRY7+mRc9WR71ZZhcVHlmekQEacUkYSEpxyZorpcmN7nJfd0nCR9o0+9an
+	 H3s6M4ibbeO4ODIFGPrpTpfUEj5rwDIuiy0hmwOLCthR/AVuDPqSUMa7kp3kqNIV04e63
+	 ZVXD7sbd5yRi2vtVQrUmMnPldDRi4XxJylqcUNufb49dpYisTIUodx3I1WHEaFqbSHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526358;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PEgJlFWyecu6VRgOQXW0AQ+3hubcTKFQXn3JliSRXv8=;
-	b=sVkCF7zxEBVQrw2rJgSy4+MD5uqYTBegPHuSm8LcwjvngAl8eWkw31F+NlQXqJdeCFkd
-	 m5iI2nxKQX7rX88iOW9WANHT5x9pm73KaKpNlBkU7ben/uNPKslHwmxB96DrusyRp8o8P
-	 TtDaLlVbMSKrvmK7nLuU8qKQiUiOqj/+fZzTp1A/GypM1CD/UdUEfMt6cRjG6YV96pE18
-	 9yhTtG02tYh8sM/PdRyQZKYoaM+xtayWvW8SMDlO6CBsrApYptmQOxZ4imCjffyAz0aCK
-	 aoCQHlofgBe66FD7riO5eWWkqDEoCyGw+9j/x9dQm4lKCi5jR1/tP1k59TEvx9SNwOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527118;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=ngPbT3OL6vbSmMw7p+6myiEBcTQ9xvMKgUUR4nioS5U=;
+	b=NOXJPB7wCa8j/E1+j/OBOmrCZ98eUaJzXOAbmrml1EX4ByNyVMuSeH7ByOsG9ULNVwS6
+	 pvu5D9NYfJQl6OUNyg1fBz/PalYmgLDnfQ7p2K9LbW5XdehD9lZ97BZyafSjE4teYGZ8i
+	 sWZEwJEFMX+yaY4kempnyHtzdVosBx4nVaHvl4r/+UyRXc6lc0LKieqjiPej0S90zg5Ew
+	 JR6clLRxv33U1kKmDoFeHVhh++u90qZD5cb8hwtqSRS1bKir1Q+72RC3l716HLx5Hdt+r
+	 TNLh/mcuu1WdJ5RhBqLmzAwqkHcMGG5jXDwcAgOwkfhSTnpIxJuBk6R8OEKDmeZMisA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=obTpj1JV;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lQeWwi/1";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88D51606A329
-	for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 16:52:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88D51606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 593CB606A337;
+	Thu, 17 Dec 2026 17:05:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=obTpj1JV
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-33fb4680717so11938eec.1
-        for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 08:52:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797526356; x=1798131156; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PEgJlFWyecu6VRgOQXW0AQ+3hubcTKFQXn3JliSRXv8=;
-        b=obTpj1JVsmKLSeOw7XaRXJz/elyYlASFXKjqe7ylQFigM+TSZy3VtAvj6sY04eqg3E
-         1Ap0zZtyk1fGTPS/YQ/k1KuAZ3k2gRwpx97/kslcJTqYAerlkSaQCKl2jHEWX8NpFBUE
-         e+AsLKpa9ztPGQzBLHBTQJ8ALuNp646tt2q25a0iME4jsrkp87hJGc5WhRdxDFYAEB3Q
-         Oy+0BJA3YZZY123iM991rL4ErjLfArUWTIGJuTVtpWaZ0E6bQ5gde8GLKUsUfhkFEgt4
-         dERD+mCY0BYC8NYh3Cfy1fkr50GWyOn330wziRViNLVCb07TBWPcg3tDw4y01lP03iIn
-         0W4A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797526356; x=1798131156;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PEgJlFWyecu6VRgOQXW0AQ+3hubcTKFQXn3JliSRXv8=;
-        b=MYlEgrI0no7iXk0cr5Z6V70QVdJDWCsHomW/ugkk+vDO80ZUS1/ftLgqxusBlpWej2
-         3VzdwJLewlKSpwH15goPFCLP9ubWuTAsncToyugXmXav5XRicmZrDvre/gAMVWLNjein
-         33+AVy3ledtQKRBvOODQfhCbGLomqwhj+VV8mSQgCdnOxuBhvOPSijyfNF8TGUCzL+PR
-         hqmQuEZhuVp3BugZShYGJ5b+7IiYo9qkBHwXtgiTOIUA7D8KxZu+1lCO8IIpCWCJYxY4
-         1KudEZVxfTI0tWOjwbn6rUvfUu+6T9+ldyLJ86bqBNPpS7gUEuni8PbPFrKEZgGCLEei
-         janQ==
-X-Forwarded-Encrypted: i=1; AL+hErGpsx1m5tZfYuMR1ISyVzxGsr0QjMxpBbhaNd2PiQrObQpipkm4zBvhu/rP9ZfLUOw+VeZSOHXm3TadL61/x60=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGh7WvC8SAp/jLP1+yKKNNHw52r6pls/OXw6AKPyEdoOlvJZbxT
-	UGh+yBeFRfJaNjw1xHgHzujVpZlsb9A898NbjW2CZBLcMNiapQnA7myU
-X-Gm-Gg: AZFdTZdwc9jOhAcCk5rIasXAXba2A4qsduRhetYSgpyyMQyXa/QbjI30i54VPfW2uYi
-	fX30r0vyQcRvrBDfU4ycNmeV3XDt/6HX6vILgcVZj3sYbUMZTXwKb3lNkSuKptZ26nXjTKOBuiD
-	jU8+FqHsrJcoAY0sP/ZIaDwpQNDXKn1YPV5FaJEdkoMMMsmKGvCSLQzsDazMRUZt1h3wOPYo8LG
-	W5V48vZtodLnE20XKNLgl07uu83bRhsu0ET9k2Yw/fVlSS4Yf2R/HZ4aPYCGE3ESnJKrT94INql
-	wzWU76Aida9/SO1VVHiD+DZqfC9mark5WVBonsDDcg4/WvlStFNFJEWQ5X6H7n+ZReA6ghaxQdj
-	KZhEBqbntI4oSX1ZhDdWkMNBVv/mB7/ky/9tPrKgfiUBwKNTrltvP8me+dJ/1UpQiknLXcDQhyi
-	QZ0gQNGPz/wPh4HkQ9eiqPLkwlwMSnc++2Kz71I3b6eixURG+Av2h5il4OGVf9kg9jZbJPhlbgo
-	Equi+ZbwXh8EF4NuJ8heClakEKrx1XL+YqjL1I0672twgiPswmMgGX6DpkVAvuHm0Y0N9NuiIC/
-	mtxaPfG6KqHf1Bv9yb4BGA7Qg5wn8Fnq3aew4Y1J7gigy0YXgLIognPoOG1p2Zs8XlL3W4EnLPJ
-	d4WoyA2E0ni5DRQVOdUr0
-X-Received: by 2002:a05:7300:7b92:b0:382:8358:9e03 with SMTP id 5a478bee46e88-38a725d9be0mr3159413eec.17.1797526356499;
-        Thu, 17 Dec 2026 08:52:36 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7f6csm22408543eec.10.2026.12.17.08.52.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 08:52:35 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Hugo Osvaldo Barrera <hugo@whynothugo.nl>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQeWwi/1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 787241F000D9;
+	Thu, 17 Dec 2026 17:05:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797527118;
+	bh=ngPbT3OL6vbSmMw7p+6myiEBcTQ9xvMKgUUR4nioS5U=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lQeWwi/1dz0mjnWi8ZR6OU4LaWlKQ+1WQeuXyV/ahpE4pr4xFHFdWqRr5nthVRy/6
+	 mHo+gjSLIvyLSnh7oxRcu3xhC0xN0nRYdcSwoXeOpTn7Af3EFCEtTS5nyxIwKOXxLa
+	 lZ6+mGB2/Qzm39oTNNphif4WiISkUYXnFRgGXPAsZAiqk9Owf1TTYNcfYKi5cIuWwu
+	 4zaZQXwo7vK/rV4hjMGA2dbN2YCrR63LDlwxTsX3tqrMf9bfX4Uo6EoYGvqgqMEsu6
+	 YbP4Cza7RSXyw/FAsl6+RsKJlhVwEzZbCoH0fpokTIwU4x2VXrIaEN8NZbE0BecbKN
+	 e9XIOyyc+pnBQ==
+Date: Thu, 17 Dec 2026 17:05:12 +0000
+From: Lee Jones <lee@kernel.org>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-kernel@vger.kernel.org,
+	"Gustavo F. Padovan" <gustavo@padovan.org>,
+	Andrei Emeltchenko <andrei.emeltchenko@intel.com>,
+	Gustavo Padovan <gustavo.padovan@collabora.co.uk>,
+	Jakub Pawlowski <jpawlowski@google.com>,
+	Johan Hedberg <johan.hedberg@intel.com>,
 	linux-bluetooth@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Weihong Guan <weihong.guan@gmail.com>
-Subject: [PATCH v2] dt-bindings: bluetooth: brcm: Add BCM43752
-Date: Thu, 17 Dec 2026 16:51:57 +0000
-Message-ID: <20261217165157.2284544-1-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	Marcel Holtmann <marcel@holtmann.org>,
+	Masatake YAMATO <yamato@redhat.com>,
+	Maxim Krasnyansky <maxk@qualcomm.com>,
+	Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>
+Subject: Re: [PATCH v2 0/9] Bluetooth: Fix L2CAP, SMP, and HCI issues (batch
+ 2)
+Message-ID: <20261217170512.GZ87716@kernel.org>
+References: <20261217122930.2573814-1-lee@kernel.org>
+ <CABBYNZJ5NxUmbLNOcTA9YqqbuYNO6_PTW=A4gNf2R0dRutv1oQ@mail.gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -105,53 +68,104 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CABBYNZJ5NxUmbLNOcTA9YqqbuYNO6_PTW=A4gNf2R0dRutv1oQ@mail.gmail.com>
 
-Document the Bluetooth part of the BCM43752, as found in the AP6275S
-module. It needs no driver data of its own, so allow it with
-brcm,bcm4329-bt as the fallback, like infineon,cyw43439-bt.
+On Thu, 17 Dec 2026, Luiz Augusto von Dentz wrote:
 
-This takes over an earlier posting that added the compatible to the
-driver and the binding: the review asked for a binding that permits a
-fallback instead, which makes the driver change unnecessary.
+> Hi Lee,
+> 
+> On Thu, Dec 17, 2026 at 7:29 AM Lee Jones <lee@kernel.org> wrote:
+> >
+> > These issues were reported by Sashiko.
+> >
+> > This v2 series addresses the review findings on the second Bluetooth
+> > batch, rebased onto latest linux-next.
+> >
+> > v1 => v2:
+> >  - Rebase onto latest linux-next
+> >  - hci_conn (patch 4): release params->conn before overwriting it in
+> >    hci_conn_params_set() so a replaced scanning connection reference is
+> >    not leaked
+> >  - hci_debugfs (patch 5): hold hdev->lock around the HCI_UNREGISTER
+> >    check and HCI_QUIRK_NON_PERSISTENT_DIAG handling in
+> >    vendor_diag_write()
+> >  - hci_sync (patch 7): keep routing BIS/PA links through
+> >    hci_disconnect_sync(), fall back to local cleanup for non-BIS/PA
+> >    connections with an unset handle, and disconnect connections that
+> >    acquired a handle while cancelling or rejecting
+> >  - SMP IRK list (patch 8): update existing IRK entries in place under
+> >    irks_lock (mirroring link_keys_lock in commit e428ab70fb33) so
+> >    readers holding hdev->lock across sleeping points cannot observe a
+> >    freed entry, make hci_add_irk() void, and call hci_remove_irk()
+> >    after releasing l2cap_chan_lock
+> >  - SMP LTK list (patch 9): make hci_add_ltk() void, copy immutable LTK
+> >    fields under ltks_lock, remove the newly added LTK on OOM in
+> >    smp_notify_ltk(), unlink active SMP LTKs and run hci_remove_ltk()
+> >    after l2cap_chan_unlock(), return key encryption size by value from
+> >    hci_conn_key_enc_size() under rcu_read_lock(), drop stale
+> >    identity-address duplicates, use kfree_sensitive(), and document the
+> >    locking rules
+> >
+> > Cc: "Gustavo F. Padovan" <gustavo@padovan.org>
+> > Cc: Andrei Emeltchenko <andrei.emeltchenko@intel.com>
+> > Cc: Gustavo Padovan <gustavo.padovan@collabora.co.uk>
+> > Cc: Jakub Pawlowski <jpawlowski@google.com>
+> > Cc: Johan Hedberg <johan.hedberg@intel.com>
+> > Cc: linux-bluetooth@vger.kernel.org
+> > Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+> > Cc: Marcel Holtmann <marcel@holtmann.org>
+> > Cc: Masatake YAMATO <yamato@redhat.com>
+> > Cc: Maxim Krasnyansky <maxk@qualcomm.com>
+> > Cc: Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>
+> >
+> > Lee Jones (9):
+> >   Bluetooth: L2CAP: Set LE flow control mode for unbound LE CoC
+> >     connect()
+> >   Bluetooth: L2CAP: Unlink BT_OPEN child sockets during teardown
+> >   Bluetooth: SMP: Protect conn->smp lookup in smp_conn_security()
+> >   Bluetooth: hci_conn: Acquire connection reference when reusing
+> >     scanning conn
+> >   Bluetooth: hci_debugfs: Reject vendor_diag_write() on unregistering
+> >     devices
+> >   Bluetooth: Cache parent socket inode for bt_seq_show()
+> >   Bluetooth: hci_sync: Validate conn by pointer in hci_abort_conn_sync()
+> >   Bluetooth: SMP: Serialise identity_resolving_keys writers with
+> >     irks_lock
+> >   Bluetooth: SMP: Serialise long_term_keys writers with ltks_lock
+> >
+> >  include/net/bluetooth/bluetooth.h |   1 +
+> >  include/net/bluetooth/hci_core.h  |  26 +++-
+> >  include/net/bluetooth/l2cap.h     |   2 +
+> >  net/bluetooth/af_bluetooth.c      |   4 +-
+> >  net/bluetooth/hci_conn.c          |  47 +++++--
+> >  net/bluetooth/hci_core.c          | 138 ++++++++++++++++---
+> >  net/bluetooth/hci_debugfs.c       |  16 ++-
+> >  net/bluetooth/hci_event.c         |  57 ++++----
+> >  net/bluetooth/hci_sync.c          |  48 +++++--
+> >  net/bluetooth/l2cap_core.c        |  57 +++++---
+> >  net/bluetooth/l2cap_sock.c        |  24 ++--
+> >  net/bluetooth/mgmt.c              |   8 ++
+> >  net/bluetooth/smp.c               | 219 ++++++++++++++++++++----------
+> >  13 files changed, 474 insertions(+), 173 deletions(-)
+> >
+> > --
+> > 2.98.0.rc1.278.g4ba0cf19fe-goog
+> >
+> 
+> Sashiko flagged more problems:
+> 
+> https://sashiko.dev/#/patchset/20261217122930.2573814-1-lee%40kernel.org
+> 
+> I suggest you to move the clean ones to be in the beginning in next
+> version so we can start merging them since it takes quite a few tries
+> to clean everything with sashiko nowadays.
 
-Link: https://lore.kernel.org/all/20260628095500.29810-2-hugo@whynothugo.nl/
-Link: https://lore.kernel.org/all/20260629-cope-hazing-0523f9387b0b@spud/
-Cc: Hugo Osvaldo Barrera <hugo@whynothugo.nl>
-Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
----
-Changes in v2:
-- sent on its own, out of the YourLand CodeBook series (Heiko: some
-  trees apply a series whole or not at all)
-- subject prefix as the file's latest commit; no change to the patch
-- Link to v1: https://lore.kernel.org/r/20261216135757.2179563-4-weihong.guan@gmail.com
+This is all very frustrating.  Sorry for this.
 
-Sashiko noted on v1 that with brcm,bcm4329-bt as the fallback, the
-allOf rule on reset-gpios doesn't reach this compatible; the same holds
-for the existing infineon,cyw43439-bt. Tightening that is a separate
-change.
+Sashiko runs clean locally before every submission!
 
-The patch was written with the help of an AI coding assistant (Claude);
-I reviewed it, ran dt_binding_check on it, and the board runs
-Bluetooth with this compatible (on the fallback's driver data).
-
- .../devicetree/bindings/net/bluetooth/brcm,bluetooth.yaml        | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/Documentation/devicetree/bindings/net/bluetooth/brcm,bluetooth.yaml b/Documentation/devicetree/bindings/net/bluetooth/brcm,bluetooth.yaml
-index 5c44d84591..82890f5fc7 100644
---- a/Documentation/devicetree/bindings/net/bluetooth/brcm,bluetooth.yaml
-+++ b/Documentation/devicetree/bindings/net/bluetooth/brcm,bluetooth.yaml
-@@ -17,6 +17,7 @@ properties:
-     oneOf:
-       - items:
-           - enum:
-+              - brcm,bcm43752-bt
-               - infineon,cyw43439-bt
-           - const: brcm,bcm4329-bt
-       - enum:
-
-base-commit: e3671e6b14eca4a112a8f4ea8bc6e43b31f5131a
 -- 
-2.47.3
-
+Lee Jones
