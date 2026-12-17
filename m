@@ -1,85 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797463210;
-	b=hwG3/vinpPvdzcDEIMrik3Wg5Jr+tuVjgwG8Kas2/EIa/s4oVbRv2LI+QKgWSrwrA/w1
-	 cOk+G0NotQO5iMDGzgA7KaPUhnCx9kV4ZQhxFXk5vtBDUtJ3aROfh41mNM1ZeNV7Kn2/g
-	 2Jw1DKw9VTymCoEMa59Xvfnoy4IepuPBAayWzccC5aNJOQVSriWpwuqJkzsScASb1QXbz
-	 gW4KNe8xtwA4TK81pIcOySubTdQt27ogcdVtE9trxZlYP+yfTsOIf43rX5AfsThIStaAF
-	 dd/WPkvsCWFKX9goWhxMfD+WHFk0YyGqipVthV8aqRwld15/Kq5/fYmA69k111lcUMA==
+	t=1797468346;
+	b=f+a9ujUXzPwfrjJbrgu0hXZCGWa3+8+k+NntvO6dqJ4sFlLYkgYBjgnewNrcNtHHUSGS
+	 Fr//BDjZEi3jZbuX4wmphAtA+HAJn4trhrjMmS7oWr4W7P/vyXEaKmbs4VhBw1gYSEN89
+	 YMQS4gdme7L90G5rLmv2cz0LMmIx8viitp1p7pbR1uait41Yw2HwpWE93wgNFVIgmqpCa
+	 JxUJJxGpRIFUN1sVEBzo/V+uD5R/1eI1INJ62h9mnZ7n1jQqgZGrKATNcCiwR63bRj+Q8
+	 4MKSf2ubbswjvUJ4zEs8i8DdQi+xOMk+E2NLhO5KM88XHhDCv0LUrYZa40eCNAxAsPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797463210;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=vp/wGsSnMYtiyXAn7LfhSzXiLDuPvaqzquk5ym8yq5U=;
-	b=hzZgolezhtWSjnjDGU15li5tCr4WD8rzYq1l/e+W3PKktQx6gCyaOA7Wz6kTggh7mQw/
-	 +gU2ZjpIYLXvo10F0GqWl4pM8WnjdalYwuAXwFTAaIIzzm2T7lGyawlymMc6Usaz6xFTQ
-	 Tar4optUI5JlVSkaEkhdlhXbWQVrdWeaq3GiMpEyi9zkmCuMqJG+sYf5m+8g8USAaPOLI
-	 LpDlie0sdCohYgnhNFIcxAURkT4rJL8uuKy8g+x1RtkgHy0s0BSmto8niTUYYASCB8Zp+
-	 gNo0k5AX0zUYqPzfRWHkRCQoXba5z9ie2+HsegUaKsQIWRdMx1zaLkj4VEQwb8A/4HA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797468346;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=l52uej+DtdGyc68rd8rcU1NQE4qWlX9sBXnbUFfBDxQ=;
+	b=Lc+9MXFCld0nwh9NRUl3VN6DPw0xVi4RDIUNW7xY4ihrF77eaKAWntAQ08q2I1deBwEW
+	 hUVQLOtUz7vnlNnKINNShfJJKTU3tgL3aQIF+QgMtziitqHp6xwvqZlEz4v6ZoL7fhari
+	 Tk91RdAj9p0j0vyaR93Y5h5mv1B7H1nChNIl+sefk1j4jd18745RBOB2dx36UwmxbiC+S
+	 TOe+K6Om9PTLggwxiLIDT7hL6y0czjjkppbibFk41ZUOiPF+fYo4QOjVVp5Ol/5J8YoHp
+	 zv6TiWeNUQl/KoArCNsz14AIdTzJbF+qPmpSZXUTzJWfHa+rqarmLGgT1x3zHbM02VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xCLiNqbB;
-	arc=none smtp.remote-ip=209.85.160.177
-Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19209606A320
-	for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 23:20:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19209606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Mte4lyPP;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ADBBE606A31D;
+	Thu, 17 Dec 2026 00:45:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADBBE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xCLiNqbB
-Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-5569551d19dso5886861cf.0
-        for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 15:20:09 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Mte4lyPP
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797463209; x=1798068009; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=vp/wGsSnMYtiyXAn7LfhSzXiLDuPvaqzquk5ym8yq5U=;
-        b=xCLiNqbBBcvzY89heBwFarhJMyURAa+5yYeBDxSBZZhfRjCh6EafMQ4yPG1ojFpngg
-         pXJDnY8rUXLEFZRCDtMidKo7eHuVlay3gV/vPMivcao3Z6J6dpk3OX7DW/+6EwhA8K3s
-         OcFsfK92ftLPZcNX4sM1a+jB//+aTKOhpCO7I3fvLrYohTn4w8dULb6Jn48wGWDAPnxR
-         daaFbVyvWkBG0dC67MHoz4X6cqsSE4fKHETMavqh1TID3oHNCAYufaePA9xO02IP/EHu
-         YxJ/PRVRHR+XgjVVsfseSkcgdNUg9/zumkAVQFWQcOlbpLWj6JUxGiK/pFp5WgefiT0A
-         qDqg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797463209; x=1798068009;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=vp/wGsSnMYtiyXAn7LfhSzXiLDuPvaqzquk5ym8yq5U=;
-        b=YrG+aKjJQkVcsyXy23ehl1P4KPIWaGG37GITB9hIeX6ZPlSxYgKaRGiE29e9bomy+u
-         4CaAOSD/X8uQQqeSMvGy+PlaUE20cHHPBrHk/1TOtPLCAgP7/e33Lttn9sk+EpGfQDO/
-         L5jWR4DDH5iBj8ghfPSwphCRNu9rpSlPYV9WRXd6Ywrjk42T9GfX1eEVrP0wAkjQwAIi
-         tv9NFTdNl/a3Vn0L+V0uWVol19j3Taak3MjmSVKNsZJm2tjpl2BRaoFTRWhP7dhu/gT9
-         VMjI/V9bSfOOvR70q+LDBJSg1LHF7RhoYn1kdnFUFOIEOePfToCwhAWrHBO+OzxdsFSD
-         H3RA==
-X-Gm-Message-State: AB4q+uGwVF9nteX4EepdPlMw06y1IKyiS9Fws32EyDzYFZEsBuAL9qtw
-	fr5Gon32e5WKZBdxpM+TDf7RyNwnp3D9D8DDGIooZNcl3QfwXOKTSJUzsoDnmw==
-X-Gm-Gg: AZFdTZeOozlUTd6lnpJyrDytCMifjTmzTGduYby83GlhHwLKSWIYLkE20jWNPQGuqDZ
-	8MOMmgSF97atSOPB7+S5F2DcaI5fBsKn/4guqC1MFSlp+SbdgxThYd/UuFYWh2OK5Hed85ebJMt
-	1dogpcL9kXIP98DNxwutUFtjdk8FYl6QslI2frRWnuRLxGBJgHC+EM2vvHNJpkU51GZ8ZRY+iIx
-	ipffsuh0fQONwLGFK/YAreUx+Tsq7Yta41vI22OagT+Dur0sHH+GkGsex7QmCLlVnyjDIwhGIJH
-	/PlQ+Rjt/k40meC2IROHR5OEY21XPgH9H+LtJmQ+T2Hu+yISFB7D1i5A3Ejar/2hTuhQiHVLDf2
-	/UmZ9lM1MEKSBgGENcLmBZrk0HD1nR3NNW/O8wJuTmHi4FCt8Z/CsDLlPkEl0GIMFLghlxsn7V/
-	4WSg7lSoi6lDdZPFZRlXL/CXDyFE9gJ7Xy+XQ5U8pKizDFM0yQg8hy5rYdFJvy2NSKDCUQIi/be
-	Wbw6Sr1AFmMpSQobGyYSFYwgE1TIxSAp1lqEtsVQ+03eTimSf+3a95PPcIqC8Nw4dukoU/P7kN7
-	0sqIqLHF+z8Akrn+vhD+mLLRYpWm
-X-Received: by 2002:a05:622a:1650:b0:55d:3347:813a with SMTP id d75a77b69052e-56048cce659mr27443781cf.27.1797463208674;
-        Wed, 16 Dec 2026 15:20:08 -0800 (PST)
-Received: from [172.17.0.2] ([20.55.15.104])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e0b170dsm31011441cf.18.2026.12.16.15.20.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 15:20:08 -0800 (PST)
-Message-ID: <6b231ca8.c65c6f2c.1ca974.f36e@mx.google.com>
-Date: Wed, 16 Dec 2026 15:20:08 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============3014954005347561072=="
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=l52uej+Dtd
+	Gyc68rd8rcU1NQE4qWlX9sBXnbUFfBDxQ=; b=Mte4lyPPdYJatqzoE4/UXRlR43
+	7dpsIucVEB7KYLDrrm3nOCeloHG5F7PLZdo2G6iAnPtu3C7tHfBxYkoYqW7RKoMe
+	OXKR/L+gYpPzumnTJi3g2HoRHL7Pxdx3vRypA7pK2Cx2C4TIJMjbwjI46KWykNvi
+	paYRtDD5Fih2MEOtw=
+Received: from xuqianhui.ustc.edu.cn (unknown [114.214.190.185])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgBn1CipMCNrdDZwAQ--.1191S2;
+	Thu, 17 Dec 2026 08:45:35 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	linux-bluetooth@vger.kernel.org
+Cc: Bartosz Golaszewski <brgl@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Balakrishna Godavarthi <quic_bgodavar@quicinc.com>,
+	Rocky Liao <quic_rjliao@quicinc.com>,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v6] Bluetooth: dt-bindings: qcom,wcn7850-bt: add WCN7861 fallback
+Date: Thu, 17 Dec 2026 08:45:29 +0800
+Message-ID: <20261217004529.1011194-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,66 +66,107 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, pashpakovskii@salutedevices.com
-Subject: RE: [v1] Bluetooth: hci_event: keep unrelated replies from waking event waiters
-In-Reply-To: <20261216170531.409171-1-pashpakovskii@salutedevices.com>
-References: <20261216170531.409171-1-pashpakovskii@salutedevices.com>
-Reply-To: linux-bluetooth@vger.kernel.org
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgBn1CipMCNrdDZwAQ--.1191S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxCr1xWr1ftF4rXry8Xr17Awb_yoW5XrW5pF
+	W5JFs5urW8Kr12q3y2ya10kayrX395urW5uryUJ34fZF90gFs2qFWUKwn5AF15CFZ7JFW3
+	KFWjqry3tFn5C3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9mb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
+	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r
+	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kI
+	c2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_twCF04k20xvY0x0EwIxGrwCFx2
+	IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v2
+	6r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67
+	AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IY
+	s7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr
+	0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jwiSdUUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREDB2shzaVpSwAvs7
 
---===============3014954005347561072==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+WCN7861 runs the WCN7850 UART protocol and needs the same regulators, so
+boards list it as a fallback pair.  The fallback is usable: with the
+required firmware-name the driver loads the given NVM and rampatch files
+instead of the WCN7850 defaults, the same way QCA6698 boards use
+firmware-name with the WCN6855 compatible today (86029c6025292).
 
-This is automated email and please do not reply to this email!
+firmware-name is mandatory for that pair: without it the driver loads
+the WCN7850 default firmware images.  Two entries are required because
+the driver reads firmware-name as an array of two strings and falls back
+to the WCN7850 rampatch when only one is given.  File names are bare
+because the driver prepends "qca/" to each one.
 
-Dear submitter,
-
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1245768/
-
----Test result---
-
-Test Summary:
-CheckPatch                    PASS      0.79 seconds
-VerifyFixes                   PASS      0.12 seconds
-VerifySignedoff               PASS      0.12 seconds
-GitLint                       PASS      0.33 seconds
-SubjectPrefix                 PASS      0.11 seconds
-BuildKernel                   PASS      31.57 seconds
-CheckAllWarning               PASS      36.24 seconds
-CheckSparse                   WARNING   39.41 seconds
-BuildKernel32                 PASS      32.36 seconds
-CheckKernelLLVM               PASS      33.97 seconds
-TestRunnerSetup               PASS      787.50 seconds
-TestRunner_l2cap-tester       PASS      16.01 seconds
-TestRunner_iso-tester         PASS      13.49 seconds
-TestRunner_bnep-tester        PASS      3.17 seconds
-TestRunner_mgmt-tester        PASS      90.19 seconds
-TestRunner_rfcomm-tester      PASS      4.60 seconds
-TestRunner_sco-tester         PASS      5.73 seconds
-TestRunner_ioctl-tester       PASS      4.73 seconds
-TestRunner_mesh-tester        PASS      4.53 seconds
-TestRunner_smp-tester         PASS      4.46 seconds
-TestRunner_userchan-tester    PASS      3.27 seconds
-TestRunner_6lowpan-tester     PASS      4.54 seconds
-IncrementalBuild              PASS      29.83 seconds
-
-Details
-##############################
-Test: CheckSparse - WARNING
-Desc: Run sparse tool with linux kernel
-Output:
-net/bluetooth/hci_event.c: note: in included file (through include/net/bluetooth/hci_core.h):
-
-
-https://github.com/bluez/bluetooth-next/pull/1394
-
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
-Regards,
-Linux Bluetooth
+ .../net/bluetooth/qcom,wcn7850-bt.yaml        | 26 ++++++++++++++++---
+ 1 file changed, 22 insertions(+), 4 deletions(-)
 
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line and checked every claim against the tree; the
+design decisions and any errors are the author's.
 
---===============3014954005347561072==--
+diff --git a/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
+index 8108ef83e99b9..ad811ed28c4f4 100644
+--- a/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
++++ b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
+@@ -4,7 +4,7 @@
+ $id: http://devicetree.org/schemas/net/bluetooth/qcom,wcn7850-bt.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
+ 
+-title: Qualcomm WCN7850 Bluetooth
++title: Qualcomm WCN7850 and WCN7861 Bluetooth
+ 
+ maintainers:
+   - Bartosz Golaszewski <brgl@bgdev.pl>
+@@ -13,8 +13,14 @@ maintainers:
+ 
+ properties:
+   compatible:
+-    enum:
+-      - qcom,wcn7850-bt
++    oneOf:
++      - items:
++          - enum:
++              - qcom,wcn7861-bt
++          - const: qcom,wcn7850-bt
++
++      - enum:
++          - qcom,wcn7850-bt
+ 
+   enable-gpios:
+     maxItems: 1
+@@ -73,6 +79,17 @@ allOf:
+   - $ref: bluetooth-controller.yaml#
+   - $ref: qcom,bluetooth-common.yaml
+   - $ref: /schemas/serial/serial-peripheral-props.yaml#
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,wcn7861-bt
++    then:
++      properties:
++        firmware-name:
++          minItems: 2
++      required:
++        - firmware-name
+ 
+ unevaluatedProperties: false
+ 
+@@ -80,8 +97,9 @@ examples:
+   - |
+     serial {
+         bluetooth {
+-            compatible = "qcom,wcn7850-bt";
++            compatible = "qcom,wcn7861-bt", "qcom,wcn7850-bt";
+ 
++            firmware-name = "nvm.bin", "rampatch.bin";
+             max-speed = <3200000>;
+             vddaon-supply = <&vreg_pmu_aon_0p59>;
+             vddrfa0p8-supply = <&vreg_pmu_rfa_0p8>;
+-- 
+2.53.0
+
