@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797531643;
-	b=WCQpjr/OZMfUMJW5N2ZDGp3RUb6+Hu2K9Q4AF7xQDHFBPscOt9nDKry4hNz9R0bRGPLs
-	 dIMkGVUpwl9CAz0+HGTRNyn9YNobZRaIo+EeFfLdS9BLK8o9iPh5hmyGrDcyeLUd1sgwJ
-	 /KXJpNe2FVautOSWKeOiLNWacPRmbnDr4DUSCl5LOz9FZwDMxGQKLyg4AQ7jgzS0Yq6qa
-	 7dkwYYG1zQOUeRKHXk1HfQC0mt52fbB7VK43p9xIhcArhYRUlRvjyht3CdGEu+s4ZGQyc
-	 hkQxrBr1eygtsTvKLzRn/rRQ34uSQ3TOUJPilXEa332lOKtDAobkiTFU/c9SWfllG5w==
+	t=1797531644;
+	b=OywVLJZPY+9U7mpLCIr1pQreVPQDGfYo2xqnZOeXtyBhedMbFnLMVVVIqSECErmffSt9
+	 ZtZ+n2Jbk3Mnl37yAyxOifvCAvf3t0WHlrAPY0pQal0agSU0uwLeFoaOPMRcsz/M/3fvJ
+	 aHIiz3M3Mozu0/5SfO+OPF4llrBFGjvvby/ZadeyvfcG2bgKdrZTJxv2co67nTt0lkKpA
+	 PsXtiW5RgeoRVLnuSH/VuoSaeU1VCfl5HehyYSnYCeLGEReIw09m1eO7iIdGlwZvlb4Lb
+	 6FixEX+9hgRz/WHof+9xyloWaj8KO2hlMhMc6nZpzBAtiLKqez47Fmunvqx5tr0ZsgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531643;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531644;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=AMghWHpKEj2DP0eVl668ev5SU0tKGPb9FZfrtvEy8eM=;
-	b=iXky65t5NfrGM6m7m5zoXPlBKj5laJqOpXQxf6aH8QleEdy9VSqUbfYd5l/H4RylTcN9
-	 qid3MylTgrgmlLH7qK9tYYivXzg5vSNiDwSm8ZI+MFAW95zZOJzLMyKQYRhH/JrVhxwjr
-	 skyoubicO8tQZic4kQJ2xBHe8gQAupIR0cE8qFiR+Jq0JRWInxLFU6SBHzK7JefTtLY66
-	 fRu3U+ukRCiNB1nrH6NpNtIBOM1i9yP2TN2mAwAU+Uu29EZ6XrX+IQG/r2vuRI8UOAYKq
-	 4zAY1/cTnoMeviag03onFLTKAvXsD/hX3n2GlZGQ3ewAVRgaJmTS0PSR3swe++8HoHw==
+	bh=+e+R5HO84WMgxFSCOh2mslbYFjx8fdsHv3k83YJJgCU=;
+	b=VJjlX2+sxLscPqYunKB731CJWpHJ0vYJnbVIADDbBlr7x7nYdyLZDJjbzr0gPJFBxj18
+	 eJ55Q5eVQk2ThjLOVkJB2b012pEHvCYTMhmiKdkJvgWUpwvHFyBShMtN4lWpn/Rpisai4
+	 Iww0YZ3fft36VbdBfiPEMYKpK6/tnU9mcJ78pCf8NIoH+uwnPxWmkmK1v8N5J4XI7L/sW
+	 ZUMt7AoNsJISsDX+swXpi98e/wVteWvMS2lDi9bi+nHOlYCnZaFi0fZfMn/eQEzA28hZh
+	 v5DDTABkrb6UzchctUecHmwEi6NW/pTuaCLGeTcuN/0QkSeres+HH7xJBu7IGKknjeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kl9F6ikc;
-	arc=none smtp.remote-ip=209.85.221.176
-Received: from mail-vk1-f176.google.com (mail-vk1-f176.google.com [209.85.221.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MoTd8mUn;
+	arc=none smtp.remote-ip=209.85.222.43
+Received: from mail-ua1-f43.google.com (mail-ua1-f43.google.com [209.85.222.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E688E606A31D
-	for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 18:20:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E688E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE189606A32D
+	for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 18:20:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE189606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kl9F6ikc
-Received: by mail-vk1-f176.google.com with SMTP id 71dfb90a1353d-5f17c2d9918so1217078e0c.1
-        for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 10:20:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MoTd8mUn
+Received: by mail-ua1-f43.google.com with SMTP id a1e0cc1a2514c-990fbae94f5so565900241.3
+        for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 10:20:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797531642; x=1798136442; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797531643; x=1798136443; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=AMghWHpKEj2DP0eVl668ev5SU0tKGPb9FZfrtvEy8eM=;
-        b=kl9F6ikc2HN1WmvizhqKrlhPf/rFm8SGMio0B7ZashkC0Sxkpn3Bbg1zbp4md8D3il
-         V7gvsgp94hh7GaDPQB83V8kBZVhVFRIFNm+hs263k1w2MyXvq/GJm5G7FEgMMZQGTjWs
-         cSV0JWuwlDYNNE1A5ja2Qp8EkBS5p07/d8BJRM3oFu10R3mGQtNQsj0qzTpNsrQP1YQ1
-         uU6OY8i3I2KykCU5zQzoDoaETRosVkr1eJknjFI92pQ3j9pedqWy7QkZCYwv9uUkQR/n
-         tLLqXoIOxZbgYwfpYf6yQt4qPo0WGnWkK6zqQOo5a6+wBHttN8WqYZ+NwvqYkmtfq6qt
-         0a0g==
+        bh=+e+R5HO84WMgxFSCOh2mslbYFjx8fdsHv3k83YJJgCU=;
+        b=MoTd8mUnIQo93n+kZjqjgvecfOYvUQfpg5gExLLyLy3Pe8FDIFdmOtZg6/AMVXNtSB
+         hiwOlBWNy3vxwqWR7Pr9thDcf/UZ/ORF9XHXrvg/QzSo6g9eTgxDMKysytV58DIkyl4c
+         Y2y1vX2tOxxL29mP60e9PlP6ZeEqMYgm4nsz3KQ7UeVl9atXEAv2ImE42+Ew0HFgeRg/
+         RV0tMHQwvAgvKXi9jokbawvvbfVZrCqQ7fAYd0zTHbSWeVnLV1XSKr/njgvwvF6bCCTd
+         BNTm21cDQsdLeRCPbuVSZOsWcol2F/NmYi1GtiL9YRQlJTO44oepM7Y78MdTkIUvwWT9
+         Ow/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797531642; x=1798136442;
+        d=1e100.net; s=20260707; t=1797531643; x=1798136443;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=AMghWHpKEj2DP0eVl668ev5SU0tKGPb9FZfrtvEy8eM=;
-        b=yFptCSL+Gw1nobHuDI/6uqbY8+i8WKZhhAPcv3F0IwKqxrjEh4CXiHwtTav21TEhhL
-         i56UL4HGk3WcNY4fuFfAFlpKzLGrXnJSG3J6N/iZjWW9Ihs1T0JfOKs0ZyIINpCoOHrw
-         2WoB0WxgXI87DruUrFebuP9ba4N1NYw/epuahC/sjMB9GIP9gA5yrUtH9taOkloGi2wu
-         8h8GrqMynz2AFBeQSrnpzi7r7nc7PY7UAHyB7hiLuS2doQqKQ/+IsC5dHlPuY3Wipjom
-         YA+LeVxPd18tPPkcJwK7nu4nSpqBhPOKl25nRhcziFAtEV/aVUji3o33i5E1i5RljiHP
-         eGOw==
-X-Gm-Message-State: AB4q+uEb+mhJ+UdU+427XkMi0JwAenQAXqnM9NH6QqlkvTf6uafErJJw
-	KLq34MYSUlijKP13IWMCS8BADKIevKfmXD3jtamxcF/r/+S0dJ4g9iIT5142h8I4LCI=
-X-Gm-Gg: AZFdTZeeVfgScygHeBIpr6+gi3fV1rZHELJaPkGoUQlynTe0bURuXNG1KYlCc8Ptlra
-	5eCIgvcfpTw8QCvOLgweXuEZ8/oPiVWK7xvkCZAL23I4B6EHZzKgr+nvUGOsIi57UhWwuwMuXoL
-	KIszGbyFPa/QyT0UqCkDFzSvpjgSOUhYvfrpdV+yg9+LF0HXwj/JUaTMFaaEZVHG5iGHxUV5EBR
-	D6nTg9Ze/db+Enh4pAETn5DZT/cM0WRRS4wHTJa9A0besKrW5ltc7QxVVCg+0cXAElQtVTBgigs
-	e/Rm8hDa8X391T5KMuJFJHf5FORCZi0wPVyjacYA5eflbiC3hmeyg6W1+Ita+Bio2HCU8JVZbve
-	Q+f0yHDpFbmh8qIuEZRDY+K1mSGdQIhAlwZjqoOA/DMcH/p7o8BT7uEkuR0ZQjpBHYPqzkzznkj
-	sfHpPtljIGMDBCqlYYIkrMCr3bRkQ+HEmSJObZXFoGVIJhZRApWDhYwEitGcEZg0tU/Qvhojrl2
-	ci0T1mRMZJteCUYTsl2B8pVjxgAold9xhfn1n+mBDvSluwWbtYyY3+DP/Y8CBcqYcApm09tGSBg
-	i3XH2zoSJhA74FvadTBS+w/zPwzMYYDf4q0KvaHr0ZG63ePP7m1RQNp9ZSI5KpH48tWGeJj9yst
-	3THcfejnXgizeiWLovUx0WkBTfKnnWvPu9t1oW1HJUTT++LGUP80zDIaja+SS8QvcU9h9HopYS3
-	hl
-X-Received: by 2002:ac5:c90c:0:b0:5f1:c719:5fbf with SMTP id 71dfb90a1353d-5f1c71960d9mr471806e0c.9.1797531641575;
-        Thu, 17 Dec 2026 10:20:41 -0800 (PST)
+        bh=+e+R5HO84WMgxFSCOh2mslbYFjx8fdsHv3k83YJJgCU=;
+        b=Vne8ujurbbLn/FXLQ5GJc1RFNbAtBFaPpLrN3+eXGo1XCAOeTiq3xSIRgCe6OycX4I
+         Zlhvux4ACI8PkQAOOtSXEJUyGOoa0l8lago0IrqX2jMUtMr6envB6UGDJfhZyqdffWDi
+         aYhwNbHFlAWhsa4jBK/Ub4nUYsPt9UUrU3Efm9Dgd9QJk1jXwQeTiqrgCZLpbYobD2Zp
+         mEp6LMOZb6gUld4PAYeKY8Jb7ARjkE/PbBc5sE1oQRRYsYX2gLnSKtnJekLX3fJ6T1oy
+         o7OQf2Yai+H2tO0PqaLjwCJpnl5skygtiu9NT1c1E/JMo0Tqe2dDJKC90Y8nHA50b7n6
+         1MhA==
+X-Gm-Message-State: AB4q+uG0rdK6TYwff6RXyA+eQkuD/qn2yvuDcjtARY4dGeKsL4hsGkCG
+	9bkBpxmbRW1Z13ZvZNZSV70FxPAFvXlEq2XHxKVpBcSVDN447gYrodMMoK/27kRxC7Q=
+X-Gm-Gg: AZFdTZd+Zat5xBOUeF7z/rmDnfX+W4AuJvCSqtF/Z8KjTNMdNO9cxxZqfH17LJUDdex
+	loyfF92VYMCSRICDGENFqTUCVzuTBQUcWSXVHVVHbN/PZaSh7XyESh4/81lrQ/yb5i1d4AoUTv3
+	2yjxahwPNA+E3vLxGGxmkadCA7DsQxpU0ND1cV/wnkouLOV5sep3ACzTth4PldlHafiFo5ASI2j
+	hCwf+5BZnNjlQTKKsvqTabIr+vcGcjN4w6hdpUp8VndNNZFvLF3MeVgmuAY+NO9mW5+59Ldkp7U
+	f9FjbkKCOZhksZK+c9iDlJlB2wEU3mq+O/N3pLX9yU5FcFMaE3i0gWk69LDKxJQTQQmfI/DtYmt
+	MfrZhmULeUHlza9tf42g69qgHYxgzVe1tagtQpo2eDTjBv/bRwmO00LOe1LXXoGRYndS9ehlmXa
+	N4yUfdu9B7YJgD9c3ckofMEgmB9FrQSPpqfj/kelY05brTnpXDURS7q2HnVNPQoTyNlaWX275VH
+	ZQBsxkWUI4kaFQ+Id2nmR1jaBurb9Xz00BbastTjyrxI6VQ3OOIToOQO5MBDYFgCqdMcdYcDmsm
+	nB1aq8a3SJl1mnuadSaow9Vv8BAjZkODDVGP+YcF91wRM/PVGnbYX8sTk0thnFtf+lRHvlO/ybK
+	KGDxlCPQjVg9F+JUrzAefOpMaeepnvkk+pfORwZzi+FqzaxxOYo5xE3l1i0ECvF08NOYKa/Q3f8
+	O3+MwMC5E3i9ttTo83S1mq1Yg=
+X-Received: by 2002:a05:6122:1d16:b0:5f0:4bd9:7f20 with SMTP id 71dfb90a1353d-5f1bf8ee3a0mr1651038e0c.0.1797531642335;
+        Thu, 17 Dec 2026 10:20:42 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1a16918b6sm2878295e0c.0.2026.12.17.10.20.40
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1a16918b6sm2878295e0c.0.2026.12.17.10.20.41
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Thu, 17 Dec 2026 10:20:41 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v1 01/10] doc/bluetoothctl-endpoint: Document custom capabilities
-Date: Thu, 17 Dec 2026 13:20:24 -0500
-Message-ID: <20261217182033.965384-2-luiz.dentz@gmail.com>
+Subject: [PATCH BlueZ v1 02/10] doc/functional-bap: Document stereo and broadcast receiver tests
+Date: Thu, 17 Dec 2026 13:20:25 -0500
+Message-ID: <20261217182033.965384-3-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217182033.965384-1-luiz.dentz@gmail.com>
 References: <20261217182033.965384-1-luiz.dentz@gmail.com>
@@ -101,34 +101,121 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-Show how to supply LC3 capabilities at a prompt when the built-in
-endpoint does not advertise the required channel count.
+Describe single-CIS stereo with and without HoG input and how to
+check channel selection and recovery with two sets of receivers.
 
 Assisted-by: OpenCode:gpt-6.3-astra
 ---
- doc/bluetoothctl-endpoint.rst | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ doc/functional-bap.rst | 63 ++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 58 insertions(+), 5 deletions(-)
 
-diff --git a/doc/bluetoothctl-endpoint.rst b/doc/bluetoothctl-endpoint.rst
-index ba30ef769ec4..84bc61a9d8f2 100644
---- a/doc/bluetoothctl-endpoint.rst
-+++ b/doc/bluetoothctl-endpoint.rst
-@@ -62,7 +62,14 @@ Register Endpoint.
- :Uses: **org.bluez.Media(5)** method **RegisterEndpoint**
- :<UUID>: Bluetooth service UUID for the endpoint type (required)
- :<codec[:company]>: Codec ID in hex format, optionally with company ID (required)
--:[capabilities...]: Optional codec-specific capability data in hex format
-+:[capabilities...]: Optional codec-specific capability bytes. Use ``custom``
-+	to enter the bytes at the next prompt instead of using the built-in
-+	capabilities. For example, to advertise two-channel LC3 at 48 kHz
-+	with 7.5 ms frames of 90 octets:
+diff --git a/doc/functional-bap.rst b/doc/functional-bap.rst
+index c2f57ed53258..da2172a64ab0 100644
+--- a/doc/functional-bap.rst
++++ b/doc/functional-bap.rst
+@@ -105,6 +105,24 @@ test_bap_unicast_transport_acquire
+ 	be established, as `bluetoothd` sets up the ISO listener on its own
+ 	when the stream is enabled.
+ 
++test_bap_unicast_ac4
++--------------------
 +
-+	| **>endpoint.register 00002bc9-0000-1000-8000-00805f9b34fb 6 custom**
-+	| **>Enter capabilities:** 3 1 128 0 2 2 1 2 3 2 5 4 90 0 90 0
-+	| **>Enter Metadata (value/no):** n
- :Example LC3 BAP source:
- 	| **>endpoint.register 00002bcb-0000-1000-8000-00805f9b34fb 0x06**
- 	| **>Auto Accept (yes/no):** y
++:Setup: Use ``client/scripts/bap-stereo-source.bt`` on host0 and
++	``client/scripts/bap-stereo-sink.bt`` on host1. Both endpoints
++	advertise two channels per stream. The source selects 48_3_2.
++
++:Steps:
++	1. Pair as in test_bap_unicast_transport_created.
++	2. On host0 run ``transport.acquire <transport>`` for the remote
++	   sink, then ``transport.list`` and ``transport.show <transport>``.
++
++:Expected: One active transport carries Front Left and Front Right
++	(location mask 0x03) on one CIS. LC3 uses 48 kHz, 7.5 ms frames
++	and 90 octets per channel. The SDU is 180 octets, the interval
++	is 7500 us, the maximum latency is 75 ms and the retransmission
++	count is 13.
++
+ test_bap_unicast_transport_resume[0|0.1|1.0]
+ ------------------------------------------
+ 
+@@ -238,14 +256,16 @@ while it also scans for and pairs with a HoG keyboard, as in
+ host0 runs `bluetoothd` with ``ExportClaimedServices = read-write`` in
+ the ``[GATT]`` section, as for the HID host of **functional-hog(7)**.
+ 
+-test_bap_unicast_hog[keyboard|mouse-music|voice|voice-32]
+----------------------------------------------------------
++test_bap_unicast_hog[keyboard|mouse-music|stereo|voice|voice-32]
++----------------------------------------------------------------
+ 
+-:Setup: As above, with either stream:
++:Setup: As above, with one of the following streams:
+ 
+ 	``music``
+ 		``client/scripts/bap-source-lc3.bt`` on the initiator and
+ 		``bap-sink-lc3.bt`` on the acceptor: stereo music on two CIS.
++	``stereo``
++		As in test_bap_unicast_ac4, both channels on one CIS.
+ 
+ 	``voice``
+ 		``client/scripts/bap-duplex-lc3.bt`` on both: a voice call on
+@@ -259,8 +279,8 @@ test_bap_unicast_hog[keyboard|mouse-music|voice|voice-32]
+ 
+ :Steps:
+ 	1. Pair the initiator with the acceptor. Use ``transport.acquire``
+-	   for both sink transports for music, or just the sink for voice.
+-	   The linked source is acquired with the sink.
++	   for both sinks for ``music`` or the only sink otherwise.
++	   For voice the linked source is acquired with the sink.
+ 	2. host2: start `bluetoothctl` with the HID device script.
+ 	3. Initiator: ``scan on``, then ``pair <host2 bdaddr>`` once found,
+ 	   while streaming.
+@@ -278,6 +298,7 @@ test_bap_unicast_hog[keyboard|mouse-music|voice|voice-32]
+ 	5. Each report is notified to the initiator, in order.
+ 	6. All the transports are still ``State: active``. For ``voice-32``
+ 	   both directions report ``QoS.Interval`` 7500 and ``QoS.SDU`` 60.
++	   For ``stereo`` repeat the AC 4 checks after the last report.
+ 
+ :Notes: Checks scanning, connecting a second device and HID traffic
+ 	run alongside an established CIS stream without disturbing it.
+@@ -776,6 +797,38 @@ test_bap_broadcast_restart_two_sinks
+ 	BIG, although they are synchronized to the same BIS, and both
+ 	synchronize to the broadcast again.
+ 
++Concurrent broadcast receivers
++------------------------------
++
++:Setup: Start ``client/scripts/broadcast-source-ac13.bt`` on host0.
++	Use a separate host for each sink. A headband runs
++	``broadcast-sink.bt`` and takes both BIS. An earbud pair runs
++	``broadcast-sink-left.bt`` for BIS 1 and ``broadcast-sink-right.bt``
++	for BIS 2. Start the following receivers in order:
++
++	``test_bap_broadcast_two_headbands``
++		Two headbands.
++	``test_bap_broadcast_headband_earbuds``
++		One headband and one earbud pair.
++	``test_bap_broadcast_two_earbud_pairs``
++		Two earbud pairs.
++
++:Steps:
++	1. On each sink run ``transport.select`` with its transport paths
++	   and supply the broadcast code as in the AC 13 test. Once all
++	   sinks have joined, run ``transport.list`` and ``transport.show``
++	   for each path.
++	2. Restart `bluetoothd` on host0, run the source script again and
++	   repeat step 1 without restarting the sinks.
++	3. Run ``power off`` on every host of the first receiver set.
++	   Check the transports of the second set again.
++
++:Expected: Each sink has only its assigned channels active, with the
++	48_4_2 QoS of test_bap_broadcast_ac13_transport_acquire and a read
++	MTU of 120 per BIS. All transports disappear when the source stops
++	and can be reacquired after restart. Powering down the first set
++	removes its transports while the second set stays active.
++
+ TRUE WIRELESS BROADCAST
+ =======================
+ 
 -- 
 2.56.1
 
