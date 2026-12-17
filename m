@@ -1,107 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797473193;
-	b=367NAKfo44X9sA46A9ajwoeeSrc3zmlD+jAkba5r/wAEHhsfo2bAGOIzW8L0VFO5EvnH
-	 z3C4IA+EuB+/U80SQueCGEGmpjBmdE5Zr2PkJAsLAayhMof4jDH36ILxfz4IqTm4GLW5S
-	 s8odu4eHka1s8D6h4QTwhWo8xAAfZ4AHCYIabHkIUoO5Nv6P/E2BSgtfhX2SsR7fOZ5+w
-	 g81EhPYSAw1RQLMGpz7OYAct9WggdZzbqOoQhkCqFrPAWbfvdW3vTXTazNKSqVp1gw/zV
-	 7wgHeUErND/bQ9UxqFVVuMcMKU5RBMxjSdB0KJjgEZWil2Gi8oCPNjeUYaQ3Oz6HwkA==
+	t=1797474813;
+	b=1kVCxuHRwCNmM1j3Z4PBuakX9mnms74/mNeXC1QEaGte5XLcZ846PBamyphuHLtIcsnA
+	 ei0BjJ+zWwakZT0aGD8QvP5QCrFYpAuKBJmPT9tJijEVYB2OcTDbu0LxE2zRitafMZDlz
+	 21ZAYmVzOLeR82q0V4ol3EQVzeWymOO272mlrEKxM4FEt8jA+W373hzSsfv6ZSKLT5WWm
+	 sWJm6cad2CgkBwFU7OFiMvQXa9qSOSwohdQkkCMocnajky2rvfovG3b4QZFb89PAtTya5
+	 +uJixWMFY6wdh2PwpqfQXfOTDbw8reoAwWIc2wujZTL3mBJp/DTtoDNT/5CTNoOEEPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797473193;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797474813;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=sCPLYoE3Bc4kgDGFPL/7T2Q3SXohvwBEVftrPYD3ca4=;
-	b=XDo4snctshPM+L8wfpzjMcx9l78aQww1kzyXBVxVIJx4ZrHM35hGyyPPyr2am2pFXAVp
-	 a4HezcEplem0dcP032X1T+a8m/OQMbyDj8MNI+DWSF7Cn0GATEl3iC1C4y9jijqcH7/dm
-	 QHfc/WfTPtLK9blXhX1Ftbcn94IUmTr6oBgEt8W9yK6v5qlxPXAbkzUsF8HAhP7Oq6LyY
-	 iOBSn8Kl5FnHpSBlLCqP7gxSsPrTe//sZnhhTGIrrdmwI/403wIGmAXlmtvdTEQG+1Wn6
-	 7/vW6dw0/oJ032LPP1LNrErfKO7G6NHEAaayfAmmxorpFY/WaoR/tHbsWleZ+ZGQObw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=bkefeNVC36dcpgV8TIycZg3V9NoL5lSZkEKy5VMfFjg=;
+	b=isyFtacdjxEJtOKvrD7tU4YDYldpY95mBGezdFrPr77zo8BvmsxNYwI3LouLiuy58gCw
+	 TkrrysmEp3wpP3vL0gOOqs7nrXyptb/ABmFIz7AX97Aqu6GYLL93/I7RvycisNEcSLmWQ
+	 +A1aaLtKM4f67hdLrDvLm/DM/7YnjOyCw5i0qlZl7Sv4Uwdgcc+4ngc0QdqtsUl3SzxjO
+	 cO4Mddoa9GI22ixdBAb8CvRU+Q7/lmULazWXJJ0NxELyvZ4ArtcHXTRSdPOMqIWbMd4dK
+	 FWd4jMxbx+RdZfd6+CnBv/iInAKLxlmF1MMEm8DffuiJj31AXiunymQYt/vyeboIn5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="N4mEE3l/";
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OX18y3Vy;
+	arc=none smtp.remote-ip=209.85.222.47
+Received: from mail-ua1-f47.google.com (mail-ua1-f47.google.com [209.85.222.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1429606A322
-	for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 02:06:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1429606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39167606A31D
+	for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 02:33:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39167606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N4mEE3l/
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38a456f1491so539967eec.1
-        for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 18:06:32 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OX18y3Vy
+Received: by mail-ua1-f47.google.com with SMTP id a1e0cc1a2514c-9828fee1b4bso31564241.3
+        for <linux-bluetooth@vger.kernel.org>; Wed, 16 Dec 2026 18:33:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797473192; x=1798077992; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sCPLYoE3Bc4kgDGFPL/7T2Q3SXohvwBEVftrPYD3ca4=;
-        b=N4mEE3l/2zHNBXWkirhd4F2zjQvLCjW5096SQh1WkbGGqgZpy9skl5ZflBuu44VmY2
-         6EdkDDaCE4vcnWAMD3TKGA7Zq8TxSL+W+eXsOlUChqVzspHKafUWA63ffYS+Ou5LbRF1
-         2dl7jPdV0lVSk9BGnBE155YC25U8UwvUsm6x34MWD4rFgwrA+amtWcR69TX/5WvVdJWT
-         +mm1BEy/VILTlua+6G0xfqCPnDDJrw0ZZYg33vpedzLFrgZujJ5o5pHN1fwW55RncRaj
-         IjXEDimAS+932FWUO45pf/EAWfbYeyEcK5DxUC10KQfwsZrdQk4l2SCivW6oygzN30W6
-         1CYg==
+        d=gmail.com; s=20260707; t=1797474812; x=1798079612; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bkefeNVC36dcpgV8TIycZg3V9NoL5lSZkEKy5VMfFjg=;
+        b=OX18y3VyC4orSVDIxl0cNntnvnkOVP4IP5B0NrN8OQDqPUBC7qc+VJLqsr8SwQ+joD
+         77phRKS3hR/5MILco6PTejpHx1oi0PAQnqolkTOCxqZgHSOO1cpMpagZeGj3WWcvLFid
+         0WzazPykzydet7oi8W0ZpYoPW2n9f512evqkcQdx+o2OG4gw+GmcESeWc+mMltoTISQg
+         6qIK/FtVNB1jQFZQ7w/AZB1AGf3LfJ8Oa46tXCNZOdnQqwKjRtya/agPTeD6IndHLUFw
+         LbL1Wzvzjhzlpz/8eA3Xfor/s5XIbs1SGm/xVbLnfZf5I+ah9n+XWgw7v9nHW2lvEHQk
+         SpKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797473192; x=1798077992;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sCPLYoE3Bc4kgDGFPL/7T2Q3SXohvwBEVftrPYD3ca4=;
-        b=mxm6tm2Y6LOg8ZJl5U7hbHPvKK3Ee4bVB0aH1cGeVO+NZL5/dOEhcVTOUW7OPCopnm
-         41nE8tQo+qmExblqhIc2fr6NsZEdbSrJMK44n66eyr6+4InuyS0/rQnhLJ2B9JGA7cMz
-         iKENIPrgt4LZWIZcW7Rz5mfrUHtIBSMovTNRqZy9aYhsd0sVGZh8Iyn42m/sBWC5RGDr
-         2HWkbYlcLWXzTRCo21HcH5cC4zrnMJ0nMF4Mw6sR4T9+AYkXInzqsJ9J7dDMZu8dxCxh
-         qG0TqM91kTzMhfS7UhwuC25PC9gcjeu0c7KgQsCGvBSACwDH1OhGy177TyeJCUcHsRE4
-         lZXw==
-X-Forwarded-Encrypted: i=1; AL+hErEglawnWDjqyQI+Ez+VxyWrrkNhLPamdFSUx9oGUwVBjlWs3+kodbQNWZ50yHQoTsQX4ZDy7l5IRSgwRN5UY/w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEwvyIkc2s62H8dfeH8th9SD2FyLMndCoJwJkQTeGOe20hgywph
-	x30UnC2zAMfKCzNz6+/y6hDbuaX9UGefRjiWLQHFREbM5ELqEniuLFGa
-X-Gm-Gg: AZFdTZePWCeR/6syAHOTQLI2w1WkVnS3QOB3vY5CUOPVIopPCOhxuJkTR5/lGRknSMR
-	E1p/3lqjFM1uo+Jc4E5ALU2KoT/gMi72otaB94DqPA8vO1ISrV55RGq8qeK9OQdqkoiBD81vj7P
-	XIb8iXu/jYYvA98A5NJPOoIctVqKMtmR7MNd8SKM4Uqz62E1tWyD6oT+GDyNyvWuyzSmWDcVa+V
-	zFKEp57d4zFUTr+RjvF6bs0qgstmr08NuFl9CK/e+UrGkiFLr0mlrtUkeu5djbo0vYLXvno+Vyw
-	tfVm3Iao0t+A39PWBDx+1TA2dH/QkoCSC4qRwFXDPwYhO0B9F/q9RvF3aYopxs7RX7SLyateV/0
-	hrfJNLE36obwpJrCJ5VBYdHDz7MAM4DeWatNtUlvVyVy50nLMrgSNPZmpFVTAj2EQTN4Eb5mIYo
-	nnSQaCbUQllgGg1RboabjlAGV90crZSra2Of83BSqVwxB4Nh5/aIQtOhKWt7l4PJwVeNZ9qg8qt
-	xYVEJQwggkIzovHq6KvW89q1AUqrBO0lGHW4rrNpbg2Hqr8kXM6dq/lxWCOsfqIBicNzXT+dVSo
-	XEAu9I5E23uXNkmp0brPhQRTAUbsw8MpMRN05MmZFhie2a4gzVVQD76IGzr+rbF7pp8S0DlHxqQ
-	Fqq4XGok/vitJ0I+4ENVS
-X-Received: by 2002:a05:7300:4347:b0:386:8d2:929b with SMTP id 5a478bee46e88-38a72620864mr291733eec.23.1797473191935;
-        Wed, 16 Dec 2026 18:06:31 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f9dcesm15762476eec.12.2026.12.16.18.06.29
+        d=1e100.net; s=20260707; t=1797474812; x=1798079612;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=bkefeNVC36dcpgV8TIycZg3V9NoL5lSZkEKy5VMfFjg=;
+        b=oX1gYXvmWqVX+WoL+40Yw+weOj0AFqD7hzp4+3y9lnpwrt1VqJV/ESpqdT36lL3uQs
+         KnvGdxjKzbripIi1qHrLbuB5DfemcEvhrFsuJJTid7XncLq3oknmFasnCLWvh91XmJrt
+         VAbd/9ceZ5K4TWnhO54MYOzYsQ0Y3zwJoga7OVLQruyBwzRyt0Y3+bz6lkYSZSymxDCg
+         qnt8YF1C3quiwiBMPxqvgOKi2B9LZOKdhdPgxperTFFEoSTQEneyTaMcK0HyoS3ZX+ck
+         K7HVYBNvpET5OSBJW8/iYTQnlR/pU0kHtXgriCIQP7VvRIKiHH11ocj/MeJJMIh1GS7t
+         F6yA==
+X-Gm-Message-State: AB4q+uHqdY/v1eTzQe7V47989L6jkqtL4xWBRe163/uwLL5aHjyV5Odt
+	XEczpEPWvaj15TxseYOggAoZ49txT1L3rb463uDtWAuQlkVYQo7fhA7LPg2VtZFQ5AY=
+X-Gm-Gg: AZFdTZctfAHw9Uap34KicDfkUee6Hc/kByAERYostZx4hlSSb6g+Eb4XaibpV3CJ6i6
+	4Gz4oB27ERzDZrqZfMaybSOZCrUENkNNpL+9/YmStN4sWNNp8aPIZPHbrgckbzV1vEPBsEHsYRX
+	ZWOMkgiKiVRgkty5WWEjSDpXuz73Oo9LmcykJJa7w0IWVSLS/sfMUSKt1mBP3e/MPdfEvyPJUlt
+	NKotCCMLzFsLmNqM4owi/PgdCaXB8GU8xqwMVEALlWWIVuOubaPMU7hxpb4Mbwvug3hj2WiTgIR
+	ojc2onczS2h9b7UURJGCFcgDVBDhwV3QAmxqKIrWNynE9/2Pn1DbachbS7xgxZ4YZ8qAAiCbka5
+	Db99akCu4i5ZGp1SFLFCkYKHWCld3aevdK5Gi6DnZuXtXFAwcCE1T9hB3ekCLR+OtTbFw/aKE87
+	d8GLmKBA6hnVnvgLc+gNMMkwGSuGbb1JuOeJdFW2/9lx4aFgIzB5tIaA+CondKFYIpWcXEKzF9d
+	aZNO3RY++nuZRYDyJOtenwKitrGC6keXBFqkbgT5I2Xg3qFS5+T6D58uY3YU28e8ADYwqDzsMxN
+	twMVsve6OB0ESlK7zW6eTzvrm3IHB6/qXzJR/M5F9ooiGvRO/GJNxeVbVjBy7wvEqGoLbjq+R/s
+	f5fxo77B7jwacqsSQAfhWSTTHTKo3a7qWbNcUj6NujioRgRiVzN/YlAeM8UroNJs8Sau0BGI2bX
+	83txRy9SvekkCU1BgQ9V+2GA==
+X-Received: by 2002:a05:6102:f8d:b0:7c3:9464:efaa with SMTP id ada2fe7eead31-7dd6bfe9a4amr112226137.2.1797474812022;
+        Wed, 16 Dec 2026 18:33:32 -0800 (PST)
+Received: from lvondent-mobl5 ([72.188.211.115])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dbc052e12dsm2242395137.2.2026.12.16.18.33.30
+        for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 18:06:30 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Conor Dooley <conor@kernel.org>
-Cc: Weihong Guan <weihong.guan@gmail.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Hugo Osvaldo Barrera <hugo@whynothugo.nl>,
-	Zhang Yinkui <yinkui.zhang@nanocode.cn>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/4] dt-bindings: vendor-prefixes: Add YourLand
-Date: Thu, 17 Dec 2026 02:06:06 +0000
-Message-ID: <20261217020610.2225085-1-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261216-scotch-richness-b5003fe6564e@spud>
-References: <20261216135757.2179563-1-weihong.guan@gmail.com> <20261216135757.2179563-2-weihong.guan@gmail.com> <20261216-scotch-richness-b5003fe6564e@spud>
+        Wed, 16 Dec 2026 18:33:31 -0800 (PST)
+From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+To: linux-bluetooth@vger.kernel.org
+Subject: [PATCH v2 0/5] Bluetooth: btintel_pcie: Add TOP silent reset
+Date: Wed, 16 Dec 2026 21:33:16 -0500
+Message-ID: <20261217023321.504760-1-luiz.dentz@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -113,25 +95,183 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 06:44:43PM +0000, Conor Dooley wrote:
-> Compatibles should be for the company, not the brand.
-> Company appears to be called "Gedu Information Technology (Shanghai)"
-> not GEDU Tech.
-> We typically use the website url for compatibles in these kinds of
-> situations, so this would become "nanoland,.*"
+From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-Thanks, that makes sense. The website is nanocode.cn, so I take it you
-mean "nanocode,.*"? Then v2 would have:
+Intel PCIe Bluetooth controllers currently request a product level reset
+(PLDR) for hardware error 0x13. This also resets the WiFi function. On
+supported controllers, a TOP silent reset lets Bluetooth recover without
+unbinding the WiFi driver.
 
-  "^nanocode,.*":
-    description: <registered English name> (YourLand)
+Changes in v2:
+- Drop the PCI reset failure fix, now applied separately to
+  bluetooth-next as 66a149cbae29.
+- Preserve PLDR-only sysfs requests and separate automatic recovery
+  from operational resets. Avoid waiting for rfkill work under the HCI
+  request lock and recheck removal after a hardware reset.
+- Drain ROM RX restart and split mailbox messages before resetting.
+  Handle latched exceptions and restore GP1 on failed D3 entry.
+- Extend KUnit coverage from 62 to 75 cases and isolate test resources.
 
-with the company's exact registered name, which I'm checking with them.
-2/4 and 4/4 change accordingly: "nanocode,codebook" as the board
-compatible and rk3588-nanocode-codebook.dts; the model string stays
-"YourLand CodeBook", as that is the product's name.
+Two hardware questions remain for Intel reviewers. The series retains
+the original behavior in both cases:
 
-I'll wait for the rest of the review before sending v2.
+1. Should a WiFi TOP request (0x101) trigger PLDR, or should Bluetooth
+   wait for WiFi to reset TOP and then reprobe only Bluetooth?
+2. Should the driver select PeP by PCI subsystem ID 0x0012, or by the
+   companion RF identifier (CNVr)?
 
-Thanks,
-Weihong
+This series builds on Chandrashekar Devegowda's earlier work [1]. The
+driver now uses a single state machine to coordinate setup, reset and
+suspend. Only the recovery history and the next setup action need to
+survive a reprobe. The HCI core changes from the earlier series are
+independent and are left out here.
+
+Patch 1 centralizes reset admission and gives the reset worker a
+lifetime independent of the driver binding. Patch 2 retains
+Chandrashekar's btintel hooks.
+
+Patch 3 implements the handshake. After a function level reset (FLR),
+setup stops in the bootloader and replays the Intel soft reset with the
+cached boot address. The driver waits for the GP1 mailbox response and
+boot stage zero before issuing the final FLR. If the handshake fails,
+the driver falls back to PLDR.
+
+Patch 4 adds support for WiFi-initiated requests and enables TOP reset
+on PEP controllers from SCP2 onwards, except BZRIW. A WiFi request takes
+precedence over a queued Bluetooth-only reset.
+
+Patch 5 adds the btintel_pcie_reset KUnit suite. It uses simulated PCI
+and firmware responses to run 75 cases. The three parameterized tests
+list their individual cases in parentheses below.
+
+Setup, WiFi coordination and TX:
+  btintel_test_wifi_setup
+  btintel_test_retry_wifi
+  btintel_test_masked_split
+  btintel_test_wifi_budget
+  btintel_test_setup_failure
+  btintel_test_early_wifi
+  btintel_test_setup_exception
+  btintel_test_wifi_preempts_flr
+  btintel_test_latched_wifi
+  btintel_test_late_wifi
+  btintel_test_blocked_tx
+  btintel_test_wifi_ownership
+
+Firmware, boot mapping and ROM RX:
+  btintel_test_boot_address
+  btintel_test_version_tlv
+  btintel_test_image_guard
+  btintel_test_boot_mapping
+  btintel_test_gp0
+  btintel_test_rom_ring
+  btintel_test_late_rx
+
+Mailbox and TOP handshake:
+  btintel_test_split_reply
+  btintel_test_role_switch
+  btintel_test_terminal_nack
+  btintel_test_handshake
+    (ack, nack, unknown, no_reply, stage_timeout, command_failure,
+     remove, wifi)
+
+Reset eligibility, retry limits, fallback and reprobe:
+  btintel_test_variant
+  btintel_test_budget
+  btintel_test_unbudgeted_reset
+  btintel_test_vendor_reset
+  btintel_test_post_top_budget
+  btintel_test_persistent_exception
+  btintel_test_attempt
+    (prepare, complete, unbound, probe_failed, first_flr_failed,
+     final_flr_failed, unsupported, both_failed, busy_flr, busy_pldr)
+  btintel_test_removing
+  btintel_test_remove_flr
+  btintel_test_remove_pldr
+  btintel_test_revoked_worker
+  btintel_test_deferred_bind
+
+Suspend and resume:
+  btintel_test_suspend
+  btintel_test_power_on
+  btintel_test_power_loss
+  btintel_test_thaw
+  btintel_test_abort_suspend
+  btintel_test_abort_wifi
+  btintel_test_abort_hwexp
+  btintel_test_abort_lost_fw
+  btintel_test_rfkill_locking
+  btintel_test_resume_lost_fw
+
+MSI-X restoration, exception dumps and HCI error delivery:
+  btintel_test_stage
+    (rom, iml, operational, lost_firmware, bar_unavailable, halted,
+     d3, locked)
+  btintel_test_latched_exception
+  btintel_test_dump_tlv
+  btintel_test_truncated_dump
+  btintel_test_unreadable_dump
+  btintel_test_exception_wait
+  btintel_test_hci_delivery
+
+As coverage grows, I expect to organize the tests into the following
+suites under the same Kconfig option:
+
+  btintel_pcie_reset      TOP reset and recovery (this series)
+  btintel_pcie_firmware   Firmware parsing, download and boot
+  btintel_pcie_transport  TX and RX rings, DMA and interrupt handling
+  btintel_pcie_coredump   Dump collection and exception reporting
+  btintel_pcie_power      Power transitions, suspend and resume
+
+Patch 5 also documents the mock controller and explains why the reset
+worker runs in the KUnit test task. See:
+
+  Documentation/networking/device_drivers/bluetooth/btintel_pcie.rst
+
+To run the current suite without a controller:
+
+  ./tools/testing/kunit/kunit.py run --arch=x86_64 \
+    --kunitconfig=drivers/bluetooth/tests
+
+Each patch was build-tested with W=1. All 75 KUnit cases passed on
+x86_64 under QEMU with lockdep enabled. Hardware testing will follow
+review.
+
+OpenCode assisted with the redesign, implementation and testing. Prior
+Sashiko reviews informed the regression cases.
+
+[1] https://lore.kernel.org/linux-bluetooth/20261216155858.102529-1-luiz.dentz@gmail.com/
+
+v1: https://lore.kernel.org/linux-bluetooth/20261216201026.345685-1-luiz.dentz@gmail.com/
+
+Chandrashekar Devegowda (1):
+  Bluetooth: btintel: Add TOP silent reset hooks
+
+Luiz Augusto von Dentz (4):
+  Bluetooth: btintel_pcie: Centralize reset admission and lifetime
+  Bluetooth: btintel_pcie: Implement the TOP silent reset handshake
+  Bluetooth: btintel_pcie: Coordinate TOP reset requests with WiFi
+  Bluetooth: btintel_pcie: Add KUnit tests for TOP reset recovery
+
+ .../device_drivers/bluetooth/btintel_pcie.rst |  107 ++
+ .../device_drivers/bluetooth/index.rst        |    9 +
+ .../networking/device_drivers/index.rst       |    1 +
+ MAINTAINERS                                   |    1 +
+ drivers/bluetooth/Kconfig                     |   12 +
+ drivers/bluetooth/btintel.c                   |   35 +
+ drivers/bluetooth/btintel.h                   |    2 +
+ drivers/bluetooth/btintel_pcie.c              | 1257 +++++++++++----
+ drivers/bluetooth/btintel_pcie.h              |   39 +-
+ drivers/bluetooth/tests/.kunitconfig          |    8 +
+ drivers/bluetooth/tests/btintel_pcie_kunit.c  | 1421 +++++++++++++++++
+ 11 files changed, 2556 insertions(+), 336 deletions(-)
+ create mode 100644 Documentation/networking/device_drivers/bluetooth/btintel_pcie.rst
+ create mode 100644 Documentation/networking/device_drivers/bluetooth/index.rst
+ create mode 100644 drivers/bluetooth/tests/.kunitconfig
+ create mode 100644 drivers/bluetooth/tests/btintel_pcie_kunit.c
+
+
+base-commit: 66a149cbae2955c5d320c4e73a795feeb8ec2480
+-- 
+2.56.1
+
