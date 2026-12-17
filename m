@@ -1,82 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518783;
-	b=4TLQbs6q6VK9cD/L872QpTbWwLC5XEIj/QDvgJdqARdrJSmLPK/ySVAq+X+FaYuKDnjA
-	 vAJzFTMZXMs5Kxr0fKisgRJeGAdtcFbD1Z48mQNfWhhxXTgnQqZZO1xaVpVmXaOoVtLVY
-	 Sg3tZQ8LeNVmKoh3PplIdybEIXQzDAAPfBBj2eomcJQ0HuD5EDP4ltOqFj7IRXEdeZs8p
-	 ihlflfWGYpwpzbqoO+xZXJj9cM0mhIW8C2h6x58mFhzEiK7Kl1v4MJnTwqKR10S3wQpW4
-	 VBysvQW6mSkiQ4VHwg5OVJjuJTMiEDZ6DSAY0uRy1/kX9I5InUDSNrsEhVoZbS4KJ0g==
+	t=1797519376;
+	b=GcymgrxgGbktkj4t7IQeRKJNfV8QhA93+VlQP7kRpapB79bRKh2rpWqzH8yEheQ4wL9r
+	 riQVgaaBmniFcsLF6qynAInHZK69hnsuiD1IVCTcIKH00ou0wSMno9gXG4G1VAzgRz9Qr
+	 LosZSXvxgjo6mUmyKVrotn+CllHQGaioyn3Txh4o3s/ot87u/HU4zF050Nk15xdYLlGq2
+	 nbEYOLJyUyOuL45qY07ynWrKGSbzNYCSkw7TwMTFWXWmangpEPt+Rmhrs3vuOUpr0B1PD
+	 Pf8QkIY4AIIQ1Ueety+aR+rjZvKf7Fb6NzeDpV2l8cmfzfRGHFJu0PwlyT+bdKJ5Oag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518783;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=tLWLxyZfxSawPaMKHlM77A5Jdzs+CZ8Mj92Tq5xn7TM=;
-	b=oC/IB28mSKbmUA7LjTSHEdGYCIaF+BjlIb3A7bLe3GiEop7QtiESsRbrM7qq+6Q+UXAW
-	 eKsKWFXOdmXJF8cWVTIgyGba9Hds1dcH1b7/+pDAtalfwPAD5DMet9lIf75LxV9OlWLJg
-	 WkY57aC3/NC0gqdoMyj4lBhDciqox6uF4/LmnILWnZ+WPYSjAC7W2tm+SnyhKVZKw5ytV
-	 I5TQIdlNoLsaVr51oVFGwabMnUc99xL4G3Jtndkw6SSDrQRMwjGyGshS+mHiJdO1e14iL
-	 VJkWifcQyNyHdIRb1CLIyJrQhI//o7ei9IXztz2MR2PNZ8dF/xq2Sv+jzaiyY+GAv4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519376;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=oMWw4LtI/RBW8P12p5XuG12rkkRChBCiD2fkVHcElSo=;
+	b=RvdUKMLRXMAS6gE7XqYHUaF8PKW6v3pJIY5hu46jJHHMi0afOZqO5iWYHkbsKoBw4Or+
+	 4nSoZA9ZT+nggtmDM1ArBIFfah3ugSI3gBvT4EulkRnmQgbKddaCi8JZ9jgl/WfGdLq+t
+	 cTeYJ+WU1CBaTjZRrbw8yW47W+luSnLxv/Pjne2x7Waq0I33v6wfRrEbpzhB86rhNeE39
+	 /1U3YK7wO1AnNb/zpqKgyIxcZiVFdqjkrmAW4pH4FNiCgfY+kJiiTfanS+O9SMfWlQgB0
+	 XtDzHuRrPJZem+AnMWLoYvCinnkYGjS3qSg5kG69r043oNvIfwvPtjQJ74t9yMy1Txg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbJn4B0o;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RzpMqp6h;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33E98606A31D;
-	Thu, 17 Dec 2026 14:46:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A7CB606A31D
+	for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 14:56:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A7CB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbJn4B0o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D49241F00936;
-	Thu, 17 Dec 2026 14:46:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797518782;
-	bh=tLWLxyZfxSawPaMKHlM77A5Jdzs+CZ8Mj92Tq5xn7TM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GbJn4B0oyvmjP42c4u+zT8WSk9l/B4N16Jdn0vU0WUQD/BJ8DdETe/Dd/KV3V0+wu
-	 Are8EPTI4GaOGZRbik2mo+foK/HyziwFmiqLA5lF7k2VN6eqkzrQTzgJC7LpTDs2mb
-	 eM0zZ94Mw/TtU1EO2QZ7EeqL7FU9ruF9oowrIRweIX8dRbPDT3RVGD0fcvtA1HWcrz
-	 sfV491Jv+hTS1XjDCCTWQshKiQhEAFyzGWspTHlhpLwpp0LB5MYeKuXXseo/UaoYxj
-	 bSSzTK2/BM1gkmL8fAOBYI0pl6wpkrZ5/dpJAqofcm2AfZ3pfOqPJRliBeo0Myzaz1
-	 nY6bQBUvcaVzg==
-Date: Thu, 17 Dec 2026 16:46:18 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Chris Lu <chris.lu@mediatek.com>, Johan Hovold <johan@kernel.org>,
-	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	linux-wireless@vger.kernel.org,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-input@vger.kernel.org
-Subject: Re: [PATCH v2 16/19] driver core: Add a compatibility API for manual
- driver attachment
-Message-ID: <20261217144618.GB32164@unreal>
-References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
- <20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com>
- <2026121705-math-reptilian-ef20@gregkh>
- <20261217114236.GR32164@unreal>
- <2026121707-cotton-shopping-d28e@gregkh>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RzpMqp6h
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=oM
+	Ww4LtI/RBW8P12p5XuG12rkkRChBCiD2fkVHcElSo=; b=RzpMqp6hkd8riMyht/
+	7nM2JhScMp6nOddaKDzAUdvzY2wmI6vJab+CZwgSTreidkMUOAQgDflwfQOOwcLR
+	8AczUXpbNHsQOE18WSSuXwXegqqdiMYn5lqH8aVT+lgQwDeG6QYHFoJXGY7o4pnN
+	je/KQu9y2xYn7rgrS0EWox+ZM=
+Received: from shaos.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3fxAE+CNrChiYPg--.2463S2;
+	Thu, 17 Dec 2026 22:56:05 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Subject: [PATCH] Bluetooth: l2cap: drop empty ECRED continuations
+Date: Thu, 17 Dec 2026 14:56:04 +0000
+Message-Id: <20261217145604.3923439-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -86,81 +59,64 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <2026121707-cotton-shopping-d28e@gregkh>
+X-CM-TRANSID:_____wD3fxAE+CNrChiYPg--.2463S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7CrW3WrWUJr17XFy7tFWDJwb_yoW8urW8pa
+	95KFWfGFWUWrs3tan7tF4xJr15Jan7WF4fKF95K3W5tr95tr4Yka1Ika42qF15uw4DArWa
+	vF1Yqrs8WryDCFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U78nrUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC0AXi8Gsj+AVJ1AAA3v
 
-On Thu, Dec 17, 2026 at 03:13:24PM +0100, Greg Kroah-Hartman wrote:
-> On Thu, Dec 17, 2026 at 01:42:36PM +0200, Leon Romanovsky wrote:
-> > On Thu, Dec 17, 2026 at 11:44:00AM +0100, Greg Kroah-Hartman wrote:
-> > > On Wed, Dec 16, 2026 at 06:55:36PM +0200, Leon Romanovsky wrote:
-> > > > From: Leon Romanovsky <leonro@nvidia.com>
-> > > > 
-> > > > Manual attachment can race normal probing and removal, releasing another
-> > > > probe's resources. Callers cannot always acquire the device mutex under
-> > > > subsystem locks.
-> > > > 
-> > > > Add device_driver_attach_unrestricted() with a binding mutex shared by
-> > > > attachment, removal and deletion. Trylock it to reject competing
-> > > > transactions. Supplier-status reads must avoid sysfs lock inversion and
-> > > > private-state access after registration failure.
-> > > > 
-> > > > This compatibility API must not be used in any new code: it prevents use
-> > > > of the device trust authorization infrastructure. New code must use
-> > > > device_driver_attach().
-> > > 
-> > > I'm loath to add a compat function that will end up being used in
-> > > places, as we will get new users and we should not have multiple ways of
-> > > doing the same thing.  Why not just move all existing users of this to
-> > > device_driver_attach() instead, preventing the need for this at all?
-> > 
-> > I tried that approach, moving to a generic, common interface, in v1, but
-> > the maintainers responsible for the code objected.
-> > 
-> > My proposal to change the input:serio code:
-> > https://lore.kernel.org/all/20261105-device-trust-core-v1-2-1e536825b4eb@nvidia.com/
-> > And the response:
-> > https://lore.kernel.org/all/auzno3uoL5Pfojfl@google.com/
-> > 
-> > My proposal to change the PHY code:
-> > https://lore.kernel.org/all/20261105-device-trust-core-v1-3-1e536825b4eb@nvidia.com/
-> > And the response:
-> > https://lore.kernel.org/all/9866a873-e71d-48cd-9153-be1bfce51eda@lunn.ch/
-> > 
-> > I'm not in a position to overrule their decision, but I'm happy to proceed :).
-> > If you ask me to use a single interface, device_driver_attach(), and
-> > convert them, I will do so. However, I need to know that someone will merge
-> > the changes.
-> 
-> Ok, the maintainers are right there, those are "tricky" things.
-> 
-> So, for your "compat" api, mark it as such, only export it under a
-> namespace that is horrid (i.e.
-> "DRIVER_CORE_THIS_IS_LEGACY_CODE_NEVER_CALL_THIS_IN_ANY_NEW_CODE_THIS_MEANS_YOU")
-> or something like that, and then I'll be glad to consider it :)
+l2cap_ecred_data_rcv() appends continuation skbs to an incomplete SDU
+without checking whether they contain data. Repeated empty continuation
+PDUs therefore increase skb truesize without advancing the SDU length,
+allowing a connected peer to consume kernel memory while receiving credits.
 
-I expect all code to be reviewed and/or written by AI at some point,
-so I added the following lines to the kernel-doc section to flag any new user:
+Drop empty continuation skbs before appending them. Also free an incomplete
+SDU when its channel is deleted so the queued fragments do not outlive the
+channel.
 
-+ * This compatibility API must not be used in any new code. It prevents
-+ * devices from using the device trust authorization infrastructure.
-+ * New code must use device_driver_attach().
-https://lore.kernel.org/all/20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com/
+Fixes: 84084a3197a9 ("Bluetooth: Perform L2CAP SDU reassembly without copying data")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+---
+Tested: QEMU VHCI/LE CoC baseline and candidate runs with a 20,000-frame
+    credit-aware peer; valid segmented SDU controls; scripts/checkpatch.pl
+    --no-tree --strict.
+Reproduction material: https://gist.github.com/shaos26/e2363ccc36342a3e01e99c07f7bb00e0
+Related upstream change: 76248359ac32 ("Bluetooth: L2CAP: clear the SDU
+before the receive callback") fixes completed-SDU ownership. This patch handles
+empty-continuation growth and incomplete-SDU cleanup on channel deletion.
 
-However, let's be more precise and use
-EXPORT_SYMBOL_NS_GPL() instead of EXPORT_SYMBOL_GPL() limited to three
-users:
-➜  kernel git:(b4/device-trust-core) git grep device_driver_attach_unrestricted
-...
-drivers/input/gameport/gameport.c:      error = device_driver_attach_unrestricted(&drv->driver, &gameport->dev);
-drivers/input/serio/serio.c:    error = device_driver_attach_unrestricted(&drv->driver, &serio->dev);
-drivers/net/phy/phy_device.c:           err = device_driver_attach_unrestricted(drv, d);
-...
+net/bluetooth/l2cap_core.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Thanks
+diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
+index da947b6..29f26ed 100644
+--- a/net/bluetooth/l2cap_core.c
++++ b/net/bluetooth/l2cap_core.c
+@@ -710,6 +710,12 @@ void l2cap_chan_del(struct l2cap_chan *chan, int err)
+ 
+ 	chan->ops->teardown(chan, err);
+ 
++	/* Free any SDU that was incomplete when the channel was closed. */
++	kfree_skb(chan->sdu);
++	chan->sdu = NULL;
++	chan->sdu_last_frag = NULL;
++	chan->sdu_len = 0;
++
+ 	if (!test_and_set_bit(FLAG_DEL, &chan->flags)) {
+ 		/* Delete from channel list */
+ 		list_del(&chan->list);
+@@ -7292,6 +7298,12 @@ static int l2cap_ecred_data_rcv(struct l2cap_chan *chan, struct sk_buff *skb)
+ 		goto failed;
+ 	}
+ 
++	/* Empty continuation frames cannot advance an SDU. */
++	if (!skb->len) {
++		kfree_skb(skb);
++		return 0;
++	}
++
+ 	append_skb_frag(chan->sdu, skb, &chan->sdu_last_frag);
+ 	skb = NULL;
 
-> 
-> thanks,
-> 
-> greg k-h
