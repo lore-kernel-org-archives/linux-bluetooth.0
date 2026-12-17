@@ -1,93 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797528849;
-	b=G5mSrifQQVIWkZ46o/D6d/xqe0z2MCSlHDObgK2EHr5H5uWWMQKE7WiYjTtsXGqctPs+
-	 GGLTbc4m+NXmYFPJ0D6A137EtkvP1yJObs/3z36A/h8KKYl/dps1Le6yxWn5cOrWVKfIg
-	 nMh59rToIrjWvaYfmz/eoYyGs5PQZrogt5qFrNXWh6kM5o5G6N9Mpe68/dJ0MWesNQVem
-	 wYzIskIv5Yathmx1Z642sMaGwNVXbgHvt6yR1bqIKZOFedklGq3hqVuzxXVgOi6txhaLx
-	 g2YfOTQyhCdnOKPCAl3+uztmXfcnZtr/HB3IYquQhVOZayNNEz7CKvEyqnVk+f8ZJ7Q==
+	t=1797528872;
+	b=K16jUlFfsPpCR5OEM2uyJglk0pTd0gQJTQLQjgW/p/BVHQu6zDX7Gtz81XaHJ2owoPIT
+	 D75Nq/UeKSN+tuwTSOyGG3u/vRTWDCBS+QyO7KfesLBUNLAtGc8Th0kgKTIzoU7reu18i
+	 PXEyKJTTKUtcifkH3Smo0M7mQiQRRmS1yjUu7vVL6F1xTbQeBg6Uz9UXSV5Q8IjsVnkU2
+	 TTKWR2QfmStDb7gMlPNTuQ4Hugi4/aVU27R1uKSFxICVqOkvgdH2FaiTTssZFSra46eD7
+	 mtCQ3Gp+W5mBC3tROl9eXMr+LwhT7nJysthiHYWS5K5sYMV65iNV1gEexzqrRNqQ0wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797528849;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528872;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Aid2MM3ACYZUFs+21ODlAj++9lGLTa/OEPnXAftT7N8=;
-	b=F/0gUz+CQ6YsrmiLPErgKRZ47sAC2Qo8UhgwaBY6On/gc0UV+jjxMLSVf3PfahLOuL6+
-	 c0L8nzEj1Bz0q5GtbZbGK2kI3wqEemT0BGfGAzU6WaGQkiogwqToQKAT7i0ZPVq8WHqOQ
-	 yWzWNKERLT7hj58JlscVjnZK68DP74OeNv2c+4eBxY/u9tLXeN4serRPa5O1FWgPROCtH
-	 v5NElOorXYkFe/T0acrK2LNeaac25f/vG+3c6Q3y3peCXQia6rn1aWGP9iFgtkknXsVLa
-	 FkXkrFrQ7gJnJzG663eUAEBO2IVKBG46rCb6XFm+0RC19rPXfbmHTJpE1a1Y93+vF8w==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=zJRy5bKrXArflHp95J9JUFINBSdO4EkUcFEaCBiY0OY=;
+	b=uBBu++tf+WTnjEzUPHS3Bz7Z/TedF8f74y5QIxrKsYjnFZf+jc6axPe7ZE/2KjVhyBkP
+	 cmMbbcG0GYnVt9pVFt/hUDAM2Xlqmda2NuSMOTAoJLjsIj0RR+IKEmV+QZLBG8oGMnfnr
+	 V1p5iplzwPWCcWNOZu7QOQNjFUXEpRRUFmhZetR6MoM6LXdig46+C0FONeG2M+yCXCnPl
+	 d7CcTwD1lDt3hhNCr0c2JG6RiDPp5shMDeQ+FxpTwulGq7c4KRtfYeVmP+jNGP7SFw8Td
+	 4H2YbTOb3gT36hylJqvxR9ZkRo7+drVeMjEzP/tUV9BZeq/RGOIpQA/yqKMTOUD701g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MO4051I1;
-	arc=none smtp.remote-ip=209.85.221.176
-Received: from mail-vk1-f176.google.com (mail-vk1-f176.google.com [209.85.221.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oiuWeW6C;
+	arc=none smtp.remote-ip=209.85.222.42
+Received: from mail-ua1-f42.google.com (mail-ua1-f42.google.com [209.85.222.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6919B606A685
-	for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 17:33:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6919B606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C71C9606A32F
+	for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 17:34:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C71C9606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MO4051I1
-Received: by mail-vk1-f176.google.com with SMTP id 71dfb90a1353d-5c9e7731b34so558281e0c.2
-        for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 09:33:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oiuWeW6C
+Received: by mail-ua1-f42.google.com with SMTP id a1e0cc1a2514c-97ccbba8e86so269627241.3
+        for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 09:34:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797528838; x=1798133638; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Aid2MM3ACYZUFs+21ODlAj++9lGLTa/OEPnXAftT7N8=;
-        b=MO4051I1NJB9Df8D45X2HhjmXFpCeRrTP1JFI56L8ySD8b643zi3qTGWQJJDDGTfEn
-         qTnwaVDGXDShtlZE1ZYaGpVotAiOfa50Kbamqli8ir+XQxvErmk4jdGaFCaHzKRcBdKp
-         iDXtnSc30d/f/dHGm5c+Bou9+rb0GqP+GMRL6DxaWz5fUh++bsgfrhAbyF3ZkZaRyZQD
-         z4RF+C52IvhHQif2S8bv8PurBlg6BWDV85VAbG7wxMWssC1ne9TlGt5d4wLUnlLmW8/D
-         fFwwqdULd6dEqQZebs/EquQYx9OWmdbYSoAx8ZUJy9rtYXFI3FdcXB6XBz8RVfBQizmp
-         mS0A==
+        d=gmail.com; s=20260707; t=1797528871; x=1798133671; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zJRy5bKrXArflHp95J9JUFINBSdO4EkUcFEaCBiY0OY=;
+        b=oiuWeW6C5+xEFxZDivQul/OKRAsL9X6nNynjp7I84G9xn/DwtyeingMU/eXCtPkguc
+         YBIES2Q5ZW52zuh1Bjlg7NwezcLUBsFPot0BDEbfvQ301U9Ws/RPctU3/6WfE5HW82h1
+         RWNJvq/fsqUjgV9iyzgo+asuVUMYyCsETQ0yP1JigjObZz+EMFOboD/wapzOUIcUPyYO
+         aiFP/uwwfrPy0m3C+8AawjGeTpEyXkVayF/xIe+vlXy0DXZqf9kQrgrKQi2MGrFIZy/3
+         DmzlHft3IDOpYayQKbW0FcQLx7wq4ALQS8HMLT6Regk34RpUrXA/rcR/WP51BDHi9wLE
+         L3rw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797528838; x=1798133638;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Aid2MM3ACYZUFs+21ODlAj++9lGLTa/OEPnXAftT7N8=;
-        b=XlUaMlYmuXlkOEXtbaqB5+9nW79dHHv/o4BQtkp6zhuomVheZ6v+4X35SF2Wbcvg53
-         l1fdFuI/vD8DmEfEBTMHbxSUQCdbFejofrROWLap6fr7W6/nkWSTvGtGuThCmAIwre4L
-         vyNZ/O84lC6Dvw6m9hMFCU5KL/DZmmR3c32v6ZTB65uaCAAX/2oJwtJBCKq5v5hLxtqo
-         iFFHmNum07LNav/RC6fGCMfpkfsdNGwiqMTf/J6lSnZdGitTC8MbuQ4nkM2kb9hfNKt4
-         fBXo8IkvyvB6S379IUrCRj2UJICYM+1rc4RqVBsGwFLOXvA7WAOs/ma2DQuZCFOHdBSX
-         GyMg==
-X-Gm-Message-State: AB4q+uFjJzdOQ/vv6oBQPmUc1ohFuFr4IN0fUV7p3995ROYTkZznGQ0L
-	VWleMenRcF0OON3BgHPqlvkIwk5dQYTQ5xhhCedsdocvVIjwjCOcLRuou2lXC6AFwMc=
-X-Gm-Gg: AZFdTZd/yvKw+1H8NCisIJ4gmj9Mi3hPZd+X8AjeoxXUuogzD5Mop/Qdve06QBBibRQ
-	lWsbB2Ya9mBmZ1OLmm31Kt6aDErHz7DtWPto5J1ci33vskiwhYnrFSJ8ZsfUkP5jRwmunQE+Blc
-	KNHInXhRDrK+bOXnTp11eckRIC22j8zI+BlA7cAeHZJSy68VwYl5mEphNOOwtv/dQFcRRyGpY2j
-	4LiDJgJYwkmatQ2uzp8FE2CjeWOStZrZMQcKQksESIljgm635lEaZj4vlNcaHGSdF2NZiL6ayZO
-	fhYZGj8lN65WYLhZ2qKaHmM+9XF8NAm3pQpzyVAR5rOa3od9Pxe4UiAWybyS6qkbUBixrPkFc/O
-	F7K6Bcw5fnGLityke10avhLFem2H7QoiNFmcI6UA29i6W8M/cV8dhCSgrtSowRiFpP/yX4FpD/x
-	tSRX5CNuAoKlrltgcERq9unWKALxSt0JUp3bApSbum4WuA9ScBfJ5aIXMzST73EGhJE0MopBm2t
-	LLonzNNWpYCkLc/majyGh8fzr0ea+jg+kmUxxV0cS1+l04rKe+K7EjpHrc/lsIBkTDT+L7y1y/p
-	AehCd0R8VazoJAV0gn59OIl85hIkSiNTeHcGMKNVJ9B32c3KLAWCqLTfKdU8XesAnI+nGULnSpP
-	CU0eb0g78zBJtu4eZvVDP5njwRfTRxg4iEKs20La6shz8qsvDa7HG+oWa5jvHSBhIIHnknpRaM3
-	sP
-X-Received: by 2002:a05:6122:e449:b0:5f1:a3a5:f44f with SMTP id 71dfb90a1353d-5f1bfcd5418mr1586729e0c.16.1797528838267;
-        Thu, 17 Dec 2026 09:33:58 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797528871; x=1798133671;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=zJRy5bKrXArflHp95J9JUFINBSdO4EkUcFEaCBiY0OY=;
+        b=MP8O08l/uu2CZFpDgMrFMwEVrmkdYazvDB5loTXFjMUX/HmlgUcmajksj+mv7UtzpR
+         1qdKgSjwKHTh6qhfEh8y8FuccRBTcdX+uZtRilRk6Jn0ZNfNX/yneZQ5GOCmy8zOYc1j
+         bYROh0+3jpedHnxuZzKfxac3O0qma+WP7z+nmYQRGTnhtMolqkj5zTCgYKeX6ro/iMfJ
+         U55Y3zt7XwO1v++TGoV1e1HwfqwMOKzmdace6QzwbarIQgvW+WWAlkmiLouWWv5K53jb
+         16iIEaBfL2szikOZOlB4tXQzAog8NHhOC19qPaQ1X16R9vjoQ7+vLZFG/+BZmFrVb8zC
+         a7sA==
+X-Gm-Message-State: AB4q+uGW4l02Jo2amXvmduDj2eCNoGcC45jImwzFAZtKK8Lt72gToG+V
+	gLeqkx3aAQNG1P+AcMQUSzxVYsJRgItW2m/tIvN3J4wSxsncaTT4S0XjeYFl/9O97d0=
+X-Gm-Gg: AZFdTZcBzPw/shfIe4Xa2Pm0//PgmZ6dBg+S6Yuc88ET2oTSPZEVuDLuYYMIoLfkV29
+	0DD8qPPUsfH1URbdzwIuA/b7UhVtOF0k8rxfLpP2pAioflag0wL+Dg4BxX/h32J1A5mSPcPSau9
+	QhtFp9PY1yvasybLPNpDugnSN9PhRED7MZbPentqeNuFHAdAiPmAmq1VWMTjy4SnKap9n3l1h6N
+	E+CPysQjvJodveZd3T6szdPAvB9flQ7uhk9T1VajfaOKfsj3o0kgT6xo9GI/NbtkG1WlBVIPqCZ
+	Kdff4nigCqODHBVqiMvc9Z/k9AAazdXsBlUUrrUG681nkW6xa93chM0hhcaztxJ9g9UP/6VuPE9
+	1P9xMQ5pp/s4N9/thq/c5ZWdxrnzmKKKK68UC9H+T+7VNPvKsUZsOX4YUfNbFTzDK4xqUGD/pp8
+	IqnxKacQQ4eburG36UwEpI7w5wsbtFVgZD3TcyVabTjdCNQRpnQawCY0Ld/DwNysBD6xbwF3b8v
+	jG4pv9qNSrttGxiWQ3Bq8HTI3eiXLG90bUQr2WVbfT2GkAECn+46nTOa4EbLYOYnJ+/RgoDlrja
+	+kr3oEdplOo5t2mbM2i1JZpE7XZiciNgApTImrriL5tVWs8v6bWupxHcFnd4kLZhrWhE0d7BLhd
+	ItsAdAbSuqO3WRY74bp4yDcFECHuQJFvfVtssCv4EdxgZRTtB0ScAnsGnNoPfdF9wUwP6UreZD1
+	bx
+X-Received: by 2002:a05:6102:14a1:b0:7d2:d65f:b479 with SMTP id ada2fe7eead31-7dd6c332806mr995485137.28.1797528870700;
+        Thu, 17 Dec 2026 09:34:30 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1c13f8aa5sm551557e0c.4.2026.12.17.09.33.57
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a16ff5a32dsm3346216241.0.2026.12.17.09.34.29
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:33:57 -0800 (PST)
+        Thu, 17 Dec 2026 09:34:30 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v3 2/6] mgmt-tester: Check discoverability across suspend and resume
-Date: Thu, 17 Dec 2026 12:33:43 -0500
-Message-ID: <20261217173347.918467-3-luiz.dentz@gmail.com>
+Subject: [PATCH v4 0/4] Bluetooth: btintel_pcie: Add TOP silent reset
+Date: Thu, 17 Dec 2026 12:34:17 -0500
+Message-ID: <20261217173421.918633-1-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217173347.918467-1-luiz.dentz@gmail.com>
-References: <20261217173347.918467-1-luiz.dentz@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -101,260 +97,221 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-Suspend with a timeout longer than the test to distinguish expiry on
-suspend from normal timer expiry. Check New Settings precedes Controller
-Suspend, advertising resumes with an RPA and Inquiry Scan stays off.
+Intel PCIe Bluetooth controllers currently request a product level reset
+(PLDR) for hardware error 0x13. This also resets the WiFi function. On
+supported controllers, a TOP silent reset lets Bluetooth recover without
+unbinding the WiFi driver.
 
-Cover both general and limited discoverability and verify that a zero
-timeout preserves general discoverability.
+Changes in v4:
+- Handle each halted controller's exception once, even if its HCI event
+  arrives after the retry window expires.
+- Let mandatory resume recovery supersede a queued sysfs reset. Check
+  for masked exceptions even when D0 entry reports success.
+- Avoid GP1 mailbox access in D3. Restore GP1 after failed firmware
+  retry resets and check for pending messages after unmasking.
+- Add ten KUnit cases and rebase on bluetooth-next at a2de9855e7e0.
 
-Assisted-by: OpenCode:gpt-6.3-astra
----
- tools/mgmt-tester.c | 203 ++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 203 insertions(+)
+Changes in v3:
+- Separate setup lifetime from the worker mutex so transient contention
+  cannot abort initial power-on. Release ownership on rejected recovery.
+- Filter both interrupt masks and claim latched hardware exceptions on
+  failed D0 entry as well as failed D3 entry.
+- Use the transport's version information for reset selection. Discard
+  incomplete GP1 messages before reset and release the PCI rescan lock
+  while waiting for a second mailbox word.
+- Grant post-TOP credit after checking for WiFi preemption.
+- Add 11 KUnit cases.
+- Drop Chandrashekar's btintel hooks, applied separately to
+  bluetooth-next as e2f15cb01d5e.
 
-diff --git a/tools/mgmt-tester.c b/tools/mgmt-tester.c
-index 6b4271ef1732..205d3baaf609 100644
---- a/tools/mgmt-tester.c
-+++ b/tools/mgmt-tester.c
-@@ -80,6 +80,13 @@ struct test_data {
- 	unsigned int settle_id;
- 	int sk;
- 	struct simult_discovery simult;
-+	bool suspended;
-+	uint16_t suspended_cmd;
-+	bool adv_rpa;
-+	bool discov_expired;
-+	bool advertising;
-+	bool discoverable;
-+	uint8_t own_addr_type;
- };
- 
- static void print_debug(const char *str, void *user_data)
-@@ -371,6 +378,7 @@ struct generic_data {
- 	const uint16_t *setup_settings;
- 	bool setup_nobredr;
- 	bool setup_limited_discov;
-+	bool setup_limited_privacy;
- 	const void *setup_exp_feat_param;
- 	uint16_t setup_expect_hci_command;
- 	const void *setup_expect_hci_param;
-@@ -7877,6 +7885,9 @@ proceed:
- 		}
- 
- 		if (*cmd == MGMT_OP_SET_PRIVACY) {
-+			if (test->setup_limited_privacy)
-+				privacy_param[0] = 0x02;
-+
- 			param_size = sizeof(privacy_param);
- 			param = privacy_param;
- 		}
-@@ -14302,6 +14313,188 @@ static void test_suspend_resume_success_10(const void *test_data)
- 	tester_wait(2, trigger_force_resume, NULL);
- }
- 
-+static uint16_t settings_limited_privacy[] = {
-+	MGMT_OP_SET_LE, MGMT_OP_SET_PRIVACY, MGMT_OP_SET_BONDABLE,
-+	MGMT_OP_SET_CONNECTABLE, MGMT_OP_SET_POWERED, 0
-+};
-+
-+static const struct generic_data suspend_discov_timeout = {
-+	.setup_settings = settings_limited_privacy,
-+	.setup_limited_privacy = true,
-+	.send_param = set_discoverable_timeout_param,
-+	.send_len = sizeof(set_discoverable_timeout_param),
-+};
-+
-+static const uint8_t limited_timeout[] = { 0x02, 0x0a, 0x00 };
-+
-+static const struct generic_data suspend_discov_limited = {
-+	.setup_settings = settings_limited_privacy,
-+	.setup_limited_privacy = true,
-+	.send_param = limited_timeout,
-+	.send_len = sizeof(limited_timeout),
-+};
-+
-+static const struct generic_data suspend_discov_unlimited = {
-+	.setup_settings = settings_limited_privacy,
-+	.setup_limited_privacy = true,
-+	.send_param = set_discoverable_on_param,
-+	.send_len = sizeof(set_discoverable_on_param),
-+	.expect_settings_set = MGMT_SETTING_DISCOVERABLE,
-+};
-+
-+static void discov_flags(size_t i, uint8_t len, uint8_t type, uint8_t *value,
-+							void *user_data)
-+{
-+	struct test_data *data = user_data;
-+
-+	/* LE Limited or General Discoverable Mode */
-+	if (type == 0x01 && len == 1)
-+		data->discoverable = value[0] & 0x03;
-+}
-+
-+static void discov_timeout_cmd(uint16_t opcode, const void *param,
-+					uint8_t length, void *user_data)
-+{
-+	struct test_data *data = user_data;
-+	const struct bt_hci_cmd_le_set_ext_adv_params *params = param;
-+	const struct bt_hci_cmd_le_set_ext_adv_enable *enable = param;
-+	const struct bt_hci_cmd_le_set_ext_adv_data *adv = param;
-+	const struct bt_hci_cmd_le_set_adv_set_rand_addr *addr = param;
-+
-+	switch (opcode) {
-+	case BT_HCI_CMD_WRITE_CURRENT_IAC_LAP:
-+	case BT_HCI_CMD_WRITE_SCAN_ENABLE:
-+	case BT_HCI_CMD_WRITE_CLASS_OF_DEV:
-+	case BT_HCI_CMD_LE_SET_RANDOM_ADDRESS:
-+	case BT_HCI_CMD_LE_SET_EXT_SCAN_RSP_DATA:
-+		break;
-+	case BT_HCI_CMD_LE_SET_ADV_SET_RAND_ADDR:
-+		/* The scanner's random address does not configure set 0. */
-+		if (!addr->handle && !data->advertising)
-+			data->adv_rpa = (addr->bdaddr[5] & 0xc0) == 0x40;
-+
-+		break;
-+	case BT_HCI_CMD_LE_SET_EXT_ADV_PARAMS:
-+		data->own_addr_type = params->own_addr_type;
-+		break;
-+	case BT_HCI_CMD_LE_SET_EXT_ADV_DATA:
-+		/* Non-discoverable advertising may omit Flags altogether. */
-+		data->discoverable = false;
-+		util_ltv_foreach(adv->data, adv->data_len, NULL, discov_flags,
-+									data);
-+		break;
-+	case BT_HCI_CMD_LE_SET_EXT_ADV_ENABLE:
-+		data->advertising = enable->enable;
-+		break;
-+	default:
-+		return;
-+	}
-+
-+	if (data->suspended)
-+		data->suspended_cmd = opcode;
-+}
-+
-+static void discov_timeout_resume(void *user_data)
-+{
-+	struct test_data *data = tester_get_data();
-+
-+	data->suspended = false;
-+	trigger_force_resume(NULL);
-+}
-+
-+static void discov_settings(uint16_t index, uint16_t length,
-+					const void *param, void *user_data)
-+{
-+	struct test_data *data = user_data;
-+
-+	if (length == sizeof(uint32_t) && !data->suspended)
-+		data->discov_expired = !(get_le32(param) &
-+						MGMT_SETTING_DISCOVERABLE);
-+}
-+
-+static void discov_timeout_suspended(uint16_t index, uint16_t length,
-+					const void *param, void *user_data)
-+{
-+	struct test_data *data = user_data;
-+
-+	data->suspended = true;
-+
-+	/* Resume well before the original ten second deadline. */
-+	tester_wait(1, discov_timeout_resume, NULL);
-+}
-+
-+static void discov_timeout_resumed(uint16_t index, uint16_t length,
-+					const void *param, void *user_data)
-+{
-+	struct test_data *data = user_data;
-+	const struct generic_data *test = data->test_data;
-+	uint8_t scan = hciemu_get_central_scan_enable(data->hciemu);
-+
-+	if (data->suspended_cmd) {
-+		tester_warn("HCI command 0x%04x while suspended",
-+						data->suspended_cmd);
-+		tester_test_failed();
-+		return;
-+	}
-+
-+	if (test->expect_settings_set & MGMT_SETTING_DISCOVERABLE) {
-+		if (data->discov_expired || !data->advertising ||
-+				!data->discoverable || data->own_addr_type ||
-+				!(scan & SCAN_INQUIRY)) {
-+			tester_warn("Unlimited discoverability lost");
-+			tester_test_failed();
-+			return;
-+		}
-+	} else if (!data->discov_expired || !data->advertising ||
-+			!data->adv_rpa || data->discoverable ||
-+			data->own_addr_type != 0x03 || (scan & SCAN_INQUIRY)) {
-+		tester_warn("Expected private, non-discoverable advertising");
-+		tester_test_failed();
-+		return;
-+	}
-+
-+	tester_test_passed();
-+}
-+
-+static void discov_timeout_adv(uint8_t status, uint16_t length,
-+					const void *param, void *user_data)
-+{
-+	struct test_data *data = user_data;
-+
-+	if (status || !data->advertising || !data->discoverable ||
-+			(data->test_data != &suspend_discov_limited &&
-+			 data->own_addr_type != 0x00)) {
-+		tester_warn("Expected discoverable advertising");
-+		tester_test_failed();
-+		return;
-+	}
-+
-+	mgmt_register(data->mgmt, MGMT_EV_NEW_SETTINGS, data->mgmt_index,
-+						discov_settings, data, NULL);
-+	trigger_force_suspend(NULL);
-+}
-+
-+static void test_suspend_discov_timeout(const void *test_data)
-+{
-+	struct test_data *data = tester_get_data();
-+	const struct generic_data *test = data->test_data;
-+	const uint8_t adv = 0x01;
-+
-+	data->own_addr_type = 0xff;
-+	hciemu_add_central_post_command_hook(data->hciemu, discov_timeout_cmd,
-+									data);
-+	mgmt_register(data->mgmt, MGMT_EV_CONTROLLER_SUSPEND, data->mgmt_index,
-+					discov_timeout_suspended, data, NULL);
-+	mgmt_register(data->mgmt, MGMT_EV_CONTROLLER_RESUME, data->mgmt_index,
-+					discov_timeout_resumed, data, NULL);
-+	mgmt_send(data->mgmt, MGMT_OP_SET_DISCOVERABLE, data->mgmt_index,
-+				test->send_len, test->send_param, NULL, NULL,
-+									NULL);
-+	mgmt_send(data->mgmt, MGMT_OP_SET_ADVERTISING, data->mgmt_index,
-+					sizeof(adv), &adv, discov_timeout_adv,
-+								data, NULL);
-+}
-+
- #define MAX_COREDUMP_BUF_LEN	512
- 
- static const struct devcoredump_test_data data_complete_dump = {
-@@ -16503,6 +16696,16 @@ int main(int argc, char *argv[])
- 				setup_suspend_resume_success_10,
- 				test_suspend_resume_success_10, 6);
- 
-+	test_bredrle50_full("Resume - Expire discoverable timeout on suspend",
-+				&suspend_discov_timeout, NULL,
-+				test_suspend_discov_timeout, 7);
-+	test_bredrle50_full("Resume - Expire limited discoverability",
-+				&suspend_discov_limited, NULL,
-+				test_suspend_discov_timeout, 7);
-+	test_bredrle50_full("Resume - Preserve unlimited discoverability",
-+				&suspend_discov_unlimited, NULL,
-+				test_suspend_discov_timeout, 7);
-+
- 	/* MGMT_OP_READ_EXP_FEATURE
- 	 * Read Experimental features - success
- 	 */
+Changes in v2:
+- Drop the PCI reset failure fix, now applied separately to
+  bluetooth-next as 66a149cbae29.
+- Preserve PLDR-only sysfs requests and separate automatic recovery
+  from operational resets. Avoid waiting for rfkill work under the HCI
+  request lock and recheck removal after a hardware reset.
+- Drain ROM RX restart and split mailbox messages before resetting.
+  Handle latched exceptions and restore GP1 on failed D3 entry.
+- Extend KUnit coverage from 62 to 75 cases and isolate test resources.
+
+Two hardware questions remain for Intel reviewers. The series retains
+the original behavior in both cases:
+
+1. Should a WiFi TOP request (0x101) trigger PLDR, or should Bluetooth
+   wait for WiFi to reset TOP and then reprobe only Bluetooth?
+2. Should the driver select PeP by PCI subsystem ID 0x0012, or by the
+   companion RF identifier (CNVr)?
+
+This series builds on Chandrashekar Devegowda's earlier work [1]. The
+driver now uses a single state machine to coordinate setup, reset and
+suspend. Only the recovery history and the next setup action need to
+survive a reprobe. The HCI core changes from the earlier series are
+independent and are left out here.
+
+Patch 1 centralizes reset admission and gives the reset worker a
+lifetime independent of the driver binding.
+
+Patch 2 implements the handshake. After a function level reset (FLR),
+setup stops in the bootloader and replays the Intel soft reset with the
+cached boot address. The driver waits for the GP1 mailbox response and
+boot stage zero before issuing the final FLR. If the handshake fails,
+the driver falls back to PLDR.
+
+Patch 3 adds support for WiFi-initiated requests and enables TOP reset
+on PEP controllers from SCP2 onwards, except BZRIW. A WiFi request takes
+precedence over a queued Bluetooth-only reset.
+
+Patch 4 adds the btintel_pcie_reset KUnit suite. It uses simulated PCI
+and firmware responses to run 96 cases. The three parameterized tests
+list their individual cases in parentheses below.
+
+Setup, WiFi coordination and TX:
+  btintel_test_wifi_setup
+  btintel_test_setup_contention
+  btintel_test_wifi_preempts_complete
+  btintel_test_retry_wifi
+  btintel_test_masked_split
+  btintel_test_wifi_budget
+  btintel_test_setup_failure
+  btintel_test_download_reset_failure
+  btintel_test_early_wifi
+  btintel_test_setup_exception
+  btintel_test_wifi_preempts_flr
+  btintel_test_latched_wifi
+  btintel_test_late_wifi
+  btintel_test_blocked_tx
+  btintel_test_wifi_ownership
+
+Firmware, boot mapping and ROM RX:
+  btintel_test_boot_address
+  btintel_test_early_variant
+  btintel_test_version_tlv
+  btintel_test_image_guard
+  btintel_test_boot_mapping
+  btintel_test_gp0
+  btintel_test_rom_ring
+  btintel_test_late_rx
+
+Mailbox and TOP handshake:
+  btintel_test_split_reply
+  btintel_test_d3_gp1
+  btintel_test_unmask_gp1
+  btintel_test_split_restore
+  btintel_test_fragment_timeout
+  btintel_test_fragment_abort
+  btintel_test_role_switch
+  btintel_test_terminal_nack
+  btintel_test_handshake
+    (ack, nack, unknown, no_reply, stage_timeout, command_failure,
+     remove, wifi)
+
+Reset eligibility, retry limits, fallback and reprobe:
+  btintel_test_variant
+  btintel_test_budget
+  btintel_test_unbudgeted_reset
+  btintel_test_vendor_reset
+  btintel_test_post_top_budget
+  btintel_test_post_top_exception
+  btintel_test_rejected_owner
+  btintel_test_delayed_exception
+  btintel_test_expired_exception
+  btintel_test_persistent_exception
+  btintel_test_attempt
+    (prepare, complete, unbound, probe_failed, first_flr_failed,
+     final_flr_failed, unsupported, both_failed, busy_flr, busy_pldr)
+  btintel_test_removing
+  btintel_test_remove_flr
+  btintel_test_remove_pldr
+  btintel_test_revoked_worker
+  btintel_test_deferred_bind
+
+Suspend and resume:
+  btintel_test_suspend
+  btintel_test_power_on
+  btintel_test_power_loss
+  btintel_test_vendor_power_loss
+  btintel_test_vendor_resume_failure
+  btintel_test_thaw
+  btintel_test_abort_suspend
+  btintel_test_abort_wifi
+  btintel_test_abort_hwexp
+  btintel_test_abort_lost_fw
+  btintel_test_rfkill_locking
+  btintel_test_resume_lost_fw
+  btintel_test_resume_hwexp
+  btintel_test_thaw_hwexp
+  btintel_test_unmask_hwexp
+  btintel_test_quiesced_suspend
+
+MSI-X restoration, exception dumps and HCI error delivery:
+  btintel_test_stage
+    (rom, iml, operational, lost_firmware, bar_unavailable, halted,
+     d3, locked)
+  btintel_test_latched_exception
+  btintel_test_gp1_only
+  btintel_test_inaccessible_irq
+  btintel_test_dump_tlv
+  btintel_test_truncated_dump
+  btintel_test_unreadable_dump
+  btintel_test_exception_wait
+  btintel_test_hci_delivery
+
+As coverage grows, I expect to organize the tests into the following
+suites under the same Kconfig option:
+
+  btintel_pcie_reset      TOP reset and recovery (this series)
+  btintel_pcie_firmware   Firmware parsing, download and boot
+  btintel_pcie_transport  TX and RX rings, DMA and interrupt handling
+  btintel_pcie_coredump   Dump collection and exception reporting
+  btintel_pcie_power      Power transitions, suspend and resume
+
+Patch 4 also documents the mock controller and explains why the reset
+worker runs in the KUnit test task. See:
+
+  Documentation/networking/device_drivers/bluetooth/btintel_pcie.rst
+
+To run the current suite without a controller:
+
+  ./tools/testing/kunit/kunit.py run --arch=x86_64 \
+    --kunitconfig=drivers/bluetooth/tests
+
+Each patch was build-tested with W=1. All 96 KUnit cases passed on
+x86_64 under QEMU with lockdep enabled. Hardware testing will follow
+review.
+
+OpenCode assisted with the redesign, implementation and testing. Prior
+Sashiko reviews informed the regression cases.
+
+[1] https://lore.kernel.org/linux-bluetooth/20261216155858.102529-1-luiz.dentz@gmail.com/
+
+v3: https://lore.kernel.org/linux-bluetooth/20261217161647.753254-1-luiz.dentz@gmail.com/
+v2: https://lore.kernel.org/linux-bluetooth/20261217023321.504760-1-luiz.dentz@gmail.com/
+v1: https://lore.kernel.org/linux-bluetooth/20261216201026.345685-1-luiz.dentz@gmail.com/
+
+Luiz Augusto von Dentz (4):
+  Bluetooth: btintel_pcie: Centralize reset admission and lifetime
+  Bluetooth: btintel_pcie: Implement the TOP silent reset handshake
+  Bluetooth: btintel_pcie: Coordinate TOP reset requests with WiFi
+  Bluetooth: btintel_pcie: Add KUnit tests for TOP reset recovery
+
+ .../device_drivers/bluetooth/btintel_pcie.rst |  107 +
+ .../device_drivers/bluetooth/index.rst        |    9 +
+ .../networking/device_drivers/index.rst       |    1 +
+ MAINTAINERS                                   |    1 +
+ drivers/bluetooth/Kconfig                     |   12 +
+ drivers/bluetooth/btintel.c                   |    6 +
+ drivers/bluetooth/btintel_pcie.c              | 1448 +++++++++----
+ drivers/bluetooth/btintel_pcie.h              |   39 +-
+ drivers/bluetooth/tests/.kunitconfig          |    8 +
+ drivers/bluetooth/tests/btintel_pcie_kunit.c  | 1804 +++++++++++++++++
+ 10 files changed, 3066 insertions(+), 369 deletions(-)
+ create mode 100644 Documentation/networking/device_drivers/bluetooth/btintel_pcie.rst
+ create mode 100644 Documentation/networking/device_drivers/bluetooth/index.rst
+ create mode 100644 drivers/bluetooth/tests/.kunitconfig
+ create mode 100644 drivers/bluetooth/tests/btintel_pcie_kunit.c
+
+
+base-commit: a2de9855e7e084af700dfe0bd21e2d265ab7d014
 -- 
 2.56.1
 
