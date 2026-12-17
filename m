@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797528875;
-	b=GLdYWIm/KaYtpYCO+MghpvSWMBJNfEONl+z8iQvbK9NoAFIIr8gXESnCXyZdxfVnhFnj
-	 MMtpGq4O0FHG3iQtz1V5udutZr4oFwAihSqeBSmaE1ywC7pu1ZVioxx2ZrY1Tizeccvj3
-	 P21/cQD3QeKzyspUpGKJaqMUAp4cM9vu6fY12c9ncBkK2YapUsN6jg1h2xZ78gnDVQt2B
-	 S+xKEpiCipjMaxjWVq9AvoSDLYpQFPZ1wYtjS3+xfwAAtExxrCIL+d9utR6Fau00RNMCW
-	 Jfo6X4gDQW+ia6qauirjijg9c4D236eFrVEGknj/DgC/8eGGUd5gmxuBbXpbc6jKnUg==
+	t=1797528879;
+	b=eZg+r+NeRu4QKh3Gkz+sXzHusYXuDKamDy6PokqcIaI+I6dveHiyRh3Ae9btO/WlccOr
+	 UDzju9UjS6fn/aJCRx0NNL0rc8cs0hTShak+msSzBA8+V1iaT7mcPZOecatpy4P+KZFm8
+	 IT0kZcbGZo69EVeJDH/0oN6rZAGMfgmXkpi89kULMtXIBoR2NS24NDi9rNnhyvfhpdv4e
+	 Jv22RHPLMTI5ZWzR58C4195CkTdzDreILMVjUM5RGWgvwhLa/SrKMS+5b7nw0sPWsvEyj
+	 xg21IxhYMgY6LLYUbYAgWidA+0hpSxgbWQdVY7gv2yHvyfeFGoBFEPvgi7cnunJDEyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797528875;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528879;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Cu+Mq3e2zosozQfl4O1VB0fHy1HMviZkfzjCBmCOoNw=;
-	b=PP+AWQBY3bngbcsWu6yIDdc9pfqNsujOEdtRxcnbZQrF4TPx5raW+QbX7mqSi+1GI5AY
-	 +rjTdH1vGevzYIhgqXBuiBAIvawnEP93CihOeqYC0elte/nmBLNpKls7sAN0gln861skE
-	 VrmwYdpdZWMQiWhif18/K5QbFDXuWj99nc091BDpBaelhdZjRDQ0gqMEdy73A1BApjwTc
-	 T5kN90MbxLkEtCvjgn+2sIPUvo9hjlO9OYw1OClsqbETEXe26J3rUbl2v0pAmCErjQLj3
-	 yykmZCDYnLQBllhOu0JZRJt8CIRoh9m6MocQJdLLP5xloiiUM3Zaushr2ZBtJXCMpiA==
+	bh=3HpIq3xKDqwI7lEoCibDpD+RyNMIrkEfQW7OdV3/B8c=;
+	b=zy01/vtQjXc+JGUvi1qimQdL464wA+McTzC8GMbhaloH3ypj6ix/JrCxp265dlngl0ly
+	 5Q54U0oWZGG9+E4bn5pZd4c4KtVtt2g9X1OvwuV2922FnMNJ+zol6goF8ipFbKyTMq98p
+	 hVrPxDHV4d3AWa9vO5EeldthDG8dp0yzsDitCHLRMWiv6hLdcZHuepShI6uZiHViVk4BF
+	 b5X2RuBuOhqC9XoN1xy2PUiGQbuDT/zW1cHF7HNXWp7SsIUVDeig5T2oHivpofaktDB4H
+	 SAo+DJx8MB6CdXw1M0ScbqSHvtEROhEDVanYJycolmBt3f6MzlSfStK0J5fD++VQU5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qTg10MrH;
-	arc=none smtp.remote-ip=209.85.222.48
-Received: from mail-ua1-f48.google.com (mail-ua1-f48.google.com [209.85.222.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W1pmDmdd;
+	arc=none smtp.remote-ip=209.85.222.51
+Received: from mail-ua1-f51.google.com (mail-ua1-f51.google.com [209.85.222.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF1F6606A33E
-	for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 17:34:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF1F6606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF386606A334
+	for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 17:34:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF386606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qTg10MrH
-Received: by mail-ua1-f48.google.com with SMTP id a1e0cc1a2514c-9a18c0f51e1so475430241.2
-        for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 09:34:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W1pmDmdd
+Received: by mail-ua1-f51.google.com with SMTP id a1e0cc1a2514c-9a19f3f34e9so45961241.2
+        for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 09:34:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797528873; x=1798133673; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797528877; x=1798133677; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=Cu+Mq3e2zosozQfl4O1VB0fHy1HMviZkfzjCBmCOoNw=;
-        b=qTg10MrHlUYCjd6Qpxxio+VdsMM7g36KYmOpSwfYSXuGgPew9SD7P1rLtU3gdpVd6T
-         G062HeiCkt64aVogME4cpjKE99wBW9ath7xB7oBcnkt1B5el+6MF6Odn1rDA7IJolQpL
-         RFBu/FHaIV4EUabS6EzA6AqwL7G/xGDSZJrTBvJsNYiDxhrETE+I5QAZPl88e7d0gbyG
-         n26WNvFxmovVKx8gf3QvmuIlBXglW+c48tQFWM3e1yZFfvXFUFinYW/YSzITLeifAdeF
-         ZnyzRlluDZShz8AybFUExsPQnIOVR/m80gmpBeXt7HcXBZPlqkBHOo96xYVuH9W2/Z2K
-         HG0g==
+        bh=3HpIq3xKDqwI7lEoCibDpD+RyNMIrkEfQW7OdV3/B8c=;
+        b=W1pmDmddouhLNIAF7l2ysAlZt40BT+cFlQf3cAfWt69ELgMbe4o0wCbD+nxpg8nMv0
+         dnc30+A9lmiZFbL4NFS5UTa91BVYAcmmrM+/BxwUsCq4MbV5ezzAtHYkgrfJjfxb9m+U
+         ynlS0wr8XOvh7MInNs3VfuDZdM9cQbEFX6oMnGB1xZBqpu3WKHvbS59TVF7Fmztwgat2
+         ActFS8nb0NUb0QQTl1Hj/TGapMDyLgu+sLGsg5d+rZCaIkccIaeJCc6hneBukYbpkPeW
+         DRA/U/6wr/rz9StMt+EcmIFo21tRE3QVDyfRDqRF13nxRadwMZMMRRbtULqVafgQcge3
+         1eOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797528873; x=1798133673;
+        d=1e100.net; s=20260707; t=1797528877; x=1798133677;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=Cu+Mq3e2zosozQfl4O1VB0fHy1HMviZkfzjCBmCOoNw=;
-        b=c14GIiW7ECCx5BQjtv3O/kd5u9HW4FLtVlUbaJWFLOwweFKmzQgw4g8Xzhnuzk8++V
-         mpb0PQ0DJeF5ykdZLAgzbUjRa6u4b5EJWNUGVnB6k56wb02ncr2ib/yesZ/kKhTL7aKg
-         JfHJKtVUoOMrW/hIFWQ5HlbqUNYB1UDq8minRSt2HHhAR6uoa9+zRoSXtyPqOLBk3Enu
-         rsAxuT+vhhjFIztiFmDHk7AwWOS4TVbSae4QpbykOr5tCqHIzxtOmSYIm4lOXzeoSSS5
-         4U6JSK2EoZl+7pUyVowtEhCN1ZYCAe+Y/Sy46drm9tD+/aVT+ReL/g6wzPT1LSJk1EiD
-         WWMA==
-X-Gm-Message-State: AB4q+uEzUxipcPj3JFXQh1+CmIgdrVUYuesK5ke/OyGgMZfHRKarN4Ne
-	AnKsiCJdale/tUIwaAtD+8r1IVN9fYFtFPMgyV7mR24jYiyW19hpyP6p9FDMXuVe+tY=
-X-Gm-Gg: AZFdTZfrx9EV3SJnIQq1/RoRMwBcRnJezjo7X6w4dL/SKK51P8x1FSTV39yU9/DRMs3
-	IqIA1Ii1WzygToCpy3C19UNec4gFdQ28BfPB9V8uYZyI609HFInhC8Rsg63OY9GSIBqcNjoru7S
-	qTYuKWfvB72qe5EQpwL65ElDGSu+iH0pkWDJFFxL80aeqQx4qUnmS08tTLV8AtXjKmqRnt8wc3m
-	HvlR4eZWjAKkJfdZx5v3kA6Y5CO9CcSW5Hh7sSyZ0d1zYcv2t+fM8BnjspDB1UaZtheNV0UGISZ
-	gMGO4JoAtMyqnKbogL3kGskpDtMViApYcW7tjKA2BPvESjkAGciPh7b4iqW820uZA9g4QYBxTCV
-	zYd6PeydvwUaOLUdnLWaxKiVAUXITYpP8crMYonb1KKG0Xd0Pic4qt44hKbzbBYYqsZQW/PIkny
-	YWgF5/zrhd9D3oGd3N3aDe4MxouuZGijeay9EshFlMlVMTjv6KkTIsGtLZ06EmOnGc2wZanPswZ
-	pPgLCChkXUaxqvrOmyNet7+P+Ui80kTXQq7MpTCv2iaKiftUSi09QLry5oLzy/VkHjRh1MzfrM9
-	1DZcUSQd4Z5nqq8PxGqzUBpq+s5aM8OUI05uTX6gHAQJQrG2IcyIJVu1b+hAHIPW28f6nOSa9rz
-	Fm6Dg9O50eT9b+v05SP4c19uywHUlzCb3QhTkuZEZoI5A5JbezO0tnkNRMGLK2jD0DvH361haKZ
-	wi
-X-Received: by 2002:a05:6102:41a5:b0:7db:39d5:3a5b with SMTP id ada2fe7eead31-7dd6c33245cmr1407721137.14.1797528872197;
-        Thu, 17 Dec 2026 09:34:32 -0800 (PST)
+        bh=3HpIq3xKDqwI7lEoCibDpD+RyNMIrkEfQW7OdV3/B8c=;
+        b=Jc+JL/9gcuo5bqb6SF1+2agspuc/fVTkLKiV1eMPIBu4RW3EiSeQpqypHwdT3RYMYe
+         ya3oaJ3or78/GmUtGUbiIC/a1IZBM3Nt+ksr9+NlIFtx3v81lfHHKEXjqQaL9Z9mGBwF
+         Jyr1541kC1b/fviyLqv5M8z7yiTS660pkth7JriUoI/UvOcnWqAbGZY1wEQKm+JwgJZl
+         ZgSd7K6Uy2/DQFXMLRVRB73Gy8spe6HroGYdZepXaxW1UZCmHVpLNyKOQhZes9sIcif2
+         4TIagzjShXjXMhFMIOOVeTjWky+RmvgjdJN2by+6J9YoN8fbkwUTUwhDH/kXzNqLOvW5
+         GnsQ==
+X-Gm-Message-State: AB4q+uFy0oU++p+0RoWhg6Sj64fsKZSJcVkGYyoiQw+cV7WLtEeOv1Qi
+	WXl3RogUBZn8P1rL8hjD6QcgUWGw7Zg1APfLfytfsTptLf+WWTi+Dm/8HJHbUJFR/Kw=
+X-Gm-Gg: AZFdTZfSmnKJsn9QiNluzkAfM1uxdY2+UUiWsgS5/dsrRUj3XVj6xsETvxauPIg3xgV
+	kAmgRt+wJvlVOqGxnekGX27eI6AhYhY+BUaSigdFWnfCrYjLBTcXDdXsKkHaibQ562KroR9eOe3
+	EvhE0/FEDtmHl33mp7Yyan26uOFNKQ7vuHxkYejzySbix8Ls/DJ9thfFfjo+DzlI5bBcEEn4jVf
+	XLtURLIu8oPc8d95yJAP2+lFL3HlXwa+NDhDcKtaYraV+K0Iy6+TOwAlV/KQAy3k7LAUUhmWpZ6
+	R4sy++6tsgeqe9qpgqtOjOC3akEuaJ0KkYkptWOZQM0LCDJo9Lq/NmS1U0R5D5YeQfTYPJ1fuEK
+	3panVk4tXD4++9kHTbGsK1R9/6lAJla7hC99eKrhrdpaaDUS3i2EGwCqeAtA/elx63cqs4kZu5/
+	iC4kff30upsMDi9AYDd55rUHiXaAr1TbMU++zNAoMphWxCIcYkjsI4iY4skc+EpbUIeiwqkzwyi
+	OBHOCBcpKV1mIjaS5zFGllmEqIgPi4c/xMW3aj19KGh2oc3DW55q1EQqk62R5T3T0HrB8NaMRrd
+	bzCU5IHsGbOINwhGUHLhlj7Y+++lTDpWrYqZ7ZVOAM3ufvaZrysbDgGVX2iEOqI2rFA/j1JMJYL
+	X/6jUAyaAGBhdSyitsmbiqY9k2+QHxeQCIxkT67/nX3sP8XqqWTT+sdLjrUR4GII1EpXh9+k3cF
+	O/
+X-Received: by 2002:a05:6102:448b:b0:7db:320c:653d with SMTP id ada2fe7eead31-7dd6c34fd32mr1640603137.30.1797528875525;
+        Thu, 17 Dec 2026 09:34:35 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a16ff5a32dsm3346216241.0.2026.12.17.09.34.31
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a16ff5a32dsm3346216241.0.2026.12.17.09.34.34
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:34:31 -0800 (PST)
+        Thu, 17 Dec 2026 09:34:35 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH v4 1/4] Bluetooth: btintel_pcie: Centralize reset admission and lifetime
-Date: Thu, 17 Dec 2026 12:34:18 -0500
-Message-ID: <20261217173421.918633-2-luiz.dentz@gmail.com>
+Subject: [PATCH v4 4/4] Bluetooth: btintel_pcie: Add KUnit tests for TOP reset recovery
+Date: Thu, 17 Dec 2026 12:34:21 -0500
+Message-ID: <20261217173421.918633-5-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217173421.918633-1-luiz.dentz@gmail.com>
 References: <20261217173421.918633-1-luiz.dentz@gmail.com>
@@ -101,1583 +101,2243 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-Use a single phase for setup and reset ownership. Charge the BT retry
-window only for hardware errors. Carry ownership through reprobe, but
-drop it on terminal failure. Do not charge resume, command timeouts or
-sysfs resets. Log an automatic PLDR fallback to FLR and keep explicit
-vendor_reset requests PLDR-only.
+Use task-local KUnit stubs for firmware, registers, PCI resets and
+power transitions. Observe work dispatch separately and run the actual
+reset worker synchronously with its own reference. Use a fixture-owned
+queue and managed cleanup so tests do not depend on driver registration.
 
-Give queued work a reference independent of the binding. Let remove
-revoke the binding without waiting for the PCI rescan lock. Recheck
-removal after the hardware operation before restoring work or reprobe.
+Exercise firmware parsing, mailbox handoff, timeout and retry limits,
+probe failures, suspend and interrupt restoration. Check exception
+delivery up to the HCI receive queue. Document what the fixture models
+and which interactions require hardware testing.
 
-Use the reset phase for admission and a separate setup mutex for
-teardown. This keeps setup independent of a worker draining rfkill
-work under the reset mutex and avoids losing initial power-on to
-transient suspend contention. Release recovery ownership if setup
-cannot queue another reset, without refunding the retry window.
+Inject pending causes at the mask write and exercise split replies,
+late exception delivery and recovery across power loss. Exercise the
+shared reset failure path with the simulated register bank.
 
-Decide recovery once per halted binding. A delayed Hardware Error event
-must not turn a rejected setup exception into another recovery after
-the retry window expires. Keep the event visible to HCI.
+Run the suite with:
 
-Honor both interrupt masks on the shared vector. Check for latched
-exceptions before and after restoring interrupts, even on successful
-D0 entry. Mandatory power recovery supersedes a queued vendor reset.
+  ./tools/testing/kunit/kunit.py run --arch=x86_64 \
+    --kunitconfig=drivers/bluetooth/tests
 
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 ---
 Changes in v4:
-- Record the recovery decision on the binding so delayed delivery of a
-  rejected exception cannot restart the same recovery sequence.
-- Prioritize power recovery over vendor_reset. Check the boot stage and
-  claim exceptions across interrupt restoration on D0 entry.
+- Add ten cases for delayed exception delivery, resume with a queued
+  vendor reset, latched interrupts, split mailbox delivery and failed
+  firmware retry. Inject causes at the interrupt mask write.
 
 Changes in v3:
-- Use a separate setup mutex to synchronize with removal. Keep setup
-  admission independent of transient contention on the worker mutex.
-- Release recovery ownership when the retry limit rejects setup recovery.
-- Respect FH and HW masks on the shared vector. Handle latched exceptions
-  on failed D0 and D3 transitions through the same helper.
+- Add 11 tests for setup contention, rejected recovery, failed resume,
+  post-TOP accounting, variant selection, shared interrupt masking,
+  split message expiry and suspend during mailbox handoff.
 
 Changes in v2:
-- Track BT recovery at admission. Drop ownership on setup and reprobe
-  failure and keep operational resets separate from the BT budget.
-- Avoid waiting for the reset worker under the HCI request lock. Check
-  removal again after reset and claim HWEXP on failed D3 entry.
-- Log automatic fallback and distinguish explicit sysfs requests.
+- Give tests a fixture-owned queue and managed cleanup for partial init.
+- Add 13 cases for reset ownership, lock ordering, removal, late ROM RX,
+  D3 failures, masked mailbox requests and PLDR-only sysfs behavior.
 
 v3: https://lore.kernel.org/linux-bluetooth/20261217161647.753254-1-luiz.dentz@gmail.com/
 v2: https://lore.kernel.org/linux-bluetooth/20261217023321.504760-1-luiz.dentz@gmail.com/
 v1: https://lore.kernel.org/linux-bluetooth/20261216201026.345685-1-luiz.dentz@gmail.com/
 
- drivers/bluetooth/btintel_pcie.c | 982 ++++++++++++++++++++-----------
- drivers/bluetooth/btintel_pcie.h |   9 +-
- 2 files changed, 636 insertions(+), 355 deletions(-)
+ .../device_drivers/bluetooth/btintel_pcie.rst |  107 +
+ .../device_drivers/bluetooth/index.rst        |    9 +
+ .../networking/device_drivers/index.rst       |    1 +
+ MAINTAINERS                                   |    1 +
+ drivers/bluetooth/Kconfig                     |   12 +
+ drivers/bluetooth/btintel.c                   |    6 +
+ drivers/bluetooth/btintel_pcie.c              |   22 +-
+ drivers/bluetooth/btintel_pcie.h              |   18 +-
+ drivers/bluetooth/tests/.kunitconfig          |    8 +
+ drivers/bluetooth/tests/btintel_pcie_kunit.c  | 1804 +++++++++++++++++
+ 10 files changed, 1982 insertions(+), 6 deletions(-)
+ create mode 100644 Documentation/networking/device_drivers/bluetooth/btintel_pcie.rst
+ create mode 100644 Documentation/networking/device_drivers/bluetooth/index.rst
+ create mode 100644 drivers/bluetooth/tests/.kunitconfig
+ create mode 100644 drivers/bluetooth/tests/btintel_pcie_kunit.c
 
+diff --git a/Documentation/networking/device_drivers/bluetooth/btintel_pcie.rst b/Documentation/networking/device_drivers/bluetooth/btintel_pcie.rst
+new file mode 100644
+index 000000000000..050710a74057
+--- /dev/null
++++ b/Documentation/networking/device_drivers/bluetooth/btintel_pcie.rst
+@@ -0,0 +1,107 @@
++.. SPDX-License-Identifier: GPL-2.0-only
++
++Testing the Intel Bluetooth PCIe driver with KUnit
++==================================================
++
++The ``btintel_pcie_reset`` suite tests how the driver recovers from
++controller errors and coordinates resets with WiFi. QEMU boots the test
++kernel. The kernel supplies the simulated controller state, so QEMU needs
++neither an Intel PCIe device model nor a physical Bluetooth controller.
++
++From the kernel source root, run::
++
++  ./tools/testing/kunit/kunit.py run --arch=x86_64 \
++    --kunitconfig=drivers/bluetooth/tests
++
++The configuration builds the driver and tests into the kernel.
++``CONFIG_BT_INTEL_PCIE_KUNIT_TEST`` lets ``btintel_pcie.c`` include
++``drivers/bluetooth/tests/btintel_pcie_kunit.c`` so the tests can call
++private driver functions without exporting them.
++
++What the fixture models
++-----------------------
++
++Each case starts with fresh, unregistered PCI and HCI devices, driver
++state and recovery history. ``test->priv`` points to the driver's
++``struct btintel_pcie_data``. Its reset object is embedded in
++``struct btintel_test_reset``. Use ``btintel_ctx(data)`` to access the
++simulated registers, inject responses and inspect operation counts.
++
++The test calls the driver's setup, interrupt and recovery functions.
++KUnit static stubs replace operations at the hardware boundary::
++
++  KUnit test task
++    |
++    +-- driver setup, mailbox handlers and reset worker
++          |
++          +-- register access  -> register bank and interrupt causes
++          +-- firmware         -> download result and soft reset reply
++          +-- PCI recovery     -> FLR, PLDR and reprobe results
++          +-- power management -> D-state command result
++          +-- device memory    -> exception dump bytes
++
++Register access
++  The register bank uses the driver's byte offsets. ``CSR(ctx, reg)``
++  sets or inspects a register directly. A driver write to the hardware
++  interrupt cause register clears only the bits written as ones. The
++  fixture also checks that the driver programs the GP1 interrupt vector
++  before unmasking GP1. Setting a cause does not deliver an interrupt:
++  call the handler explicitly or let the reset worker drain the cause.
++
++Firmware and power
++  The download stub can inject a WiFi request or hardware exception
++  during setup. The soft reset stub records whether the request bit was
++  set and can supply a mailbox reply. With no reply the driver waits for
++  its real completion timeout. A separate boot-stage register lets a test
++  distinguish a missing reply from a reply followed by a stalled boot.
++  The power tests control the D-state command result while the driver
++  handles suspend, thaw and error recovery.
++
++PCI recovery
++  The fixture counts function level resets (FLR), product level resets
++  (PLDR) and reprobes. Tests select their return values independently.
++  The default reprobe result is ``-EPROBE_DEFER``. No new driver instance
++  is created. Tests inspect the history left for the next probe or seed
++  that history before calling setup.
++
++Exception delivery
++  The driver parses synthetic dump bytes. Tests can inspect events on
++  the HCI receive queue because its work callback leaves them there.
++  This checks admission and event contents up to the queue, before
++  Bluetooth socket or monitor delivery.
++
++Why the reset worker runs in the test task
++------------------------------------------
++
++KUnit static stubs apply to the calling test task. A workqueue thread
++does not inherit them. Running the hardware-facing worker on that thread
++would bypass the simulated registers and PCI operations.
++
++The fixture therefore separates dispatch from execution:
++
++1. The driver's normal queueing path takes a reset reference and queues
++   ``btintel_test_work()``. This callback signals ``dispatched`` and
++   drops the queued reference. Tests of queueing check that completion.
++2. For tests of recovery itself, ``btintel_test_run()`` flushes the
++   observer, takes a separate reference and calls the real reset worker
++   synchronously. Calling this helper alone does not prove that the
++   driver queued work.
++3. Teardown drains work, releases the synthetic devices and checks that
++   only the fixture's original reset reference remains.
++
++Keep callbacks that touch simulated hardware in the test task. See
++Documentation/dev-tools/kunit/api/functionredirection.rst for the stub API.
++
++Example: a WiFi request during reset
++------------------------------------
++
++``btintel_test_latched_wifi()`` starts with a final Bluetooth FLR pending.
++It delivers the TOP header through GP1, then places the WiFi request in
++the second mailbox and sets the GP1 cause without calling the handler
++again. The real worker drains the pending cause before choosing a reset.
++The test checks that the driver clears GP1, performs one PLDR and no FLR,
++and leaves no pending TOP action for the next probe.
++
++This models the ordering of two notifications. Actual interrupt timing,
++DMA transfers, PCI binding races and the effect of a reset on a live WiFi
++connection still need integration testing.
+diff --git a/Documentation/networking/device_drivers/bluetooth/index.rst b/Documentation/networking/device_drivers/bluetooth/index.rst
+new file mode 100644
+index 000000000000..dcea5fae4e92
+--- /dev/null
++++ b/Documentation/networking/device_drivers/bluetooth/index.rst
+@@ -0,0 +1,9 @@
++.. SPDX-License-Identifier: GPL-2.0-only
++
++Bluetooth Device Drivers
++========================
++
++.. toctree::
++   :maxdepth: 2
++
++   btintel_pcie
+diff --git a/Documentation/networking/device_drivers/index.rst b/Documentation/networking/device_drivers/index.rst
+index 1f54f01d24be..2574af6aa825 100644
+--- a/Documentation/networking/device_drivers/index.rst
++++ b/Documentation/networking/device_drivers/index.rst
+@@ -9,6 +9,7 @@ Contents:
+    :maxdepth: 2
+ 
+    atm/index
++   bluetooth/index
+    can/index
+    cellular/index
+    ethernet/index
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 09713dc4c6a7..7de247755aa6 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -4880,6 +4880,7 @@ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth.git
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git
+ F:	Documentation/ABI/testing/sysfs-bus-pci-drivers-btintel_pcie
+ F:	Documentation/devicetree/bindings/net/bluetooth/
++F:	Documentation/networking/device_drivers/bluetooth/
+ F:	drivers/bluetooth/
+ 
+ BLUETOOTH SUBSYSTEM
+diff --git a/drivers/bluetooth/Kconfig b/drivers/bluetooth/Kconfig
+index b18482b5677f..a8b27a7a4b67 100644
+--- a/drivers/bluetooth/Kconfig
++++ b/drivers/bluetooth/Kconfig
+@@ -486,4 +486,16 @@ config BT_INTEL_PCIE
+ 
+ 	  Say Y here to compiler support for Intel Bluetooth PCIe device into
+ 	  the kernel or say M to compile it as module (btintel_pcie)
++
++config BT_INTEL_PCIE_KUNIT_TEST
++	bool "KUnit tests for Intel Bluetooth PCIe" if !KUNIT_ALL_TESTS
++	depends on KUNIT=y && BT_INTEL_PCIE=y
++	default KUNIT_ALL_TESTS
++	help
++	  Run KUnit tests for the Intel Bluetooth PCIe driver without a
++	  physical controller. Tests cover firmware handling, mailbox
++	  messages, reset recovery and power management. Run with:
++
++	  ./tools/testing/kunit/kunit.py run --arch=x86_64 \
++	    --kunitconfig=drivers/bluetooth/tests
+ endmenu
+diff --git a/drivers/bluetooth/btintel.c b/drivers/bluetooth/btintel.c
+index fc147773c201..f642cbe928e3 100644
+--- a/drivers/bluetooth/btintel.c
++++ b/drivers/bluetooth/btintel.c
+@@ -19,6 +19,9 @@
+ #include <net/bluetooth/hci_core.h>
+ 
+ #include "btintel.h"
++#if IS_ENABLED(CONFIG_BT_INTEL_PCIE_KUNIT_TEST)
++#include <kunit/static_stub.h>
++#endif
+ 
+ #define VERSION "0.1"
+ 
+@@ -1039,6 +1042,9 @@ int btintel_send_intel_reset(struct hci_dev *hdev, u32 boot_param)
+ 	struct intel_reset params = { 0x00, 0x01, 0x00, 0x01, 0x00000000 };
+ 	struct sk_buff *skb;
+ 
++#if IS_ENABLED(CONFIG_BT_INTEL_PCIE_KUNIT_TEST)
++	KUNIT_STATIC_STUB_REDIRECT(btintel_send_intel_reset, hdev, boot_param);
++#endif
+ 	params.boot_param = cpu_to_le32(boot_param);
+ 
+ 	skb = __hci_cmd_sync(hdev, BTINTEL_HCI_OP_RESET, sizeof(params), &params,
 diff --git a/drivers/bluetooth/btintel_pcie.c b/drivers/bluetooth/btintel_pcie.c
-index aaec2dc650c8..0abf2eed92d9 100644
+index 31c634e74ce0..47def10dc0b8 100644
 --- a/drivers/bluetooth/btintel_pcie.c
 +++ b/drivers/bluetooth/btintel_pcie.c
-@@ -75,13 +75,51 @@ static const struct pci_device_id btintel_pcie_table[] = {
- };
- MODULE_DEVICE_TABLE(pci, btintel_pcie_table);
- 
-+/* RESET_FLR and higher are queued or executing hardware actions. */
-+enum btintel_phase {
-+	RESET_NEW,
-+	RESET_SETUP,
-+	RESET_IDLE,
-+	RESET_FAILED,
-+	RESET_FLR,
-+	RESET_PLDR,
-+	RESET_VENDOR,
-+};
-+
-+/* PCI device_lock serializes binding changes. Only history and the next
-+ * setup action survive reprobe. No pointer back into a binding lives here.
-+ */
- struct btintel_pcie_dev_recovery {
- 	struct list_head list;
--	u8 count;
--	time64_t last_error;
-+	time64_t expires;
-+	bool recovering;
-+	bool deferred;
- 	char name[];
- };
- 
-+/* A queued worker can be waiting for pci_lock_rescan_remove() while
-+ * remove holds it. Pin this small ticket, not the device's DMA resources.
-+ * Take run before setup if both are needed, then lock. Never acquire
-+ * PCI locks under the spinlock.
-+ */
-+struct btintel_reset {
-+	struct work_struct work;
-+	refcount_t refs;
-+	struct mutex run;
-+	struct mutex setup;
-+	struct btintel_pcie_data *owner;
-+	struct btintel_pcie_dev_recovery *history;
-+	spinlock_t lock;
-+	enum btintel_phase phase;
-+	bool suspended;
-+	enum { HWEXP_NONE, HWEXP_PENDING, HWEXP_CONSUMED } exception;
-+};
-+
-+static bool btintel_pcie_resetting(struct btintel_pcie_data *data)
-+{
-+	return READ_ONCE(data->reset->phase) >= RESET_FLR;
-+}
-+
- /* Intel PCIe uses 4 bytes of HCI type instead of 1 byte BT SIG HCI type */
- #define BTINTEL_PCIE_HCI_TYPE_LEN	4
- #define BTINTEL_PCIE_HCI_CMD_PKT	0x00000001
-@@ -101,7 +139,6 @@ struct btintel_pcie_dev_recovery {
- #define BTINTEL_PCIE_D3_COREDUMP_TIMEOUT_MS	2000
- 
- #define BTINTEL_PCIE_RESET_WINDOW_SECS		5
--#define BTINTEL_PCIE_FLR_MAX_RETRY	1
- #define BTINTEL_PCIE_RESET_BUSY_RETRIES	25
- #define BTINTEL_PCIE_RESET_BUSY_DELAY_MS	20
- 
-@@ -190,7 +227,7 @@ struct btintel_pcie_fwtrigger_evt {
- 
- static LIST_HEAD(btintel_pcie_recovery_list);
- static struct workqueue_struct *btintel_pcie_reset_wq;
--static DEFINE_SPINLOCK(btintel_pcie_recovery_lock);
-+static DEFINE_MUTEX(btintel_pcie_recovery_lock);
- 
- static inline char *btintel_pcie_alivectxt_state2str(u32 alive_intr_ctxt)
- {
-@@ -542,14 +579,21 @@ static struct btintel_pcie_data *btintel_pcie_get_data(struct msix_entry *entry)
- /* Set the doorbell for TXQ to notify the device that @index (actually index-1)
-  * of the TFD is updated and ready to transmit.
+@@ -111,6 +111,7 @@ struct btintel_pcie_dev_recovery {
   */
--static void btintel_pcie_set_tx_db(struct btintel_pcie_data *data, u16 index)
-+static int btintel_pcie_set_tx_db(struct btintel_pcie_data *data, u16 index)
- {
- 	u32 val;
+ struct btintel_reset {
+ 	struct work_struct work;
++	struct workqueue_struct *wq;
+ 	refcount_t refs;
+ 	struct mutex run;
+ 	struct mutex setup;
+@@ -2324,6 +2325,8 @@ static int btintel_pcie_read_device_mem(struct btintel_pcie_data *data,
+ 	int err;
+ 	u32 *val = buf;
  
- 	val = index;
- 	val |= (BTINTEL_PCIE_TX_DB_VEC << 16);
- 
--	btintel_pcie_wr_wrptr(data, val);
-+	/* Serialize the last TX doorbell with remove() using the same
-+	 * lock as the other write pointer accesses.
-+	 */
-+	guard(spinlock)(&data->dev_mem_lock);
-+	if (test_bit(BTINTEL_PCIE_REMOVING, &data->flags))
-+		return -ENODEV;
-+	btintel_pcie_wr_reg32(data, BTINTEL_PCIE_CSR_HBUS_TARG_WRPTR, val);
-+	return 0;
++	btintel_test_redirect(btintel_pcie_read_device_mem, data, buf,
++			      dev_addr, len);
+ 	/* Get device mac access */
+ 	mutex_lock(&data->mac_access_lock);
+ 	err = btintel_pcie_get_mac_access(data);
+@@ -5048,7 +5051,7 @@ static void btintel_queue_reset(struct btintel_reset *r)
+ 	if (r->suspended)
+ 		return;
+ 	refcount_inc(&r->refs);
+-	if (!queue_work(btintel_pcie_reset_wq, &r->work))
++	if (!queue_work(r->wq, &r->work))
+ 		btintel_reset_put(r);
  }
  
- /* Copy the data to next(@tfd_index) data buffer and update the TFD(transfer
-@@ -668,6 +712,8 @@ static inline void btintel_pcie_dump_debug_registers(struct hci_dev *hdev)
- 
- static inline bool btintel_pcie_in_d3(struct btintel_pcie_data *data);
- static void btintel_pcie_user_dump_req_worker(struct work_struct *work);
-+static void btintel_pcie_hw_error(struct hci_dev *hdev, u8 code);
-+static void btintel_pcie_reset_work(struct work_struct *wk);
- 
- static int btintel_pcie_send_sync(struct btintel_pcie_data *data,
- 				  struct sk_buff *skb, u32 pkt_type, u16 opcode)
-@@ -725,12 +771,17 @@ static int btintel_pcie_send_sync(struct btintel_pcie_data *data,
- 	/* Arm wait event condition */
- 	data->tx_wait_done = false;
- 
--	/* Set the doorbell to notify the device */
--	btintel_pcie_set_tx_db(data, tfd_index);
-+	ret = btintel_pcie_set_tx_db(data, tfd_index);
-+	if (ret)
-+		return ret;
- 
- 	/* Wait for the complete interrupt - URBD0 */
--	ret = wait_event_timeout(data->tx_wait_q, data->tx_wait_done,
--				 msecs_to_jiffies(BTINTEL_PCIE_TX_WAIT_TIMEOUT_MS));
-+	ret = wait_event_timeout(data->tx_wait_q,
-+			data->tx_wait_done ||
-+			test_bit(BTINTEL_PCIE_REMOVING, &data->flags),
-+			msecs_to_jiffies(BTINTEL_PCIE_TX_WAIT_TIMEOUT_MS));
-+	if (test_bit(BTINTEL_PCIE_REMOVING, &data->flags))
-+		return -ENODEV;
- 	if (!ret) {
- 		bt_dev_err(data->hdev, "Timeout (%u ms) on tx completion",
- 			   BTINTEL_PCIE_TX_WAIT_TIMEOUT_MS);
-@@ -740,8 +791,11 @@ static int btintel_pcie_send_sync(struct btintel_pcie_data *data,
- 
- 	if (wait_on_alive) {
- 		ret = wait_event_timeout(data->gp0_wait_q,
--					 data->gp0_received,
--					 msecs_to_jiffies(BTINTEL_DEFAULT_INTR_TIMEOUT_MS));
-+			data->gp0_received ||
-+			test_bit(BTINTEL_PCIE_REMOVING, &data->flags),
-+			msecs_to_jiffies(BTINTEL_DEFAULT_INTR_TIMEOUT_MS));
-+		if (test_bit(BTINTEL_PCIE_REMOVING, &data->flags))
-+			return -ENODEV;
- 		if (!ret) {
- 			hdev->stat.err_tx++;
- 			bt_dev_err(hdev, "Timeout (%u ms)  on alive interrupt, alive context: %s",
-@@ -950,7 +1004,7 @@ static void btintel_pcie_yoyo_send_hcmds_locked(struct btintel_pcie_data *data,
- 
- 		/* Stop if device state changed or driver is shutting down */
- 		if (test_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags) ||
--		    test_bit(BTINTEL_PCIE_RECOVERY_IN_PROGRESS, &data->flags) ||
-+		    btintel_pcie_resetting(data) ||
- 		    btintel_pcie_in_d3(data) ||
- 		    hci_dev_test_flag(data->hdev, HCI_UNREGISTER))
- 			break;
-@@ -2715,7 +2769,7 @@ static void btintel_pcie_msix_gp0_handler(struct btintel_pcie_data *data)
- 	case BTINTEL_PCIE_D3:
- 		if (btintel_pcie_in_d0(data)) {
- 			data->alive_intr_ctxt = BTINTEL_PCIE_D0;
--			submit_rx = true;
-+			submit_rx = !btintel_pcie_in_device_halt(data);
- 			signal_waitq = true;
- 			break;
- 		}
-@@ -2989,14 +3043,63 @@ static int btintel_pcie_recv_frame(struct btintel_pcie_data *data,
- 	return ret;
- }
- 
-+/* Hand the error of a hardware exception to hw_error(). While the device is
-+ * up or initializing, it goes as a Hardware Error event through the HCI
-+ * core, which shows it to the monitor and closes the device if no reprobe
-+ * follows. The core drops the event while the device is down, as after a
-+ * failed recovery, so call hw_error() directly then. With a user channel
-+ * the event goes to its owner, which owns the recovery as well.
-+ */
-+static void btintel_pcie_deliver_hw_error(struct btintel_pcie_data *data,
-+					  u8 code)
-+{
-+	struct hci_dev *hdev = READ_ONCE(data->hdev);
-+	struct hci_ev_hardware_error *evt;
-+	struct hci_event_hdr *hdr;
-+	struct sk_buff *skb;
-+	bool user;
-+
-+	/* Without hdev, setup() hands the pending exception over to a reset */
-+	if (!hdev)
-+		return;
-+
-+	user = hci_dev_test_flag(hdev, HCI_USER_CHANNEL);
-+	if (user || test_bit(HCI_UP, &hdev->flags) ||
-+	    test_bit(HCI_INIT, &hdev->flags)) {
-+		skb = bt_skb_alloc(sizeof(*hdr) + sizeof(*evt), GFP_KERNEL);
-+		if (skb) {
-+			int err;
-+
-+			hdr = skb_put(skb, sizeof(*hdr));
-+			hdr->evt = HCI_EV_HARDWARE_ERROR;
-+			hdr->plen = sizeof(*evt);
-+			evt = skb_put(skb, sizeof(*evt));
-+			evt->code = code;
-+			hci_skb_pkt_type(skb) = HCI_EVENT_PKT;
-+
-+			/* A closing user channel can outlive HCI_UP. Only
-+			 * -ENXIO means there is no receiver left to recover.
-+			 */
-+			err = hci_recv_frame(hdev, skb);
-+			if (!err || (user && err != -ENXIO))
-+				return;
-+		} else if (user) {
-+			return;
-+		}
-+	}
-+
-+	btintel_pcie_hw_error(hdev, code);
-+}
-+
- static void btintel_pcie_read_hwexp(struct btintel_pcie_data *data)
- {
- 	int err, offset, pending;
- 	u32 len;
- 	struct sk_buff *skb;
--	u8 *buf, prefix[64];
-+	u8 *buf = NULL, prefix[64];
- 	u32 addr, val;
- 	u16 pkt_len;
-+	bool hw_err, delivered = false;
- 
- 	struct tlv {
- 		u8	type;
-@@ -3011,7 +3114,7 @@ static void btintel_pcie_read_hwexp(struct btintel_pcie_data *data)
- 	case BTINTEL_CNVI_BLAZARIW:
- 		/* only from step B0 onwards */
- 		if (INTEL_CNVX_TOP_STEP(data->dmp_hdr.cnvi_top) != 0x01)
--			return;
-+			goto exit_on_error;
- 		break;
- 	case BTINTEL_CNVI_SCP:
- 	case BTINTEL_CNVI_SCP2:
-@@ -3021,7 +3124,7 @@ static void btintel_pcie_read_hwexp(struct btintel_pcie_data *data)
- 		break;
- 	default:
- 		bt_dev_err(data->hdev, "Unsupported cnvi 0x%8.8x", data->dmp_hdr.cnvi_top);
--		return;
-+		goto exit_on_error;
- 	}
- 
- 	len = data->dump_info.exception_dump_len;
-@@ -3030,7 +3133,7 @@ static void btintel_pcie_read_hwexp(struct btintel_pcie_data *data)
- 	if (!addr || len < sizeof(__le32) || len > SZ_4K) {
- 		bt_dev_err(data->hdev, "Invalid exception address: 0x%8.8x or length: %u",
- 			   addr, len);
--		return;
-+		goto exit_on_error;
- 	}
- 
- 	/* Ensure size is 4-byte aligned; btintel_pcie_read_device_mem()
-@@ -3084,6 +3187,23 @@ static void btintel_pcie_read_hwexp(struct btintel_pcie_data *data)
- 		bt_dev_dbg(data->hdev, "TLV packet length: %u", pkt_len);
- 		if (pkt_len > HCI_MAX_EVENT_SIZE)
- 			break;
-+
-+		/* The exception's own error takes the path of
-+		 * deliver_hw_error(); the dump can carry other events as well.
-+		 */
-+		hw_err = pkt_len >= HCI_EVENT_HDR_SIZE +
-+				    sizeof(struct hci_ev_hardware_error) &&
-+			 tlv->val[0] == HCI_EV_HARDWARE_ERROR &&
-+			 tlv->val[1] >= sizeof(struct hci_ev_hardware_error);
-+		if (hw_err) {
-+			u8 code = tlv->val[HCI_EVENT_HDR_SIZE];
-+
-+			if (!delivered)
-+				btintel_pcie_deliver_hw_error(data, code);
-+			delivered = true;
-+			continue;
-+		}
-+
- 		skb = bt_skb_alloc(pkt_len, GFP_KERNEL);
- 		if (!skb)
- 			goto exit_on_error;
-@@ -3103,6 +3223,15 @@ static void btintel_pcie_read_hwexp(struct btintel_pcie_data *data)
- 
- exit_on_error:
- 	kfree(buf);
-+
-+	/* The core stays halted until a reset, and only the error requests
-+	 * one, so stand in for an error that the dump did not deliver
-+	 */
-+	if (!delivered) {
-+		bt_dev_err(data->hdev,
-+			   "No hardware error event in the exception dump");
-+		btintel_pcie_deliver_hw_error(data, 0x00);
-+	}
- }
- 
- static int btintel_pcie_dump_fwtrigger_event(struct btintel_pcie_data *data)
-@@ -3283,6 +3412,16 @@ static void btintel_pcie_msix_fw_trigger_handler(struct btintel_pcie_data *data)
- 				    BTINTEL_PCIE_TP_FW_RSP_OR_NOTIF);
- }
- 
-+/* The ordered dump queue must capture the failure before its Hardware
-+ * Error event starts another recovery.
-+ */
-+static void btintel_pcie_queue_hwexp(struct btintel_pcie_data *data)
-+{
-+	btintel_pcie_queue_coredump(data, BTINTEL_PCIE_TRIGGER_REASON_FW_ASSERT,
-+				    BTINTEL_PCIE_TP_FW_ASSERT);
-+	queue_work(data->dump_workqueue, &data->hwexp_work);
-+}
-+
- static void btintel_pcie_msix_hw_exp_handler(struct btintel_pcie_data *data)
- {
- 	bt_dev_err(data->hdev, "Received hw exception interrupt");
-@@ -3290,22 +3429,14 @@ static void btintel_pcie_msix_hw_exp_handler(struct btintel_pcie_data *data)
- 	/* A halted core cannot answer a pending doorbell */
- 	btintel_pcie_consume_user_dump(data);
- 
--	/* CORE_HALTED is the single-writer guard for this handler. It is
--	 * set once on first HW exception and cleared only by re-probe
--	 * (data is reallocated), so it also serializes hwexp_work
--	 * scheduling without needing a separate bit.
--	 */
--	if (test_and_set_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags))
--		return;
--
--	/* Queue companion coredump first so it is appended after hwexp_work
--	 * on the ordered @dump_workqueue (preserves the original
--	 * coredump-then-hwexp ordering).
--	 */
--	btintel_pcie_queue_coredump(data, BTINTEL_PCIE_TRIGGER_REASON_FW_ASSERT,
--				    BTINTEL_PCIE_TP_FW_ASSERT);
-+	scoped_guard(spinlock, &data->reset->lock) {
-+		if (data->reset->exception)
-+			return;
-+		set_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags);
-+		WRITE_ONCE(data->reset->exception, HWEXP_PENDING);
-+	}
- 
--	queue_work(data->dump_workqueue, &data->hwexp_work);
-+	btintel_pcie_queue_hwexp(data);
- }
- 
- static void btintel_pcie_coredump_worker(struct work_struct *work)
-@@ -3358,9 +3489,8 @@ static void btintel_pcie_hwexp_worker(struct work_struct *work)
- 	 * and halts. Driver shall read the exception event from device
- 	 * memory and passes it to the stack for further processing.
- 	 *
--	 * Re-entry is gated by BTINTEL_PCIE_CORE_HALTED in the IRQ
--	 * handler, which is only cleared by re-probe; no per-work bit
--	 * is needed here.
-+	 * The IRQ and reset failure paths claim the same exception once
-+	 * under the reset lock.
- 	 */
- 	btintel_pcie_read_hwexp(data);
- }
-@@ -3694,23 +3824,39 @@ static void btintel_pcie_msix_gp2_handler(struct btintel_pcie_data *data)
- 		wake_up(&data->rfkill_wait_q);
- }
- 
-+#define BTINTEL_ASYNC_CAUSES BTINTEL_PCIE_MSIX_HW_INT_CAUSES_HWEXP
-+
- static irqreturn_t btintel_pcie_irq_msix_handler(int irq, void *dev_id)
- {
- 	struct msix_entry *entry = dev_id;
- 	struct btintel_pcie_data *data = btintel_pcie_get_data(entry);
--	u32 intr_fh, intr_hw, hw_mask;
-+	u32 intr_fh, intr_hw, fh_mask, hw_mask;
-+	bool pending;
- 
- 	spin_lock(&data->irq_lock);
- 	intr_fh = btintel_pcie_rd_reg32(data, BTINTEL_PCIE_CSR_MSIX_FH_INT_CAUSES);
- 	intr_hw = btintel_pcie_rd_reg32(data, BTINTEL_PCIE_CSR_MSIX_HW_INT_CAUSES);
- 	hw_mask = btintel_pcie_rd_reg32(data, BTINTEL_PCIE_CSR_MSIX_HW_INT_MASK);
- 
--	/* Clear causes registers to avoid being handling the same cause */
--	btintel_pcie_wr_reg32(data, BTINTEL_PCIE_CSR_MSIX_FH_INT_CAUSES, intr_fh);
--	btintel_pcie_wr_reg32(data, BTINTEL_PCIE_CSR_MSIX_HW_INT_CAUSES, intr_hw);
-+	if (unlikely(intr_fh == U32_MAX || intr_hw == U32_MAX)) {
-+		spin_unlock(&data->irq_lock);
-+		return IRQ_NONE;
-+	}
-+	fh_mask = btintel_pcie_rd_reg32(data,
-+				       BTINTEL_PCIE_CSR_MSIX_FH_INT_MASK);
-+	/* All causes share a vector. Leave masked causes latched, even
-+	 * when GP1 alone can interrupt a halted controller.
-+	 */
-+	pending = intr_fh || intr_hw;
-+	intr_fh &= ~fh_mask;
-+	intr_hw &= ~hw_mask;
-+	btintel_pcie_wr_reg32(data, BTINTEL_PCIE_CSR_MSIX_FH_INT_CAUSES,
-+			      intr_fh);
-+	btintel_pcie_wr_reg32(data, BTINTEL_PCIE_CSR_MSIX_HW_INT_CAUSES,
-+			      intr_hw);
- 	spin_unlock(&data->irq_lock);
- 
--	if (unlikely(!(intr_fh | intr_hw))) {
-+	if (unlikely(!pending)) {
- 		/* Ignore interrupt, inta == 0 */
- 		bt_warn_ratelimited("Bluetooth: btintel_pcie: Received spurious interrupt\n");
- 		btintel_pcie_wr_reg32(data, BTINTEL_PCIE_CSR_MSIX_AUTOMASK_ST,
-@@ -3731,25 +3877,23 @@ static irqreturn_t btintel_pcie_irq_msix_handler(int irq, void *dev_id)
- 	/* For TX */
- 	if (intr_fh & BTINTEL_PCIE_MSIX_FH_INT_CAUSES_0) {
- 		btintel_pcie_msix_tx_handle(data);
--		if (!btintel_pcie_is_rxq_empty(data))
-+		if (!(fh_mask & BTINTEL_PCIE_MSIX_FH_INT_CAUSES_1) &&
-+		    !btintel_pcie_is_rxq_empty(data))
- 			btintel_pcie_msix_rx_handle(data);
- 	}
- 
- 	/* For RX */
- 	if (intr_fh & BTINTEL_PCIE_MSIX_FH_INT_CAUSES_1) {
- 		btintel_pcie_msix_rx_handle(data);
--		if (!btintel_pcie_is_txackq_empty(data))
-+		if (!(fh_mask & BTINTEL_PCIE_MSIX_FH_INT_CAUSES_0) &&
-+		    !btintel_pcie_is_txackq_empty(data))
- 			btintel_pcie_msix_tx_handle(data);
- 	}
- 
--	/* A masked cause still latches; ignore it once masked (suspend). */
--	if ((intr_hw & BTINTEL_PCIE_MSIX_HW_INT_CAUSES_FWTRIG) &&
--	    !(hw_mask & BTINTEL_PCIE_MSIX_HW_INT_CAUSES_FWTRIG))
-+	if (intr_hw & BTINTEL_PCIE_MSIX_HW_INT_CAUSES_FWTRIG)
- 		btintel_pcie_msix_fw_trigger_handler(data);
- 
--	/* A masked cause still latches; ignore it once masked. */
--	if ((intr_hw & BTINTEL_PCIE_MSIX_HW_INT_CAUSES_HW_RFKILL) &&
--	    !(hw_mask & BTINTEL_PCIE_MSIX_HW_INT_CAUSES_HW_RFKILL))
-+	if (intr_hw & BTINTEL_PCIE_MSIX_HW_INT_CAUSES_HW_RFKILL)
- 		btintel_delayed_hw_rfkill(data, false);
- 
- 	/* This interrupt is triggered by the firmware after updating
-@@ -4360,10 +4504,11 @@ static int btintel_pcie_send_frame(struct hci_dev *hdev,
- 	int ret;
- 	u32 type;
- 
--	if (test_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags))
-+	if (test_bit(BTINTEL_PCIE_REMOVING, &data->flags) ||
-+	    test_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags))
- 		return -ENODEV;
- 
--	if (test_bit(BTINTEL_PCIE_RECOVERY_IN_PROGRESS, &data->flags))
-+	if (btintel_pcie_resetting(data))
- 		return -ENODEV;
- 
- 	/* Account for the 4-byte PCIe type header prepended before the
-@@ -4497,25 +4642,26 @@ static void btintel_pcie_unmask_hw_rfkill(struct btintel_pcie_data *data)
- 	spin_unlock(&data->irq_lock);
- }
- 
--static void btintel_pcie_mask_fwtrig(struct btintel_pcie_data *data)
-+static void btintel_pcie_mask_async(struct btintel_pcie_data *data)
- {
- 	spin_lock(&data->irq_lock);
- 	btintel_pcie_set_reg_bits(data, BTINTEL_PCIE_CSR_MSIX_HW_INT_MASK,
--				  BTINTEL_PCIE_MSIX_HW_INT_CAUSES_FWTRIG);
-+				  BTINTEL_PCIE_MSIX_HW_INT_CAUSES_FWTRIG |
-+				  BTINTEL_ASYNC_CAUSES);
- 	spin_unlock(&data->irq_lock);
- }
- 
--static void btintel_pcie_unmask_fwtrig(struct btintel_pcie_data *data)
-+static void btintel_pcie_unmask_async(struct btintel_pcie_data *data)
- {
--	spin_lock(&data->irq_lock);
-+	lockdep_assert_held(&data->irq_lock);
- 	/* Drop a reply latched while masked so it is not taken as a
- 	 * firmware trigger.
- 	 */
- 	btintel_pcie_wr_reg32(data, BTINTEL_PCIE_CSR_MSIX_HW_INT_CAUSES,
- 			      BTINTEL_PCIE_MSIX_HW_INT_CAUSES_FWTRIG);
- 	btintel_pcie_clr_reg_bits(data, BTINTEL_PCIE_CSR_MSIX_HW_INT_MASK,
--				  BTINTEL_PCIE_MSIX_HW_INT_CAUSES_FWTRIG);
--	spin_unlock(&data->irq_lock);
-+				  BTINTEL_PCIE_MSIX_HW_INT_CAUSES_FWTRIG |
-+				  BTINTEL_ASYNC_CAUSES);
- }
- 
- static void btintel_pcie_enable_interrupts(struct btintel_pcie_data *data)
-@@ -4734,7 +4880,92 @@ static int btintel_pcie_setup_internal(struct hci_dev *hdev,
- 	return err;
- }
- 
--static int btintel_pcie_setup(struct hci_dev *hdev)
-+static struct btintel_pcie_dev_recovery *btintel_history(struct pci_dev *pdev)
-+{
-+	struct btintel_pcie_dev_recovery *rec;
-+	const char *name = pci_name(pdev);
-+	size_t len = strlen(name) + 1;
-+
-+	guard(mutex)(&btintel_pcie_recovery_lock);
-+	list_for_each_entry(rec, &btintel_pcie_recovery_list, list)
-+		if (!strcmp(rec->name, name))
-+			return rec;
-+
-+	rec = kzalloc_flex(*rec, name, len);
-+	if (rec) {
-+		strscpy(rec->name, name, len);
-+		list_add_tail(&rec->list, &btintel_pcie_recovery_list);
-+	}
-+	return rec;
-+}
-+
-+static void btintel_reset_put(void *ptr)
-+{
-+	struct btintel_reset *reset = ptr;
-+
-+	if (refcount_dec_and_test(&reset->refs))
-+		kfree(reset);
-+}
-+
-+/* Work is never disabled. A false return from queue_work means the
-+ * pending invocation already owns a reference and will see this action.
-+ */
-+static void btintel_queue_reset(struct btintel_reset *r)
-+{
-+	lockdep_assert_held(&r->lock);
-+	if (r->suspended)
-+		return;
-+	refcount_inc(&r->refs);
-+	if (!queue_work(btintel_pcie_reset_wq, &r->work))
-+		btintel_reset_put(r);
-+}
-+
-+/* Only BT hardware errors start a new budgeted sequence. The first
-+ * reprobe, firmware handshake and final reset are internal steps. Do
-+ * not renew the budget for repeated failures during the same reprobe.
-+ * -ECANCELED tells setup to stop opening the instance being replaced.
-+ */
-+static int btintel_pcie_request_reset(struct btintel_pcie_data *data,
-+				      enum btintel_phase action, bool limit)
-+{
-+	struct btintel_reset *r = data->reset;
-+	struct btintel_pcie_dev_recovery *rec = r->history;
-+	time64_t now = ktime_get_boottime_seconds();
-+
-+	lockdep_assert_held(&r->lock);
-+	if (test_bit(BTINTEL_PCIE_REMOVING, &data->flags))
-+		return -ENODEV;
-+	if (btintel_pcie_resetting(data))
-+		return -ECANCELED;
-+	/* Setup and the delayed HCI event report the same halted core.
-+	 * Decide once per binding, even if the budget rejects the reset.
-+	 * Reprobe supplies a fresh ticket, independent of the retry timer.
-+	 */
-+	if (limit && r->exception == HWEXP_CONSUMED)
-+		return -ENOSPC;
-+	if (r->exception == HWEXP_PENDING)
-+		WRITE_ONCE(r->exception, HWEXP_CONSUMED);
-+	if (limit && (rec->recovering || now < rec->expires))
-+		return -ENOSPC;
-+	if (limit)
-+		rec->expires = now + BTINTEL_PCIE_RESET_WINDOW_SECS;
-+	rec->recovering = limit;
-+	WRITE_ONCE(r->phase, action);
-+	btintel_queue_reset(r);
-+	return -ECANCELED;
-+}
-+
-+static void btintel_pcie_reset(struct btintel_pcie_data *data,
-+			       enum btintel_phase action, bool limit)
-+{
-+	struct btintel_reset *r = data->reset;
-+
-+	guard(spinlock)(&r->lock);
-+	if (r->phase == RESET_IDLE || r->phase == RESET_FAILED)
-+		btintel_pcie_request_reset(data, action, limit);
-+}
-+
-+static int btintel_pcie_download(struct hci_dev *hdev)
- {
- 	int err, fw_dl_retry = 0;
+@@ -5211,6 +5214,7 @@ static int btintel_pcie_download(struct hci_dev *hdev, bool top)
  	struct btintel_pcie_data *data = hci_get_drvdata(hdev);
-@@ -4750,7 +4981,9 @@ static int btintel_pcie_setup(struct hci_dev *hdev)
+ 	bool fips_crc_failed;
+ 
++	btintel_test_redirect(btintel_pcie_download, hdev, top);
+ 	btintel_pcie_fatal_err_load(data);
  
  	while ((err = btintel_pcie_setup_internal(hdev, &fips_crc_failed)) &&
- 	       fw_dl_retry++ < 1) {
--		if (fips_crc_failed)
-+		if (fips_crc_failed || err == -ENODEV ||
-+		    test_bit(BTINTEL_PCIE_REMOVING, &data->flags) ||
-+		    test_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags))
- 			break;
+@@ -5607,6 +5611,7 @@ static int btintel_pcie_perform_pldr(struct btintel_pcie_data *data)
+ 	};
+ 	struct pci_dev *tmp = NULL;
  
- 		bt_dev_err(hdev, "Firmware download retry count: %d",
-@@ -4758,6 +4991,11 @@ static int btintel_pcie_setup(struct hci_dev *hdev)
- 		btintel_pcie_dump_debug_registers(hdev);
- 		btintel_pcie_disable_interrupts(data);
- 		btintel_pcie_synchronize_irqs(data);
-+		if (test_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags) ||
-+		    test_bit(BTINTEL_PCIE_REMOVING, &data->flags)) {
-+			btintel_pcie_enable_interrupts(data);
-+			break;
-+		}
- 		err = btintel_pcie_reset_bt(data);
- 		if (err) {
- 			bt_dev_err(hdev, "Failed to do shr reset: %d", err);
-@@ -4782,10 +5020,8 @@ static int btintel_pcie_setup(struct hci_dev *hdev)
- 		 */
- 		if (btintel_pcie_fatal_err_testmode_active(data))
- 			set_bit(BTINTEL_PCIE_FATAL_ERR_POST_SETUP_PENDING, &data->flags);
--		set_bit(BTINTEL_PCIE_SETUP_DONE, &data->flags);
- 		set_bit(BTINTEL_PCIE_HW_RFKILL_STATE_CHECK, &data->flags);
- 		btintel_pcie_unmask_hw_rfkill(data);
--		btintel_delayed_hw_rfkill(data, true);
- 
- 		/* Once per setup, before the HCI init reset, as on Windows */
- 		btintel_pcie_yoyo_handle_timepoint(data,
-@@ -4800,38 +5036,43 @@ static int btintel_pcie_setup(struct hci_dev *hdev)
- 	return err;
- }
- 
--static struct btintel_pcie_dev_recovery *
--btintel_pcie_get_recovery(struct pci_dev *pdev, struct device *dev)
-+static int btintel_pcie_setup(struct hci_dev *hdev)
- {
--	struct btintel_pcie_dev_recovery *tmp, *data = NULL;
--	const char *name = pci_name(pdev);
--	const size_t name_len = strlen(name) + 1;
--	struct hci_dev *hdev = to_hci_dev(dev);
--
--	spin_lock(&btintel_pcie_recovery_lock);
--	list_for_each_entry(tmp, &btintel_pcie_recovery_list, list) {
--		if (strcmp(tmp->name, name))
--			continue;
--		data = tmp;
--		break;
--	}
--	spin_unlock(&btintel_pcie_recovery_lock);
-+	struct btintel_pcie_data *data = hci_get_drvdata(hdev);
-+	struct btintel_reset *r = data->reset;
-+	struct btintel_pcie_dev_recovery *rec = r->history;
-+	int err;
- 
--	if (data) {
--		bt_dev_dbg(hdev, "Found restart data for BDF: %s", data->name);
--		return data;
-+	/* The phase excludes suspend and reset. Use a separate mutex for
-+	 * teardown: setup holds req_lock, which rfkill work may need while
-+	 * the reset worker holds run and drains it.
-+	 */
-+	guard(mutex)(&r->setup);
-+	scoped_guard(spinlock, &r->lock) {
-+		if (r->suspended || btintel_pcie_resetting(data) ||
-+		    test_bit(BTINTEL_PCIE_REMOVING, &data->flags))
-+			return -EBUSY;
-+		clear_bit(BTINTEL_PCIE_SETUP_DONE, &data->flags);
-+		WRITE_ONCE(r->phase, RESET_SETUP);
- 	}
- 
--	data = kzalloc_flex(*data, name, name_len, GFP_ATOMIC);
--	if (!data)
--		return NULL;
-+	err = btintel_pcie_download(hdev);
- 
--	strscpy(data->name, name, name_len);
--	spin_lock(&btintel_pcie_recovery_lock);
--	list_add_tail(&data->list, &btintel_pcie_recovery_list);
--	spin_unlock(&btintel_pcie_recovery_lock);
-+	guard(spinlock)(&r->lock);
-+	WRITE_ONCE(r->phase, RESET_FAILED);
-+	if (r->exception) {
-+		err = btintel_pcie_request_reset(data, RESET_PLDR, true);
-+		if (err == -ECANCELED)
-+			return err;
-+	}
-+	rec->recovering = false;
-+	if (err)
-+		return err;
- 
--	return data;
-+	WRITE_ONCE(r->phase, RESET_IDLE);
-+	set_bit(BTINTEL_PCIE_SETUP_DONE, &data->flags);
-+	btintel_delayed_hw_rfkill(data, true);
-+	return 0;
- }
- 
- static void btintel_pcie_free_restart_list(void)
-@@ -4845,67 +5086,10 @@ static void btintel_pcie_free_restart_list(void)
- 	}
- }
- 
--static void btintel_pcie_inc_recovery_count(struct pci_dev *pdev,
--					    struct device *dev)
-+static void btintel_drop_intent(struct btintel_pcie_dev_recovery *rec)
- {
--	struct btintel_pcie_dev_recovery *data;
--	time64_t retry_window;
--
--	data = btintel_pcie_get_recovery(pdev, dev);
--	if (!data)
--		return;
--
--	retry_window = ktime_get_boottime_seconds() - data->last_error;
--	if (data->count == 0) {
--		data->last_error = ktime_get_boottime_seconds();
--		data->count++;
--	} else if (retry_window < BTINTEL_PCIE_RESET_WINDOW_SECS &&
--		   data->count <= BTINTEL_PCIE_FLR_MAX_RETRY) {
--		data->count++;
--	} else if (retry_window > BTINTEL_PCIE_RESET_WINDOW_SECS) {
--		data->last_error = 0;
--		data->count = 0;
--	}
--}
--
--/* A failed probe leaves the device unbound without necessarily making
-- * device_reprobe() fail, so check the binding as well. device_is_bound()
-- * needs the device lock, which device_reprobe() has already released.
-- */
--static int btintel_pcie_check_binding(struct pci_dev *pdev, const char *name,
--				      int err)
--{
--	bool bound;
--
--	/* device_attach() returns 1 on success. */
--	if (err > 0)
--		return 0;
--	/* Probing is deferred during system sleep transitions; the PM core
--	 * probes the device once they complete.
--	 */
--	if (err == -EPROBE_DEFER) {
--		BT_DBG("%s reprobe deferred for BDF:%s", name, pci_name(pdev));
--		return 0;
--	}
--	if (!err) {
--		device_lock(&pdev->dev);
--		bound = device_is_bound(&pdev->dev);
--		device_unlock(&pdev->dev);
--		if (!bound)
--			err = -ENODEV;
--	}
--
--	if (err)
--		BT_ERR("%s reprobe failed for BDF:%s (%d)", name,
--		       pci_name(pdev), err);
--
--	return err;
--}
--
--static int btintel_pcie_reprobe(struct pci_dev *pdev, const char *name)
--{
--	return btintel_pcie_check_binding(pdev, name,
--					  device_reprobe(&pdev->dev));
-+	rec->recovering = false;
-+	rec->deferred = false;
- }
- 
- #ifdef CONFIG_ACPI
-@@ -5046,9 +5230,13 @@ static int btintel_pcie_acpi_reset_method(struct btintel_pcie_data *data,
- 	if (wifi)
- 		device_unlock(&wifi->dev);
- 	/* Do not detach a new driver that raced the restore. */
--	if (detached)
--		btintel_pcie_check_binding(wifi, "WiFi",
--					   device_attach(&wifi->dev));
-+	if (detached) {
-+		int bound = device_attach(&wifi->dev);
-+
-+		if (bound <= 0 && bound != -EPROBE_DEFER)
-+			pci_warn(wifi, "WiFi driver not restored (%d)\n",
-+				 bound ?: -ENODEV);
-+	}
- 	return ret;
- }
- #else
-@@ -5102,56 +5290,30 @@ static int btintel_pcie_perform_pldr(struct btintel_pcie_data *data)
- 	if (wifi)
- 		pci_dev_put(wifi);
- 
--	if (!ret)
--		btintel_pcie_reprobe(pdev, "BT");
--
- 	return ret;
- }
- 
--/*
-- * Issue a Function Level Reset and hand teardown/re-init off to the PCI
-- * core via device_reprobe(), mirroring the PLDR path's contract.
-- *
-- * Caller must hold pci_lock_rescan_remove() and must have already
-- * disabled interrupts and drained both rx_work and coredump_work.
-- */
--static int btintel_pcie_perform_flr(struct btintel_pcie_data *data)
--{
--	struct pci_dev *pdev = data->pdev;
--	int err;
--
--	/* pci_try_reset_function() avoids the device_lock ABBA against
--	 * btintel_pcie_remove(): .remove() runs with device_lock held and
--	 * then waits for this work via disable_work_sync(); the blocking
--	 * pci_reset_function() would deadlock by trying to re-acquire
--	 * device_lock here.
--	 */
--	err = pci_try_reset_function(pdev);
--	if (err) {
--		/* Busy is retried by the caller */
--		if (err != -EAGAIN)
--			BT_ERR("Failed resetting the pcie device (%d)", err);
--		return err;
--	}
--
--	/* device_reprobe() always detaches the driver first (running
--	 * .remove(), which frees 'data'), so only the result is used.
--	 */
--	btintel_pcie_reprobe(pdev, "BT");
--
--	return 0;
--}
--
- /* FLR may have reset the controller before timing out. Neither the
-  * cached boot stage nor SETUP_DONE tells us whether firmware survived.
-  */
--static bool btintel_pcie_opfw_ready(struct btintel_pcie_data *data)
-+static bool btintel_pcie_stage_ready(struct btintel_pcie_data *data)
- {
-+	u32 expected = BTINTEL_PCIE_CSR_BOOT_STAGE_OPFW;
- 	u32 stage;
- 
-+	/* Before setup completes, ROM and IML can still accept firmware
-+	 * downloads and mailbox requests. Neither is a valid substitute
-+	 * for operational firmware after setup.
-+	 */
-+	if (!test_bit(BTINTEL_PCIE_SETUP_DONE, &data->flags))
-+		expected |= BTINTEL_PCIE_CSR_BOOT_STAGE_ROM |
-+			    BTINTEL_PCIE_CSR_BOOT_STAGE_IML;
-+
- 	stage = btintel_pcie_rd_reg32(data, BTINTEL_PCIE_CSR_BOOT_STAGE_REG);
--	return stage != U32_MAX && (stage & BTINTEL_PCIE_CSR_BOOT_STAGE_OPFW) &&
-+	return stage != U32_MAX && (stage & expected) &&
- 	       !(stage & (BTINTEL_PCIE_CSR_BOOT_STAGE_D3_STATE_READY |
-+			  BTINTEL_PCIE_CSR_BOOT_STAGE_ROM_LOCKDOWN |
-+			  BTINTEL_PCIE_CSR_BOOT_STAGE_IML_LOCKDOWN |
- 			  BTINTEL_PCIE_CSR_BOOT_STAGE_ABORT_HANDLER |
- 			  BTINTEL_PCIE_CSR_BOOT_STAGE_DEVICE_HALTED));
- }
-@@ -5160,7 +5322,7 @@ static int btintel_pcie_retry_flr(struct btintel_pcie_data *data)
++	btintel_test_redirect(btintel_pcie_perform_pldr, data);
+ 	bus = pdev->bus;
+ 	if (!bus)
+ 		return -ENODEV;
+@@ -5662,6 +5667,7 @@ static int btintel_pcie_retry_flr(struct btintel_pcie_data *data)
  {
  	int err, i = 0;
  
--	while ((err = btintel_pcie_perform_flr(data)) == -EAGAIN &&
-+	while ((err = pci_try_reset_function(data->pdev)) == -EAGAIN &&
++	btintel_test_redirect(btintel_pcie_retry_flr, data);
+ 	while ((err = pci_try_reset_function(data->pdev)) == -EAGAIN &&
  	       !test_bit(BTINTEL_PCIE_REMOVING, &data->flags) &&
  	       i++ < BTINTEL_PCIE_RESET_BUSY_RETRIES)
- 		msleep(BTINTEL_PCIE_RESET_BUSY_DELAY_MS);
-@@ -5168,9 +5330,31 @@ static int btintel_pcie_retry_flr(struct btintel_pcie_data *data)
- 	return err;
+@@ -5754,6 +5760,12 @@ static enum btintel_phase btintel_reset_action(struct btintel_reset *r)
+ 	return RESET_PLDR;
  }
  
--/* A failed reset leaves the original binding responsible for recovery. */
-+/* A reset or D3 transition can mask the only exception notification. */
-+static bool btintel_claim_hwexp(struct btintel_pcie_data *data)
++static int btintel_reprobe(struct pci_dev *pdev)
 +{
-+	struct btintel_reset *r = data->reset;
-+	u32 causes;
-+
-+	lockdep_assert_held(&r->lock);
-+	lockdep_assert_held(&data->irq_lock);
-+	causes = btintel_pcie_rd_reg32(data,
-+				      BTINTEL_PCIE_CSR_MSIX_HW_INT_CAUSES);
-+	if (r->exception || causes == U32_MAX ||
-+	    !(causes & BTINTEL_PCIE_MSIX_HW_INT_CAUSES_HWEXP))
-+		return false;
-+	set_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags);
-+	WRITE_ONCE(r->exception, HWEXP_PENDING);
-+	btintel_pcie_wr_reg32(data, BTINTEL_PCIE_CSR_MSIX_HW_INT_CAUSES,
-+			      BTINTEL_PCIE_MSIX_HW_INT_CAUSES_HWEXP);
-+	return true;
++	btintel_test_redirect(btintel_reprobe, pdev);
++	return device_reprobe(&pdev->dev);
 +}
 +
- static void btintel_pcie_reset_complete(struct btintel_pcie_data *data)
- {
-+	struct btintel_reset *r = data->reset;
-+	bool latched, halted;
-+
- 	clear_bit(BTINTEL_PCIE_COREDUMP_INPROGRESS, &data->flags);
- 	clear_bit(BTINTEL_PCIE_FWTRIGGER_DUMP_INPROGRESS, &data->flags);
- 	clear_bit(BTINTEL_PCIE_MAIL_BOX_INTR, &data->flags);
-@@ -5182,36 +5366,61 @@ static void btintel_pcie_reset_complete(struct btintel_pcie_data *data)
- 	enable_delayed_work(&data->user_dump_work);
- 	enable_delayed_work(&data->hw_rfkill_work);
- 
--	if (!btintel_pcie_opfw_ready(data))
--		set_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags);
-+	guard(spinlock)(&r->lock);
-+	r->history->recovering = false;
- 
- 	guard(spinlock)(&data->irq_lock);
--	if (!test_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags)) {
-+	latched = btintel_claim_hwexp(data);
-+	if (r->exception || !btintel_pcie_stage_ready(data))
-+		set_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags);
-+
-+	halted = test_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags);
-+	if (!halted) {
- 		/* Ignore the reply to a dump cancelled by reset_work. */
- 		btintel_pcie_wr_reg32(data,
- 				      BTINTEL_PCIE_CSR_MSIX_HW_INT_CAUSES,
- 				      BTINTEL_PCIE_MSIX_HW_INT_CAUSES_FWTRIG);
- 		btintel_pcie_config_msix(data);
--		set_bit(BTINTEL_PCIE_HW_RFKILL_STATE_CHECK, &data->flags);
--		btintel_delayed_hw_rfkill(data, true);
-+		if (test_bit(BTINTEL_PCIE_SETUP_DONE, &data->flags)) {
-+			set_bit(BTINTEL_PCIE_HW_RFKILL_STATE_CHECK,
-+				&data->flags);
-+			btintel_delayed_hw_rfkill(data, true);
-+		} else {
-+			btintel_pcie_set_reg_bits(data,
-+				BTINTEL_PCIE_CSR_MSIX_HW_INT_MASK,
-+				BTINTEL_PCIE_MSIX_HW_INT_CAUSES_HW_RFKILL);
-+		}
- 	}
--	clear_bit(BTINTEL_PCIE_RECOVERY_IN_PROGRESS, &data->flags);
-+	if (!halted && test_bit(BTINTEL_PCIE_SETUP_DONE, &data->flags))
-+		WRITE_ONCE(r->phase, RESET_IDLE);
-+	else
-+		WRITE_ONCE(r->phase, RESET_FAILED);
-+	if (latched)
-+		btintel_pcie_queue_hwexp(data);
- }
- 
  static void btintel_pcie_reset_work(struct work_struct *wk)
  {
--	struct btintel_pcie_data *data =
--		container_of(wk, struct btintel_pcie_data, reset_work);
--	struct pci_dev *pdev = data->pdev;
-+	struct btintel_reset *r = container_of(wk, struct btintel_reset, work);
-+	struct btintel_pcie_dev_recovery *rec = r->history;
-+	struct btintel_pcie_data *data;
-+	enum btintel_phase action;
-+	struct pci_dev *pdev;
- 	int err;
- 
- 	pci_lock_rescan_remove();
-+	mutex_lock(&r->run);
-+	data = r->owner;
-+	if (!data || test_bit(BTINTEL_PCIE_REMOVING, &data->flags))
-+		goto unlock;
- 
--	if (!pdev->bus)
--		goto out;
--
--	if (!data)
--		goto out;
-+	spin_lock(&r->lock);
-+	if (r->suspended || !btintel_pcie_resetting(data)) {
-+		spin_unlock(&r->lock);
-+		goto unlock;
-+	}
-+	action = r->phase;
-+	spin_unlock(&r->lock);
- 
- 	disable_work_sync(&data->user_dump_req_work);
- 
-@@ -5225,6 +5434,8 @@ static void btintel_pcie_reset_work(struct work_struct *wk)
- 	/* Drain any in-flight dump/rfkill workers and block new ones across
- 	 * reset. Safe from self-deadlock: they all run on a separate wq.
- 	 */
-+	flush_work(&data->coredump_work);
-+	flush_work(&data->hwexp_work);
- 	disable_work_sync(&data->coredump_work);
- 	disable_work_sync(&data->hwexp_work);
- 	disable_work_sync(&data->fwtrigger_work);
-@@ -5233,60 +5444,71 @@ static void btintel_pcie_reset_work(struct work_struct *wk)
- 	clear_bit(BTINTEL_PCIE_USER_TRIGGERED_DUMP, &data->flags);
- 	bt_dev_dbg(data->hdev, "Release bluetooth interface");
- 
--	if (data->reset_type == BTINTEL_PCIE_IOSF_PRR_PLDR)
-+	if (test_bit(BTINTEL_PCIE_REMOVING, &data->flags))
-+		goto unlock;
-+
-+	/* A sequence has at most two hardware attempts per binding. Never
-+	 * requeue the exception or collect a second dump to retry it.
-+	 */
-+	if (action == RESET_VENDOR) {
-+		/* The vendor_reset ABI specifically requests PLDR. */
- 		err = btintel_pcie_perform_pldr(data);
--	else
-+	} else if (action == RESET_PLDR) {
-+		err = btintel_pcie_perform_pldr(data);
-+		if (err && err != -EAGAIN && err != -EBUSY &&
-+		    !test_bit(BTINTEL_PCIE_REMOVING, &data->flags)) {
-+			bt_dev_warn(data->hdev, "PLDR failed (%d), trying FLR",
-+				    err);
-+			err = btintel_pcie_retry_flr(data);
-+		}
-+	} else {
- 		err = btintel_pcie_retry_flr(data);
--	if (err)
-+		if (err && err != -EAGAIN && err != -EBUSY &&
-+		    !test_bit(BTINTEL_PCIE_REMOVING, &data->flags) &&
-+		    READ_ONCE(r->exception)) {
-+			action = RESET_PLDR;
-+			err = btintel_pcie_perform_pldr(data);
-+		}
-+	}
-+	if (test_bit(BTINTEL_PCIE_REMOVING, &data->flags))
-+		goto unlock;
-+	if (err) {
-+		bt_dev_err(data->hdev, "Recovery failed (%d)", err);
-+		mutex_lock(&r->setup);
- 		btintel_pcie_reset_complete(data);
-+		mutex_unlock(&r->setup);
-+		goto unlock;
-+	}
- 
--out:
-+	/* The driver's remove callback also takes run. Publish the handoff
-+	 * before detaching and never access data after dropping run.
-+	 */
-+	pdev = pci_dev_get(data->pdev);
-+	r->owner = NULL;
-+	mutex_unlock(&r->run);
-+	err = device_reprobe(&pdev->dev);
-+	device_lock(&pdev->dev);
-+	if (err != -EPROBE_DEFER && !device_is_bound(&pdev->dev) &&
-+	    !rec->deferred) {
-+		btintel_drop_intent(rec);
-+		pci_err(pdev, "BT reprobe failed (%d)\n", err ?: -ENODEV);
-+	}
-+	device_unlock(&pdev->dev);
- 	pci_dev_put(pdev);
--	pci_unlock_rescan_remove();
--}
-+	goto out;
- 
--/* Schedule a device reset of the requested type.
-- *
-- * BTINTEL_PCIE_RECOVERY_IN_PROGRESS serializes all reset requesters
-- * (sysfs reset attribute, hci_cmd_timeout(), hw_error, resume error
-- * path, etc.) so that:
-- *
-- *   - dev_data->reset_type is written by exactly one caller (the
-- *     thread that wins test_and_set_bit), eliminating the race where
-- *     a second hw_error could clobber an already-scheduled reset's
-- *     type;
-- *   - the write happens AFTER the bit is set, so reset_work observes
-- *     it through schedule_work()'s memory ordering;
-- *   - losers return without touching reset_type or scheduling the
-- *     work, so concurrent triggers are silently coalesced into the
-- *     in-flight one (whose recovery will reinitialize the device
-- *     regardless of the dropped trigger's variant).
-- *
-- * A failed reset releases the claim after restoring the workers.
-- */
--static void btintel_pcie_request_reset(struct btintel_pcie_data *data,
--				       enum btintel_pcie_reset_type type)
--{
--	if (!test_bit(BTINTEL_PCIE_SETUP_DONE, &data->flags))
--		return;
--
--	if (test_and_set_bit(BTINTEL_PCIE_RECOVERY_IN_PROGRESS, &data->flags))
--		return;
--
--	data->reset_type = type;
--
--	pci_dev_get(data->pdev);
--	if (!queue_work(btintel_pcie_reset_wq, &data->reset_work)) {
--		pci_dev_put(data->pdev);
--		clear_bit(BTINTEL_PCIE_RECOVERY_IN_PROGRESS, &data->flags);
--	}
-+unlock:
-+	mutex_unlock(&r->run);
-+out:
-+	pci_unlock_rescan_remove();
-+	btintel_reset_put(r);
- }
- 
- static void btintel_pcie_hci_reset(struct hci_dev *hdev)
- {
- 	struct btintel_pcie_data *data = hci_get_drvdata(hdev);
- 
--	btintel_pcie_request_reset(data, BTINTEL_PCIE_IOSF_PRR_FLR);
-+	btintel_pcie_reset(data, RESET_FLR, false);
- }
- 
- static ssize_t vendor_reset_store(struct device *dev,
-@@ -5306,7 +5528,7 @@ static ssize_t vendor_reset_store(struct device *dev,
- 	}
- 
- 	bt_dev_info(data->hdev, "PLDR triggered via sysfs");
--	btintel_pcie_request_reset(data, BTINTEL_PCIE_IOSF_PRR_PLDR);
-+	btintel_pcie_reset(data, RESET_VENDOR, false);
- 
- 	return count;
- }
-@@ -5328,40 +5550,13 @@ ATTRIBUTE_GROUPS(btintel_pcie);
- 
- static void btintel_pcie_hw_error(struct hci_dev *hdev, u8 code)
- {
--	struct btintel_pcie_dev_recovery *rec;
--	struct btintel_pcie_data *dev_data = hci_get_drvdata(hdev);
--	struct pci_dev *pdev = dev_data->pdev;
--	enum btintel_pcie_reset_type type;
--	time64_t retry_window;
--
--	if (test_bit(BTINTEL_PCIE_RECOVERY_IN_PROGRESS, &dev_data->flags))
--		return;
--
--	btintel_pcie_dump_debug_registers(hdev);
--
--	rec = btintel_pcie_get_recovery(pdev, &hdev->dev);
--	if (!rec)
--		return;
-+	struct btintel_pcie_data *data = hci_get_drvdata(hdev);
-+	enum btintel_phase action = RESET_FLR;
- 
--	type = (code == 0x13) ? BTINTEL_PCIE_IOSF_PRR_PLDR
--			      : BTINTEL_PCIE_IOSF_PRR_FLR;
--
--	bt_dev_err(hdev, "Encountered exception err:0x%x triggering: %s", code,
--		   type == BTINTEL_PCIE_IOSF_PRR_PLDR ? "PLDR" : "FLR");
--	retry_window = ktime_get_boottime_seconds() - rec->last_error;
--
--	if (retry_window < BTINTEL_PCIE_RESET_WINDOW_SECS &&
--	    rec->count >= BTINTEL_PCIE_FLR_MAX_RETRY) {
--		bt_dev_err(hdev, "Exhausted maximum: %d recovery attempts: %d",
--			   BTINTEL_PCIE_FLR_MAX_RETRY, rec->count);
--		bt_dev_dbg(hdev, "Boot time: %lld seconds",
--			   ktime_get_boottime_seconds());
--		bt_dev_dbg(hdev, "last error at: %lld seconds",
--			   rec->last_error);
--		return;
--	}
--	btintel_pcie_inc_recovery_count(pdev, &hdev->dev);
--	btintel_pcie_request_reset(dev_data, type);
-+	if (code == 0x13)
-+		action = RESET_PLDR;
-+	bt_dev_err(hdev, "Hardware exception 0x%02x", code);
-+	btintel_pcie_reset(data, action, true);
- }
- 
- static bool btintel_pcie_wakeup(struct hci_dev *hdev)
-@@ -5492,8 +5687,8 @@ static int btintel_pcie_setup_hdev(struct btintel_pcie_data *data)
- 	return 0;
- }
- 
--static int btintel_pcie_probe(struct pci_dev *pdev,
--			      const struct pci_device_id *ent)
-+static int btintel_pcie_bind(struct pci_dev *pdev,
-+			     struct btintel_pcie_dev_recovery *rec)
- {
- 	int err;
- 	bool pcie_configured = false;
-@@ -5507,6 +5702,20 @@ static int btintel_pcie_probe(struct pci_dev *pdev,
- 		return -ENOMEM;
- 
- 	data->pdev = pdev;
-+	data->reset = kzalloc_obj(*data->reset);
-+	if (!data->reset)
-+		return -ENOMEM;
-+	refcount_set(&data->reset->refs, 1);
-+	err = devm_add_action_or_reset(&pdev->dev, btintel_reset_put,
-+				       data->reset);
-+	if (err)
-+		return err;
-+	data->reset->history = rec;
-+	data->reset->owner = data;
-+	mutex_init(&data->reset->run);
-+	mutex_init(&data->reset->setup);
-+	spin_lock_init(&data->reset->lock);
-+	INIT_WORK(&data->reset->work, btintel_pcie_reset_work);
+ 	struct btintel_reset *r = container_of(wk, struct btintel_reset, work);
+@@ -5880,7 +5892,7 @@ static void btintel_pcie_reset_work(struct work_struct *wk)
+ 	else
+ 		rec->next = RESET_NEW;
+ 	mutex_unlock(&r->run);
+-	err = device_reprobe(&pdev->dev);
++	err = btintel_reprobe(pdev);
+ 	device_lock(&pdev->dev);
+ 	if (err != -EPROBE_DEFER && !device_is_bound(&pdev->dev) &&
+ 	    !rec->deferred) {
+@@ -6124,6 +6136,7 @@ static int btintel_pcie_bind(struct pci_dev *pdev,
+ 	mutex_init(&data->reset->run);
+ 	mutex_init(&data->reset->setup);
+ 	spin_lock_init(&data->reset->lock);
++	data->reset->wq = btintel_pcie_reset_wq;
+ 	INIT_WORK(&data->reset->work, btintel_pcie_reset_work);
  
  	spin_lock_init(&data->irq_lock);
- 	spin_lock_init(&data->hci_rx_lock);
-@@ -5540,7 +5749,6 @@ static int btintel_pcie_probe(struct pci_dev *pdev,
- 	INIT_WORK(&data->rx_work, btintel_pcie_rx_work);
- 	INIT_DELAYED_WORK(&data->hw_rfkill_work,
- 			  btintel_pcie_hw_rfkill_delay_work);
--	INIT_WORK(&data->reset_work, btintel_pcie_reset_work);
- 	INIT_WORK(&data->coredump_work, btintel_pcie_coredump_worker);
- 	INIT_WORK(&data->hwexp_work, btintel_pcie_hwexp_worker);
- 	INIT_WORK(&data->fwtrigger_work, btintel_pcie_fwtrigger_worker);
-@@ -5556,11 +5764,6 @@ static int btintel_pcie_probe(struct pci_dev *pdev,
- 	data->pcie_alloc_init = false;
- 	data->enable_yoyo = false;
- 	btintel_pcie_yoyo_init(&data->yoyo);
--	/* FLR can be invoked by echoing to debugfs path, so explicitly
--	 * initialized
--	 */
--	data->reset_type = BTINTEL_PCIE_IOSF_PRR_FLR;
--
- 	btintel_pcie_load_dbg_path_from_ini(data);
+@@ -6463,6 +6476,7 @@ static int btintel_pcie_set_dxstate(struct btintel_pcie_data *data, u32 dxstate)
+ 	long status;
+ 	u32 dx_intr_timeout_ms = 200;
  
- 	err = btintel_pcie_config_pcie(pdev, data);
-@@ -5624,6 +5827,23 @@ static int btintel_pcie_probe(struct pci_dev *pdev,
- 	return err;
++	btintel_test_redirect(btintel_pcie_set_dxstate, data, dxstate);
+ 	do {
+ 		data->gp0_received = false;
+ 
+@@ -6921,3 +6935,7 @@ MODULE_AUTHOR("Tedd Ho-Jeong An <tedd.an@intel.com>");
+ MODULE_DESCRIPTION("Intel Bluetooth PCIe transport driver ver " VERSION);
+ MODULE_VERSION(VERSION);
+ MODULE_LICENSE("GPL");
++
++#if IS_ENABLED(CONFIG_BT_INTEL_PCIE_KUNIT_TEST)
++#include "tests/btintel_pcie_kunit.c"
++#endif
+diff --git a/drivers/bluetooth/btintel_pcie.h b/drivers/bluetooth/btintel_pcie.h
+index 6c99f72a21fd..063ef917158f 100644
+--- a/drivers/bluetooth/btintel_pcie.h
++++ b/drivers/bluetooth/btintel_pcie.h
+@@ -923,21 +923,31 @@ struct btintel_pcie_data {
+ 	bool		pcie_alloc_init;
+ };
+ 
++#if IS_ENABLED(CONFIG_BT_INTEL_PCIE_KUNIT_TEST)
++#include <kunit/static_stub.h>
++#define btintel_test_redirect KUNIT_STATIC_STUB_REDIRECT
++#else
++#define btintel_test_redirect(...) do { } while (0)
++#endif
++
+ static inline u32 btintel_pcie_rd_reg32(struct btintel_pcie_data *data,
+ 					u32 offset)
+ {
++	btintel_test_redirect(btintel_pcie_rd_reg32, data, offset);
+ 	return ioread32(data->base_addr + offset);
  }
  
-+static int btintel_pcie_probe(struct pci_dev *pdev,
-+			      const struct pci_device_id *ent)
-+{
-+	struct btintel_pcie_dev_recovery *rec = btintel_history(pdev);
-+	int err;
+ static inline void btintel_pcie_wr_reg8(struct btintel_pcie_data *data,
+ 					u32 offset, u8 val)
+ {
++	btintel_test_redirect(btintel_pcie_wr_reg8, data, offset, val);
+ 	iowrite8(val, data->base_addr + offset);
+ }
+ 
+ static inline void btintel_pcie_wr_reg32(struct btintel_pcie_data *data,
+ 					 u32 offset, u32 val)
+ {
++	btintel_test_redirect(btintel_pcie_wr_reg32, data, offset, val);
+ 	iowrite32(val, data->base_addr + offset);
+ }
+ 
+@@ -946,9 +956,9 @@ static inline void btintel_pcie_set_reg_bits(struct btintel_pcie_data *data,
+ {
+ 	u32 r;
+ 
+-	r = ioread32(data->base_addr + offset);
++	r = btintel_pcie_rd_reg32(data, offset);
+ 	r |= bits;
+-	iowrite32(r, data->base_addr + offset);
++	btintel_pcie_wr_reg32(data, offset, r);
+ }
+ 
+ static inline void btintel_pcie_clr_reg_bits(struct btintel_pcie_data *data,
+@@ -956,9 +966,9 @@ static inline void btintel_pcie_clr_reg_bits(struct btintel_pcie_data *data,
+ {
+ 	u32 r;
+ 
+-	r = ioread32(data->base_addr + offset);
++	r = btintel_pcie_rd_reg32(data, offset);
+ 	r &= ~bits;
+-	iowrite32(r, data->base_addr + offset);
++	btintel_pcie_wr_reg32(data, offset, r);
+ }
+ 
+ /* Caller must hold MAC access. The address/data register pair is accessed
+diff --git a/drivers/bluetooth/tests/.kunitconfig b/drivers/bluetooth/tests/.kunitconfig
+new file mode 100644
+index 000000000000..40a01a37a9b9
+--- /dev/null
++++ b/drivers/bluetooth/tests/.kunitconfig
+@@ -0,0 +1,8 @@
++# SPDX-License-Identifier: GPL-2.0-only
++CONFIG_KUNIT=y
++CONFIG_NET=y
++CONFIG_BT=y
++CONFIG_PCI=y
++CONFIG_ACPI=y
++CONFIG_BT_INTEL_PCIE=y
++CONFIG_BT_INTEL_PCIE_KUNIT_TEST=y
+diff --git a/drivers/bluetooth/tests/btintel_pcie_kunit.c b/drivers/bluetooth/tests/btintel_pcie_kunit.c
+new file mode 100644
+index 000000000000..83db576aa274
+--- /dev/null
++++ b/drivers/bluetooth/tests/btintel_pcie_kunit.c
+@@ -0,0 +1,1804 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* Included by btintel_pcie.c to exercise private reset paths. */
++#include <kunit/test.h>
 +
-+	if (!rec)
-+		return -ENOMEM;
-+	rec->deferred = false;
-+	err = btintel_pcie_bind(pdev, rec);
-+	if (err == -EPROBE_DEFER)
-+		rec->deferred = true;
-+	else if (err)
-+		btintel_drop_intent(rec);
-+	return err;
++struct btintel_test_reset {
++	struct btintel_reset reset;
++	struct completion dispatched;
++	unsigned int flrs, pldrs, probes, downloads, boots;
++	unsigned int dumps, errors;
++	unsigned int cause_reads;
++	int flr_err, pldr_err, probe_err, boot_err, download_err, pm_err;
++	bool wifi, exception, remove, saw_scratch, bad_order;
++	bool split;
++	u32 on_unmask;
++	u32 reply, late_causes;
++	u8 dump[32];
++	u32 regs[SZ_16K / sizeof(u32)];
++};
++
++static struct btintel_test_reset *btintel_ctx(struct btintel_pcie_data *data)
++{
++	return container_of(data->reset, struct btintel_test_reset, reset);
 +}
 +
- static void btintel_pcie_remove(struct pci_dev *pdev)
- {
- 	struct btintel_pcie_data *data;
-@@ -5634,11 +5854,18 @@ static void btintel_pcie_remove(struct pci_dev *pdev)
- 		return;
- 	}
- 
--	/* Permanently block all dump triggers and drain the workers before
--	 * tearing down. Must run before disable_work_sync(&reset_work) so
--	 * the disable counters stay >= 1 even after reset_work()'s
--	 * balanced enable_work() (counter 2 -> 1, never reaching 0).
-+	/* A queued ticket may wait for the PCI rescan lock held by the
-+	 * caller. Revoke its binding instead of waiting for the work.
- 	 */
-+	scoped_guard(spinlock, &data->dev_mem_lock)
++/* Only the synchronous test task has KUnit static stubs. Never dispatch
++ * real MMIO or PCI operations to a system workqueue from these tests.
++ */
++#define CSR(ctx, reg) ((ctx)->regs[BTINTEL_PCIE_CSR_##reg / sizeof(u32)])
++
++static u32 btintel_test_read(struct btintel_pcie_data *data, u32 offset)
++{
++	if (WARN_ON_ONCE(offset >= sizeof(btintel_ctx(data)->regs)))
++		return U32_MAX;
++	if (offset == BTINTEL_PCIE_CSR_MSIX_HW_INT_CAUSES)
++		btintel_ctx(data)->cause_reads++;
++	return btintel_ctx(data)->regs[offset / sizeof(u32)];
++}
++
++static void btintel_test_write(struct btintel_pcie_data *data, u32 offset,
++			       u32 value)
++{
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++	u32 *reg;
++
++	if (WARN_ON_ONCE(offset >= sizeof(ctx->regs)))
++		return;
++	reg = &ctx->regs[offset / sizeof(u32)];
++	if (offset == BTINTEL_PCIE_CSR_MSIX_HW_INT_MASK &&
++	    (*reg & ~value & ctx->on_unmask)) {
++		CSR(ctx, MSIX_HW_INT_CAUSES) |= ctx->on_unmask;
++		ctx->on_unmask = 0;
++	}
++	if (ctx->split && offset == BTINTEL_PCIE_CSR_IPC_DOORBELL_VEC_REG &&
++	    (value & BTINTEL_PCIE_CSR_DOORBELL_MBOX_READ_CONFIRM)) {
++		ctx->split = false;
++		CSR(ctx, MBOX_STATUS_REG) = BTINTEL_PCIE_CSR_MBOX_STATUS_MBOX2;
++		CSR(ctx, MBOX_2_REG) = BTINTEL_PCIE_TOP_RESET_WIFI_REQUEST;
++		CSR(ctx, MSIX_HW_INT_CAUSES) |=
++			BTINTEL_PCIE_MSIX_HW_INT_CAUSES_GP1;
++	}
++	if (offset == BTINTEL_PCIE_CSR_MSIX_HW_INT_CAUSES ||
++	    offset == BTINTEL_PCIE_CSR_MSIX_FH_INT_CAUSES) {
++		*reg &= ~value;
++		return;
++	}
++	if (offset == BTINTEL_PCIE_CSR_MSIX_HW_INT_MASK &&
++	    (*reg & BTINTEL_PCIE_MSIX_HW_INT_CAUSES_GP1) &&
++	    !(value & BTINTEL_PCIE_MSIX_HW_INT_CAUSES_GP1) &&
++	    !((u8 *)ctx->regs)[BTINTEL_PCIE_CSR_MSIX_IVAR(0x21)])
++		ctx->bad_order = true;
++	*reg = value;
++}
++
++static void btintel_test_ivar(struct btintel_pcie_data *data, u32 offset,
++			      u8 value)
++{
++	if (WARN_ON_ONCE(offset >= sizeof(btintel_ctx(data)->regs)))
++		return;
++	((u8 *)btintel_ctx(data)->regs)[offset] = value;
++}
++
++static int btintel_test_dx(struct btintel_pcie_data *data, u32 state)
++{
++	return btintel_ctx(data)->pm_err;
++}
++
++static int btintel_test_download(struct hci_dev *hdev, bool top)
++{
++	struct btintel_pcie_data *data = hci_get_drvdata(hdev);
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	ctx->downloads++;
++	if (ctx->wifi)
++		btintel_top_reply(data, BTINTEL_PCIE_TOP_RESET_WIFI_REQUEST);
++	if (ctx->exception)
++		btintel_pcie_msix_hw_exp_handler(data);
++	if (ctx->download_err || !top)
++		return ctx->download_err;
++	/* Emulate the intentional stop in btintel_boot(). */
++	btintel_clear_flag(hdev, INTEL_TOP_RESET);
++	return -ECANCELED;
++}
++
++static int btintel_test_boot(struct hci_dev *hdev, u32 addr)
++{
++	struct btintel_pcie_data *data = hci_get_drvdata(hdev);
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	ctx->boots++;
++	ctx->saw_scratch = CSR(ctx, FUNC_SCRATCH_CSR) &
++			   BTINTEL_PCIE_TOP_SILENT_REQUEST;
++	if (ctx->remove) {
 +		set_bit(BTINTEL_PCIE_REMOVING, &data->flags);
-+	wake_up(&data->tx_wait_q);
-+	wake_up(&data->gp0_wait_q);
-+	scoped_guard(mutex, &data->reset->run)
-+		data->reset->owner = NULL;
-+	mutex_lock(&data->reset->setup);
-+	mutex_unlock(&data->reset->setup);
-+
- 	disable_work_sync(&data->user_dump_req_work);
- 	disable_work_sync(&data->coredump_work);
- 	disable_work_sync(&data->hwexp_work);
-@@ -5646,23 +5873,6 @@ static void btintel_pcie_remove(struct pci_dev *pdev)
- 	disable_work_sync(&data->mbox_work);
- 	disable_delayed_work_sync(&data->user_dump_work);
- 
--	/* Cancel pending reset work. Skip only when remove() is called from
--	 * within the reset work itself (PLDR device_reprobe path) to avoid
--	 * deadlock. current_work() returns the work_struct of the caller if
--	 * we are in a workqueue context.
--	 *
--	 * If a queued reset_work is cancelled before it runs, release the
--	 * pci_dev reference that it owned.
--	 */
--	if (current_work() != &data->reset_work) {
--		/* Tell a running reset_work to stop retrying the device lock
--		 * that remove() holds.
--		 */
--		set_bit(BTINTEL_PCIE_REMOVING, &data->flags);
--		if (disable_work_sync(&data->reset_work))
--			pci_dev_put(pdev);
--	}
--
- 	btintel_pcie_mask_hw_rfkill(data);
- 	btintel_pcie_synchronize_irqs(data);
- 	disable_delayed_work_sync(&data->hw_rfkill_work);
-@@ -5684,6 +5894,8 @@ static void btintel_pcie_remove(struct pci_dev *pdev)
- 	pci_free_irq_vectors(pdev);
- 
- 	btintel_pcie_release_hdev(data);
-+	if (current_work() != &data->reset->work)
-+		btintel_drop_intent(data->reset->history);
- 
- 	/* Cleanup YoYo debug framework */
- 	btintel_pcie_yoyo_cleanup(&data->yoyo);
-@@ -5727,7 +5939,7 @@ static void btintel_pcie_trigger_fw_dump_collect(struct btintel_pcie_data *data)
- static bool btintel_pcie_fw_operational(struct btintel_pcie_data *data)
- {
- 	return test_bit(BTINTEL_PCIE_SETUP_DONE, &data->flags) &&
--	       !test_bit(BTINTEL_PCIE_RECOVERY_IN_PROGRESS, &data->flags);
-+	       !btintel_pcie_resetting(data);
- }
- 
- /* Drained by reset_work() before the device is quiesced */
-@@ -5867,6 +6079,10 @@ static int btintel_pcie_set_dxstate(struct btintel_pcie_data *data, u32 dxstate)
- 			if (btintel_pcie_in_d0(data)) {
- 				bool armed;
- 
-+				if (btintel_pcie_in_device_halt(data) ||
-+				    btintel_pcie_in_error(data))
-+					return -EIO;
-+
- 				/* Claim the transition under irq_lock so a
- 				 * concurrent gp0 handler run cannot also arm RX.
- 				 */
-@@ -5973,6 +6189,87 @@ static void btintel_pcie_yoyo_at_d3_entry(struct btintel_pcie_data *data)
- 			    BTINTEL_PCIE_D3_COREDUMP_TIMEOUT_MS);
- }
- 
-+/* Never wait for an active PCI reset under the PM device lock. */
-+static int btintel_pcie_suspend_begin(struct btintel_pcie_data *data)
-+{
-+	struct btintel_reset *r = data->reset;
-+
-+	if (!mutex_trylock(&r->run))
-+		return -EBUSY;
-+	scoped_guard(spinlock, &r->lock) {
-+		if (r->owner && r->phase != RESET_SETUP &&
-+		    !(hci_dev_test_flag(data->hdev, HCI_SETUP) &&
-+		      work_busy(&data->hdev->power_on)))
-+			r->suspended = true;
++		complete(&data->reset->reply);
 +	}
-+	mutex_unlock(&r->run);
-+	return r->suspended ? 0 : -EBUSY;
++	if (ctx->reply)
++		btintel_top_reply(data, ctx->reply);
++	return ctx->boot_err;
 +}
 +
-+static int btintel_pcie_suspend_end(struct btintel_pcie_data *data, bool flr)
++static int btintel_test_flr(struct btintel_pcie_data *data)
 +{
-+	struct btintel_reset *r = data->reset;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
 +
-+	guard(spinlock)(&r->lock);
-+	r->suspended = false;
-+	if (flr) {
-+		r->history->recovering = false;
-+		set_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags);
-+		/* Power loss supersedes an optional vendor_reset request. */
-+		if (r->phase != RESET_PLDR)
-+			WRITE_ONCE(r->phase, RESET_FLR);
-+	}
-+	if (btintel_pcie_resetting(data))
-+		btintel_queue_reset(r);
++	ctx->flrs++;
++	if (ctx->remove)
++		set_bit(BTINTEL_PCIE_REMOVING, &data->flags);
++	CSR(ctx, MSIX_HW_INT_CAUSES) |= ctx->late_causes;
++	return ctx->flr_err;
++}
++
++static int btintel_test_pldr(struct btintel_pcie_data *data)
++{
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	ctx->pldrs++;
++	if (ctx->remove)
++		set_bit(BTINTEL_PCIE_REMOVING, &data->flags);
++	return ctx->pldr_err;
++}
++
++static int btintel_test_reprobe(struct pci_dev *pdev)
++{
++	struct btintel_test_reset *ctx = btintel_ctx(pci_get_drvdata(pdev));
++
++	ctx->probes++;
++	return ctx->probe_err;
++}
++
++static int btintel_test_mem(struct btintel_pcie_data *data, void *buf,
++			    u32 addr, int len)
++{
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	if (len > sizeof(ctx->dump))
++		return -EIO;
++	memcpy(buf, ctx->dump, len);
 +	return 0;
 +}
 +
-+/* Reconcile the live boot stage and pending causes even when D0 entry
-+ * reported success: clearing D3_STATE_READY does not imply healthy FW.
-+ * Return true when power recovery requires an FLR.
-+ */
-+static bool btintel_pcie_restore_pm(struct btintel_pcie_data *data)
++static void btintel_test_dump_work(struct work_struct *work)
 +{
-+	struct btintel_reset *r = data->reset;
-+	bool latched, ready, halted;
++	struct btintel_pcie_data *data;
 +
-+	scoped_guard(spinlock, &r->lock) {
-+		guard(spinlock)(&data->irq_lock);
-+		ready = btintel_pcie_stage_ready(data);
-+		latched = btintel_claim_hwexp(data);
-+		if (ready && !btintel_pcie_resetting(data) &&
-+		    !test_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags)) {
-+			/* Check again after unmasking, before the IRQ thread
-+			 * can acknowledge an exception on the shared vector.
-+			 */
-+			btintel_pcie_unmask_async(data);
-+			latched = btintel_claim_hwexp(data);
-+			if (latched)
-+				btintel_pcie_set_reg_bits(data,
-+					BTINTEL_PCIE_CSR_MSIX_HW_INT_MASK,
-+					BTINTEL_ASYNC_CAUSES |
-+					BTINTEL_PCIE_MSIX_HW_INT_CAUSES_FWTRIG);
-+		}
-+		halted = test_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags);
-+	}
-+	if (latched)
-+		btintel_pcie_queue_hwexp(data);
-+	if ((!ready || halted) && READ_ONCE(r->phase) == RESET_VENDOR)
-+		return true;
-+	if (btintel_pcie_resetting(data))
-+		return false;
-+	if (halted)
-+		return false;
-+	if (!ready)
-+		return true;
-+	if (test_bit(BTINTEL_PCIE_SETUP_DONE, &data->flags)) {
-+		btintel_pcie_unmask_hw_rfkill(data);
-+		set_bit(BTINTEL_PCIE_HW_RFKILL_STATE_CHECK, &data->flags);
-+		btintel_delayed_hw_rfkill(data, true);
-+	}
-+	return false;
++	data = container_of(work, struct btintel_pcie_data, coredump_work);
++	btintel_ctx(data)->dumps++;
++	clear_bit(BTINTEL_PCIE_COREDUMP_INPROGRESS, &data->flags);
 +}
 +
- static int btintel_pcie_suspend_late(struct device *dev, pm_message_t mesg)
- {
- 	struct pci_dev *pdev = to_pci_dev(dev);
-@@ -5983,6 +6280,12 @@ static int btintel_pcie_suspend_late(struct device *dev, pm_message_t mesg)
- 
- 	data = pci_get_drvdata(pdev);
- 
-+	err = btintel_pcie_suspend_begin(data);
-+	if (err) {
-+		bt_dev_info(data->hdev, "Setup or reset in progress");
-+		return err;
-+	}
++static void btintel_test_error_work(struct work_struct *work)
++{
++	struct btintel_pcie_data *data;
 +
- 	/* S0ix (s2idle) uses D3_HOT; S3, freeze and hibernate use D3_COLD. */
- 	if (mesg.event == PM_EVENT_SUSPEND &&
- 	    pm_suspend_target_state == PM_SUSPEND_TO_IDLE)
-@@ -5998,7 +6301,7 @@ static int btintel_pcie_suspend_late(struct device *dev, pm_message_t mesg)
- 		btintel_pcie_yoyo_at_d3_entry(data);
- 
- 	btintel_pcie_mask_hw_rfkill(data);
--	btintel_pcie_mask_fwtrig(data);
-+	btintel_pcie_mask_async(data);
- 	btintel_pcie_synchronize_irqs(data);
- 	cancel_delayed_work_sync(&data->hw_rfkill_work);
- 
-@@ -6011,6 +6314,8 @@ static int btintel_pcie_suspend_late(struct device *dev, pm_message_t mesg)
- 	cancel_delayed_work_sync(&data->user_dump_work);
- 	flush_work(&data->fwtrigger_work);
- 	flush_work(&data->coredump_work);
-+	flush_work(&data->hwexp_work);
-+	flush_work(&data->mbox_work);
- 
- 	if (data->log_mask & BTINTEL_PCIE_LOG_SX)
- 		bt_dev_info(data->hdev,
-@@ -6024,10 +6329,9 @@ static int btintel_pcie_suspend_late(struct device *dev, pm_message_t mesg)
- 	err = btintel_pcie_set_dxstate(data, dxstate);
- 
- 	if (err) {
--		btintel_pcie_unmask_fwtrig(data);
--		btintel_pcie_unmask_hw_rfkill(data);
--		set_bit(BTINTEL_PCIE_HW_RFKILL_STATE_CHECK, &data->flags);
--		btintel_delayed_hw_rfkill(data, true);
-+		bool flr = btintel_pcie_restore_pm(data);
++	data = container_of(work, struct btintel_pcie_data, hwexp_work);
++	btintel_ctx(data)->errors++;
++}
 +
-+		btintel_pcie_suspend_end(data, flr);
- 		bt_dev_err(data->hdev, "Failed to set dxstate:%u (%d)",
- 			   dxstate, err);
- 		return err;
-@@ -6082,25 +6386,26 @@ static int btintel_pcie_resume_event(struct device *dev, pm_message_t mesg)
- 	if (mesg.event == PM_EVENT_RESTORE ||
- 	    (mesg.event == PM_EVENT_RESUME &&
- 	     pm_suspend_target_state == PM_SUSPEND_MEM)) {
--		set_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags);
--		btintel_pcie_request_reset(data, BTINTEL_PCIE_IOSF_PRR_FLR);
--		return 0;
-+		/* Keep GP1 masked until reprobe restores the IVARs. */
-+		return btintel_pcie_suspend_end(data, true);
- 	}
- 
- 	/* Refer: 6.4.11.7 -> Platform power management */
- 	err = btintel_pcie_set_dxstate(data, BTINTEL_PCIE_STATE_D0);
- 
--	/* Restore the firmware trigger interrupt even if D0 entry failed, so
--	 * a later recovery does not leave it masked.
--	 */
--	btintel_pcie_unmask_fwtrig(data);
--
--	if (err) {
-+	if (err)
- 		bt_dev_err(data->hdev, "Failed to set D0 state (%d)", err);
--	} else {
--		btintel_pcie_unmask_hw_rfkill(data);
--		set_bit(BTINTEL_PCIE_HW_RFKILL_STATE_CHECK, &data->flags);
--		btintel_delayed_hw_rfkill(data, true);
-+	if (btintel_pcie_restore_pm(data)) {
-+		bt_dev_err(data->hdev, "Controller not ready on D0 entry");
-+		if (!READ_ONCE(data->reset->exception))
-+			btintel_pcie_queue_coredump(data,
-+				BTINTEL_PCIE_TRIGGER_REASON_FW_ASSERT,
-+				BTINTEL_PCIE_TP_FW_ASSERT);
-+		btintel_pcie_suspend_end(data, true);
-+		return err;
++static void btintel_test_noop(struct work_struct *work)
++{
++}
++
++static void btintel_test_release(struct device *dev)
++{
++	kfree(to_pci_dev(dev));
++}
++
++/* Consume the queued reference without touching PCI hardware. */
++static void btintel_test_work(struct work_struct *work)
++{
++	struct btintel_test_reset *ctx;
++
++	ctx = container_of(work, struct btintel_test_reset, reset.work);
++	complete(&ctx->dispatched);
++	btintel_reset_put(&ctx->reset);
++}
++
++KUNIT_DEFINE_ACTION_WRAPPER(btintel_test_put, pci_dev_put, struct pci_dev *);
++KUNIT_DEFINE_ACTION_WRAPPER(btintel_test_destroy, destroy_workqueue,
++			    struct workqueue_struct *);
++
++static int btintel_test_init(struct kunit *test)
++{
++	struct btintel_pcie_data *data;
++	struct btintel_test_reset *ctx;
++	struct btintel_reset *r;
++	struct btintel_data *intel;
++
++	data = kunit_kzalloc(test, sizeof(*data), GFP_KERNEL);
++	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
++	if (!data || !ctx)
++		return -ENOMEM;
++	init_completion(&ctx->dispatched);
++	r = &ctx->reset;
++	r->history = kunit_kzalloc(test, sizeof(*r->history), GFP_KERNEL);
++	data->hdev = kunit_kzalloc(test, sizeof(*data->hdev) + sizeof(*intel),
++				  GFP_KERNEL);
++	if (!r->history || !data->hdev)
++		return -ENOMEM;
++
++	data->pdev = kzalloc_obj(*data->pdev);
++	if (!data->pdev)
++		return -ENOMEM;
++	device_initialize(&data->pdev->dev);
++	data->pdev->dev.release = btintel_test_release;
++	if (kunit_add_action_or_reset(test, btintel_test_put, data->pdev))
++		return -ENOMEM;
++	data->dump_workqueue = alloc_ordered_workqueue("btintel_test", 0);
++	if (!data->dump_workqueue)
++		return -ENOMEM;
++	if (kunit_add_action_or_reset(test, btintel_test_destroy,
++				      data->dump_workqueue))
++		return -ENOMEM;
++	r->wq = data->dump_workqueue;
++	pci_set_drvdata(data->pdev, data);
++	data->pdev->subsystem_device = BTINTEL_PCIE_SUBSYSTEM_ID_PEP;
++	hci_set_drvdata(data->hdev, data);
++	data->hdev->bus = HCI_PCI;
++	data->hdev->workqueue = data->dump_workqueue;
++	skb_queue_head_init(&data->hdev->rx_q);
++	INIT_WORK(&data->hdev->rx_work, btintel_test_noop);
++	intel = hci_get_priv(data->hdev);
++	data->dmp_hdr.cnvi_bt = BTINTEL_HWID_SCP2 << 16;
++	intel->boot_addr = 0x1234;
++	ctx->probe_err = -EPROBE_DEFER;
++	spin_lock_init(&data->irq_lock);
++	spin_lock_init(&data->ipc_lock);
++	spin_lock_init(&data->dev_mem_lock);
++	mutex_init(&data->yoyo.lock);
++	init_waitqueue_head(&data->user_dump_wait_q);
++	init_waitqueue_head(&data->rfkill_wait_q);
++	init_waitqueue_head(&data->tx_wait_q);
++	INIT_WORK(&data->rx_work, btintel_test_noop);
++	INIT_WORK(&data->user_dump_req_work, btintel_test_noop);
++	INIT_WORK(&data->mbox_work, btintel_test_noop);
++	INIT_WORK(&data->fwtrigger_work, btintel_test_noop);
++	INIT_WORK(&data->coredump_work, btintel_test_dump_work);
++	INIT_WORK(&data->hwexp_work, btintel_test_error_work);
++	INIT_DELAYED_WORK(&data->hw_rfkill_work, btintel_test_noop);
++	INIT_DELAYED_WORK(&data->user_dump_work, btintel_test_noop);
++	kunit_activate_static_stub(test, btintel_pcie_rd_reg32,
++				   btintel_test_read);
++	kunit_activate_static_stub(test, btintel_pcie_wr_reg32,
++				   btintel_test_write);
++	kunit_activate_static_stub(test, btintel_pcie_wr_reg8,
++				   btintel_test_ivar);
++	kunit_activate_static_stub(test, btintel_pcie_download,
++				   btintel_test_download);
++	kunit_activate_static_stub(test, btintel_send_intel_reset,
++				   btintel_test_boot);
++	kunit_activate_static_stub(test, btintel_pcie_retry_flr,
++				   btintel_test_flr);
++	kunit_activate_static_stub(test, btintel_pcie_perform_pldr,
++				   btintel_test_pldr);
++	kunit_activate_static_stub(test, btintel_reprobe, btintel_test_reprobe);
++	kunit_activate_static_stub(test, btintel_pcie_set_dxstate,
++				   btintel_test_dx);
++	kunit_activate_static_stub(test, btintel_pcie_read_device_mem,
++				   btintel_test_mem);
++	data->reset = r;
++	r->owner = data;
++	r->phase = RESET_IDLE;
++	mutex_init(&r->run);
++	mutex_init(&r->setup);
++	mutex_init(&r->rx_lock);
++	mutex_init(&r->gp1_lock);
++	spin_lock_init(&r->lock);
++	init_completion(&r->reply);
++	init_waitqueue_head(&data->gp0_wait_q);
++	refcount_set(&r->refs, 1);
++	INIT_WORK(&r->work, btintel_test_work);
++	test->priv = data;
++	return 0;
++}
++
++static void btintel_test_exit(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_reset *r;
++
++	if (!data)
++		return;
++	r = data->reset;
++	flush_work(&r->work);
++	cancel_delayed_work_sync(&data->hw_rfkill_work);
++	cancel_delayed_work_sync(&data->user_dump_work);
++	flush_workqueue(data->dump_workqueue);
++	skb_queue_purge(&data->hdev->rx_q);
++	KUNIT_EXPECT_EQ(test, refcount_read(&r->refs), 1);
++}
++
++/* Wait for the dispatch observer, then run the real worker in the test
++ * task so all hardware callbacks use this test's stubs.
++ */
++static void btintel_test_run(struct btintel_pcie_data *data)
++{
++	struct btintel_reset *r = data->reset;
++
++	flush_work(&r->work);
++	refcount_inc(&r->refs);
++	btintel_pcie_reset_work(&r->work);
++}
++
++static void btintel_test_split_reply(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_reset *r = data->reset;
++
++	r->phase = TOP_WAIT;
++	data->mbox.mbox_status = BTINTEL_PCIE_CSR_MBOX_STATUS_MBOX1;
++	data->mbox.mbox1 = BTINTEL_PCIE_TOP_SILENT_RESET;
++	data->mbox.mbox2 = BTINTEL_PCIE_TOP_RESET_WIFI_NACK;
++	btintel_top_mailbox(data);
++	KUNIT_EXPECT_FALSE(test, completion_done(&r->reply));
++
++	data->mbox.mbox_status = BTINTEL_PCIE_CSR_MBOX_STATUS_MBOX2;
++	data->mbox.mbox2 = BTINTEL_PCIE_TOP_RESET_WIFI_ACK;
++	btintel_top_mailbox(data);
++	KUNIT_EXPECT_TRUE(test, try_wait_for_completion(&r->reply));
++	KUNIT_EXPECT_EQ(test, r->response, TOP_ACK);
++
++	/* No new header: this word does not belong to our handshake. */
++	data->mbox.mbox2 = BTINTEL_PCIE_TOP_RESET_WIFI_NACK;
++	btintel_top_mailbox(data);
++	KUNIT_EXPECT_EQ(test, r->response, TOP_ACK);
++}
++
++static void btintel_test_role_switch(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_reset *r = data->reset;
++	unsigned long start = jiffies;
++
++	r->phase = TOP_WAIT;
++	btintel_top_reply(data, BTINTEL_PCIE_TOP_RESET_WIFI_ACK);
++	btintel_top_reply(data, BTINTEL_PCIE_TOP_RESET_WIFI_REQ_ROLE_SWITCH);
++	KUNIT_EXPECT_EQ(test, r->response, TOP_SWITCH);
++	KUNIT_EXPECT_TRUE(test, time_after_eq(r->deadline, start +
++					msecs_to_jiffies(TOP_ROLE_SWITCH_MS)));
++
++	/* Simulate a nearly expired deadline without sleeping. */
++	r->deadline = start + 1;
++	btintel_top_reply(data, BTINTEL_PCIE_TOP_RESET_WIFI_REQ_ROLE_SWITCH);
++	btintel_top_reply(data, BTINTEL_PCIE_TOP_RESET_WIFI_ACK);
++	KUNIT_EXPECT_EQ(test, r->deadline, start + 1);
++	KUNIT_EXPECT_EQ(test, r->response, TOP_SWITCH);
++}
++
++static void btintel_test_terminal_nack(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_reset *r = data->reset;
++
++	r->phase = TOP_WAIT;
++	btintel_top_reply(data, BTINTEL_PCIE_TOP_RESET_WIFI_NACK);
++	btintel_top_reply(data, BTINTEL_PCIE_TOP_RESET_WIFI_ACK);
++	KUNIT_EXPECT_EQ(test, r->response, TOP_NACK);
++	KUNIT_EXPECT_TRUE(test, completion_done(&r->reply));
++}
++
++static void btintel_test_wifi_preempts_flr(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_reset *r = data->reset;
++
++	btintel_pcie_reset(data, RESET_FLR, false);
++	data->mbox.mbox_status = BTINTEL_PCIE_CSR_MBOX_STATUS_MBOX1 |
++				 BTINTEL_PCIE_CSR_MBOX_STATUS_MBOX2;
++	data->mbox.mbox1 = BTINTEL_PCIE_TOP_SILENT_RESET;
++	data->mbox.mbox2 = BTINTEL_PCIE_TOP_RESET_WIFI_REQUEST;
++	btintel_top_mailbox(data);
++	KUNIT_EXPECT_EQ(test, btintel_reset_action(r), RESET_PLDR);
++	KUNIT_EXPECT_FALSE(test, r->history->wifi);
++	KUNIT_EXPECT_EQ(test, r->history->expires, 0);
++}
++
++static void btintel_test_budget(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_reset *r = data->reset;
++
++	r->history->expires = TIME64_MAX;
++	btintel_pcie_reset(data, TOP_PREPARE, true);
++	KUNIT_EXPECT_EQ(test, r->phase, RESET_IDLE);
++	r->history->extra = true;
++	btintel_pcie_reset(data, TOP_PREPARE, true);
++	KUNIT_EXPECT_EQ(test, r->phase, RESET_PLDR);
++	KUNIT_EXPECT_FALSE(test, r->history->extra);
++}
++
++static void btintel_test_suspend(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_reset *r = data->reset;
++	struct btintel_test_reset *ctx;
++
++	ctx = container_of(r, struct btintel_test_reset, reset);
++	r->phase = TOP_WAIT;
++	KUNIT_EXPECT_EQ(test, btintel_pcie_suspend_begin(data), -EBUSY);
++	r->phase = RESET_NEW;
++	r->history->next = TOP_WAIT;
++	r->history->extra = true;
++	KUNIT_ASSERT_EQ(test, btintel_pcie_suspend_begin(data), 0);
++	btintel_top_reply(data, BTINTEL_PCIE_TOP_RESET_WIFI_REQUEST);
++	KUNIT_EXPECT_EQ(test, r->phase, RESET_PLDR);
++	flush_work(&r->work);
++	KUNIT_EXPECT_FALSE(test, completion_done(&ctx->dispatched));
++	btintel_pcie_suspend_end(data, true);
++	flush_work(&r->work);
++	KUNIT_EXPECT_TRUE(test, completion_done(&ctx->dispatched));
++	KUNIT_EXPECT_EQ(test, r->phase, RESET_PLDR);
++	KUNIT_EXPECT_EQ(test, r->history->next, RESET_NEW);
++	KUNIT_EXPECT_FALSE(test, r->history->extra);
++}
++
++static void btintel_test_removing(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++
++	set_bit(BTINTEL_PCIE_REMOVING, &data->flags);
++	KUNIT_EXPECT_EQ(test, btintel_pcie_restart_rx(data), -ENODEV);
++	KUNIT_EXPECT_TRUE(test, btintel_retry_blocked(data));
++	btintel_pcie_reset(data, TOP_PREPARE, true);
++	KUNIT_EXPECT_EQ(test, data->reset->phase, RESET_IDLE);
++	KUNIT_EXPECT_EQ(test, data->reset->history->expires, 0);
++}
++
++/* R1: exercise both sides of setup's publication point. */
++static void btintel_test_wifi_setup(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++	struct btintel_reset *r = data->reset;
++
++	ctx->wifi = true;
++	ctx->download_err = -ETIMEDOUT;
++	KUNIT_EXPECT_EQ(test, btintel_pcie_setup(data->hdev), -ECANCELED);
++	KUNIT_EXPECT_TRUE(test, btintel_retry_blocked(data));
++	KUNIT_EXPECT_FALSE(test, test_bit(BTINTEL_PCIE_SETUP_DONE,
++					  &data->flags));
++	KUNIT_EXPECT_EQ(test, r->phase, RESET_PLDR);
++	btintel_top_reply(data, BTINTEL_PCIE_TOP_RESET_WIFI_REQUEST);
++	btintel_test_run(data);
++	KUNIT_EXPECT_EQ(test, ctx->pldrs, 1);
++	KUNIT_EXPECT_EQ(test, ctx->downloads, 1);
++	KUNIT_EXPECT_EQ(test, r->history->expires, 0);
++}
++
++static void btintel_test_early_wifi(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct hci_dev *hdev = data->hdev;
++
++	data->hdev = NULL;
++	data->reset->phase = RESET_NEW;
++	btintel_top_reply(data, BTINTEL_PCIE_TOP_RESET_WIFI_REQUEST);
++	KUNIT_EXPECT_EQ(test, data->reset->phase, RESET_NEW);
++	KUNIT_EXPECT_EQ(test, btintel_pcie_setup(hdev), -ECANCELED);
++	KUNIT_EXPECT_PTR_EQ(test, data->hdev, hdev);
++	data->hdev = hdev;
++	KUNIT_EXPECT_EQ(test, btintel_ctx(data)->downloads, 0);
++	KUNIT_EXPECT_EQ(test, data->reset->phase, RESET_PLDR);
++}
++
++static void btintel_test_setup_exception(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	ctx->exception = true;
++	KUNIT_EXPECT_EQ(test, btintel_pcie_setup(data->hdev), -ECANCELED);
++	KUNIT_EXPECT_EQ(test, data->reset->phase, RESET_PLDR);
++	KUNIT_EXPECT_TRUE(test, btintel_retry_blocked(data));
++	flush_workqueue(data->dump_workqueue);
++	KUNIT_EXPECT_EQ(test, ctx->errors, 1);
++	KUNIT_EXPECT_EQ(test, ctx->dumps, 1);
++}
++
++/* R2: real completion and boot-stage waits, including timeout cleanup. */
++struct btintel_handshake {
++	const char *name;
++	u32 reply;
++	int boot_err;
++	bool busy, remove;
++	enum btintel_phase phase;
++};
++
++static const struct btintel_handshake handshakes[] = {
++	{ "ack", BTINTEL_PCIE_TOP_RESET_WIFI_ACK, 0, false, false,
++	  TOP_COMPLETE },
++	{ "nack", BTINTEL_PCIE_TOP_RESET_WIFI_NACK, 0, false, false,
++	  RESET_PLDR },
++	{ "unknown", 0xff, 0, false, false, RESET_PLDR },
++	{ "no_reply", 0, 0, false, false, RESET_PLDR },
++	{ "stage_timeout", BTINTEL_PCIE_TOP_RESET_WIFI_ACK, 0, true, false,
++	  RESET_PLDR },
++	{ "command_failure", 0, -EIO, false, false, RESET_PLDR },
++	{ "remove", 0, 0, true, true, RESET_FAILED },
++	{ "wifi", BTINTEL_PCIE_TOP_RESET_WIFI_REQUEST, 0, false, false,
++	  RESET_PLDR },
++};
++
++static void btintel_handshake_name(const struct btintel_handshake *p, char *s)
++{
++	strscpy(s, p->name, KUNIT_PARAM_DESC_SIZE);
++}
++
++KUNIT_ARRAY_PARAM(btintel_handshake, handshakes, btintel_handshake_name);
++
++static void btintel_test_handshake(struct kunit *test)
++{
++	const struct btintel_handshake *p = test->param_value;
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++	struct btintel_reset *r = data->reset;
++	int err;
++
++	r->history->next = TOP_WAIT;
++	ctx->reply = p->reply;
++	ctx->boot_err = p->boot_err;
++	ctx->remove = p->remove;
++	CSR(ctx, BOOT_STAGE_REG) = p->busy;
++	CSR(ctx, FUNC_SCRATCH_CSR) = BIT(2);
++	err = btintel_pcie_setup(data->hdev);
++	KUNIT_EXPECT_EQ(test, err, p->remove ? -ENODEV : -ECANCELED);
++	KUNIT_EXPECT_EQ(test, r->phase, p->phase);
++	KUNIT_EXPECT_EQ(test, ctx->boots, 1);
++	KUNIT_EXPECT_TRUE(test, ctx->saw_scratch);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, FUNC_SCRATCH_CSR), BIT(2));
++	KUNIT_EXPECT_EQ(test, r->history->next, RESET_NEW);
++}
++
++static void btintel_test_image_guard(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct hci_dev *hdev = data->hdev;
++	struct btintel_data *intel = hci_get_priv(hdev);
++	u8 images[] = { BTINTEL_IMG_IML, BTINTEL_IMG_OP, 0xff };
++
++	for (int i = 0; i < ARRAY_SIZE(images); i++) {
++		struct intel_version_tlv ver = { .img_type = images[i] };
++		int err;
++
++		btintel_set_flag(hdev, INTEL_TOP_RESET);
++		err = btintel_bootloader_setup_tlv(hdev, &ver);
++		KUNIT_EXPECT_EQ(test, err, -EALREADY);
++		KUNIT_EXPECT_TRUE(test,
++				  btintel_test_flag(hdev, INTEL_TOP_RESET));
 +	}
-+	if (!err && !btintel_pcie_resetting(data) &&
-+	    !test_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags)) {
- 		bt_dev_dbg(data->hdev,
- 			   "device entered into d0 state from d3 in %lld us",
- 			   ktime_to_us(ktime_get() - start));
-@@ -6115,25 +6420,8 @@ static int btintel_pcie_resume_event(struct device *dev, pm_message_t mesg)
- 			btintel_pcie_yoyo_send_hcmds(data,
- 						     BTINTEL_PCIE_TP_HOST_D3_END,
- 						     false);
--		return err;
--	}
--
--	/* Trigger function level reset if the controller is in error
--	 * state during resume() to bring back the controller to
--	 * operational mode
--	 */
--
--	data->boot_stage_cache = btintel_pcie_rd_reg32(data,
--			BTINTEL_PCIE_CSR_BOOT_STAGE_REG);
--	if (btintel_pcie_in_error(data) ||
--			btintel_pcie_in_device_halt(data)) {
--		bt_dev_err(data->hdev, "Controller in error state for D0 entry");
--		btintel_pcie_queue_coredump(data,
--					    BTINTEL_PCIE_TRIGGER_REASON_FW_ASSERT,
--					    BTINTEL_PCIE_TP_FW_ASSERT);
--		set_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags);
--		btintel_pcie_request_reset(data, BTINTEL_PCIE_IOSF_PRR_FLR);
- 	}
++	intel->boot_addr = 0;
++	data->reset->history->next = TOP_WAIT;
++	KUNIT_EXPECT_EQ(test, btintel_pcie_setup(hdev), -ECANCELED);
++	KUNIT_EXPECT_EQ(test, data->reset->phase, RESET_PLDR);
++	KUNIT_EXPECT_EQ(test, btintel_ctx(data)->boots, 0);
++}
++
++static void btintel_test_boot_address(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct hci_dev *hdev = data->hdev;
++	struct btintel_data *intel = hci_get_priv(hdev);
++	/* Intel Write Boot Params, matching the running version. */
++	const u8 params[] = { 0x0e, 0xfc, 7, 0x78, 0x56, 0x34, 0x12, 0, 0, 0 };
++	struct firmware fw = { .data = params, .size = sizeof(params) };
++	struct intel_version ver = { .fw_variant = 0x23 };
++	u32 addr = 0;
++	int err;
++
++	err = btintel_download_firmware(hdev, &ver, &fw, &addr);
++	KUNIT_EXPECT_EQ(test, err, -EALREADY);
++	KUNIT_EXPECT_EQ(test, intel->boot_addr, 0x12345678);
++	KUNIT_EXPECT_EQ(test, addr, intel->boot_addr);
++	/* The following image has no boot parameters. */
++	fw.size = 0;
++	err = btintel_download_firmware(hdev, &ver, &fw, &addr);
++	KUNIT_EXPECT_EQ(test, err, -EINVAL);
++	KUNIT_EXPECT_EQ(test, intel->boot_addr, 0);
++}
++
++static void btintel_test_version_tlv(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	const u8 value[] = { 0, INTEL_TLV_CNVI_BT, 3, 1, 2, 3 };
++	struct intel_version_tlv ver = {};
++	struct sk_buff *skb;
++	int err;
++
++	skb = bt_skb_alloc(sizeof(value), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, skb);
++	skb_put_data(skb, value, sizeof(value));
++	err = btintel_parse_version_tlv(data->hdev, &ver, skb);
++	kfree_skb(skb);
++	KUNIT_EXPECT_EQ(test, err, -EINVAL);
++	KUNIT_EXPECT_EQ(test, ver.cnvi_bt, 0);
++}
++
++static void btintel_test_boot_mapping(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	data->reset->phase = RESET_NEW;
++	CSR(ctx, MBOX_STATUS_REG) = BTINTEL_PCIE_CSR_MBOX_STATUS_MBOX1 |
++				    BTINTEL_PCIE_CSR_MBOX_STATUS_MBOX2 |
++				    BTINTEL_PCIE_CSR_MBOX_STATUS_MBOX3;
++	CSR(ctx, MBOX_1_REG) = BTINTEL_PCIE_BUILD_SPECIFIC_RESOURCES_MAPPING;
++	CSR(ctx, MBOX_2_REG) = 0x8100;
++	CSR(ctx, MBOX_3_REG) = 128;
++	btintel_pcie_msix_gp1_handler(data);
++	KUNIT_EXPECT_EQ(test, data->debug_table_addr, 0x8100);
++	KUNIT_EXPECT_EQ(test, data->debug_table_size, 128);
++	KUNIT_EXPECT_TRUE(test, CSR(ctx, IPC_DOORBELL_VEC_REG) &
++			  BTINTEL_PCIE_CSR_DOORBELL_MBOX_READ_CONFIRM);
++}
++
++static void btintel_test_gp0(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	data->alive_intr_ctxt = BTINTEL_PCIE_ROM;
++	CSR(ctx, BOOT_STAGE_REG) = BTINTEL_PCIE_CSR_BOOT_STAGE_ROM;
++	btintel_pcie_msix_gp0_handler(data);
++	KUNIT_EXPECT_EQ(test, data->alive_intr_ctxt, BTINTEL_PCIE_FW_DL);
++	data->reset->phase = TOP_WAIT;
++	KUNIT_EXPECT_FALSE(test, btintel_top_finished(data));
++	CSR(ctx, BOOT_STAGE_REG) = 0;
++	btintel_pcie_msix_gp0_handler(data);
++	KUNIT_EXPECT_TRUE(test, btintel_top_finished(data));
++	KUNIT_EXPECT_FALSE(test, completion_done(&data->reset->reply));
++	KUNIT_EXPECT_EQ(test, data->alive_intr_ctxt, BTINTEL_PCIE_FW_DL);
++}
++
++static void btintel_test_rom_ring(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct data_buf bufs[8] = {};
++	struct frbd desc[8] = {};
++	u16 idx[4][BTINTEL_PCIE_NUM_QUEUES] = {};
++
++	data->ia = (struct ia) {
++		.tr_hia = idx[0], .tr_tia = idx[1],
++		.cr_hia = idx[2], .cr_tia = idx[3],
++	};
++	data->rxq.count = ARRAY_SIZE(desc);
++	data->rxq.frbds = desc;
++	data->rxq.bufs = bufs;
++	for (int i = 0; i < ARRAY_SIZE(bufs); i++)
++		bufs[i].data_p_addr = (i + 1) * 4096;
++	KUNIT_ASSERT_EQ(test, btintel_pcie_start_rx(data), 0);
++	KUNIT_EXPECT_EQ(test, data->ia.tr_hia[BTINTEL_PCIE_RXQ_NUM], 5);
++	for (int i = 0; i < 5; i++)
++		KUNIT_EXPECT_EQ(test, desc[i].addr, bufs[i].data_p_addr);
++	KUNIT_EXPECT_EQ(test, desc[5].addr, 0);
++}
++
++/* R3/R4: drive the worker through quiesce, fallback and handoff. */
++struct btintel_attempt {
++	const char *name;
++	enum btintel_phase phase;
++	int flr_err, pldr_err, probe_err;
++	unsigned int flrs, pldrs, probes;
++	enum btintel_phase next;
++};
++
++static const struct btintel_attempt attempts[] = {
++	{ "prepare", TOP_PREPARE, 0, 0, -EPROBE_DEFER, 1, 0, 1, TOP_WAIT },
++	{ "complete", TOP_COMPLETE, 0, 0, -EPROBE_DEFER, 1, 0, 1,
++	  TOP_COMPLETE },
++	{ "unbound", TOP_COMPLETE, 0, 0, 0, 1, 0, 1, RESET_NEW },
++	{ "probe_failed", TOP_PREPARE, 0, 0, -ENOMEM, 1, 0, 1, RESET_NEW },
++	{ "first_flr_failed", TOP_PREPARE, -EIO, 0, -EPROBE_DEFER,
++	  1, 1, 1, RESET_NEW },
++	{ "final_flr_failed", TOP_COMPLETE, -ETIMEDOUT, 0, -EPROBE_DEFER,
++	  1, 1, 1, RESET_NEW },
++	{ "unsupported", RESET_PLDR, 0, -EOPNOTSUPP, -EPROBE_DEFER,
++	  1, 1, 1, RESET_NEW },
++	{ "both_failed", RESET_PLDR, -EIO, -EIO, 0, 1, 1, 0, RESET_NEW },
++	{ "busy_flr", TOP_COMPLETE, -EAGAIN, 0, 0, 1, 0, 0, RESET_NEW },
++	{ "busy_pldr", RESET_PLDR, 0, -EBUSY, 0, 0, 1, 0, RESET_NEW },
++};
++
++static void btintel_attempt_name(const struct btintel_attempt *p, char *s)
++{
++	strscpy(s, p->name, KUNIT_PARAM_DESC_SIZE);
++}
++
++KUNIT_ARRAY_PARAM(btintel_attempt, attempts, btintel_attempt_name);
++
++static void btintel_test_attempt(struct kunit *test)
++{
++	const struct btintel_attempt *p = test->param_value;
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++	struct btintel_reset *r = data->reset;
++
++	ctx->flr_err = p->flr_err;
++	ctx->pldr_err = p->pldr_err;
++	ctx->probe_err = p->probe_err;
++	r->phase = p->phase;
++	r->history->recovering = true;
++	if (p->phase == RESET_PLDR) {
++		r->history->next = TOP_WAIT;
++		r->history->extra = true;
++	}
++	btintel_test_run(data);
++	KUNIT_EXPECT_EQ(test, ctx->flrs, p->flrs);
++	KUNIT_EXPECT_EQ(test, ctx->pldrs, p->pldrs);
++	KUNIT_EXPECT_EQ(test, ctx->probes, p->probes);
++	KUNIT_EXPECT_EQ(test, r->history->next, p->next);
++	KUNIT_EXPECT_EQ(test, r->history->recovering,
++			p->probe_err == -EPROBE_DEFER);
++	KUNIT_EXPECT_EQ(test, r->history->expires, 0);
++	if (!p->probes) {
++		KUNIT_EXPECT_FALSE(test, r->history->extra);
++		KUNIT_EXPECT_EQ(test, r->phase, RESET_FAILED);
++		KUNIT_EXPECT_PTR_EQ(test, r->owner, data);
++	} else {
++		KUNIT_EXPECT_NULL(test, r->owner);
++	}
++}
++
++static void btintel_test_variant(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_reset *r = data->reset;
++	u8 variants[] = { 0, BTINTEL_HWID_SCP2 - 1, BTINTEL_HWID_BZRIW };
++
++	for (int i = 0; i < ARRAY_SIZE(variants); i++) {
++		data->dmp_hdr.cnvi_bt = variants[i] << 16;
++		btintel_pcie_hw_error(data->hdev, 0x13);
++		KUNIT_EXPECT_EQ(test, r->phase, RESET_PLDR);
++		flush_work(&r->work);
++		r->phase = RESET_IDLE;
++		r->history->recovering = false;
++		r->history->expires = 0;
++	}
++	data->dmp_hdr.cnvi_bt = BTINTEL_HWID_SCP2 << 16;
++	data->pdev->subsystem_device = 0;
++	btintel_pcie_hw_error(data->hdev, 0x13);
++	KUNIT_EXPECT_EQ(test, r->phase, RESET_PLDR);
++}
++
++static void btintel_test_post_top_budget(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_reset *r = data->reset;
++	time64_t start = ktime_get_boottime_seconds();
++
++	r->history->next = TOP_COMPLETE;
++	r->history->recovering = true;
++	KUNIT_ASSERT_EQ(test, btintel_pcie_setup(data->hdev), 0);
++	KUNIT_EXPECT_FALSE(test, r->history->recovering);
++	KUNIT_EXPECT_GE(test, r->history->expires,
++			start + BTINTEL_PCIE_RESET_WINDOW_SECS);
++	data->dmp_hdr.cnvi_bt = 0;
++	btintel_pcie_hw_error(data->hdev, 0x13);
++	KUNIT_EXPECT_EQ(test, r->phase, RESET_PLDR);
++	btintel_ctx(data)->pldr_err = -EBUSY;
++	btintel_test_run(data);
++	KUNIT_EXPECT_FALSE(test, r->history->recovering);
++	btintel_pcie_hw_error(data->hdev, 0x13);
++	KUNIT_EXPECT_EQ(test, r->phase, RESET_FAILED);
++	r->history->expires = start;
++	data->dmp_hdr.cnvi_bt = BTINTEL_HWID_SCP2 << 16;
++	btintel_pcie_hw_error(data->hdev, 0x13);
++	KUNIT_EXPECT_EQ(test, r->phase, TOP_PREPARE);
++}
++
++static void btintel_test_persistent_exception(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_reset *r = data->reset;
++
++	/* Even if the window expired during probe, this is the same
++	 * recovery sequence. A second failure cannot buy a new reset.
++	 */
++	r->history->recovering = true;
++	r->history->expires = 0;
++	btintel_ctx(data)->exception = true;
++	KUNIT_EXPECT_EQ(test, btintel_pcie_setup(data->hdev), -ENOSPC);
++	KUNIT_EXPECT_EQ(test, r->phase, RESET_FAILED);
++	btintel_test_run(data);
++	KUNIT_EXPECT_EQ(test, btintel_ctx(data)->pldrs, 0);
++}
++
++static void btintel_test_latched_wifi(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	data->reset->phase = TOP_COMPLETE;
++	CSR(ctx, MBOX_STATUS_REG) = BTINTEL_PCIE_CSR_MBOX_STATUS_MBOX1;
++	CSR(ctx, MBOX_1_REG) = BTINTEL_PCIE_TOP_SILENT_RESET;
++	btintel_pcie_msix_gp1_handler(data);
++	CSR(ctx, MBOX_STATUS_REG) = BTINTEL_PCIE_CSR_MBOX_STATUS_MBOX2;
++	CSR(ctx, MBOX_2_REG) = BTINTEL_PCIE_TOP_RESET_WIFI_REQUEST;
++	CSR(ctx, MSIX_HW_INT_CAUSES) = BTINTEL_PCIE_MSIX_HW_INT_CAUSES_GP1;
++	btintel_test_run(data);
++	KUNIT_EXPECT_EQ(test, ctx->pldrs, 1);
++	KUNIT_EXPECT_EQ(test, ctx->flrs, 0);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, MSIX_HW_INT_CAUSES), 0);
++	KUNIT_EXPECT_EQ(test, data->reset->history->next, RESET_NEW);
++}
++
++static void btintel_test_late_wifi(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	data->reset->phase = RESET_FLR;
++	ctx->late_causes = BTINTEL_PCIE_MSIX_HW_INT_CAUSES_GP1;
++	ctx->flr_err = -EIO;
++	CSR(ctx, MBOX_STATUS_REG) = BTINTEL_PCIE_CSR_MBOX_STATUS_MBOX1 |
++				    BTINTEL_PCIE_CSR_MBOX_STATUS_MBOX2;
++	CSR(ctx, MBOX_1_REG) = BTINTEL_PCIE_TOP_SILENT_RESET;
++	CSR(ctx, MBOX_2_REG) = BTINTEL_PCIE_TOP_RESET_WIFI_REQUEST;
++	btintel_test_run(data);
++	KUNIT_ASSERT_EQ(test, data->reset->phase, RESET_PLDR);
++	btintel_test_run(data);
++	KUNIT_EXPECT_EQ(test, ctx->flrs, 1);
++	KUNIT_EXPECT_EQ(test, ctx->pldrs, 1);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, MSIX_HW_INT_CAUSES), 0);
++}
++
++static void btintel_test_revoked_worker(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	btintel_pcie_reset(data, RESET_FLR, false);
++	data->reset->owner = NULL;
++	btintel_test_run(data);
++	KUNIT_EXPECT_EQ(test, ctx->flrs, 0);
++	KUNIT_EXPECT_EQ(test, ctx->probes, 0);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, MSIX_HW_INT_MASK), 0);
++}
++
++static void btintel_test_deferred_bind(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_pcie_dev_recovery *rec = data->reset->history;
++
++	/* A deferred probe may leave device_reprobe() returning zero. */
++	data->reset->phase = TOP_PREPARE;
++	btintel_ctx(data)->probe_err = 0;
++	rec->recovering = true;
++	rec->deferred = true;
++	btintel_test_run(data);
++	KUNIT_EXPECT_EQ(test, rec->next, TOP_WAIT);
++	KUNIT_EXPECT_TRUE(test, rec->recovering);
++	rec->wifi = true;
++	btintel_drop_intent(rec);
++	KUNIT_EXPECT_EQ(test, rec->next, RESET_NEW);
++	KUNIT_EXPECT_FALSE(test, rec->deferred || rec->recovering || rec->wifi);
++}
++
++/* R5: setup, cancelled power-on, S0ix and power loss. */
++static void btintel_test_power_on(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_reset *r = data->reset;
++
++	r->phase = RESET_SETUP;
++	KUNIT_EXPECT_EQ(test, btintel_pcie_suspend_begin(data), -EBUSY);
++	r->phase = RESET_NEW;
++	INIT_WORK(&data->hdev->power_on, btintel_test_noop);
++	hci_dev_set_flag(data->hdev, HCI_SETUP);
++	cancel_work_sync(&data->hdev->power_on);
++	KUNIT_ASSERT_EQ(test, btintel_pcie_suspend_begin(data), 0);
++	KUNIT_EXPECT_EQ(test, btintel_pcie_setup(data->hdev), -EBUSY);
++	KUNIT_EXPECT_EQ(test, btintel_ctx(data)->downloads, 0);
 +	btintel_pcie_suspend_end(data, false);
- 	return err;
- }
- 
-diff --git a/drivers/bluetooth/btintel_pcie.h b/drivers/bluetooth/btintel_pcie.h
-index f648182006e9..0ff14b6c4f60 100644
---- a/drivers/bluetooth/btintel_pcie.h
-+++ b/drivers/bluetooth/btintel_pcie.h
-@@ -180,7 +180,6 @@ enum {
- 	BTINTEL_PCIE_COREDUMP_INPROGRESS,
- 	BTINTEL_PCIE_FWTRIGGER_DUMP_INPROGRESS,
- 	BTINTEL_PCIE_USER_TRIGGERED_DUMP,
--	BTINTEL_PCIE_RECOVERY_IN_PROGRESS,
- 	BTINTEL_PCIE_HWRFKILL_ON,
- 	BTINTEL_PCIE_HW_RFKILL_STATE_CHECK,
- 	BTINTEL_PCIE_SETUP_DONE,
-@@ -213,11 +212,6 @@ enum msix_mbox_int_causes {
- 	BTINTEL_PCIE_CSR_MBOX_STATUS_MBOX4 = BIT(3), /* cause MBOX4 */
- };
- 
--enum btintel_pcie_reset_type {
--	BTINTEL_PCIE_IOSF_PRR_FLR = 0,
--	BTINTEL_PCIE_IOSF_PRR_PLDR = 1,
--};
--
- enum btintel_pcie_mbox_msg {
- 	BTINTEL_PCIE_NO_USE = 0,
- 	BTINTEL_PCIE_TOP_SILENT_RESET,
-@@ -881,7 +875,7 @@ struct btintel_pcie_data {
- 	struct sk_buff_head	rx_skb_q;
- 	struct work_struct	rx_work;
- 	struct delayed_work	hw_rfkill_work;
--	struct work_struct      reset_work;
-+	struct btintel_reset	*reset;
- 
- 	struct workqueue_struct	*dump_workqueue;
- 	struct work_struct	coredump_work;
-@@ -903,7 +897,6 @@ struct btintel_pcie_data {
- 	struct txq	txq;
- 	struct rxq	rxq;
- 	u32	alive_intr_ctxt;
--	enum btintel_pcie_reset_type	reset_type;
- 	struct btintel_pcie_dbgc	dbgc;
- 	struct btintel_pcie_mdbgc	mdbgc;
- 	struct btintel_pcie_dump_header dmp_hdr;
++	KUNIT_EXPECT_FALSE(test, r->suspended);
++	KUNIT_EXPECT_EQ(test, r->phase, RESET_NEW);
++}
++
++static void btintel_test_power_loss(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++	struct btintel_reset *r = data->reset;
++	enum btintel_phase phases[] = { TOP_PREPARE, TOP_COMPLETE };
++
++	for (int i = 0; i < ARRAY_SIZE(phases); i++) {
++		r->phase = phases[i];
++		KUNIT_ASSERT_EQ(test, btintel_pcie_suspend_begin(data), 0);
++		btintel_test_run(data);
++		KUNIT_EXPECT_EQ(test, ctx->flrs, 0);
++		KUNIT_EXPECT_EQ(test, CSR(ctx, MSIX_HW_INT_MASK), 0);
++		btintel_pcie_suspend_end(data, true);
++		KUNIT_EXPECT_EQ(test, r->phase, RESET_FLR);
++		flush_work(&r->work);
++	}
++}
++
++static void btintel_test_thaw(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	btintel_pcie_config_msix(data);
++	KUNIT_ASSERT_EQ(test, btintel_pcie_freeze(&data->pdev->dev), 0);
++	KUNIT_EXPECT_TRUE(test, data->reset->suspended);
++	CSR(ctx, BOOT_STAGE_REG) = BTINTEL_PCIE_CSR_BOOT_STAGE_ROM;
++	CSR(ctx, MSIX_HW_INT_CAUSES) = BTINTEL_PCIE_MSIX_HW_INT_CAUSES_GP1 |
++		BTINTEL_PCIE_MSIX_HW_INT_CAUSES_FWTRIG;
++	KUNIT_ASSERT_EQ(test, btintel_pcie_thaw(&data->pdev->dev), 0);
++	KUNIT_EXPECT_FALSE(test, data->reset->suspended);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, MSIX_HW_INT_CAUSES), 0);
++	KUNIT_EXPECT_TRUE(test, CSR(ctx, IPC_DOORBELL_VEC_REG) &
++			  BTINTEL_PCIE_CSR_DOORBELL_MBOX_READ_CONFIRM);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, MSIX_HW_INT_MASK) &
++			BTINTEL_ASYNC_CAUSES, 0);
++}
++
++static void btintel_test_abort_suspend(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++	u32 mask;
++
++	ctx->pm_err = -EBUSY;
++	CSR(ctx, BOOT_STAGE_REG) = BTINTEL_PCIE_CSR_BOOT_STAGE_ROM;
++	btintel_pcie_config_msix(data);
++	KUNIT_EXPECT_EQ(test, btintel_pcie_freeze(&data->pdev->dev), -EBUSY);
++	KUNIT_EXPECT_FALSE(test, data->reset->suspended);
++	mask = CSR(ctx, MSIX_HW_INT_MASK);
++	KUNIT_EXPECT_EQ(test, mask & BTINTEL_ASYNC_CAUSES, 0);
++	KUNIT_EXPECT_NE(test, mask & BTINTEL_PCIE_MSIX_HW_INT_CAUSES_HW_RFKILL,
++			0);
++}
++
++static void btintel_test_resume_lost_fw(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	set_bit(BTINTEL_PCIE_SETUP_DONE, &data->flags);
++	KUNIT_ASSERT_EQ(test, btintel_pcie_freeze(&data->pdev->dev), 0);
++	ctx->pm_err = -EBUSY;
++	CSR(ctx, BOOT_STAGE_REG) = BTINTEL_PCIE_CSR_BOOT_STAGE_ROM;
++	btintel_pcie_thaw(&data->pdev->dev);
++	KUNIT_EXPECT_FALSE(test, data->reset->suspended);
++	KUNIT_EXPECT_EQ(test, data->reset->phase, RESET_FLR);
++	flush_workqueue(data->dump_workqueue);
++	KUNIT_EXPECT_EQ(test, ctx->dumps, 1);
++}
++
++static void btintel_test_blocked_tx(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct hci_dev *hdev = data->hdev;
++	struct sk_buff *skb;
++
++	skb = bt_skb_alloc(0, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, skb);
++	data->reset->phase = RESET_SETUP;
++	btintel_top_reply(data, BTINTEL_PCIE_TOP_RESET_WIFI_REQUEST);
++	KUNIT_EXPECT_EQ(test, btintel_pcie_send_frame(hdev, skb), -ENODEV);
++	data->reset->history->wifi = false;
++	set_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags);
++	KUNIT_EXPECT_EQ(test, btintel_pcie_send_frame(hdev, skb), -ENODEV);
++	kfree_skb(skb);
++}
++
++/* R6: the boot stage after a failed reset, not a cached value, decides
++ * whether the original binding can resume interrupt delivery.
++ */
++struct btintel_stage {
++	const char *name;
++	u32 stage;
++	bool setup, ready;
++};
++
++static const struct btintel_stage stages[] = {
++	{ "rom", BTINTEL_PCIE_CSR_BOOT_STAGE_ROM, false, true },
++	{ "iml", BTINTEL_PCIE_CSR_BOOT_STAGE_IML, false, true },
++	{ "operational", BTINTEL_PCIE_CSR_BOOT_STAGE_OPFW, true, true },
++	{ "lost_firmware", BTINTEL_PCIE_CSR_BOOT_STAGE_ROM, true, false },
++	{ "bar_unavailable", U32_MAX, true, false },
++	{ "halted", BTINTEL_PCIE_CSR_BOOT_STAGE_OPFW |
++		    BTINTEL_PCIE_CSR_BOOT_STAGE_DEVICE_HALTED, true, false },
++	{ "d3", BTINTEL_PCIE_CSR_BOOT_STAGE_ROM |
++		BTINTEL_PCIE_CSR_BOOT_STAGE_D3_STATE_READY, false, false },
++	{ "locked", BTINTEL_PCIE_CSR_BOOT_STAGE_IML |
++		    BTINTEL_PCIE_CSR_BOOT_STAGE_IML_LOCKDOWN, false, false },
++};
++
++static void btintel_stage_name(const struct btintel_stage *p, char *s)
++{
++	strscpy(s, p->name, KUNIT_PARAM_DESC_SIZE);
++}
++
++KUNIT_ARRAY_PARAM(btintel_stage, stages, btintel_stage_name);
++
++static void btintel_test_stage(struct kunit *test)
++{
++	const struct btintel_stage *p = test->param_value;
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++	u32 mask;
++
++	if (p->setup)
++		set_bit(BTINTEL_PCIE_SETUP_DONE, &data->flags);
++	data->reset->phase = RESET_FLR;
++	ctx->flr_err = -ETIMEDOUT;
++	CSR(ctx, BOOT_STAGE_REG) = p->stage;
++	if (p->stage == U32_MAX)
++		CSR(ctx, MSIX_HW_INT_CAUSES) = U32_MAX;
++	btintel_test_run(data);
++	mask = CSR(ctx, MSIX_HW_INT_MASK);
++	KUNIT_EXPECT_FALSE(test, data->reset->exception);
++	KUNIT_EXPECT_EQ(test, test_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags),
++			!p->ready);
++	if (!p->ready) {
++		u32 expected = U32_MAX;
++
++		if (p->stage != U32_MAX &&
++		    !(p->stage & BTINTEL_PCIE_CSR_BOOT_STAGE_D3_STATE_READY))
++			expected &= ~BTINTEL_PCIE_MSIX_HW_INT_CAUSES_GP1;
++		KUNIT_EXPECT_EQ(test, mask, expected);
++		KUNIT_EXPECT_TRUE(test, btintel_retry_blocked(data));
++		return;
++	}
++	KUNIT_EXPECT_FALSE(test, ctx->bad_order);
++	KUNIT_EXPECT_EQ(test, mask & BTINTEL_ASYNC_CAUSES, 0);
++	KUNIT_EXPECT_EQ(test, !p->setup,
++			!!(mask & BTINTEL_PCIE_MSIX_HW_INT_CAUSES_HW_RFKILL));
++	KUNIT_EXPECT_EQ(test, data->reset->phase,
++			p->setup ? RESET_IDLE : RESET_FAILED);
++}
++
++#ifdef CONFIG_ACPI
++static void btintel_test_wifi_ownership(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_pcie_wifi_unbind unbind = {
++		.dev = &data->pdev->dev,
++		.task = current,
++	};
++	unsigned long event = BUS_NOTIFY_UNBOUND_DRIVER;
++
++	btintel_pcie_wifi_notify(&unbind.nb, event, &data->hdev->dev);
++	KUNIT_EXPECT_FALSE(test, unbind.detached);
++	btintel_pcie_wifi_notify(&unbind.nb, BUS_NOTIFY_UNBIND_DRIVER,
++				 unbind.dev);
++	KUNIT_EXPECT_FALSE(test, unbind.detached);
++	btintel_pcie_wifi_notify(&unbind.nb, event, unbind.dev);
++	KUNIT_EXPECT_TRUE(test, unbind.detached);
++	/* A concurrent unbind is not ours to reverse. */
++	unbind.task = &init_task;
++	btintel_pcie_wifi_notify(&unbind.nb, event, unbind.dev);
++	KUNIT_EXPECT_FALSE(test, unbind.detached);
++}
++#endif
++
++static void btintel_test_latched_exception(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	set_bit(BTINTEL_PCIE_SETUP_DONE, &data->flags);
++	data->reset->phase = RESET_FLR;
++	ctx->flr_err = -EIO;
++	ctx->late_causes = BTINTEL_PCIE_MSIX_HW_INT_CAUSES_HWEXP;
++	CSR(ctx, BOOT_STAGE_REG) = BTINTEL_PCIE_CSR_BOOT_STAGE_OPFW;
++	btintel_test_run(data);
++	KUNIT_EXPECT_TRUE(test, data->reset->exception);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, MSIX_HW_INT_CAUSES), 0);
++	btintel_pcie_msix_hw_exp_handler(data);
++	flush_workqueue(data->dump_workqueue);
++	KUNIT_EXPECT_EQ(test, ctx->errors, 1);
++	KUNIT_EXPECT_EQ(test, ctx->dumps, 1);
++	data->dbg_path_cache = BTINTEL_PCIE_DRAM;
++	btintel_pcie_user_dump_req_worker(&data->user_dump_req_work);
++	flush_workqueue(data->dump_workqueue);
++	KUNIT_EXPECT_EQ(test, ctx->dumps, 2);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, IPC_CONTROL_REG), 0);
++}
++
++/* R7: the exception reader gets bytes from a synthetic memory window. */
++static void btintel_test_dump_tlv(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++	const u8 stream[] = {
++		2, 1, 0, 0xaa,
++		1, 3, 0, HCI_EV_HARDWARE_ERROR, 1, 0x13,
++		2, 1, 0, 0xbb,
++		1, 3, 0, HCI_EV_HARDWARE_ERROR, 1, 0x00,
++	};
++
++	data->dmp_hdr.cnvi_top = BTINTEL_CNVI_SCP2;
++	data->dump_info.exception_dump_addr = 0x100;
++	data->dump_info.exception_dump_len = sizeof(ctx->dump);
++	put_unaligned_le32(BTINTEL_PCIE_MAGIC_NUM, ctx->dump);
++	memcpy(ctx->dump + 4, stream, sizeof(stream));
++	btintel_pcie_read_hwexp(data);
++	KUNIT_EXPECT_EQ(test, data->reset->phase, TOP_PREPARE);
++}
++
++static void btintel_test_truncated_dump(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	data->dmp_hdr.cnvi_top = BTINTEL_CNVI_SCP2;
++	data->dump_info.exception_dump_addr = 0x100;
++	data->dump_info.exception_dump_len = 8;
++	put_unaligned_le32(BTINTEL_PCIE_MAGIC_NUM, ctx->dump);
++	ctx->dump[4] = 1;
++	ctx->dump[5] = 3;
++	ctx->dump[7] = HCI_EV_HARDWARE_ERROR;
++	btintel_pcie_read_hwexp(data);
++	KUNIT_EXPECT_EQ(test, data->reset->phase, RESET_FLR);
++}
++
++static void btintel_test_exception_wait(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_reset *r = data->reset;
++
++	r->phase = TOP_WAIT;
++	set_bit(BTINTEL_PCIE_USER_TRIGGERED_DUMP, &data->flags);
++	btintel_pcie_msix_hw_exp_handler(data);
++	KUNIT_EXPECT_TRUE(test, completion_done(&r->reply));
++	KUNIT_EXPECT_TRUE(test, btintel_top_finished(data));
++	KUNIT_EXPECT_FALSE(test, btintel_pcie_consume_user_dump(data));
++	KUNIT_EXPECT_TRUE(test, test_bit(BTINTEL_PCIE_CORE_HALTED,
++					 &data->flags));
++}
++
++static void btintel_test_unreadable_dump(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++
++	data->dmp_hdr.cnvi_top = BTINTEL_CNVI_SCP2;
++	data->dump_info.exception_dump_addr = 0x100;
++	data->dump_info.exception_dump_len = 64;
++	btintel_pcie_read_hwexp(data);
++	KUNIT_EXPECT_EQ(test, data->reset->phase, RESET_FLR);
++}
++
++static void btintel_test_hci_delivery(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct hci_dev *hdev = data->hdev;
++	const u8 event[] = { HCI_EV_HARDWARE_ERROR, 1, 0x13 };
++	struct sk_buff *skb;
++
++	/* Stop at the real HCI RX queue, before socket fanout. */
++	set_bit(HCI_INIT, &hdev->flags);
++	btintel_pcie_deliver_hw_error(data, 0x13);
++	clear_bit(HCI_INIT, &hdev->flags);
++	hci_dev_set_flag(hdev, HCI_USER_CHANNEL);
++	set_bit(HCI_UP, &hdev->flags);
++	btintel_pcie_deliver_hw_error(data, 0x13);
++	KUNIT_EXPECT_EQ(test, data->reset->phase, RESET_IDLE);
++	KUNIT_ASSERT_EQ(test, skb_queue_len(&hdev->rx_q), 2);
++	skb_queue_walk(&hdev->rx_q, skb) {
++		KUNIT_EXPECT_EQ(test, hci_skb_pkt_type(skb), HCI_EVENT_PKT);
++		KUNIT_ASSERT_EQ(test, skb->len, sizeof(event));
++		KUNIT_EXPECT_MEMEQ(test, skb->data, event, sizeof(event));
++	}
++
++	/* The user-channel flag can outlive the receiver during close. */
++	clear_bit(HCI_UP, &hdev->flags);
++	btintel_pcie_deliver_hw_error(data, 0x13);
++	KUNIT_EXPECT_EQ(test, skb_queue_len(&hdev->rx_q), 2);
++	KUNIT_EXPECT_EQ(test, data->reset->phase, TOP_PREPARE);
++}
++
++static void btintel_test_unbudgeted_reset(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_pcie_dev_recovery *rec = data->reset->history;
++
++	rec->extra = true;
++	btintel_pcie_hci_reset(data->hdev);
++	btintel_test_run(data);
++	KUNIT_EXPECT_FALSE(test, rec->recovering);
++	KUNIT_EXPECT_FALSE(test, rec->extra);
++}
++
++static void btintel_test_wifi_budget(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++
++	btintel_top_reply(data, BTINTEL_PCIE_TOP_RESET_WIFI_REQUEST);
++	btintel_test_run(data);
++	KUNIT_EXPECT_FALSE(test, data->reset->history->recovering);
++	KUNIT_EXPECT_EQ(test, data->reset->history->expires, 0);
++}
++
++static void btintel_test_setup_failure(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++
++	data->reset->history->recovering = true;
++	btintel_ctx(data)->download_err = -EIO;
++	KUNIT_ASSERT_EQ(test, btintel_pcie_setup(data->hdev), -EIO);
++	btintel_pcie_hw_error(data->hdev, 0x13);
++	KUNIT_EXPECT_EQ(test, data->reset->phase, TOP_PREPARE);
++}
++
++static void btintel_test_remove_flr(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	ctx->remove = true;
++	btintel_pcie_hci_reset(data->hdev);
++	btintel_test_run(data);
++	KUNIT_EXPECT_EQ(test, ctx->flrs, 1);
++	KUNIT_EXPECT_EQ(test, ctx->probes, 0);
++}
++
++static void btintel_test_remove_pldr(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	ctx->remove = true;
++	ctx->pldr_err = -EIO;
++	CSR(ctx, BOOT_STAGE_REG) = BTINTEL_PCIE_CSR_BOOT_STAGE_ROM;
++	btintel_pcie_reset(data, RESET_PLDR, false);
++	btintel_test_run(data);
++	KUNIT_EXPECT_EQ(test, ctx->pldrs, 1);
++	KUNIT_EXPECT_EQ(test, ctx->flrs, 0);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, MSIX_HW_INT_MASK), U32_MAX);
++}
++
++static void btintel_test_abort_hwexp(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	ctx->pm_err = -EBUSY;
++	CSR(ctx, BOOT_STAGE_REG) = BTINTEL_PCIE_CSR_BOOT_STAGE_DEVICE_HALTED;
++	CSR(ctx, MSIX_HW_INT_CAUSES) = BTINTEL_PCIE_MSIX_HW_INT_CAUSES_HWEXP;
++	KUNIT_EXPECT_EQ(test, btintel_pcie_freeze(&data->pdev->dev), -EBUSY);
++	flush_workqueue(data->dump_workqueue);
++	KUNIT_EXPECT_EQ(test, ctx->errors, 1);
++	KUNIT_EXPECT_EQ(test, ctx->dumps, 1);
++	KUNIT_EXPECT_TRUE(test, data->reset->exception);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, MSIX_HW_INT_CAUSES), 0);
++}
++
++static void btintel_test_abort_wifi(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++	u32 gp1 = BTINTEL_PCIE_MSIX_HW_INT_CAUSES_GP1;
++
++	ctx->pm_err = -EBUSY;
++	set_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags);
++	CSR(ctx, BOOT_STAGE_REG) = BTINTEL_PCIE_CSR_BOOT_STAGE_DEVICE_HALTED;
++	KUNIT_EXPECT_EQ(test, btintel_pcie_freeze(&data->pdev->dev), -EBUSY);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, MSIX_HW_INT_MASK) & gp1, 0);
++}
++
++static void btintel_test_masked_split(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	ctx->split = true;
++	CSR(ctx, MBOX_STATUS_REG) = BTINTEL_PCIE_CSR_MBOX_STATUS_MBOX1;
++	CSR(ctx, MBOX_1_REG) = BTINTEL_PCIE_TOP_SILENT_RESET;
++	CSR(ctx, MSIX_HW_INT_CAUSES) = BTINTEL_PCIE_MSIX_HW_INT_CAUSES_GP1;
++	btintel_pcie_hci_reset(data->hdev);
++	btintel_test_run(data);
++	KUNIT_EXPECT_EQ(test, ctx->pldrs, 1);
++	KUNIT_EXPECT_EQ(test, ctx->flrs, 0);
++}
++
++static void btintel_test_vendor_reset(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	ctx->pldr_err = -EOPNOTSUPP;
++	vendor_reset_store(&data->pdev->dev, NULL, "0", 1);
++	btintel_test_run(data);
++	KUNIT_EXPECT_EQ(test, ctx->pldrs, 1);
++	KUNIT_EXPECT_EQ(test, ctx->flrs, 0);
++}
++
++static void btintel_test_retry_wifi(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	data->reset->phase = RESET_SETUP;
++	btintel_pcie_config_msix(data);
++	CSR(ctx, MBOX_STATUS_REG) = BTINTEL_PCIE_CSR_MBOX_STATUS_MBOX1 |
++				    BTINTEL_PCIE_CSR_MBOX_STATUS_MBOX2;
++	CSR(ctx, MBOX_1_REG) = BTINTEL_PCIE_TOP_SILENT_RESET;
++	CSR(ctx, MBOX_2_REG) = BTINTEL_PCIE_TOP_RESET_WIFI_REQUEST;
++	CSR(ctx, MSIX_HW_INT_CAUSES) = BTINTEL_PCIE_MSIX_HW_INT_CAUSES_GP1;
++	KUNIT_EXPECT_FALSE(test, btintel_pcie_quiesce_download(data));
++	KUNIT_EXPECT_TRUE(test, data->reset->history->wifi);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, MSIX_HW_INT_MASK), ~data->hw_init_mask);
++}
++
++static void btintel_test_abort_lost_fw(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++
++	btintel_ctx(data)->pm_err = -EBUSY;
++	KUNIT_EXPECT_EQ(test, btintel_pcie_freeze(&data->pdev->dev), -EBUSY);
++	KUNIT_EXPECT_EQ(test, data->reset->phase, RESET_FLR);
++}
++
++static void btintel_test_late_rx(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++
++	data->reset->phase = RESET_PLDR;
++	KUNIT_EXPECT_EQ(test, btintel_pcie_restart_rx(data), -ECANCELED);
++}
++
++/* Model the request lock taken by fatal error injection from rfkill. */
++static void btintel_test_rfkill(struct work_struct *work)
++{
++	struct btintel_pcie_data *data;
++
++	data = container_of(work, struct btintel_pcie_data,
++			    hw_rfkill_work.work);
++	mutex_lock(&data->hdev->req_lock);
++	mutex_unlock(&data->hdev->req_lock);
++}
++
++static void btintel_test_rfkill_locking(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct hci_dev *hdev = data->hdev;
++	int err;
++
++	mutex_init(&hdev->req_lock);
++	INIT_DELAYED_WORK(&data->hw_rfkill_work, btintel_test_rfkill);
++	mutex_lock(&hdev->req_lock);
++	err = btintel_pcie_setup(hdev);
++	mutex_unlock(&hdev->req_lock);
++	KUNIT_ASSERT_EQ(test, err, 0);
++	flush_delayed_work(&data->hw_rfkill_work);
++	btintel_pcie_hci_reset(hdev);
++	btintel_test_run(data);
++	KUNIT_EXPECT_EQ(test, btintel_ctx(data)->flrs, 1);
++}
++
++static void btintel_test_rejected_owner(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_pcie_dev_recovery *rec = data->reset->history;
++
++	rec->recovering = true;
++	rec->expires = TIME64_MAX;
++	btintel_ctx(data)->exception = true;
++	KUNIT_ASSERT_EQ(test, btintel_pcie_setup(data->hdev), -ENOSPC);
++	KUNIT_EXPECT_FALSE(test, rec->recovering);
++	btintel_pcie_hw_error(data->hdev, 0);
++	KUNIT_EXPECT_EQ(test, data->reset->phase, RESET_FAILED);
++	/* Independent, unbudgeted recovery remains available. */
++	btintel_pcie_hci_reset(data->hdev);
++	KUNIT_EXPECT_EQ(test, data->reset->phase, RESET_FLR);
++}
++
++static void btintel_test_setup_contention(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_reset *r = data->reset;
++	int err;
++
++	/* Suspend holds run but has not yet claimed the device. */
++	r->phase = RESET_NEW;
++	mutex_lock(&r->run);
++	err = btintel_pcie_setup(data->hdev);
++	mutex_unlock(&r->run);
++	KUNIT_EXPECT_EQ(test, err, 0);
++	KUNIT_EXPECT_EQ(test, r->phase, RESET_IDLE);
++}
++
++static void btintel_test_resume_hwexp(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	set_bit(BTINTEL_PCIE_SETUP_DONE, &data->flags);
++	KUNIT_ASSERT_EQ(test, btintel_pcie_freeze(&data->pdev->dev), 0);
++	ctx->pm_err = -EBUSY;
++	CSR(ctx, BOOT_STAGE_REG) = BTINTEL_PCIE_CSR_BOOT_STAGE_DEVICE_HALTED;
++	CSR(ctx, MSIX_HW_INT_CAUSES) = BTINTEL_PCIE_MSIX_HW_INT_CAUSES_HWEXP;
++	KUNIT_EXPECT_EQ(test, btintel_pcie_thaw(&data->pdev->dev), -EBUSY);
++	flush_workqueue(data->dump_workqueue);
++	KUNIT_EXPECT_EQ(test, ctx->errors, 1);
++	KUNIT_EXPECT_EQ(test, ctx->dumps, 1);
++	KUNIT_EXPECT_TRUE(test, data->reset->exception);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, MSIX_HW_INT_CAUSES), 0);
++	KUNIT_EXPECT_FALSE(test, data->reset->suspended);
++	KUNIT_EXPECT_FALSE(test, btintel_pcie_resetting(data));
++}
++
++static void btintel_test_wifi_preempts_complete(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_pcie_dev_recovery *rec = data->reset->history;
++
++	rec->recovering = true;
++	rec->next = TOP_COMPLETE;
++	btintel_ctx(data)->wifi = true;
++	KUNIT_ASSERT_EQ(test, btintel_pcie_setup(data->hdev), -ECANCELED);
++	KUNIT_EXPECT_EQ(test, data->reset->phase, RESET_PLDR);
++	KUNIT_EXPECT_EQ(test, rec->expires, 0);
++	KUNIT_EXPECT_FALSE(test, rec->extra);
++}
++
++static void btintel_test_early_variant(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_data *intel = hci_get_priv(data->hdev);
++
++	/* Running firmware can skip the common download preparation. */
++	intel->cnvi_bt = 0;
++	data->dmp_hdr.cnvi_bt = BTINTEL_HWID_SCP2 << 16;
++	btintel_pcie_hw_error(data->hdev, 0x13);
++	KUNIT_EXPECT_EQ(test, data->reset->phase, TOP_PREPARE);
++}
++
++static void btintel_test_gp1_only(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++	u16 idx[BTINTEL_PCIE_NUM_QUEUES] = {};
++	u32 masked = BTINTEL_PCIE_MSIX_HW_INT_CAUSES_GP0 |
++		     BTINTEL_PCIE_MSIX_HW_INT_CAUSES_GP2;
++
++	data->ia.cr_hia = idx;
++	data->ia.cr_tia = idx;
++	data->alive_intr_ctxt = BTINTEL_PCIE_ROM;
++	btintel_pcie_disable_interrupts(data);
++	btintel_pcie_restore_gp1(data);
++	CSR(ctx, MSIX_FH_INT_CAUSES) = 3;
++	CSR(ctx, MSIX_HW_INT_CAUSES) = masked |
++		BTINTEL_PCIE_MSIX_HW_INT_CAUSES_GP1;
++	CSR(ctx, MBOX_STATUS_REG) = BTINTEL_PCIE_CSR_MBOX_STATUS_MBOX1;
++	CSR(ctx, MBOX_1_REG) = BTINTEL_PCIE_TOP_SILENT_RESET;
++	btintel_pcie_irq_msix_handler(0, &data->msix_entries[0]);
++	KUNIT_EXPECT_TRUE(test, data->reset->fragment);
++	KUNIT_EXPECT_FALSE(test, data->gp0_received);
++	KUNIT_EXPECT_FALSE(test, data->rfkill_wait_done);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, MSIX_HW_INT_CAUSES), masked);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, MSIX_FH_INT_CAUSES), 3);
++}
++
++static void btintel_test_inaccessible_irq(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++	u16 idx[BTINTEL_PCIE_NUM_QUEUES] = {};
++
++	data->ia.cr_hia = idx;
++	data->ia.cr_tia = idx;
++	CSR(ctx, MSIX_HW_INT_CAUSES) = U32_MAX;
++	CSR(ctx, MSIX_FH_INT_CAUSES) = U32_MAX;
++	CSR(ctx, MSIX_HW_INT_MASK) = U32_MAX;
++	CSR(ctx, MSIX_FH_INT_MASK) = U32_MAX;
++	btintel_pcie_irq_msix_handler(0, &data->msix_entries[0]);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, MSIX_HW_INT_CAUSES), U32_MAX);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, MSIX_FH_INT_CAUSES), U32_MAX);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, MSIX_AUTOMASK_ST), 0);
++}
++
++static void btintel_test_fragment_timeout(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	CSR(ctx, MBOX_STATUS_REG) = BTINTEL_PCIE_CSR_MBOX_STATUS_MBOX1;
++	CSR(ctx, MBOX_1_REG) = BTINTEL_PCIE_TOP_SILENT_RESET;
++	CSR(ctx, MSIX_HW_INT_CAUSES) = BTINTEL_PCIE_MSIX_HW_INT_CAUSES_GP1;
++	KUNIT_ASSERT_TRUE(test, btintel_pcie_quiesce_download(data));
++	KUNIT_EXPECT_FALSE(test, data->reset->fragment);
++	CSR(ctx, MBOX_STATUS_REG) = BTINTEL_PCIE_CSR_MBOX_STATUS_MBOX2;
++	CSR(ctx, MBOX_2_REG) = BTINTEL_PCIE_TOP_RESET_WIFI_REQUEST;
++	btintel_pcie_msix_gp1_handler(data);
++	KUNIT_EXPECT_FALSE(test, data->reset->history->wifi);
++}
++
++static void btintel_test_fragment_abort(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	data->reset->fragment = true;
++	CSR(ctx, MSIX_HW_INT_CAUSES) = U32_MAX;
++	btintel_pcie_finish_gp1(data);
++	KUNIT_EXPECT_FALSE(test, data->reset->fragment);
++	KUNIT_EXPECT_EQ(test, ctx->cause_reads, 1);
++	set_bit(BTINTEL_PCIE_REMOVING, &data->flags);
++	data->reset->fragment = true;
++	btintel_pcie_finish_gp1(data);
++	KUNIT_EXPECT_FALSE(test, data->reset->fragment);
++	KUNIT_EXPECT_EQ(test, ctx->cause_reads, 1);
++}
++
++static void btintel_test_post_top_exception(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_pcie_dev_recovery *rec = data->reset->history;
++
++	rec->recovering = true;
++	rec->next = TOP_COMPLETE;
++	btintel_ctx(data)->exception = true;
++	KUNIT_ASSERT_EQ(test, btintel_pcie_setup(data->hdev), -ECANCELED);
++	KUNIT_EXPECT_EQ(test, data->reset->phase, RESET_PLDR);
++	KUNIT_EXPECT_FALSE(test, rec->extra);
++	KUNIT_EXPECT_TRUE(test, rec->recovering);
++}
++
++static void btintel_test_quiesced_suspend(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++
++	data->reset->phase = RESET_FLR;
++	data->reset->quiesced = true;
++	KUNIT_EXPECT_EQ(test, btintel_pcie_suspend_begin(data), -EBUSY);
++	KUNIT_EXPECT_FALSE(test, data->reset->suspended);
++}
++
++static void btintel_test_delayed_exception(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	data->reset->history->recovering = true;
++	ctx->exception = true;
++	KUNIT_ASSERT_EQ(test, btintel_pcie_setup(data->hdev), -ENOSPC);
++	flush_workqueue(data->dump_workqueue);
++	KUNIT_ASSERT_EQ(test, ctx->errors, 1);
++	/* The dump finishes after the window expired. Its event must
++	 * still be delivered, but it cannot start a second sequence.
++	 */
++	btintel_pcie_deliver_hw_error(data, 0x13);
++	btintel_test_run(data);
++	KUNIT_EXPECT_EQ(test, ctx->pldrs + ctx->flrs, 0);
++	KUNIT_EXPECT_EQ(test, ctx->probes, 0);
++}
++
++static void btintel_test_expired_exception(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_pcie_dev_recovery *rec = data->reset->history;
++
++	rec->expires = TIME64_MAX;
++	btintel_ctx(data)->exception = true;
++	KUNIT_ASSERT_EQ(test, btintel_pcie_setup(data->hdev), -ENOSPC);
++	rec->expires = 0;
++	set_bit(HCI_INIT, &data->hdev->flags);
++	btintel_pcie_deliver_hw_error(data, 0x13);
++	KUNIT_EXPECT_EQ(test, skb_queue_len(&data->hdev->rx_q), 1);
++	btintel_pcie_hw_error(data->hdev, 0x13);
++	KUNIT_EXPECT_EQ(test, data->reset->phase, RESET_FAILED);
++	KUNIT_EXPECT_FALSE(test, rec->recovering);
++}
++
++static void btintel_test_vendor_power_loss(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	ctx->pldr_err = -EOPNOTSUPP;
++	KUNIT_ASSERT_EQ(test, btintel_pcie_freeze(&data->pdev->dev), 0);
++	vendor_reset_store(&data->pdev->dev, NULL, "0", 1);
++	btintel_pcie_restore(&data->pdev->dev);
++	btintel_test_run(data);
++	KUNIT_EXPECT_EQ(test, ctx->flrs, 1);
++	KUNIT_EXPECT_EQ(test, ctx->probes, 1);
++}
++
++static void btintel_test_vendor_resume_failure(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	ctx->pldr_err = -EOPNOTSUPP;
++	KUNIT_ASSERT_EQ(test, btintel_pcie_freeze(&data->pdev->dev), 0);
++	vendor_reset_store(&data->pdev->dev, NULL, "0", 1);
++	ctx->pm_err = -EBUSY;
++	btintel_pcie_thaw(&data->pdev->dev);
++	btintel_test_run(data);
++	KUNIT_EXPECT_EQ(test, ctx->flrs, 1);
++	KUNIT_EXPECT_EQ(test, ctx->probes, 1);
++}
++
++static void btintel_test_thaw_hwexp(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	set_bit(BTINTEL_PCIE_SETUP_DONE, &data->flags);
++	KUNIT_ASSERT_EQ(test, btintel_pcie_freeze(&data->pdev->dev), 0);
++	CSR(ctx, BOOT_STAGE_REG) = BTINTEL_PCIE_CSR_BOOT_STAGE_DEVICE_HALTED;
++	CSR(ctx, MSIX_HW_INT_CAUSES) = BTINTEL_PCIE_MSIX_HW_INT_CAUSES_HWEXP;
++	KUNIT_EXPECT_EQ(test, btintel_pcie_thaw(&data->pdev->dev), 0);
++	flush_workqueue(data->dump_workqueue);
++	KUNIT_EXPECT_EQ(test, ctx->errors, 1);
++	KUNIT_EXPECT_EQ(test, ctx->dumps, 1);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, MSIX_HW_INT_CAUSES), 0);
++	KUNIT_EXPECT_FALSE(test, delayed_work_pending(&data->hw_rfkill_work));
++}
++
++static void btintel_test_unmask_hwexp(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	KUNIT_ASSERT_EQ(test, btintel_pcie_freeze(&data->pdev->dev), 0);
++	CSR(ctx, BOOT_STAGE_REG) = BTINTEL_PCIE_CSR_BOOT_STAGE_OPFW;
++	ctx->on_unmask = BTINTEL_PCIE_MSIX_HW_INT_CAUSES_HWEXP;
++	KUNIT_ASSERT_EQ(test, btintel_pcie_thaw(&data->pdev->dev), 0);
++	flush_workqueue(data->dump_workqueue);
++	KUNIT_EXPECT_EQ(test, ctx->errors, 1);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, MSIX_HW_INT_CAUSES), 0);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, MSIX_HW_INT_MASK) &
++			BTINTEL_ASYNC_CAUSES,
++			BTINTEL_PCIE_MSIX_HW_INT_CAUSES_HWEXP);
++}
++
++static void btintel_test_d3_gp1(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++	u32 gp1 = BTINTEL_PCIE_MSIX_HW_INT_CAUSES_GP1;
++
++	CSR(ctx, BOOT_STAGE_REG) = BTINTEL_PCIE_CSR_BOOT_STAGE_D3_STATE_READY;
++	CSR(ctx, MSIX_HW_INT_CAUSES) = gp1;
++	btintel_pcie_drain_gp1(data);
++	btintel_pcie_irq_msix_handler(0, &data->msix_entries[0]);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, MSIX_HW_INT_CAUSES), gp1);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, IPC_DOORBELL_VEC_REG), 0);
++}
++
++static void btintel_test_unmask_gp1(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	btintel_pcie_disable_interrupts(data);
++	CSR(ctx, MBOX_STATUS_REG) = BTINTEL_PCIE_CSR_MBOX_STATUS_MBOX1 |
++				    BTINTEL_PCIE_CSR_MBOX_STATUS_MBOX2;
++	CSR(ctx, MBOX_1_REG) = BTINTEL_PCIE_TOP_SILENT_RESET;
++	CSR(ctx, MBOX_2_REG) = BTINTEL_PCIE_TOP_RESET_WIFI_REQUEST;
++	ctx->on_unmask = BTINTEL_PCIE_MSIX_HW_INT_CAUSES_GP1;
++	btintel_pcie_restore_gp1(data);
++	KUNIT_EXPECT_EQ(test, data->reset->phase, RESET_PLDR);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, MSIX_HW_INT_CAUSES), 0);
++}
++
++static void btintel_test_split_restore(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++
++	ctx->split = true;
++	ctx->flr_err = -EIO;
++	ctx->late_causes = BTINTEL_PCIE_MSIX_HW_INT_CAUSES_GP1;
++	CSR(ctx, MBOX_STATUS_REG) = BTINTEL_PCIE_CSR_MBOX_STATUS_MBOX1;
++	CSR(ctx, MBOX_1_REG) = BTINTEL_PCIE_TOP_SILENT_RESET;
++	btintel_pcie_hci_reset(data->hdev);
++	btintel_test_run(data);
++	KUNIT_EXPECT_FALSE(test, data->reset->fragment);
++	KUNIT_EXPECT_EQ(test, data->reset->phase, RESET_PLDR);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, MSIX_HW_INT_CAUSES), 0);
++}
++
++static void btintel_test_download_reset_failure(struct kunit *test)
++{
++	struct btintel_pcie_data *data = test->priv;
++	struct btintel_test_reset *ctx = btintel_ctx(data);
++	u32 gp1 = BTINTEL_PCIE_MSIX_HW_INT_CAUSES_GP1;
++
++	data->reset->phase = RESET_SETUP;
++	KUNIT_ASSERT_TRUE(test, btintel_pcie_quiesce_download(data));
++	CSR(ctx, FUNC_CTRL_REG) = BTINTEL_PCIE_CSR_FUNC_CTRL_BUS_MASTER_STS;
++	CSR(ctx, BOOT_STAGE_REG) = BTINTEL_PCIE_CSR_BOOT_STAGE_DEVICE_HALTED;
++	CSR(ctx, MBOX_STATUS_REG) = BTINTEL_PCIE_CSR_MBOX_STATUS_MBOX1 |
++				    BTINTEL_PCIE_CSR_MBOX_STATUS_MBOX2;
++	CSR(ctx, MBOX_1_REG) = BTINTEL_PCIE_TOP_SILENT_RESET;
++	CSR(ctx, MBOX_2_REG) = BTINTEL_PCIE_TOP_RESET_WIFI_REQUEST;
++	ctx->on_unmask = gp1;
++	KUNIT_EXPECT_EQ(test, btintel_pcie_reset_download(data), -ENODEV);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, MSIX_HW_INT_MASK), ~gp1);
++	KUNIT_EXPECT_FALSE(test, ctx->bad_order);
++	KUNIT_EXPECT_TRUE(test, data->reset->history->wifi);
++	KUNIT_EXPECT_EQ(test, CSR(ctx, MSIX_HW_INT_CAUSES), 0);
++}
++
++static struct kunit_case btintel_reset_cases[] = {
++	KUNIT_CASE(btintel_test_download_reset_failure),
++	KUNIT_CASE(btintel_test_delayed_exception),
++	KUNIT_CASE(btintel_test_expired_exception),
++	KUNIT_CASE(btintel_test_vendor_power_loss),
++	KUNIT_CASE(btintel_test_vendor_resume_failure),
++	KUNIT_CASE(btintel_test_thaw_hwexp),
++	KUNIT_CASE(btintel_test_unmask_hwexp),
++	KUNIT_CASE(btintel_test_d3_gp1),
++	KUNIT_CASE(btintel_test_unmask_gp1),
++	KUNIT_CASE(btintel_test_split_restore),
++	KUNIT_CASE(btintel_test_quiesced_suspend),
++	KUNIT_CASE(btintel_test_fragment_abort),
++	KUNIT_CASE(btintel_test_post_top_exception),
++	KUNIT_CASE(btintel_test_rejected_owner),
++	KUNIT_CASE(btintel_test_setup_contention),
++	KUNIT_CASE(btintel_test_resume_hwexp),
++	KUNIT_CASE(btintel_test_wifi_preempts_complete),
++	KUNIT_CASE(btintel_test_early_variant),
++	KUNIT_CASE(btintel_test_gp1_only),
++	KUNIT_CASE(btintel_test_inaccessible_irq),
++	KUNIT_CASE(btintel_test_fragment_timeout),
++	KUNIT_CASE(btintel_test_rfkill_locking),
++	KUNIT_CASE(btintel_test_late_rx),
++	KUNIT_CASE(btintel_test_abort_lost_fw),
++	KUNIT_CASE(btintel_test_retry_wifi),
++	KUNIT_CASE(btintel_test_unbudgeted_reset),
++	KUNIT_CASE(btintel_test_wifi_budget),
++	KUNIT_CASE(btintel_test_setup_failure),
++	KUNIT_CASE(btintel_test_remove_flr),
++	KUNIT_CASE(btintel_test_remove_pldr),
++	KUNIT_CASE(btintel_test_abort_hwexp),
++	KUNIT_CASE(btintel_test_abort_wifi),
++	KUNIT_CASE(btintel_test_masked_split),
++	KUNIT_CASE(btintel_test_vendor_reset),
++	KUNIT_CASE(btintel_test_wifi_setup),
++	KUNIT_CASE(btintel_test_early_wifi),
++	KUNIT_CASE(btintel_test_setup_exception),
++	KUNIT_CASE(btintel_test_wifi_preempts_flr),
++	KUNIT_CASE(btintel_test_latched_wifi),
++	KUNIT_CASE(btintel_test_late_wifi),
++	KUNIT_CASE(btintel_test_blocked_tx),
++	KUNIT_CASE(btintel_test_boot_address),
++	KUNIT_CASE(btintel_test_version_tlv),
++	KUNIT_CASE(btintel_test_image_guard),
++	KUNIT_CASE(btintel_test_boot_mapping),
++	KUNIT_CASE(btintel_test_gp0),
++	KUNIT_CASE(btintel_test_rom_ring),
++	KUNIT_CASE(btintel_test_split_reply),
++	KUNIT_CASE(btintel_test_role_switch),
++	KUNIT_CASE(btintel_test_terminal_nack),
++	KUNIT_CASE_PARAM(btintel_test_handshake, btintel_handshake_gen_params),
++	KUNIT_CASE(btintel_test_variant),
++	KUNIT_CASE(btintel_test_budget),
++	KUNIT_CASE(btintel_test_post_top_budget),
++	KUNIT_CASE(btintel_test_persistent_exception),
++	KUNIT_CASE_PARAM(btintel_test_attempt, btintel_attempt_gen_params),
++	KUNIT_CASE(btintel_test_removing),
++	KUNIT_CASE(btintel_test_revoked_worker),
++	KUNIT_CASE(btintel_test_deferred_bind),
++	KUNIT_CASE(btintel_test_suspend),
++	KUNIT_CASE(btintel_test_power_on),
++	KUNIT_CASE(btintel_test_power_loss),
++	KUNIT_CASE(btintel_test_thaw),
++	KUNIT_CASE(btintel_test_abort_suspend),
++	KUNIT_CASE(btintel_test_resume_lost_fw),
++#ifdef CONFIG_ACPI
++	KUNIT_CASE(btintel_test_wifi_ownership),
++#endif
++	KUNIT_CASE_PARAM(btintel_test_stage, btintel_stage_gen_params),
++	KUNIT_CASE(btintel_test_latched_exception),
++	KUNIT_CASE(btintel_test_dump_tlv),
++	KUNIT_CASE(btintel_test_truncated_dump),
++	KUNIT_CASE(btintel_test_unreadable_dump),
++	KUNIT_CASE(btintel_test_exception_wait),
++	KUNIT_CASE(btintel_test_hci_delivery),
++	{}
++};
++
++static struct kunit_suite btintel_reset_suite = {
++	.name = "btintel_pcie_reset",
++	.init = btintel_test_init,
++	.exit = btintel_test_exit,
++	.test_cases = btintel_reset_cases,
++};
++kunit_test_suite(btintel_reset_suite);
 -- 
 2.56.1
 
