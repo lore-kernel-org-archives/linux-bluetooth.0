@@ -1,64 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499603;
-	b=nSeRwHNig8I6f3255HFbFYujj6WF0Yk1neWaKmmF4aoOUqx/EO+HWVNfCIdf/s0LWJv3
-	 sLxgqJaSALQSBIm18tJd+8x2leJGAs0FkTHn1jEzjmDw3wASDCaL7AWplgWtUVBEFvR9+
-	 VaWr4LQ3FSdeeg9GAZN9y2SIpVAtUEncZ/PAudsEBl95MuS+zC94RNmYMJkQ+GZFanGly
-	 9GL+dHJ2ZQ/bNFSmqs3A6C1XLFhKu0sMENE0nNO8DiJ2zo/THHicPX9XfD+2oiY6THLny
-	 aczNIqRgZI63uWdg9KnkkvRKaKeOcFZ5dZp2vB4SmUB7QPHKy/rBD/I3uYUxYeIDGfQ==
+	t=1797499676;
+	b=1+qOqpRli2sw7QHidLzNJII5iQnuHY1f35aQ1JofVMZC+4FDFzqhsC16QuY8M0r3nCyk
+	 wbUPpKVgU00C/gmmfyVqd2WS5NmzE8zLHA9yDpLTYd6OCilrpPaXssSa/wPU84PkHOKPN
+	 k232BQTSkqi5ysCB4qjThE6iDyGLEZGJCPyD6S6h4kzD5iGGmUEovBDEimjqvNbcQGtNV
+	 JWrJtlY0/BcbVGNPlMisACT32P3tS52SaUSTqT79+FxsCwZwvAJMfLRNoHNkbn0tJL2ju
+	 KAC4HYXEa7K5FcDf3hCjptq69y7r4vbNaKe8NNI2SPUoYJzgKOW359pTDFiuaQunbnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499603;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=XnRtrzytW+1aouiAt+YmJ9B6GxcVWpX4H+gn54efpCE=;
-	b=IFp86KRsCOigd2Kt7Flqmld2UYPxCx8noL7gas4NkSB7VLEwahdtLmzXCll1T8AMPczo
-	 8bjyYzkgWShko6DNIb36OmW2ECP1P5qqKyiVSdgkO0HIGEIZjli6Ngm8U82Odt1GInZll
-	 LklwnGIe4QgzdVISCsYKcazCX1J1g9UCcUE/5DDoXwR9ee4cj/u6C+KtCKeRieU1sG+ol
-	 SRwGwmlspxk2aYLDSKy8VybhYW9TbdAQixMrK3sxpY64F6YTbpFRTljzpCbJIAkDWqndE
-	 60sjM5tCYrbcque3Y3Egv3w3H5CmSyKV3qQdrmY2REKnaLeF9TJ22HbEbWEw8jLKxhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499676;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qg38ELIuAHNlPhtHjhTWkiMJ5Db2O4UfgYIN+vtmA1Q=;
+	b=NpWRVYnhjnbM1LJG9fXXHeHnfZoCTA4FEDtrLHh+hv5P0iwqlIxFjaTCIT1t9kEaSB1R
+	 kid/AmO+ngtVCy9UKKDYKCRUJi+Tce8YG0E6tU+0/WmkItBZ3Ue73p1TDTMROerGHOnzk
+	 vggTwPeVNKQJBDBNXkBIY8pewy6QlJiavwL/4nITgLmvmruHZ66iW+BADEmaIqmKFN1W9
+	 8h2uNbgt0GzrEMmQSGGeHyu1MNClnrpR9PLHhYgb0ben8zUVw9fe8txM6VIFSsD6a/lXG
+	 QnhbM/MCwjlwuKg4WFlJRmG4YXhLNa8vPcpYXrdqx76x9UzBO5+3YwEUSl85y9rAfHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=cdv8nrNa;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cIfDCLkO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94927606A31D;
-	Thu, 17 Dec 2026 09:26:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94927606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDF04606A329;
+	Thu, 17 Dec 2026 09:27:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=cdv8nrNa
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=XnRtrzytW+1aouiAt+YmJ9B6GxcVWpX4H+gn54efpCE=; b=cdv8nrNaHiU2wLKPROi4DVCFDm
-	MPKczmD+7t216Weh5ynZ662rwGi2w7UXZPbHnSJFoCV8kL2p2vLuMT70BKEKjXfkE5tWTAm3KyLxe
-	NuFNRXG5swmnD8O+jBY5o7JpyNwXqAWodQ2/lKXhLfxPj53QUsUu3CODgF5jQsRDYoqetHDglCvvq
-	T/XToTaImSaWIZ3jtQP8SQUW1gq5VdM8faSKSdXS9foSdSQcVlCRJtdGDClOWP33LfHYKNrXx68JY
-	bu077HhueaySdCe+3uSdr9ofdk3iw5bUGLpjepF0jGI0Swzpf8/s5M6QU8o3tthd0KarteqP3WvEv
-	yYjvsl5Q==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Weihong Guan <weihong.guan@gmail.com>
-Cc: Marcel Holtmann <marcel@holtmann.org>,
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
- Linus Walleij <linusw@kernel.org>, Hugo Osvaldo Barrera <hugo@whynothugo.nl>,
- Zhang Yinkui <yinkui.zhang@nanocode.cn>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org,
- Weihong Guan <weihong.guan@gmail.com>
-Subject: Re: [PATCH 3/4] Bluetooth: dt-bindings: net: bluetooth: Add BCM43752
-Date: Thu, 17 Dec 2026 10:26:29 +0100
-Message-ID: <kz7Q1nJbTLOTjb-D3q-yKg@sntech.de>
-In-Reply-To: <20261216135757.2179563-4-weihong.guan@gmail.com>
-References:
- <20261216135757.2179563-1-weihong.guan@gmail.com>
- <20261216135757.2179563-4-weihong.guan@gmail.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cIfDCLkO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98E8C1F00936;
+	Thu, 17 Dec 2026 09:27:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797499676;
+	bh=qg38ELIuAHNlPhtHjhTWkiMJ5Db2O4UfgYIN+vtmA1Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cIfDCLkOPgu3bWEuxeNlsJW1ZvVNqrDPnrJlnN0/h9qIIsCBDRf935yeo2BIFLd6j
+	 J9b02CMHzwnBD8cYl4O7NaZgdluzSF9QZYSjVJmdLwjubulbJ6VKGq/zJYJ0OGouMK
+	 gyT6FqYlOotWEm3ymmXaMyjP3d3slyxycelUq2wo=
+Date: Thu, 17 Dec 2026 10:27:10 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Leon Romanovsky <leon@kernel.org>
+Cc: Johannes Berg <johannes@sipsolutions.net>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Chris Lu <chris.lu@mediatek.com>, Johan Hovold <johan@kernel.org>,
+	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-input@vger.kernel.org,
+	Takashi Iwai <tiwai@suse.de>
+Subject: Re: [PATCH v2 00/19] USB and other fixes from device trust series
+Message-ID: <2026121743-estimator-selected-a209@gregkh>
+References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -68,33 +78,36 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
 
-Am Mittwoch, 16. Dezember 2026, 14:57:56 Mitteleurop=C3=A4ische Normalzeit =
-schrieb Weihong Guan:
-> Document the Bluetooth part of the BCM43752, as found in the AP6275S
-> module. It needs no driver data of its own, so allow it with
-> brcm,bcm4329-bt as the fallback, like infineon,cyw43439-bt.
->=20
-> This takes over an earlier posting that added the compatible to the
-> driver and the binding: the review asked for a binding that permits a
-> fallback instead, which makes the driver change unnecessary.
->=20
-> Link: https://lore.kernel.org/all/20260628095500.29810-2-hugo@whynothugo.=
-nl/
-> Link: https://lore.kernel.org/all/20260629-cope-hazing-0523f9387b0b@spud/
-> Cc: Hugo Osvaldo Barrera <hugo@whynothugo.nl>
-> Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
+On Wed, Dec 16, 2026 at 06:55:20PM +0200, Leon Romanovsky wrote:
+> This is subset of the fixes collected and two changes
+> during development of driver trust functionality in
+> driver core [1].
 
-a number of subsystems don't want to pick patch series apart
-but instead expect to apply all or nothing, and I think net is one
-of them.
+Ok, I took 13 of these patches:
 
-So I think it is better to send this one separately and link to it
-from v2 of the board devicetree.
+f68fa45f3168 (HEAD -> work-testing, usb-testing) USB: Drain usbfs when a device is unregistered
+1b07ebb7ad33 USB: Unwind interface claims after registration or binding failure
+ddd257237420 USB: Add helpers to release unpublished interface claims
+63d12322789a USB: Pin modules for unregistered interface claims
+caec44c0ae36 ALSA: usb-audio: Release interface claims when probe fails
+7f4755776330 USB: Reject claims after interface registration failure
+b7dcea1144fc USB: Release interface claims according to binding state
+9bd702824701 USB: Reject usbfs connect requests for unregistered interfaces
+aeefc872a5b2 USB: Reject claims of DT-disabled interfaces
+b88bb9ec35ce USB: serial: Register USB drivers with their owning module
+7dc5d8849a38 USB: Lock interfaces during manual driver binding
+f07e00eb6dba Bluetooth: btusb: Fix MediaTek ISO claim locking
+fb16986a2eec wifi: mac80211_hwsim: lock device for manual driver binding
 
+into my usb-testing branch for now.  Given the lateness of the
+development cycle, odds are a tagged branch isn't needed, let's just get
+these into 7.5-rc1 and then you can build the rest of the work on top of
+that (and take the remaining patches through the driver core tree then.)
 
-Heiko
+thanks,
 
-
+greg k-h
