@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797541812;
-	b=HJoprSADteuAIBLdrWWiJKXbq/0ymVXPO5Gf49qEW51gTLzWHKcUztvuhHYv0OR67DOy
-	 deRdzTiLNIJrmcYWn/XGO3YknuiViAZ32torMraumESXPlhCe0uIpYzA0jovodtDOEp/F
-	 JK1wYVfEYFc3QyIh8CMu9Z5wuewgGVlKfgjScDtIXPAlQQJXVlWgk4xxqE5pdN8XLnbah
-	 C/YBxYZ3/LaxqGb218jqRHOQt4ojg9F3MfCQHpUx7eQSuiWZWpPmZH42HHX3pML7qWcIp
-	 +RbHT74ZRxj7yQTB7XAbJltgSD/kX/MbDNZ8bRO4u0EXN8yjCBA723r7CEVNyGQqsQg==
+	t=1797542257;
+	b=Dcqkj8Al2ncYuTPp+EkxJzaKXVTSQLmbA9uwFkD/p4y2y0r5crrJrQ6MhTMhTWNZ9lS1
+	 sXhyDwlu+wfNsAnl1f4E6zOnoOMGYWmslZYMU21dj8S0ki9Kh4vO2fqoSmIaOKM354IkH
+	 hiMmxr14SmbCFriBjYlf2vFvLvdJR6zCpC5e6TLbNPseA6ucA7rzSYY5NdkgPfSZV9n5R
+	 ehBuPU6USx6qIq/CF2UgKoqc5ACKF7ATcBn9JShh2YlUiL0T3qon9iSzlNiEOuR8c1btc
+	 xvE0YZWyiPxIN9tso0XE0BgVk/EfDH1fZ8flQYy/ZXWdyLWrFM9okBDRvDbw6Z9UFXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797541812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797542257;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=lAXBB7yhRd7qrmAv8GWCIsBYxWKms/hgkfcQi40aPos=;
-	b=Z/dTUta4z5Cs6ZiZ85q7ieuZ9Ehjv3+47q23P3QVInZ3kTTAgOLH9ILMkh1/8sDT8rIq
-	 ng26q2vhYLo90mpUUYj3aSyb6SLSrvMPu5rx3Xmr0mufFZeptNwRC3AAmRFA8/LAJyxmh
-	 vUS6jN16DWwewjMLkBASD+nY0170bbfGKeKw1BVbxQPV9lkiBA42pRBr07YK07eBViRGc
-	 AQYCjdQ3+0TuYaMp8AT8kmT+Kav/VurEOCi3KoyCC6jHDFST4M+iB5G35wXqK3xT2a7kz
-	 SSaOpcUZayzSLMTqAVGBgomIMT9bsEdq1xk0TXHD1rOuWltzVpjdErI4o56sb7dlb7g==
+	bh=ujqFHAVFbBL4NdPweGRwzF7yciDVCMJy4B6oaJpBpCo=;
+	b=UN6+72u9axyRjtGztOfrQ6j+ZY81ADW5lLC4WKEtmmezuUVM8TGbjNQTjHFS8TMX6/d6
+	 7/4DDJufcMCgg8gRs2epGzm4uMTLTLnD09DoL5ndzDObSPAsLv1tbgLF2I23wfZXPAD/M
+	 rtLkovtQdHZdFhm7pwonIspDiUh7IAtPlgsdCp+BrWXNywN8gIf2O1KOjtqvQjbQiFkaZ
+	 rg87r5RIKp0dUqfM1bXk/TEsxI92faRTxAwmde9YwfzfcDuiK2s/J8RkXKE2DRitIPrl6
+	 tIuzOlEMJtw/o+RgJJvSCJTUYSqNppBrzQ2KkV8u/vaMExr5fyPZbocYPk4n8Hs7z6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Dl/vr+b5";
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lk6NXMkA;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27E13606A31D
-	for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 21:10:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27E13606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73A40606A323
+	for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 21:17:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73A40606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dl/vr+b5
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso1226613c88.0
-        for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 13:10:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lk6NXMkA
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-33fb4680717so697333eec.1
+        for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 13:17:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797541811; x=1798146611; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lAXBB7yhRd7qrmAv8GWCIsBYxWKms/hgkfcQi40aPos=;
-        b=Dl/vr+b52Wmww+4jn5sNNi4Lfw9Pf60vf2ZdQfdDLCB9QS+yLCsq/WcsLZZBj+N4YK
-         DQHm1jQHafXlTyLw+pEPQJLImMIXiTxJYKUEzy378qzdP2K3eUHy6GNE2hHInQWdEOBP
-         +vjlgdok5z18VoV2A+uGkGApgkc08s8vHCZwo1xEhfXwnrO2K8YOvhupvow7DvJNCvQG
-         GTh1hBg/9nSFJA1M0O1abgutDw2eF6P+0jttGTeK42wz5tiu8OC6uFmCvrvh2kPRhmSa
-         n8Jcb8p+VoBECVA1r5zXRJI7Mo0OjdJN3b4WUhqmeC2AtUSxpe1VegbmQNAUhIPHNP+G
-         mwZQ==
+        d=gmail.com; s=20260707; t=1797542256; x=1798147056; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ujqFHAVFbBL4NdPweGRwzF7yciDVCMJy4B6oaJpBpCo=;
+        b=Lk6NXMkACfEI2LyAckMkIV8NrUzURDEsWEx8VbAPAtPx/BHiaXiAcswy4niP+xVlj3
+         APX4ctAUKjddo5i/B2SAV7VwQu5OUrpHM/PA6rwjfriKZ6+m+YoIlLf5AcvbDGjeGN97
+         S7y30SQ1iaCKBr5W1MTTIamk9vR94nfS5noICkHxN9qaidzs5rcnKYZPySHJ9sBi7cib
+         2gOaxM/4ZjT2xxIRqCCEoeUbWcWWz5Z72loBBldVbgkBpFtoGh1E4tjUhZnAmQnRTbZ9
+         iGFFBBJOZpHdGhZK7N3EvTUmmJtOohx/6yRr2Me81a4BE2JoAmqOmi2w5ja8y0/02SYO
+         risA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797541811; x=1798146611;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lAXBB7yhRd7qrmAv8GWCIsBYxWKms/hgkfcQi40aPos=;
-        b=FFtBRY51KSPNpdj0HD4xMPgWxOe7CgOnEMsJJ2/Ro4Le+YKuRKdkp225ppujF02yfl
-         WCNk8TlPnxCSDM4U3W05GBVZhMdrzqQCLetD6fnr8dwaZF7elGeMTdJ278K4JqcxFOmC
-         aiJHiiO2MhoIVib6gD1gDTBJpGHQsT7OiJ9EmlEqCDbCiYFlzsrFkl0NFftlp+X4lJzC
-         YtZzg69ToxGuXTdMW/lJn/4yt6+ZXCXHU+JC5X0B5KL7LGCwP57iCI5kS6HzB8avWysO
-         jw7ybUKEyKMJltbc7lhIbR7sTayk1tig4QyL53fQJCOmwt1JgKD2sSnt2Ps7DV5ywSb9
-         M2Xg==
-X-Gm-Message-State: AB4q+uGo3iNzQ8hhasRRxZm/5txRxq6Yu8jXwqrmFKFgTyIMW90JMiq1
-	0jhO/maQmE6zulXHtCHRomOtewvmBXXR4a0CNGOjvshN+zGH60nmYRDbV9KkwTIB
-X-Gm-Gg: AZFdTZem9P31Ml7SHwJP+h99wwP6fXBEP38ATUaG5OB2dKFceLB8sZ0pm8bxMy+pQEi
-	sDhnlcfMs1upMTujnQWoKnMK0nUULlQ6amPQw0kkqMFBwkq7ivKyoqvmxvC4BSppgWbhPvGk+17
-	51mpnJ9ieGL9d95VFVM5XT2MS/O6t1WLp+zsIroddVKI1ptb4gHEKCyIJPd0nusczOpngfO6C52
-	SR57BIWE2bZeXY387C6kNAB/J87JbBwIv11YOaNPdkpenka+AUuYbLC1bVBU+fE5Ts6uilgcCKw
-	bkBzE34SII0MOI3wIoGqSmhAyqAU04Lk2Upk+R3nyPDtmKCsjsAKC+b/wLXowMTB0NDU7NabmLv
-	kcseMZp4TKchiFik2vhGG5BITBhPnmT6se5WDM567x/s9DeNSOWdfS7gHbTmq8iEKthERvXm1V8
-	VSyodUO9BhIhHmo0vvZLABbwKjWDlxbiANc+Er+k6x63v0aLqLoYaKG/r+Jqj6R6YEAIWC/idSE
-	nJJ0mi5kperW9Uehhs+AQezUvWa8cCCC+MJz3k0+81GtiOkygn3U2WnmEJjbkvsxs923PI+skl6
-	Mw2fiTUAc/Ptmjyh4gW0czZdRZDtEBZXoToLak3Jj4VhQDgPlS62P+r6wlBi/2Q97okYC2gh8bc
-	UyEP2wc4TUtvr0oZZnVx1b8/OwHLbTfZZRnwbwiY16q94rQFXFMC4fETZuNH7FsgUsHE=
-X-Received: by 2002:a05:7022:b153:10b0:1b5:87bb:e4d0 with SMTP id a92af1059eb24-1bc0b86433fmr3120843c88.23.1797541811058;
-        Thu, 17 Dec 2026 13:10:11 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797542256; x=1798147056;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ujqFHAVFbBL4NdPweGRwzF7yciDVCMJy4B6oaJpBpCo=;
+        b=VDa0UefGUrqsLlDlU88teY0vfY7b56qmZ5zV+jHuxXncrcrlNG/8ktp1eHAjWz3G4p
+         +nXl4uKQJeg6Sr65ZoTUP4I0j9Gk7cVWaq16T9l3WTeFCnUEyZwDpYYyxKFn60Pm+uAP
+         J0DuGC6Zrorf29S9NA37NudXJ7rkg4Yi6LOsfzPbYREB2IbbGVLz02b9UTE1OY2NaKD8
+         vMHApXl828u/OC3Q9i8O+FsLqkVUXH5fGDFvuZhqxbmohAO1wk+nPfTiO5bsqfu4EZOp
+         ojyYbfrQltPgS/k8dyc58tds9DuOWic3ixIuuv/Srmt/RKA+7Eq1OuDTp2ruOvDShSKn
+         S/zA==
+X-Gm-Message-State: AB4q+uE+D4rEKdm5S1AqfPXZZ2h87ik6DG3tDQpJhgZE2xvJ9MCn7rSc
+	yOKss6oRJdnJw0z7kGJtWIgJoXjcrZQXJjMT6C1/LZdViFcbXYNi1yuH
+X-Gm-Gg: AZFdTZeM68Uq3zW/g96BL9VRIWd/XDET5k+4B/gAvRNoWFT1gsLpGtDm3reE1dbccQ1
+	/EiOR7l/Gm5h6/d8Vt/k4azd/1+kxPh20eh98oBQWzaVwOpeAG5dyaoEKG2SW7CEQTXqKIgq8Vt
+	rA6liWSAc9I7VPZ9TqUJop34MCRD6KojGlorF2RquXQDcqEevRAZVbVLPL9Tuejz9yUz7S4ffQS
+	BA+PrL9sKAT9vgYPpZbPltY5HO3K+KOjxMaLCdOMEDCRx2exOu+oc5QVtCoEnOk5oARWOW4WZmX
+	s5dyg/tWELZz5DOGT3PJeMy5whiBkGdSYxUz2YzPrtTgPkTW70YmoN+/aIfRxjeTIFbjdAjJiY+
+	hy8ICQmst57RkSxYvBCrZ4vK2viETPqKNwH4xCfzjPj689Ds7oe3TmC1GeW8T2pNfk7c7WUucPT
+	k4060Wo+uS2+rbqV6XL0gErhocND48PqZiqPnK63QEHb0UyD+Lp+/hSxhjEM7US2jr1pe8ZHV0a
+	WUOHGkTu6JDUza/b1v6poHxpm3tvWhwIz8GhqDDPHhTWLFjndFpQbFt+gb7+aOridfnc/+oRONk
+	IZiuegBxr6wy2ER41hLGm/6WptTcCRaOxZNup3NrDZ92DQL1ZOTzBQUqhBmD38nidhXITE5TU+M
+	u0FhEwdz4rnAGL/XIj3raLGetlruUne3GDHgwMWy8lK4Btg==
+X-Received: by 2002:a05:7300:2d08:b0:38a:4c47:fecc with SMTP id 5a478bee46e88-38a725c88ffmr3707273eec.14.1797542256483;
+        Thu, 17 Dec 2026 13:17:36 -0800 (PST)
 Received: from elsa.tail30d8f3.ts.net ([2804:22a0:6629:3c00:b73a:1c88:ebf3:2484])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a627sm20190371c88.1.2026.12.17.13.10.08
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a77fadeffsm4179113eec.29.2026.12.17.13.17.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 13:10:09 -0800 (PST)
+        Thu, 17 Dec 2026 13:17:35 -0800 (PST)
 From: =?UTF-8?q?Guilherme=20=C2=B4Elsa=C2=B4=20Coelho?= <gocoelho@gmail.com>
 To: marcel@holtmann.org,
 	luiz.dentz@gmail.com
 Cc: linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	ernesto.salvetti@tambosi.tn.it,
-	=?UTF-8?q?Guilherme=20=C2=B4Elsa=C2=B4=20Coelho?= <gocoelho@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] Bluetooth: btusb: Don't use LE Coded PHY on Barrot 33fa:0010
-Date: Thu, 17 Dec 2026 18:09:57 -0300
-Message-ID: <20261217210957.1804194-1-gocoelho@gmail.com>
+	ernesto.salvetti@tambosi.tn.it
+Subject: Re: [PATCH] Bluetooth: btusb: Don't use LE Coded PHY on Barrot 33fa:0010
+Date: Thu, 17 Dec 2026 18:17:27 -0300
+Message-ID: <20261217211727.1831891-1-gocoelho@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217210957.1804194-1-gocoelho@gmail.com>
+References: <20261217210957.1804194-1-gocoelho@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -99,91 +99,37 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Barrot based USB dongle with ID 33fa:0010 (product string
-"USB2.0-BT", bcdDevice 88.91) reports the LE Coded PHY feature, so the
-default PHYs include it and extended scanning is set up on both LE 1M
-and LE Coded. The controller never answers that command:
+The notes below were meant to go under the "---" of the patch and were
+lost when I added my Signed-off-by. Sending them as a reply.
 
-  < HCI Command: LE Set Extended Scan Parameters (0x08|0x0041) plen 13
-          Own address type: Public (0x00)
-          Filter policy: Ignore not in accept list (0x01)
-          PHYs: 0x05
-          Entry 0: LE 1M
-            Type: Passive (0x00)
-            Interval: 60.000 msec (0x0060)
-            Window: 30.000 msec (0x0030)
-          Entry 1: LE Coded
-            Type: Passive (0x00)
-            Interval: 180.000 msec (0x0120)
-            Window: 90.000 msec (0x0090)
+This is an alternative to patches 1/3 and 3/3 of the series "Bluetooth:
+Fix LE on Barrot 33fa:0010 controllers" [1] for the scan hang. With the
+LE Coded PHY left out the controller handles extended scanning, so
+extended scanning, extended create connection and extended advertising
+can stay enabled. It does not replace patch 2/3 of that series
+(Controller Busy on LE Read Remote Used Features), which is a separate
+problem that I did not look into.
 
-About a second after the command times out the device drops off the USB
-bus and enumerates again. The adapter is powered on, scanning is
-started and the controller hangs again, every 4 seconds or so, which
-makes the dongle unusable as soon as bluetoothd starts background
-scanning:
+Testing:
+ - Build: bluetooth-next eaf13bbb92d9, x86_64 defconfig with BT and
+   btusb as modules, gcc 13.3, W=1: no warnings for btusb_main.o.
+ - Runtime: not tested on bluetooth-next. Tested on Ubuntu
+   7.0.0-44-generic (based on v7.0.14) with btusb rebuilt from the
+   distribution source plus this quirk. Before: a command timeout and a
+   USB disconnect every ~4 seconds. After: no timeout and no disconnect
+   in 30 minutes, discovery finds BR/EDR and LE devices, and a BR/EDR
+   headset connects and records over HFP (mSBC).
+   The module used for that test also carried an out-of-tree workaround
+   for the Controller Busy problem mentioned above; it logs a warning
+   when it acts and it never did.
+ - Not tested: LE connections and pairing (no LE peripheral at hand),
+   and 33fa:0012.
 
-  Bluetooth: hci0: command 0x2041 tx timeout
-  Bluetooth: hci0: Opcode 0x2041 failed: -110
-  Bluetooth: hci0: start background scanning failed: -110
-  usb 1-5: USB disconnect, device number 22
-  usb 1-5: new full-speed USB device number 23 using xhci_hcd
-  usb 1-5: New USB device found, idVendor=33fa, idProduct=0010
+Tool use: the btmon and dmesg captures were taken on my hardware. An AI
+coding assistant (Claude, Anthropic) analysed them, searched for earlier
+reports, wrote the change and this text, and ran the build and
+checkpatch.
 
-Set HCI_QUIRK_BROKEN_LE_CODED for this device so the LE Coded PHY is not
-used. Extended scanning is then set up on LE 1M only, which the
-controller accepts:
-
-  < HCI Command: LE Set Extended Scan Parameters (0x08|0x0041) plen 8
-          Own address type: Public (0x00)
-          Filter policy: Ignore not in accept list (0x01)
-          PHYs: 0x01
-          Entry 0: LE 1M
-            Type: Passive (0x00)
-            Interval: 60.000 msec (0x0060)
-            Window: 30.000 msec (0x0030)
-  > HCI Event: Command Complete (0x0e) plen 4
-        LE Set Extended Scan Parameters (0x08|0x0041) ncmd 1
-          Status: Success (0x00)
-
-The quirk is limited to 33fa:0010. 33fa:0012 shares the BTUSB_BARROT
-flag but was not tested, so it is left as it is.
-
-The hang with both PHYs and the effect of this quirk were first reported
-for the same device and firmware revision in the Home Assistant
-discussion linked below. The analysis of the logs, this patch and its
-changelog were produced with an AI coding assistant (Claude).
-
-Fixes: 7722d6fb54e4 ("Bluetooth: btusb: Check for unexpected bytes when defragmenting HCI frames")
-Link: https://github.com/orgs/home-assistant/discussions/3759
-Cc: stable@vger.kernel.org
-Signed-off-by: Guilherme ´Elsa´ Coelho <gocoelho@gmail.com>
----
- drivers/bluetooth/btusb_main.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index df20d2d96..47d11db3b 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -4784,6 +4784,12 @@ static int btusb_probe(struct usb_interface *intf,
- 	if (id->driver_info & BTUSB_INVALID_LE_STATES)
- 		hci_set_quirk(hdev, HCI_QUIRK_BROKEN_LE_STATES);
- 
-+	/* Barrot 33fa:0010 stops answering HCI commands when extended
-+	 * scanning is set up on the LE Coded PHY.
-+	 */
-+	if ((id->driver_info & BTUSB_BARROT) && id->idProduct == 0x0010)
-+		hci_set_quirk(hdev, HCI_QUIRK_BROKEN_LE_CODED);
-+
- 	if (id->driver_info & BTUSB_BROKEN_HCI_TU_SIZE)
- 		hci_set_quirk(hdev, HCI_QUIRK_BROKEN_HCI_TRANSPORT_UNIT_SIZE);
- 
-
-base-commit: eaf13bbb92d946ef0958202fdddc44febbfafd17
--- 
-2.43.0
-
+[1] https://lore.kernel.org/linux-bluetooth/20261031-barrot-le-fixes-v1-v1-0-30e2089882bf@tambosi.tn.it
