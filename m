@@ -1,64 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500084;
-	b=jKqM4COqZIdB82gjccZYWAiTqeqSeRMX8Uk0h5ekqjdVqAI0LAGo3oEEVbUSRO/9yb27
-	 zFZ3cJ4ppjssLq5nNvOx1CyBip1G2p3jSHlqCsY2zhZzSnHrmmbyQnXMbhKKqrthi4oY0
-	 4p1z4CJcrYCrJRKjB9/yfYupDGT8WP6IJlQDEq0RhX/pVcFINOU+mntt5JM20zZjWln1h
-	 NBZ1zSXt1ruv6UJvh7ycXE2ZWiIJInymzctqXogrWMKjXDuBnmy6l0xLdeqrSjc99qLbi
-	 FsQyRuiIUUMANoS6pxs7k5dVu9QRUq82rTp59gwxZ+GDoU1nAOKkcBzXliy8CD/w6Dw==
+	t=1797500253;
+	b=I++3uS+/G/bSptZygka1vzQoJ7EU7B3Cr2IzPwA0L5YbgwsrAdrStwDO5bTpc3RRYjxi
+	 cVzV70ZvVDvPZMk7/dENwvxdRd92DX5ijERhjei8pST5O3xp0OC637utb+1dKs6c50UVy
+	 4qlwvIJ3j5E4IBFCVuKk24PaYf/yEddynmOMo3+/C02f0SscLGBBAGwE0OjXVlci2iD89
+	 kidNywMc/LvS9C0QAw2OEi1FcKaS3v1LwVmvb2SHPoWHlnpYChdwsHXrm/bBlvJM1Eakk
+	 PSHF2/4R9x/hXFkts6f9hwytsueJ9jthdpV34Qn36N+zI/Efi7Lf7HX1YRAMoZVgYhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500084;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=aTcpbX8JQ/fKxhhx1zLvfUoKv7wskUp0iMxJLSyi/sI=;
-	b=kx09GYmLN6lbh2pDTXBC/KQHWoCv1IR8C8B8BhIk+FfbnE1JT/PYAGr1eZixpPMeE37t
-	 YHgiedFU3ezY9R9TybtsX3X1KkFo0bQDJOofsVCy1rjLqSZ5v3wUYvukaJe+XKaq41ldy
-	 6TWlDHZxyTdlCQLKXWnrvO6kO4pJnf9n3fxFsiId3W0zkaf0N+CqyRFwiQjdu9+Q9p6pL
-	 pYtYzlaxFzSG4dPXvu9oVWP5O9IThX3zaSCrxc/FPDSYp8Xoem9UlH20DlSh80k6PKbSY
-	 54frLdJjgmsUA9/IbkrGcrCDnGLA4Nzb5LYhgp9hDW7jC0EpImRRKAJ2GABV7WpG2tQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500253;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cQOHkG2F/I0sugIqvKyPh5d40ifKPva3wlppUL9HMOQ=;
+	b=k9dixBeCO0jofxlhYOTmarebyqzaR37+tOH00AX3iC6WbDyX3lUxBoMA0siaHWAlauUH
+	 4DoWfCKlWMeFoE5RmwzZ6AEjuwoWjtbaGmK7k2k+CwGGqoBzhS4P26bvxAVjz5QTUIQOu
+	 K9G/LvA6+0JENT7ItAX3xF/e9tvLCsfCs4aMnv85ynjseM1H85U9r3PXFQRqyQQ0feENY
+	 JT/W0riQdg+2r4BtIq9uxHofHgz1Il+/gTQpVikFB+pV2Ts6UiVY9dwDtPW0B7lQowlVW
+	 +tptFg4enBHqR+pFZqMGgoECPn14FK9zReXzVcof89vUjh0InmP8gN5xwboVyhTaTgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=u4BmoWIW;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHlZ8TfP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A2B6606A329;
-	Thu, 17 Dec 2026 09:34:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A2B6606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E082E606A31D;
+	Thu, 17 Dec 2026 09:37:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=u4BmoWIW
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=aTcpbX8JQ/fKxhhx1zLvfUoKv7wskUp0iMxJLSyi/sI=; b=u4BmoWIW9FXkdqY5qXRug+t32w
-	7iWKtWlHwZAEqk8cSnLN6F10VfdKNEdSQxQwdnuiFC1zW9VHak5bfe2LlTF2s+MdT2vBQYLaB8CMr
-	z28SQ2YTw94oPfjvQzYWEEp9bS8uTQ6c3Fh13vmWW6lLRCAcz2UqfSbQrjL5nDARjeVL2emvdvmDJ
-	q5DqPSATwJxbuaLuv7gxuxfYCcu0xkLbAvkahClYAvkBNzUAeGwGTMHaV+TqlMgiXHg/SydImHXeH
-	ROwblmroomAezryj+7oZIirlktanowBKxPJ9pj7Iew7cdSy/WHNjFAaF9RnZGXLQ4EiBSMSkRG9H4
-	NbRTqSgg==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Weihong Guan <weihong.guan@gmail.com>
-Cc: Marcel Holtmann <marcel@holtmann.org>,
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
- Linus Walleij <linusw@kernel.org>, Hugo Osvaldo Barrera <hugo@whynothugo.nl>,
- Zhang Yinkui <yinkui.zhang@nanocode.cn>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org,
- Weihong Guan <weihong.guan@gmail.com>
-Subject: Re: [PATCH 4/4] arm64: dts: rockchip: Add YourLand CodeBook
-Date: Thu, 17 Dec 2026 10:34:34 +0100
-Message-ID: <sLQQKxCCQ_iefslWSo6VZw@sntech.de>
-In-Reply-To: <20261216135757.2179563-5-weihong.guan@gmail.com>
-References:
- <20261216135757.2179563-1-weihong.guan@gmail.com>
- <20261216135757.2179563-5-weihong.guan@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHlZ8TfP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A2861F00936;
+	Thu, 17 Dec 2026 09:37:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797500252;
+	bh=cQOHkG2F/I0sugIqvKyPh5d40ifKPva3wlppUL9HMOQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cHlZ8TfPqtbUkweNFYv6Zn8zW6XJRox3dRUMn5AR1AilpSN/lHa3Mc+l1ZfV7zv3W
+	 PMLtI9IlRdG5Qqzzk7g7j8IeavfKKBYD8ZupeNabsRnJmFpRf2gCTlDsAlvF0elof4
+	 Nlbz52YnJLHiB7GPJ8iD2UT+xUh1DVB8duVejv3ktKJqzj7+AONB++cKOLsZwHUXPf
+	 km4ISYO2Vl71AV0OGneBiW2UBFGdU3aN53mTQMlBXgB+RjV+cJtL8PosZTRuCIcADm
+	 ZGUzD/+1UnXMzGbrUaweL/3CFyhzf4go96i10KKHgQ3u6gGqErhraPOfoJSTYHVr5u
+	 rXTr3kC8eDO4w==
+Date: Thu, 17 Dec 2026 11:37:27 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Johannes Berg <johannes@sipsolutions.net>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Chris Lu <chris.lu@mediatek.com>, Johan Hovold <johan@kernel.org>,
+	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-input@vger.kernel.org,
+	Takashi Iwai <tiwai@suse.de>
+Subject: Re: [PATCH v2 00/19] USB and other fixes from device trust series
+Message-ID: <20261217093727.GO32164@unreal>
+References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
+ <2026121743-estimator-selected-a209@gregkh>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -68,183 +82,49 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2026121743-estimator-selected-a209@gregkh>
 
-Am Mittwoch, 16. Dezember 2026, 14:57:57 Mitteleurop=C3=A4ische Normalzeit =
-schrieb Weihong Guan:
-> The YourLand CodeBook is a 14-inch laptop built around the Rockchip
-> RK3588. Add a devicetree for it, covering:
->=20
-> - two RK806 PMICs on SPI2
-> - CPU DVFS, the GPU and the NPU
-> - 1920x1080 eDP panel on eDP1 with PWM backlight, HDMI0 with audio
-> - NVMe on PCIe 3.0 x4, eMMC, microSD, SPI NOR flash
-> - AP6275S Wi-Fi (SDIO) and Bluetooth (UART1)
-> - ES8326 audio codec: headphones, speakers through an amplifier,
->   internal and headset microphones
-> - an internal USB 2.0 hub on USB host 1 for the keyboard, touchpad and
->   both USB-A ports; the camera on USB host 0
-> - HYM8563 RTC, lid switch, 12 V jack detection, charge LEDs
->=20
-> The PMICs' rails are Rockchip's dual-RK806 setup, as on the RK3588
-> EVB1; the machine's vendor devicetree takes them from the same file of
-> Rockchip's BSP (rk3588-rk806-dual.dtsi).
->=20
-> The eDP panel's 141 MHz pixel clock needs V0PLL at 2256 MHz: from the
-> CPLL the VOP gets 136.36 MHz, a 58.08 Hz refresh.
->=20
-> The battery charger, fuel gauge and USB-C PD controller are left for
-> later.
->=20
-> Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
-> ---
->  arch/arm64/boot/dts/rockchip/Makefile         |    1 +
->  .../dts/rockchip/rk3588-yourland-codebook.dts | 1394 +++++++++++++++++
->  2 files changed, 1395 insertions(+)
->  create mode 100644 arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook=
-=2Edts
->=20
-> diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/=
-rockchip/Makefile
-> index 175c788e69..a740bb42e1 100644
-> --- a/arch/arm64/boot/dts/rockchip/Makefile
-> +++ b/arch/arm64/boot/dts/rockchip/Makefile
-> @@ -237,6 +237,7 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-toybrick-x0.d=
-tb
->  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-turing-rk1.dtb
->  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-vicharak-axon.dtb
->  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-vicharak-vaaman2.dtb
-> +dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-yourland-codebook.dtb
->  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-youyeetoo-yy3588.dtb
->  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588s-armsom-sige7s.dtb
->  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588s-coolpi-4b.dtb
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts b/=
-arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts
-> new file mode 100644
-> index 0000000000..57e1d1632d
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts
-> @@ -0,0 +1,1394 @@
-> +// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-> +/*
-> + * YourLand CodeBook, a 14-inch laptop built around the Rockchip RK3588
-> + */
-> +
-> +/dts-v1/;
-> +
-> +#include <dt-bindings/gpio/gpio.h>
-> +#include <dt-bindings/input/input.h>
-> +#include <dt-bindings/input/gpio-keys.h>
-> +#include <dt-bindings/leds/common.h>
-> +#include <dt-bindings/pinctrl/rockchip.h>
-> +#include <dt-bindings/soc/rockchip,vop2.h>
-> +#include "rk3588.dtsi"
-> +
-> +/ {
-> +	model =3D "YourLand CodeBook";
-> +	compatible =3D "yourland,codebook", "rockchip,rk3588";
-> +
-> +	aliases {
-> +		mmc0 =3D &sdhci;
-> +		mmc1 =3D &sdmmc;
-> +		mmc2 =3D &sdio;
-> +	};
-> +
-> +	chosen {
-> +		stdout-path =3D "serial2:1500000n8";
-> +	};
-> +
-> +	backlight: backlight {
-> +		compatible =3D "pwm-backlight";
-> +		enable-gpios =3D <&gpio4 RK_PB5 GPIO_ACTIVE_HIGH>;
-> +		pinctrl-names =3D "default";
-> +		pinctrl-0 =3D <&bl_en>;
-> +		pwms =3D <&pwm15 0 25000 0>;
-> +	};
-> +
-> +	/* The charge indicator by the power jack, white and green */
+On Thu, Dec 17, 2026 at 10:27:10AM +0100, Greg Kroah-Hartman wrote:
+> On Wed, Dec 16, 2026 at 06:55:20PM +0200, Leon Romanovsky wrote:
+> > This is subset of the fixes collected and two changes
+> > during development of driver trust functionality in
+> > driver core [1].
+> 
+> Ok, I took 13 of these patches:
+> 
+> f68fa45f3168 (HEAD -> work-testing, usb-testing) USB: Drain usbfs when a device is unregistered
+> 1b07ebb7ad33 USB: Unwind interface claims after registration or binding failure
+> ddd257237420 USB: Add helpers to release unpublished interface claims
+> 63d12322789a USB: Pin modules for unregistered interface claims
+> caec44c0ae36 ALSA: usb-audio: Release interface claims when probe fails
+> 7f4755776330 USB: Reject claims after interface registration failure
+> b7dcea1144fc USB: Release interface claims according to binding state
+> 9bd702824701 USB: Reject usbfs connect requests for unregistered interfaces
+> aeefc872a5b2 USB: Reject claims of DT-disabled interfaces
+> b88bb9ec35ce USB: serial: Register USB drivers with their owning module
+> 7dc5d8849a38 USB: Lock interfaces during manual driver binding
+> f07e00eb6dba Bluetooth: btusb: Fix MediaTek ISO claim locking
+> fb16986a2eec wifi: mac80211_hwsim: lock device for manual driver binding
+> 
+> into my usb-testing branch for now.  Given the lateness of the
+> development cycle, odds are a tagged branch isn't needed, let's just get
+> these into 7.5-rc1 and then you can build the rest of the work on top of
+> that (and take the remaining patches through the driver core tree then.)
 
-please drop comments that don't add value.
-The nodes below contain all the necessary information the comment
-provides.
+Thanks, Greg.
 
-> +	charge-leds {
-> +		compatible =3D "gpio-leds";
-> +		pinctrl-names =3D "default";
-> +		pinctrl-0 =3D <&led_charging_pin>, <&led_full_pin>;
-> +
-> +		led-charging {
-> +			color =3D <LED_COLOR_ID_WHITE>;
-> +			function =3D LED_FUNCTION_CHARGING;
-> +			gpios =3D <&gpio3 RK_PD4 GPIO_ACTIVE_HIGH>;
-> +			default-state =3D "off";
-> +		};
-> +
-> +		led-full {
-> +			color =3D <LED_COLOR_ID_GREEN>;
-> +			function =3D LED_FUNCTION_CHARGING;
-> +			gpios =3D <&gpio3 RK_PD3 GPIO_ACTIVE_HIGH>;
-> +			default-state =3D "off";
-> +		};
-> +	};
-> +
-> +	/*
-> +	 * The 12 V jack: it powers the system and charges the battery on a
-> +	 * path of its own, beside the USB-C's charger. Its detect is GPIO0_D1,
-> +	 * low.
-> +	 */
+Could you please consider taking these two patches as well?
+      driver core: Report deferred probes through sysfs drivers_probe
+      driver core: Add a compatibility API for manual driver attachment
 
-in contrast, this provides additional information, keep it
+It will allow me to send phy (for netdev CI) and input patches separately
+in next cycle.
 
-> +	dc-in {
-> +		compatible =3D "gpio-charger";
-> +		charger-type =3D "mains";
-> +		gpios =3D <&gpio0 RK_PD1 GPIO_ACTIVE_LOW>;
-> +		pinctrl-names =3D "default";
-> +		pinctrl-0 =3D <&dc_det>;
-> +	};
-> +
-> +	/* The lid's hall sensor: low with the lid shut */
+Thanks
 
-again not providing additional information
-
-> +	gpio-keys {
-> +		compatible =3D "gpio-keys";
-> +		pinctrl-names =3D "default";
-> +		pinctrl-0 =3D <&lid_switch>;
-> +
-> +		switch-lid {
-> +			label =3D "Lid";
-> +			gpios =3D <&gpio0 RK_PD2 GPIO_ACTIVE_LOW>;
-> +			linux,input-type =3D <EV_SW>;
-> +			linux,code =3D <SW_LID>;
-> +			debounce-interval =3D <20>;
-> +			wakeup-source;
-> +			wakeup-event-action =3D <EV_ACT_DEASSERTED>;
-> +		};
-> +	};
-> +
-> +	hdmi0-con {
-> +		compatible =3D "hdmi-connector";
-> +		hdmi-pwr-supply =3D <&vcc5v0_hdmi0>;
-> +		type =3D "a";
-> +
-> +		port {
-> +			hdmi0_con_in: endpoint {
-> +				remote-endpoint =3D <&hdmi0_out_con>;
-> +			};
-> +		};
-> +	};
-> +
-> +	/* VBUS of the internal USB camera on USB host 0 */
-
-again not providing additional information - you get the idea,
-so I'll not comment on the rest :-)
-
-Rest of the dts looks ok.
-
-
-Heiko
-
-
+> 
+> thanks,
+> 
+> greg k-h
