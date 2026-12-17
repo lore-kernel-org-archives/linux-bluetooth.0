@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797493520;
-	b=s3C+1n2uNFlcXPQ/FJ6eJkiJdwnlyQQEYR6uMY1YKH8Pf8+a3rauSUHQL9A6lL2J/2DS
-	 RYGZwpAo4XqBRvEQ5xt8g16E9wmBsdAFI8/MNuvSMnR2G0TMSC6WdIfvnu3zCiEX7xqD2
-	 1s4V82BZJ/P19ewAVOu397fIAi+i0lbHROPqm9p9iL8EpLPJ2LemFZedDZ8dTNPuZOfF/
-	 V2mo/qP5EyyUl6g3Iez98Ji37c8YO4yBXnvO9idVe4QCy0+x+m5ZveZlKdCVXYE0vWLRk
-	 WAhZtw8vFH1a2kh1EfD/ooT39xwlJMjkR3sWTUI2SxKjmYbZpE7ZSDR9F30qYxiwI4A==
+	b=hCTbTUirJ/aiCp92Ketu0maMgZQ3v3TsFIsAnJMUI7YP504zcOZRdk6QxkKpwqj8UtVx
+	 /eoDDbk40a0YDM7ds3/HCsKykEBopJ6ROIBnk6KOs9Bs5/srR54+13LQJofUrEpXPxaCG
+	 bBY1boRfpz5zN6a5LUXk4SILLmwYTbXlQAWm9EwhKkrUS/kaQ66/15WG3FmNZ9BIZNz4t
+	 +JHUzAX2S2reg9ToVD6YC8dFHMYvXB6VDhwQTsiC6BfQyos4bBlRPLnJZHxjwBDEFy6Cp
+	 bWjFnOrVuGbxqNPhadROjdxYbmwtZMP0rxlMCfePInkkzrmpOR22+WiGxxIQ3dV3qPQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797493520;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
 	 In-Reply-To:References:Content-Type:MIME-Version:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fbuAwG8NU8sMni+Dx4d6Rol0v4Ymk0XuK8JUE1pciqk=;
-	b=ccO8gtFj84noNd1rRkqvW57P/j/S1Za4YSIFeKqwuDkZIKo8MzApO5rZDT61I4O1mB4w
-	 bNn+YfydehweKkJ9jJUxRdaFJDfc0Z4IFN6iULjmJxljXglQ8w9RpipTCu732hOiZOq8B
-	 J4YgSb1XJxNJGP4YDjtUqAQi/+Lp8YznrYM+FimpID8gumaDg0AdLC3cQoWf/EfHYy0Rv
-	 76uYf340EOWJnVUlYgdORcuGDsE54GcmWBEkGOpJpnYj2MrrkzTEANcbDAB8CkZlCCPhv
-	 b/meKY1aufwHO3e2HOjma/v9M6k8IL7DN1pARgqJzT67jB/MOIRgxRcu1N2hHs+i0Jw==
+	bh=2ZJSyV6A8ylmVBiXvlhJFS2K6eMuDSdeinrNZDKNul0=;
+	b=wc8ztwj6fBWcbPxxpHrVpCIME67X0zRnlFY1wq85gqQuOj6whIVyhvvmrREF24QSPHQm
+	 9NNyMbMnQ/LC64uo9qE5WxKMjzbzf1rrY8mwPEBL3lth2Jh6lXrxfNIvq+iIgy03haDAK
+	 n6zVcQ4684vYCScCG/5cpl8v7X1jDX2WUK8QZfZC5YZJCnqUJAQ0B20KKgwVUorsic5du
+	 mZgdnq58BcuJn+EC4QXpTyBD9rO2pApotjQM2X3WxpLfuGSN4LS1Jq1IfRDZqD+Ts7M4m
+	 THFkxUnR9nhn684t1jJfUULbd/3klWOoPgWI6QcABSb+6QlbC1vl3SAX+pzWyUbdYGg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cCcFxRvd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E8br9oni;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F3F9606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56662606A687
 	for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 07:45:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cCcFxRvd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E8br9oni
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797493519;
-	b=k1tQF0Wc4+D0cjPFUMx6ePaMw1r9r91CBfOry66an0aV63YzCsqoaYPvp3NITas8dEXe
-	 u0Zp22pY11YBx8pFLugGq9XX6kxjDI4V2385NgO3vX8aZAvDdzZo3nx7RvyGQIWOewfgJ
-	 faegPB6xCYJEzDAPdUzFJLSMMP+HmVIMPlSPze22cUeeSA12Gh4H82L8fUmX3BbKhTq2o
-	 ls7/RU5XVMEZs0AwkuLuWBPVLtvACl8kQ6p0EEqkrbd7nGvePQAgZAqtaQxFF0z7fO6jP
-	 ZIh4JhSwl1jLErVtPqjT9oETLXONXdNA1n+8xxBiUHKawSZfCS1XHqaBDM+uxfnmaYA==
+	t=1797493520;
+	b=lSLS4lR+He1tDrmHcHUpxgQzaRFL7ViLpwuXgZq3LnI17CNF2D2pIp3mhQf3A+pXFDLA
+	 OuTB3eVqPSNl+Ke0WIuLciDLDRMlm2fqRr8hVStz7FAUkG8fnNav0UK+arM0nn+xhrbNP
+	 aS0xKaoX7GhpTeGjXKN9V7bq0sznQsKl3bFtzeToH1a9ohmNDske4lY/GUArMGOfudCv7
+	 y8qwfJE2TmTAObpLB2NILV1kauS1cJvU3dDw50MFTRhS/Si+yZ5YnC3GgmnYWYVJJ8Fi5
+	 ajxjuE7t9ERvu4vAzdGIfu1nAZ5vVV8Z7EZZoKUW4nR6BNAtNTyyDX/tdi+PgI4ERqA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797493519;
+	c=relaxed/relaxed; t=1797493520;
 	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
 	 In-Reply-To:References:Content-Type:MIME-Version:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fbuAwG8NU8sMni+Dx4d6Rol0v4Ymk0XuK8JUE1pciqk=;
-	b=ZYPVSTaagd5I1XSFz+uNqeTvp18SBhI/H4J/sOAjVz+hD0yU6u9nuUaQ5Ik0Zi1KipWE
-	 BmXtz3jUe9Q3A0LrbNwR60ZpwHUNLinPAxQ2qu1rEXYNI1sPH2mHEP+13vDtBJHFuJ/+p
-	 4Z0z24i+YSX919BAA1mJT6wh3+H3wBBfAy0Wy+kX5YLgprI4FDxNIEcBZyGvWL9xHtSlF
-	 ToWm+EK/WK7BDm49OXuPdxm1J9epiZHIBaXoDxdDGVeFcXA39Fq0fZwTsEypKsz6HfN89
-	 s/GYo9zTUEIMrcCgbulmvsaLZfeIL887SUD05a4b8nD3NXJqTrXzKH5NTODb1Om61OQ==
+	bh=2ZJSyV6A8ylmVBiXvlhJFS2K6eMuDSdeinrNZDKNul0=;
+	b=lNt1Ot+15lQzdXZcY2SAtKWmb2G/InSugPzwT2ngd5uTas+TEEmJlSfoLp+Mnky2CUTV
+	 g8X41loPW6kKEGu3y9ATrhO/b7CeIVHs4AnXCkI/HFl7/qx9E7UfizzWO8HI8J54Ofq0c
+	 Ddw7PP4ozfKW+GkOscoanZW7aH8LzhIoBtiiIoqHAIPb/Fl39aCXos6wGNPNpzc7OeOZ9
+	 6qS62BfGwDkEwl8yyoFkn/Rn62MHvn1fCMDjxVI8P6/MtGjORdm14BNDs/QVcaMB7p1ls
+	 PrSqZFmndwOys9M+b4fZ43hrBzSYkKP1om7Bi7i429PWsdKgBqHt+Qx2onIOGimvkrw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3FDF31F01565;
+	by smtp.kernel.org (Postfix) with ESMTPS id 7577A1F0156A;
 	Thu, 17 Dec 2026 07:45:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797493519;
-	bh=fbuAwG8NU8sMni+Dx4d6Rol0v4Ymk0XuK8JUE1pciqk=;
+	s=k20260515; t=1797493520;
+	bh=2ZJSyV6A8ylmVBiXvlhJFS2K6eMuDSdeinrNZDKNul0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=cCcFxRvdzd0+/g/4LlfOUF4FGRTc+0bhZWLAlBIvnziLOSGlzWAdcW/36GXm+OSGl
-	 5alMMfxHRhgKsWxLG4Ub8C1VvwOH/YHR/9h7akHPvg06OJxav7t5W5SlPqNdM3/Rj7
-	 I9cm5m/o8YHWneav9V/62yv1iyx1CVoBo2M858T2m3GJvjjA/VXtmFz5qCuqIuBxbN
-	 OtpB8sBTYSpoSj4pTL7OLoUp9YVphUzuRNY5i06aRyQGYORpZAI/iadk+ZQYVo7p6a
-	 XAN1MgsjhynZLJzjW6p0krhomvsxPsFvxrUZbfTO9ODYudsV3+N4CtOYlrK6cWgCSV
-	 K5cWXn3hUQBHA==
+	b=E8br9oni4y31Yc2i3wDRPdqFFGaVMkrP49nXjXg21c7OOJQmSDKTMSGfKra+6czn4
+	 0weNXo0QRnXQCiUOB8N5ZOUexdBlMpkRyXrnAmjPOKgNzoAt9NB+2yctwTnki25XQu
+	 quvhjvyKnlPlykrv45/5QLaDv8UObxrBuvgS05tro3IRbRmYHrcWoaiN7gCZBjBEp5
+	 b4vRZl0eXAeT9FBkr/DpxJX43mtNi7zjrDuWZvL1vijab8AdIP5sxQmHollVTXX+RG
+	 MfRnz+3gJG63JJPuOslMVPXcfIzzZBf7urgc15S2juAzYHvK2BReKbS76RuMlJ82gX
+	 dlW9+IdaeuvmA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C338154B01;
-	Thu, 17 Dec 2026 07:45:18 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0200954AFD;
+	Thu, 17 Dec 2026 07:45:19 +0000 (UTC)
 From: Qianyou Wu via B4 Relay <devnull+qianywu.gmail.com@kernel.org>
 To: Marcel Holtmann <marcel@holtmann.org>, 
  Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
@@ -77,10 +77,10 @@ To: Marcel Holtmann <marcel@holtmann.org>,
 Cc: Kiran K <kiran.k@intel.com>, 
  Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>, 
  Qianyou Wu <qianywu@gmail.com>
-Subject: [PATCH 1/2] Bluetooth: btintel_pcie: Enforce 32-bit DMA and add RX
- barriers
-Date: Thu, 17 Dec 2026 15:45:18 +0800
-Message-Id: <20261217-btintel-pcie-ptl-1-1797493497@gmail.com>
+Subject: [PATCH 2/2] Bluetooth: btintel_pcie: Enable PCIe runtime PM in
+ open/close
+Date: Thu, 17 Dec 2026 15:45:19 +0800
+Message-Id: <20261217-btintel-pcie-ptl-2-1797493497@gmail.com>
 In-Reply-To: <20261217-btintel-pcie-ptl-0-1797493497@gmail.com>
 References: <20261217-btintel-pcie-ptl-0-1797493497@gmail.com>
 Content-Type: text/plain; charset="utf-8"
@@ -94,11 +94,11 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797493518; l=1915;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797493518; l=4684;
  i=qianywu@gmail.com; s=20261217; h=from:subject:message-id;
- bh=WefQwQfMSFFRmqes6Kr0d+7MPJIDNBoLOl2v+uAIyaw=;
- b=1tvqd7S8Uj9it63t50jfBWD4M1ZCl/h+leDTL6lo5Oh6qhAofElwutEnflrTw/utxlzpuXrtF
- DnOMcYyWsXSD8wDhz8LLa5aNBSpy6HeqBObxMPDcgVOX2ejTF4oZ4NV
+ bh=auWv7U/pYHcLgiNxvV54dtrDzflAnb5t36KHwbyiB0s=;
+ b=Ll/gXS9Q/zEzu3m//PJtUEhWzbF1jGcTnRzjwsEhDrUsbPtIAu370yxsFFXGhjgnHNKAr6JmV
+ WRd1Qfyx1TBDDVeaJTLjkiQCrOP9TB1046HXimOaMbctVE8w12lFxdn
 X-Developer-Key: i=qianywu@gmail.com; a=ed25519;
  pk=Nthg+JDZMJ66YGVlWLzIr5xCrxmmrALxLFo1e+2MFcg=
 X-Endpoint-Received: by B4 Relay for qianywu@gmail.com/20261217 with
@@ -109,56 +109,144 @@ Content-Transfer-Encoding: 7bit
 
 From: Qianyou Wu <qianywu@gmail.com>
 
-On Panther Lake CNVi Bluetooth (8086:e476) running under Intel VT-d
-with MGAW = 42, enabling 64-bit DMA hands >32-bit IOVAs to the
-controller, triggering thousands of DMAR faults on radio power cycles:
+Currently btintel_pcie_open() and btintel_pcie_close() are empty stubs
+and btintel_pcie_pm_ops lacks runtime PM callbacks, leaving the PCIe
+Bluetooth controller permanently in D0 even when Bluetooth is powered
+down.
 
-  DMAR: [DMA Write NO_PASID] Request device [0000:00:14.7]
-        fault addr 0xd500ee910000 [fault reason 0x04] Access beyond MGAW
-
-Enforce a 32-bit DMA mask in btintel_pcie_config_pcie(), and insert
-dma_wmb() barriers between writing the FRBD descriptor, updating the RX
-index array tr_hia, and ringing the RX doorbell register in
-btintel_pcie_submit_rx(). Tested on Panther Lake 8086:e476 with zero
-DMAR faults across repeated radio cycles.
+Wire runtime PM into btintel_pcie_open()/close() using a 1000 ms
+autosuspend delay, transition operational firmware cleanly to D3hot via
+btintel_pcie_set_dxstate(BTINTEL_PCIE_STATE_D3_HOT) during runtime
+suspend, and return to D0 on runtime resume. Tested on Intel Panther
+Lake 8086:e476: the PCIe function reliably enters D3 on radio power-off
+and resumes to D0 on power-on without affecting Wi-Fi.
 
 Signed-off-by: Qianyou Wu <qianywu@gmail.com>
 ---
- drivers/bluetooth/btintel_pcie.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ drivers/bluetooth/btintel_pcie.c | 56 +++++++++++++++++++++++++++++---
+ 1 file changed, 52 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/bluetooth/btintel_pcie.c b/drivers/bluetooth/btintel_pcie.c
-index 2ed0cf4..95a3e3e 100644
+index 95a3e3e..63ee6e3 100644
 --- a/drivers/bluetooth/btintel_pcie.c
 +++ b/drivers/bluetooth/btintel_pcie.c
-@@ -796,9 +796,11 @@ static int btintel_pcie_submit_rx(struct btintel_pcie_data *data)
- 	 * buffer
- 	 */
- 	btintel_pcie_prepare_rx(rxq, frbd_index);
-+	dma_wmb();
+@@ -12,6 +12,7 @@
+ #include <linux/firmware.h>
+ #include <linux/overflow.h>
+ #include <linux/pci.h>
++#include <linux/pm_runtime.h>
+ #include <linux/string.h>
+ #include <linux/wait.h>
+ #include <linux/delay.h>
+@@ -4294,9 +4295,14 @@ exit_error:
+ static int btintel_pcie_open(struct hci_dev *hdev)
+ {
+ 	struct btintel_pcie_data *data = hci_get_drvdata(hdev);
++	int err;
  
- 	frbd_index = (frbd_index + 1) % rxq->count;
- 	data->ia.tr_hia[BTINTEL_PCIE_RXQ_NUM] = frbd_index;
-+	dma_wmb();
- 	ipc_print_ia_ring(data->hdev, &data->ia, BTINTEL_PCIE_RXQ_NUM);
+ 	bt_dev_dbg(hdev, "");
  
- 	/* Set the doorbell to notify the device */
-@@ -3869,12 +3871,9 @@ static int btintel_pcie_config_pcie(struct pci_dev *pdev,
- 
- 	pci_set_master(pdev);
- 
--	err = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(64));
--	if (err) {
--		err = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
--		if (err)
--			return err;
--	}
-+	err = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
-+	if (err)
++	err = pm_runtime_resume_and_get(&data->pdev->dev);
++	if (err < 0)
 +		return err;
++
+ 	/* Fatal error test mode: send the post-setup injection that was
+ 	 * deferred because HCI was down.
+ 	 */
+@@ -4308,8 +4314,13 @@ static int btintel_pcie_open(struct hci_dev *hdev)
  
- 	data->base_addr = pcim_iomap_region(pdev, 0, KBUILD_MODNAME);
- 	if (IS_ERR(data->base_addr))
+ static int btintel_pcie_close(struct hci_dev *hdev)
+ {
++	struct btintel_pcie_data *data = hci_get_drvdata(hdev);
++
+ 	bt_dev_dbg(hdev, "");
+ 
++	pm_runtime_mark_last_busy(&data->pdev->dev);
++	pm_runtime_put_autosuspend(&data->pdev->dev);
++
+ 	return 0;
+ }
+ 
+@@ -5422,9 +5433,18 @@ static int btintel_pcie_probe(struct pci_dev *pdev,
+ 	if (err)
+ 		goto exit_error;
+ 
++	pm_runtime_set_autosuspend_delay(&pdev->dev, 1000);
++	pm_runtime_use_autosuspend(&pdev->dev);
++
+ 	err = btintel_pcie_setup_hdev(data);
+-	if (err)
++	if (err) {
++		pm_runtime_dont_use_autosuspend(&pdev->dev);
+ 		goto exit_error;
++	}
++
++	pm_runtime_mark_last_busy(&pdev->dev);
++	pm_runtime_allow(&pdev->dev);
++	pm_runtime_put_autosuspend(&pdev->dev);
+ 
+ 	data->yoyo.hdev = data->hdev;
+ 	bt_dev_dbg(data->hdev, "cnvi: 0x%8.8x cnvr: 0x%8.8x", data->cnvi,
+@@ -5460,6 +5480,10 @@ static void btintel_pcie_remove(struct pci_dev *pdev)
+ 		return;
+ 	}
+ 
++	pm_runtime_forbid(&pdev->dev);
++	pm_runtime_get_sync(&pdev->dev);
++	pm_runtime_dont_use_autosuspend(&pdev->dev);
++
+ 	/* Permanently block all dump triggers and drain the workers before
+ 	 * tearing down. Must run before disable_work_sync(&reset_work) so
+ 	 * the disable counters stay >= 1 even after reset_work()'s
+@@ -5969,13 +5993,37 @@ static int btintel_pcie_thaw(struct device *dev)
+ 	return btintel_pcie_resume_event(dev, PMSG_THAW);
+ }
+ 
++static int btintel_pcie_runtime_suspend(struct device *dev)
++{
++	struct pci_dev *pdev = to_pci_dev(dev);
++	struct btintel_pcie_data *data = pci_get_drvdata(pdev);
++
++	if (test_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags) ||
++	    test_bit(BTINTEL_PCIE_RECOVERY_IN_PROGRESS, &data->flags))
++		return -EBUSY;
++
++	if (data->alive_intr_ctxt != BTINTEL_PCIE_D0)
++		return -EBUSY;
++
++	return btintel_pcie_set_dxstate(data, BTINTEL_PCIE_STATE_D3_HOT);
++}
++
++static int btintel_pcie_runtime_resume(struct device *dev)
++{
++	struct pci_dev *pdev = to_pci_dev(dev);
++	struct btintel_pcie_data *data = pci_get_drvdata(pdev);
++
++	return btintel_pcie_set_dxstate(data, BTINTEL_PCIE_STATE_D0);
++}
++
+ static const struct dev_pm_ops btintel_pcie_pm_ops = {
+-	.suspend = btintel_pcie_suspend,
+-	.resume = btintel_pcie_resume,
++	SYSTEM_SLEEP_PM_OPS(btintel_pcie_suspend, btintel_pcie_resume)
+ 	.freeze = btintel_pcie_freeze,
+ 	.thaw = btintel_pcie_thaw,
+ 	.poweroff = btintel_pcie_hibernate,
+ 	.restore = btintel_pcie_restore,
++	RUNTIME_PM_OPS(btintel_pcie_runtime_suspend,
++		       btintel_pcie_runtime_resume, NULL)
+ };
+ 
+ static struct pci_driver btintel_pcie_driver = {
+@@ -5983,7 +6031,7 @@ static struct pci_driver btintel_pcie_driver = {
+ 	.id_table = btintel_pcie_table,
+ 	.probe = btintel_pcie_probe,
+ 	.remove = btintel_pcie_remove,
+-	.driver.pm = pm_sleep_ptr(&btintel_pcie_pm_ops),
++	.driver.pm = pm_ptr(&btintel_pcie_pm_ops),
+ 	.dev_groups = btintel_pcie_groups,
+ #ifdef CONFIG_DEV_COREDUMP
+ 	.driver.coredump = btintel_pcie_coredump
 -- 
 2.56.1
 
