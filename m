@@ -1,73 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797583969;
-	b=DcfqfgG9hyri+gJEH8EiCudWRnEQ643v6w4MkppyirGj/C2UstvTCSPh2JmFSQo7Vrg7
-	 NZ1b9IZXwU04tjXvMIeKxTqQEINHwsEzsGSIXcYjef6HpdXNnzhaSU3pEAMbYNc50mRD+
-	 E+MHw3rBwN3vYvIheigKJM3jcYYumpnOjz9a10Em0TWmEtjC5KJrtrxpNV+aetfwbvVVY
-	 2CJCgE16yOigg092RKNq34iVENLepfaESiv4wQx9qgV2sxwpw4LPIvRFwciTucKKI0i1d
-	 HYNRvxU+3ZKc3M1Q66FE1nNR6vAN/X2Fg+cF1Bx2gj6UYCG6nVP/yi9l10KILNeSDlg==
+	t=1797584265;
+	b=Q3z0C9LvFnWgRvwpK7MYNBDzQqxWyaAg6iB1WoI17+g0jsihJ7A+oWmyUhnlfiHGX6as
+	 wDK2DHLi8nnHXVtwyKc7RvOWsCTBO/dJuhjOfzDVmcnfVk9ciKlvft/7NA+M48ToGQlIP
+	 +g6F1+xUf+/nMI+pJwybCE/Ruf8m8mMw4fD/swY3YTdIxPuinJsTzzwOGfzyGBNxLS+PH
+	 4V+X+LI/xbz+GJzCPBnmeP8QYKFPYmoeiFETZFyQkMPryIA6s2MfOSM67GjtbauXV1ZWw
+	 ksRaK5JjNMCPlzn6X3D89o7tN8+Vbgg2chdzToSqPYpJWiTYh5pVJxPgebhnb5iKtXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583969;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
-	bh=1j59MKFcnwv9IXCDnXuqs1OytRBR7vpCGwSbbA/R1tI=;
-	b=3nsqzZ+j0m8yuiIO4AFwt2AaRrU6OS0szPW2B/5LzGEe3TPwwSXtMFKID3/WVGqcU0Qs
-	 jwRpbzkkOBwLLHVfYfbbDrNx8wUG2JMNJFML7zhhgUYXJZ67/vgl3SVQuycxrHXUGtE6Q
-	 /q+XmEDtzDZeJbecsDkGHrB+emLURJQYEU7FS9Pm3EsL36ifeOr+gTfz7dZQyX4WL46yI
-	 7/4kWlmJ3mGjgWJ/MhGfDi2igxUINmZUr3IhGi6JjlB0/AzWKZcB4DgKIx12TsAbY2xEA
-	 hi5OAlVKd/5WoCWWknNjnP3IlXk5HsL4tSElzRokn38yda4UkVaOc6Q3xebC7mOQFmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584265;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=AMH2lJBzcObPCLI+GW7wqRYpZ2EgsLMTJByAsmgthz4=;
+	b=gEcemWUEEHIKdy8e3y+NCD4n8EzBWfjiwR2/4UrEPW3JeOa6zMP472rRTPWOkPPeMZLa
+	 cz8XRfXJNha67MtlTEwk1Fmdtyst3UnOq/6LRRlePI0x9DVoPDAoZ3PsPlID6krnisqmi
+	 ukCJt6u+rSkq9wwedzEoKJAB1O5P3WE0DTgcryCqcfoqo3TnbxF/HduZ+jhysVPTxpabo
+	 EgPY2IXrd3TEr0utezwoGTMT21P/H4JimfpQbKEXMcsAlGUHrfSkUJkZmrrjtKnLzVWno
+	 MQln1MgjK0+30b+eYCOZRiI9GIzh3VuQaE8lSFCJN7UFRUS9aD74BgO7OZ/UHGPc1Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="j0o1/eL0";
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=id8FgoMn;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB5B606A32D;
-	Fri, 18 Dec 2026 08:52:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BB5B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0278B606A32E
+	for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 08:57:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0278B606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=j0o1/eL0
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id DEF204E41A1B;
-	Fri, 18 Dec 2026 08:52:44 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 9A8796054E;
-	Fri, 18 Dec 2026 08:52:44 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A229F103C0FA5;
-	Fri, 18 Dec 2026 09:52:38 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797583963; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=1j59MKFcnwv9IXCDnXuqs1OytRBR7vpCGwSbbA/R1tI=;
-	b=j0o1/eL0NGa+YzBtbt9IMc0YorkRrLaiYZKePM86iXO13CmtIbTJSG8LCu8GeWcx+pVQPD
-	gDsAHFA6ByomFfqQ4RdZaoD4idfw2MrxejH0ulBps3Qj39xAHdzilO+C7skCumESUe8RpB
-	4rV3KzFXZBft5I5Cb1wjcs8Ti87Wyt9XU1nsDZ4gtOPvL4UL0+V9nKDkgK28sRUBCVPOOR
-	nsddPzdTaAA4EVMyPL3BpOUvdrBMl/nhBQg/pIpLcqqMQGD1h+P3rKcJ+/9neJNcept2DV
-	WNss/E3GjmnvQ5el+GyvV/W84R77hvNzdmlV5Q3qxru01I/QweMPR/xh/QwTrA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Yuqi Xu <xuyuqiabc@gmail.com>
-Cc: netdev@vger.kernel.org,  linux-bluetooth@vger.kernel.org,
-  linux-wpan@vger.kernel.org,  Alexander Aring <alex.aring@gmail.com>,
-  "David S. Miller" <davem@davemloft.net>,  Eric Dumazet
- <edumazet@kernel.org>,  Jakub Kicinski <kuba@kernel.org>,  Paolo Abeni
- <pabeni@redhat.com>,  Willem de Bruijn <willemb@google.com>,  Simon Horman
- <horms@kernel.org>,  Marcel Holtmann <marcel@holtmann.org>,  Luiz Augusto
- von Dentz <luiz.dentz@gmail.com>,  stable@vger.kernel.org,  Ren Wei
- <weir@nebusec.ai>,  xuyq21@lenovo.com
-Subject: Re: [PATCH net v2 1/1] 6lowpan: validate the headers used by IPHC
- compression
-In-Reply-To: <6be19a38bd72edf8a90f1d58b53ae9dc0ace8c1a.1797568681.git.xuyuqiabc@gmail.com>
-	(Yuqi Xu's message of "Fri, 18 Dec 2026 12:37:25 +0800")
-References: <cover.1797568681.git.xuyuqiabc@gmail.com>
-	<6be19a38bd72edf8a90f1d58b53ae9dc0ace8c1a.1797568681.git.xuyuqiabc@gmail.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Fri, 18 Dec 2026 09:52:37 +0100
-Message-ID: <87wlp7as2y.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=id8FgoMn
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8e07f81c279so1312813b3a.1
+        for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 00:57:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797584264; x=1798189064; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AMH2lJBzcObPCLI+GW7wqRYpZ2EgsLMTJByAsmgthz4=;
+        b=id8FgoMn5heUWozAzr9UHtb+lyZjrgpzesF3Hh9W4S16rizdZjDZg0tQozMRZleJuM
+         lOMNBcstWwHnicBfpy414tEXCUG/PnOjeTq4GiRUuJs65X2Idf9x1WgYt4IHDTx210PQ
+         TVsSK422XdNOEwWP+0Yc3wTiXO2QTZ8ScTzrQp/OjW9JQgmuazjhzX6C9fZXQczsG4Se
+         vGopKBialrLGDMgCDwu0Sg5Rl1rOROB6xU+JKvahogTSr2zVwrLc4QQkVGYsCTuungJZ
+         YxbjjVxFYHDi/iowevyFCMPt+LfZNg9C4NKTN4PZCXVm9F3JJ3cKKpr6Uk4QSGrbRmBO
+         +eJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797584264; x=1798189064;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AMH2lJBzcObPCLI+GW7wqRYpZ2EgsLMTJByAsmgthz4=;
+        b=u+ZwSKVoHtoSpto2f+wd7ZLOqNeUbuyqDHzc7tM9dTx9zQBzyHTh0aNXxXJeG3XoGG
+         XSUH3yp//poS+qHkfkoicixv9bPssWXOEjGzN9SETgCHbH+5M7er1Ol74M0kPGmrImWD
+         +EzMQtxAofYPimXn4KwZPV5W+qEg4YXM3cWdGsbfxsVbE0Uw1rr00uVR8Q+aEY7OZ/fX
+         AgiOwdANvWoi7epfG5roq/CSmpJRnuH94hIaM6ZOXxq4956eJKaCKa8OcDx0lYmJmL3i
+         RVnKZLhzy2ufhpJFCdUsymlJuPxXRjGseDkDwKOIiB1eEiiGEteDwHnBfSO+Nn1T9bxb
+         TZVw==
+X-Gm-Message-State: AB4q+uHP+qcWG8moAxqFxjxZQJnCQWX6g2udgBbR5K+Z0XL5j7a18CR8
+	dZk8xM/agFAsF60eMToZiXvELelBsVaeRTUaP7BKrhfjL2/ZQqxxdGvjHXik4g==
+X-Gm-Gg: AZFdTZdGWDZZLKmDzEluV6DqUtvcxvf/e09gm+/Sy4JrfaiaTqS43Hf0TpqgTqeXSC+
+	aHJhB/9A76uR+DnTFtgRJCocc1FkMtGQThVe7f8IxSl9YcKy+bSYBXpF87rQWWZYmtPDycH8CGO
+	Y1U+b1r9FKU//YIDbfZopR5pbFcSpsDEeU2l76oBrfXaUNIbWqJ4658Vjxx4oYZ2r260x5ETSUp
+	xvq/KIshH7TFdQSussDJHwo3XHy+/kYNSEKG4LBQa7AI1gU7xPPFKAujfY6dOlWM1ohJLMvzMdX
+	3vkLNhVdFFMoKO0HpS7FpeURDGaeukTUTiaSTRC2qeseFDp8e2A7A6Bx6L1izh1CiEElufOeRuT
+	M8sVvT/uzFK2cFoguyoPf2MUUXbSU6ST+DzgTQxO4i0emu+1ceUqk4WuqmA0PeshVf92n2saIB9
+	fXP3JlGhv3C6wv8LBMdi9B4iKqZNR3QTVDX8+ZG9KCGE4NE4bvc0aUECSyN0TevLfSFluLsC6HH
+	JUuJknO5bJ1fh6/NklFh/xrweAZrD7+9sPuDXMYd69vra6Na7f16mQvfemOWY4yZ8wzzlOxc5RU
+	PdQj3Mr5sjdD5G+sVe78FKDOt2Yo+EJ/ams2Ru7sOFvImd/pT+i6n34RMuDK/VIC01X0R0ikXZZ
+	iKg+zq7TCge6esO93U6ARh3xs2E7NkjfyZrBzdw==
+X-Received: by 2002:a17:90a:1c0f:b0:3b9:7019:b7db with SMTP id 98e67ed59e1d1-3b97019b911mr2778705a91.52.1797584264210;
+        Fri, 18 Dec 2026 00:57:44 -0800 (PST)
+Received: from odyssey-jamsil-ubuntu ([211.219.70.231])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d79cdsm20662523a91.4.2026.12.18.00.57.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 00:57:43 -0800 (PST)
+From: dean lee <pqzmggg@gmail.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: dean <pqzmggg@gmail.com>
+Subject: [PATCH BlueZ] device: Don't remove storage of merged duplicate
+Date: Fri, 18 Dec 2026 17:57:35 +0900
+Message-ID: <20261218085735.341931-1-pqzmggg@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -77,36 +92,73 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-On 18/12/2026 at 12:37:25 +08, Yuqi Xu <xuyuqiabc@gmail.com> wrote:
+From: dean <pqzmggg@gmail.com>
 
-> lowpan_header_compress() parses the IPv6 header without checking that it
-> is present in the linear area.  The NHC compression path also reads and
-> pulls the transport header without ensuring those bytes are linear.  A
-> 40-byte IPv6 frame with nexthdr UDP therefore makes udp_compress() read
-> past the end of the frame and encode those bytes into the IPHC header.
->
-> Make the IPv6 header linear before parsing it, require the transport
-> header to be linear before taking the NHC path (falling back to the
-> inline nexthdr encoding otherwise), and set the transport header to the
-> position directly after the IPv6 header before calling the compressor.
-> For AF_PACKET SOCK_RAW frames, which can reach compression with a
-> non-zero network offset, drop the link header first.
->
-> Validate the IPv6 header in the Bluetooth transmit path before
-> setup_header() reads it.  Propagate compression errors from the
-> ieee802154 and Bluetooth callers, and subtract the dropped link header
-> from the ieee802154 datagram size used for fragmentation.
->
-> Fixes: 44331fe2aa0d ("IEEE802.15.4: 6LoWPAN basic support")
-> Fixes: 3bd5b958c2a2 ("6LoWPAN: UDP header compression")
-> Fixes: 55441070ca1c ("Bluetooth: 6lowpan: Fix memory corruption of
-> ipv6 destination address")
+A device first discovered over BR/EDR and then over LE with a resolvable
+private address has two device objects until its IRK is distributed and
+new_irk_callback() merges them. The merge does not free the duplicate:
+it keeps its BR/EDR link and, when it is temporary, its disappear timer.
 
-Still there? The rest of the commit looks much better.
+When the temporary duplicate is removed, by that timer or when discovery
+stops, btd_adapter_remove_device() removes it with remove_stored set,
+and device_remove_stored() deletes the storage directory and the cache
+entries of its address. That is the identity address of the merged
+object, so the keys of the bond just created are deleted. Nothing tells
+the kernel, which keeps using the keys until bluetoothd restarts; after
+that the device is no longer paired.
 
-With this dropped (unless relevant, but I don't think so),
+This happens when pairing a dual-mode phone that advertises with an RPA
+while GNOME Settings runs BR/EDR inquiry and LE scanning together. With
+current master the duplicate was removed 21 seconds after the merge,
+the info file was left without LinkKey, LongTermKey and
+IdentityResolvingKey, and after a restart no keys were loaded for the
+phone and it was no longer paired. With this change the keys stay and
+the phone reconnects after a restart.
 
-Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Mark the duplicate as merged and leave the storage alone when removing
+it, since it belongs to the merged object from then on.
+
+Fixes: d9294d644930 ("core: Add support for merging duplicate device object data")
+---
+ src/device.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/src/device.c b/src/device.c
+index 2d385ed04..062c99011 100644
+--- a/src/device.c
++++ b/src/device.c
+@@ -245,6 +245,7 @@ struct btd_device {
+ 	GSList		*pending;		/* Pending services */
+ 	GSList		*watches;		/* List of disconnect_data */
+ 	bool		temporary;
++	bool		merged;			/* Merged into another object */
+ 	bool		connectable;
+ 	bool		cable_pairing;
+ 	unsigned int	disconn_timer;
+@@ -5542,6 +5543,12 @@ void device_merge_duplicate(struct btd_device *dev, struct btd_device *dup)
+ 	dev->vendor = dup->vendor;
+ 	dev->product = dup->product;
+ 	dev->version = dup->version;
++
++	/* The storage and the keys are keyed on the identity address that
++	 * dup shares with dev, and belong to dev from now on, so removing
++	 * dup must leave them alone.
++	 */
++	dup->merged = true;
+ }
+ 
+ uint32_t btd_device_get_class(struct btd_device *device)
+@@ -5731,7 +5738,7 @@ void device_remove(struct btd_device *device, gboolean remove_stored)
+ 			store_device_info_cb(device);
+ 	}
+ 
+-	if (remove_stored)
++	if (remove_stored && !device->merged)
+ 		device_remove_stored(device);
+ 
+ 	btd_device_unref(device);
+-- 
+2.53.0
+
