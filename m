@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797591615;
-	b=u+AUkalfyUbNDmznMFZQdg/zUu6jN4yvNqzltpRsNrcYEAMz7p7MoHuy2gjHM3Vjuj6H
-	 hymDDZYVFj+YsQBwHta2UyiSR86IwSTOe0Wj13f5K9bspm7n+fMMJCaREkVN4OBIAmkyJ
-	 HfoRtei6yDIK5s0P3YytzDEN9EdTC7COmFNILnepEQImxzXzvPn0f/seCLdsfg6GsC+5B
-	 1a55RvBMfYvRLGu6/LcZRrVX4L8jdEQE6ug0+ivnifIfAuaOHXwN7OLjthDzNZyGhu3DL
-	 jVRHR38lIUMatRj12Iz3x9ATQvV3NeBpISwtvtfKrR+n/i8nHzgRwIfdMkvYoEtnrgg==
+	t=1797591616;
+	b=M/Y2aDQW5ZopCe+YYyN15SH9qr1tqLX9Nv+wzp9trfgMdqwsht1vvM3E9Sax/zSJp7w/
+	 g+QYUWmvGk01iS+Kn8xoYiFDWkh6R4Wg0PBzj7B+B+msQmQXp/2tFslgVoxwfGHJ+x9Ta
+	 k0UIZF6Iq3UJSqXZ8eHuEyjlMqc6APL9lKCBK0W+k73+AeALoPcOktIjOdIiaOvi8N9N9
+	 3MoDmqgJOnsp56GtUqkHfoclYFQI9M/5rVAiYTcWFS81wLpnTbmt70EwJZOunUeRrErAe
+	 GEQ3X/0TPE708HdOF7ndPRfcsXO/I+TcR+F7w2U7Oav1GOd/Tq+vgRHj7F8/mGoYi0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797591615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797591616;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=7f+dP8XAPuAyj0HFh7Xh2TvHPnbPTzxJl3ypwhvg8zQ=;
-	b=pLicmoxqwy6R6VBQ2BNGYyNfJ7EBQeiEci3U0EqyX5ypvMUq9TDznb9i8atHkOYWz3T4
-	 te2LRb7H27KNYd3UuDHAQeoYnFB8BELIm7fv2xrwXVF3N7LH/EzVi6URB3KKsC9WPahAI
-	 iJyIwrqLDrBZQMZoVnPtgQXzYV8iQTpC4XniNxbBlIKN1kx8DQ0um9c3xOCVR4BhX0D0n
-	 f6kmBasVkfNeBi2ueERY2hNkIO+Jh6wlFFTn9X6kZesajjc6MJYL0b9fsWwyg3hH3qewc
-	 aqFCOfKAerkD2brcb73Qqw/GyylxVU2Ls29R2Vx6iEvomWOACnpGCZYQiB6+KbHBIsg==
+	bh=G5zaRbHdKAFO4Toz6KrfGRFLnQ7CGo42bmfVDWKa1h4=;
+	b=HLM7pfmPExxh/AmuDebbfIP+/AKcTQUZHJ3H3KJ1oFgc/lCWOJefETGzBwsIDccqYgLM
+	 LQuJml2cThepakV0D1YZhlZUHBbo8+/tMEGTRnot+cOPm4d+JUemB6tUGkGFRZj/zkOJq
+	 gi6Nv47lmfxzjqstMq66mXBW8qLVB65CDTp32t70Oxg+1yA6vX/IePWgywVwdbqy3XXiB
+	 Lvc66dXl6WZ6zxfGj/zW69eI6nZCyv6me3c2Eu/XTcRwYRPkez57pE7Xy7IMcJFCJNMXy
+	 Uo0ykMpZ3xAYtvL0NiLN+3KVkQ50068G+pFgbBnBHY8gDmx2RLcizkA9Qk6ttbC2WdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=streamunlimited.com;
 	spf=pass smtp.mailfrom=streamunlimited.com;
-	dkim=pass header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=eJZiSwIl;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=zQRrOJze;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE415606A337
-	for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 11:00:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE415606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5217F606A336
+	for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 11:00:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5217F606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=streamunlimited.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=streamunlimited.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=eJZiSwIl
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so4466905e9.0
-        for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 03:00:14 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=zQRrOJze
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso4460645e9.0
+        for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 03:00:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=streamunlimited.com; s=google; t=1797591613; x=1798196413; darn=vger.kernel.org;
+        d=streamunlimited.com; s=google; t=1797591614; x=1798196414; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7f+dP8XAPuAyj0HFh7Xh2TvHPnbPTzxJl3ypwhvg8zQ=;
-        b=eJZiSwIlFIzVZCBZ1zrz5I4gXnQvHtY1XXf1qoJmX9Y5jcnCeYhldUlKtYU4daqSMN
-         6xvVSivMtQxx3CEGs3Ef2ETo9330iMoGMKLNux9BJtsK7hYw0Dk4ZF1P4buCoyl+D8SZ
-         4JAjGr5j8TD2HpdVYFUKjho3MefJtwS99Pe3g=
+        bh=G5zaRbHdKAFO4Toz6KrfGRFLnQ7CGo42bmfVDWKa1h4=;
+        b=zQRrOJzeK/t2/WhiihnU8zucd8z4IhYEYizp+KoXBcHzxSmCSrVAtuRAssOtqYiGGY
+         P0YP6W8Dy1uFJUV1ip211L9qHDzzNwngR0scqzE1iqcfXKDeDtHlmSFZXyvDdN0I6GaF
+         uackqTYv5LPhR9iFWcFQnRUwFoLofaNo4ynac=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797591613; x=1798196413;
+        d=1e100.net; s=20260707; t=1797591614; x=1798196414;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7f+dP8XAPuAyj0HFh7Xh2TvHPnbPTzxJl3ypwhvg8zQ=;
-        b=huayEZrlMZUCDRZ0woJVDyMhVfjVdHyE8UWLdBasev1COvueTbbB12gljBxrUAiaBP
-         WdBrIhCde0j0NT4M35QzE+t8hbsEhovoNiF6ChpOpnPif3numvzntm3I0VOHCsTeTkts
-         rzz3WTnqtzQ5/fxOA0TwmXYaL+e8qLeQws2m/F3uJtlIsskWFcFdKuH3EUSSF6ISYl7W
-         WYG9MiBFpvdaAY4nSGskIOK2rskidb1k/rP0/JyWOXWfVyXtKKPbpM4v2LTYEx50RMel
-         EnwI3iGq5ewyi0owDCkHV3Ta98BLf0XdfVJoVy6/r06xQBBKyed49xhr2tIeMnF8ZN3P
-         mwDA==
-X-Gm-Message-State: AB4q+uH6jEt7EGJal1GG4H1/j3Pk77EFFlklLYMHPb17OHmmP0we1q7/
-	O5Yg2sYnkQdgPBTg5D9T05vn4MpLSqZUKZZpaFl7lLrq2LMaCtR43pLZNaZrbPwtPAl8gEf75gw
-	j78BocAU=
-X-Gm-Gg: AZFdTZftLsJLqZHJUFCLeao8z6tR6Q85c8AZTrLOQNyCV5gAcYQK9ltFjYdI7rWOReb
-	i7ZnqAxWhQq2KWk2hXIU/IgU3LYbLqtb8NiOQbYmLj+AVRWfYmQjiu3m1lD2zPynzY9HV5krryW
-	3qVwv/KzddFtwL7LY2MfJC9vyh68KV6qFEF5iEMMECMOjd1zVaDebjZYNYTKTVR07hHZWB8XBYW
-	Sb0ua9hkDn7IqVayYi8/KPpP166sHfPEHymECkvZ9h2yDTGakVo8wo7D91pDQkPjLshu5OPHo1E
-	wm8NjBK4PBxKUHhbOb8Np05tuouLn1zQve5enoWJ2MM8x8nDfTo4f8cZH1FncZ9+CHgFHh+W6dJ
-	Ipz2EAvwB2PBBgx58KeC4v1nxmNXQzUdySuPTpjT5OiXVGzcE3JJmQHNZ9EwLuFZEmIzdOscEH0
-	lOEHUhd52KlvUcANP/1y4+M55/q5cqp/M4x4gYIjrZJhQvvQb6gaAshFQY8iGsECnnU3Aju9vAA
-	t1C+y5ustHo8cMliwyK2t56u1wP5jd4kmA2AOyqNi34HEtzpUKns+AJs8Rb20NW3kwHFWVGlT/t
-	15ZnFi0RWPIIvcHcXzBl97UCpn5WdT2+PcYcAsg1o/empuiznhkAqNBttcVaYcPD+B8p2YRRjOv
-	cmQELQYmDHJYEDr0DiEfKbZ2yVkRMCpSz
-X-Received: by 2002:a05:600c:4e8a:b0:4bd:95ad:c44a with SMTP id 5b1f17b1804b1-4bd9e0f30a4mr82857765e9.5.1797591611896;
-        Fri, 18 Dec 2026 03:00:11 -0800 (PST)
+        bh=G5zaRbHdKAFO4Toz6KrfGRFLnQ7CGo42bmfVDWKa1h4=;
+        b=g+6oOM1VJNJfuLxesj9juPMyih7rSjtVGp9Xx5ek9N8daRJsiXDJ7uMe925IhJK6tO
+         pME8Zv5BKI6k2S0080NIlEl0NBzthG8fLhqsU0v2EWupmWr00pBXAnGYA5g1v98y0vpv
+         MTWagYQbj4Z0MM8VAaAXHVTP6wksDbK/7QJ61cBxAsNWNsgIJKwKVxgJOfxV9aftGpU0
+         bes1wrD2Kz1be51TgnIpsgYRc1G81O6Ziqar4Pkq1ptnlXlbfb2C3dX2go4jQJ6ME8Vq
+         gA5UyMDNH734riSTpbtEXto3k3nuw/8C1fViIPnGbrLGCmz+dhIU6mCmv4SAkvVTWYIs
+         2lOA==
+X-Gm-Message-State: AB4q+uGThhFrEB2f5E+0vynugbki15zvR6y+2sGIEzOENAcLyVe7Telp
+	IeQ7PJnOynHVxhXuDSMfj1RFWMdpbe5luTzFjEwGMAjLevr+MAeCvNSmm6l7h6M/SNe4nIhN2r0
+	V8RPKxTQ=
+X-Gm-Gg: AZFdTZcvsT0VtxaXGGMyOSV2v0EltG6+QOYB6D8lVk8X/30Wh5dpD2ttXbSi/hDapTF
+	MU87ahIJ6QPVj3bHz1joV0ktMvFJAkM55QH+/sGb6TSpT32AdBp0acEZSpOIgG0/H3u3BQKAK1c
+	eHGcQ3YgzOAbje91abMoFLPfTVmYWl9oOZjVuPoGs0RDM1r/ZYDccCdq/LDxk898OuYln7cXvsI
+	9BYAy30fdRl/G5vv7qxv6vTkUKwCWbbb0jMAcmCFTcgHzxpqflUssKRbPuXUS60MAPuI+1e85re
+	xuMSV5dhj9O+jOqGn+jirbUwik64DwV47Gltz/bbVTrb2LIe3ODOcqaB9LFh8nweN74NfgVcUJp
+	s4ZXGnwMQ5GSwEJ31wY7yeskB/qvNxJxGn4Eap9R7+WPQhIvkJSza9RGfX1Xnn1BC+OgvcRUMbf
+	sf6nt6lyXnbSVXnJ2PUbPEkd3WKrcWgrdJHc74RCZKTpTZWiCMjKjE/R6VbbMpK+RUfafSfQW+G
+	4a033YxhydJdl2uV2BzFoJhlX3BnUapyWtaC+wlgZNJkNz6VhWjxk0hC1dHFDUi83mqe5JMCGty
+	2nYCVv63FRiWWhG5XhVIkJGKxh4LmdMM5W/sOZX+zhIEWsfF+pNqjsUhQ4rluPo4NJU5wVW889l
+	rz+nDinIRqACiB40nGg==
+X-Received: by 2002:a05:600c:524f:b0:4bd:999d:9a99 with SMTP id 5b1f17b1804b1-4bd9e10c444mr80288135e9.8.1797591612702;
+        Fri, 18 Dec 2026 03:00:12 -0800 (PST)
 Received: from SMI-ubuntu.tail1789c7.ts.net ([2a01:390:0:101:bd00:e501:55a0:c064])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd2b3dsm281581245e9.13.2026.12.18.03.00.11
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd2b3dsm281581245e9.13.2026.12.18.03.00.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 03:00:11 -0800 (PST)
+        Fri, 18 Dec 2026 03:00:12 -0800 (PST)
 From: Simon Mikuda <simon.mikuda@streamunlimited.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: Simon Mikuda <simon.mikuda@streamunlimited.com>
-Subject: [PATCH BlueZ v2 2/3] shared/gatt-server: Fix use-after-free of disconnected channel
-Date: Fri, 18 Dec 2026 11:59:51 +0100
-Message-ID: <20261218105952.1392663-2-simon.mikuda@streamunlimited.com>
+Subject: [PATCH BlueZ v2 3/3] unit/test-gatt: Add test for disconnecting with a pending read
+Date: Fri, 18 Dec 2026 11:59:52 +0100
+Message-ID: <20261218105952.1392663-3-simon.mikuda@streamunlimited.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218105952.1392663-1-simon.mikuda@streamunlimited.com>
 References: <20261218105952.1392663-1-simon.mikuda@streamunlimited.com>
@@ -96,206 +96,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A request that waits for a D-Bus application is still pending when the
-device disconnects, but its channel is freed. When gatt-db times out,
+Cancel a read after its bearer is disconnected. Without the previous fix
 the error response is sent on the freed channel.
-bluetoothd built with --enable-asan reports:
 
-  ERROR: AddressSanitizer: heap-use-after-free
-    #0 bt_att_chan_send_error_rsp src/shared/att.c:2026
-    #1 read_complete_cb src/shared/gatt-server.c:979
-    #2 pending_read_result src/shared/gatt-db.c:154
-    #3 read_timeout src/shared/gatt-db.c:2243
-  freed by thread T0 here:
-    #0 free
-    #1 disconnect_cb src/shared/att.c:712
+The test ends with a hang up, so don't take the next PDU for it in
+test_handler.
 
-To reproduce, leave a read unanswered and disconnect.
-
-On the server, in bluetoothctl:
-
-  gatt.register-service 0x1234
-  yes
-  gatt.register-characteristic 0x2a3d read,authorize
-  0x01
-  gatt.register-application
-  advertise on
-
-On the client, in bluetoothctl:
-
-  connect <server>
-  gatt.select-attribute 2a3d
-  gatt.read
-  disconnect
-
-The report comes 5 seconds after the read.
-
-Keep a reference to the channel in the pending operations. Read
-Multiple, Prepare Write and Execute Write didn't hold one to the server
-either.
-
-Fixes: 76d63c91b27a ("shared/gatt-client: Add support for EATT features")
 Assisted-by: Claude:claude-opus-5-5
 ---
- src/shared/gatt-server.c | 47 ++++++++++++++++++++--------------------
- 1 file changed, 24 insertions(+), 23 deletions(-)
+ unit/test-gatt.c | 48 ++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 46 insertions(+), 2 deletions(-)
 
-diff --git a/src/shared/gatt-server.c b/src/shared/gatt-server.c
-index ba1609a33..40efad143 100644
---- a/src/shared/gatt-server.c
-+++ b/src/shared/gatt-server.c
-@@ -383,6 +383,7 @@ error:
+diff --git a/unit/test-gatt.c b/unit/test-gatt.c
+index abb0de9cc..de6dfe1ad 100644
+--- a/unit/test-gatt.c
++++ b/unit/test-gatt.c
+@@ -485,14 +485,14 @@ static gboolean test_handler(GIOChannel *channel, GIOCondition cond,
+ 	ssize_t len;
+ 	int fd;
  
- static void async_read_op_destroy(struct async_read_op *op)
- {
-+	bt_att_chan_unref(op->chan);
- 	bt_gatt_server_unref(op->server);
- 	queue_destroy(op->db_data, NULL);
- 	free(op->rsp.iov_base);
-@@ -598,7 +599,7 @@ static void read_by_type_cb(struct bt_att_chan *chan, uint16_t mtu,
- 		goto error;
- 	}
- 
--	op->chan = chan;
-+	op->chan = bt_att_chan_ref(chan);
- 	op->opcode = opcode;
- 	op->server = bt_gatt_server_ref(server);
- 	op->db_data = q;
-@@ -828,6 +829,7 @@ error:
- 
- static void async_write_op_destroy(struct async_write_op *op)
- {
-+	bt_att_chan_unref(op->chan);
- 	bt_gatt_server_unref(op->server);
- 	free(op);
- }
-@@ -918,7 +920,7 @@ static void write_cb(struct bt_att_chan *chan, uint16_t mtu, uint8_t opcode,
- 		goto error;
- 
- 	op = new0(struct async_write_op, 1);
--	op->chan = chan;
-+	op->chan = bt_att_chan_ref(chan);
- 	op->server = bt_gatt_server_ref(server);
- 	op->opcode = opcode;
- 
-@@ -1015,7 +1017,7 @@ static void handle_read_req(struct bt_att_chan *chan,
- 		goto error;
- 
- 	op = new0(struct async_read_op, 1);
--	op->chan = chan;
-+	op->chan = bt_att_chan_ref(chan);
- 	op->opcode = opcode;
- 	op->server = bt_gatt_server_ref(server);
- 	op->mtu = mtu;
-@@ -1080,6 +1082,8 @@ struct read_mult_data {
- 
- static void read_mult_data_free(struct read_mult_data *data)
- {
-+	bt_att_chan_unref(data->chan);
-+	bt_gatt_server_unref(data->server);
- 	free(data->handles);
- 	free(data->rsp.iov_base);
- 	free(data);
-@@ -1170,10 +1174,10 @@ static struct read_mult_data *read_mult_data_new(struct bt_gatt_server *server,
- 	struct read_mult_data *data;
- 
- 	data = new0(struct read_mult_data, 1);
--	data->chan = chan;
-+	data->chan = bt_att_chan_ref(chan);
- 	data->opcode = opcode;
- 	data->handles = new0(uint16_t, num_handles);
--	data->server = server;
-+	data->server = bt_gatt_server_ref(server);
- 	data->num_handles = num_handles;
- 	data->cur_handle = 0;
- 	data->mtu = mtu;
-@@ -1347,19 +1351,13 @@ static void prep_write_complete_cb(struct gatt_db_attribute *attr, int err,
- 			!util_iov_pull_le16(&iov, &offset)) {
- 		bt_att_chan_send_error_rsp(pwcd->chan, BT_ATT_OP_PREP_WRITE_REQ,
- 					handle, BT_ATT_ERROR_INVALID_PDU);
--		free(pwcd->pdu);
--		free(pwcd);
+-	pdu = &context->data->pdu_list[context->pdu_offset++];
 -
--		return;
-+		goto done;
+ 	if (cond & (G_IO_NVAL | G_IO_ERR | G_IO_HUP)) {
+ 		context->source = 0;
+ 		g_print("%s: cond %x\n", __func__, cond);
+ 		return FALSE;
  	}
  
- 	if (err) {
- 		bt_att_chan_send_error_rsp(pwcd->chan, BT_ATT_OP_PREP_WRITE_REQ,
- 								handle, err);
--		free(pwcd->pdu);
--		free(pwcd);
--
--		return;
-+		goto done;
- 	}
- 
- 	if (!store_prep_data(pwcd->server, handle, offset, iov.iov_len,
-@@ -1367,15 +1365,15 @@ static void prep_write_complete_cb(struct gatt_db_attribute *attr, int err,
- 		bt_att_chan_send_error_rsp(pwcd->chan, BT_ATT_OP_PREP_WRITE_REQ,
- 					handle,
- 					BT_ATT_ERROR_INSUFFICIENT_RESOURCES);
--		free(pwcd->pdu);
--		free(pwcd);
--
--		return;
-+		goto done;
- 	}
- 
- 	bt_att_chan_send_rsp(pwcd->chan, BT_ATT_OP_PREP_WRITE_RSP, pwcd->pdu,
- 								pwcd->length);
- 
-+done:
-+	bt_att_chan_unref(pwcd->chan);
-+	bt_gatt_server_unref(pwcd->server);
- 	free(pwcd->pdu);
- 	free(pwcd);
- }
-@@ -1422,10 +1420,10 @@ static void prep_write_cb(struct bt_att_chan *chan, uint16_t mtu,
- 		goto error;
- 
- 	pwcd = new0(struct prep_write_complete_data, 1);
--	pwcd->chan = chan;
-+	pwcd->chan = bt_att_chan_ref(chan);
- 	pwcd->pdu = util_memdup(pdu, length);
- 	pwcd->length = length;
--	pwcd->server = server;
-+	pwcd->server = bt_gatt_server_ref(server);
- 
- 	status = gatt_db_attribute_write(attr, offset, NULL, 0,
- 						BT_ATT_OP_PREP_WRITE_REQ,
-@@ -1472,8 +1470,7 @@ static void exec_next_prep_write(struct exec_data *data, uint16_t ehandle,
- 	if (!next) {
- 		bt_att_chan_send_rsp(data->chan, BT_ATT_OP_EXEC_WRITE_RSP,
- 								NULL, 0);
--		free(data);
--		return;
-+		goto done;
- 	}
- 
- 	attr = gatt_db_get_attribute(data->server->db, next->handle);
-@@ -1501,6 +1498,10 @@ error:
- 
- 	bt_att_chan_send_error_rsp(data->chan, BT_ATT_OP_EXEC_WRITE_REQ,
- 								ehandle, err);
++	pdu = &context->data->pdu_list[context->pdu_offset++];
 +
-+done:
-+	bt_att_chan_unref(data->chan);
-+	bt_gatt_server_unref(data->server);
- 	free(data);
+ 	fd = g_io_channel_unix_get_fd(channel);
+ 
+ 	len = read(fd, buf, sizeof(buf));
+@@ -2082,6 +2082,42 @@ static void test_server(gconstpointer data)
+ 	create_server_context(data);
  }
  
-@@ -1561,8 +1562,8 @@ static void exec_write_cb(struct bt_att_chan *chan, uint16_t mtu,
- 	}
++static void pending_read_cb(struct gatt_db_attribute *attrib, unsigned int id,
++				uint16_t offset, uint8_t opcode,
++				struct bt_att *att, void *user_data)
++{
++	/* Never completes */
++}
++
++static void pending_disconnect_cb(int err, void *user_data)
++{
++	struct context *context = user_data;
++
++	/* Cancels the pending read */
++	gatt_db_clear(context->server_db);
++
++	context_quit(context);
++}
++
++static void test_server_disconnect_pending(gconstpointer data)
++{
++	struct context *context = create_server_context(data);
++	struct gatt_db_attribute *service;
++	bt_uuid_t uuid;
++
++	bt_uuid16_create(&uuid, 0x1800);
++	service = gatt_db_add_service(context->server_db, &uuid, true, 3);
++
++	bt_uuid16_create(&uuid, GATT_CHARAC_DEVICE_NAME);
++	gatt_db_service_add_characteristic(service, &uuid, BT_ATT_PERM_READ,
++						BT_GATT_CHRC_PROP_READ,
++						pending_read_cb, NULL, NULL);
++	gatt_db_service_set_active(service, true);
++
++	bt_att_register_disconnect(context->att, pending_disconnect_cb,
++							context, NULL);
++}
++
+ static uint8_t server_authorize_cb(struct bt_att *att, uint8_t opcode,
+ 					uint16_t handle, void *user_data)
+ {
+@@ -5612,5 +5648,13 @@ int main(int argc, char *argv[])
+ 			raw_pdu(0x12, 0x03, 0x00, 0x01),
+ 			raw_pdu(0x01, 0x12, 0x03, 0x00, 0x0f));
  
- 	data = new0(struct exec_data, 1);
--	data->chan = chan;
--	data->server = server;
-+	data->chan = bt_att_chan_ref(chan);
-+	data->server = bt_gatt_server_ref(server);
- 
- 	exec_next_prep_write(data, 0, 0);
- 
++	/* A second request while one is pending disconnects the bearer */
++	define_test_server("/robustness/disconnect-pending-read",
++			test_server_disconnect_pending, gatt_db_new(), NULL,
++			raw_pdu(0x03, 0x00, 0x02),
++			raw_pdu(0x0a, 0x03, 0x00),
++			raw_pdu(),
++			raw_pdu(0x0a, 0x03, 0x00));
++
+ 	return tester_run();
+ }
 -- 
 2.43.0
 
