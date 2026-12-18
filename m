@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614715;
-	b=uVQLj+42X9JPI9OB0Sc3xnjZ8Q3UBaSNC6U4pJcDWQvRFCDW6a3s1mijTSajIygCsXi3
-	 ZMvz122H8Ht7FperQcuV+jiwqobcSUP5xPctxUiWFqcylg/+iDP/FniQilaDgYIqK+u65
-	 qwqGJeEgrizMvdFoFflMN/iO8owvcrebKjYgjWSvjvFwT9zxP3oHE5kq1AStzj7rspSmx
-	 SMT2DLudO86Cbu9Gfu386xrAFNarxXl1sEBn42GYcNO4cGbH70J9iG4CY4JXia+T8382n
-	 89gz7s24//n/xmpHz2s4olRuBL9J4U8ju4gIpvwAPI/Qhy/5JjfJBJg6wdnoOtVabWg==
+	t=1797614716;
+	b=Y/qZvPYBHMhYEqujjjfcPJdkskwtVOTR//har0gwdFLoTHW2RQs3ucXHiXJo9gqCxiek
+	 Fg6kRoXaEBBMnpEuyx9kMgpv3LpkjVJYrlGt9S4ZRAPST0CUCqv6gCc7vZMOGgm7lPZQf
+	 YOpTCN+cEYbwm0WEl1T4/v3YQT/zidir48XUDGGQRCWWXqQh6TND1DrdJwAWQDwK5D7Yl
+	 5BNaWCodr9/hL9FgJ/zZbJ9tZm87GW2MBizef/psUw8Zzh1hKnymzkljeRkhiuYYhdUmG
+	 EXDr3xe4nU7fyIw2h5HupOaopPMTWd+oeM6wnZgp9cv4EujHKx80AIVBuF0wpYqB3vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614715;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797614716;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=dRn31JmNsXT8r2zcil9kdANQhon8I+azA3UyL3UuQVo=;
-	b=l4BxmzLYC5CVpNGuxWPLSe23eEvr6UYrYnFhf0DDriz5/uHlNYydQeCHJSqOMfbTNB+n
-	 /rW6Aka+qiuUXb+8IDg54D8bf6CA9mbFAW1pSfbMJQKieA3Yoe6Hd+P2SUfzavYgPS5cR
-	 WzKYYQCaegU+Kmd5VU7qY+tBuWVP2ohijVkQI9sdZqnmWFcnUv1oXe6Q7vew1RCliwoPe
-	 IqDXqeaz0o8Yi2KW2vRTA4POw6gqHBdupn9JdYSDAP0pVVuM7DC+ziU1tpgKFxymwxYc5
-	 QpzPZDvjXlhfV7H6k6Y1KZNwv84FYDGZwSOfskogdlb1PfYPucmWVzoK/jyZvo2mmsA==
+	bh=OYgDSszwsZkhVNzdqkwT3+n2dg0j+zoBeCcWOTiLEDc=;
+	b=k6Y1u6pqNG2s2mjTecCeuMCdvpAoWoKXjkw37YfHt2zpH1i5/7su4IRqY5/44rW62Yyn
+	 z0l3zapAa6JVZROWBm5tpnqrVk7ncFQEoXSS9D2U2juhn0Jd7Jvu1DRSqkAIZM1T3jLxJ
+	 4Mxcf9OphaPXLDnRtyr82UXjF0wrRZGTCu6o/ZvyL3pWdsDgT65643/uP61aVWlj8Y1NV
+	 2SdPEgXFxx0A7xP4PlUDTZ2VT5QbLcexz+l3b13Ozfpo05rSvH1/X8aiRHAgYeLdHM4Hd
+	 H46ro+wG923w83lZP87m+yMOGeoCfpbIRxxbgc7eHIjrtldEBZcEt5H/Fhfas2VAmqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wv2mfCii;
-	arc=none smtp.remote-ip=209.85.217.50
-Received: from mail-vs1-f50.google.com (mail-vs1-f50.google.com [209.85.217.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DUb847Zg;
+	arc=none smtp.remote-ip=209.85.222.51
+Received: from mail-ua1-f51.google.com (mail-ua1-f51.google.com [209.85.222.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2D2E606A337
-	for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 17:25:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2D2E606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A528B606A32E
+	for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 17:25:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A528B606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wv2mfCii
-Received: by mail-vs1-f50.google.com with SMTP id ada2fe7eead31-7dd7d7a42dcso597675137.3
-        for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 09:25:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DUb847Zg
+Received: by mail-ua1-f51.google.com with SMTP id a1e0cc1a2514c-99e145569c6so471150241.2
+        for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 09:25:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797614714; x=1798219514; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797614715; x=1798219515; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=dRn31JmNsXT8r2zcil9kdANQhon8I+azA3UyL3UuQVo=;
-        b=wv2mfCii2kDMc2oVguTAJ7kdnRcsEhKaUHc4jyMRo3tq+yZrbzoYYUViNG55Sii2/T
-         FlNBWEyWPq3aiS+KGANpE8EwPAXf8xhEszohaDg/tLmb42f4ejI5FRLHHKtntg4zNdQ7
-         jm7g2n9YXKdeeHV+/N/wtzizE9ZnlNpHnYfvIEK3KVTisWHDkhynLUJ4Q1U3Im0TeLrF
-         oMaUeEmIHZYJAFBRvK5UaecbW1O4thp/aiZZ+U9gKQVN5XXPxzzp1qFB+eEbCSscgve3
-         5sjqw85mIfdBBsQ/8P/9N1xDKyeT9G3FrkdlmEuB8X+bNh87heT6vd19ck8vHt8ARnyN
-         hm7w==
+        bh=OYgDSszwsZkhVNzdqkwT3+n2dg0j+zoBeCcWOTiLEDc=;
+        b=DUb847ZgKk2L5HTG3DFh+LcpGmMsQwYq42Jq7Skr3hw8qL8ciX2rllt7IVlJYIzi5z
+         V68eEFSHndF5XJDnweXzRYNxiOqkG2AQJzEVz6rcUQtPQBUkuSTuW8d/y9t7q+8gTERB
+         c/IYlWNXYVWlBfMu7Iq7iF18ylnmWvnEMikpjMER0vqgOWhtTys0yZRMyCHQe/x2XQM2
+         5+r0F7d2YfdnSHlhkuVGBAzjNrsAxnmv5fT7OQtBBk/uSPA7+5ylZ85w3nR5kXLgTuTq
+         SqYDfxNHlFb2w9hIpk20hAc4p4tqzGVNYauQx6CBJdnybJEcj+wvzcgkiLJIGGWIF8CD
+         YwOQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797614714; x=1798219514;
+        d=1e100.net; s=20260707; t=1797614715; x=1798219515;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=dRn31JmNsXT8r2zcil9kdANQhon8I+azA3UyL3UuQVo=;
-        b=A+9WVYoRuR/8cCefLgBxyyv15te4PFbh5Jli9MGmxaPhyLH3cc+R5p5CXmEYbfpEBJ
-         tSHLG36fLd0LU/h2cBoZEED+S1RgbV2xvuBigkvkwtw29lZ2DL93+KGbq8PvFLMWxJJa
-         P6gJm3uL624LHa6O1jvUNUiNwd4FTZGoscUg7CZFOQEgzbfUG+4hD7+jCtdzZKBxa7ZE
-         sm+/GzOOFov3lNV20pT22ZinHoLUHq6cBtsbLHhBYU/iyO04GO3EW7D4nTKpPk0+47LK
-         lPh9ZKwjqN7rvgVkqa51fDIG12Y9IbakvYV+i9DR4UM/E98KctGUMovtXgnDBWWmy4D1
-         HbpQ==
-X-Gm-Message-State: AB4q+uHYSTfDYa6CgJDwnwmylt0vwUcSSjJKQAQP/R67yi/RyYxL7Viq
-	e3bNAJUXpq38boPPP63ZwVQDDA91nVM7IwkMspnHGYHvhl6cNrOUS9W7adA5CB9d/KI=
-X-Gm-Gg: AZFdTZfWSn6puEfvWhl3O4ShCfLqpWfGa65tO9v4Un4LGRlltR0nyw7L9Yu4xiuRPw2
-	azI3DWnh1/S2OAbbrVipyonsvd5Kib/9EogjvLdKbXMwfNf/ZYtR+hT/0NqTOaaSH4Pqq/p5EOs
-	3tx97xhI24/2AyAfDjsN+LJFW0fF9i+qK1JtvxF1uTOoOwjpnbi/CEmgVm8YQZQ4cWeezEbEKXL
-	YnpmKMeRdzku6PaYoHNWOenIbKcbGlx5B4FreF/KpXkPsKNtc0QIPd8O+SMQliQoTmzl7qon0LB
-	9a7TU7lLX3tRuKXeFRKo9FD+GhLdeNRFeT4t+XpOc6VCZ8fn7+sBdwqmVDa8921bWKurY3FoUqF
-	yP6MEuLu4N4kRDGqBj7zLp7MoetKnTDEvWGAXysLZoK4/Qa56xC/XQsfK6JjeQZ08K+VHOMXtJt
-	Uq/3gecJUS1G+KYL2o4I/TN9wJOAOeWoLw0bdv9dwOj4FMVyMvbQ5PJg+T5DVGEYKuSu6t7onGF
-	QYk85QHWKRNkRFm7TiQ9crXsMawfp9fIc4JNG15FiHAh+1gxtsZOkT4no+qcQbiVwEq/NxzvhDM
-	KGRXI7RHY+LhP0ih+5Nikz4/fPUIEsNFbDP8jeyjkNmeA9XhXw+QYh/bzv5eNoreszpviC4GMP9
-	9tcltU+/NVlroJpKevqGPE28NkDy3RJquXlz5oUFxXVH5mCfwvAWxKWDJgAiK6iJf3PGltpdR9p
-	RA
-X-Received: by 2002:a05:6102:5122:b0:7db:d7c:d5d0 with SMTP id ada2fe7eead31-7dd6beced2cmr3294692137.5.1797614713864;
-        Fri, 18 Dec 2026 09:25:13 -0800 (PST)
+        bh=OYgDSszwsZkhVNzdqkwT3+n2dg0j+zoBeCcWOTiLEDc=;
+        b=mnK/Ar3Z8+VxAiOl2+VQDgN7jYPKXSbWyOmgpQQ0bM8kM4/rVi8e3NaeOoLgrx2T1n
+         27fWneoOd3YOGWoX6X9EpA3us0KTa3wgk9u9DNUD5vUDiv7q9Zn8DxfDI0yvszVCvV0s
+         /6CheiZrvF6QE4T4W2sIvEzvgqGhKq6v1ETfXe7/MrpgNDCbC9/l1YNVBKzDhQeU3h3J
+         eWBrd/emNVHqfG5/mSc4eeRkZ223/vzXg2LS9oXJtfsY5DwqYTl8dBTqTJEcf7ZQsy9z
+         C1lJgcvjYjeKbIT3bAClwI1UAzXXvWYPdX/OdqoFhHTr9R2XbZxidVS+e+iAn7tknd+s
+         4vHQ==
+X-Gm-Message-State: AB4q+uEV+R1YCjYE/GRy+biN0BCChGi1X0wrUqOBqO4E2LJXdniGBMOc
+	bkFAJIqXFkjzhbiaDyKhnR0kJWd5wkl1/xgO/0xD/El/uhDNgRUKPtKDEN71ov8+b+g=
+X-Gm-Gg: AZFdTZeaGEACwLelyW+YT76p9ZxCoMd+Qoel8GP6AkUDYdNeLxQySAQARS7wVlUGAJl
+	bI3SEVgMc00JM/lpL6MA4BqbRo6PnQGUDz8j7a7eFJ19NsKC6h3qT3uDgZ62fRvHb0m9+JVSddg
+	1AOxH6q4otQt3j6KNodz+gyXsvUvLCDYk+tvsJ7dWbic8+TbdmeyZJYJqsNx+VUihC+oqfcEmEZ
+	00WjkeP4Cf0oD7W79v7F9LQG8ct4Vyud4CBFuDzJ73KpYOaP/rGYGsgaWJzeAs4UkQmb7JeXPf5
+	PHkJR49tvQmObHDIiqXBUGLX5TU5wJAdlVTtkr/Edo/qvzVs1InauYd/GlykQsaWKD6rJU+0ejN
+	RX0PTHBRUNWmGe2aoVnxq2msY/LE2/XwLqCSGChOfBy+6wx82OgG6s1qnLZu/qfyrKs9NdR0ZCV
+	8mf+SMML+zul7Fgk3pOkbr2gDiETD/6HRJv68gCa5lbIst86z+nmcH1Aedee8FEadZHkovj7fez
+	b0C44L95Dh/iODmk5ZmrZQoFY4QiFmTEA4bmEiuBcz93pZRDQ69yeWwWTm6m1+IF3qrD5XC6KXB
+	jTrN9CRSnZ9pemkRwxiTEsoTBBzsl9iThiKqyxc5EviWEc+DoGdfaOxZJPEQYpAocNy2rebJqpe
+	cRtB4rYrnTZD5BPJ5fHofW21L1a+PbRypmQyl45UuwNUrWHZp5N2JLJxPMNe1N0aa1uSG9hzPdM
+	4W
+X-Received: by 2002:a05:6102:a46:b0:7db:8ea7:8ef5 with SMTP id ada2fe7eead31-7dd7d11873amr1008905137.37.1797614714647;
+        Fri, 18 Dec 2026 09:25:14 -0800 (PST)
 Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dbc07ccfd2sm3858860137.7.2026.12.18.09.25.13
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dbc07ccfd2sm3858860137.7.2026.12.18.09.25.14
         for <linux-bluetooth@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 09:25:13 -0800 (PST)
+        Fri, 18 Dec 2026 09:25:14 -0800 (PST)
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v2 2/5] device: Probe broadcast announcements after service resolution
-Date: Fri, 18 Dec 2026 12:24:59 -0500
-Message-ID: <20261218172502.2092634-3-luiz.dentz@gmail.com>
+Subject: [PATCH BlueZ v2 3/5] bap: Ignore unicast listeners when checking for pending PA syncs
+Date: Fri, 18 Dec 2026 12:25:00 -0500
+Message-ID: <20261218172502.2092634-4-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261218172502.2092634-1-luiz.dentz@gmail.com>
 References: <20261218172502.2092634-1-luiz.dentz@gmail.com>
@@ -101,56 +101,34 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-A receiver that has already resolved the services of a unicast
-peer ignores its Broadcast Audio Announcement when the peer starts
-broadcasting. As a result no BIS transports appear.
+A unicast acceptor can still have a CIS listener after playback
+stops. Counting that listener as another broadcast discovery makes
+the sink discard the PA sync used to read the BASE. If the second
+sync stalls, the selected BIS never becomes active.
 
-Probe the announcement from Service Data even after SDP or GATT
-resolution since neither can discover this advertising-only service.
+Only check broadcast sink sessions for pending PA syncs so the
+first sync can be reused when switching from unicast to broadcast.
 
-Fixes: c7850975b0d0 ("bap: Add support for BAP broadcast sink")
-
+Fixes: 61a2b3d93897 ("bap: reuse the PA sync established to discover a Broadcast Source")
 Assisted-by: OpenCode:gpt-6.3-astra
 ---
- src/device.c | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ profiles/audio/bap.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/src/device.c b/src/device.c
-index 2d385ed04404..0216a02b8960 100644
---- a/src/device.c
-+++ b/src/device.c
-@@ -2569,7 +2569,6 @@ static void add_service_data(void *data, void *user_data)
- 	struct eir_sd *sd = data;
- 	struct btd_device *dev = user_data;
- 	bt_uuid_t uuid;
--	struct queue *q;
+diff --git a/profiles/audio/bap.c b/profiles/audio/bap.c
+index 361917c8334e..24f9a2f4703b 100644
+--- a/profiles/audio/bap.c
++++ b/profiles/audio/bap.c
+@@ -1825,7 +1825,8 @@ static bool pa_sync_pending(const void *data, const void *match_data)
+ {
+ 	const struct bap_data *bdata = data;
  
- 	if (bt_string_to_uuid(&uuid, sd->uuid) < 0)
- 		return;
-@@ -2577,10 +2576,19 @@ static void add_service_data(void *data, void *user_data)
- 	if (!bt_ad_add_service_data(dev->ad, &uuid, sd->data, sd->data_len))
- 		return;
+-	if (bdata == match_data)
++	/* Unicast sessions also use listen_io to accept CIS connections. */
++	if (bdata == match_data || !bdata->bcast_snks)
+ 		return false;
  
--	q = queue_new();
--	queue_push_tail(q, sd->uuid);
--	device_add_eir_uuids(dev, q);
--	queue_destroy(q, NULL);
-+	if (dev->bredr_state.svc_resolved || dev->le_state.svc_resolved) {
-+		/* Broadcast Audio Announcements are only advertised, so
-+		 * resolving SDP or GATT services cannot discover them.
-+		 */
-+		if (!bt_uuid_strcmp(sd->uuid, BCAA_SERVICE_UUID))
-+			btd_device_add_uuid(dev, sd->uuid);
-+	} else {
-+		struct queue *q = queue_new();
-+
-+		queue_push_tail(q, sd->uuid);
-+		device_add_eir_uuids(dev, q);
-+		queue_destroy(q, NULL);
-+	}
- 
- 	g_dbus_emit_property_changed(dbus_conn, dev->path,
- 					DEVICE_INTERFACE, "ServiceData");
+ 	/* A session with a listener that has not synced yet is still
 -- 
 2.56.1
 
