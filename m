@@ -1,85 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797635334;
-	b=hnzJMKVao3P9D5VgEr01/9SXzbkfuYbtJb3P1dkEWY2/BvxMMRyamjG1ejz5NAXfxDWw
-	 5NrObM8MisvbM6kM+5MJVVlNybw9MKPfsy8pn6u23JT/cKMyV/fURpNm/fCWVmhgQzQVE
-	 Ps+U88HBHwo0LwN6OkqsO+xQU0/9TP/vbl+6PAv+na7XzgGNyIceDnOAMmOgcUWXmzhuB
-	 DwjmM942U14M4Je/CVoXpFTc/Da6ZHQg2bpLlZM54mVV48gHwkHXCRYeLJtMqqiOS2TqY
-	 uh2s/5yn/93xIW0Pc6yq06cnIvYHMP5wdJuqJDq6sBL4gxMRvrDHCj35WU+7qX4EvNA==
+	t=1797636199;
+	b=uyYEwrDfR4OxutaLqPjSXOBiREBj1xJfkPGifL18B8oECzoeyiBgt4yaoCMz6eYMGxkL
+	 a6NyPjxhDw8vo9cRkmvOlbxxhMVDk7rZjld86QtofaRP+O5KZBe0gzTz4iQiWs9XM5Stx
+	 vdCnBbpmAyfv4tLfZeRTRlSiIz1rcSU4WnMRu6Psusf/4NVGQl3S7/vVVITR8mTU/sxYu
+	 qSMjdlQZtiaqk22GTxOI0fijKGvjetE6vYE49ICB5vPwUXEf/gZ0Dqn7tj/Vp2l2eprZt
+	 /ssQcJSAXTZpGmFISyrYPC9hp50+bryksE2N5uwnhDtH5LcHIPLS6efkukIW0oZc99Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635334;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=g9fJVQ058n9fuCtz3y/vTHEeoJOZomoQH0/nNTbmKUc=;
-	b=4VGEOvOPNwtT6EIjCU2h6K/xmXh+63Vl9KWgO8gTATJ/ukoE85LdbzBNzsDpoKAmbmXB
-	 EFxlZDuWsJdyLQWGZxoEA/Xxy7eYQA13BLobnfPI81vNw5/TFq3hB3bn8eH3hRlz56Gxl
-	 X9PsAQZv8uwsVH1okUw2zegUIGw4mv+1nKmGbBbkE5mjiIoYJZWYxg8bDpu4v2DhaIsZk
-	 SSdaNswFYSBqSmG1ZcC5px6Ev+ws82sM3sS/+3H06ej4Sxn15j13qf2f2TvipOECGeLDW
-	 GCca2QkBNZ1+1DWbFzIxt7JB/cToqJVvbHmT8UEpXYilgmYy8qa2DuQE83rKl81VPaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797636199;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=SWK5kY7U5f2OEVeBIkdmILcthFfNPRoeTEYp0BR6Lec=;
+	b=p/9eHkmGcprNdXs5zz17EVF/lxgiQjZHaYn543/fQ1ReQGQkw00MCNNdeeQblsC87anb
+	 zVECJ/ZtA+1EGz5AKvx6Bbo4NjAsHARAJzGPD+MVuRdbFBIVB7zxJSCv2jPvNo4Gbu6uK
+	 d1pbDeGwUlMzseXXrmEz0F2jc9JC4xyaBQG34xIeZoiwOuhZy9VFN6B9pibq/sl9mqav6
+	 E/kx1G0eeFrv5YPuxwYCEd8XJgC+AW0KRl5YRSLDXAwUcUQkCWAhv68M6zcv0ozRV/pLG
+	 heR42NFJnNd4hKV5e3vCjirH044avtgPfXjoSlWeQAdjEuWS5GH3X0BvpRo0T32we/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="R/GRpm5H";
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=cQGfSdAB;
+	arc=none smtp.remote-ip=185.70.43.102
+Received: from mail-43102.protonmail.ch (mail-43102.protonmail.ch [185.70.43.102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95104606A32D
-	for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 23:08:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95104606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3702606A32E
+	for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 23:23:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3702606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R/GRpm5H
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-93f2f2edb19so217385785a.0
-        for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 15:08:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797635332; x=1798240132; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=g9fJVQ058n9fuCtz3y/vTHEeoJOZomoQH0/nNTbmKUc=;
-        b=R/GRpm5HI86hm0mDdVOyb7UzBRjjf1GlsGVozHv8hQUu/ZWsMuN+ZzfD/cJ8X9pQHX
-         mExB/L1Jv0PA8FfJUwzfigmiwZKgOlckP1ROyW8olyO0aGMaka3EfuZKyGg7X6zpthtQ
-         Sa60iP36mpgOTgaNM/451E1p07LHC9pCnIAXjbGNXVD0uUoFvr4XPvKqSYv45sXHx8nm
-         N41d8AUJAbjAbJydVjhhWhYbkZR5VksHgtsKzF0dDi6zBgxsuBOPvMs2gyVfi/z5wrMG
-         Q+zNi2fmOcPKnNM3as+YAeyN35rSCJMvgX2jZz1O/MoAYqvp2hzkzB1QKXsbi+g11Z97
-         D+PA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797635332; x=1798240132;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=g9fJVQ058n9fuCtz3y/vTHEeoJOZomoQH0/nNTbmKUc=;
-        b=X1pGVXaPyLq5G491FXX5K5JNRqX9hw7dUfettT02TwSpfOQLwInFK+iBmV84Lsr7nc
-         F9rDbLPwyLoPqtgqgsGyIdvHmtUUoW2zvZTFLd3+kefyd/F2HccMPm6WkiKl6fGixTvF
-         jJUlgLhCoUJghQEFc/Wk63VOP2GO22INDLHN5HH/PkPL5m6lXar/F1Di+HGVsYjvYQ7p
-         jhcRz0Gyc3NQrOVoxCjn6zW725j1YiMcWJG161ewfJZK9Pe2TytYBj3tLb93ml7m6SP8
-         rvEz8u0A+Sc4lLjLcyAKGNQAOsmbK41qbUAMwLLYp22zVawt6Uj1N0+VU+dZ3tcE2b4P
-         9vxQ==
-X-Gm-Message-State: AB4q+uF0aUKg9kzABAho/Q0bsBBpy9+5bBZ39/usaZac6asS7OgZJJg3
-	rKVR1CeuggwWcSHtrqA55LIDMEtLiNZLR+UZuZ/5zi08y7l0WOtNvKxlizGwlw==
-X-Gm-Gg: AZFdTZcMSgwNggSZz+K+ZulsXWhvCc2J/m/9T6mIGq+HkVLN0N8PwjKGK0Bn2rlrUfE
-	7HmckBFAQS5slhchVqIIeILg6kII3fwvF+H/Kwq09hIRAcHrAg/kn5zOs9VJkALQLFvAsIuwxsN
-	ALHJZdeHSmlKury8sNwjIgjRODQ9sWQm6XA2K2Lpva3gVDk+ml7wPCJHq+Gxf6PYmSJqB/GX0lR
-	p6QKlTvJ2LabGbhwsfDcbWsfkAUUU5L/3co0+uMc69Oqrw/mxi6ZIKnRkWCaX6YdKGSeyjG6xw2
-	hIjI/aOU2lcPlKShUMtpiNqqWHAFFg/8fPlUk74x+t2a4S62+7z/IQrf5C8xdr6HsPUQb3tX5+d
-	oXOkp9idrgrIVrSob7nxNF63l2vsEIvESb/Wyj+6wzwtuM6gyoWR+HbfybVbL5a779CXdeXze6l
-	7Ljggq6HfFwsqwGBvZEmwjsQxQGRafZlGg1L466IiaYmVT+8zwexl9loAr7wqaNv00GURdzTIRp
-	KB6BEgbM/9WCVoIoBpcUml2nmIN7oJfuofeixZu37m0rT9LcS1ExL5LtWH4kJhcUcWT/IBA3VNc
-	WGGTkiI=
-X-Received: by 2002:a05:620a:2941:b0:949:a623:515b with SMTP id af79cd13be357-951dd5b7a68mr11536285a.22.1797635332426;
-        Fri, 18 Dec 2026 15:08:52 -0800 (PST)
-Received: from [172.17.0.2] ([20.49.63.232])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df42d52bsm1813785a.19.2026.12.18.15.08.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 15:08:51 -0800 (PST)
-Message-ID: <6b25bd03.ddfc0604.3a13d6.3e50@mx.google.com>
-Date: Fri, 18 Dec 2026 15:08:51 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============5903605899991011441=="
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=cQGfSdAB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797636194; x=1797895394;
+	bh=SWK5kY7U5f2OEVeBIkdmILcthFfNPRoeTEYp0BR6Lec=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=cQGfSdABuKNJooG3TOI+nVOGm6vEzZYj6xbf0EDlmAs00FwwQ7HuzuHpkjWIC4/M1
+	 rwshc65dYqrNWeNbIf2bMhONFNAlxv/N2akUucsNqV3zhWOCME+Gob1tMwI0+P9+Id
+	 I+FJtd9+LVpFvVjx3dP8ycpMO3C7FJwBfArdvbPcOa23VMwDx1PTOVs7MxJE/IqBE9
+	 d1KGhnhfp3sMlAHVat6HGTxcREC31AVnnHiB5HkQZZqdN9HZXUw02/7lH88ve9/kAH
+	 A78kv775gea9rMdS3jQD2phGZvgdkyeSoEejLZUKY22dD8WFMNhApjurHi3YLCIMy3
+	 GqrzOjAUicq8g==
+Date: Fri, 18 Dec 2026 23:23:10 +0000
+To: linux-bluetooth@vger.kernel.org
+From: Kyle Pepper <cochcoder@proton.me>
+Cc: luiz.dentz@gmail.com, artu72@gmail.com, marcel@holtmann.org, linux-kernel@vger.kernel.org
+Subject: [RFC PATCH v8 0/2] Bluetooth: LE connection event hints and temporary interval preferences
+Message-ID: <20261218232240.784882-1-cochcoder@proton.me>
+In-Reply-To: <20261212060727.195676-1-cochcoder@proton.me>
+References: <20261210215230.929887-1-cochcoder@proton.me> <20261212060727.195676-1-cochcoder@proton.me>
+Feedback-ID: 97716137:user:proton
+X-Pm-Message-ID: 5e08526f3d50d7ffbad4bdd9102d82e8e5475b31
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,49 +64,75 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, luiz.dentz@gmail.com
-Subject: RE: Fix broadcast discovery after unicast playback
-In-Reply-To: <20261218172502.2092634-2-luiz.dentz@gmail.com>
-References: <20261218172502.2092634-2-luiz.dentz@gmail.com>
-Reply-To: linux-bluetooth@vger.kernel.org
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
---===============5903605899991011441==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+From: Kyle Pepper <cochcoder@proton.me> Andrea Mastellone <artu72@gmail.com=
+>, Marcel Holtmann <marcel@holtmann.org>, linux-kernel@vger.kernel.org
 
-This is automated email and please do not reply to this email!
+This series gives userspace two controls for LE central links. A client
+can load a per-peer connection event length hint before connecting and
+set a temporary interval preference on an existing link. Neither
+operation sends an HCI update on its own.
 
-Dear submitter,
+Luiz pointed out that a hint for two ASHA links says little about what
+happens when other links or scanning compete for airtime. Andrea found
+one case on an AX210 where a keyboard link at 22.5 ms reduced delivery
+to 24 and 37 packets/s on two 20 ms ASHA links, even with 3.75 ms CE
+hints. Moving the keyboard to 20 or 40 ms restored 50 packets/s per ear
+with the hints in place. The keyboard then requested 20=E2=80=9325 ms. The
+controller picked 22.5 ms and delivery dropped again.
 
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1248336/
+Patch 2 lets a client prefer 20 ms for that keyboard while streaming.
+If the host accepts the 20=E2=80=9325 ms request, it sends 20=E2=80=9320 ms=
+ to the
+controller and keeps 20=E2=80=9325 ms for storage and MGMT reporting. A ran=
+ge
+that excludes the preference follows the existing path. The setting expires
+or ends on disconnect. A client can clear it at stream stop, and an
+already misaligned link still needs an ordinary connection update.
 
----Test result---
+Would this be a reasonable split, with the kernel applying the
+preference before sending HCI and BlueZ choosing when and where to set
+it? The series has no BlueZ policy client. CE hints give no guarantee
+of scheduling or priority. Scan and BR/EDR coexistence and vendor LE
+ACL priority still need separate evaluation.
 
-Test Summary:
-CheckPatch                    PASS      2.09 seconds
-GitLint                       PASS      1.53 seconds
-BuildEll                      PASS      14.26 seconds
-BluezMake                     PASS      184.29 seconds
-MakeCheck                     PASS      13.10 seconds
-MakeDistcheck                 PASS      101.23 seconds
-CheckValgrind                 PASS      234.53 seconds
-CheckSmatch                   PASS      184.64 seconds
-bluezmakeextell               PASS      66.01 seconds
-TestFunctional                PASS      1495.96 seconds
-IncrementalBuild              PASS      195.19 seconds
-ScanBuild                     PASS      649.07 seconds
+Changes since v7:
+- Clear a CE hint during wildcard Remove Device only when its peer's LE
+  connection parameters are freed.
+- Accept interval preferences during remote feature discovery on a
+  central LE link and return Not Powered when the controller is off.
 
+GCC and Clang ASan/UBSan source fixtures reproduced these three findings
+on v7 and passed on v8. Bluetooth W=3D1 builds passed with BT_LE on and
+off. The previous MT7922 run verified hint propagation on v7. V8
+controller behavior and interval-preference coexistence remain untested.
 
+Previous RFC:
+https://lore.kernel.org/linux-bluetooth/20261212060727.195676-1-cochcoder@p=
+roton.me/
+Sashiko review:
+https://sashiko.dev/#/patchset/20261212060727.195676-1-cochcoder%40proton.m=
+e
 
-https://github.com/bluez/bluez/pull/3077
+Codex revised both patches and the source fixtures in response to the
+three Sashiko findings, and drafted this cover letter and changelogs.
 
----
-Regards,
-Linux Bluetooth
+AI assistance: gpt-6.2-sol
 
+Kyle Pepper (2):
+Bluetooth: Load per-peer LE connection event length hints
+  Bluetooth: Prefer a temporary interval in peer LE updates
 
---===============5903605899991011441==--
+ include/net/bluetooth/hci_core.h | 16 ++++++
+ include/net/bluetooth/mgmt.h     | 20 +++++++
+ net/bluetooth/hci_conn.c         | 37 +++++++++++--
+ net/bluetooth/hci_core.c         | 95 ++++++++++++++++++++++++++++++++
+ net/bluetooth/hci_event.c        | 13 +++--
+ net/bluetooth/hci_sync.c         | 35 ++++++++----
+ net/bluetooth/mgmt.c             | 88 ++++++++++++++++++++++++++++-
+ 7 files changed, 281 insertions(+), 23 deletions(-)
+
+base-commit: 683a8aa7362c3f582dae07ffc7ffe2cfe8c6c845
+
