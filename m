@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608453;
-	b=LOc+bdzP9IngO2PsPVMLnh7IWZ+rmtkOX0uUMnA3VbkJUPIoTixXBcBMOEHwx900uXUl
-	 QvITn+vBZ5JPq9t8hGalsjSTCcvNmyRjOrz7Pf+CYA3y70rdA7MCoWfL1m32AHSun0cav
-	 bolellxDmFVAqHbOYl/ucqUaTOBogKQayqdQwx3wzDCtC3NlrrqjbhVtW86/Tfrgaymc/
-	 wU/Lk+ZlUJPIHh0vLSgyzjdS3V/SOWiIh36vLOMrz+ACm9eoI4JI6EQaqwuM3GDGuDL15
-	 Ve/AIRQbORxOzd2PNfAN+M7Wv4n+I8l0d2lVN0lxsdgzXrK3nD215O7Hq7zcicevHDQ==
+	t=1797608466;
+	b=dy9QRsRRv/sq/2SObctvSfL9cMntmP5y7dMX6snNufRI3WZW0tdgQyVkafkqZzOd1eVm
+	 fnfo4LkrOSz7gw1TXhnJN+so/MugVctPYbVNf3gxJDUeEYNKjFX9jVlVSsvVG+YzDPA76
+	 Ps2gjGLy/U7VYQKQvlJU2IODbWemTXwVDiqLHY4X/Z6Tgzmw30tc08Dw1ZydHpZFxLHVV
+	 8o6EP8hA94dGeNN5pwAAgtG9FgWCl/Himx5IU5qbq2taZ0USRSKeGUihe18HdXk2eBO+q
+	 sudkZcxABlObfYaYoSmTssjDHJl+iX1dihNiQ+BuqPDoSe9Z68+LAihgzYGYhgTy23w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608453;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608466;
 	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rvLx0mDNzny37/pDLqKSiX8xCRobCq4MtvgVANN0DEU=;
-	b=Iy8n6RSdpQ16RAyAEajtOViEXfIhw/CpuXQzILh/ZzZiJkTzWPh44ChdC5fJXjRzTymj
-	 ChYjxHmhuL1Exongl1WGjk5sIQB5Ln6Yg0CPzJII+6agunVMrT59jcbTtj+oKrdQg3hYq
-	 U6M3rwPkYdFOVWm6PwlCn4a/PQARUWXwg/6rvZIpf0mmecL1D1sXYyhDQgMTT+uEXJEwl
-	 Vep5YAUzQ6mJMypdaAvUzqEbeibPsHnI/9T9DMqLqvU5jvAv6gRObhVmYQgpGCvpCAZDI
-	 QmXjF2MVAhL7dT7JXPZ5DYPYsld+GpPsTcgLoRzQqeExNFsx8g5WMdihzTJomdpUYJA==
+	bh=3QmTv2dqxfYAMar4p2fErfhCODkWJVb56N+uJ49id6o=;
+	b=3aD7MX7qNGy81Ys9/9PAzg4v19dLEp13qbsLbkxzAlAcRLH4dApcHOtIuBesA1q2ySRj
+	 msKjBTBoblpS10+AOytRzfBtkA7Z6BYYdVsNIjJJdGA1NwygclEjRxnhUBzOIG+wVMhwq
+	 FwJB3wxhID8kXBiLQYDV5n1z01QXhAmXEumB5PXxM4P764VQT82nziZcyMjQM97s9YAgz
+	 3x7/s2AEVjsB0RkDrWKTmV+L0ysjQ1wYvT7mZ1L556hKMGFLA6DcPaETZnDGbGP6arCOR
+	 jxKKqOJ3JC/9VcQAf1wNqRuYfEPFE4j2be54L6Tq9Vuy+TwpwDYLXRug9WuktekNb7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=makrotopia.org;
 	spf=pass smtp.mailfrom=makrotopia.org;
@@ -24,18 +24,18 @@ Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57CD3606A32E;
-	Fri, 18 Dec 2026 15:40:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57CD3606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A684606A33B;
+	Fri, 18 Dec 2026 15:41:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A684606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
 Received: from local
 	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
 	 (Exim 4.100.1)
 	(envelope-from <daniel@makrotopia.org>)
-	id 1xeYMb-000000003bF-1JFp;
-	Fri, 18 Dec 2026 15:40:51 +0000
-Date: Fri, 18 Dec 2026 15:40:48 +0000
+	id 1xeYMo-000000003bc-09fC;
+	Fri, 18 Dec 2026 15:41:04 +0000
+Date: Fri, 18 Dec 2026 15:41:01 +0000
 From: Daniel Golle <daniel@makrotopia.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
@@ -47,8 +47,8 @@ To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Hans de Goede <hansg@kernel.org>, driver-core@lists.linux.dev,
 	linux-bluetooth@vger.kernel.org, linux-wireless@vger.kernel.org
 Cc: Nikolay Bryskin <nbryskin@gmail.com>
-Subject: [PATCH v6 2/3] wifi: iwlwifi: use device_schedule_reprobe()
-Message-ID: <0edc628a991f0c66d291ad56e36a13bdae41bfac.1797606332.git.daniel@makrotopia.org>
+Subject: [PATCH v6 3/3] Bluetooth: hci_h5: use device_schedule_reprobe()
+Message-ID: <9ad542be36de66805f1a9331afdf1e67a8ee7182.1797606332.git.daniel@makrotopia.org>
 References: <cover.1797606332.git.daniel@makrotopia.org>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
@@ -63,87 +63,98 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 In-Reply-To: <cover.1797606332.git.daniel@makrotopia.org>
 
-iwl_trans_schedule_reprobe() runs device_reprobe() from a work item in
-module text that ends with module_put(THIS_MODULE), so a concurrent
-rmmod can free the module while the work still runs, and a stale
-re-probe can undo an unbind. With the work held just past module_put()
-by a test-only delay, rmmod ends in a lockdep oops on the work's lock
-class, freed with the module. Use device_schedule_reprobe(); both
-callers run in iwl_trans_restart_wk(), which ->remove() cancels
-synchronously.
+h5_btrtl_resume() runs device_reprobe() from a work item in module text
+that ends with module_put(THIS_MODULE), so a concurrent rmmod can free
+the module while the work still runs, and a stale re-probe can undo an
+unbind. Use device_schedule_reprobe(), which may be called from the
+resume callback with the device lock held.
 
-A pending re-probe no longer pins the module: rmmod succeeds and
-cancels it. iwl_trans_pcie_removal_wk() keeps its own module reference;
-it removes and rescans the PCI device, which is not a re-probe.
+The re-probe now runs once tasks are thawed, after the resume has
+unblocked probing.
 
-Fixes: ac1ed4163b5a ("iwlwifi: mvm: reprobe device on firmware error during restart")
+Fixes: 8589086f4efd ("Bluetooth: hci_h5: Turn off RTL8723BS on suspend, reprobe on resume")
 Signed-off-by: Daniel Golle <daniel@makrotopia.org>
+Tested-by: Hans de Goede <johannes.goede@oss.qualcomm.com> # v3
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
 ---
-v6: no code change; a restart while a re-probe is pending joins it
-    through the helper; the message names the PCI removal work as out
-    of scope (both from Sashiko AI review)
+v6: no code change; a resume callback run again while the re-probe is
+    pending joins it through the helper and returns 0 (Sashiko AI
+    review); the Tested-by names v3, the version it was given on
 v5: rebased onto linux-next; no changes
-v4: commit message updated for the reworked helper; add Fixes:
-v3: no changes
-v2: no changes
+v4: commit message updated for the reworked helper; add Fixes:; code
+    unchanged, so Hans de Goede's tags, given with the v3 helper, stay
+v3: picked up Hans de Goede's Tested-by/Reviewed-by
+v2: also correct the stale device_reprobe() reference in the
+    h5_btrtl_open() comment
 v1: initial RFC
 
- .../net/wireless/intel/iwlwifi/iwl-trans.c    | 40 +------------------
- 1 file changed, 2 insertions(+), 38 deletions(-)
+ drivers/bluetooth/hci_h5.c | 43 ++++++--------------------------------
+ 1 file changed, 6 insertions(+), 37 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-trans.c b/drivers/net/wireless/intel/iwlwifi/iwl-trans.c
-index 93d97c39fdd24..719a125095f00 100644
---- a/drivers/net/wireless/intel/iwlwifi/iwl-trans.c
-+++ b/drivers/net/wireless/intel/iwlwifi/iwl-trans.c
-@@ -79,47 +79,11 @@ void iwl_trans_free_restart_list(void)
- 	}
+diff --git a/drivers/bluetooth/hci_h5.c b/drivers/bluetooth/hci_h5.c
+index 8ef4dc13a0717..f06d46e5986fb 100644
+--- a/drivers/bluetooth/hci_h5.c
++++ b/drivers/bluetooth/hci_h5.c
+@@ -989,7 +989,7 @@ static int h5_btrtl_setup(struct h5 *h5)
+ static void h5_btrtl_open(struct h5 *h5)
+ {
+ 	/*
+-	 * Since h5_btrtl_resume() does a device_reprobe() the suspend handling
++	 * Since h5_btrtl_resume() schedules a device re-probe the suspend handling
+ 	 * done by the hci_suspend_notifier is not necessary; it actually causes
+ 	 * delays and a bunch of errors to get logged, so disable it.
+ 	 */
+@@ -1048,46 +1048,15 @@ static int h5_btrtl_suspend(struct h5 *h5)
+ 	return 0;
  }
  
--struct iwl_trans_reprobe {
+-struct h5_btrtl_reprobe {
 -	struct device *dev;
--	struct delayed_work work;
+-	struct work_struct work;
 -};
 -
--static void iwl_trans_reprobe_wk(struct work_struct *wk)
+-static void h5_btrtl_reprobe_worker(struct work_struct *work)
 -{
--	struct iwl_trans_reprobe *reprobe;
+-	struct h5_btrtl_reprobe *reprobe =
+-		container_of(work, struct h5_btrtl_reprobe, work);
+-	int ret;
 -
--	reprobe = container_of(wk, typeof(*reprobe), work.work);
+-	ret = device_reprobe(reprobe->dev);
+-	if (ret && ret != -EPROBE_DEFER)
+-		dev_err(reprobe->dev, "Reprobe error %d\n", ret);
 -
--	if (device_reprobe(reprobe->dev))
--		dev_err(reprobe->dev, "reprobe failed!\n");
 -	put_device(reprobe->dev);
 -	kfree(reprobe);
 -	module_put(THIS_MODULE);
 -}
 -
- static void iwl_trans_schedule_reprobe(struct iwl_trans *trans,
- 				       unsigned int delay_ms)
+ static int h5_btrtl_resume(struct h5 *h5)
  {
--	struct iwl_trans_reprobe *reprobe;
+-	if (test_bit(H5_WAKEUP_DISABLE, &h5->flags)) {
+-		struct h5_btrtl_reprobe *reprobe;
 -
--	/*
--	 * get a module reference to avoid doing this while unloading
--	 * anyway and to avoid scheduling a work with code that's
--	 * being removed.
--	 */
--	if (!try_module_get(THIS_MODULE)) {
--		IWL_ERR(trans, "Module is being unloaded - abort\n");
--		return;
--	}
+-		reprobe = kzalloc_obj(*reprobe);
+-		if (!reprobe)
+-			return -ENOMEM;
 -
--	reprobe = kzalloc_obj(*reprobe);
--	if (!reprobe) {
--		module_put(THIS_MODULE);
--		return;
--	}
--	reprobe->dev = get_device(trans->dev);
--	INIT_DELAYED_WORK(&reprobe->work, iwl_trans_reprobe_wk);
--	schedule_delayed_work(&reprobe->work, msecs_to_jiffies(delay_ms));
-+	if (device_schedule_reprobe(trans->dev, delay_ms))
-+		IWL_ERR(trans, "Could not schedule reprobe\n");
- }
+-		__module_get(THIS_MODULE);
++	if (test_bit(H5_WAKEUP_DISABLE, &h5->flags))
++		return device_schedule_reprobe(&h5->hu->serdev->dev, 0);
  
- #define IWL_TRANS_RESET_OK_TIME	7 /* seconds */
+-		INIT_WORK(&reprobe->work, h5_btrtl_reprobe_worker);
+-		reprobe->dev = get_device(&h5->hu->serdev->dev);
+-		queue_work(system_long_wq, &reprobe->work);
+-	} else {
+-		gpiod_set_value_cansleep(h5->device_wake_gpio, 1);
++	gpiod_set_value_cansleep(h5->device_wake_gpio, 1);
+ 
+-		if (test_bit(H5_HW_FLOW_CONTROL, &h5->flags))
+-			serdev_device_set_flow_control(h5->hu->serdev, true);
+-	}
++	if (test_bit(H5_HW_FLOW_CONTROL, &h5->flags))
++		serdev_device_set_flow_control(h5->hu->serdev, true);
+ 
+ 	return 0;
+ }
 -- 
 2.56.1
