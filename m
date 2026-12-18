@@ -1,88 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584984;
-	b=s3te1nEppa5nbEQg56USD8lZrI46vXrN8GIKy/kySlgJOp012PlnoXCmeZgRLY3EOXWm
-	 huDvMVBbEfw/TtxRwuxbGfeFgvD7kdkQgjH2ykagV3QKuMdHnMvX3YiPgmu7YzeEhdOnN
-	 j19y3DWc0K1t7MDaHnUOl2UTPSrCx8nB0fkAVR1xPoI6ukeduTsgq2FQdFs7BMuSEYaUI
-	 3363jPa3V4EiNQhoM8BC/mcGyUz21d1wUUssWyYzH+hTBGYHzeQqVz+6oJEe5YIjL3WzC
-	 rejg3qgj8LesInvmpMoUhXw7+IPbrBGajHKCYjpCqtyG7/d8TJ5LXcstvAX+apfyolQ==
+	t=1797591615;
+	b=X03eHeyo+28qS0hjcW0k9WHh6SaWLN+0BSmDpAfHQfl657A5Buf1jGwr7lzS1Y9pCGJL
+	 YsqqCWinTD4o5OaBaCt3wXM3vu6Pt+EtJ1xvUAPHO+Vsc6KXoa4hJREdgJloZUq6ZniCu
+	 Om+Fg6eL3M2JUdCHH+3Em94zrFb8LVLZX9JhWXe7ndAAA5zIzPhMm64MRjoHGRH53On9+
+	 AkE7QrPU40qB9pDvU7UN7WEkveNANqhtsksrITHJA2b7shKxsbJcKLw5ajk6njiaX5QrX
+	 +3xmRrQrHNN8eOwLI2E6CvvpsID7wN9Zd8uQambjPaTFMDOaxWdrZ+2tGAA9A2qfUFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584984;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797591615;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=AMH2lJBzcObPCLI+GW7wqRYpZ2EgsLMTJByAsmgthz4=;
-	b=fkxAdt1BZ2wG26R+SFFgqDJcM4VhZhU6Zoq8x/a7ap7DBdqS1jaWsX3GDR4cS38Ra692
-	 QR4JdJlYnoUWalJu11rtnmy/7TLrwHf7lSe5PmSnp8SHslX5KPww7yTp/VKwVJ2bGhJLQ
-	 VEKvdmULsLTIQzRIrUC0Pb+5glPMnuZ81yNqFtJnT1kOApovNfnx/en0vPVNH0txh+vcn
-	 GkQrsWzM02YCt7g11mkOwRnMGp9G7m+LoCKv6OmTPOIpplmaIisY7BVhuO1erYBwlHqyT
-	 4Xb6f1wEj38ciJKzqHiE++TK2t1cWLZ/atIf/ymZ9HmIOKxDiWolLFmTtbzGHtYD0bw==
+	bh=OON8F/JoayvrHA5JH3ZsiCeWaMA9/hOk4seUX3TOUSA=;
+	b=vcC5axq9r4DnCfC5fTLvRu2kR1OD9ZqbL1LtDabPXIlITQHRdp8ReQih1fm+7PHgvN3f
+	 jrr3Tfh4aa1hLk5pE4aiJeeqoEjrWKr/vpLrQPJ+0hvvqOXPMMxwvosfPojHNUl/Cro58
+	 zp3H1FCMBRgGMw4i1IGiKSIRhbmetilcCs9teTCfiJp/UMgEyATWDDPwo70RLuYuvhR2i
+	 NtepZj9MWMJuD7Xhgryqi/T+2tcz41CcymVfxC0udWJvdvy2pkWzpbSwc7UJTy2udoGGl
+	 yzlBxI9c+sa8ES8QDNftbq1gIx5+P+IRJbwD95JjYLBrPj1Wu/VMLLYUM7fmyvkw1BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Um4V2gfP;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dmarc=pass header.from=streamunlimited.com;
+	spf=pass smtp.mailfrom=streamunlimited.com;
+	dkim=pass header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=Qafx42hT;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C9E0606A32D
-	for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 09:09:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C9E0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBECA606A32D
+	for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 11:00:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBECA606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=streamunlimited.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=streamunlimited.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Um4V2gfP
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-387486ad5abso2950962eec.0
-        for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 01:09:44 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=streamunlimited.com header.i=@streamunlimited.com header.a=rsa-sha256 header.s=google header.b=Qafx42hT
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so10699025e9.1
+        for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 03:00:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797584983; x=1798189783; darn=vger.kernel.org;
+        d=streamunlimited.com; s=google; t=1797591611; x=1798196411; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AMH2lJBzcObPCLI+GW7wqRYpZ2EgsLMTJByAsmgthz4=;
-        b=Um4V2gfPSv+FJ4+bWByGE98PfGGyF6BW13XwHMJQm0JPHSVxxJVtC2WDan+5jJjDsm
-         OZNkb9d3A6M0U6yPzdC2+0GSeKHEPa72JO+Jn+DRnX5wMWhmlQMK8Y9sJq0SFChekOjT
-         JdxdU9/H4Lx/LDcbfeXAMzdYN8nfkGeCv4VK6mQoiZBA4np6+CtUk3CQ0B2OCjXmF5dr
-         H7q29A17gDimoLOMzKp38YQRn00g7VBSOONkdxpzgenjVBcxYpyfgFzE5oRayGwnTx9f
-         YqtLeNMGky6chONcP8Kgi9jnGnWiTD4XHJgE2mRSSIW8qXlUo44flZ/K2p5L7TgwSGOs
-         KmLQ==
+        bh=OON8F/JoayvrHA5JH3ZsiCeWaMA9/hOk4seUX3TOUSA=;
+        b=Qafx42hT2UD7Z+DQMPqK6P4V1iCwThHR6Eh4MIHbPkLhna42REWiGJpjKfKZUXiLN2
+         WL0izdCKlbUCHZbP9vNqF98MCReEjiERsjoP62Oyl1lG0D4WWeV3h3VH7fdsDgITl014
+         qInl/tWb+apOKm69xOMH7xGmMwkB+lJ74XGfA=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797584983; x=1798189783;
+        d=1e100.net; s=20260707; t=1797591611; x=1798196411;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AMH2lJBzcObPCLI+GW7wqRYpZ2EgsLMTJByAsmgthz4=;
-        b=JC62OP187E34NJbXnPCujPYiSVsBd0eCQQxHarbBSml8/3BtgnO0YUzhh9+F+ZZKcU
-         uLo6CAFm3O5pDugFiiG8ApNMZ+ZmYeReudhRx0Fy6zMccLD4DUw/GeOQF77A8HBeaNv3
-         X55g/L6tNIXiHk1Q2/pmhDa0pJQ9vm8s5DHnc7gUJWZ/L6EDZSPDa4QrZFAWleYxGuNQ
-         CJV2U/ZjHNqJ+szvl+xJOq4+qr14AZu+p0LqhiuUUOWZcDu3UB24uYAu6eVkjF5bVpnZ
-         vt7w2c8CZjbVrKrccQTMD569KxxfEOeO/ZZGXTLWaVsSKGu8Dat3bgI5i5xStI4qAhuQ
-         4ERg==
-X-Gm-Message-State: AB4q+uGmH1dxUJUN+yA+x9leOcl7yznD8pGYdU+rswD1aUOzUqOMfkwR
-	5zrCSA10uw/GVhrSKz5wAdN4IHRK6HlQsoGxUjR3DQzWGX0ih18tVS04GswtIvtc
-X-Gm-Gg: AZFdTZcjW2XOMBa3UaNg2KaBDEdUemy+3kSjDMKeNTUQxT1xsuUtgjfDea1jIf18rbP
-	dfB6+s8z9v2yKrywX6AlpXCIXTja1KCXAe4EwSh6t+qoOsmnVfDjw45Sm7jStKagcMmT5pvefwM
-	a4xL/9dwdNlWoRUH+apO/xsWf+lpV7f6CdqiHBCTqWUTX0VN8Uugs2NL0f6k4nPIfleKTGD+tJh
-	6n6PikOrJBMG6FP3H3/OjVIWZDXvMEuVe+nxPg6IK2dU5s4aQQ2fE+NVNua4pFRbrJuZHhjUKKd
-	6o3XFFVK5+vLxn+BWp9/Vc3WZD1jSN+qMYmbmM9hvL3C1cZGul5WGw95dDxDSNrl0QKiAhLje/T
-	yUkFHr1uSSSX7lI0RnLFXo+oVnk6wYvy6o7Da/cAYkeu15tGDeVYt4YKRWwE/DYkWDggDTyOVnn
-	/MKGRg3bsCLlQyB5BLvfaV56DYc2ZvLeKAlz9RcOTMma+DG+VWfIvKqMkMTTy1f5GHoU4LCuw8+
-	JFfVl/VRrE8drYISsw1yaPt8Mt9LiT4CmFaHLBiy2E1iD7QfT5qmuJjWZTqNekolrTHIBNaRkvH
-	0U0Qxm+4QuUME5ao8lYjqcEdG8S+9ricvJI0c3PJXTqvOQrZP3odayVOzkOkNyQ7MOOmMSDdKP1
-	+UHSBhiIBlFEtDlD3
-X-Received: by 2002:a05:7300:549:b0:374:ba43:ae2e with SMTP id 5a478bee46e88-38a84d610a0mr1950905eec.14.1797584983221;
-        Fri, 18 Dec 2026 01:09:43 -0800 (PST)
-Received: from odyssey-jamsil-ubuntu ([211.219.70.231])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7929sm26668636eec.11.2026.12.18.01.09.41
+        bh=OON8F/JoayvrHA5JH3ZsiCeWaMA9/hOk4seUX3TOUSA=;
+        b=KOghWJYWMo75ozF83dXgVEhHGyQAseXb1KoTnokvh98xBdqXm8shTE8+M1w+7OqpLW
+         Rn33wJG/9zIxwzNl/m8IKrb+Z9RRXsjpuOISCq8YOkYJ0rYh7REZEW80O5DhEd/0JEOz
+         8ptGms0/kUC23KBIBOBi+8I/MZQV9nIzqkiRtz2W9jTkOgdqt1kgcGYhM8+qkeDrwPJY
+         +VgF+rL5UUaZ5GcWxJOF0UK5dpixKf+p6wk8lNpjt5ow1KGz1X6LxCTqtNC8A1ahDZn2
+         T/lo8VQKEHhvVLGsxik/Wl2NYzm3fiIVG2SpIntyBjJIdGnFohOVm5XdNbpM1OmGeEFN
+         NzlA==
+X-Gm-Message-State: AB4q+uFdVHfE0KqYsO9oskF03I4DHv7mY7nEMoy8I9aT2qOq9aUVbtCf
+	tEqK3Ga/6VmT/x2tPrD/r2cm8F3CSe4J+0ZxieiSI7EZ38PJJ1eOAT2c2tFPIsdxKAM+cY5OXaZ
+	ImBiCwQM=
+X-Gm-Gg: AZFdTZcGEw5XSpavtD6UKE+fzwq+DUQ3TECVjrOYIraD6pfVhIVQUEGzTYkRGuD1K8s
+	XfPhIzopihA+ZlsZv6NA/I9OMMecS5fA4RRpLtdSnSpKav7QBBgomikPNoznT9Ct3jSK/B0EM36
+	uwq/JDZpSJDM5Py6LDbG2h0ptHzY6+CJUF9yXU2r1OCmEmoq3nMcKI98YMZ6ZCkXZYGkyOitgm9
+	4/oYNQFv4sHdKvbBtBXzCw8utUtHgIdo5tGMb/OgWhIgamAbI7D4qEFiJ4CTGdOYii/qq+jRmh0
+	eMdFqj+PG7vNAFiBnzSuBY6q8nLmgJNv8/AzH+0DQbclqFuedsQLzDS0VxK2plVyE13S2Qfdlv+
+	lZkOrmteyPRg7lemRMAawQcP25Jl7dZgLv5HAkSGSnRvwZ74QsAq7yUFAz7ryIL4co0LbkA0XjP
+	bp1YrF+3UXljiMnXERGr56+f9GnWRNfMcY4ZAgmpx6BaQ1tBd6knqv6ipTI6BALbSkccd2Igq2B
+	YNM6ZDKgTNDfuV+AtVvJOT2ltyPpHPTSeGuMceptLW0LuRJYURb0cmCk8CdcmOWXaSV+/Pxof3J
+	ZutVCQi174qnP5VIOQHQMnXtd5PsS9SNAK+aUDUX8B9y3V2+2VixrvhmrigoAnOO1cRraMpV
+X-Received: by 2002:a05:600c:6383:b0:4bd:8bad:b53a with SMTP id 5b1f17b1804b1-4bd9df4bb19mr86065855e9.2.1797591611469;
+        Fri, 18 Dec 2026 03:00:11 -0800 (PST)
+Received: from SMI-ubuntu.tail1789c7.ts.net ([2a01:390:0:101:bd00:e501:55a0:c064])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd2b3dsm281581245e9.13.2026.12.18.03.00.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 01:09:42 -0800 (PST)
-From: dean lee <pqzmggg@gmail.com>
+        Fri, 18 Dec 2026 03:00:11 -0800 (PST)
+From: Simon Mikuda <simon.mikuda@streamunlimited.com>
 To: linux-bluetooth@vger.kernel.org
-Cc: dean <pqzmggg@gmail.com>
-Subject: [PATCH BlueZ] device: Don't remove storage of merged duplicate
-Date: Fri, 18 Dec 2026 18:08:59 +0900
-Message-ID: <20261218090859.369567-1-pqzmggg@gmail.com>
-X-Mailer: git-send-email 2.53.0
+Cc: Simon Mikuda <simon.mikuda@streamunlimited.com>
+Subject: [PATCH BlueZ v2 1/3] shared/att: Add bt_att_chan_ref/unref
+Date: Fri, 18 Dec 2026 11:59:50 +0100
+Message-ID: <20261218105952.1392663-1-simon.mikuda@streamunlimited.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -94,71 +91,106 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: dean <pqzmggg@gmail.com>
+A channel is freed as soon as it is disconnected, so its users can't
+keep it until they respond to a request. Make it reference counted.
+Once disconnected the channel has no bt_att, and sending on it or
+cancelling on it fails as it does already for a channel without one.
 
-A device first discovered over BR/EDR and then over LE with a resolvable
-private address has two device objects until its IRK is distributed and
-new_irk_callback() merges them. The merge does not free the duplicate:
-it keeps its BR/EDR link and, when it is temporary, its disappear timer.
-
-When the temporary duplicate is removed, by that timer or when discovery
-stops, btd_adapter_remove_device() removes it with remove_stored set,
-and device_remove_stored() deletes the storage directory and the cache
-entries of its address. That is the identity address of the merged
-object, so the keys of the bond just created are deleted. Nothing tells
-the kernel, which keeps using the keys until bluetoothd restarts; after
-that the device is no longer paired.
-
-This happens when pairing a dual-mode phone that advertises with an RPA
-while GNOME Settings runs BR/EDR inquiry and LE scanning together. With
-current master the duplicate was removed 21 seconds after the merge,
-the info file was left without LinkKey, LongTermKey and
-IdentityResolvingKey, and after a restart no keys were loaded for the
-phone and it was no longer paired. With this change the keys stay and
-the phone reconnects after a restart.
-
-Mark the duplicate as merged and leave the storage alone when removing
-it, since it belongs to the merged object from then on.
-
-Fixes: d9294d644930 ("core: Add support for merging duplicate device object data")
+Assisted-by: Claude:claude-opus-5-5
 ---
- src/device.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ src/shared/att.c | 34 +++++++++++++++++++++++++++++++---
+ src/shared/att.h |  3 +++
+ 2 files changed, 34 insertions(+), 3 deletions(-)
 
-diff --git a/src/device.c b/src/device.c
-index 2d385ed04..062c99011 100644
---- a/src/device.c
-+++ b/src/device.c
-@@ -245,6 +245,7 @@ struct btd_device {
- 	GSList		*pending;		/* Pending services */
- 	GSList		*watches;		/* List of disconnect_data */
- 	bool		temporary;
-+	bool		merged;			/* Merged into another object */
- 	bool		connectable;
- 	bool		cable_pairing;
- 	unsigned int	disconn_timer;
-@@ -5542,6 +5543,12 @@ void device_merge_duplicate(struct btd_device *dev, struct btd_device *dup)
- 	dev->vendor = dup->vendor;
- 	dev->product = dup->product;
- 	dev->version = dup->version;
-+
-+	/* The storage and the keys are keyed on the identity address that
-+	 * dup shares with dev, and belong to dev from now on, so removing
-+	 * dup must leave them alone.
-+	 */
-+	dup->merged = true;
+diff --git a/src/shared/att.c b/src/shared/att.c
+index 10ac4a3c4..0dad42cac 100644
+--- a/src/shared/att.c
++++ b/src/shared/att.c
+@@ -37,7 +37,8 @@
+ struct att_send_op;
+ 
+ struct bt_att_chan {
+-	struct bt_att *att;
++	int ref_count;
++	struct bt_att *att;		/* NULL once disconnected */
+ 	int fd;
+ 	struct io *io;
+ 	uint8_t type;
+@@ -653,6 +654,28 @@ static void disconn_handler(void *data, void *user_data)
+ 		disconn->callback(err, disconn->user_data);
  }
  
- uint32_t btd_device_get_class(struct btd_device *device)
-@@ -5731,7 +5738,7 @@ void device_remove(struct btd_device *device, gboolean remove_stored)
- 			store_device_info_cb(device);
- 	}
++struct bt_att_chan *bt_att_chan_ref(struct bt_att_chan *chan)
++{
++	if (!chan)
++		return NULL;
++
++	__sync_fetch_and_add(&chan->ref_count, 1);
++
++	return chan;
++}
++
++void bt_att_chan_unref(struct bt_att_chan *chan)
++{
++	if (!chan)
++		return;
++
++	if (__sync_sub_and_fetch(&chan->ref_count, 1))
++		return;
++
++	free(chan->buf);
++	free(chan);
++}
++
+ static void bt_att_chan_free(void *data)
+ {
+ 	struct bt_att_chan *chan = data;
+@@ -670,8 +693,8 @@ static void bt_att_chan_free(void *data)
  
--	if (remove_stored)
-+	if (remove_stored && !device->merged)
- 		device_remove_stored(device);
+ 	io_destroy(chan->io);
  
- 	btd_device_unref(device);
+-	free(chan->buf);
+-	free(chan);
++	chan->att = NULL;
++	bt_att_chan_unref(chan);
+ }
+ 
+ static bool disconnect_cb(struct io *io, void *user_data)
+@@ -1271,6 +1294,7 @@ static struct bt_att_chan *bt_att_chan_new(int fd, uint8_t type)
+ 		return NULL;
+ 
+ 	chan = new0(struct bt_att_chan, 1);
++	chan->ref_count = 1;
+ 	chan->fd = fd;
+ 
+ 	chan->io = io_new(fd);
+@@ -1837,6 +1861,10 @@ bool bt_att_chan_cancel(struct bt_att_chan *chan, unsigned int id)
+ {
+ 	struct att_send_op *op;
+ 
++	/* A disconnected channel has no operations left: its queue is gone */
++	if (!chan || !chan->att)
++		return false;
++
+ 	if (chan->pending_req && chan->pending_req->id == id) {
+ 		/* Don't cancel the pending request; remove it's handlers */
+ 		cancel_att_send_op(chan->pending_req);
+diff --git a/src/shared/att.h b/src/shared/att.h
+index 4bee694e4..7287960e2 100644
+--- a/src/shared/att.h
++++ b/src/shared/att.h
+@@ -35,6 +35,9 @@ int bt_att_attach_fd(struct bt_att *att, int fd);
+ 
+ int bt_att_get_channels(struct bt_att *att);
+ 
++struct bt_att_chan *bt_att_chan_ref(struct bt_att_chan *chan);
++void bt_att_chan_unref(struct bt_att_chan *chan);
++
+ typedef void (*bt_att_response_func_t)(uint8_t opcode, const void *pdu,
+ 					uint16_t length, void *user_data);
+ typedef void (*bt_att_notify_func_t)(struct bt_att_chan *chan, uint16_t mtu,
+
+base-commit: ed0f6f1b91746de0755123c7906073b9b8a0761f
 -- 
-2.53.0
+2.43.0
 
