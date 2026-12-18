@@ -1,78 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797579329;
-	b=MDFOFvqain3l+2kUz3ZV299WGLskO/XAJ9/nqAl7Uxa01484+rIB4hEsdy1cJ8GfSDSX
-	 8CY9RrwJFRCiNNvlb6AI/Nj7JwitQEdZCGDnJqYN9stS7XWydLV6JHOP9pDnl0c0P4C2K
-	 OsQd/O/Orfe7N1Tn0Nu2qE/SoehKLyi3XAJ6GDVYdrz88v7j9PAbgdGwGm4CHmkuAEqWD
-	 gmBFAJY9z1l4CweMG1IXShRpGwY1NqVf+9T96oDLw+sflPuegi3SMdHgvlC+FqctHcO3c
-	 W9bxO/UZrk2VL9M01kQ6ewoByt0fLjkZCt+Kkg7TCBbF/bNO/jUfhDXc6BQmm21p5FQ==
+	b=e5DbdpTjhkSrGG+3oxoeAmXTHsBxyCe5790vpxutSX+ivALng+TaJ0ZGUCLNL4I21G/I
+	 7AcOr9SiVuu5S4tOaJeMhBhzI8duOySevR0r3Ub7mySqDvmWWNra87/ZOVxAfBublQ5/V
+	 fxjcDT6KqW4E4vw0K7lltPPfsdSzjo396sQWl37KVcMwuwXnlmYPEDHGNNG9d7MXvdKwt
+	 B9ndS/dUC0sb04uP7dI4qorVy3f4cA8ZoGg7aj3jfE9S/aZgOtPgtWyKDNtPCdXxindlb
+	 jl7ckcHWqhTmgrXxG2tOOT9Ev8LVJFAGbqhh7kirUzaomgdDT7O+jW3WHJcCBgG5WNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797579329;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=AI1hfTHIydnvLorRqerETXpYH3rmYDNkUjXwUcp0GVU=;
-	b=F/1BXYDPV1z+wmoakvgbBpvEMXi1rV0YrPcU4iowR85kyYRPRCsV/tkeoA5Hm6PxEDDd
-	 aBu+TUwI3KeZGc8CC8mV29Lcatje8s3/3qoKYCCBs54QEf+gjOKyR2HqGLW1Wh0s+tw4M
-	 TplROfLgP4+dxrThitGma322whgTiXPOt6KsUTj7FCiDR5skWkfANHJxqZMPMXF6sL/5V
-	 MO0wKpmF+9DXP0ElM+2FqHAdgnmpnJhUeHqTVcJjAbCx3W4xGBg/dIeTqKKiIZ8UeywWY
-	 xsso5p36erNN3R59rPjD08MTt8qtVWCUdDSZMYUkRazvBncmqukWLMEuvK+Vtn3gTHw==
+	bh=qMe2qcgVDeE/tvKXn1E6/VcoM/r++w1BZrneZnavi8E=;
+	b=S4PIIYN3ordzrM77jz4arQ9DBF/m+W1fuU90eJO6JWXws9gO/6l2l/g4P9bU8eAIu9cl
+	 PcUSTT1Fa6vfBA/Q5rzKUNGsmyC29UPbFJH9RqOwG0zvCbqDcRXsc1jCYcIgsC0s/T/EB
+	 wiK5DSdrVBkNNDsp9ke8+WitiCWHj08Xg6PqXGDzoz90DYkRF82rNaMV0Hc8cWuayUzeb
+	 HXZPGRZnPE++PoqxzufbEUyChC7JO3q2Eui/U2NNIp37sGhuL7xGMbz+9AOSeKIj6H8g5
+	 zCrDEBelhZ057GmlnLp3Ai1tjAxwu97RaEkNsGc5U1GIO2wiB8Ij9KhDUUFwVRyIhzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hanafjedle.net;
 	spf=pass smtp.mailfrom=hanafjedle.net;
-	dkim=pass header.d=hanafjedle.net header.i=@hanafjedle.net header.a=rsa-sha256 header.s=google header.b=aseDiP80;
-	arc=none smtp.remote-ip=74.125.230.71
-Received: from mail-lr2-f7.google.com (mail-lr2-f7.google.com [74.125.230.71])
+	dkim=pass header.d=hanafjedle.net header.i=@hanafjedle.net header.a=rsa-sha256 header.s=google header.b=d+UQ5BAq;
+	arc=none smtp.remote-ip=209.85.208.172
+Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A44B7606A332
-	for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 07:35:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A44B7606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A30606A32E
+	for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 07:35:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85A30606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hanafjedle.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hanafjedle.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=hanafjedle.net header.i=@hanafjedle.net header.a=rsa-sha256 header.s=google header.b=aseDiP80
-Received: by mail-lr2-f7.google.com with SMTP id 38308e7fff4ca-3b03374ca92so8424571fa.0
-        for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 23:35:28 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=hanafjedle.net header.i=@hanafjedle.net header.a=rsa-sha256 header.s=google header.b=d+UQ5BAq
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3aff2ab0808so14990791fa.0
+        for <linux-bluetooth@vger.kernel.org>; Thu, 17 Dec 2026 23:35:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=hanafjedle.net; s=google; t=1797579327; x=1798184127; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AI1hfTHIydnvLorRqerETXpYH3rmYDNkUjXwUcp0GVU=;
-        b=aseDiP80C9o3fBw+Wosd/LYVPHJ+QKRr/f7d2X3b5HOU1hBO/MrPGoK26wAnMBMIyc
-         cFzeiIo/FN1EGhbGT6oc5Gv8RyW5lQUeaA4T8aeAsWZ1luafMYMfAal09xpknKZSSnVt
-         MNmAb2ATZd0XCgf0blQl5s004sf/eabt9KusM=
+        d=hanafjedle.net; s=google; t=1797579328; x=1798184128; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=qMe2qcgVDeE/tvKXn1E6/VcoM/r++w1BZrneZnavi8E=;
+        b=d+UQ5BAqnlaJM++gTAfSIxsKNDCH8k6l2gouD/qH4537YdkO6EMpBaqkKnTI8KSjk6
+         iG2OqmnfWx6AzC9pDX1CaoL9PKQHrQMFlNa6ZkdklGEhvEIR9dWs4P5QnWtmNVdspIVO
+         sw0mtDp/dUWwuTq0v7YFWVLoxYslXpsObAl0I=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797579327; x=1798184127;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AI1hfTHIydnvLorRqerETXpYH3rmYDNkUjXwUcp0GVU=;
-        b=aCLjk+3N2irOpH19JzNNTmh+FXHuZBQhRd7XenOiKSS+QEIEnTpmXtab9OB5ZB8CIl
-         WWhoeqtkkIXvdAH5AyqPdll8ldC2JATQb+fGP5IB9Czuomp7WuDHxBaAsjQEfI4M4NhI
-         kuzTK33Oyb64XtNhSVcQWLXzEDuP2atftYbNPHagt6+vK4LR/ig1ysO3za9jvmy8R1Rh
-         3uZ5lG76jxLjmP7Ug8cDCsKp9/2u52tiueLeOt+dX0DgcsAeureSIiLF7FLx6eixd1rK
-         TqRkjAR7Zft9tW2J8qRbqWNsJsqP8w9l07K+bgyel9MYGXs4V0UpXCp8eJiwzqM/Kqx/
-         7lnQ==
-X-Gm-Message-State: AB4q+uFThniueMV8kVOpq/opqhB0udm0etHeH8wrswzm5AYziGPeuDjB
-	KjU1RRO3AKSpaVotmxhZXz8+M2iZ6VSwdXVd6Qv7++2Moxc6sDZGJLLG7gRYG3u9kIDeBHC9XA9
-	3jbs08rWUUxRt
-X-Gm-Gg: AZFdTZf5QJA2Ujp+qhEPC5wRl8o8dbtc3il1FBn9lhT+BmPh3sjtiY+DIbSGh/DHYuV
-	ypCn/F8BP8tJX/cegzfuzjr3qUvHuil01uPCX4tyNn8pFV5SwEzsQ8gSM9vwOLXJL26IaVpuBE3
-	cekXUMF4CfqSG20MhL8jYXG+lX0ktgykAD8mYU8vwipkNelGtcnsH3sye8KLiuF23dpAZNNxvwD
-	zrMDeGsd+X+c2gmGyEPQwdN1F11u1F0WU9vqgbMpyH0FGyjc5/rpJ8AwktZTIlONYJZTuRPNZbI
-	vCmRK87pTHZdqOx/xtaOoH72jhAbbACdXtO+PR4og6mkcMBFABTlNgF3uHZO6BlGgHnkhSPYrZw
-	Rqu8G27pcCtsrrpcPEG1oMtYj04S9tBp7Y7aw2DiPVNZLad8Oqe4aPzlewUd2OUyJgUKcm63xJw
-	GR7Lg9cr1KDy1t2xOx7vqORM4QWLcl+tM+5U3QBoZIvxss8w/ScScJKX++qYmYtQp+PzyoW8Pk2
-	zbzneZk3nRoRCTz2eM1XcsY7032/EZTbatdG503lNY4nnHW/xSde5ocrs4dW699YmGuXxQZrrqu
-	aduNk4u0KN569/4PX2em9SlymYLcXPd7IQxh5YplVutR/71BYykJBDdMfWgmnSS5d/CHmrtNR5X
-	KJPpJUpgdA8d6uFM41C2793oXfFOxS3CTgP38BIgLYacBDx4OeaptqwQ=
-X-Received: by 2002:a05:6512:400a:b0:5c5:4a99:2c8c with SMTP id 2adb3069b0e04-5c55ac45dc2mr1228041e87.4.1797579326725;
-        Thu, 17 Dec 2026 23:35:26 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797579328; x=1798184128;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=qMe2qcgVDeE/tvKXn1E6/VcoM/r++w1BZrneZnavi8E=;
+        b=2DQzG6B3HQVxIz6U8kzJBJRy4SFJhW1A9EPaHV4OOjsI5y89BAyy7drt7vYUG6TRJs
+         Q7UsVtRMcktBMvxFUBxE3DaRTtJkwC8xZv/ZZ7ST012+QebPVW/YitJ/yWE5cBeCRsDJ
+         qD3EyUoAcyHy8gTCB4FgGbE6ekrqj1PK8RXzrLsjFFsYubN4ACP9f5alcj8cSDqYrMrA
+         oA5XBajEhSknG0drH/iN7ZD2v9wiMl/dpRiUKQvckrBZGEyNdmOKoX9plPmFiyZ2g7mH
+         berNRB0ZuW4AEQm8jJ1T93OVoL2m5akYViQPTrU1ENaD8N/oSxy8Zv6VpnjMI11z7lO6
+         KNQA==
+X-Gm-Message-State: AB4q+uFwsghAEOU+2coriPxHjPodEBiG/AwDtww2gXLoYIF7k41cFtmN
+	RZhJ23UDtSPfG6xZUoSVn13Y5qeCdLkFG9UkCGbcrZ+O1lTfkFGzV6un132QythvuF3V6CA9GE4
+	CkMVa2ulStw==
+X-Gm-Gg: AZFdTZc8fizfO9KUO6J97ovhBmhPu1DW3W8CqNXVVMQm0WQzkzzIKCk4DzV/0I5ZUql
+	T+cH/0TaHUTDJVuFlBfgCJRSKaMUJTRvByy60p1BrsGvdPWKzI6yV5SLZArDR+ei0WvdAOigjo+
+	lyOvUg0V3OUJUZn8uq2fQc1EzydqSUUgxtsT/qC7jmK7CsSAZm+iM5SO3+ZO9rKh0SHoMuMMnR7
+	KJkUm1TWkT7v1K6oEcQXqClGviYxnnfb+5NeLipKR93cyUoadYEZp1974JiH7vhepwrluYDLECj
+	DH5JGDYnYvjaXhtOo1D46Kbr8EqAGw0wl348Gbpi0bb3S1l8JKDSl5tp/nA3I/iNL5kXL/y68fc
+	KZthviYe8XYfYHQ8fGHlYuBVqSXhMfxuFFADcYaMdaq88RUgGb9Gqb4k/hSsHtxF6deOqiV7DF7
+	rbx2N8Er0J1jD2HcFUJw6byksBG93/naLUSrzP1F89pnewSFlrtoLODF0ikMxLOsFm8c4kT54CX
+	Qo3k7hxKcf7wf6zxlhiBECO6gmLrrffOoIw5ipn28XvKPgINRTxaTVKkPuzD3J/6eQLcqiy5fFR
+	k4AIArfCUEbmlcYimsZgbR7FCC8jsBTmXZwg0VGEBNJTpqu4xecuLo083pr/ofpQnSWsY558hmW
+	cXoeC8EYK8j4LdY0xq5tOMRrajDzSFhrGG2cRn/Km+i3Z5ktWyqZVzRxD
+X-Received: by 2002:a05:6512:3505:b0:5c3:7b2a:f83d with SMTP id 2adb3069b0e04-5c56cdd7724mr357650e87.47.1797579327527;
+        Thu, 17 Dec 2026 23:35:27 -0800 (PST)
 Received: from odin (59.92-221-47.customer.lyse.net. [92.221.47.59])
         by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c56d5ad75esm249976e87.35.2026.12.17.23.35.26
         for <linux-bluetooth@vger.kernel.org>
@@ -80,9 +79,9 @@ Received: from odin (59.92-221-47.customer.lyse.net. [92.221.47.59])
         Thu, 17 Dec 2026 23:35:26 -0800 (PST)
 From: =?UTF-8?q?Asbj=C3=B8rn=20Enge?= <asbjorn@hanafjedle.net>
 To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v2 3/5] avrcp: Add Cover Art responder
-Date: Fri, 18 Dec 2026 08:35:21 +0100
-Message-ID: <20261218073523.2713073-4-asbjorn@hanafjedle.net>
+Subject: [PATCH BlueZ v2 4/5] avrcp: Add Cover Art support to the target
+Date: Fri, 18 Dec 2026 08:35:22 +0100
+Message-ID: <20261218073523.2713073-5-asbjorn@hanafjedle.net>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218073523.2713073-1-asbjorn@hanafjedle.net>
 References: <20261218073523.2713073-1-asbjorn@hanafjedle.net>
@@ -95,833 +94,304 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the BIP responder of the AVRCP 1.6 Cover Art feature in the target
-role: an OBEX over L2CAP (ERTM, dynamic PSM) server accepting the Cover
-Art target and serving GetImageProperties, GetImage and
-GetLinkedThumbnail for the image handles it assigns to local JPEG files.
+When the Cover Art responder could be started, set the Cover Art
+feature bit in the target record and add the responder's L2CAP PSM and
+OBEX to its Additional Protocol Descriptor List.
 
-Only a device whose AVRCP control connection was accepted gets a BIP
-connection. Image variants are not generated: the native image is
-described and served; it is the linked thumbnail when it is a 200*200
-JPEG, and a request for another size or encoding is not accepted. gobex
-is now built into bluetoothd for this.
+Return the image handle of the current track (attribute 0x08) to a
+controller connected to the responder, both when requested and when all
+attributes are requested.
 
 Assisted-by: Claude:claude-opus-5-5
 ---
- Makefile.plugins                 |   5 +-
- profiles/audio/avrcp-cover-art.c | 757 +++++++++++++++++++++++++++++++
- profiles/audio/avrcp-cover-art.h |  19 +
- 3 files changed, 780 insertions(+), 1 deletion(-)
- create mode 100644 profiles/audio/avrcp-cover-art.c
- create mode 100644 profiles/audio/avrcp-cover-art.h
+ profiles/audio/avrcp-player.c |   8 +++
+ profiles/audio/avrcp.c        | 132 +++++++++++++++++++++++++++-------
+ profiles/audio/avrcp.h        |   1 +
+ 3 files changed, 116 insertions(+), 25 deletions(-)
 
-diff --git a/Makefile.plugins b/Makefile.plugins
-index 74b09cc64..a6d55e7cc 100644
---- a/Makefile.plugins
-+++ b/Makefile.plugins
-@@ -39,7 +39,10 @@ builtin_sources += profiles/audio/control.h profiles/audio/control.c \
- 			profiles/audio/avrcp.h profiles/audio/avrcp.c \
- 			profiles/audio/avrcp-parse.h \
- 			profiles/audio/avrcp-parse.c \
--			profiles/audio/avrcp-player.c
-+			profiles/audio/avrcp-player.c \
-+			profiles/audio/avrcp-cover-art.h \
-+			profiles/audio/avrcp-cover-art.c \
-+			$(gobex_sources)
- endif
+diff --git a/profiles/audio/avrcp-player.c b/profiles/audio/avrcp-player.c
+index 43db0dc45..9fe5d5240 100644
+--- a/profiles/audio/avrcp-player.c
++++ b/profiles/audio/avrcp-player.c
+@@ -75,6 +75,13 @@ static GList *lp_list_metadata(void *user_data)
+ 	return local_player_list_metadata(p->lp);
+ }
  
- if NETWORK
-diff --git a/profiles/audio/avrcp-cover-art.c b/profiles/audio/avrcp-cover-art.c
-new file mode 100644
-index 000000000..07853f34c
---- /dev/null
-+++ b/profiles/audio/avrcp-cover-art.c
-@@ -0,0 +1,757 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ *
-+ *  BlueZ - Bluetooth protocol stack for Linux
-+ *
-+ *  Copyright (C) 2026  Asbjørn Enge
-+ *
-+ */
++static const char *lp_get_cover_art(void *user_data)
++{
++	struct player_link *p = user_data;
 +
-+/*
-+ * AVRCP Cover Art (target role): a BIP responder, as described in AVRCP
-+ * 1.6 section 5.14, serving the cover art of the local players over an
-+ * OBEX over L2CAP channel.
-+ */
++	return local_player_get_cover_art(p->lp);
++}
 +
-+#ifdef HAVE_CONFIG_H
-+#include <config.h>
-+#endif
-+
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <stdint.h>
-+#include <stdbool.h>
-+#include <string.h>
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <unistd.h>
-+#include <sys/types.h>
-+#include <sys/stat.h>
-+
-+#include <glib.h>
-+
-+#include "bluetooth/bluetooth.h"
-+#include "bluetooth/uuid.h"
-+
-+#include "btio/btio.h"
-+#include "gobex/gobex.h"
-+
-+#include "src/adapter.h"
-+#include "src/device.h"
-+#include "src/service.h"
-+#include "src/log.h"
-+#include "src/shared/queue.h"
-+#include "src/shared/util.h"
-+
+ static const char *lp_get_status(void *user_data)
+ {
+ 	struct player_link *p = user_data;
+@@ -145,6 +152,7 @@ static struct avrcp_player_cb avrcp_cb = {
+ 	.list_metadata = lp_list_metadata,
+ 	.get_uid = lp_get_uid,
+ 	.get_metadata = lp_get_metadata,
++	.get_cover_art = lp_get_cover_art,
+ 	.get_position = lp_get_position,
+ 	.get_duration = lp_get_duration,
+ 	.get_status = lp_get_status,
+diff --git a/profiles/audio/avrcp.c b/profiles/audio/avrcp.c
+index 8e60ca670..e7eb70a07 100644
+--- a/profiles/audio/avrcp.c
++++ b/profiles/audio/avrcp.c
+@@ -53,6 +53,7 @@
+ #include "avctp.h"
+ #include "avrcp.h"
+ #include "avrcp-parse.h"
 +#include "avrcp-cover-art.h"
+ #include "control.h"
+ #include "media.h"
+ #include "player.h"
+@@ -198,6 +199,7 @@ struct avrcp_server {
+ 	uint32_t ct_record_id;
+ 	GSList *players;
+ 	GSList *sessions;
++	struct avrcp_cover_art *cover_art;
+ };
+ 
+ struct pending_pdu {
+@@ -358,32 +360,61 @@ static void avrcp_register_notification(struct avrcp *session, uint8_t event);
+ static GList *player_list_settings(struct avrcp_player *player);
+ static void avrcp_get_play_status(struct avrcp *session);
+ 
+-static void avrcp_browsing_record(sdp_record_t *record, sdp_data_t *version)
++static void avrcp_add_protos_record(sdp_record_t *record,
++					sdp_data_t *version, bool browsing,
++					uint16_t obex_psm)
+ {
+-	sdp_list_t *apseq;
+-	uuid_t l2cap, avctp;
+-	sdp_list_t *aproto, *proto[2];
+-	sdp_data_t *psm;
++	sdp_list_t *aproto = NULL, *browsing_seq = NULL, *obex_seq = NULL;
++	sdp_list_t *browsing_proto[2] = { NULL, NULL };
++	sdp_list_t *obex_proto[2] = { NULL, NULL };
++	uuid_t l2cap, avctp, obex;
++	sdp_data_t *browsing_psm = NULL, *obex_psm_data = NULL;
+ 	uint16_t ap = AVCTP_BROWSING_PSM;
+ 
+ 	sdp_uuid16_create(&l2cap, L2CAP_UUID);
+-	proto[0] = sdp_list_append(NULL, &l2cap);
+-	psm = sdp_data_alloc(SDP_UINT16, &ap);
+-	proto[0] = sdp_list_append(proto[0], psm);
+-	apseq = sdp_list_append(NULL, proto[0]);
+ 
+-	sdp_uuid16_create(&avctp, AVCTP_UUID);
+-	proto[1] = sdp_list_append(NULL, &avctp);
+-	proto[1] = sdp_list_append(proto[1], version);
+-	apseq = sdp_list_append(apseq, proto[1]);
++	if (browsing) {
++		browsing_proto[0] = sdp_list_append(NULL, &l2cap);
++		browsing_psm = sdp_data_alloc(SDP_UINT16, &ap);
++		browsing_proto[0] = sdp_list_append(browsing_proto[0],
++								browsing_psm);
++		browsing_seq = sdp_list_append(NULL, browsing_proto[0]);
 +
-+#define COVER_ART_UUID \
-+	"\x71\x63\xDD\x54\x4A\x7E\x11\xE2\xB4\x7C\x00\x50\xC2\x49\x00\x48"
-+#define COVER_ART_UUID_LEN	16
++		sdp_uuid16_create(&avctp, AVCTP_UUID);
++		browsing_proto[1] = sdp_list_append(NULL, &avctp);
++		browsing_proto[1] = sdp_list_append(browsing_proto[1],
++								version);
++		browsing_seq = sdp_list_append(browsing_seq,
++							browsing_proto[1]);
 +
-+#define HDR_IMG_HANDLE		0x30
-+#define HDR_IMG_DESCRIPTOR	0x71
++		aproto = sdp_list_append(aproto, browsing_seq);
++	}
+ 
+-	aproto = sdp_list_append(NULL, apseq);
+-	sdp_set_add_access_protos(record, aproto);
++	/* Cover Art: L2CAP PSM of the BIP responder and OBEX */
++	if (obex_psm) {
++		obex_proto[0] = sdp_list_append(NULL, &l2cap);
++		obex_psm_data = sdp_data_alloc(SDP_UINT16, &obex_psm);
++		obex_proto[0] = sdp_list_append(obex_proto[0], obex_psm_data);
++		obex_seq = sdp_list_append(NULL, obex_proto[0]);
+ 
+-	free(psm);
+-	sdp_list_free(proto[0], NULL);
+-	sdp_list_free(proto[1], NULL);
+-	sdp_list_free(apseq, NULL);
++		sdp_uuid16_create(&obex, OBEX_UUID);
++		obex_proto[1] = sdp_list_append(NULL, &obex);
++		obex_seq = sdp_list_append(obex_seq, obex_proto[1]);
 +
-+#define TYPE_PROPERTIES		"x-bt/img-properties"
-+#define TYPE_IMAGE		"x-bt/img-img"
-+#define TYPE_THUMBNAIL		"x-bt/img-thm"
-+
-+#define COVER_ART_MTU		32767
-+#define HANDLE_LEN		7
-+#define HANDLE_MAX		9999999
-+#define MAX_IMAGES		8
-+#define THUMBNAIL_PIXELS	200
-+
-+struct cover_art_image {
-+	char handle[HANDLE_LEN + 1];
-+	char *path;
-+	dev_t dev;
-+	ino_t ino;
-+	off_t size;
-+	struct timespec mtime;
-+	uint16_t width;
-+	uint16_t height;
-+};
-+
-+struct cover_art_session {
-+	struct avrcp_cover_art *ca;
-+	GIOChannel *io;
-+	GObex *obex;
-+	bdaddr_t dst;
-+	bool connected;
-+
-+	/* Current GET operation */
-+	char *type;
-+	char *handle;
-+	char *descriptor;
-+	guint transfer;
-+	int fd;
-+	GString *body;
-+	gsize offset;
-+};
-+
-+struct avrcp_cover_art {
-+	struct btd_adapter *adapter;
-+	GIOChannel *io;
-+	uint16_t psm;
-+	struct queue *sessions;
-+	struct queue *images;
-+	unsigned int next_handle;
-+};
-+
-+static bool is_sof(uint8_t marker)
-+{
-+	switch (marker) {
-+	case 0xc4: /* DHT */
-+	case 0xc8: /* JPG */
-+	case 0xcc: /* DAC */
-+		return false;
++		aproto = sdp_list_append(aproto, obex_seq);
 +	}
 +
-+	return marker >= 0xc0 && marker <= 0xcf;
++	if (aproto)
++		sdp_set_add_access_protos(record, aproto);
++
++	free(browsing_psm);
++	free(obex_psm_data);
++	sdp_list_free(browsing_proto[0], NULL);
++	sdp_list_free(browsing_proto[1], NULL);
++	sdp_list_free(obex_proto[0], NULL);
++	sdp_list_free(obex_proto[1], NULL);
++	sdp_list_free(browsing_seq, NULL);
++	sdp_list_free(obex_seq, NULL);
+ 	sdp_list_free(aproto, NULL);
+ }
+ 
+@@ -439,7 +470,7 @@ static sdp_record_t *avrcp_ct_record(bool browsing)
+ 	/* Additional Protocol Descriptor List */
+ 	if (browsing) {
+ 		feat |= AVRCP_FEATURE_BROWSING;
+-		avrcp_browsing_record(record, version);
++		avrcp_add_protos_record(record, version, true, 0);
+ 	}
+ 
+ 	/* Bluetooth Profile Descriptor List */
+@@ -466,7 +497,7 @@ static sdp_record_t *avrcp_ct_record(bool browsing)
+ 	return record;
+ }
+ 
+-static sdp_record_t *avrcp_tg_record(bool browsing)
++static sdp_record_t *avrcp_tg_record(bool browsing, uint16_t obex_psm)
+ {
+ 	sdp_list_t *svclass_id, *pfseq, *apseq, *root;
+ 	uuid_t root_uuid, l2cap, avctp, avrtg;
+@@ -512,10 +543,13 @@ static sdp_record_t *avrcp_tg_record(bool browsing)
+ 	sdp_set_access_protos(record, aproto_control);
+ 
+ 	/* Additional Protocol Descriptor List */
+-	if (browsing) {
++	if (browsing)
+ 		feat |= AVRCP_FEATURE_BROWSING;
+-		avrcp_browsing_record(record, version);
+-	}
++
++	if (obex_psm)
++		feat |= AVRCP_FEATURE_TG_COVERT_ART;
++
++	avrcp_add_protos_record(record, version, browsing, obex_psm);
+ 
+ 	/* Bluetooth Profile Descriptor List */
+ 	sdp_uuid16_create(&profile[0].uuid, AV_REMOTE_PROFILE_ID);
+@@ -877,11 +911,28 @@ static const char *metadata_to_str(uint32_t id)
+ 	return NULL;
+ }
+ 
++static const char *player_get_img_handle(struct avrcp_player *player)
++{
++	const char *path;
++
++	if (!player || !player->cb->get_cover_art)
++		return NULL;
++
++	path = player->cb->get_cover_art(player->user_data);
++	if (!path)
++		return NULL;
++
++	return avrcp_cover_art_get_handle(player->server->cover_art, path);
 +}
 +
+ static const char *player_get_metadata(struct avrcp_player *player,
+ 								uint32_t id)
+ {
+ 	const char *key;
+ 
++	if (id == AVRCP_MEDIA_ATTRIBUTE_IMG_HANDLE)
++		return player_get_img_handle(player);
++
+ 	key = metadata_to_str(id);
+ 	if (key == NULL)
+ 		return NULL;
+@@ -1215,6 +1266,16 @@ static GList *player_list_metadata(struct avrcp_player *player)
+ 	return attrs;
+ }
+ 
 +/*
-+ * Check that the file is a JPEG image and read its dimensions from its
-+ * Start Of Frame segment. The dimensions are left at 0 if not found.
++ * The image handle is only given to a controller connected to the Cover
++ * Art responder.
 + */
-+static bool jpeg_get_size(int fd, uint16_t *width, uint16_t *height)
++static bool session_cover_art_connected(struct avrcp *session)
 +{
-+	uint8_t buf[9];
-+	off_t pos;
-+
-+	*width = 0;
-+	*height = 0;
-+
-+	/* SOI */
-+	if (pread(fd, buf, 2, 0) != 2 || buf[0] != 0xff || buf[1] != 0xd8)
-+		return false;
-+
-+	pos = 2;
-+
-+	while (pread(fd, buf, 4, pos) == 4) {
-+		uint16_t len;
-+
-+		if (buf[0] != 0xff)
-+			break;
-+
-+		/* Fill bytes */
-+		if (buf[1] == 0xff) {
-+			pos++;
-+			continue;
-+		}
-+
-+		/* SOS or EOI: no frame header before the image data */
-+		if (buf[1] == 0xda || buf[1] == 0xd9)
-+			break;
-+
-+		len = get_be16(&buf[2]);
-+		if (len < 2)
-+			break;
-+
-+		if (is_sof(buf[1])) {
-+			if (len >= 7 && pread(fd, buf, 9, pos) == 9) {
-+				*height = get_be16(&buf[5]);
-+				*width = get_be16(&buf[7]);
-+			}
-+			break;
-+		}
-+
-+		pos += 2 + len;
-+	}
-+
-+	return true;
++	return avrcp_cover_art_is_connected(session->server->cover_art,
++					device_get_address(session->dev));
 +}
 +
-+static void image_free(void *data)
-+{
-+	struct cover_art_image *image = data;
-+
-+	free(image->path);
-+	free(image);
-+}
-+
-+static bool image_match_path(const void *data, const void *user_data)
-+{
-+	const struct cover_art_image *image = data;
-+
-+	return !strcmp(image->path, user_data);
-+}
-+
-+static bool image_match_handle(const void *data, const void *user_data)
-+{
-+	const struct cover_art_image *image = data;
-+
-+	return !strcmp(image->handle, user_data);
-+}
-+
-+static bool image_is_current(const struct cover_art_image *image,
-+						const struct stat *st)
-+{
-+	return image->dev == st->st_dev && image->ino == st->st_ino &&
-+			image->size == st->st_size &&
-+			image->mtime.tv_sec == st->st_mtim.tv_sec &&
-+			image->mtime.tv_nsec == st->st_mtim.tv_nsec;
-+}
-+
-+static struct cover_art_image *image_new(struct avrcp_cover_art *ca,
-+						const char *path, int fd,
-+						const struct stat *st)
-+{
-+	struct cover_art_image *image;
-+	uint16_t width, height;
-+
-+	if (!jpeg_get_size(fd, &width, &height)) {
-+		DBG("%s is not a JPEG image", path);
-+		return NULL;
-+	}
-+
-+	image = new0(struct cover_art_image, 1);
-+	snprintf(image->handle, sizeof(image->handle), "%07u",
-+							ca->next_handle);
-+	image->path = strdup(path);
-+	image->dev = st->st_dev;
-+	image->ino = st->st_ino;
-+	image->size = st->st_size;
-+	image->mtime = st->st_mtim;
-+	image->width = width;
-+	image->height = height;
-+
-+	if (++ca->next_handle > HANDLE_MAX)
-+		ca->next_handle = 1;
-+
-+	DBG("%s handle %s %ux%u", path, image->handle, width, height);
-+
-+	return image;
-+}
-+
-+const char *avrcp_cover_art_get_handle(struct avrcp_cover_art *ca,
-+							const char *path)
-+{
-+	struct cover_art_image *image;
-+	struct stat st;
-+	int fd;
-+
-+	if (!ca || !path)
-+		return NULL;
-+
-+	fd = open(path, O_RDONLY | O_NONBLOCK | O_CLOEXEC);
-+	if (fd < 0)
-+		return NULL;
-+
-+	if (fstat(fd, &st) < 0 || !S_ISREG(st.st_mode)) {
-+		close(fd);
-+		return NULL;
-+	}
-+
-+	image = queue_find(ca->images, image_match_path, path);
-+	if (image) {
-+		if (image_is_current(image, &st)) {
-+			close(fd);
-+			return image->handle;
-+		}
-+
-+		/* The file has changed: give it a new handle */
-+		queue_remove(ca->images, image);
-+		image_free(image);
-+	}
-+
-+	image = image_new(ca, path, fd, &st);
-+	close(fd);
-+
-+	if (!image)
-+		return NULL;
-+
-+	queue_push_tail(ca->images, image);
-+
-+	while (queue_length(ca->images) > MAX_IMAGES)
-+		image_free(queue_pop_head(ca->images));
-+
-+	return image->handle;
-+}
-+
-+static bool session_match_dst(const void *data, const void *user_data)
-+{
-+	const struct cover_art_session *session = data;
-+
-+	return session->connected && !bacmp(&session->dst, user_data);
-+}
-+
-+bool avrcp_cover_art_is_connected(struct avrcp_cover_art *ca,
-+						const bdaddr_t *dst)
-+{
-+	if (!ca)
-+		return false;
-+
-+	return queue_find(ca->sessions, session_match_dst, dst);
-+}
-+
-+uint16_t avrcp_cover_art_get_psm(struct avrcp_cover_art *ca)
-+{
-+	return ca ? ca->psm : 0;
-+}
-+
-+static void get_reset(struct cover_art_session *session)
-+{
-+	free(session->type);
-+	session->type = NULL;
-+
-+	free(session->handle);
-+	session->handle = NULL;
-+
-+	free(session->descriptor);
-+	session->descriptor = NULL;
-+
-+	if (session->fd >= 0) {
-+		close(session->fd);
-+		session->fd = -1;
-+	}
-+
-+	if (session->body) {
-+		g_string_free(session->body, TRUE);
-+		session->body = NULL;
-+	}
-+
-+	session->offset = 0;
-+}
-+
-+static void session_free(void *data)
-+{
-+	struct cover_art_session *session = data;
-+
-+	if (session->transfer)
-+		g_obex_cancel_transfer(session->transfer, NULL, NULL);
-+
-+	get_reset(session);
-+
-+	g_io_channel_shutdown(session->io, TRUE, NULL);
-+	g_io_channel_unref(session->io);
-+	g_obex_unref(session->obex);
-+	free(session);
-+}
-+
-+static gssize get_data(void *buf, gsize len, gpointer user_data)
-+{
-+	struct cover_art_session *session = user_data;
-+	gssize ret;
-+
-+	if (session->body) {
-+		ret = MIN(len, session->body->len - session->offset);
-+		memcpy(buf, session->body->str + session->offset, ret);
-+		session->offset += ret;
-+		return ret;
-+	}
-+
-+	ret = read(session->fd, buf, len);
-+	if (ret < 0)
-+		return -errno;
-+
-+	return ret;
-+}
-+
-+static void transfer_complete(GObex *obex, GError *err, gpointer user_data)
-+{
-+	struct cover_art_session *session = user_data;
-+
-+	if (err)
-+		DBG("transfer failed: %s", err->message);
-+	else
-+		DBG("transfer complete");
-+
-+	session->transfer = 0;
-+	get_reset(session);
-+}
-+
-+static uint8_t send_properties(struct cover_art_session *session,
-+					const struct cover_art_image *image)
-+{
-+	GString *xml;
-+
-+	xml = g_string_new("<image-properties version=\"1.0\" handle=\"");
-+	g_string_append_printf(xml, "%s\">\n", image->handle);
-+
-+	/* The native image only: variants are not generated. A native
-+	 * image of 200*200 is its own thumbnail.
-+	 */
-+	g_string_append_printf(xml, "<native encoding=\"JPEG\" "
-+				"pixel=\"%u*%u\" size=\"%llu\"/>\n",
-+				image->width, image->height,
-+				(unsigned long long) image->size);
-+
-+	g_string_append(xml, "</image-properties>\n");
-+
-+	session->body = xml;
-+	session->offset = 0;
-+
-+	session->transfer = g_obex_get_rsp(session->obex, get_data,
-+						transfer_complete, session,
-+						NULL, G_OBEX_HDR_INVALID);
-+	if (!session->transfer)
-+		return G_OBEX_RSP_INTERNAL_SERVER_ERROR;
-+
-+	return G_OBEX_RSP_SUCCESS;
-+}
-+
-+/* The native JPEG, as the image, or as its linked thumbnail when it is
-+ * 200*200 (handle_get).
-+ */
-+static uint8_t send_image(struct cover_art_session *session,
-+					const struct cover_art_image *image)
-+{
-+	struct stat st;
-+
-+	session->fd = open(image->path, O_RDONLY | O_NONBLOCK | O_CLOEXEC);
-+	if (session->fd < 0)
-+		return G_OBEX_RSP_NOT_FOUND;
-+
-+	if (fstat(session->fd, &st) < 0 || !image_is_current(image, &st)) {
-+		DBG("%s has changed", image->path);
-+		return G_OBEX_RSP_NOT_FOUND;
-+	}
-+
-+	session->transfer = g_obex_get_rsp(session->obex, get_data,
-+						transfer_complete, session,
-+						NULL, G_OBEX_HDR_LENGTH,
-+						(guint32) st.st_size,
-+						G_OBEX_HDR_INVALID);
-+	if (!session->transfer)
-+		return G_OBEX_RSP_INTERNAL_SERVER_ERROR;
-+
-+	return G_OBEX_RSP_SUCCESS;
-+}
-+
-+static bool attr_value(const char *xml, const char *name, char *value,
-+								size_t len)
-+{
-+	char key[32];
-+	const char *start, *end;
-+
-+	snprintf(key, sizeof(key), "%s=\"", name);
-+	start = strstr(xml, key);
-+	if (!start)
-+		return false;
-+	start += strlen(key);
-+	end = strchr(start, '"');
-+	if (!end || (size_t) (end - start) >= len)
-+		return false;
-+	memcpy(value, start, end - start);
-+	value[end - start] = '\0';
-+	return true;
-+}
-+
-+/* An Image Descriptor asks for an encoding and a size (or a range of
-+ * sizes): only the native JPEG can be served, as nothing is converted.
-+ */
-+static bool descriptor_matches(const char *descriptor,
-+					const struct cover_art_image *image)
-+{
-+	char value[64];
-+	unsigned int w1, h1, w2, h2;
-+
-+	if (attr_value(descriptor, "encoding", value, sizeof(value)) &&
-+					strcasecmp(value, "JPEG"))
-+		return false;
-+
-+	if (!attr_value(descriptor, "pixel", value, sizeof(value)) ||
-+							!value[0])
-+		return true;
-+
-+	if (sscanf(value, "%u*%u-%u*%u", &w1, &h1, &w2, &h2) == 4)
-+		return image->width >= w1 && image->width <= w2 &&
-+			image->height >= h1 && image->height <= h2;
-+
-+	if (sscanf(value, "%u*%u", &w1, &h1) == 2)
-+		return image->width == w1 && image->height == h1;
-+
-+	return false;
-+}
-+
-+static uint8_t handle_get(struct cover_art_session *session)
-+{
-+	struct avrcp_cover_art *ca = session->ca;
-+	struct cover_art_image *image;
-+
-+	DBG("type %s handle %s", session->type, session->handle);
-+
-+	if (!session->type || !session->handle)
-+		return G_OBEX_RSP_BAD_REQUEST;
-+
-+	image = queue_find(ca->images, image_match_handle, session->handle);
-+	if (!image)
-+		return G_OBEX_RSP_NOT_FOUND;
-+
-+	if (!strcmp(session->type, TYPE_PROPERTIES))
-+		return send_properties(session, image);
-+
-+	if (!strcmp(session->type, TYPE_THUMBNAIL)) {
-+		/* The thumbnail is 200*200 JPEG: not a larger image sent
-+		 * as it is
-+		 */
-+		if (image->width != THUMBNAIL_PIXELS ||
-+					image->height != THUMBNAIL_PIXELS) {
-+			DBG("%s is %ux%u: no thumbnail", image->handle,
-+						image->width, image->height);
-+			return G_OBEX_RSP_NOT_FOUND;
-+		}
-+		return send_image(session, image);
-+	}
-+
-+	if (!strcmp(session->type, TYPE_IMAGE)) {
-+		if (session->descriptor &&
-+			!descriptor_matches(session->descriptor, image)) {
-+			DBG("%s: descriptor not the native image",
-+							image->handle);
-+			return G_OBEX_RSP_NOT_ACCEPTABLE;
-+		}
-+		return send_image(session, image);
-+	}
-+
-+	return G_OBEX_RSP_BAD_REQUEST;
-+}
-+
-+static void parse_get_headers(struct cover_art_session *session,
-+							GObexPacket *req)
-+{
-+	GObexHeader *hdr;
-+	const guint8 *type;
-+	const char *handle;
-+	gsize len;
-+
-+	hdr = g_obex_packet_get_header(req, G_OBEX_HDR_TYPE);
-+	if (hdr && g_obex_header_get_bytes(hdr, &type, &len) && len > 0 &&
-+						type[len - 1] == '\0') {
-+		free(session->type);
-+		session->type = strdup((const char *) type);
-+	}
-+
-+	hdr = g_obex_packet_get_header(req, HDR_IMG_DESCRIPTOR);
-+	if (hdr && g_obex_header_get_bytes(hdr, &type, &len) && len > 0) {
-+		free(session->descriptor);
-+		session->descriptor = strndup((const char *) type, len);
-+	}
-+
-+	hdr = g_obex_packet_get_header(req, HDR_IMG_HANDLE);
-+	if (hdr && g_obex_header_get_unicode(hdr, &handle)) {
-+		free(session->handle);
-+		session->handle = strdup(handle);
-+	}
-+}
-+
-+static void cmd_get(GObex *obex, GObexPacket *req, gpointer user_data)
-+{
-+	struct cover_art_session *session = user_data;
-+	gboolean final;
-+	uint8_t rsp;
-+
-+	if (!session->connected) {
-+		g_obex_send_rsp(obex, G_OBEX_RSP_FORBIDDEN, NULL,
-+							G_OBEX_HDR_INVALID);
-+		return;
-+	}
-+
-+	parse_get_headers(session, req);
-+
-+	/* Request headers continue in another packet */
-+	g_obex_packet_get_operation(req, &final);
-+	if (!final) {
-+		g_obex_send_rsp(obex, G_OBEX_RSP_CONTINUE, NULL,
-+							G_OBEX_HDR_INVALID);
-+		return;
-+	}
-+
-+	rsp = handle_get(session);
-+	if (rsp == G_OBEX_RSP_SUCCESS)
-+		return;
-+
-+	get_reset(session);
-+	g_obex_send_rsp(obex, rsp, NULL, G_OBEX_HDR_INVALID);
-+}
-+
-+static void cmd_connect(GObex *obex, GObexPacket *req, gpointer user_data)
-+{
-+	struct cover_art_session *session = user_data;
-+	GObexHeader *hdr;
-+	const guint8 *target;
-+	gsize len;
-+
-+	hdr = g_obex_packet_get_header(req, G_OBEX_HDR_TARGET);
-+	if (!hdr || !g_obex_header_get_bytes(hdr, &target, &len) ||
-+				len != COVER_ART_UUID_LEN ||
-+				memcmp(target, COVER_ART_UUID, len)) {
-+		DBG("unsupported target");
-+		g_obex_send_rsp(obex, G_OBEX_RSP_NOT_ACCEPTABLE, NULL,
-+							G_OBEX_HDR_INVALID);
-+		return;
-+	}
-+
-+	DBG("connected");
-+
-+	session->connected = true;
-+
-+	g_obex_send_rsp(obex, G_OBEX_RSP_SUCCESS, NULL,
-+				G_OBEX_HDR_WHO, COVER_ART_UUID,
-+				(gsize) COVER_ART_UUID_LEN,
-+				G_OBEX_HDR_INVALID);
-+}
-+
-+static void cmd_disconnect(GObex *obex, GObexPacket *req,
-+							gpointer user_data)
-+{
-+	struct cover_art_session *session = user_data;
-+
-+	DBG("");
-+
-+	session->connected = false;
-+
-+	g_obex_send_rsp(obex, G_OBEX_RSP_SUCCESS, NULL, G_OBEX_HDR_INVALID);
-+}
-+
-+static void cmd_abort(GObex *obex, GObexPacket *req, gpointer user_data)
-+{
-+	struct cover_art_session *session = user_data;
-+
-+	get_reset(session);
-+
-+	g_obex_send_rsp(obex, G_OBEX_RSP_SUCCESS, NULL, G_OBEX_HDR_INVALID);
-+}
-+
-+static void disconnect_cb(GObex *obex, GError *err, gpointer user_data)
-+{
-+	struct cover_art_session *session = user_data;
-+
-+	DBG("%s", err ? err->message : "");
-+
-+	queue_remove(session->ca->sessions, session);
-+	session_free(session);
-+}
-+
-+static void connect_cb(GIOChannel *io, GError *err, gpointer user_data)
-+{
-+	struct avrcp_cover_art *ca = user_data;
-+	struct cover_art_session *session;
-+	GError *gerr = NULL;
-+	uint16_t imtu, omtu;
-+	bdaddr_t dst;
-+	char address[18];
-+	GObex *obex;
-+	struct btd_device *device;
-+	struct btd_service *service;
-+
-+	if (err) {
-+		error("Cover art: %s", err->message);
-+		return;
-+	}
-+
-+	if (!bt_io_get(io, &gerr, BT_IO_OPT_DEST_BDADDR, &dst,
-+					BT_IO_OPT_IMTU, &imtu,
-+					BT_IO_OPT_OMTU, &omtu,
-+					BT_IO_OPT_INVALID)) {
-+		error("Cover art: %s", gerr->message);
-+		g_error_free(gerr);
-+		goto drop;
-+	}
-+
-+	ba2str(&dst, address);
-+
-+	device = btd_adapter_find_device(ca->adapter, &dst, BDADDR_BREDR);
-+	if (!device) {
-+		DBG("rejecting unknown device %s", address);
-+		goto drop;
-+	}
-+
-+	/* Cover art is part of the AVRCP connection: only a device whose
-+	 * AVRCP control connection was accepted (and authorized) gets it.
-+	 */
-+	service = btd_device_get_service(device, AVRCP_REMOTE_UUID);
-+	if (!service ||
-+		btd_service_get_state(service) != BTD_SERVICE_STATE_CONNECTED) {
-+		DBG("rejecting %s: no AVRCP connection", address);
-+		goto drop;
-+	}
-+
-+	obex = g_obex_new(io, G_OBEX_TRANSPORT_PACKET, imtu, omtu);
-+	if (!obex)
-+		goto drop;
-+
-+	DBG("%s imtu %u omtu %u", address, imtu, omtu);
-+
-+	session = new0(struct cover_art_session, 1);
-+	session->ca = ca;
-+	session->io = g_io_channel_ref(io);
-+	session->obex = obex;
-+	session->fd = -1;
-+	bacpy(&session->dst, &dst);
-+
-+	g_obex_set_disconnect_function(obex, disconnect_cb, session);
-+	g_obex_add_request_function(obex, G_OBEX_OP_CONNECT, cmd_connect,
-+								session);
-+	g_obex_add_request_function(obex, G_OBEX_OP_DISCONNECT,
-+						cmd_disconnect, session);
-+	g_obex_add_request_function(obex, G_OBEX_OP_GET, cmd_get, session);
-+	g_obex_add_request_function(obex, G_OBEX_OP_ABORT, cmd_abort,
-+								session);
-+
-+	queue_push_tail(ca->sessions, session);
-+
-+	return;
-+
-+drop:
-+	g_io_channel_shutdown(io, TRUE, NULL);
-+}
-+
-+struct avrcp_cover_art *avrcp_cover_art_new(struct btd_adapter *adapter)
-+{
-+	struct avrcp_cover_art *ca;
-+	GError *err = NULL;
-+
-+	ca = new0(struct avrcp_cover_art, 1);
-+
-+	ca->io = bt_io_listen(connect_cb, NULL, ca, NULL, &err,
-+				BT_IO_OPT_SOURCE_BDADDR,
-+				btd_adapter_get_address(adapter),
-+				BT_IO_OPT_PSM, 0,
-+				BT_IO_OPT_MODE, BT_IO_MODE_ERTM,
-+				BT_IO_OPT_IMTU, COVER_ART_MTU,
-+				BT_IO_OPT_SEC_LEVEL, BT_IO_SEC_MEDIUM,
-+				BT_IO_OPT_INVALID);
-+	if (!ca->io) {
-+		error("Cover art: %s", err->message);
-+		g_error_free(err);
-+		free(ca);
-+		return NULL;
-+	}
-+
-+	if (!bt_io_get(ca->io, &err, BT_IO_OPT_PSM, &ca->psm,
-+						BT_IO_OPT_INVALID)) {
-+		error("Cover art: %s", err->message);
-+		g_error_free(err);
-+		g_io_channel_shutdown(ca->io, TRUE, NULL);
-+		g_io_channel_unref(ca->io);
-+		free(ca);
-+		return NULL;
-+	}
-+
-+	ca->adapter = btd_adapter_ref(adapter);
-+	ca->sessions = queue_new();
-+	ca->images = queue_new();
-+	ca->next_handle = 1;
-+
-+	DBG("listening on PSM 0x%04x", ca->psm);
-+
-+	return ca;
-+}
-+
-+void avrcp_cover_art_free(struct avrcp_cover_art *ca)
-+{
-+	if (!ca)
-+		return;
-+
-+	queue_destroy(ca->sessions, session_free);
-+	queue_destroy(ca->images, image_free);
-+
-+	g_io_channel_shutdown(ca->io, TRUE, NULL);
-+	g_io_channel_unref(ca->io);
-+
-+	btd_adapter_unref(ca->adapter);
-+	free(ca);
-+}
-diff --git a/profiles/audio/avrcp-cover-art.h b/profiles/audio/avrcp-cover-art.h
-new file mode 100644
-index 000000000..b135ea291
---- /dev/null
-+++ b/profiles/audio/avrcp-cover-art.h
-@@ -0,0 +1,19 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+/*
-+ *
-+ *  BlueZ - Bluetooth protocol stack for Linux
-+ *
-+ *  Copyright (C) 2026  Asbjørn Enge
-+ *
-+ */
-+
-+struct avrcp_cover_art;
-+
-+struct avrcp_cover_art *avrcp_cover_art_new(struct btd_adapter *adapter);
-+void avrcp_cover_art_free(struct avrcp_cover_art *ca);
-+
-+uint16_t avrcp_cover_art_get_psm(struct avrcp_cover_art *ca);
-+const char *avrcp_cover_art_get_handle(struct avrcp_cover_art *ca,
-+							const char *path);
-+bool avrcp_cover_art_is_connected(struct avrcp_cover_art *ca,
-+						const bdaddr_t *dst);
+ static uint8_t avrcp_handle_get_element_attributes(struct avrcp *session,
+ 						struct avrcp_header *pdu,
+ 						uint8_t transaction)
+@@ -1241,9 +1302,17 @@ static uint8_t avrcp_handle_get_element_attributes(struct avrcp *session,
+ 		 * title must be returned if there's a track selected.
+ 		 */
+ 		attr_ids = player_list_metadata(player);
++
++		if (session_cover_art_connected(session) &&
++					player_get_img_handle(player))
++			attr_ids = g_list_append(attr_ids, GUINT_TO_POINTER(
++					AVRCP_MEDIA_ATTRIBUTE_IMG_HANDLE));
++
+ 		len = g_list_length(attr_ids);
+ 	} else {
++		bool cover_art = session_cover_art_connected(session);
+ 		unsigned int i;
++
+ 		for (i = 0, len = 0, attr_ids = NULL; i < nattr; i++) {
+ 			uint32_t id;
+ 
+@@ -1254,6 +1323,10 @@ static uint8_t avrcp_handle_get_element_attributes(struct avrcp *session,
+ 					id > AVRCP_MEDIA_ATTRIBUTE_LAST)
+ 				continue;
+ 
++			if (id == AVRCP_MEDIA_ATTRIBUTE_IMG_HANDLE &&
++								!cover_art)
++				continue;
++
+ 			len++;
+ 			attr_ids = g_list_prepend(attr_ids,
+ 							GUINT_TO_POINTER(id));
+@@ -4643,6 +4716,8 @@ static struct avrcp_server *avrcp_server_register(struct btd_adapter *adapter)
+ 
+ static void avrcp_server_unregister(struct avrcp_server *server)
+ {
++	avrcp_cover_art_free(server->cover_art);
++
+ 	g_slist_free_full(server->sessions, g_free);
+ 	g_slist_free_full(server->players, player_destroy);
+ 
+@@ -4939,6 +5014,9 @@ static void avrcp_target_server_remove(struct btd_profile *p,
+ 		server->tg_record_id = 0;
+ 	}
+ 
++	avrcp_cover_art_free(server->cover_art);
++	server->cover_art = NULL;
++
+ 	if (server->ct_record_id == 0)
+ 		avrcp_server_unregister(server);
+ }
+@@ -4960,7 +5038,11 @@ static int avrcp_target_server_probe(struct btd_profile *p,
+ 		return -EPROTONOSUPPORT;
+ 
+ done:
+-	record = avrcp_tg_record(server->browsing);
++	if (btd_opts.avrcp.cover_art && !server->cover_art)
++		server->cover_art = avrcp_cover_art_new(adapter);
++
++	record = avrcp_tg_record(server->browsing,
++				avrcp_cover_art_get_psm(server->cover_art));
+ 	if (!record) {
+ 		error("Unable to allocate new service record");
+ 		avrcp_target_server_remove(p, adapter);
+diff --git a/profiles/audio/avrcp.h b/profiles/audio/avrcp.h
+index 9f72c2ed4..7cc1c1ce9 100644
+--- a/profiles/audio/avrcp.h
++++ b/profiles/audio/avrcp.h
+@@ -73,6 +73,7 @@ struct avrcp_player_cb {
+ 	uint64_t (*get_uid)(void *user_data);
+ 	const char *(*get_metadata)(const char *key, void *user_data);
+ 	GList *(*list_metadata)(void *user_data);
++	const char *(*get_cover_art)(void *user_data);
+ 	const char *(*get_status)(void *user_data);
+ 	uint32_t (*get_position)(void *user_data);
+ 	uint32_t (*get_duration)(void *user_data);
 -- 
 2.53.0
 
