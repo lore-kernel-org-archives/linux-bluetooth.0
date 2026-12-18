@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797630017;
-	b=XAVGxYZGqk2bNrvZ6tU23GC1q5GsGPkpuvzpQR3ubthZru1NHVpJUePEVjXZrVgT/WSY
-	 mtEyoQ0HOmuOz+Frk7fQsGnZH+xw3nuAv1obi2WVcvKwX3qZAOn2WBrcr5HdBLbtlDkLL
-	 4B8r4CJSZjZ8aWrcKcDXrmih90n/yJvbwB2jo6zLkF/IZrn1vs/oIkNyWGe6hCdAxg4Lg
-	 grjQiyFZK6eFqn0czUMeeGJihNsmNVPsbfBJrtCJgsFEXAMI1R40qBX6DQ2da0ENj1PKs
-	 9wwxExiBH3ZC7ioPXxQI8VYiYe32j9l+giRUOaCoJ4xKY9lJ261f5XYyzIfChhfuvlQ==
+	t=1797630019;
+	b=kWVXGqgvpLGvZvLxvJmH3Ewy6M+cp127AXm8DoCIizL9cenHgkYWokCZsi7y9+SH75U+
+	 NxlWF1/fmYfJk669R5v+0CXPXUU8vG8aCcjWduP9XrML9sA4XKGvcTg6l55bO+bCPeGeN
+	 YCAFD+Uha34azcY1zGJPUplVWZEuk5t5XoywoQ6Ya5WSXPWAtn9dRUOz4EJaqScOjTocA
+	 EVIBz2b7Ni6+FV8gMJKwNQYNvOdG4PCuvD3r5d8qkMZAqX2OsPnireo9ah3JDtmUGvWK0
+	 KVF28/bmhjef/xGY7+XJRskVBEGCNChLgvjRsie2EfGF0TT6o2IzTGwjS5CMlwCsiFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797630017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797630019;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=UXuGzXePkH7QlJHOtcjm298tALvc0Zn4mogX5asmeCo=;
-	b=AtkJLbqbk4CClVDBEc8ymJ3bO/DTXkx9aEPDsiDdADuqaPsqqEqX7ss8Yj7cYFtbeqYE
-	 dpRgXzWq2mr9N8SFYFLAklbpuiT9Z1iEwVmAzWlZwAgMZjwIxKXfBju2j+00GTlhXqNlp
-	 ADpWcYLm5OIGjX1v+e3FfmMrinRmxwjSUGdgiCNfjpUMn6T7KwpfJKeSC2vgLLJ7cNYvJ
-	 54Xab5E+D/tunjYFEaugjZz2XGg8YqOMw721DCIxngC1HXeS4WXqCy/X9D8qVR+MYciPP
-	 9UJQWtrByVWdqhx0oXWOEk1lZXu8QZPnWRdZvpyojCg0DuI/F6u7cxpF1QGIpVbuFgQ==
+	bh=HOZHoX2HIXuj150ItUgFP6X4MnVzQMQSEa9oQs5ByXI=;
+	b=ABLUaJOiz5kkjVR5Q7kkcO1SdoBQYn7nF18iDGN5zN/oEjjdL/M8CBBv3mb1yCjzVVrF
+	 TdbaFvf7a97zG50W6AV98jVGINizC918TI3bsuQJTvOpWh+LrmFe3x1NQgRkFE8SqfBlF
+	 C9JfokaMR4eV7zdLPDA7zDAoir5H9/+CmsTSuqih+c0Cnae/Efzm61uSBfDDpynNm85+1
+	 43GT7R8wOgvWM4wenGy5iVZFUUnl6MIA15TPQNXxjc95C01LeDCl4MPWtCe8LcIbf55dM
+	 wkn3eL0h5yg+TcT1IK3UXVt4mCqVvi6nuDcmidxhrp3pHIG1ME6mhntB4vPpD+Qn5Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqUfwJOe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SseShfl2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6852606A32F
-	for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 21:40:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E1F606A331
+	for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 21:40:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqUfwJOe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A1001F000D9;
-	Fri, 18 Dec 2026 21:40:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SseShfl2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1EB91F000D9;
+	Fri, 18 Dec 2026 21:40:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797630017;
-	bh=UXuGzXePkH7QlJHOtcjm298tALvc0Zn4mogX5asmeCo=;
+	s=k20260515; t=1797630019;
+	bh=HOZHoX2HIXuj150ItUgFP6X4MnVzQMQSEa9oQs5ByXI=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=DqUfwJOeoYOpxKIGHXD0zCbwiPBZSLCJueiva0Mw13NnYEq1cb60RD0l4ov5aPKz7
-	 +Cyrjo8l6kR22lSOADy3RbpXq7PRt4nxc5aWxDyGYeTQ4EfRJkvFekCDk+LdbA1etH
-	 r8shRjvgLvbvje55Lup32vdassXcJKuXxTSHqJV6nEobFIdh5CRDMSOVt35plSpfVY
-	 NsI6P0m1AllipE3T4aw6J3bm9yF/rBjykSUG7dDXp2BfMBuWcvv7AvjifIdHZ81pGG
-	 7xykQ0emclwWJjoxWykuEvyErZ8IA+kvEH850TwMtV/JIE6NlDOEPKzZM3g/xO9fP7
-	 QzI1aoYSamnAw==
+	b=SseShfl2Q/lGBVMtZqk44PbrnTMBb4fMrrZxkhfx8BiJF2e68vHarVB+aHUS2qA6j
+	 hQe8qSwVF6MJeru60M8RJwnTKRM9lXmjdb0IekN6AWnYTAcfauIeMxViC7rEX/ZlgQ
+	 6cp/cLeDCZjoHrb7DWvjpSnu8AYFPXRGfE33QuVoz2ZMWft/tx6oLgnU0IbGTp6gZU
+	 lzHdxv53SnZZ8v7BfzcVFmYMqPWB8Bq2BQzc064alCVNjcLRdKkdCPlI9ecSkTKRcv
+	 8hHUMt624ZliZgqo31rK0va2dI6vDgU1avkxRPL0Nr2850V/X4W2cnu0j83ucA+sqT
+	 Wiu1uBVjYlh6w==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FC5C392ED58;
-	Fri, 18 Dec 2026 21:40:17 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9BB9392ED58;
+	Fri, 18 Dec 2026 21:40:18 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
@@ -54,14 +54,15 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH BlueZ v2 0/3] avrcp: Target fixes seen with a car
+Subject: Re: [PATCH BlueZ v2 1/4] gatt-database: Fix use-after-free after
+ AcquireNotify
 From: patchwork-bot+bluetooth@kernel.org
 Message-Id: 
- <179763001599.1970512.1489803784906279862.git-patchwork-notify@kernel.org>
-Date: Fri, 18 Dec 2026 21:40:15 +0000
-References: <20261218073519.2712548-1-asbjorn@hanafjedle.net>
-In-Reply-To: <20261218073519.2712548-1-asbjorn@hanafjedle.net>
-To: =?utf-8?q?Asbj=C3=B8rn_Enge_=3Casbjorn=40hanafjedle=2Enet=3E?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
+ <179763001749.1970512.6224043341023635377.git-patchwork-notify@kernel.org>
+Date: Fri, 18 Dec 2026 21:40:17 +0000
+References: <20261218110025.1393196-1-simon.mikuda@streamunlimited.com>
+In-Reply-To: <20261218110025.1393196-1-simon.mikuda@streamunlimited.com>
+To: Simon Mikuda <simon.mikuda@streamunlimited.com>
 Cc: linux-bluetooth@vger.kernel.org
 
 Hello:
@@ -69,25 +70,32 @@ Hello:
 This series was applied to bluetooth/bluez.git (master)
 by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
 
-On Fri, 18 Dec 2026 08:35:16 +0100 you wrote:
-> Two fixes in the AVRCP target role, found while a car (Tesla) would not
-> show what a Linux phone played, and a check the review of v1 asked for.
+On Fri, 18 Dec 2026 12:00:22 +0100 you wrote:
+> A pending AcquireNotify call has pending_writes as its owner_queue, but
+> it is never in that queue. When the application goes away before it
+> replies, chrc_free() doesn't cancel the operation, and its owner_queue
+> is used after it is freed.
+> bluetoothd built with --enable-asan reports:
 > 
-> The car sends SetAddressedPlayer for the player that is addressed
-> already, and BlueZ then completed every player specific notification
-> with Addressed Player Changed; the car never registered for track
-> changes again. And SetBrowsedPlayer got a General Reject, where the
-> specification has a response for players that cannot be browsed.
+>   ERROR: AddressSanitizer: heap-use-after-free
+>     #0 queue_remove src/shared/queue.c:243
+>     #1 pending_op_free src/gatt-database.c:992
+>     #2 method_call_reply gdbus/client.c:1078
+>   freed by thread T0 here:
+>     #0 free
+>     #1 chrc_free src/gatt-database.c:492
 > 
 > [...]
 
 Here is the summary with links:
-  - [BlueZ,v2,1/3] avrcp: Reject browsing PDUs shorter than their length says
-    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=624e7eac91d3
-  - [BlueZ,v2,2/3] avrcp: Keep notifications when the addressed player stays the same
-    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=59e2f71974c4
-  - [BlueZ,v2,3/3] avrcp: Answer SetBrowsedPlayer in the target
-    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=eb804e1c13b6
+  - [BlueZ,v2,1/4] gatt-database: Fix use-after-free after AcquireNotify
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=bd8d30094f53
+  - [BlueZ,v2,2/4] gatt-database: Fix use-after-free after a failed AcquireWrite
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=6bdfa7da3985
+  - [BlueZ,v2,3/4] gatt-database: Fix dangling pending operation after disconnect
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=462c1e9c29b5
+  - [BlueZ,v2,4/4] gatt-database: Fix abort when the link drops during a request
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=4ccb23048e49
 
 You are awesome, thank you!
 -- 
