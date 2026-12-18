@@ -1,49 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797630020;
-	b=eFz/6NIJUGgpVk05YC8+mGaQBynyHXF4koibs1E7ZA+Kt4NfaiQkrIY3dURGs/pqS1iX
-	 txBMLSecGSFq+cmjfnmjepl1HzfQlktgqBFwJNTcw4RlITfPAX1tTtt04X+jbjCwYTRcr
-	 9Wti7y0rNILRqy9wtalCkhIM0z0DIgRHiKIXrPul98QutKugApttz9TJ7d94FhUjamFft
-	 hXHAt1PMxIzsAFEWZqIvwKWZXXvPXkZHjpOoPK9IK5JAov+Rzd7GQZ32vJl/rhqn03L1F
-	 XmHXrDdcf7WeKf6CoXoHVfAPre3A+ZjMMb/iOcJy9m0EMzZS6lrwJ0LRRhLUd9KHjXA==
+	t=1797635334;
+	b=hnzJMKVao3P9D5VgEr01/9SXzbkfuYbtJb3P1dkEWY2/BvxMMRyamjG1ejz5NAXfxDWw
+	 5NrObM8MisvbM6kM+5MJVVlNybw9MKPfsy8pn6u23JT/cKMyV/fURpNm/fCWVmhgQzQVE
+	 Ps+U88HBHwo0LwN6OkqsO+xQU0/9TP/vbl+6PAv+na7XzgGNyIceDnOAMmOgcUWXmzhuB
+	 DwjmM942U14M4Je/CVoXpFTc/Da6ZHQg2bpLlZM54mVV48gHwkHXCRYeLJtMqqiOS2TqY
+	 uh2s/5yn/93xIW0Pc6yq06cnIvYHMP5wdJuqJDq6sBL4gxMRvrDHCj35WU+7qX4EvNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797630020;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=0BVyJtUXWwTop0npU/IXJkEL1ScBK4cxSQLxJ7Xy8Gk=;
-	b=AI6zlY/5LO/4J9nA6rSEyRDL+sLBP1M8vsvrYvr+nq3EGrRHyno/tc6bN4cmomeHC0u5
-	 eY7wNVBloYE9Fkvf+z6rus4QnaiLOkDDTgXUqdnlRWKv07zXYz3Re5mfnQkR4z6VJeR4/
-	 1jN2IOPSkE6zrovrbow3PWSPK+uIgfgFQZn1AHUKU6BimgFfBHVOL8rqQeu1mY50pB8Y0
-	 UG+lK7gLBla3Pw/C/g1gUpV0jPvLwTuQ+UhRDr7rPIRgMDx6kIj/v5agmEjSIc81UMFSx
-	 pxwamuYCd4EHJAJKbOYS13o20Ta1EA3+RFI4lUWExoGKAw5+Ol1Ygml9YvjrDayEAeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635334;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=g9fJVQ058n9fuCtz3y/vTHEeoJOZomoQH0/nNTbmKUc=;
+	b=4VGEOvOPNwtT6EIjCU2h6K/xmXh+63Vl9KWgO8gTATJ/ukoE85LdbzBNzsDpoKAmbmXB
+	 EFxlZDuWsJdyLQWGZxoEA/Xxy7eYQA13BLobnfPI81vNw5/TFq3hB3bn8eH3hRlz56Gxl
+	 X9PsAQZv8uwsVH1okUw2zegUIGw4mv+1nKmGbBbkE5mjiIoYJZWYxg8bDpu4v2DhaIsZk
+	 SSdaNswFYSBqSmG1ZcC5px6Ev+ws82sM3sS/+3H06ej4Sxn15j13qf2f2TvipOECGeLDW
+	 GCca2QkBNZ1+1DWbFzIxt7JB/cToqJVvbHmT8UEpXYilgmYy8qa2DuQE83rKl81VPaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dQuB83Ms;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="R/GRpm5H";
+	arc=none smtp.remote-ip=209.85.222.182
+Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7FAE606A32D
-	for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 21:40:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95104606A32D
+	for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 23:08:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95104606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dQuB83Ms
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A4811F000D9;
-	Fri, 18 Dec 2026 21:40:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797630020;
-	bh=0BVyJtUXWwTop0npU/IXJkEL1ScBK4cxSQLxJ7Xy8Gk=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=dQuB83MszJVrM0dpSJFpgEjEDocUrHXVmAitIvf4KtVDLqz1fSJf5X5sqN2TFqP5h
-	 15oSA0+M6pTQ8CeQKZvO44tFo/UeQ6dVJ83uzt6tJe/iNDaCyqKsBu3QP3Ltmwn74g
-	 RN41VQSArqBqKy9kDLeKBHvWL19tYRwWr2kShJzayFSIUR4YzGk3Hztc4FZVBBiBWj
-	 kb0tmV1yep681S1pC4w3EJdfdou5whmMEfEIQPXn5QpZrUaTvpe/MebGjNlvpnI/Td
-	 d78Yocyf6DWwNKVrybtKuozu+B6RigpiSj4mbsG+RX8Z43Ph00EeyuFmsq+pF8+nMY
-	 /Q98pDahi2XzA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FBDA392ED58;
-	Fri, 18 Dec 2026 21:40:20 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R/GRpm5H
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-93f2f2edb19so217385785a.0
+        for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 15:08:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797635332; x=1798240132; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=g9fJVQ058n9fuCtz3y/vTHEeoJOZomoQH0/nNTbmKUc=;
+        b=R/GRpm5HI86hm0mDdVOyb7UzBRjjf1GlsGVozHv8hQUu/ZWsMuN+ZzfD/cJ8X9pQHX
+         mExB/L1Jv0PA8FfJUwzfigmiwZKgOlckP1ROyW8olyO0aGMaka3EfuZKyGg7X6zpthtQ
+         Sa60iP36mpgOTgaNM/451E1p07LHC9pCnIAXjbGNXVD0uUoFvr4XPvKqSYv45sXHx8nm
+         N41d8AUJAbjAbJydVjhhWhYbkZR5VksHgtsKzF0dDi6zBgxsuBOPvMs2gyVfi/z5wrMG
+         Q+zNi2fmOcPKnNM3as+YAeyN35rSCJMvgX2jZz1O/MoAYqvp2hzkzB1QKXsbi+g11Z97
+         D+PA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797635332; x=1798240132;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=g9fJVQ058n9fuCtz3y/vTHEeoJOZomoQH0/nNTbmKUc=;
+        b=X1pGVXaPyLq5G491FXX5K5JNRqX9hw7dUfettT02TwSpfOQLwInFK+iBmV84Lsr7nc
+         F9rDbLPwyLoPqtgqgsGyIdvHmtUUoW2zvZTFLd3+kefyd/F2HccMPm6WkiKl6fGixTvF
+         jJUlgLhCoUJghQEFc/Wk63VOP2GO22INDLHN5HH/PkPL5m6lXar/F1Di+HGVsYjvYQ7p
+         jhcRz0Gyc3NQrOVoxCjn6zW725j1YiMcWJG161ewfJZK9Pe2TytYBj3tLb93ml7m6SP8
+         rvEz8u0A+Sc4lLjLcyAKGNQAOsmbK41qbUAMwLLYp22zVawt6Uj1N0+VU+dZ3tcE2b4P
+         9vxQ==
+X-Gm-Message-State: AB4q+uF0aUKg9kzABAho/Q0bsBBpy9+5bBZ39/usaZac6asS7OgZJJg3
+	rKVR1CeuggwWcSHtrqA55LIDMEtLiNZLR+UZuZ/5zi08y7l0WOtNvKxlizGwlw==
+X-Gm-Gg: AZFdTZcMSgwNggSZz+K+ZulsXWhvCc2J/m/9T6mIGq+HkVLN0N8PwjKGK0Bn2rlrUfE
+	7HmckBFAQS5slhchVqIIeILg6kII3fwvF+H/Kwq09hIRAcHrAg/kn5zOs9VJkALQLFvAsIuwxsN
+	ALHJZdeHSmlKury8sNwjIgjRODQ9sWQm6XA2K2Lpva3gVDk+ml7wPCJHq+Gxf6PYmSJqB/GX0lR
+	p6QKlTvJ2LabGbhwsfDcbWsfkAUUU5L/3co0+uMc69Oqrw/mxi6ZIKnRkWCaX6YdKGSeyjG6xw2
+	hIjI/aOU2lcPlKShUMtpiNqqWHAFFg/8fPlUk74x+t2a4S62+7z/IQrf5C8xdr6HsPUQb3tX5+d
+	oXOkp9idrgrIVrSob7nxNF63l2vsEIvESb/Wyj+6wzwtuM6gyoWR+HbfybVbL5a779CXdeXze6l
+	7Ljggq6HfFwsqwGBvZEmwjsQxQGRafZlGg1L466IiaYmVT+8zwexl9loAr7wqaNv00GURdzTIRp
+	KB6BEgbM/9WCVoIoBpcUml2nmIN7oJfuofeixZu37m0rT9LcS1ExL5LtWH4kJhcUcWT/IBA3VNc
+	WGGTkiI=
+X-Received: by 2002:a05:620a:2941:b0:949:a623:515b with SMTP id af79cd13be357-951dd5b7a68mr11536285a.22.1797635332426;
+        Fri, 18 Dec 2026 15:08:52 -0800 (PST)
+Received: from [172.17.0.2] ([20.49.63.232])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df42d52bsm1813785a.19.2026.12.18.15.08.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 15:08:51 -0800 (PST)
+Message-ID: <6b25bd03.ddfc0604.3a13d6.3e50@mx.google.com>
+Date: Fri, 18 Dec 2026 15:08:51 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============5903605899991011441=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -53,39 +89,49 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH BlueZ] profiles/audio: Add missing null checks
-From: patchwork-bot+bluetooth@kernel.org
-Message-Id: 
- <179763001899.1970512.1670442013744558001.git-patchwork-notify@kernel.org>
-Date: Fri, 18 Dec 2026 21:40:18 +0000
-References: <20261218151836.1289207-1-k.samburskiy@omp.ru>
-In-Reply-To: <20261218151836.1289207-1-k.samburskiy@omp.ru>
-To: Kirill Samburskiy <k.samburskiy@omp.ru>
-Cc: linux-bluetooth@vger.kernel.org
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, luiz.dentz@gmail.com
+Subject: RE: Fix broadcast discovery after unicast playback
+In-Reply-To: <20261218172502.2092634-2-luiz.dentz@gmail.com>
+References: <20261218172502.2092634-2-luiz.dentz@gmail.com>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-Hello:
+--===============5903605899991011441==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-This patch was applied to bluetooth/bluez.git (master)
-by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
+This is automated email and please do not reply to this email!
 
-On Fri, 18 Dec 2026 18:18:36 +0300 you wrote:
-> setup_create_io can be called with setup == NULL from bap_state
-> function, and setup_create_bcast_io does not handle the case when
-> setup is NULL. Only call setup_create_bcast_io with setup != NULL.
-> 
-> Values returned by find_transport_by_bap_stream are always checked for
-> nullity in transport.c. Add missing check to transport_desynchronize.
-> 
-> [...]
+Dear submitter,
 
-Here is the summary with links:
-  - [BlueZ] profiles/audio: Add missing null checks
-    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=e213ddef4172
+Thank you for submitting the patches to the linux bluetooth mailing list.
+This is a CI test results with your patch series:
+PW Link:https://patchwork.kernel.org/series/1248336/
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+---Test result---
+
+Test Summary:
+CheckPatch                    PASS      2.09 seconds
+GitLint                       PASS      1.53 seconds
+BuildEll                      PASS      14.26 seconds
+BluezMake                     PASS      184.29 seconds
+MakeCheck                     PASS      13.10 seconds
+MakeDistcheck                 PASS      101.23 seconds
+CheckValgrind                 PASS      234.53 seconds
+CheckSmatch                   PASS      184.64 seconds
+bluezmakeextell               PASS      66.01 seconds
+TestFunctional                PASS      1495.96 seconds
+IncrementalBuild              PASS      195.19 seconds
+ScanBuild                     PASS      649.07 seconds
 
 
+
+https://github.com/bluez/bluez/pull/3077
+
+---
+Regards,
+Linux Bluetooth
+
+
+--===============5903605899991011441==--
