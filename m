@@ -1,85 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797690163;
-	b=Q80BUOgJ8oO3l4dzZfxM6PH7hhr/xowNj6P5J+h9O0E/+tWsj8g8veEx/a7NOE0oJyTj
-	 yNVoQ92Smv0pDF9eVcPu+4sBcAUsNC2LM24TO/WGkVt4hcTKeB4RLrQW5MDCXD2JrUzne
-	 x7RAEH6dL1w12G0+Cy4fB8JstrBhy3KwzrjBBnIOUVLrw6V7IvUbyU+GnMpOF1+j1j14b
-	 nV80JM3lKESDkX2HCDRZ1UHsJrFgqPz+azHYesOhtjlweVTM4E2OZSQG0Dt+sK4HWeIO0
-	 UzSnuxrMO+RnpP1NDTIDOAbzbZj5TyGTQpH+/RW295SpK2eS81eW6IHTKAYXpH1+HgA==
+	t=1797698371;
+	b=vfYEcTsODJ/kfThFwuul69pZck+8w7tBeezO/ngO7J3/zcgxpRzMgIVi9nxQXFGlrngI
+	 RpVEBv9h3ZouYkbmUsn+hiAZERmnxnN1aJoQwTdBUFWxLuxaZc+91+F0tUCllM5Jj24yc
+	 SrgbMa6LE3mNUwXmdVbqe/7FRIbEbUn4Wapk71GIsRTImdICEe4DR5o4NMjjjOY9pd9uG
+	 Bk2ocnUqWZ9mMdYu7AJlAVD/hJsdLoLKs4lT3e3jRuYzSpTAW4LHGGUH7/1nUV3iQfU6M
+	 Rnsg0Cz4yjqOCjtbP/MXDVGdjCdE0gy0UaaLxk2722HXXHVs0zFyBg6uHmEnJknjloQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797690163;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797698371;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=8VfS2SP4mAZKTXnsLOXV2TUF5e/pLTitOsh6H+WUSmk=;
-	b=exDWCSBK2sRl+5pkboKtwMcjUw/NHQ5sIS8pNtGAmSSQECMnS9KyCnWt6VWfrAErnKYY
-	 VR9B15G/Ysj2wt+VHOs0iQkNzTAH57Bf3pr6z4EuasUzyrgmWWTX9kBk8SZiZVTxmEYyW
-	 agkPNwG2K61Ds71xvBsoC5OJuSTd8bYWIBKa1Kf9OR35lrDFxVxIuk27Bv9v9dD2qs4dc
-	 7ZUd7fiLp/gvvh2UtzSAhMjUoJw548qzM4mZp2K8Z0MM7kn1HpMHM+WJahUHoG7S/WCYD
-	 a24875sJqTlLeskFbTNEwt8KjtamKroW/AO1hBDK/vTefMNGI1T0AasvG91jJryOK0w==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=2UD+K4hOPWdUy2xJiSJnR0Ln4y6vh79Kn4DrHfFrXbc=;
+	b=p1B8IqD2+0e5dJNY+2EYMqPpu4HXxehnc89F45RjibgoPdjoe/TaqHLEZOCAJhkz1aRo
+	 Oa10rD2aM6l3D6GXHNHZLOtsuoni/CqZdwH1Qmz4wI53GoJMewkZZoau2vQAUeofGlrSN
+	 btuTK5MeTiGDRqpx+C590twWmBa7HwQkQUcGIIswh+AQmv+DBPBUvzxNXdgMpu4TkAsFY
+	 Zyh+cFJOlm/oXzTdaDj/ma8F5nu97JGntTLeru9UFa74HD1oxjzLz8c7OgJRZyCyvPCTk
+	 oDTsE/rlo2XEtDAHB1VuanzQW0DZ65FNYMtdzUQtdCO+ErBmbQZxu67QuQV1hDSR1ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G49gCLui;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KoR+4zcd;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 511CE606A32F
-	for <linux-bluetooth@vger.kernel.org>; Sat, 19 Dec 2026 14:22:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 511CE606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E1C6606A32F
+	for <linux-bluetooth@vger.kernel.org>; Sat, 19 Dec 2026 16:39:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E1C6606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G49gCLui
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8e9fb9ca464so1316175b3a.3
-        for <linux-bluetooth@vger.kernel.org>; Sat, 19 Dec 2026 06:22:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KoR+4zcd
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so1265829b3a.2
+        for <linux-bluetooth@vger.kernel.org>; Sat, 19 Dec 2026 08:39:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797690163; x=1798294963; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=8VfS2SP4mAZKTXnsLOXV2TUF5e/pLTitOsh6H+WUSmk=;
-        b=G49gCLui5YTWfY9nWR0NVmGCdNpqAf4RDk9adbHvOXPJXbMW5vsJR8LDq9Mem4MVfP
-         0mIKLqKKyQFh/OFkvOse/RUKrVlBe2nuncUNhI9GO2aKDB3G2Vz8hVXIM9xhKs7xLTJQ
-         C38ZNbyTFrnyOOO2x7fUqj0zuq5oFCB7ZjdPskC/mXR8Ne4fn6CVbj4PVSgVCQktITz7
-         9iSc5EEtV0t6EqlNK35ivjhXIB8eJRgQ3wrsT8bIlZliS/nSYGaZI3WDPwk0yMuDsTJy
-         6lFsKi8ACpioCM0k1CqEHrHgDZ2JFJiw5BMI08J+QkaE9JgH8/nNtZK/WLbYQKgnK3tS
-         mhug==
+        d=gmail.com; s=20260707; t=1797698371; x=1798303171; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2UD+K4hOPWdUy2xJiSJnR0Ln4y6vh79Kn4DrHfFrXbc=;
+        b=KoR+4zcdakhXNvfDUpsyhB0IXEYoERqWDPBf87EFo5K3wGcbgk+j+p8QRq4izEezEZ
+         X+Z+up/T7xNZXT4+tivqdhXM555O5OnJMOViwtK4ZuTC5p6OST2Cy1ZV5tI+s3pjfNci
+         L5YJ5G4fyBZGwgQ4/UoMWmLkmMwqg6irqQ8x66Pfh4EbY1gmjGFiJFUao5Cx0dshkMNF
+         3DpyZP+SWt+0qXR/WNe7DnzqVC5YxsgTDJYgCemGhlX/bwT0IwmXxKEsb8Cs22Vi6K43
+         5gBrVPz6mr3uyanAqbXF1yAsS+Gu3LENBSGdFpq7uOC5TBUFp5crKKIQ5KThGbFvquf5
+         SG8A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797690163; x=1798294963;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=8VfS2SP4mAZKTXnsLOXV2TUF5e/pLTitOsh6H+WUSmk=;
-        b=L/GkOfcwFeaAwUbOwlubGYJayGUFxl7XzNpqWDxqOxRWmz0HzLpefAqhRkLR8yTQzS
-         FqvATlqB3thmRk2d3YrGWhG2sTyFSN6+is1MoTgPw38RzW8Ui+s83WBNuYdazNW1MdLh
-         OUrjbC7pD+vKO41RyzP/d9vjc7epOvNLDOxaQn5sy4sG+Y5fWqyQyH7XqhSNVNO3LrGP
-         3nvM2J58AZmEhPUieyjSCjTsOSF67LJ/9IA6JtsIY/EH/2/mxi8AqSRNUclMCN6qDFHP
-         1yTxn/8sRCp/KQW6Xr8jt7MmT9/+NyJ8svCKWOTCm9v5+6By1NrTSnP1yw/+UmxegBXR
-         9YTg==
-X-Gm-Message-State: AB4q+uHhaCZojk5BQeVeHztQVDFFi5b3BiqnXLjqAn3ABnmL+zkKqsS2
-	lj8SZUWVxtpFHHYEoJlQxfUkSPAwb9o1Z3Ta364gqnqwFG0sRAiWhDTdKW+hD0rZ
-X-Gm-Gg: AZFdTZdxDJ/Zra8I/+33WB+cQqPQzEPt2XSOVpp6nc9yTsNd5i54yNtDYZVd9mh7hHX
-	95xw4Mz/8RO+qCvTNNwQkO2Ajx2x4qkdxrybD7G8unRae76HsUEr4eP4SmKXuwvWpieMpENolZD
-	+iL11IwgAfatF062+r4sQLpbAYaJAYl0pC+gB3/0jofGojc7SS9khilaPdmUoNnhMO9G3tp1jZO
-	sUADneHhnkG3GpvOXCNtNfbwlJm+1UJO2uxR4kBNfXCk3t3eDVd8rLe7i5X2v6jgllw5oTkyqlT
-	c5O33aEgSNue1qeetqTgXtJsq+SkIAxBhc0c0IEVDvluLTOwz4h4p8IwsSusmtiJcVbq5SBN6Gw
-	8kY6felziIL/0etC9StEQ59nG6cwkpqGxu/fpia0jFaGeIXE2IxMROfqY17SiXdDF+D47Z/KSmE
-	Dj02tdGrC6cGPljXgxCxjnBBsUbHlBNx9YYF/dUAIfMJOXYtkLmh0ZRr8VbnWPiRPTZofXnOaDK
-	qP/1Li656tGqaYbxOS+ZxLT/OpVPIyOtCcPemTg0lOzrLg55sfHRZ+iTfQ3JAozoBmesYPhR1iY
-	NuPQjZN26Vm383qgh3CKTuE7W3YInjXOBgOxQSt0cWfkL+/CsfjDvLMWAoCXVQ==
-X-Received: by 2002:a05:6a00:2990:b0:8f2:3e59:6fb7 with SMTP id d2e1a72fcca58-8f24612aa1fmr1454522b3a.51.1797690162556;
-        Sat, 19 Dec 2026 06:22:42 -0800 (PST)
-Received: from [172.17.0.2] (ec2-3-42-157-133.us-west-2.compute.amazonaws.com. [3.42.157.133])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246294ab8sm1427354b3a.52.2026.12.19.06.22.42
+        d=1e100.net; s=20260707; t=1797698371; x=1798303171;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2UD+K4hOPWdUy2xJiSJnR0Ln4y6vh79Kn4DrHfFrXbc=;
+        b=Qr/OQWU5I9EeCVmyT6oXKqYEJvPUiFXDxv+A5pU0rk31s4x2uHCOFM4KHkss+1Gzcf
+         ffqkVqYOvyW0SQPwVwjlc23r0DEOcibPFUbnD76PSZfiMZAqKNdanMfzQzUsudPXHXiK
+         Jd+3VGAeDN7lYnqi5kV2esghkTdHHo5ieAGKpq3LaoB4rwLjI0D3hqBR2pbB2KhrnhZr
+         mrhEsvixf/bewIKpObkvzP1jrWCEZHriWzR9ojlLCswIYZQC+0Rw5vmbeEagcpr+B5nm
+         ZTuhFEYpIIjOYI0YNxny0MvpSWs3Ig/mYNS5aR9oRJXwoTQK5JC1MFqDb9SMY0hGpF07
+         FSeQ==
+X-Gm-Message-State: AB4q+uFatq+ZjznqGoAyUPwlN8aD+TWwww4u15JztV0OkCdqXmZ0cA84
+	uCE7nqVr/5TsAsu29nW6SiP+6K1YFBj8BwOqOFm18dZ/iGP9xf1UrJ/imapgziCl
+X-Gm-Gg: AZFdTZfURt66JJsZjIQNyDUQq/l6LZCYIrRHF2QV+JimMRsByr1Kh97jYY4i5gsmjLE
+	MHaJHXTEuxBpvSdVCJCXBiBpr7Qqb0zLtoWIH822gLclDd8MrV2c9ENKMZ6MIvvE9/IbJk3GW9Z
+	5h6brEoEg24JqQlGuNijhEjI2N0jiIN99p9Ed38Vs4CdGsgxa65wV5ESos8sa1bTBhyYlXeAqC3
+	lE5ayplyNm0K7j9rJrnjNYEhr0r0/S5HlHkDA2b/jaqQFqIbTKICaWml4ZPOgs0hCLf/xeze9+E
+	/WRepROD9gtCVT65bKVUlZDN7uTdA/7iyBH+VnTJL02UF1Rx7B7zfyTFSda6atL/sNXGs6UD4Hv
+	bwb5+FJsFjg/1lFzwjXD1TIfaZv12nfQLjZR4U9uurXBDw/4aOM32Fez+tgn6Ed9Pc+wwB/QvQQ
+	iAD3h1boFIZHE2mmYTDuO7D6qIgKcabk8gO8gBEW79aQKlf31AdNBui3sUCbXonoftUGWRj4LXF
+	jAOa8WrInYBsZKCX4l2x/5/DGrQpDhbfw14972j/DXcIumulNSiN244Gcy2Z36QRQu2MHLuNK2G
+	9Vx8t709YTFiiofOpd69IEEul+QDtq2ysP3GJtHNhZayAVwI5ztm+q/zyXKGMXzrCmiZUkAWRIk
+	=
+X-Received: by 2002:a05:6a00:999:b0:8e1:cbec:c9d0 with SMTP id d2e1a72fcca58-8f246237de5mr1414655b3a.42.1797698370470;
+        Sat, 19 Dec 2026 08:39:30 -0800 (PST)
+Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626c7e8sm1616545b3a.36.2026.12.19.08.39.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 06:22:42 -0800 (PST)
-Message-ID: <6b269332.3ac3389e.293251.a57b@mx.google.com>
-Date: Sat, 19 Dec 2026 06:22:42 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============5760520834678323749=="
+        Sat, 19 Dec 2026 08:39:30 -0800 (PST)
+From: Zong Cao <zong.carry@gmail.com>
+To: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org,
+	Zong Cao <zong.carry@gmail.com>
+Subject: [PATCH bluetooth] Bluetooth: RFCOMM: free remaining frag_list on rfcomm_dlc_send() error
+Date: Sun, 20 Dec 2026 00:39:25 +0800
+Message-ID: <20261219163925.127485-1-zong.carry@gmail.com>
+X-Mailer: git-send-email 2.49.0
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,73 +94,83 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, cochcoder@proton.me
-Subject: RE: Live LE interval requests and MT7922 PHY selection
-In-Reply-To: <20261219081013.669804-2-cochcoder@proton.me>
-References: <20261219081013.669804-2-cochcoder@proton.me>
-Reply-To: linux-bluetooth@vger.kernel.org
+Content-Transfer-Encoding: 8bit
 
---===============5760520834678323749==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+rfcomm_dlc_send() detaches skb_shinfo(skb)->frag_list and clears it on
+the head skb before checking whether the head and each fragment still
+fit within d->mtu.  Because a remote peer can shrink d->mtu via an
+RFCOMM PN request on an established DLC between bt_skb_sendmmsg()
+allocating the fragments and rfcomm_dlc_send() taking d->tx_queue.lock,
+rfcomm_dlc_send_frag() can return -EINVAL for the head or for a later
+fragment.
 
-This is automated email and please do not reply to this email!
+On both error paths the detached fragment chain is leaked:
 
-Dear submitter,
+- If the head skb fails, rfcomm_dlc_send() jumps to unlock and returns
+  -EINVAL.  rfcomm_sock_sendmsg() frees only the head skb, whose
+  frag_list pointer was already cleared.
+- If a subsequent fragment fails, only that single fragment is freed
+  (under spin_lock_irqsave), leaking the remaining frag->next chain.
 
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1248734/
+Reproduced against an unpatched v7.4-rc5+ (d14d00a5fea1, kmemleak) by
+sending a 3000-byte RFCOMM message segmented at MTU 667 while the peer
+lowers MTU to 1 via a PN request:
 
----Test result---
+  kmemleak: unreferenced object 0xffff888104ff2b40 (size 240):
+    backtrace (crc 649f7768):
+      __alloc_skb+0x141/0x6b0
+      alloc_skb_with_frags+0xdb/0x830
+      sock_alloc_send_pskb+0x839/0x9c0
+      bt_skb_sendmsg.constprop.0+0xbd/0x5f0
+      rfcomm_sock_sendmsg+0x3db/0x4f0
+    ... and 3 more object(s) with the same backtrace
+  kmemleak: 5 new suspected memory leaks (see /sys/kernel/debug/kmemleak)
 
-Test Summary:
-CheckPatch                    PASS      1.85 seconds
-VerifyFixes                   PASS      0.28 seconds
-VerifySignedoff               PASS      0.06 seconds
-GitLint                       FAIL      0.38 seconds
-SubjectPrefix                 PASS      0.46 seconds
-BuildKernel                   PASS      20.79 seconds
-CheckAllWarning               PASS      25.41 seconds
-CheckSparse                   WARNING   25.81 seconds
-BuildKernel32                 PASS      20.56 seconds
-CheckKernelLLVM               PASS      21.39 seconds
-TestRunnerSetup               PASS      487.23 seconds
-TestRunner_l2cap-tester       PASS      14.51 seconds
-TestRunner_iso-tester         PASS      12.74 seconds
-TestRunner_bnep-tester        PASS      3.34 seconds
-TestRunner_mgmt-tester        PASS      84.39 seconds
-TestRunner_rfcomm-tester      PASS      4.43 seconds
-TestRunner_sco-tester         PASS      5.46 seconds
-TestRunner_ioctl-tester       PASS      4.51 seconds
-TestRunner_mesh-tester        PASS      4.49 seconds
-TestRunner_smp-tester         PASS      4.34 seconds
-TestRunner_userchan-tester    PASS      4.18 seconds
-TestRunner_6lowpan-tester     PASS      4.44 seconds
-IncrementalBuild              PASS      33.19 seconds
+Break out of the fragment loop on error so frag still points to the
+unlinked failing fragment and the rest of its chain
+(rfcomm_dlc_send_frag() returns before modifying frag->next on error),
+and call kfree_skb_list(frag) after dropping d->tx_queue.lock.  This
+frees the entire unqueued chain on both error exits without freeing
+skbs under the spinlock.
 
-Details
-##############################
-Test: GitLint - FAIL
-Desc: Run gitlint
-Output:
-[RFC,v2,1/2] Bluetooth: Add a management command to update the active LE interval
+Compile-tested on bluetooth/master (b8897792d795) with KASAN and
+-Werror; the fix itself was not runtime-tested.
 
-1: T1 Title exceeds max length (81>80): "[RFC,v2,1/2] Bluetooth: Add a management command to update the active LE interval"
-##############################
-Test: CheckSparse - WARNING
-Desc: Run sparse tool with linux kernel
-Output:
-net/bluetooth/hci_event.c: note: in included file (through include/net/bluetooth/hci_core.h):
-
-
-https://github.com/bluez/bluetooth-next/pull/1418
-
+Fixes: 81be03e026dc ("Bluetooth: RFCOMM: Replace use of memcpy_from_msg with bt_skb_sendmmsg")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zong Cao <zong.carry@gmail.com>
 ---
-Regards,
-Linux Bluetooth
+ net/bluetooth/rfcomm/core.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
+diff --git a/net/bluetooth/rfcomm/core.c b/net/bluetooth/rfcomm/core.c
+index e6af6f5f5914..f30436a87be7 100644
+--- a/net/bluetooth/rfcomm/core.c
++++ b/net/bluetooth/rfcomm/core.c
+@@ -654,10 +654,8 @@ int rfcomm_dlc_send(struct rfcomm_dlc *d, struct sk_buff *skb)
+ 		next = frag->next;
+ 
+ 		ret = rfcomm_dlc_send_frag(d, frag);
+-		if (ret < 0) {
+-			dev_kfree_skb_irq(frag);
+-			goto unlock;
+-		}
++		if (ret < 0)
++			break;
+ 
+ 		len += ret;
+ 	}
+@@ -665,6 +663,8 @@ int rfcomm_dlc_send(struct rfcomm_dlc *d, struct sk_buff *skb)
+ unlock:
+ 	spin_unlock_irqrestore(&d->tx_queue.lock, flags);
+ 
++	kfree_skb_list(frag);
++
+ 	if (len > 0 && !test_bit(RFCOMM_TX_THROTTLED, &d->flags))
+ 		rfcomm_schedule();
+ 	return len;
 
---===============5760520834678323749==--
+base-commit: b8897792d795f804fd2ae4ebda050aa26ea99485
+-- 
+2.49.0
+
