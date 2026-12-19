@@ -1,167 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.27
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797662868;
-	b=blB1eFoD9ccrSegnh38rCfl/lgLD0C+b6ledWvgBCsnApU7+eB5P/tnXFX2+l7NAYMNW
-	 IJGFRQl4Q3K6fg8OQOC+oBbIm2OPPkJFjtWcLLuTn8DTfkf7rph4sHwODnxjtcYBMw/SQ
-	 d8iC8swhMVmIYuGI3cAXW2mA+qE80z2OrJtTiOE4eT01ZdBLhVnKC0xaF+RQo+EwsSYZ1
-	 WUTQIz30hGMlQ7aumusRooA1UgNTd4KTX2m+rMtdVcsXd6UwnkcJSrflRpI81okkLioYT
-	 XNIhV2uGs6GDqpcxX5WVLrOCaMQ37fb35gSGi06DTGOFAcIs6PpGviP20WkBLb0IMwQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797662868;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-exchange-messagesentrepresentingtype:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ouAmLQ26jcXx+dVshaWQdEPfaYXha5sOOz4VkEcb6ZQ=;
-	b=Zn+BoZrBDtydf1e6PLcRAU7AJ+am5++U4XqXIaKbxKKYQ/lKVmCstDsskuKxxBRyIJOL
-	 Z+PLkkAikoj1ByLocbmqf8zNYTGpwxx0ZbGk5VVw5YBM1r5134T9DP8Y08O8kp3WRCDkD
-	 eK5bdaKS+l1efarXC5RUpHQ0rHOcGtnggVF93jLQay6pgb4vDA870uYIiL8ByWfRFPemA
-	 IWEt8zexFBQ/OvahciwqSUB9c8G9Psmz8mepchdWQX9g3b3ORgWDxCjdAj3JK3I5Qotxc
-	 8VX9yRWeDnYLSV9/eqVo5FxsknQcxnAo8xmNWGRAbnliD8ND+KQZ7fDkHfLboHI32lg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=live.com;
-	spf=pass smtp.mailfrom=live.com;
-	dkim=pass header.d=live.com header.i=@live.com header.a=rsa-sha256 header.s=selector1 header.b=CsBZTvX4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.27
-Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazolkn19011027.outbound.protection.outlook.com [52.103.43.27])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.118
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797665046;
+	b=v6pkX4wbFNgNqaR+QNv6WeDvW0GY1q5cGYhjP7lG7n2VOx1UeKYkzh5cZt/jc5k2Pb7L
+	 bFwYcEr05hLFFtciaARjdQmtPtSXt2xtcWz73j1AGftPxzfYjwR8d3it5YvvViy5URiQJ
+	 BvcY2Hq+TzuQVHFoggD8fxnuMkK8VX+qlYyPCjYN2MRhUPnUqwQIpCdQwl5x/1H4c0BVu
+	 3eLpC3Bp/TDDOkAay737GNoA6YaQDkpbyDvhcZJlAO+ZqetizFS2SusUnFl095jZV/C+z
+	 FtSHdPPeo34TJimK34vZPI/XlL4HjDSX81dYZlp+Dae5ljnkd2rghv8Cw3TPeZ0ThcQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797665046;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=o15hzq4COKc2PURQwDEfmsPewy37qxetE8ZEW6LZQz8=;
+	b=NSeZAeGjmaZGP9l9hW7KMHN29DaGzhGtNzd+hujxbIVF4opYJE1RrsguzJeiuaiTH0N6
+	 95Dxd/fsuAFeaR3dHUzQGzcBo86baUJ5QmSc8DrDsgAMPQqdb/JR9PokT86Ku7b7C4uD8
+	 8SxDHO47CN2uFBFWwxCQI1xlscFLKuWZCCUgb7gfqb8YWgktg4Mh0YOA/8ifp7XAE5Ua+
+	 D0KlIl/cSPPC1zMfhs7fHXh77l/CoSx/b9eiwr9gNwhkoQxtp4pP/rQgt0miyJLp/qYAv
+	 4i9HKh3FZphPqrKVkqGv1J75w1BMMlq90/iWJd7LedcFXd+OS81fiuuXBsMFWRUUuyQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=ao64tmo6tnhjlgv5tb44gynay4.protonmail2 header.b=Y9rxYwZV;
+	arc=none smtp.remote-ip=79.135.106.118
+Received: from mail-106118.protonmail.ch (mail-106118.protonmail.ch [79.135.106.118])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C0BD606A32D
-	for <linux-bluetooth@vger.kernel.org>; Sat, 19 Dec 2026 06:47:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C0BD606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=live.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=live.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B87D3606A32D
+	for <linux-bluetooth@vger.kernel.org>; Sat, 19 Dec 2026 07:24:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B87D3606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=live.com header.i=@live.com header.a=rsa-sha256 header.s=selector1 header.b=CsBZTvX4
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PsVX89FQP0MwbSUsIGKLexmubLK4qhF+dTKJRhzPmiVU/E9MoWuNE1ApG2NlGL3tuLVjloaT9/wYz3KPIc3cVZs2PjmNni2dC31ucCCoJwYo6PMJHsQTpCGGs35LPJSzJ1Gq/0Nv1SakQornzmJh2+T46n8Cw2LNwPPUZVyFE0GuX/Zv5hZLtd6OQTN28nN0qBXMWnXXfliJItinDrwIy8E9XOwCdP3vdjRXkuZ5TdHv6gOfpEVln/3HajteBGNI8ELwtuT7krNQdg2F8Udf7Wp8OwRCkIYnpu0QrHRsuYklE0sNrU48JyTExiAJVhLPr5/22U4XaPJ4Tqni9xyGaA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ouAmLQ26jcXx+dVshaWQdEPfaYXha5sOOz4VkEcb6ZQ=;
- b=LkmIyKcj8Rh6TZXCfvXeVdJNTBqN92WK2Hqk6iot55bSEVnZxooN4Lih2TPB0iFGldvIiKMW3PAstYm+1MA9S58cLkxIm+1xWcCVzKK1yP23wYG5S4EpQr9MI838IWVVxdax+yt7RRCJjekAqeSwRw/CE5rjBhL7ypPhJiniDXusJmdhkmOAUHahbqElLd0dgNgKbB8u3hySQnTlBLbA9O5bHTKBnbauy+32C43ZDBBoptwz35y8WQp/a5VfBYowdKW4SZ3q96M/gNg66LzSNwfyWTU+Yy/DMcjcb2T40gbvV3kCplsqiDSfWdji8u4YFZekLyFq6VO+gNQJ2fKgxA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=live.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ouAmLQ26jcXx+dVshaWQdEPfaYXha5sOOz4VkEcb6ZQ=;
- b=CsBZTvX4i+cwU42EYk2xm8V8Hvb197XDpaClsXu2k5TMtMeiniylDuVfaf7Jh+wfhLbPjBx9u370Nf2Dxuh6ueyWX0EEJBIekL54D3k9NQnNZMotk/4O0m6J8s9sSPZW7Dv0XcY35cQE83L0g6FiEogNFS9q1IApgjFkDuXtSV1cml0/4o+gjIrl5nASBDViVjuegEwiTzk5BqDlVJENskpJd0ahB4swsv/yoLqpJXA0fF6BXXNwrhBayc1JK7e6JLh7J13SVZLfvt8aBtwuzMiGHGqZ0NyLpjwcEsGuyHbc0tL3bcD0U01+02ZUdXslQczhHk+i279gpQBPPfO+nw==
-Received: from TYCPR01MB12021.jpnprd01.prod.outlook.com (2603:1096:400:37c::9)
- by OSCPR01MB13613.jpnprd01.prod.outlook.com (2603:1096:604:37c::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Sat, 19 Dec
- 2026 06:47:45 +0000
-Received: from TYCPR01MB12021.jpnprd01.prod.outlook.com
- ([fe80::ff8e:fc5b:2e24:df2a]) by TYCPR01MB12021.jpnprd01.prod.outlook.com
- ([fe80::ff8e:fc5b:2e24:df2a%6]) with mapi id 15.21.0731.010; Sat, 19 Dec 2026
- 06:47:45 +0000
-From: liao ken <lparam@live.com>
-To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-CC: "linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>,
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>
-Subject:
- =?utf-8?B?5Zue5aSNOiBbUkVHUkVTU0lPTl0gQmx1ZXRvb3RoOiBMMkNBUDogTVRVc2ln?=
- =?utf-8?Q?_(48-byte)_check_breaks_Huawei_FreeBuds_3?=
-Thread-Topic: [REGRESSION] Bluetooth: L2CAP: MTUsig (48-byte) check breaks
- Huawei FreeBuds 3
-Thread-Index: AQHdisTVtKl5GyBjEk+C0VxE2NlrXbdeI0sAgAGjB+eAAAp8gIAEIz1p
-Date: Sat, 19 Dec 2026 06:47:45 +0000
-Message-ID:
- <TYCPR01MB120217752293EE71D3AD4B73AA05B2@TYCPR01MB12021.jpnprd01.prod.outlook.com>
-References:
- <TYCPR01MB1202199450BAB1E7DCC3E5578A0512@TYCPR01MB12021.jpnprd01.prod.outlook.com>
- <CABBYNZKbzqm7T8foUdT6ZM5ct0edff6Kd-S+Cq3+ExugiP_wEg@mail.gmail.com>
- <TYCPR01MB120215FE27348986EDF7D8E4CA05E2@TYCPR01MB12021.jpnprd01.prod.outlook.com>
- <CABBYNZK9wN0PH7pA5Fb8wsE37HQX21jhbcOvK91sRC7dynVzqQ@mail.gmail.com>
-In-Reply-To:
- <CABBYNZK9wN0PH7pA5Fb8wsE37HQX21jhbcOvK91sRC7dynVzqQ@mail.gmail.com>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-x-ms-exchange-messagesentrepresentingtype: 1
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TYCPR01MB12021:EE_|OSCPR01MB13613:EE_
-x-ms-office365-filtering-correlation-id: 449834c1-f76c-48f7-0c6e-08df5d9bfcc8
-x-microsoft-antispam:
- BCL:0;ARA:14566002|51005399006|8062599012|15030799006|8060799015|31061999003|19110799012|25010399006|24021099003|15080799012|12121999013|41001999006|40105399003|102099032|3412199025|440099028;
-x-microsoft-antispam-message-info:
- =?utf-8?B?UEFDNGJFa3hqak1zODlPU0wvM0dsam5GU1AxcUo2eXk4cFE2SDZ5Z01hVjNI?=
- =?utf-8?B?QUxPWnB0cFo2TVNwOWUzVmlKc0JEdTRCbmdqSmdGY2Y0eTc1clJraDYwK1Y0?=
- =?utf-8?B?UjJ2NkRMdStiNkdjaEtHODRUbmZIZ2RMeW9EZEFoNjRwQit1YmxtYldtUU1O?=
- =?utf-8?B?QXdwcXh2Zzg1MW5nREJKUHQ0VlRCRTJ4eGRJN0RGZGJQb2k3RkhDemQ5Um8x?=
- =?utf-8?B?cDVuQTFSNGNUKzAyUnhNSUVXcEI5czFQVVlyak84UllKZDJuVHphRnFrNmtK?=
- =?utf-8?B?d2RaZHVwS1c2aGhkMXozRmZKR0hOLzFRYmpJN2ZpMjZSeXNGUXd4WmZKR1dX?=
- =?utf-8?B?ZVRQVUsreEtLWUhGdzdGWkR2L2NNcmVydi9aSnJPZVBkSGRDUTBuTGYzaDQ5?=
- =?utf-8?B?azF2NTh0Y0pzOWt1cWp2RG5tYnkrM1RENjBkakhpdzZzS0tLSTRpZTZ6LzBU?=
- =?utf-8?B?WGxaYXFwSXRWaThtQi9PV3g4YW1OTWp5alZKL3JUVVI2VWhDSE4wTm5IUUJX?=
- =?utf-8?B?OEJrSUxjMWhMUDBJcW5Ebm5VOG9vbWViM3FNRVgxRGxKQXJDSmJmYm1wUW9C?=
- =?utf-8?B?blc1U1haZHhwbjBVYkl3Vm5nQW82NzE4dis3dWZoM1p0MWNreHFlTW1CZ2po?=
- =?utf-8?B?aFRHV2l1NGRrZWVoUDF0bzZTYnJyMVJMdXJ3eTVFanFyQlZsd2l2SjdPUStF?=
- =?utf-8?B?SjFpY0hnVXIreHZoK0Nnd01kNEFyOVAxbDRqbk9IdjBsR0lSZEtZaHYzMFBS?=
- =?utf-8?B?T3hocjJDeFJQczBmR3g4T0hCamJOQlFlVDh2Vmg0M2gxVm1TeG0zT1lsV3pY?=
- =?utf-8?B?YUtpRXoweDViVzdscmFhUE9ybXByVHBPTjJVYzhwRDN1b05Cb20wM2dPUndw?=
- =?utf-8?B?WVdpQzI0VlpOZUl2QnNCUitTZ055K3NDRWFCLzBrZEQwa2J5QXZPeldxakdS?=
- =?utf-8?B?T25rODM2YlZFajRJb1lDVlUrVkYvYkZQcm5mSEhkanB2Wlp6N1JzNUtUOCtj?=
- =?utf-8?B?MVJ4cUluTGRVTjhZZmdMTlFnOEdPQlBjd2k0eUhlQ3NoaUpWcDd5VTJqV2ZY?=
- =?utf-8?B?TE4wK001SURRSE53RWhhWlNoRUtOcHphNnlYVGJuS0tMMXI4Rml6TVo1WjFl?=
- =?utf-8?B?UGUxbnhlTG1mVCtiNjQrOXVmazhwVlppOGxQUGFxc0J5Mldpc1RtcTFBcng2?=
- =?utf-8?B?UDNSemtBVkRLdGdVek9NWG52Wnhuelgya09sczgxMy80ejhSQkxrT0RpRVlr?=
- =?utf-8?B?R0hDTGRuRjFvT3MrTnlKcGp6ZDQvNVJsQnREeFhmSC9EZHhUWHlvNWk2R2dj?=
- =?utf-8?B?ZzQ1S1RXUmlSVW04d2JiVGs0Ukt0cVFWbkgzTDBJQU9EYkZ1TGlsSjlRS3JD?=
- =?utf-8?Q?kIfLc0y5h8bytXMM3P/+KhRAqLk0PlSw=3D?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?VU9HeUk3TzAvZTlSOXZ2RVR4SFE2Vkd6NEplM1V5MExmOTZFQTRmYmUzaGhC?=
- =?utf-8?B?UU1oSGhkcm5sYlo3MStxOEI0N2VVTVVJNjFobmVObXlLSG04Qmc0MWtNU3RZ?=
- =?utf-8?B?K2l2aTREOUsxREV4NDhhUDJYTjdWZTBMS3E3YmE0OThLSlRDS2gzWFVZNStt?=
- =?utf-8?B?WldjdFZkaXN2UGR0NEY5eFBEY3I2Z0UvZVRsQkNHZDNOeDdwWFIzckxZR2NP?=
- =?utf-8?B?NUJYOW5UMFFONkFuOGpBY1poWWgrQU1kdllwUTIxbG1SL1MwaHBOYjNlNFhC?=
- =?utf-8?B?N0NsYUxjOGQvSWM3RzZhQ3NXVmJRbzdBNStkVUFzZk5BMWJBbzJtSXUwSTVq?=
- =?utf-8?B?Uzd5VHVCZHFXUzF5Z0s1WUEydGlvamdRYktCTzBLVnFOenFpbVNma0Z5RGUz?=
- =?utf-8?B?R3l1TSsvM2xQYmdjY1JXOXlPVUNYSHJjOFhkYzlwbVhORmhoUnNXbnhzT2Fh?=
- =?utf-8?B?SC9LOUQzZnpVQldMbWRicW41c3ZNSDJUSVo1UVdNM1AvQWlKNmRKYUVIakE3?=
- =?utf-8?B?Q2dkWEllTXI4UkZzZHB2bEF2TXRvWlZ3YTZPQnNnelI5c2JLSE5KRUhrSTFO?=
- =?utf-8?B?Q2w0WDVmTG03Y3V6MVFZNlF3eUh2cmVESEFaa2NudmZ5OHFTUWNaWGtXNnI0?=
- =?utf-8?B?cWRWbG9wRi9oUDhXZDF3Q1lBc21RTitYTWEzV3c5OVR1aTBLcDZMZ21LME9X?=
- =?utf-8?B?MVp5d1grK200angvMWNtNnFoSWJHY0lCUGFpcS9aZVhoTTBkUWp1Nm5OYzZw?=
- =?utf-8?B?SmdxdVVmeVU3VkxQMUpPMzZWWUltNU5aNG9BaXROS1Ryb1h5amR1L1dRZEFj?=
- =?utf-8?B?bG9NN1NmMEkzVmxIOGh5MjVLZXVtNjNveC9lbUZKc1VkejNSeU9JVmRESmVz?=
- =?utf-8?B?Lys1aExKdmw3akppV2dQVHZad2I4azd3THFXWm9jd1AvSm1uVjhzSzJNVi93?=
- =?utf-8?B?VDJ6bTJ0SjNyWkRNZmN3ZGlnVnpXNDBtNXJhdGpTc0hJTjY5UXUwQkNlVlM1?=
- =?utf-8?B?bExuZEYvRDlzUTdaOVpNMkd2aUdURzJtQzZzUlVLZHNDZDEvQUV1SUU3bzZl?=
- =?utf-8?B?dzMvd3lsK1dxclB2aFVtT012ZjVUUHpRRnFWTmZ3dFZQWHFZcjdGaHl2clVF?=
- =?utf-8?B?VW5wTCtHYlhkY3pLazJtanJxNWI2VnJXNW5sVmhwZEJBOW1kMkFSVENvZStL?=
- =?utf-8?B?UGdSc1o4MFFVL2FLWk1xa08zTFVISzJQOE1JSkV6a2hBU2JWWjJwdUtQOE5Y?=
- =?utf-8?B?WVp0UWQ2aDYrOVpNQlNWUGxVMTNZcFBnT3lPbm85c011eXFQT1ExYytlTUxv?=
- =?utf-8?B?Vk1Ia1lmUGNSeDM0RnhtZTVJdGl4N0FCSEhkd1N2Q3dWVnB6bHlVTm51eVpt?=
- =?utf-8?B?RFFNL0JZTENRdHlLNFNnT1NiWWNPNHRwajE3K1hzOXN2YXJ1cnZLRldKZmQx?=
- =?utf-8?B?bXQ2OVJmcTUyTkZKcW04MmJSd1RwTnUzVXZhZ2x1SmJiYXl5ZkI0YmdXMjg3?=
- =?utf-8?B?RlorakRXRHF2OXErUWEzelBWVWR4Z2dEVGNPZDR3ZGpsWHVTdVVJclVlZ1Fx?=
- =?utf-8?B?amFGK3Evb2lteklrQ29uRXlzUGZrYXl3RjVsVzhTTmthNmlNM1dNaEZwSjY2?=
- =?utf-8?B?VTZhVEk3bGRyUzNJeGtodk51Rmo5eVdlaFF0RFhzbkpIbE95Z3VPVzJoU0ww?=
- =?utf-8?B?NjNwNWIvTk1LUkJueDVockc2Z3lscnNqYTJ3U0p4VFFhbEl4NnJWVmwwYnZy?=
- =?utf-8?B?dkJMNjJPbUtFNERrc2s2TEVOVTFYL3J0UHZlZ0xJN1ltM2dMZEJKSUp5Z0xE?=
- =?utf-8?B?OHhPY2MxdWVtNmZ2T2RLdmpyaEZQeDk1SFJUUXIwRWtJTmRBUGpMOWhEWEZr?=
- =?utf-8?Q?fMoUARjhaa9Em?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=ao64tmo6tnhjlgv5tb44gynay4.protonmail2 header.b=Y9rxYwZV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=ao64tmo6tnhjlgv5tb44gynay4.protonmail2; t=1797665042;
+	x=1797924242; bh=o15hzq4COKc2PURQwDEfmsPewy37qxetE8ZEW6LZQz8=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=Y9rxYwZVjzYV0Sj8h/m71Em0HIa9XuPxKOhviKIpkgSXGN6yfGinJELbYICLFmPx9
+	 5pInxV3KD2XR3THYuLdHCbTkUgYxAWBHUuyQ6W/tBB1/LJRj/etcu+zjDhILsbYb1A
+	 JtFjXd0m4zExdLa4Upt7M1qGnXmEEr1nhLaq/O1jl8PyyXyznhRj0Sb5XeoFpLBpH/
+	 ptNPdxJYv+Un9g3js2S6Zz4qxEA9m0csHexPyoCRsTggD8PeXoY85feK/ZzNShkhdv
+	 Souwp6tnZwbxIZTLWumy4pMHVe9cqcjRwMumyjTdB9IqzhJJ77rpKdAm3yoS6yh4gh
+	 ruQJmq7/N5m9g==
+Date: Sat, 19 Dec 2026 07:23:57 +0000
+To: linux-bluetooth@vger.kernel.org
+From: Kyle Pepper <cochcoder@proton.me>
+Cc: luiz.dentz@gmail.com, marcel@holtmann.org, artu72@gmail.com
+Subject: [RFC PATCH BlueZ v4] profiles/audio: Request the ASHA interval on the active LE link
+Message-ID: <20261219072337.459312-1-cochcoder@proton.me>
+In-Reply-To: <20261219060757.157042-1-cochcoder@proton.me>
+References: <20261211062837.22768-1-cochcoder@proton.me> <cover.1797037665.git.cochcoder@proton.me> <20261219060757.157042-1-cochcoder@proton.me>
+Feedback-ID: 97716137:user:proton
+X-Pm-Message-ID: 8c7ba5322504690513aaf45acff7ea3928e177e8
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -171,137 +64,342 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYCPR01MB12021.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 449834c1-f76c-48f7-0c6e-08df5d9bfcc8
-X-MS-Exchange-CrossTenant-originalarrivaltime: 19 Dec 2026 06:47:45.1836
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSCPR01MB13613
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-SGksDQoNClJlYWxpc3RpY2FsbHksIEh1YXdlaSBGcmVlQnVkcyAzIGlzIGEgMjAxOSBlbmQtb2Yt
-bGlmZSBjb25zdW1lciBwcm9kdWN0DQphbmQgSHVhd2VpIGlzIG5vdCBnb2luZyB0byBzaGlwIGEg
-ZmlybXdhcmUgdXBkYXRlIGZvciBpdC4gTWVhbndoaWxlLA0KdGhlc2UgZWFyYnVkcyB3b3JrIGZp
-bmUgb24gV2luZG93cywgbWFjT1MsIEFuZHJvaWQsIGFuZCBldmVyeSBMaW51eA0Ka2VybmVsIHBy
-aW9yIHRvIHRoaXMgY29tbWl0Lg0KDQpXaGlsZSB0aGUgZGV2aWNlIGZpcm13YXJlIGlzIGFkbWl0
-dGVkbHkgcXVpcmt5IGZvciBzZW5kaW5nIGEgNjgtYnl0ZQ0KRWNobyBSZXF1ZXN0IGluIHByb2R1
-Y3Rpb24sIGJyZWFraW5nIHByZXZpb3VzbHkgd29ya2luZyBoYXJkd2FyZSB3aXRoIGENCmtlcm5l
-bCB1cGRhdGUgaXMgc3RpbGwgYSByZWdyZXNzaW9uIGZyb20gYSB1c2VyJ3MgcGVyc3BlY3RpdmUu
-IEFsc28sDQpCbHVldG9vdGggQ29yZSBTcGVjIFZvbCAzLCBQYXJ0IEEsIFNlY3Rpb24gNCBzcGVj
-aWZpZXMgNDggb2N0ZXRzIGFzIHRoZQ0KKm1pbmltdW0qIE1UVXNpZywgbm90IGEgc3RyaWN0IG1h
-eGltdW0uDQoNCklmIHRoZSBzZWN1cml0eSBnb2FsIGlzIHByZXZlbnRpbmcgbXVsdGktY29tbWFu
-ZCBhbXBsaWZpY2F0aW9uL2xhdGVuY3kNCmJ1aWxkdXAgaW4gYSBzaW5nbGUgc2lnbmFsaW5nIHBh
-Y2tldCwgYm91bmRpbmcgdGhlIG51bWJlciBvZiBjb21tYW5kcw0KcGVyIHBhY2tldCAob3IgcmFp
-c2luZyBMMkNBUF9TSUdfTVRVIGFib3ZlIDQ4KSB3b3VsZCBhZGRyZXNzIHRoYXQNCmRpcmVjdGx5
-IHdpdGhvdXQgYnJlYWtpbmcgZXhpc3RpbmcgaGFyZHdhcmUgaW4gdGhlIGZpZWxkLg0KDQpUaGFu
-a3MhDQoNCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18NCuWPkeS7tuS6
-ujogTHVpeiBBdWd1c3RvIHZvbiBEZW50eiA8bHVpei5kZW50ekBnbWFpbC5jb20+DQrlj5HpgIHm
-l7bpl7Q6IDIwMjblubQxMuaciDE25pelIDIzOjM2DQrmlLbku7bkuro6IGxpYW8ga2VuDQrmioTp
-gIE6IGxpbnV4LWJsdWV0b290aEB2Z2VyLmtlcm5lbC5vcmc7IHJlZ3Jlc3Npb25zQGxpc3RzLmxp
-bnV4LmRldg0K5Li76aKYOiBSZTogW1JFR1JFU1NJT05dIEJsdWV0b290aDogTDJDQVA6IE1UVXNp
-ZyAoNDgtYnl0ZSkgY2hlY2sgYnJlYWtzIEh1YXdlaSBGcmVlQnVkcyAzDQoNCkhpIExpYW8sDQoN
-Ck9uIFdlZCwgRGVjIDE2LCAyMDI2IGF0IDk6NTnigK9BTSBsaWFvIGtlbiA8bHBhcmFtQGxpdmUu
-Y29tPiB3cm90ZToNCj4NCj4gSGksDQo+DQo+IFRoYW5rcyBmb3IgdGhlIHJlcGx5LiBUbyBjbGFy
-aWZ5LCB0aGUgSENJX0NPTk5fRU5DUllQVCBjaGVjayB3YXMgb25seSBhDQo+IHF1aWNrIGxvY2Fs
-IHdvcmthcm91bmQgdG8gY29uZmlybSB0aGUgcmVncmVzc2lvbiBvbiBteSBoYXJkd2FyZSB3aXRo
-b3V0DQo+IHJlb3BlbmluZyB1bmF1dGhlbnRpY2F0ZWQgYWNjZXNzIC0tIEkgd2Fzbid0IHN1Z2dl
-c3RpbmcgdGhhdCBlbmNyeXB0ZWQNCj4gdnMuIHVuZW5jcnlwdGVkIGxpbmtzIHNob3VsZCBoYXZl
-IGRpZmZlcmVudCBNVFVzaWcgbGltaXRzIHVwc3RyZWFtLg0KPg0KPiBJZiB0aGUgbWFpbiBjb25j
-ZXJuIGlzIGxhdGVuY3kgYnVpbGR1cCAvIGFtcGxpZmljYXRpb24gZnJvbSBwYWNraW5nIG1hbnkN
-Cj4gY29tbWFuZHMgaW50byBhIHNpbmdsZSBCUi9FRFIgc2lnbmFsaW5nIHBhY2tldCwgaXQgbWF5
-IGJlIHdvcnRoIG5vdGluZw0KPiB0aGF0IHdoYXQgSHVhd2VpIEZyZWVCdWRzIDMgc2VuZHMgaXMg
-YSAqc2luZ2xlKiBjb21tYW5kIChvbmUgTDJDQVAgRWNobw0KPiBSZXF1ZXN0IHdpdGggYSA2NC1i
-eXRlIHBheWxvYWQsIDY4IGJ5dGVzIHRvdGFsKSwgbm90IG11bHRpcGxlIG5lc3RlZA0KPiBjb21t
-YW5kcy4NCj4NCj4gU2luY2UgNDggb2N0ZXRzIGlzIHRoZSBtaW5pbXVtIE1UVXNpZyBpbiB0aGUg
-c3BlYyByYXRoZXIgdGhhbiBhIHN0cmljdA0KPiBtYXhpbXVtLCB3b3VsZCBpdCBtYWtlIG1vcmUg
-c2Vuc2UgdG8gYm91bmQgdGhlIG51bWJlciBvZiBjb21tYW5kcw0KPiBwcm9jZXNzZWQgcGVyIHNp
-Z25hbGluZyBwYWNrZXQgaW4gdGhlIGwyY2FwX3NpZ19jaGFubmVsKCkgbG9vcCAoYW5kL29yDQo+
-IHJhaXNlIEwyQ0FQX1NJR19NVFUgYWJvdmUgNDgsIGUuZy4sIHRvIDEyOCBvciA2NzIpPyBUaGF0
-IHdvdWxkIGRpcmVjdGx5DQo+IHByZXZlbnQgbXVsdGktY29tbWFuZCBhbXBsaWZpY2F0aW9uIG9u
-IGJvdGggZW5jcnlwdGVkIGFuZCB1bmVuY3J5cHRlZA0KPiBsaW5rcyB3aXRob3V0IGJyZWFraW5n
-IGRldmljZXMgdGhhdCBzZW5kIGEgc2luZ2xlID40OC1ieXRlIEVjaG8gUmVxdWVzdC4NCg0KSSBn
-dWVzcyB0aGVyZSBpcyBubyBlcnJvciBjb2RlIHRvIG5vdGlmeSB0aGUgcmVtb3RlIGVuZCB0aGF0
-IGl0IGNhbg0Kb25seSBjb21iaW5lIGEgY2VydGFpbiBudW1iZXIgb2YgY29tbWFuZHM7IHRoYXQg
-d291bGQgZGVmaW5pdGVseSBiZQ0KYmV0dGVyLCB3aGljaCBpcyB3aHkgd2UgbGltaXRlZCBpdCBi
-eSBNVFUuIEJ1dCBJIHRoaW5rIGl0IHdvdWxkbid0IGJlDQppbnRlcm9wZXJhYmxlIHdpdGggZGV2
-aWNlcyB0aGF0IGhhdmUgbm8gaWRlYSB0aGUgbmV3IGVycm9yIGV4aXN0cyBzbw0Kd2Ugd291bGQg
-cHJvYmFibHkgaGF2ZSBzaW1pbGFyIHByb2JsZW1zIHdpdGggZGV2aWNlcyB0aGF0IG5lc3QNCm11
-bHRpcGxlIGNvbW1hbmRzLg0KDQpCdHcsIEkgaGF2ZSBubyBpZGVhIHdoeSBzb21lb25lIHdvdWxk
-IHNlbmQgYW4gRWNobyBjb21tYW5kLCBvciB3aHkNCnRoYXQgd291bGQgY2F1c2UgYSBkaXNjb25u
-ZWN0aW9uIGlmIGl0J3MgcmVqZWN0ZWQgZm9yIHRoZSB2YWxpZCByZWFzb24NCm9mIGFuIHVuc3Vw
-cG9ydGVkIE1UVS4gQXMgZmFyIGFzIEkgY2FuIHJlbWVtYmVyLCBubyBwcm9maWxlIHVzZXMgRWNo
-bw0KY29tbWFuZHM7IGl0J3MgbW9yZSBvZiBhIGxvdy1sZXZlbCB0ZXN0aW5nIGNvbW1hbmQgdGhh
-dCB3ZSBkb24ndCBldmVuDQphbGxvdyB1c2Vyc3BhY2UgdG8gc2VuZCBhcyBhIGNsaWVudC4NCg0K
-PiBJJ20gaGFwcHkgdG8gdGVzdCBhbnkgcGF0Y2ggeW91IHByZWZlciBvbiB0aGUgRnJlZUJ1ZHMg
-MyBoZXJlLg0KDQpPciBwZXJoYXBzIGNvbnRhY3QgdGhlbSBzYXlpbmcgRWNobyBjb21tYW5kcyBz
-aGFsbCBub3QgYmUgdXNlZCBpbiBwcm9kdWN0aW9uPw0KDQo+IFRoYW5rcyENCj4NCj4gX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXw0KPiDlj5Hku7bkuro6IEx1aXogQXVn
-dXN0byB2b24gRGVudHogPGx1aXouZGVudHpAZ21haWwuY29tPg0KPiDlj5HpgIHml7bpl7Q6IDIw
-MjblubQxMuaciDE15pelIDIxOjU4DQo+IOaUtuS7tuS6ujogbGlhbyBrZW4NCj4g5oqE6YCBOiBs
-aW51eC1ibHVldG9vdGhAdmdlci5rZXJuZWwub3JnOyByZWdyZXNzaW9uc0BsaXN0cy5saW51eC5k
-ZXYNCj4g5Li76aKYOiBSZTogW1JFR1JFU1NJT05dIEJsdWV0b290aDogTDJDQVA6IE1UVXNpZyAo
-NDgtYnl0ZSkgY2hlY2sgYnJlYWtzIEh1YXdlaSBGcmVlQnVkcyAzDQo+DQo+IEhpLA0KPg0KPiBP
-biBTdW4sIERlYyAxMywgMjAyNiBhdCAxMjo0OeKAr0FNIGxpYW8ga2VuIDxscGFyYW1AbGl2ZS5j
-b20+IHdyb3RlOg0KPiA+DQo+ID4gSGksDQo+ID4NCj4gPiBBZnRlciB1cGdyYWRpbmcgdG8gYSBr
-ZXJuZWwgY29udGFpbmluZyB0aGUgY29tbWl0Og0KPiA+DQo+ID4gICBCbHVldG9vdGg6IEwyQ0FQ
-OiByZWplY3QgQlIvRURSIHNpZ25hbGluZyBwYWNrZXRzIG92ZXIgTVRVc2lnDQo+ID4NCj4gPiBt
-eSBIdWF3ZWkgRnJlZUJ1ZHMgMyBoZWFkcGhvbmVzIGNhbiBubyBsb25nZXIgc3RheSBjb25uZWN0
-ZWQgYW5kIGF1ZGlvDQo+ID4gcGxheWJhY2sgaXMgY29tcGxldGVseSBicm9rZW4gKGVuZGxlc3Mg
-Y29ubmVjdC9kaXNjb25uZWN0IGxvb3ApLg0KPiA+DQo+ID4gRW52aXJvbm1lbnQ6DQo+ID4gLSBP
-UzogVWJ1bnR1IDI0LjA0LjUgTFRTLCBCbHVlWiA1LjcyLCBQaXBlV2lyZSAxLjAuNQ0KPiA+IC0g
-QWRhcHRlcjogSW50ZWwgQVgyMDEgQmx1ZXRvb3RoICg4MDg3OjAwMjYsIGlidC0xMDQwLTQxNTAu
-c2ZpIHY2MC00OC4yMykNCj4gPiAtIExhc3Qga25vd24gZ29vZCBrZXJuZWw6IFVidW50dSA2Ljgu
-MC0xNDItZ2VuZXJpYyAoYWxzbyA2LjguMC0xNDQtZ2VuZXJpYykNCj4gPiAtIEJyb2tlbiBrZXJu
-ZWxzOiBVYnVudHUgNi44LjAtMTQ2LWdlbmVyaWMsIFVidW50dSBIV0UgNy4wLjAtNDQtZ2VuZXJp
-YyAoNy4wLjE0KQ0KPiA+DQo+ID4gU3ltcHRvbXMgJiBIQ0kvTDJDQVAgdHJhY2U6DQo+ID4gUmln
-aHQgYWZ0ZXIgQUNMIGF1dGhlbnRpY2F0aW9uIGFuZCBlbmNyeXB0aW9uIHN1Y2NlZWQgKEVuY3J5
-cHRpb24gQ2hhbmdlIFt2MV0pLA0KPiA+IHRoZSBIdWF3ZWkgRnJlZUJ1ZHMgMyBzZW5kcyBhbiBM
-MkNBUCBFY2hvIFJlcXVlc3Qgb24gQ0lEIDB4MDAwMSB3aXRoIEwyQ0FQDQo+ID4gbGVuZ3RoIDY4
-IGJ5dGVzIChjb21tYW5kIHBheWxvYWQgNjQgYnl0ZXMpOg0KPiA+DQo+ID4gICAxLiBGcmVlQnVk
-cyAzIC0+IEhvc3Q6DQo+ID4gICAgICBMMkNBUCBTaWduYWxpbmcgQ2hhbm5lbCAoMHgwMDAxKSwg
-TGVuZ3RoOiA2OA0KPiA+ICAgICAgRWNobyBSZXF1ZXN0ICgweDA4KSwgSWRlbnRpZmllcjogMHg4
-MSwgQ29tbWFuZCBMZW5ndGg6IDY0DQo+ID4NCj4gPiAgIDIuIEhvc3QgLT4gRnJlZUJ1ZHMgMzoN
-Cj4gPiAgICAgIEwyQ0FQIFNpZ25hbGluZyBDaGFubmVsICgweDAwMDEpLCBMZW5ndGg6IDgNCj4g
-PiAgICAgIENvbW1hbmQgUmVqZWN0ICgweDAxKSwgSWRlbnRpZmllcjogMHg4MQ0KPiA+ICAgICAg
-UmVhc29uOiBTaWduYWxpbmcgTVRVIGV4Y2VlZGVkICgweDAwMDEpLCBNYXhpbXVtIFNpZ25hbGxp
-bmcgTVRVOiA0OA0KPiA+DQo+ID4gICAzLiB+MjMwIG1zIGxhdGVyOg0KPiA+ICAgICAgSENJIERp
-c2Nvbm5lY3QgQ29tcGxldGUgKDB4MDUpDQo+ID4gICAgICBSZWFzb246IFJlbW90ZSBVc2VyIFRl
-cm1pbmF0ZWQgQ29ubmVjdGlvbiAoMHgxMykNCj4NCj4gRGV2aWNlIHNlZW1zIHVuYWJsZSB0byBw
-cm9jZXNzIHRoYXQgdGhlIE1UVSBpcyA0OCBldmVuIHRob3VnaCB3ZQ0KPiBpbmZvcm0gaXQgd2hl
-biByZWplY3RpbmcuIFRoaXMgbWlnaHQgYmUgYmVjYXVzZSBpdCBkb2Vzbid0IHVuZGVyc3RhbmQN
-Cj4gUmVhc29uIDB4MDEgb3Igc29tZXRoaW5nLiBXZSBjb3VsZCByYWlzZSB0aGUgTVRVIHRvIG1h
-dGNoIDY4IG9jdGV0cywNCj4gYnV0IG90aGVyIGRldmljZXMgbWlnaHQgcmVxdWlyZSBldmVuIGhp
-Z2hlciBNVFVzLg0KPg0KPiA+IEluIGJsdWV0b290aGQgbG9ncywgQTJEUC9BVkNUUC9IRlAgYWxs
-IGZhaWwgd2l0aDoNCj4gPiAgIHByb2ZpbGVzL2F1ZGlvL2EyZHAuYzpjb25uZWN0X2NiKCkgSFVQ
-IG9yIEVSUiBvbiBzb2NrZXQ6IENvbm5lY3Rpb24gcmVzZXQgYnkgcGVlciAoMTA0KQ0KPiA+ICAg
-cHJvZmlsZXMvYXVkaW8vYXZjdHAuYzphdmN0cF9jb25uZWN0X2NiKCkgSFVQIG9yIEVSUiBvbiBz
-b2NrZXQ6IENvbm5lY3Rpb24gcmVzZXQgYnkgcGVlciAoMTA0KQ0KPiA+DQo+ID4gVmVyaWZpY2F0
-aW9uOg0KPiA+IEkgcmVidWlsdCBibHVldG9vdGgua28gZm9yIDcuMC4wLTQ0LWdlbmVyaWMgd2l0
-aCB0aGUgZm9sbG93aW5nIG9uZS1saW5lDQo+ID4gd29ya2Fyb3VuZCBpbiBuZXQvYmx1ZXRvb3Ro
-L2wyY2FwX2NvcmUuYyAobDJjYXBfc2lnX2NoYW5uZWwpOg0KPiA+DQo+ID4gLSAgICAgICBpZiAo
-c2tiLT5sZW4gPiBMMkNBUF9TSUdfTVRVKSB7DQo+ID4gKyAgICAgICBpZiAoc2tiLT5sZW4gPiBM
-MkNBUF9TSUdfTVRVICYmDQo+ID4gKyAgICAgICAgICAgIXRlc3RfYml0KEhDSV9DT05OX0VOQ1JZ
-UFQsICZoY29uLT5mbGFncykpIHsNCj4NCj4gT2ssIHNvIHRoZSByZWFzb25pbmcgZm9yIHRoaXMg
-Y2hhbmdlIGlzIHRoYXQgaWYgdGhlIGRldmljZSBpcyBwYWlyZWQsDQo+IHdlIGNhbiB0cnVzdCBp
-dCB3b24ndCBuZXN0IGNvbW1hbmRzPyBBZmFpaywgdGhlIG9yaWdpbmFsIHByb2JsZW0gdGhhdA0K
-PiB0aGUgY29tbWl0ICJCbHVldG9vdGg6IEwyQ0FQOiByZWplY3QgQlIvRURSIHNpZ25hbGluZyBw
-YWNrZXRzIG92ZXINCj4gTVRVc2lnIiB0cmllZCB0byBmaXggd2FzIHRoZSBsYXRlbmN5IGJ1aWxk
-dXAgZnJvbSBwcm9jZXNzaW5nIG11bHRpcGxlDQo+IGNvbW1hbmRzIGluIGEgc2luZ2xlIGNvbW1h
-bmQsIHdoaWNoIGlzIGFsbG93ZWQgaW4gQlIvRURSLiBUaGVyZWZvcmUsIGENCj4gYmlnZ2VyIE1U
-VSBhbGxvd3MgbW9yZSBjb21tYW5kcyB0byBiZSBuZXN0ZWQuIElzIHRoaXMgc3VnZ2VzdGluZw0K
-PiBkaWZmZXJlbnQgTVRVcyBmb3IgZW5jcnlwdGVkIHZlcnN1cyB1bmVuY3J5cHRlZCBsaW5rcz8N
-Cj4NCj4gPiBXaXRoIHRoaXMgY2hhbmdlLCBGcmVlQnVkcyAzIGNvbm5lY3RzIGltbWVkaWF0ZWx5
-IGFuZCBBMkRQIGF1ZGlvIHdvcmtzDQo+ID4gc3RhYmx5IGFnYWluLCB3aGlsZSB1bmVuY3J5cHRl
-ZC91bmF1dGhlbnRpY2F0ZWQgb3ZlcnNpemVkIHNpZ25hbGluZw0KPiA+IHBhY2tldHMgYXJlIHN0
-aWxsIHJlamVjdGVkLg0KPiA+DQo+ID4gV291bGQgaXQgbWFrZSBzZW5zZSB1cHN0cmVhbSB0byBl
-aXRoZXIgcmVzdHJpY3QgdGhlIDQ4LWJ5dGUgTVRVc2lnIGNoZWNrDQo+ID4gdG8gdW5lbmNyeXB0
-ZWQgbGlua3MsIG9yIHJhaXNlIHRoZSBhY2NlcHRlZCBCUi9FRFIgc2lnbmFsaW5nIE1UVSBhYm92
-ZQ0KPiA+IHRoZSA0OC1ieXRlIG1pbmltdW0gc28gZXhpc3RpbmcgZGV2aWNlcyBsaWtlIEh1YXdl
-aSBGcmVlQnVkcyAzIGRvIG5vdA0KPiA+IHJlZ3Jlc3M/DQo+ID4NCj4gPiAjcmVnemJvdCBpbnRy
-b2R1Y2VkOiBCbHVldG9vdGg6IEwyQ0FQOiByZWplY3QgQlIvRURSIHNpZ25hbGluZyBwYWNrZXRz
-IG92ZXIgTVRVc2lnDQo+ID4NCj4gPiBUaGFua3MhDQo+DQo+DQo+DQo+IC0tDQo+IEx1aXogQXVn
-dXN0byB2b24gRGVudHoNCg0KDQoNCi0tDQpMdWl6IEF1Z3VzdG8gdm9uIERlbnR6DQo=
+Load Connection Parameters stores values for future connections. A
+one-second supervision timeout requested for streaming can carry over
+to the next connection and make reconnects less reliable.
+
+On kernels that advertise Update LE Connection Interval, request 20 ms
+once GATT discovery completes and retry at Acquire if discovery has
+finished. The controller update uses the existing latency and timeout
+and leaves the stored reconnect tuple alone.
+
+On older kernels retain the existing Acquire behavior even if GATT
+discovery is in progress. CoC setup and ASHA START continue without
+waiting for the interval change.
+
+Assisted-by: Codex:gpt-6.2-astra
+Assisted-by: Codex:gpt-6.2-sol
+---
+Changes since RFC v3
+https://lore.kernel.org/linux-bluetooth/20261219060757.157042-1-cochcoder@p=
+roton.me/
+
+Rebase onto BlueZ master, keeping endpoint and transport cleanup on
+device removal. Cancel the pending discovery callback before cleanup.
+Retain the CoC PHY preference for controllers that rely on it.
+Keep the legacy Acquire request even while discovery is in progress.
+
+Linux companion for the live interval command
+https://lore.kernel.org/linux-bluetooth/20261219060120.116861-2-cochcoder@p=
+roton.me/
+
+The management opcode is provisional. The rebased combination still
+needs hardware validation.
+
+ doc/mgmt-protocol.rst | 28 ++++++++++++++++++++++++
+ lib/bluetooth/mgmt.h  |  9 +++++++-
+ profiles/audio/asha.c | 50 ++++++++++++++++++++++++++++++++++++++-----
+ src/adapter.c         | 31 +++++++++++++++++++++++++++
+ src/adapter.h         |  4 ++++
+ src/device.c          |  7 ++++++
+ src/device.h          |  2 ++
+ 7 files changed, 125 insertions(+), 6 deletions(-)
+
+diff --git a/doc/mgmt-protocol.rst b/doc/mgmt-protocol.rst
+index c4e1421..5c5a877 100644
+--- a/doc/mgmt-protocol.rst
++++ b/doc/mgmt-protocol.rst
+@@ -4278,6 +4278,34 @@ Possible errors:
+ :Invalid Index:
+ :Not Supported:
+=20
++Update LE Connection Interval
++`````````````````````````````
++
++:Command Code:=09=090x005f (provisional)
++:Controller Index:=09<controller id>
++:Command Parameters:=09Address (6 Octets)
++:...:=09=09=09Address_Type (1 Octet)
++:...:=09=09=09Interval (2 Octets)
++:Return Parameters:=09Address (6 Octets)
++:...:=09=09=09Address_Type (1 Octet)
++
++Request an interval in units of 1.25 ms (range 6 to 3200) for an existing
++LE connection in the central role. Address_Type is 0x01 (LE Public) or
++0x02 (LE Random). The controller uses the link's current peripheral latenc=
+y
++and supervision timeout. An interval that is already active needs no updat=
+e.
++This command does not store parameters for a future connection.
++
++Successful Command Complete reports that the request was queued. The link
++can disappear or reject the update after that. Observe the LE Connection
++Update Complete event in an HCI trace to confirm the active interval.
++
++:Invalid Parameters:
++:Invalid Index:
++:Not Connected:
++:Not Supported:
++:No Resources:
++:Failed:
++
+ Events
+ ------
+=20
+diff --git a/lib/bluetooth/mgmt.h b/lib/bluetooth/mgmt.h
+index af71be8..f506158 100644
+--- a/lib/bluetooth/mgmt.h
++++ b/lib/bluetooth/mgmt.h
+@@ -838,6 +838,12 @@ struct mgmt_cp_load_conn_subrate {
+ =09struct mgmt_conn_subrate params[];
+ } __packed;
+=20
++#define MGMT_OP_UPDATE_LE_CONN_INTERVAL=090x005F
++struct mgmt_cp_update_le_conn_interval {
++=09struct mgmt_addr_info addr;
++=09uint16_t interval;
++} __packed;
++
+ #define MGMT_EV_CMD_COMPLETE=09=090x0001
+ struct mgmt_ev_cmd_complete {
+ =09uint16_t opcode;
+@@ -1250,6 +1256,7 @@ static const char *mgmt_op[] =3D {
+ =09"Mesh Send Cancel",
+ =09"HCI Cmd Sync",
+ =09"Load Connection Subrate",
++=09[MGMT_OP_UPDATE_LE_CONN_INTERVAL] =3D "Update LE Connection Interval",
+ };
+=20
+ static const char *mgmt_ev[] =3D {
+@@ -1339,7 +1346,7 @@ static const char *mgmt_status[] =3D {
+=20
+ static inline const char *mgmt_opstr(uint16_t op)
+ {
+-=09if (op >=3D NELEM(mgmt_op))
++=09if (op >=3D NELEM(mgmt_op) || !mgmt_op[op])
+ =09=09return "<unknown opcode>";
+ =09return mgmt_op[op];
+ }
+diff --git a/profiles/audio/asha.c b/profiles/audio/asha.c
+index 73f52cf..9d35e88 100644
+--- a/profiles/audio/asha.c
++++ b/profiles/audio/asha.c
+@@ -39,6 +39,8 @@
+ #include "src/profile.h"
+ #include "src/service.h"
+ #include "src/shared/util.h"
++#include "src/shared/att.h"
++#include "src/shared/gatt-client.h"
+=20
+ #include "profiles/audio/asha.h"
+ #include "profiles/audio/media.h"
+@@ -63,8 +65,35 @@ struct bt_asha_device {
+ =09uint16_t imtu, omtu;
+=20
+ =09unsigned int resume_id;
++=09unsigned int gatt_ready_id;
+ };
+=20
++#define ASHA_CONN_INTERVAL 0x0010 /* 20 ms in 1.25 ms units */
++
++static void asha_request_interval(struct bt_asha_device *dev)
++{
++=09btd_device_request_le_interval(dev->device, ASHA_CONN_INTERVAL);
++}
++
++static void asha_gatt_ready(bool success, uint8_t att_ecode, void *user_da=
+ta)
++{
++=09struct bt_asha_device *dev =3D user_data;
++
++=09dev->gatt_ready_id =3D 0;
++
++=09if (success)
++=09=09asha_request_interval(dev);
++}
++
++static void asha_cancel_gatt_ready(struct bt_asha_device *dev)
++{
++=09if (!dev->gatt_ready_id)
++=09=09return;
++
++=09bt_gatt_client_ready_unregister(dev->asha->client, dev->gatt_ready_id);
++=09dev->gatt_ready_id =3D 0;
++}
++
+ static void asha_send_interval(struct bt_asha_device *asha_dev)
+ {
+ =09uint32_t interval;
+@@ -193,11 +222,11 @@ unsigned int bt_asha_device_start(struct bt_asha_devi=
+ce *asha_dev,
+ {
+ =09int ret;
+=20
+-=09btd_device_set_conn_param(asha_dev->device,
+-=09=09=090x0010 /* min interval =3D 1.25ms intervals =3D> 20ms */,
+-=09=09=090x0010 /* max interval =3D 1.25ms intervals =3D> 20ms */,
+-=09=09=090x000A /* 10 events' latency */,
+-=09=09=090x0064 /* 1s timeout */);
++=09if (!btd_has_kernel_features(KERNEL_UPDATE_LE_CONN_INTERVAL))
++=09=09btd_device_set_conn_param(asha_dev->device, ASHA_CONN_INTERVAL,
++=09=09=09=09ASHA_CONN_INTERVAL, 0x000A, 0x0064);
++=09else if (bt_gatt_client_is_ready(asha_dev->asha->client))
++=09=09asha_request_interval(asha_dev);
+=20
+ =09ret =3D asha_connect_socket(asha_dev, cb, user_data);
+=20
+@@ -405,6 +434,8 @@ static void asha_source_device_remove(struct btd_servic=
+e *service)
+ =09=09return;
+ =09}
+=20
++=09asha_cancel_gatt_ready(asha_dev);
++
+ =09/* The endpoint and transport are normally unregistered on disconnect,
+ =09 * but the service can also be removed without a disconnect callback
+ =09 * (e.g. when the device is blocked), and their D-Bus objects would
+@@ -509,6 +540,14 @@ static int asha_source_accept(struct btd_service *serv=
+ice)
+ =09=09return -1;
+ =09}
+=20
++=09/* Cached services can be accepted before discovery finishes. */
++=09client =3D asha_dev->asha->client;
++=09if (bt_gatt_client_is_ready(client))
++=09=09asha_request_interval(asha_dev);
++=09else
++=09=09asha_dev->gatt_ready_id =3D bt_gatt_client_ready_register(client,
++=09=09=09=09=09asha_gatt_ready, asha_dev, NULL);
++
+ =09btd_service_connecting_complete(service, 0);
+=20
+ =09return 0;
+@@ -529,6 +568,7 @@ static int asha_source_disconnect(struct btd_service *s=
+ervice)
+ =09=09return -1;
+ =09}
+=20
++=09asha_cancel_gatt_ready(asha_dev);
+ =09asha_source_endpoint_unregister(asha_dev);
+ =09bt_asha_reset(asha_dev->asha);
+=20
+diff --git a/src/adapter.c b/src/adapter.c
+index b1ce325..0017b9c 100644
+--- a/src/adapter.c
++++ b/src/adapter.c
+@@ -4851,6 +4851,34 @@ static void load_conn_params(struct btd_adapter *ada=
+pter, GSList *params)
+ =09=09btd_error(adapter->dev_id, "Load connection parameters failed");
+ }
+=20
++static void update_le_interval_complete(uint8_t status, uint16_t length,
++=09=09=09=09=09const void *param, void *user_data)
++{
++=09if (status !=3D MGMT_STATUS_SUCCESS)
++=09=09DBG("Update LE connection interval: %s", mgmt_errstr(status));
++}
++
++bool btd_adapter_request_le_interval(struct btd_adapter *adapter,
++=09=09=09=09const bdaddr_t *peer, uint8_t type,
++=09=09=09=09uint16_t interval)
++{
++=09struct mgmt_cp_update_le_conn_interval cp;
++
++=09if (!btd_has_kernel_features(KERNEL_UPDATE_LE_CONN_INTERVAL))
++=09=09return false;
++
++=09bacpy(&cp.addr.bdaddr, peer);
++=09cp.addr.type =3D type;
++=09cp.interval =3D htobs(interval);
++
++=09if (!mgmt_send(adapter->mgmt, MGMT_OP_UPDATE_LE_CONN_INTERVAL,
++=09=09=09adapter->dev_id, sizeof(cp), &cp,
++=09=09=09update_le_interval_complete, NULL, NULL))
++=09=09DBG("Could not queue LE connection interval request");
++
++=09return true;
++}
++
+ void btd_adapter_load_conn_param(struct btd_adapter *adapter,
+ =09=09=09=09const bdaddr_t *peer, uint8_t bdaddr_type,
+ =09=09=09=09uint16_t min_interval, uint16_t max_interval,
+@@ -11476,6 +11504,9 @@ static void read_commands_complete(uint8_t status, =
+uint16_t length,
+ =09=09=09DBG("kernel supports controller cap command");
+ =09=09=09kernel_features |=3D KERNEL_HAS_CONTROLLER_CAP_CMD;
+ =09=09=09break;
++=09=09case MGMT_OP_UPDATE_LE_CONN_INTERVAL:
++=09=09=09kernel_features |=3D KERNEL_UPDATE_LE_CONN_INTERVAL;
++=09=09=09break;
+ =09=09default:
+ =09=09=09break;
+ =09=09}
+diff --git a/src/adapter.h b/src/adapter.h
+index 63016c8..440525b 100644
+--- a/src/adapter.h
++++ b/src/adapter.h
+@@ -294,6 +294,7 @@ enum kernel_features {
+ =09KERNEL_HAS_RESUME_EVT=09=09=3D 1 << 4,
+ =09KERNEL_HAS_EXT_ADV_ADD_CMDS=09=3D 1 << 5,
+ =09KERNEL_HAS_CONTROLLER_CAP_CMD=09=3D 1 << 6,
++=09KERNEL_UPDATE_LE_CONN_INTERVAL=09=3D 1 << 7,
+ };
+=20
+ bool btd_has_kernel_features(uint32_t feature);
+@@ -306,6 +307,9 @@ bool btd_adapter_is_profile_allowed(struct btd_adapter =
+*adapter,
+ =09=09=09=09=09const struct btd_profile *profile);
+ void btd_adapter_reapply_allowed_uuids(struct btd_adapter *adapter);
+=20
++bool btd_adapter_request_le_interval(struct btd_adapter *adapter,
++=09=09=09=09const bdaddr_t *peer, uint8_t type,
++=09=09=09=09uint16_t interval);
+ void btd_adapter_load_conn_param(struct btd_adapter *adapter,
+ =09=09=09=09const bdaddr_t *peer, uint8_t bdaddr_type,
+ =09=09=09=09uint16_t min_interval, uint16_t max_interval,
+diff --git a/src/device.c b/src/device.c
+index 062c990..0b0d94d 100644
+--- a/src/device.c
++++ b/src/device.c
+@@ -8583,6 +8583,13 @@ void btd_device_foreach_ad(struct btd_device *dev, b=
+t_ad_func_t func,
+ =09bt_ad_foreach_data(dev->ad, func, data);
+ }
+=20
++bool btd_device_request_le_interval(struct btd_device *device,
++=09=09=09=09=09uint16_t interval)
++{
++=09return btd_adapter_request_le_interval(device->adapter, &device->bdaddr=
+,
++=09=09=09=09=09=09device->bdaddr_type, interval);
++}
++
+ void btd_device_set_conn_param(struct btd_device *device, uint16_t min_int=
+erval,
+ =09=09=09=09=09uint16_t max_interval, uint16_t latency,
+ =09=09=09=09=09uint16_t timeout)
+diff --git a/src/device.h b/src/device.h
+index 7fb06a3..23ca424 100644
+--- a/src/device.h
++++ b/src/device.h
+@@ -250,6 +250,8 @@ typedef void (*bt_device_ad_func_t)(void *data, void *u=
+ser_data);
+=20
+ void btd_device_foreach_ad(struct btd_device *dev, bt_device_ad_func_t fun=
+c,
+ =09=09=09=09=09=09=09void *data);
++bool btd_device_request_le_interval(struct btd_device *device,
++=09=09=09=09=09uint16_t interval);
+ void btd_device_set_conn_param(struct btd_device *device, uint16_t min_int=
+erval,
+ =09=09=09=09=09uint16_t max_interval, uint16_t latency,
+ =09=09=09=09=09uint16_t timeout);
+
+base-commit: fc302ab6774cbf2ad20bd7a020bb0eff353863de
+--=20
+2.56.1
+
+
