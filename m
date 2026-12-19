@@ -1,93 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797713177;
-	b=WfZXHFso3tzkjwQmIKS9iK+lCthD9WhVUgqYerdK//R3qSo41nWaI1fiMcgCxxnqn8bw
-	 ZX7v3O+Fhd98vVB5nDFcjUScpS1YUC8JORWeSNNVobo8Bu+VpLNQWqjkWA1PKGRZ7XGXw
-	 oJvgqPgvmS0OAYSS5lqGmFqzZXLlaCzN7FfQILzw5eMV0vFpWThWSmU/NMIlpoz4QG09k
-	 lBMEhrwbAJC3Er91pb4/5UbLFEw7x8EdYMVmkIPjR+jRFK3th//lXzGFFn25X1vLquLUv
-	 1sIq6NAW7gm4lwNy7z1FxBWC3y6KGiv7xIM6RT0qV8mq6JKndHw/vlz4UzTXseRwLJA==
+	t=1797715306;
+	b=koUozUOUIudHVNbVKtSkSm+dqU2gwlS0X75eSGR96sbXLEnzZgc+WUe3oGkjJBR0Mevi
+	 CSG6bQIbBeUBteqjU14BjLBmQpsIX3zej3gaGotlfrq/SKXhat0KASUIQVXIhSJr32Igl
+	 7V1EgT0/DbE2DkX4XfHixERTpMOd1eQWZ/SKRu/+Dqqzx7fxLGpMfh2sWud7zCpgrNrMP
+	 072ZmNVvwWQ60a/oa7MDVIcv/wvaEYsgtmp/aIVLKt0Zmi4TAH9z1Cuh8LgNqpMWSdYoj
+	 pGzYY8xBNy6gGls8pYhO7J3QSAYGPv6UWm3aarJjxkpnP5t0zBfR2SKJbjiLvHeTmXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797713177;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797715306;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=74+5lmrZTKQ+N+uF5XdcnOW+HDxhif3jttIhqktClQM=;
-	b=hEDJM3+ru2ddhgWzqdvARPPr0LbJZBNw/zFwglFi3mhAwmDuiX+asCli35rrcVcbcG0C
-	 m708aXZ4YaLrTGrA4rspKnfHRhU1uEvptamtgErImT0WcRu317G+3fTXYa8H6BdhQ25gv
-	 m4/J80LV22KofagxpdxRFPxAAwzcGxxQbJoLcKQVtEH6txvqLh0Ug3YaqWS8NuHoGJltU
-	 173Rmq9NLqOa+86haESO9LGk7eBkB1XwSziUfJR4wVr4thAkTqPS8DDUDT1HHxVH3BEIt
-	 fhNXfZtfT5VC0brF0ELngxgv6TMqCAi7Y9YNcM4iYpj9R+OIdTkYMDaprLq7GUBzC/Q==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=iI2aaF+BvQrU8U9PlV62MdRFDqZGt12T1aYIc7zztKo=;
+	b=uwo3+CsI0LdQcVeXX+nI7gNi548FcN6OSa6oXMcV8terOskVeyYdmNQLDTRt+NqdFIxH
+	 Du03vlpig1LISu8140FUgIvAmrxbruZVOPbK6f9zLw2AqMxVqNo4rgkSTFojt4RP6+23a
+	 ydhAehkHUvoPRKYI/4ZWpXP0D1IMU6tQW/4diLZCFa+5u0zfuHbXOXAnyNVtCoVt0nu92
+	 DoYrR/GEkqSLafQ1EU0BaS0cQIrdMAogSHz3uiawZwQ2url5+RzJUR+Fp7wNZZJSZKnso
+	 T6ba4hti3+09pcMYjp8i5FB8Ey4GO0XakckMAiLTFHbMWqNRSklG9hmT0F6A4AlddwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sAyuvrpW;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GBp5t77J;
+	arc=none smtp.remote-ip=209.85.161.54
+Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21399606A32F
-	for <linux-bluetooth@vger.kernel.org>; Sat, 19 Dec 2026 20:46:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21399606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60DD7606A32F
+	for <linux-bluetooth@vger.kernel.org>; Sat, 19 Dec 2026 21:21:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60DD7606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sAyuvrpW
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd87fca09dso2822945e9.0
-        for <linux-bluetooth@vger.kernel.org>; Sat, 19 Dec 2026 12:46:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GBp5t77J
+Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-6b8e2d8df4fso1865481eaf.1
+        for <linux-bluetooth@vger.kernel.org>; Sat, 19 Dec 2026 13:21:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797713175; x=1798317975; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=74+5lmrZTKQ+N+uF5XdcnOW+HDxhif3jttIhqktClQM=;
-        b=sAyuvrpWmK7mAaPgmvmwkUScOCRi220muI9t37rY/8hSaQb/W8BcQTsTKlGITIv0uD
-         c/8nkd96ILi2LKvDR7E/UMuQ8mww0EC021nvvw9FtAcwl8tZ9j8DA6+SRjmPhoZ8x93V
-         tCbdJ2JYqEpZT4gTkVYQPOOAHRxYxVasklZKkP3EiLL8wOc93GdZS0HC1kfSinzc/c7o
-         zyJrM+i5dQkk+WtL0EuhfNTIANourTqVkwHhSsgLjjHvqaqn2HGPjysRr9+ZmeMPY+r6
-         Gs6YEjiJvZ3RkX3b5CfxT4lZbF5LfM7aw6EDNvVCCrFhbwLEiFuwN0l9CenrIKeJHoiD
-         d/HQ==
+        d=gmail.com; s=20260707; t=1797715305; x=1798320105; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=iI2aaF+BvQrU8U9PlV62MdRFDqZGt12T1aYIc7zztKo=;
+        b=GBp5t77JRimTeasVNarWtrw0D3nPLfrTxFKo5Tt2IVgT/iQwpgngXJretW1dQEqiQP
+         VrYZhj3afZfNq64RJaHvK7orRLUPGV9165ZIqS69TzOOkfZB3r7C6b8t5iG7bdnbpkiD
+         4qHatRQj2JDaCO8jAuX3Ydhkrr9ZONKDP8qAsmm85L1PZX77R8nSlMa2zp5jXaGFlhR8
+         DvbgAmWrHQCQKKG7bVQp9wYEOiM2RnS7DAdZ8c347FOIW8wVOk0WHvqwikYf29MMswDI
+         gXH2Qj3Hv7bSW+BzEzl0U1pn6mV7Or7QxyhNLO+2VeX2r9mLscNkCHePvcXMlsDjCloj
+         XOEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797713175; x=1798317975;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=74+5lmrZTKQ+N+uF5XdcnOW+HDxhif3jttIhqktClQM=;
-        b=pzhVrCiUNkOWvTEPLsZBVNpv07TU1znxRROuGNhJl0tZLcGz+AVS/iMtAG1GImuERA
-         zBaELwflAwl672neZBX/jVXrqNpbt5Tt8YcnUc4NR+KHcq1S55rbkPpqgwiFsSfHvHIE
-         PuiUeUgd7qUirdQ2Q5Y3T27E7oEdXUyGc1OEf+ygS5Bhvml+vGvqZhRqnk5HffmP9zM0
-         nyC1I0G8EHZCokK4Cw7Ye/rArm3xQWsNxxZcJcbGP+g/KsttEPk9F8qFzaxowh3kPH44
-         YijgjraGZ1ggFseFEnLLGx44pGH2kpug9WmCRDx0YGl5UG7zBs2PPMKx0FoCNJAhb3Gj
-         TH1A==
-X-Gm-Message-State: AB4q+uGQmNO8h+r+PPf+2nAlsHwTSb899u29ZpNufMT/lsf1DS8uyhb9
-	+d1sB0GM46dQ0RwFyIgihElDJb6t6h/3hcTkmAi1mAZtXcKHx5Mv86/6aOsXlg==
-X-Gm-Gg: AZFdTZdKWzpjNiugmGV8L0xtVF1/qZqhfTK5VMtmFJAXdO4uboSbw+PAxbzh31JbweS
-	IioNEMXSCag6XoW14TxpEWRz6pBUx8C0etkOkN9GmK6gSZVEUPgsFmmV0OWJIVCK/LoOXPLt3E4
-	db7gUJds72VLukcuu2t23IbYFCKn+zs0rQTSR529bJLnuaT1w6/yX/xqM19i+7eShUQCaC2xEFQ
-	/kYC64yac46H5NYzHZYxOzfd0g2QXd7tsqHvlPoqcob7jIhust9ehF/vkcmnd7UeRT+PhgQ8FV2
-	9sq3TIE4KS4Q6MaohV4BXide3t+s4i2p4FPNsNFF6FBqGQ4+RBwp15PxQ4+iZ/c0xrKB7b0VpqX
-	r3ebISumjc2388lDm47mSXfGrQEJPNpuKc+K2XaYYCFIxJ5Heg+hTk0caMY9zwuvnLfOLVk6vzA
-	fe6B6h6IVNg3pbnjxazGRWkMmgcUUK/9g2xsI4vrGVQU3UvriSTr9V+dA3GJxJXiQNPchZafQSa
-	vJrBqdDBFQW1Jwv7wtd3YCPiUE0k3bm9mxPNQZ+h4QHojgcIt2Ll+IuHv+NExn41R0S1T45awMH
-	G/GcZ31Mo3QEeOejbdC/jbqAuNu3eFfWaDximiwmYxdGS7wrHNL7/JAAzN7/sFskPgzaXVn4FUk
-	3GKuUFHQ3C50yRpUYaFXsrcs=
-X-Received: by 2002:a05:600c:21d1:b0:4bb:6c01:de9c with SMTP id 5b1f17b1804b1-4bdb2540cd5mr31275165e9.2.1797713175308;
-        Sat, 19 Dec 2026 12:46:15 -0800 (PST)
-Received: from localhost.localdomain ([2a02:e0:5b02:1800:cd1:17a6:27a9:261b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm42739525e9.3.2026.12.19.12.46.14
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 19 Dec 2026 12:46:15 -0800 (PST)
-From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
-To: linux-bluetooth@vger.kernel.org
-Cc: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
-Subject: [PATCH] Bluetooth: btusb: restore tx_in_flight on submission failure
-Date: Sat, 19 Dec 2026 23:46:10 +0300
-Message-ID: <20261219204610.88380-1-ahmetbilalyazicioglu@gmail.com>
-X-Mailer: git-send-email 2.56.0
+        d=1e100.net; s=20260707; t=1797715305; x=1798320105;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=iI2aaF+BvQrU8U9PlV62MdRFDqZGt12T1aYIc7zztKo=;
+        b=CryhgE7/vHw+RYLUob0BTj1APlTR9WLb7wt6i0Km+o97BDmMTZAIHLtQPv+wuHmepx
+         NFf5hp3e1nwr8dpLV5syyXngWhafB03+hqCHXpX78K1ADBgv8EiPDNxh7HF9JKnz35oT
+         3noJk29Bs7D6jIlKbibbHhBZ4CIDi1t/PC7qiXVnEjWgcGV3OlmsxiKLQceANxUXW1rB
+         Yhhjt8ZsDVB+bRmOy+nWBpFetowBHYedytbONfr5DgcRWy2zin2KPmfWRRjP8QXvMds4
+         /3DH4pm1yHYXwDYIuHlCWpFuucx0q+gQP6/jli0V8UoYx9RPBE9zz44pJYizm9h0FQU3
+         fnDQ==
+X-Gm-Message-State: AB4q+uFEuoHqe7AdWcqpu4XB34EHpb6UAP66EuvxUPcIYJzXUiWis0pD
+	NRACe8BPFXJs1ArdpGkeKELOEvVZJzC1x+0yv7bfQOGVu4MOcu6TIpW2KswoXRwcKMg=
+X-Gm-Gg: AZFdTZeUH6GLWzPEg9Bd8q3uCK+n2MLIQtx/Tabig+T02RhmcE/95AZQBTfb8ekQBM+
+	C8SegMRkOkB2F85Tvp3jQQ1v4M05euhvgWGeH5hmAqRaOFlJg8sN34eaczlihy1LM8bj6BrTtPa
+	4Qt86USym8CEfztw1LuBpkLQyKtdnMKB0v++UUFq2NDg4uJQDWoSy+fXCZ0mHMNuO/Y4xq3TvS7
+	P9hFSnAVZzGTCqj2hKV7beULNRTSKTWro46E81Nxg/DX0l0jyKaew+ZEHqrEucYMgx2hQ8QnWvt
+	KMa4nNjFnIIBbAYOzaMarFQdYd9MMH7o3UNCft3IWM5VZnKUM4vZDJD6JQcTTtkpR8hDPcxNkC5
+	wnEicxzTj5pyzDfSCCu+WqYmSFM/Ja2726eo5pjhWIFBne1XsuJIaNM3nivKsR1lPSR93UyOHr5
+	vGdF8bBg1qFHlV+fagGkz3eXBziXNiOhYWBWLiFw+oMsokNMmHSHXOeREvr/fIBF2OKOqI6gkfK
+	VQWmNk1zEBtu1oMdgoFXa6bPcb0YI6kX1rrVDHqCEnKR6mhkBXr1G3t1KsHjZ+d49AVABszfalI
+	7BEbslT0yw==
+X-Received: by 2002:a05:6820:161e:b0:726:5041:d805 with SMTP id 006d021491bc7-72ecb7cba81mr1955678eaf.47.1797715305325;
+        Sat, 19 Dec 2026 13:21:45 -0800 (PST)
+Received: from [172.17.0.2] ([20.118.252.208])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866540e8e91sm1469197a34.23.2026.12.19.13.21.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 13:21:44 -0800 (PST)
+Message-ID: <6b26f568.aa8c0e54.50f72.0882@mx.google.com>
+Date: Sat, 19 Dec 2026 13:21:44 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============3332268848759842005=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -97,63 +89,49 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, ahmetbilalyazicioglu@gmail.com
+Subject: RE: Bluetooth: btusb: restore tx_in_flight on submission failure
+In-Reply-To: <20261219204610.88380-1-ahmetbilalyazicioglu@gmail.com>
+References: <20261219204610.88380-1-ahmetbilalyazicioglu@gmail.com>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-submit_or_queue_tx_urb() increments tx_in_flight before submitting the
-URB. If submission fails, btusb_tx_complete() never runs and the
-increment is not undone. The counter remains nonzero, preventing
-runtime autosuspend until the device is disconnected.
+--===============3332268848759842005==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Undo the increment under txlock when submit_tx_urb() fails. Keep this
-in submit_or_queue_tx_urb(), since the isochronous SCO path also calls
-submit_tx_urb() but does not increment tx_in_flight.
+This is automated email and please do not reply to this email!
 
-Sashiko reported the same issue in nfcmrvl, which was derived from
-btusb. I then checked btusb with the help of Claude Code and found
-the same pattern.
+Dear submitter,
 
-Compile tested with W=1 and sparse. Tested on an Intel adapter
-(8087:0a2b) using temporary error injection in submit_tx_urb().
-Without the fix, the device no longer enters runtime suspend after a
-submission failure. With the fix, runtime suspend continues to work.
+Thank you for submitting the patches to the linux bluetooth mailing list.
+This is a CI test results with your patch series:
+PW Link:https://patchwork.kernel.org/series/1249068/
 
-Fixes: 7bee549e197c ("Bluetooth: Add USB autosuspend support to btusb driver")
-Signed-off-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
+---Test result---
+
+Test Summary:
+CheckPatch                    PASS      0.62 seconds
+VerifyFixes                   PASS      0.10 seconds
+VerifySignedoff               PASS      0.10 seconds
+GitLint                       PASS      0.28 seconds
+SubjectPrefix                 PASS      0.11 seconds
+BuildKernel                   PASS      23.25 seconds
+CheckAllWarning               PASS      26.44 seconds
+CheckSparse                   PASS      27.99 seconds
+BuildKernel32                 PASS      23.31 seconds
+CheckKernelLLVM               PASS      24.76 seconds
+TestRunnerSetup               PASS      548.58 seconds
+IncrementalBuild              PASS      21.55 seconds
+
+
+
+https://github.com/bluez/bluetooth-next/pull/1422
+
 ---
- drivers/bluetooth/btusb_main.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+Regards,
+Linux Bluetooth
 
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index 3da24026a4c2..59be807ace09 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -2410,6 +2410,7 @@ static int submit_or_queue_tx_urb(struct hci_dev *hdev, struct urb *urb)
- 	struct btusb_data *data = hci_get_drvdata(hdev);
- 	unsigned long flags;
- 	bool suspending;
-+	int err;
- 
- 	spin_lock_irqsave(&data->txlock, flags);
- 	suspending = test_bit(BTUSB_SUSPENDING, &data->flags);
-@@ -2417,8 +2418,15 @@ static int submit_or_queue_tx_urb(struct hci_dev *hdev, struct urb *urb)
- 		data->tx_in_flight++;
- 	spin_unlock_irqrestore(&data->txlock, flags);
- 
--	if (!suspending)
--		return submit_tx_urb(hdev, urb);
-+	if (!suspending) {
-+		err = submit_tx_urb(hdev, urb);
-+		if (err < 0) {
-+			spin_lock_irqsave(&data->txlock, flags);
-+			data->tx_in_flight--;
-+			spin_unlock_irqrestore(&data->txlock, flags);
-+		}
-+		return err;
-+	}
- 
- 	usb_anchor_urb(urb, &data->deferred);
- 	schedule_work(&data->waker);
--- 
-2.56.0
 
+--===============3332268848759842005==--
