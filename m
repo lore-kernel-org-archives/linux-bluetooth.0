@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797698371;
-	b=vfYEcTsODJ/kfThFwuul69pZck+8w7tBeezO/ngO7J3/zcgxpRzMgIVi9nxQXFGlrngI
-	 RpVEBv9h3ZouYkbmUsn+hiAZERmnxnN1aJoQwTdBUFWxLuxaZc+91+F0tUCllM5Jj24yc
-	 SrgbMa6LE3mNUwXmdVbqe/7FRIbEbUn4Wapk71GIsRTImdICEe4DR5o4NMjjjOY9pd9uG
-	 Bk2ocnUqWZ9mMdYu7AJlAVD/hJsdLoLKs4lT3e3jRuYzSpTAW4LHGGUH7/1nUV3iQfU6M
-	 Rnsg0Cz4yjqOCjtbP/MXDVGdjCdE0gy0UaaLxk2722HXXHVs0zFyBg6uHmEnJknjloQ==
+	t=1797698381;
+	b=N8Lhv0buPfajLflCCc6ZkcyCi1tTPqqTSAJdjybt49APwfr3m/JjCpGK5CSbECdFMk05
+	 jWd2QnctEuB6lTJoCKDyEOWU41sCjaDPAtj3FZ3sAhRjaeqSWYFuEaVpZw0+nFkdprtVa
+	 7dNzja+BjvhpebMEVtaoFv6VhuwD4Cpybg7YxpLhsB2+qfbs8XaPDiziVNkjkvGoC+YhN
+	 gkZMKhIMA4erSLs9esKMU2Nj8iVGQJZ6F/CGXv/4SvrmWXFBAxPzDTDQpSZJFYbd8aCU3
+	 C9md6SusK/VN4o2BfyJ3I3AZFN3gOFAN0TSZZ+eSO/6QgXd9JmIXe3VzFqntwoPuGHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797698371;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797698381;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=2UD+K4hOPWdUy2xJiSJnR0Ln4y6vh79Kn4DrHfFrXbc=;
-	b=p1B8IqD2+0e5dJNY+2EYMqPpu4HXxehnc89F45RjibgoPdjoe/TaqHLEZOCAJhkz1aRo
-	 Oa10rD2aM6l3D6GXHNHZLOtsuoni/CqZdwH1Qmz4wI53GoJMewkZZoau2vQAUeofGlrSN
-	 btuTK5MeTiGDRqpx+C590twWmBa7HwQkQUcGIIswh+AQmv+DBPBUvzxNXdgMpu4TkAsFY
-	 Zyh+cFJOlm/oXzTdaDj/ma8F5nu97JGntTLeru9UFa74HD1oxjzLz8c7OgJRZyCyvPCTk
-	 oDTsE/rlo2XEtDAHB1VuanzQW0DZ65FNYMtdzUQtdCO+ErBmbQZxu67QuQV1hDSR1ng==
+	bh=qiX10wGx5eOKo6E+yG3ngMuqwACkarasFKPri1138yY=;
+	b=Xas0ZhIs3QoHa2GGRj+vXg+fkm88mUQmqHb0x3pEsmavhqXISFUWId6c4yfNHMRaKLYL
+	 pG9J2AhgBcs2pUmUnEk9QW8382TBhXYpfCEmMW+1G+/wsO/FXUf4apYtQaH2TzpNE0VPE
+	 hh3Hna0oKWvnywJAFH+jRngdbaL9gumwgs1wdnALJXbhHy/5PiUF91asEaiDer8qLeP5K
+	 fwoCgMDnVoNanETbcSTVgZEFP5aDYaWIhiTZbf5bTOmkBjFwe1LhA1+Iwn42nFRzZJlCq
+	 AT6duuMAB6LMTgTG6EzaklXVE1HJ0BjdpLtwXqu7XWhxXSpyyuuZeK/xMTuuGsOjvWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KoR+4zcd;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sos4j5uc;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E1C6606A32F
-	for <linux-bluetooth@vger.kernel.org>; Sat, 19 Dec 2026 16:39:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E1C6606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2BB8606A32F
+	for <linux-bluetooth@vger.kernel.org>; Sat, 19 Dec 2026 16:39:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2BB8606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KoR+4zcd
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so1265829b3a.2
-        for <linux-bluetooth@vger.kernel.org>; Sat, 19 Dec 2026 08:39:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sos4j5uc
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f052ae3c86so15554605ad.1
+        for <linux-bluetooth@vger.kernel.org>; Sat, 19 Dec 2026 08:39:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797698371; x=1798303171; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797698380; x=1798303180; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2UD+K4hOPWdUy2xJiSJnR0Ln4y6vh79Kn4DrHfFrXbc=;
-        b=KoR+4zcdakhXNvfDUpsyhB0IXEYoERqWDPBf87EFo5K3wGcbgk+j+p8QRq4izEezEZ
-         X+Z+up/T7xNZXT4+tivqdhXM555O5OnJMOViwtK4ZuTC5p6OST2Cy1ZV5tI+s3pjfNci
-         L5YJ5G4fyBZGwgQ4/UoMWmLkmMwqg6irqQ8x66Pfh4EbY1gmjGFiJFUao5Cx0dshkMNF
-         3DpyZP+SWt+0qXR/WNe7DnzqVC5YxsgTDJYgCemGhlX/bwT0IwmXxKEsb8Cs22Vi6K43
-         5gBrVPz6mr3uyanAqbXF1yAsS+Gu3LENBSGdFpq7uOC5TBUFp5crKKIQ5KThGbFvquf5
-         SG8A==
+        bh=qiX10wGx5eOKo6E+yG3ngMuqwACkarasFKPri1138yY=;
+        b=Sos4j5ucvy1baNm+fZ1xad3A2gw9GGWIA7BxsUbPiMNrTK7PjFb6Qo1yBkc+4caTHZ
+         DBGvRr3pTBFWETIojhctY6DxOesYgt2UnckyMiJP8joTnOtp3VdFfighq7dJBs0Kc8HE
+         z0lOInyKdhJWWTgUoxrdw38Y+dEtYt8xrg3ptBgq9fxbVvia6mOB1vr+hXgeFG8f/EYj
+         Gy7Gkn9iYDJEX1maT2qY1jJevGKY9q+o7KUIYyQD+fXtNCsxvtJfvGzPRoXDsCC7k8fK
+         ylnJGcUcoTetSqAKtr+uTPfugUeCmM+TGVxHfXXrF/fLaaOMAPHpPfrkfVwXWOPMTEin
+         3zgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797698371; x=1798303171;
+        d=1e100.net; s=20260707; t=1797698380; x=1798303180;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2UD+K4hOPWdUy2xJiSJnR0Ln4y6vh79Kn4DrHfFrXbc=;
-        b=Qr/OQWU5I9EeCVmyT6oXKqYEJvPUiFXDxv+A5pU0rk31s4x2uHCOFM4KHkss+1Gzcf
-         ffqkVqYOvyW0SQPwVwjlc23r0DEOcibPFUbnD76PSZfiMZAqKNdanMfzQzUsudPXHXiK
-         Jd+3VGAeDN7lYnqi5kV2esghkTdHHo5ieAGKpq3LaoB4rwLjI0D3hqBR2pbB2KhrnhZr
-         mrhEsvixf/bewIKpObkvzP1jrWCEZHriWzR9ojlLCswIYZQC+0Rw5vmbeEagcpr+B5nm
-         ZTuhFEYpIIjOYI0YNxny0MvpSWs3Ig/mYNS5aR9oRJXwoTQK5JC1MFqDb9SMY0hGpF07
-         FSeQ==
-X-Gm-Message-State: AB4q+uFatq+ZjznqGoAyUPwlN8aD+TWwww4u15JztV0OkCdqXmZ0cA84
-	uCE7nqVr/5TsAsu29nW6SiP+6K1YFBj8BwOqOFm18dZ/iGP9xf1UrJ/imapgziCl
-X-Gm-Gg: AZFdTZfURt66JJsZjIQNyDUQq/l6LZCYIrRHF2QV+JimMRsByr1Kh97jYY4i5gsmjLE
-	MHaJHXTEuxBpvSdVCJCXBiBpr7Qqb0zLtoWIH822gLclDd8MrV2c9ENKMZ6MIvvE9/IbJk3GW9Z
-	5h6brEoEg24JqQlGuNijhEjI2N0jiIN99p9Ed38Vs4CdGsgxa65wV5ESos8sa1bTBhyYlXeAqC3
-	lE5ayplyNm0K7j9rJrnjNYEhr0r0/S5HlHkDA2b/jaqQFqIbTKICaWml4ZPOgs0hCLf/xeze9+E
-	/WRepROD9gtCVT65bKVUlZDN7uTdA/7iyBH+VnTJL02UF1Rx7B7zfyTFSda6atL/sNXGs6UD4Hv
-	bwb5+FJsFjg/1lFzwjXD1TIfaZv12nfQLjZR4U9uurXBDw/4aOM32Fez+tgn6Ed9Pc+wwB/QvQQ
-	iAD3h1boFIZHE2mmYTDuO7D6qIgKcabk8gO8gBEW79aQKlf31AdNBui3sUCbXonoftUGWRj4LXF
-	jAOa8WrInYBsZKCX4l2x/5/DGrQpDhbfw14972j/DXcIumulNSiN244Gcy2Z36QRQu2MHLuNK2G
-	9Vx8t709YTFiiofOpd69IEEul+QDtq2ysP3GJtHNhZayAVwI5ztm+q/zyXKGMXzrCmiZUkAWRIk
+        bh=qiX10wGx5eOKo6E+yG3ngMuqwACkarasFKPri1138yY=;
+        b=quNs1xqRjmt/Zxq3FhabLB38HBqJB+H8I782Oaly+uAdKhx5bm0mc7HggvEeSoIpMt
+         jnl1x+TDuGYNR84kR/V+oW0uYLfGUeFq3BF8bAsbbIDrMpuRZTjCEgyCrIUvICGVdu6U
+         M8AhKBxWM8N2PvxcIpwXakQCebv5D6SBvx5TIkNd9zVQ6XF7QlS4ninjmbDVxyhTTwa7
+         0ayyoVVjdl46BacSWFSwm1YKA5va/kLJq8KgaxljmSaxMxQgTY4SoBgC4GypAEeoZGYV
+         XwuZjFHpZQEi18yE6HP2U0QHoiqzP7Pxjfzdga8bWPcYnvAGfy+A0x1S8g6v0GsMVfwD
+         mb7g==
+X-Gm-Message-State: AB4q+uG0EplnFWcCeEVoHYQpVXkh1xhd3no0DV3xI5vN0/CbC3ddMjJL
+	26vrkCU9ESrlSyRHQkSw1KxCpXIO4pXQQ3a6JAp7Zzdk0Fjs/cbng3lMUzajV+iU
+X-Gm-Gg: AZFdTZechEoHa6GxOFqI9hhfNuelRCKFLBTTUXcLowDbQkSS0VsLToRMo9nkLySZJsv
+	r75eIIyF96HyPloiGTHjfEdtR/KE+qNKLl3HOeu+4GiIjtd3Kfghr5cX/Dx2q+CicCJUcVtkkB9
+	tcczUuYJ/qKIm0Pknqh3/9+1An/RWvkPQ+X2Wx4COErdfPP+ff5IfMRpeHHI/oGK/j1LD1QBKx1
+	bq4f5ObmIcXNgP8v94KCdgUQzT9m/dbFd4RYME132dvc+pqA5hPOGEwMSjdEecPR3V75SWXE/7k
+	ZsASAiSSXtdVI6EfTtNhx7o/zA4rkPx0pTi6va/KRsGgS25oEgcCeAZmkOrRg7kfF7eu2vVfts2
+	aPLOObm94Q0ED1/8RDDwTWMxjn4T3fNcrO5mHtikHZKCFz7THUcoGxB66VUYxJwb9/i3upfWsp4
+	AhZQO+T4NUDJ09ZlK4BPR+lmCSVrHeHvGvtCNBbWohFpQePQqludoR9792NaAY2VdPHqlQ4DlPG
+	UYSTl7LRl/tAu4L+MrRTv+lfllLodxqPGU9XYkOdZwPFguZzfKMmD9FlRXxtGMDHTIrWrRxWFln
+	ArjS7OmuED1zcWfRMNQpDrXBSO3dcNOe0EonPJxDQS/0sizqlfAabDOp+QgaHwCYE7ofPyLLKys
 	=
-X-Received: by 2002:a05:6a00:999:b0:8e1:cbec:c9d0 with SMTP id d2e1a72fcca58-8f246237de5mr1414655b3a.42.1797698370470;
-        Sat, 19 Dec 2026 08:39:30 -0800 (PST)
+X-Received: by 2002:a17:903:2285:b0:2f6:612e:7061 with SMTP id d9443c01a7336-2f6612e70e3mr4606005ad.58.1797698379857;
+        Sat, 19 Dec 2026 08:39:39 -0800 (PST)
 Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626c7e8sm1616545b3a.36.2026.12.19.08.39.28
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5963a6ff9sm11149665ad.23.2026.12.19.08.39.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 08:39:30 -0800 (PST)
+        Sat, 19 Dec 2026 08:39:39 -0800 (PST)
 From: Zong Cao <zong.carry@gmail.com>
 To: Marcel Holtmann <marcel@holtmann.org>,
 	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 Cc: linux-bluetooth@vger.kernel.org,
 	Zong Cao <zong.carry@gmail.com>
-Subject: [PATCH bluetooth] Bluetooth: RFCOMM: free remaining frag_list on rfcomm_dlc_send() error
-Date: Sun, 20 Dec 2026 00:39:25 +0800
-Message-ID: <20261219163925.127485-1-zong.carry@gmail.com>
+Subject: [PATCH bluetooth-next] Bluetooth: 6lowpan: wait for RCU readers before freeing channel on close
+Date: Sun, 20 Dec 2026 00:39:35 +0800
+Message-ID: <20261219163935.127913-1-zong.carry@gmail.com>
 X-Mailer: git-send-email 2.49.0
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
@@ -96,81 +96,181 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rfcomm_dlc_send() detaches skb_shinfo(skb)->frag_list and clears it on
-the head skb before checking whether the head and each fragment still
-fit within d->mtu.  Because a remote peer can shrink d->mtu via an
-RFCOMM PN request on an established DLC between bt_skb_sendmmsg()
-allocating the fragments and rfcomm_dlc_send() taking d->tx_queue.lock,
-rfcomm_dlc_send_frag() can return -EINVAL for the head or for a later
-fragment.
+In bt_xmit(), setup_header() looks up the destination peer via
+peer_lookup_dst(), which drops rcu_read_lock() before returning the
+peer pointer.  bt_xmit() then passes peer->chan to send_pkt() ->
+l2cap_chan_send() without holding an RCU read lock or a channel
+reference.  send_mcast_pkt() holds rcu_read_lock() across send_pkt(),
+but chan_close_cb() only defers freeing struct lowpan_peer via
+kfree_rcu() and calls l2cap_chan_put(chan) immediately under
+devices_lock; the caller (l2cap_disconnect_req() / l2cap_conn_del())
+then drops its temporary reference and frees struct l2cap_chan while
+bt_xmit() or send_mcast_pkt() is still transmitting on it.  When a
+second peer keeps the 6LoWPAN netdev up, ifdown() does not run to drain
+in-flight transmits.
 
-On both error paths the detached fragment chain is leaked:
+Reproduced against an unpatched v7.4-rc5+ (d14d00a5fea1, KASAN) with
+two LE IPSP peers connected and one peer disconnecting while UDPv6
+traffic is transmitted to it:
 
-- If the head skb fails, rfcomm_dlc_send() jumps to unlock and returns
-  -EINVAL.  rfcomm_sock_sendmsg() frees only the head skb, whose
-  frag_list pointer was already cleared.
-- If a subsequent fragment fails, only that single fragment is freed
-  (under spin_lock_irqsave), leaking the remaining frag->next chain.
+  BUG: KASAN: slab-use-after-free in l2cap_chan_send+0x2946/0x2dc0
+  Read of size 2 at addr ffff88810a32b024 by task bt_peer/401
+  Call Trace:
+   l2cap_chan_send+0x2946/0x2dc0
+   send_pkt+0x167/0x2c0
+   bt_xmit+0x7b8/0x2500
+   dev_hard_start_xmit+0x1b6/0x700
+   __dev_queue_xmit+0x252e/0x4170
+  Freed by task 396:
+   kfree+0x307/0x540
+   l2cap_chan_put+0x2b5/0x3f0
+   l2cap_disconnect_req+0x456/0x6a0
 
-Reproduced against an unpatched v7.4-rc5+ (d14d00a5fea1, kmemleak) by
-sending a 3000-byte RFCOMM message segmented at MTU 667 while the peer
-lowers MTU to 1 via a PN request:
+Keep rcu_read_lock() held in bt_xmit() across setup_header() and the
+unicast send_pkt() call (renaming peer_lookup_dst() to
+__peer_lookup_dst() to match the existing __lookup_dev() convention),
+and move l2cap_chan_put(chan) in chan_close_cb() out of devices_lock
+after synchronize_rcu().  Because l2cap_chan_destroy() acquires
+chan_list_lock without disabling BH and can drop the last l2cap_conn
+reference, draining RCU readers in sleepable chan_close_cb() context
+before dropping the channel reference protects both unicast and
+multicast transmits without calling l2cap_chan_put() from softirq
+context or taking devices_lock on the transmit fast path.
 
-  kmemleak: unreferenced object 0xffff888104ff2b40 (size 240):
-    backtrace (crc 649f7768):
-      __alloc_skb+0x141/0x6b0
-      alloc_skb_with_frags+0xdb/0x830
-      sock_alloc_send_pskb+0x839/0x9c0
-      bt_skb_sendmsg.constprop.0+0xbd/0x5f0
-      rfcomm_sock_sendmsg+0x3db/0x4f0
-    ... and 3 more object(s) with the same backtrace
-  kmemleak: 5 new suspected memory leaks (see /sys/kernel/debug/kmemleak)
-
-Break out of the fragment loop on error so frag still points to the
-unlinked failing fragment and the rest of its chain
-(rfcomm_dlc_send_frag() returns before modifying frag->next on error),
-and call kfree_skb_list(frag) after dropping d->tx_queue.lock.  This
-frees the entire unqueued chain on both error exits without freeing
-skbs under the spinlock.
-
-Compile-tested on bluetooth/master (b8897792d795) with KASAN and
+Compile-tested on bluetooth-next/master (0c7c851510a2) with KASAN and
 -Werror; the fix itself was not runtime-tested.
 
-Fixes: 81be03e026dc ("Bluetooth: RFCOMM: Replace use of memcpy_from_msg with bt_skb_sendmmsg")
+Fixes: 6b8d4a6a0314 ("Bluetooth: 6LoWPAN: Use connected oriented channel instead of fixed one")
+Fixes: 90305829635d ("Bluetooth: 6lowpan: Converting rwlocks to use RCU")
 Cc: stable@vger.kernel.org
 Signed-off-by: Zong Cao <zong.carry@gmail.com>
 ---
- net/bluetooth/rfcomm/core.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Note: based on bluetooth-next due to recent setup_header() context
+changes in net/bluetooth/6lowpan.c.  An earlier unmerged patch
+("Bluetooth: 6LoWPAN: Serialize multicast sends with peer removal")
+addressed only send_mcast_pkt() by taking spin_lock_bh(&devices_lock);
+extending the RCU read section in bt_xmit() and draining RCU readers in
+chan_close_cb() covers both unicast and multicast paths without adding
+spinlock contention on transmit.
 
-diff --git a/net/bluetooth/rfcomm/core.c b/net/bluetooth/rfcomm/core.c
-index e6af6f5f5914..f30436a87be7 100644
---- a/net/bluetooth/rfcomm/core.c
-+++ b/net/bluetooth/rfcomm/core.c
-@@ -654,10 +654,8 @@ int rfcomm_dlc_send(struct rfcomm_dlc *d, struct sk_buff *skb)
- 		next = frag->next;
+ net/bluetooth/6lowpan.c | 30 ++++++++++++++++--------------
+ 1 file changed, 16 insertions(+), 14 deletions(-)
+
+diff --git a/net/bluetooth/6lowpan.c b/net/bluetooth/6lowpan.c
+index ed6dd85e1b4a..90df97241da0 100644
+--- a/net/bluetooth/6lowpan.c
++++ b/net/bluetooth/6lowpan.c
+@@ -138,9 +138,9 @@ __peer_lookup_conn(struct lowpan_btle_dev *dev, struct l2cap_conn *conn)
+ 	return NULL;
+ }
  
- 		ret = rfcomm_dlc_send_frag(d, frag);
--		if (ret < 0) {
--			dev_kfree_skb_irq(frag);
--			goto unlock;
+-static inline struct lowpan_peer *peer_lookup_dst(struct lowpan_btle_dev *dev,
+-						  struct in6_addr *daddr,
+-						  struct sk_buff *skb)
++static inline struct lowpan_peer *__peer_lookup_dst(struct lowpan_btle_dev *dev,
++						    struct in6_addr *daddr,
++						    struct sk_buff *skb)
+ {
+ 	struct rt6_info *rt = dst_rt6_info(skb_dst(skb));
+ 	int count = atomic_read(&dev->peer_count);
+@@ -173,17 +173,13 @@ static inline struct lowpan_peer *peer_lookup_dst(struct lowpan_btle_dev *dev,
+ 
+ 	BT_DBG("gw %pI6c", nexthop);
+ 
+-	rcu_read_lock();
+-
+ 	list_for_each_entry_rcu(peer, &dev->peers, list) {
+ 		BT_DBG("dst addr %pMR dst type %u ip %pI6c",
+ 		       &peer->chan->dst, peer->chan->dst_type,
+ 		       &peer->peer_addr);
+ 
+-		if (!ipv6_addr_cmp(&peer->peer_addr, nexthop)) {
+-			rcu_read_unlock();
++		if (!ipv6_addr_cmp(&peer->peer_addr, nexthop))
+ 			return peer;
 -		}
-+		if (ret < 0)
-+			break;
- 
- 		len += ret;
  	}
-@@ -665,6 +663,8 @@ int rfcomm_dlc_send(struct rfcomm_dlc *d, struct sk_buff *skb)
- unlock:
- 	spin_unlock_irqrestore(&d->tx_queue.lock, flags);
  
-+	kfree_skb_list(frag);
+ 	/* use the neighbour cache for matching addresses assigned by SLAAC */
+@@ -192,15 +188,12 @@ static inline struct lowpan_peer *peer_lookup_dst(struct lowpan_btle_dev *dev,
+ 		list_for_each_entry_rcu(peer, &dev->peers, list) {
+ 			if (!memcmp(neigh->ha, peer->lladdr, ETH_ALEN)) {
+ 				neigh_release(neigh);
+-				rcu_read_unlock();
+ 				return peer;
+ 			}
+ 		}
+ 		neigh_release(neigh);
+ 	}
+ 
+-	rcu_read_unlock();
+-
+ 	return NULL;
+ }
+ 
+@@ -426,7 +419,7 @@ static int setup_header(struct sk_buff *skb, struct net_device *netdev,
+ 		 * or user set route) so get peer according to
+ 		 * the destination address.
+ 		 */
+-		peer = peer_lookup_dst(dev, &ipv6_daddr, skb);
++		peer = __peer_lookup_dst(dev, &ipv6_daddr, skb);
+ 		if (!peer) {
+ 			BT_DBG("no such peer");
+ 			return -ENOENT;
+@@ -550,8 +543,10 @@ static netdev_tx_t bt_xmit(struct sk_buff *skb, struct net_device *netdev)
+ 	 *   0 - this is a multicast packet
+ 	 *   1 - this is unicast packet
+ 	 */
++	rcu_read_lock();
+ 	err = setup_header(skb, netdev, &addr, &addr_type);
+ 	if (err < 0) {
++		rcu_read_unlock();
+ 		kfree_skb(skb);
+ 		return NET_XMIT_DROP;
+ 	}
+@@ -565,7 +560,9 @@ static netdev_tx_t bt_xmit(struct sk_buff *skb, struct net_device *netdev)
+ 		} else {
+ 			err = -ENOENT;
+ 		}
++		rcu_read_unlock();
+ 	} else {
++		rcu_read_unlock();
+ 		/* We need to send the packet to every device behind this
+ 		 * interface.
+ 		 */
+@@ -861,8 +858,6 @@ static void chan_close_cb(struct l2cap_chan *chan)
+ 			       last ? "last " : "1 ", peer);
+ 			BT_DBG("chan %p orig refcnt %u", chan,
+ 			       kref_read(&chan->kref));
+-
+-			l2cap_chan_put(chan);
+ 			break;
+ 		}
+ 	}
+@@ -872,6 +867,8 @@ static void chan_close_cb(struct l2cap_chan *chan)
+ 		list_del_rcu(&entry->list);
+ 		spin_unlock(&devices_lock);
+ 
++		synchronize_rcu();
 +
- 	if (len > 0 && !test_bit(RFCOMM_TX_THROTTLED, &d->flags))
- 		rfcomm_schedule();
- 	return len;
+ 		cancel_delayed_work_sync(&dev->notify_peers);
+ 
+ 		ifdown(dev->netdev);
+@@ -879,7 +876,12 @@ static void chan_close_cb(struct l2cap_chan *chan)
+ 		schedule_work(&entry->delete_netdev);
+ 	} else {
+ 		spin_unlock(&devices_lock);
++		if (!err)
++			synchronize_rcu();
+ 	}
++
++	if (!err)
++		l2cap_chan_put(chan);
+ }
+ 
+ static void chan_state_change_cb(struct l2cap_chan *chan, int state, int err)
 
-base-commit: b8897792d795f804fd2ae4ebda050aa26ea99485
+base-commit: 0c7c851510a20a7151e0df64861ed380f17e07dc
 -- 
 2.49.0
 
