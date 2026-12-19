@@ -1,85 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797648339;
-	b=1OjpWLfhLaB9Cg/dlncEE/6W/D8vRL9EeqsDAFC5Iz2UEcYlmHiwGAOCmTQPY/SZUec0
-	 BolCbxQm26vZ8nMZDwwbbKmuTcW2mflc9XEvzwbow9LS3ZufazI5vOh/PjOILYesx8jqx
-	 GUTIF05j32FxlZiepwGznDpPbFaP+TOI2AsL+XGrNNOYqYpgIwgcdls2xxngMCwgGxPzv
-	 Y77vErTH7+7fNRWitRiB3un92xpJUIC/NAznKFVQ7DJji8sOW6ikO3JVMKJn6WVUe8i0u
-	 gu4IN6vbxnt0tOMOXNmP1LX57R5XHKpVHmDF3scOnE+eAm5mU3tPB+zvMQTmIC5MW0w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797648339;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797650782;
+	b=Rap7vM0AkJ0LYb9cgWQM5ihREDamKCHLCsHNFRDL6oduW1wIOmhUxMERt+xmzsp4SWoO
+	 5JIEYPAhI0cL1AHly0PhjHnoRmE/4lcB1+IgJiYiGajSHymVxfb9iPd5WgV7DoSZgxIEB
+	 PiPLB+J9U9b51SFRq9ZAZKEr4Cn16CvBGAr82fXHcXyBC/FJ+jP6BjvC+/4i8ixefyZi4
+	 qMVl1YZjuU08idjBajlt/jjkWH6tAFX76N2yWayRqfXquKsFyxATn4LcjacAuC2AdNotq
+	 uEtAy/T8w+sFBuzEz/64+c/Z0tPpafMw9E5syf7z0opb5CBrOdl/fx2a5TF9NSsVFNA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797650782;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=NK9Edqz2Bvn6ZVHq+AYLwmVbkctwbTEByFrALiJOZZU=;
-	b=qVaA5dUeZT51Pl16l9Rqofr2AaMtbvF9rxQd8m4sAkZXF33m6ZO5v5BovhGeM/WhYE5p
-	 Lq4B18xfyEMCQ5F1PQgRmFFwZGn8nZDh21z8jzXx52nEd3QIe/smpsOEh6GNI/ci1ZzzB
-	 WAxRAF4Nc+MGMIqAl+Z6pcIXwQFdyrKrV0q6NIGe1GW4wFqn5cP+8RUxac72zt6HXgZ4W
-	 v9t9a1sDTJ/YB+OtoS3Zg2JAuf3kF7/fEXDsBHQAsnTGpuvioETiUuxh9GfE/dYl5TnCB
-	 Uxrm7r+VhBgdphLMHaXGZVu0mtYDbU3S54MYo+pjugAxrwSfCKU2ebU98FFMCWIA8ug==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=qZftdvBVvTNup9sWwY674Y8yoGRMSFuIxSfu2mlb+7I=;
+	b=UeEBKNpTe5yQOZLwa1iIST/0qh8ndxeZwFGOo8h4BtqLQhCg2alT0SBZf3Sq+lHNCOiY
+	 Y9NWbTVJE/idYqHh0xWZ4dq5a4jon7KQlHZL9UhEIYZwZcutPMSYK/kubBFfrl6ZX8vDw
+	 Iq1jTY1Yd1szhr8KGmNB6neZFvYodBJ1b5YecSa1oki+G9Ov9W3cjy6MeufHftBXtkaq/
+	 EnlalQ3LHbpNUavvaEJn4gxxPvmrdnWuy+voVpJl3Kf8d8PdzJZHonIbqJEDGf+oQMpGm
+	 PEkipBAm0AhFTQnLXYbmPO2ozWaIGukvXIsRsApR7O/F2zKLIHvHXgdVu2i2lidswgA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TvrHsKcf;
-	arc=none smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AfsAkJvs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E331606A32D
-	for <linux-bluetooth@vger.kernel.org>; Sat, 19 Dec 2026 02:45:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E331606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98DB9606A32D
+	for <linux-bluetooth@vger.kernel.org>; Sat, 19 Dec 2026 03:26:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98DB9606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TvrHsKcf
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55eba406428so28880961cf.0
-        for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 18:45:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AfsAkJvs
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so19413965e9.0
+        for <linux-bluetooth@vger.kernel.org>; Fri, 18 Dec 2026 19:26:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797650780; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nfmOiS8aZLxhrpTpacLy6bCyRb03iHR4hVKZve/NZ9IHBbCUATwA1UdMPgZ8uoMv65
+         qE5yHI4EnEotZEAQLiC+wf/1O8aX1ftlQ/SLw3M5ZPMi63vPn+Gs0UkVmf4tAQmDGJtw
+         hTxqETWMDo2o08u/ulYungO4Qh8TNjeQgHCENGWM5e+6+800+fnGAjDsrx9tzf5VfsHD
+         +otOfmGw5ldkXPMSxr4+paJ9nOiq3slECps5xBweVbtbd7d7CXWqirj2AOw/N6MzMkIW
+         7SsbQzztpe/SpGDrOFBtx+9fu87nwQ0NyFRWmRnZzi1nnk1fcMFFWciuaI/Qo6UOQBkH
+         x1Rw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=qZftdvBVvTNup9sWwY674Y8yoGRMSFuIxSfu2mlb+7I=;
+        fh=dpbggbjnp1q4rw3yHm4M+kTI7eyWdrkCKP1Fp/RizCA=;
+        b=IIFE5I/f9XqXAgNfvTQyUZnhWA/6X5xGRWQWID0j29gndc07zy0vUMrW7ttEggL9Ao
+         M7ivxI/2Pvmxg5zaxIBRBRklCSFgKqZ6AL7+mqS6qW/swTLsKLEYnF0OaPydl1vJvSvL
+         shDByeR3JzjK8LHuAVRVn1iea9aVm85EV1a8hE0VGXt5jyOCHonluKGuqcmcjy83hf1K
+         83W9bCxlwb/NyDYk/Vfb1cnoFRNLT4+ECqX3qOYyWNcfUb2afjHH8+CUWIO+MMtyYo0G
+         0UY9Ciq7gKjiqxttdcN2qMejfMdeVdiuXfJX6Qlp7urybxGZfY/Z/9JCB4YAdKXgJ1Sz
+         Ie8A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797648338; x=1798253138; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=NK9Edqz2Bvn6ZVHq+AYLwmVbkctwbTEByFrALiJOZZU=;
-        b=TvrHsKcfXBiE/gZcJHlqkMkH2pOa8ftrRGgX5h8XCgFXvpwewnfnVw+v2e/sK5gclf
-         4XQ8F0r/rawQvjq9Do6b993YL1BYjvDyvXaMpo2tl0ysBFk1PGJV6zJOQVuwi6KKgNPn
-         RKgLcJvx+BvxuoctzcScMvoHjJkVGGuerryNFF1Vmvm77G+Z5rg9gfaX0h0pVvmjq9Vl
-         9TaFeYCznnRmK9PjWhHapQml96558X/dBZzoOIv4nqz8VXsQzSSZTqwrxKR95CCtxCCr
-         O/PAI33FuV9oUOQOM4ls63d3BKnw67fjiV4a9yPFUoohThUS+K4i3IAdutGKfKBaNNpX
-         VtlQ==
+        d=gmail.com; s=20260707; t=1797650780; x=1798255580; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qZftdvBVvTNup9sWwY674Y8yoGRMSFuIxSfu2mlb+7I=;
+        b=AfsAkJvsKm9IwLSSvtWyFx4UHom5Ba6R7pkug1yCWAUonC9ozrpSKMYHICnypHWudA
+         CLqx9oPyTmZpU6f0FXMqEHGVjAloLthbDX6ajkh9n+/gOVJio6RbgtFdAOnGFocsKHbJ
+         xZuL8Lc1KXnKLPXI9bc912Ym1n6n7FPBq4olKDL8e7FSLc2tN89/4mKZxgFXBigBCeBn
+         mTUYv27Ct4WbyzdvHtvqXBf++L3cGKjNwb+0mHnLAabzG9Qw5rm/asNZv0blpuP0IxTO
+         uR0Wpk0Mc2LPCfULScgdYb5+rxLsog6Vzel3/m0S9F+3TYNvx0ES3qRVVxMpAQIioKLt
+         rK4Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797648338; x=1798253138;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+        d=1e100.net; s=20260707; t=1797650780; x=1798255580;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=NK9Edqz2Bvn6ZVHq+AYLwmVbkctwbTEByFrALiJOZZU=;
-        b=mZFHaFG2YZpc7o/9R1mtPDeQlQkTM00MXukSEl015rBeMDQQWXNjpAm1fFhhpuY0SD
-         VIDmgTRi/JOSz9iJUikn+YRjOE2Zy3wrAD4gLFb+uWGI6fZyMQa2VKxsReSMDDWrmeTM
-         zAxNXI31zHWxmde5waMf6GeHu2PQh5V7Rucvh+XCisu3A3j/LKq4ZFt9YG5cw+8s6/C/
-         ZdCwXHBfnXdiCt3rPuEJdWNgj9Bltji0z6SVLL4jnOBMHIZZOWoI8KxpLLT2o8VkLROQ
-         fhQ8SUoy45tsOGsrxYOVYDr1ndo7VxtYsurmdnDQsMlCBEiCr2eXsCNUViwuuLXA7021
-         F4HA==
-X-Gm-Message-State: AB4q+uFZKHk/GJUnwswDjjpDLyWWRHpht40055nubZLH5lvjA64CU7ad
-	0rVT1yf6P+iARBQ9SO9pz/SMS1zoe2FdhB9KgQKFg3L99DCHsfzKIOeocgXSGw==
-X-Gm-Gg: AZFdTZe7E5LcOXDWAM1Ypf4wAi6nbprBNOyHOr3x3Y36jj3GaqvuAMSKpZo1bp6FqUd
-	QKfWmQoWNMDRNPFCTSyYsijJFsJzZrf9dHOHkoswfUYBMl1A0ntcGHRhUJb9aauLADD8R7D/tNm
-	kHhhOKc5LkxDz3+Sowwf2u3ZCMUPSLOX3F3uEkwDKIDADCcMpaxuxKb2EJ1kXiEGwcdUMTffnVA
-	7uApRfSBo7VZ1OUrZb/4M5nobYwGBKDpKxw0oWMvh1H4pz3XYs1ATY+vcOLXad4x4qwk0PoVVAw
-	hLFjNO30+yQNA3FMSoV6abhfeqXNVrFPN4Q62ODD6BtkGOMqfoIbNUMGKi4lkYzj8wF4wCryEa4
-	bhqJh3+hL5Aom73LsrDdpQqnOyxMm906yCq+oByCGcerhRJFiaH03KGyLv1Wvw2DGKWJ1GMGLXL
-	ORTq/X5cMov1QXMe8S5azUOS0EY3u3oNpYt70sPiwTjkPvsJS18R+UnhicyRoXsVXlR5wKbuKDu
-	vriFtnBPm676+U2h3WkX5arOxRzfU20QOh7Gixp9nLYuymVh+wTfe6cy7UEmMEF1VQBzXpjRwSI
-	UBSix0rXmUshkUwbVktl+pj7/cd8yQ==
-X-Received: by 2002:ac8:5f52:0:b0:560:1f79:fcaf with SMTP id d75a77b69052e-5606c456909mr3087811cf.20.1797648337639;
-        Fri, 18 Dec 2026 18:45:37 -0800 (PST)
-Received: from [172.17.0.2] ([40.80.244.180])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a4d024dsm4531371cf.1.2026.12.18.18.45.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 18:45:37 -0800 (PST)
-Message-ID: <6b25efd1.45f085ae.85651.38b0@mx.google.com>
-Date: Fri, 18 Dec 2026 18:45:37 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============4663067337269967838=="
+        bh=qZftdvBVvTNup9sWwY674Y8yoGRMSFuIxSfu2mlb+7I=;
+        b=VNCh0c+fiDYvckIee4n0Es41HrXdICBP5g8eObjL+ihMnctZ/jXQKSV8hN7EW75w9i
+         bv8djz2dJJ0BygQ0z4brGNvPyq6+NczO0XOtZ+7pDM66esXb2y0lKJca0RpS9UpZutSH
+         SPXCc/XxO+PdAO6AFNSIP/YnG0y/0U6HjzBTSBD/DbDoNymNE6TwoWUVBvVS1u5CVJRK
+         W/Wf2KDsR3YSGavWODrRSmykJkdw8vBToSgjCk47LkyiN2PRX8CimUL/ogXMSNf4bf2b
+         +Pbz6vGNsjmK8f7YNfiZqTxd7VQGtasYhPPrX6rRm2P1jtmkh8K+cGckOKJfmKux5N6/
+         8DRg==
+X-Gm-Message-State: AB4q+uEZEJfyCySfey9MvY+oydHlxq4KhoCXelMCtB0i91BP2cwNtPZD
+	sLk8b1FE/r4R462mC0e1Us0IqRhYl5VEgVmf+z2ecVTBa4yBwAJFZQNHNDsKRZX/V645r1rGNdO
+	cprv+jbxxAIlaN8r0S4Zhxqo1yUuZcBHb7BUF8K8=
+X-Gm-Gg: AZFdTZeNvxYfzpo+DH3q7LbqfO6B6yCR2K+ZsCM4fo60lN/LSKHa2S1qpRlg6HpSj/A
+	/FlmNMb4/14eTW4Rorow48tsU2TcXRcsdpXx0+Cc2QkWVeOFWPkdfkzflIpx8fd6IMLcybNEm0r
+	9nhBgnU/0IMW4VhozSW4tjfLgageBGE2O+KwnzuQRMRQHgQLqbVxgfIiY16gZamWEzAkHZkFI2v
+	yU1Tr7g9uL2l9jq//EJg0znaeV/Y+ffnYn32OaUWtoZMQeadcwygIds+p/k8ISi36xR8Jmi/hAP
+	Qy/VHOoUSXLOT4xysNkBi55IuHeDn/yj4pEzgylBNdrWsL/Z7Ez095Jj6XK0PHXsFAMAUdilEgt
+	s1a1L4VkzjBPGWgKy3xDVipOAli0N8v10B2HKOlGK5mbBK8hRPc4j7LDl1ru15OjSOzOEiZCJ5T
+	deKgj3yJ9izggUyg==
+X-Received: by 2002:a05:600c:3f06:b0:4bb:81b2:c801 with SMTP id
+ 5b1f17b1804b1-4bdb28c5880mr2329975e9.20.1797650779847; Fri, 18 Dec 2026
+ 19:26:19 -0800 (PST)
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,49 +103,93 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, chris.lu@mediatek.com
-Subject: RE: Bluetooth: btmtk: Faster firmware download over USB bulk
-In-Reply-To: <20261219021239.2253-2-chris.lu@mediatek.com>
-References: <20261219021239.2253-2-chris.lu@mediatek.com>
-Reply-To: linux-bluetooth@vger.kernel.org
+References: <CAN3prAt9z3AjuE6yXdE2yqJ9Z7+SdoCbEDMMSH6ftY3-ELmiTg@mail.gmail.com>
+In-Reply-To: <CAN3prAt9z3AjuE6yXdE2yqJ9Z7+SdoCbEDMMSH6ftY3-ELmiTg@mail.gmail.com>
+From: donggyu lee <pqzmggg@gmail.com>
+Date: Sat, 19 Dec 2026 12:26:08 +0900
+X-Gm-Features: Aa3M54qWUBQZ2_j-70tKoQC0UUGozNn7PPCldXcSR03g4BOfRoXcQO5013qJNHU
+Message-ID: <CAN3prAup=z=F+EmSzRPHk2Vv26oe5nqgWyggAGEZYPeQJN5nBg@mail.gmail.com>
+Subject: Fwd: [RFC] device: BR/EDR connections while LE is connected and PreferredBearer=last-used
+To: linux-bluetooth@vger.kernel.org
+Cc: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Content-Type: text/plain; charset="UTF-8"
 
---===============4663067337269967838==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Hi,
 
-This is automated email and please do not reply to this email!
+I'd like to ask how BR/EDR connections made while LE is already
+connected should be handled with PreferredBearer=last-used.
 
-Dear submitter,
+Setup
+-----
+- A dual-mode Android phone acts as a HID over GATT keyboard. HID is only on LE.
+- Pairing over LE also creates a BR/EDR link key through CTKD, so the
+host ends up with a dual-mode bond.
+- Tested on BlueZ 5.85 (Ubuntu 26.04) and upstream master ed0f6f1b9.
 
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1248599/
+Problem
+-------
+When a BR/EDR link comes up briefly while HID is connected over LE:
 
----Test result---
+1. device_add_connection() calls device_update_last_used(dev, BDADDR_BREDR).
+2. With last-used, le_state.prefer becomes false and
+device_set_auto_connect(FALSE) is called (btmon shows Remove Device).
+3. LastUsedBearer=bredr is stored.
 
-Test Summary:
-CheckPatch                    PASS      2.33 seconds
-VerifyFixes                   PASS      0.13 seconds
-VerifySignedoff               PASS      0.14 seconds
-GitLint                       PASS      0.70 seconds
-SubjectPrefix                 PASS      0.26 seconds
-BuildKernel                   PASS      27.62 seconds
-CheckAllWarning               PASS      31.20 seconds
-CheckSparse                   PASS      33.15 seconds
-BuildKernel32                 PASS      27.16 seconds
-CheckKernelLLVM               PASS      29.09 seconds
-TestRunnerSetup               PASS      642.00 seconds
-IncrementalBuild              PASS      27.92 seconds
+The BR/EDR link carries no profile and drops after about 5 seconds,
+and HID keeps working over LE the whole time. But once the device goes
+out of range and comes back advertising, the host no longer reconnects
+over LE.
 
+I found three sources of that BR/EDR link:
 
+1. Reverse service discovery (SDP) after LE bonding.
+2. Device1.Connect() while LE is connected: dev_connect picks BR/EDR.
+3. The device itself connecting over BR/EDR. This still happened with
+ReverseServiceDiscovery=false.
 
-https://github.com/bluez/bluetooth-next/pull/1416
+Simon Mikuda's series "device: Run reverse service discovery on the
+bonded bearer" covers only the first one.
 
----
-Regards,
-Linux Bluetooth
+Runtime vs. restart
+-------------------
+After bluetoothd restarts, the HoG profile probe calls
+device_set_auto_connect(TRUE) regardless of LastUsedBearer, so the
+device reconnects over LE again. With the same stored state, LE
+auto-connect is off at runtime but on after a restart.
 
+What I tested
+-------------
+Skip the last-used update for BR/EDR connections made while LE is connected:
 
---===============4663067337269967838==--
+ if (bdaddr_type == BDADDR_BREDR && device->le_state.connected)
+    return;
+
+"Reconnects" below means the host reconnected over LE after the device
+stopped and restarted advertising.
+
+    Step 5.85 master + change
+    ------------------- ------------- ---------------
+    Right after pairing no yes
+    After Connect() no yes
+    After restart yes yes
+    LastUsedBearer bredr after le throughout pairing and Connect()
+
+Question
+--------
+Since this changes a designed policy, I'd like to ask which direction
+you would prefer:
+
+1. Ignore BR/EDR connections made while LE is connected for last-used, as above.
+2. Make Device1.Connect() not pick BR/EDR when LE is already
+connected. Source 3 (the device connecting by itself) would remain.
+3. Keep LE auto-connect at runtime for LE-only auto-connect profiles
+such as HoG regardless of last-used, matching what happens after a
+restart.
+4. Something else.
+
+If this policy change is acceptable, I'll prepare a patch and send it
+to the list. If you prefer another direction, I'll write the patch
+that way instead. I can also share the reproduction scripts and
+btmon/bluetoothd logs (with keys removed) if that helps.
+
+Thanks,
