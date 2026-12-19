@@ -1,84 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797704104;
-	b=ZAT8aSuqpc3jRbJImzf1IqG3cYFdHdkhSGnjAEeaX2YqlaEYz2kcRX8jsVgBfx3rG6Ap
-	 jD8snnoUx+0QGkHqPhjuje+DtkxqSsMSeRXIJ30QM8eRgE4BJTrlLC+M0GrTdvnAXdSU/
-	 4J+4KJu0M2heP0yetQ1CkViKD5SCDBfe+i2QHezjV+aDZvXOKq/LLhhyihcy7EKyScHGp
-	 l/IAI3DIPMpY3zcmoUu55HkQYCZOE2xhqDZ1jx2hD6ngetqLWJaqba6HYtUVBk0Ret3Lb
-	 EwOsU9TjPtO0xkkAa+UnJIga1SjlZLk5MgQ21nK5vi0jgqfNk0LJd9PscWJdujoPe3A==
+	t=1797704112;
+	b=g2G/eMm9p7uOUU66ckv83KHqqU4cEbIzsWgCJfMg/BMb2iLdVhokMzzN7BhYx9eAcIGb
+	 BXbJTUlbFF6ppfuOsKbkJBxI3tI/IR++GmH9gHQqjavVq8+b8LOBdDayhaVQIRt4bNO/w
+	 jXoFjTHzNimyKh1wE+BPDVYIDmpMnqhOGc172p3YBLTFqlutCBJSMMtpYeEZ5j8S1m6hj
+	 6lyUBcIeiw1h1a/+9lSP420/mqnMhg0GB+m03O5KdKRe5uv/zmKaFADCZVOL6vZOtDqJ7
+	 pbw00wO72d7vWAGNH/KkFvFQw9CK8r2UypKXqhU+J7x970dmaXmBQZsgpJ3lYcHnFYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797704104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797704112;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Cwxg/vqmeH5jKpToIK2BiB9iNobhRXdKFkdNb1OaKvE=;
-	b=Z3oSabR61G3LNoKBsPnxxNRwQgjUBf7Zybrp9Z3l5gO7gaukc+N3dpQsxkvusX8m1n2D
-	 sAV6+F/IFI+b3304e3NNitoCBhHm87TmRe0v4NHJ1Zgr+Mrr9QSpxfZeesAWIyan3uM4B
-	 IOReBBD2z7GL9bWFvR1lvNwegiuiCfbg5IhQSb+rt/c3vyaNkenWuoj8O/6uKdfc7WZO1
-	 MpstP7iFNFXUmKsoOh/xHBHQ3HuxWUwU21eVLqBEiO6pzLArY1aa3N0y+yvG4iIsdoYZa
-	 Gg60ymaADz8QLyqcY6ulUIYEL5ofU2vvuy3nyu32vO/k712e1fBfdN8Q0jLKP/rJbbQ==
+	bh=Kd6581Wn0sNrFttz+qv2QO8wWtEoN2a1v+o1sm6CHz0=;
+	b=oTzYzvHVey2Sz/u8ZjmCVty2+B1IJjuAEBrTeLQNjs5NsWbeNDrHxFeKxNkCl33Cbqe5
+	 3zFtZNcePTY8G2tH6K3VDkUwq/fEwu/nT+XLl5WdhzmUtmZIBpoJgFmb+qE8VzB75S+1c
+	 7pPfezMGuFqrkyugSQyYqdfSNemnsuDGBa2he5nHJb08iBWx3cF0/Ngw8itZsCcvuLbW1
+	 qs6LZeKmiSt0rGCbIm5PNanr0k0fZDR52Cm0LokbFzdiDYO6jd06D9NTFpW/RC8I8Fm3+
+	 3pdmW+wvJVc32y03EUNQOM/NaUrJUUV2CLN837w+TVJGNsl8ktvuNpzDLZ7Awrb2T9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xkHU5MSx;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUphLptU;
 	arc=none smtp.remote-ip=74.125.82.174
 Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE844606A336
-	for <linux-bluetooth@vger.kernel.org>; Sat, 19 Dec 2026 18:15:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE844606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54B0E606A332
+	for <linux-bluetooth@vger.kernel.org>; Sat, 19 Dec 2026 18:15:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54B0E606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xkHU5MSx
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-387486ad5abso5215198eec.0
-        for <linux-bluetooth@vger.kernel.org>; Sat, 19 Dec 2026 10:15:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUphLptU
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-389abda70cbso4414505eec.0
+        for <linux-bluetooth@vger.kernel.org>; Sat, 19 Dec 2026 10:15:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797704103; x=1798308903; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797704111; x=1798308911; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Cwxg/vqmeH5jKpToIK2BiB9iNobhRXdKFkdNb1OaKvE=;
-        b=xkHU5MSxp9yx/jduTSLOBD3CHtUvesgwPuQRLbMUsDMkUDPQ3alXNMLm3YWQVbsjdx
-         S2uc6Qna1gV/q5a2+jUlhZKWRRZqnL9oC6cc659D/d+2lMAY/i6lF+lLgsbLtw8Jg9UQ
-         AwOId/sbb9A84lD6ecHazVv3myNuL1Bkl23FTkpivaXZilFj1Dw2eBPQRC8mOo6D5EcV
-         SBJbeP41/Z7cOb1Ns7LuclQo8aohK9qVcwOZPBf/5oRnUy7+7JG8YtE7xN3xI8pipOZc
-         YgT30QLD1mb6w8MoWGQu7UmkvgPzoYUrB1vB4a36duDzPlhy/LtO1tJMQrwRSlwLtwmw
-         Fpkg==
+        bh=Kd6581Wn0sNrFttz+qv2QO8wWtEoN2a1v+o1sm6CHz0=;
+        b=oUphLptUUdOX9gQf/TZRY7qAAxyfHRJolowYz5hgVMH59juW4XMmxOTfeodNQl0NMo
+         Rqi43vjzLPsdw0KPsKI/9/S0Z21q9dUQGw2Z9OFd5BKEoDS322B//uR/QNb+hdUpPs7m
+         rfBfjuId4/57RiB3sQMb0wnP9KEPe61GiyKiKtPS20qEjUtlXWHfSMwYD2rw1BQw+xjM
+         OcB1S3OGeEkMhowI5DTlcepNwgkmj0wF5hD1sZJ0/CvKe/F/yJQBsAzAfyq2MkNAzfCf
+         ihUM7iU28XeE4ov35D2NJg1PdBd8Rj4KySMwQT984SLz2EoKIhbWnElD4xcr+Ggrohz+
+         MwsA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797704103; x=1798308903;
+        d=1e100.net; s=20260707; t=1797704111; x=1798308911;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Cwxg/vqmeH5jKpToIK2BiB9iNobhRXdKFkdNb1OaKvE=;
-        b=iIfSFUj7M9587uj4M4PbFDR0b3ImPcr046Uum4qfIOYHMYibG3U7WHRvZK49VQsBpp
-         YksnzBi+4hWs5TW2z2XhwD2uC19OYnR4k7yYd834NFpBrtg4dlp8HI4XHNciKqJS7teO
-         URkhns7MVgTIO3WBKCddCAQxSdRqc4aYiFmjwV31vB+rgjIGufwIWRFR0et9GijAgit1
-         ps63FDVOPMHjXmsfAvz0/2bI5AwTOe/FPVXpwxwyzK7CC9Q8HV4py18mE1o4mtY1+ezL
-         GpmZxKqj4IJdGMjzTKrAj283Zem4pLpbnqqwofCw7ZJaKPJXyTjYYbtBr0JF+OjUnMKA
-         IH9g==
-X-Forwarded-Encrypted: i=1; AL+hErG1Cb09xpd1PsgcoJqFrPbuT6rVd0EyJwx8H2nI20OTkvd4cGYNPaKYi/MQdJItKARsCF5t7tnfd9BCWSUpxnM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYMn700PPUlY11u9jAJf2MLh3bHYrdrlswKLphUyNcqYkjr9nQ
-	5A5LqGRnxlNk3IczKIk3t+sANac9VU/jr/jV/KtkMxkBawUMiOsCe2xY
-X-Gm-Gg: AZFdTZek+zvFq59dtGUZGsDfvrF/v4SYA09Y0XwKBp7kVEi7MtqG5Vs3ueQB69NKbX+
-	ZFmTap5g/JFaIqUXPPadarTv3BoHCYDZ3FU5yPtMxgLajjcj4kVIopg/igNYrLNIaWjyVKJpVnN
-	9tdMwxIbzscJJiHZLwvI+4QT7wj5g5kqwGFyDqA6dxTicGS5OfE8MnKsYyRFC5J4eQVCxracyF1
-	HdNCtbT4D0ir5b7abOQhuwbyKQQUR94pGfX+xq6grcdcIXkxWMrLtN37mJwSOKLr49/g31oZ87e
-	Un9tIxDZ0tdJSM4ZJ9rA9i4o2i2xstgeZHC5d7AFnnnnxjy5TY2i0rCBpuprDhbYlrdNEeCXC5C
-	kdY7MDswMayLreijKFk/AwJG0m9Q1LkdueQRacpayii48B1qNjp7ReFkGXJdmw5C9CqWJu4yLoP
-	y6IUOG/BVida1LGtFdpilBQd8522EShebRA1jCx7TBgIQFopKf0kVDkdDHUV4x/PwnGtNGVx9Wt
-	LIyFZDObR2eclPEgo2Q+wJG45QoaVL/jlzsTk434BGs0DNoxCLoF9PVQSdcryu5MHhgyrsVXoys
-	RXI1G3/7/pmoZ31cy2UQ3Z1uewH8D1Wp4ZG443ZuylZz46S5ueSOAe8mOqWIcbCVygTI2UvKrQP
-	34uNFLjfe+238YU9megMBqPbA2UP+pf4nZA==
-X-Received: by 2002:a05:7300:7488:b0:386:b351:d5eb with SMTP id 5a478bee46e88-38a9a38e586mr3640621eec.7.1797704102921;
-        Sat, 19 Dec 2026 10:15:02 -0800 (PST)
+        bh=Kd6581Wn0sNrFttz+qv2QO8wWtEoN2a1v+o1sm6CHz0=;
+        b=PI9rYB8JlBlJq23nofYD/RA7SbNZxChU1BkhrMLqoYNNvxKq8oAootncgCBCb1KBYH
+         IDx27Qzg5DyC/oPIvQOssI2yuuUlrBa+pTMbkyVguf32GxAin/e4BoXVtdKX8zbBNT0m
+         MAEGbopMNDABTBlFb2kRwo5GytnEH9BxsjihL/Jv7Kh0psA5vbtND3hpG29UBPvTo6VS
+         3DGwnegjxBh6A31TnFkvR9jIh/JhZOn/vrWpgWosTc9ZrZlxJJdoq3l9VQCPCnPw8+k7
+         5f32KXdP/yDk9uHM2+e/r0TEqmctFFZ8HIVWdAS+EiaNC6GyYvNlGQcumx5ypsaH69lX
+         3YqA==
+X-Forwarded-Encrypted: i=1; AL+hErEyHGBPoBncLWYhyWWWdhzyrWoLhebyoGBynYb4w0SoQJpT4rwGF2y2L9Gd9DdAOZU0qKgt7nurbgPFANhbIXc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG9lUYDT3GoXcQXrV+bcymBh1xzOADEW6oPTvbciO6vcqUU0BaL
+	Qx7ddaV3Ar/AkE0arB6OHHDLntGY/HXijJnH+M3F6JM0DE1ac75KWGq5
+X-Gm-Gg: AZFdTZcqK2raDym1keKWf02eFg8ckqq+t9IzgustQiIG7zhJ8tcgjeZbuAP4h9PWce+
+	mEfJnCVpuDt2ATyeUJQNuT3RoLPAW/giG8LphTYk2qjO/32jZagqSETjxNB+rZO7mR9Xun2wEMT
+	LyvYtGTkL2yTpH05/Ks/FYlV7mcxa8B1OmJ1HmJ9QRyniBUwHod5m70YR/JVMzwcyjazAMP4thW
+	Q0cp2Zf4OzFHMYrdZ8ab7KihKPQqfefl7bxYNkR+GI2Da+YVcvsqYfJvNzPhrEKjY1Isy1xuMNE
+	rWLXal40L/pW1j0g2SbD1woMNzoNAE4s4e/aBf0Vi7MkQJS3U1Y1ObqQ3QACec++Z8R3fyW1Ccv
+	pPyosI9XDRsX5sATWVN2pNZ8Df8sabXAg3pJ8D1kDfUJGmGIo81MIPK7YVKigdG3Ec3Pe3T6ewq
+	B4auXAG0nGABA8BIbhl/ns0RxUISZaHiZSc65qVrrQxXIhi0t70h7TzvXwGDGmc2l26nS7c2QFo
+	tqOY28cDpK9vcbkqF2h+qV6kszWCjHw3FFOSsdcpKafyWicUzVJD2gJCN4wc2kYc3MZYZiAfmRV
+	Ug8eT3pciydYia0gSb3zpdC2aUZt7K6PbXm0Jizu+CQo92mxECaZlYrLWUzdYRncbdL10bQ652R
+	dPdkHdORPWU2KRWAtV53fm7tkzEzn/uRH
+X-Received: by 2002:a05:7300:8bac:b0:36a:1f4f:3e9 with SMTP id 5a478bee46e88-38a9a3ad930mr3186665eec.20.1797704111394;
+        Sat, 19 Dec 2026 10:15:11 -0800 (PST)
 Received: from LAPTOP-U20H80Q8.localdomain ([117.231.192.228])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a338004sm10125875eec.15.2026.12.19.10.14.55
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a338004sm10125875eec.15.2026.12.19.10.15.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 10:15:02 -0800 (PST)
+        Sat, 19 Dec 2026 10:15:11 -0800 (PST)
 From: Jishnav Somisetty <deepspace185@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Marcel Holtmann <marcel@holtmann.org>,
@@ -94,9 +94,9 @@ Cc: Marcel Holtmann <marcel@holtmann.org>,
 	Simon Horman <horms@kernel.org>,
 	linux-bluetooth@vger.kernel.org,
 	osmocom-net-gprs@lists.osmocom.org
-Subject: [RFC net-next v2 2/7] Bluetooth: btintel: parse FSEQ information as typed records
-Date: Sat, 19 Dec 2026 10:14:18 -0800
-Message-ID: <20261219181423.3038-3-deepspace185@gmail.com>
+Subject: [RFC net-next v2 3/7] Bluetooth: btusb: use typed accesses for Qualcomm vendor headers
+Date: Sat, 19 Dec 2026 10:14:19 -0800
+Message-ID: <20261219181423.3038-4-deepspace185@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261219181423.3038-1-deepspace185@gmail.com>
 References: <20261219181423.3038-1-deepspace185@gmail.com>
@@ -111,224 +111,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Describe the FSEQ status and versions as a packed reply instead of
-advancing a cursor for each field. Keep the two byte-array versions
-in wire order and decode the little-endian words from packed members.
+Inspect the common vendor event header without moving the cursor.
+Consume it only when the handler takes the event, so unrelated events
+remain available to the caller.
 
-Consume the common record once. Inspect the two trailing OTP versions
-as a second record, so reporting the status and other versions does
-not depend on having the OTP data. Keep the existing command and log
-formats and release the response in one place.
+Read the packet type as a single byte before changing the skb control
+block. On failure free a received packet or return the send error to
+the owner of the outgoing skb, before taking the transmit lock.
 
 OpenAI Codex (GPT-6) drafted this patch and commit message as part
 of a request to implement and test a cross-subsystem hardening change.
 
 Signed-off-by: Jishnav Somisetty <deepspace185@gmail.com>
 ---
- drivers/bluetooth/btintel.c | 129 +++++++++++++++---------------------
- drivers/bluetooth/btintel.h |  27 ++++++++
- 2 files changed, 80 insertions(+), 76 deletions(-)
+ drivers/bluetooth/btusb_qcom.c | 27 +++++++++++++++++++--------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/bluetooth/btintel.c b/drivers/bluetooth/btintel.c
-index ca98bd106..090e34583 100644
---- a/drivers/bluetooth/btintel.c
-+++ b/drivers/bluetooth/btintel.c
-@@ -4122,34 +4122,33 @@ EXPORT_SYMBOL_GPL(btintel_set_msft_opcode);
+diff --git a/drivers/bluetooth/btusb_qcom.c b/drivers/bluetooth/btusb_qcom.c
+index cc4cfcde2..25a5f4125 100644
+--- a/drivers/bluetooth/btusb_qcom.c
++++ b/drivers/bluetooth/btusb_qcom.c
+@@ -2537,15 +2537,15 @@ static bool btqcom_handle_ev_vendor(struct hci_dev *hdev, struct sk_buff *skb)
+ 	const struct qhci_vse_comm *vse_comm;
+ 	u16 vse_id;
  
- void btintel_print_fseq_info(struct hci_dev *hdev)
+-	if (skb->len < QHCI_VSE_COMM_SIZE)
++	vse_comm = skb_peek_obj(skb, struct qhci_vse_comm);
++	if (!vse_comm)
+ 		return false;
+ 
+-	vse_comm = (const void *)skb->data;
+ 	vse_id = vse_comm->ev_class << 8 | vse_comm->ev_type;
+ 
+ 	switch (vse_id) {
+ 	case (QBT_EV_CLASS_DATALOG << 8) | QBT_EV_TYPE_MEMDUMP:
+-		skb_pull_data(skb, QHCI_VSE_COMM_SIZE);
++		skb_pull(skb, sizeof(*vse_comm));
+ 		btqcom_handle_memdump(hdev, skb_get(skb));
+ 		return true;
+ 	default:
+@@ -2623,8 +2623,14 @@ out_free_skb:
+ /* Implements hdev->recv_vendor_pkt(). */
+ static void btqcom_recv_vendor_pkt(struct hci_dev *hdev, struct sk_buff *skb)
  {
-+	const struct btintel_rp_read_fseq_info *rp;
-+	const struct btintel_fseq_otp *otp;
- 	struct sk_buff *skb;
--	u8 *p;
--	u32 val;
- 	const char *str;
- 
--	skb = __hci_cmd_sync(hdev, 0xfcb3, 0, NULL, HCI_CMD_TIMEOUT);
-+	skb = __hci_cmd_sync(hdev, BTINTEL_READ_FSEQ_INFO, 0, NULL,
-+			     HCI_CMD_TIMEOUT);
- 	if (IS_ERR(skb)) {
- 		bt_dev_dbg(hdev, "Reading fseq status command failed (%ld)",
- 			   PTR_ERR(skb));
- 		return;
- 	}
- 
--	if (skb->len < (sizeof(u32) * 16 + 2)) {
-+	rp = skb_pull_obj(skb, struct btintel_rp_read_fseq_info);
-+	if (!rp) {
- 		bt_dev_dbg(hdev, "Malformed packet of length %u received",
- 			   skb->len);
--		kfree_skb(skb);
--		return;
-+		goto out;
- 	}
- 
--	p = skb_pull_data(skb, 1);
--	if (*p) {
--		bt_dev_dbg(hdev, "Failed to get fseq status (0x%2.2x)", *p);
--		kfree_skb(skb);
--		return;
-+	if (rp->status) {
-+		bt_dev_dbg(hdev, "Failed to get fseq status (0x%2.2x)",
-+			   rp->status);
-+		goto out;
- 	}
- 
--	p = skb_pull_data(skb, 1);
--	switch (*p) {
-+	switch (rp->fseq_status) {
- 	case 0:
- 		str = "Success";
- 		break;
-@@ -4164,72 +4163,50 @@ void btintel_print_fseq_info(struct hci_dev *hdev)
- 		break;
- 	}
- 
--	if (*p) {
--		bt_dev_err(hdev, "Fseq status: %s (0x%2.2x)", str, *p);
--		kfree_skb(skb);
--		return;
-+	if (rp->fseq_status) {
-+		bt_dev_err(hdev, "Fseq status: %s (0x%2.2x)", str, rp->fseq_status);
-+		goto out;
- 	}
- 
--	bt_dev_info(hdev, "Fseq status: %s (0x%2.2x)", str, *p);
--
--	val = get_unaligned_le32(skb_pull_data(skb, 4));
--	bt_dev_dbg(hdev, "Reason: 0x%8.8x", val);
--
--	val = get_unaligned_le32(skb_pull_data(skb, 4));
--	bt_dev_dbg(hdev, "Global version: 0x%8.8x", val);
--
--	val = get_unaligned_le32(skb_pull_data(skb, 4));
--	bt_dev_dbg(hdev, "Installed version: 0x%8.8x", val);
--
--	p = skb->data;
--	skb_pull_data(skb, 4);
--	bt_dev_info(hdev, "Fseq executed: %2.2u.%2.2u.%2.2u.%2.2u", p[0], p[1],
--		    p[2], p[3]);
--
--	p = skb->data;
--	skb_pull_data(skb, 4);
--	bt_dev_info(hdev, "Fseq BT Top: %2.2u.%2.2u.%2.2u.%2.2u", p[0], p[1],
--		    p[2], p[3]);
--
--	val = get_unaligned_le32(skb_pull_data(skb, 4));
--	bt_dev_dbg(hdev, "Fseq Top init version: 0x%8.8x", val);
--
--	val = get_unaligned_le32(skb_pull_data(skb, 4));
--	bt_dev_dbg(hdev, "Fseq Cnvio init version: 0x%8.8x", val);
--
--	val = get_unaligned_le32(skb_pull_data(skb, 4));
--	bt_dev_dbg(hdev, "Fseq MBX Wifi file version: 0x%8.8x", val);
--
--	val = get_unaligned_le32(skb_pull_data(skb, 4));
--	bt_dev_dbg(hdev, "Fseq BT version: 0x%8.8x", val);
--
--	val = get_unaligned_le32(skb_pull_data(skb, 4));
--	bt_dev_dbg(hdev, "Fseq Top reset address: 0x%8.8x", val);
--
--	val = get_unaligned_le32(skb_pull_data(skb, 4));
--	bt_dev_dbg(hdev, "Fseq MBX timeout: 0x%8.8x", val);
--
--	val = get_unaligned_le32(skb_pull_data(skb, 4));
--	bt_dev_dbg(hdev, "Fseq MBX ack: 0x%8.8x", val);
--
--	val = get_unaligned_le32(skb_pull_data(skb, 4));
--	bt_dev_dbg(hdev, "Fseq CNVi id: 0x%8.8x", val);
--
--	val = get_unaligned_le32(skb_pull_data(skb, 4));
--	bt_dev_dbg(hdev, "Fseq CNVr id: 0x%8.8x", val);
--
--	val = get_unaligned_le32(skb_pull_data(skb, 4));
--	bt_dev_dbg(hdev, "Fseq Error handle: 0x%8.8x", val);
--
--	val = get_unaligned_le32(skb_pull_data(skb, 4));
--	bt_dev_dbg(hdev, "Fseq Magic noalive indication: 0x%8.8x", val);
--
--	val = get_unaligned_le32(skb_pull_data(skb, 4));
--	bt_dev_dbg(hdev, "Fseq OTP version: 0x%8.8x", val);
--
--	val = get_unaligned_le32(skb_pull_data(skb, 4));
--	bt_dev_dbg(hdev, "Fseq MBX otp version: 0x%8.8x", val);
-+	bt_dev_info(hdev, "Fseq status: %s (0x%2.2x)", str, rp->fseq_status);
-+	bt_dev_dbg(hdev, "Reason: 0x%8.8x", le32_to_cpu(rp->reason));
-+	bt_dev_dbg(hdev, "Global version: 0x%8.8x",
-+		   le32_to_cpu(rp->global_version));
-+	bt_dev_dbg(hdev, "Installed version: 0x%8.8x",
-+		   le32_to_cpu(rp->installed_version));
-+	bt_dev_info(hdev, "Fseq executed: %2.2u.%2.2u.%2.2u.%2.2u",
-+		    rp->executed[0], rp->executed[1], rp->executed[2],
-+		    rp->executed[3]);
-+	bt_dev_info(hdev, "Fseq BT Top: %2.2u.%2.2u.%2.2u.%2.2u",
-+		    rp->bt_top[0], rp->bt_top[1], rp->bt_top[2], rp->bt_top[3]);
-+	bt_dev_dbg(hdev, "Fseq Top init version: 0x%8.8x",
-+		   le32_to_cpu(rp->top_init_version));
-+	bt_dev_dbg(hdev, "Fseq Cnvio init version: 0x%8.8x",
-+		   le32_to_cpu(rp->cnvio_init_version));
-+	bt_dev_dbg(hdev, "Fseq MBX Wifi file version: 0x%8.8x",
-+		   le32_to_cpu(rp->mbx_wifi_file_version));
-+	bt_dev_dbg(hdev, "Fseq BT version: 0x%8.8x", le32_to_cpu(rp->bt_version));
-+	bt_dev_dbg(hdev, "Fseq Top reset address: 0x%8.8x",
-+		   le32_to_cpu(rp->top_reset_address));
-+	bt_dev_dbg(hdev, "Fseq MBX timeout: 0x%8.8x", le32_to_cpu(rp->mbx_timeout));
-+	bt_dev_dbg(hdev, "Fseq MBX ack: 0x%8.8x", le32_to_cpu(rp->mbx_ack));
-+	bt_dev_dbg(hdev, "Fseq CNVi id: 0x%8.8x", le32_to_cpu(rp->cnvi_id));
-+	bt_dev_dbg(hdev, "Fseq CNVr id: 0x%8.8x", le32_to_cpu(rp->cnvr_id));
-+	bt_dev_dbg(hdev, "Fseq Error handle: 0x%8.8x",
-+		   le32_to_cpu(rp->error_handle));
-+	bt_dev_dbg(hdev, "Fseq Magic noalive indication: 0x%8.8x",
-+		   le32_to_cpu(rp->magic_noalive));
+-	hci_skb_pkt_type(skb) = *(const u8 *)skb_pull_data(skb, 1);
++	const u8 *type = skb_pull_obj(skb, u8);
 +
-+	/* Keep the status and version information even without the OTP data. */
-+	otp = skb_peek_obj(skb, struct btintel_fseq_otp);
-+	if (otp) {
-+		bt_dev_dbg(hdev, "Fseq OTP version: 0x%8.8x",
-+			   le32_to_cpu(otp->version));
-+		bt_dev_dbg(hdev, "Fseq MBX otp version: 0x%8.8x",
-+			   le32_to_cpu(otp->mbx_version));
++	if (!type) {
++		kfree_skb(skb);
++		return;
 +	}
  
-+out:
- 	kfree_skb(skb);
- }
- EXPORT_SYMBOL_GPL(btintel_print_fseq_info);
-diff --git a/drivers/bluetooth/btintel.h b/drivers/bluetooth/btintel.h
-index 71d91e2e3..c48205c49 100644
---- a/drivers/bluetooth/btintel.h
-+++ b/drivers/bluetooth/btintel.h
-@@ -193,6 +193,33 @@ struct hci_ppag_enable_cmd {
- 	__le32	ppag_enable_flags;
- } __packed;
++	hci_skb_pkt_type(skb) = *type;
+ 	switch (hci_skb_pkt_type(skb)) {
+ 	case QPERI_EVENT_PKT:
+ 		qperi_handle_evt(hdev, skb);
+@@ -4256,11 +4262,16 @@ int btusb_qcom_send_frame(struct hci_dev *hdev, struct sk_buff *skb)
  
-+#define BTINTEL_READ_FSEQ_INFO		0xfcb3
-+struct btintel_rp_read_fseq_info {
-+	u8	status;
-+	u8	fseq_status;
-+	__le32	reason;
-+	__le32	global_version;
-+	__le32	installed_version;
-+	u8	executed[4];
-+	u8	bt_top[4];
-+	__le32	top_init_version;
-+	__le32	cnvio_init_version;
-+	__le32	mbx_wifi_file_version;
-+	__le32	bt_version;
-+	__le32	top_reset_address;
-+	__le32	mbx_timeout;
-+	__le32	mbx_ack;
-+	__le32	cnvi_id;
-+	__le32	cnvr_id;
-+	__le32	error_handle;
-+	__le32	magic_noalive;
-+} __packed;
+ 	pkt_type = hci_skb_pkt_type(skb);
+ 	is_vendor = pkt_type == HCI_VENDOR_PKT;
+-	/* an empty vendor packet has no path to reach here */
+-	if (is_vendor)
+-		hci_skb_pkt_type(skb) = *(const u8 *)skb_pull_data(skb, 1);
++	if (is_vendor) {
++		const u8 *type = skb_pull_obj(skb, u8);
 +
-+struct btintel_fseq_otp {
-+	__le32	version;
-+	__le32	mbx_version;
-+} __packed;
++		if (!type)
++			return -EINVAL;
 +
- #define BTINTEL_GET_ROM_DEBUG_INFO	0xfcde
- struct btintel_rp_get_rom_debug_info {
- 	__u8	status;
++		pkt_type = *type;
++		hci_skb_pkt_type(skb) = pkt_type;
++	}
+ 
+-	pkt_type = hci_skb_pkt_type(skb);
+ 	need_lock = pkt_type == HCI_COMMAND_PKT ||
+ 		    pkt_type == QPERI_COMMAND_PKT;
+ 
