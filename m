@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797667852;
-	b=q24NAPyoDmvqstYExHrKoknMWoZ/lKsH5+lP9wtMybGMDsSEpeEc8psZSk5QWxxBi6dM
-	 rhWDm6NwWRK/9peyVa9cgjIYUEepMAuHazPCM0HWtOyK8UD0HCJg3nvXiCKqg7cdlnd0H
-	 fCwFMFb2eWKgPJEQFDpZIDXLWQ/amZF4kTAy0Em4ZWEs7bWd9tW7rsvnE3WlTEY6k/xZJ
-	 Xd7pY2vNVu6eAHFqh3WayGLJybXFLIswYSRGgQw7hXrqqi3JFgg/XviWXFC2qtLV7dCQR
-	 ujaS/0cQVQy5mWoIpmSZCrrq/dZaJ8FznDhRTL1F8dS2H/sIEaa1qE8XgZ4nkhYuKOQ==
+	t=1797667864;
+	b=WnFZOHxnKubx2+Z4o7WQrPkuFHMi2PikwGNEgxmR+9dLrHbrjy6Cg2vYov/N0G2uchvh
+	 RbUG0bza66EtAGrqtZUdi+DHoiMN3UESoJseVyWUc1h0stJjsDo0ZUfabzrMMylzy6L6b
+	 ECOSRSa/w1dAvgJlmmp45XrEzmWlwjsMCVz+Gk5ecdF2Aj3HJkRsMpf6M5l5GPVmYLYWW
+	 X2zOs5NJs4Urm7UaE6F0nO78qZ7h+Ea0lXjLGZsjqFeczXZuUmvIh5b5akwtob4XoYQip
+	 PASj8v0+JtGK6BXxQaYPVrc7qrSa6xokBTIjKnU12YWUw38BpXX12+MTPMi4pxcc2ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797667852;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797667864;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=vDaLYM5dEeGfijr/nQu5aRJ6D+6LUxFGf+llkCX0B3Q=;
-	b=lzkfG9VObb+8/F4fQd9m+qgi1RtgocnWX2sEofRpkZppMRujDlDxb1YRbBZeQQQraPJa
-	 6MBCFvQSvVFripuf05oRAcjzF4GM1wZWkSyKAR1UCXTJLc7nik9pUT9hGQhcpGLDHKWbE
-	 +w0JfH2Na93+Arnxj2QuAzWyAeUgsQf46gsZpnKeTnXF5AB6xTc7gusSAEkEcCZQ1T9Ls
-	 99NEqlWRMoYrUZQhW3VLpN+Kqbc9ygo7y5JsUc5k/aq2zpkoQBeHtQmy6FoNdQXwBGJAH
-	 K34P0IXK20hExXvMCbXHQBqN0/uI1cBVcrAg73dZ6rMYKg3HW9SqdXCl3U8nBt37qFw==
+	bh=RbQaEfMrn1Z7DKwl6a+WqTvWO+EYb0PZddq20mDdVjU=;
+	b=R5xEusfu7UiM0LhdN4dM7+qUhCZ3O2UBWP2nfdISNj0JcJWMbpIUjbqz+PA9WmQhAEIT
+	 Ci/AEDD6nJvVeKSkOMaNyr4IRoxr/iGwmrvv3oKkjRHnivJWlML+S4cUgASPfRi0dQasj
+	 iOEpKfrjct5CIZ7w3Ed4uxZsZgIdkBlPOkMStPafyDv3N2ean83ZKzSwa0bKjwDEiDPgs
+	 ljoKH3jQyT9XyCrxl/HhKFag2oWwdsGoyxEVHghKWaVoRlnxMmf6eHqYNhaWvBpw0V283
+	 7WKF1bH99fk649L2Sbz4V+WsEWjG3tmuhUEphkxbJJ4xQJhBNugMGSwUQ98bz+XYN3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=proton.me;
 	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=n2YOd5vE;
-	arc=none smtp.remote-ip=79.135.106.118
-Received: from mail-106118.protonmail.ch (mail-106118.protonmail.ch [79.135.106.118])
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=aoo7zdbxrrfobferyebrkye52q.protonmail2 header.b=XVdHQzqO;
+	arc=none smtp.remote-ip=79.135.106.119
+Received: from mail-106119.protonmail.ch (mail-106119.protonmail.ch [79.135.106.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2331D606A331
-	for <linux-bluetooth@vger.kernel.org>; Sat, 19 Dec 2026 08:10:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2331D606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AB2C606A32F
+	for <linux-bluetooth@vger.kernel.org>; Sat, 19 Dec 2026 08:11:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AB2C606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=n2YOd5vE
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=aoo7zdbxrrfobferyebrkye52q.protonmail2 header.b=XVdHQzqO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797667849; x=1797927049;
-	bh=vDaLYM5dEeGfijr/nQu5aRJ6D+6LUxFGf+llkCX0B3Q=;
+	s=aoo7zdbxrrfobferyebrkye52q.protonmail2; t=1797667861;
+	x=1797927061; bh=RbQaEfMrn1Z7DKwl6a+WqTvWO+EYb0PZddq20mDdVjU=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=n2YOd5vEsy7HRLXsCea7FmFmpie+goQYCJrraKcCNM9T1EbKsQAPYG7smSDdiEsEF
-	 Mby5tHlANLhdm/ZJogt2Y1fXKeWLwAad6Z8bmbqvxIkbZmpvM//79FQZ105QFG+3cf
-	 rnYq1DGOioE4+s+Sx5fILQiImKCNVH9ykM2YFNgqzlwc9ob4bfA3oZ68vIfqoN38wy
-	 KK3Wz8lsVpKVigoiNa4OnrJtkzHIhFiMq0IWCN6TH5jrA002eAQ7qLOZTDclhgOeJt
-	 eBjA9hRCSlCBCmIlw1FM+PBsEZBGJH1MzBJ/DNv0vM5XsLxV6Fu6YsNbr+lhHgKrZr
-	 cvRmiM1cMH20Q==
-Date: Sat, 19 Dec 2026 08:10:42 +0000
+	b=XVdHQzqOcugwuSOOr4rti6OiSk6oxfuC/W2e0tniZ8pNklZU8KAoAljRO4hzPiJuU
+	 wpeMq75IWI4XBo4EZh0QdhfJFa8z4IbTAsmDDEWBS+XmQ7MGS4wDxQxTEWFzBk1Abe
+	 3kaae+VTBmgDsRzm3xSbecNowxEz0dpqeqhTXmNmxV5+6xWmfxUUkhLR/LXfVqQN4M
+	 UsrKSI4g4j4YJ9ocoJVTn2gzk65r7vd1QbIvy+DkIiPyX2JDAHbYubcRKOJU9b3NxN
+	 k84oI+Ssg0f94kQMDGFW0uY7lNV743XRpKWP+lMMLlKG5wOJVNANMLvtMNSMyewj81
+	 9P7wD1hkZVR1Q==
+Date: Sat, 19 Dec 2026 08:10:57 +0000
 To: linux-bluetooth@vger.kernel.org
 From: Kyle Pepper <cochcoder@proton.me>
 Cc: luiz.dentz@gmail.com, marcel@holtmann.org, artu72@gmail.com, Kyle Pepper <cochcoder@proton.me>
-Subject: [RFC PATCH v2 0/2] Live LE interval requests and MT7922 PHY selection
-Message-ID: <20261219081013.669804-1-cochcoder@proton.me>
-In-Reply-To: <20261219060120.116861-1-cochcoder@proton.me>
-References: <20261219060120.116861-1-cochcoder@proton.me>
+Subject: [RFC PATCH v2 1/2] Bluetooth: Add a management command to update the active LE interval
+Message-ID: <20261219081013.669804-2-cochcoder@proton.me>
+In-Reply-To: <20261219081013.669804-1-cochcoder@proton.me>
+References: <20261219060120.116861-1-cochcoder@proton.me> <20261219081013.669804-1-cochcoder@proton.me>
 Feedback-ID: 97716137:user:proton
-X-Pm-Message-ID: e5ab597b1ff09ba9cdd65f4138ee630876a1ed0f
+X-Pm-Message-ID: cf5affbb3f2cca99a05a8bdde5c45756bf68d49c
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -67,58 +67,193 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Two changes for review. The first gives BlueZ a way to request the
-streaming interval without storing a short timeout for the next ACL.
-The second tries early PHY selection on eligible MT7922 central links,
-where ATT and CoC share the same PHY. The opcode is provisional.
+Load Connection Parameters stores values used for future connections.
+When ASHA uses it to request its streaming interval and a short
+supervision timeout, a subsequent link can start with those values.
+Andrea Mastellone observed repeated early timeouts near the edge of range
+when a one-second supervision timeout carried over to new connections.
 
-In one MT7922 trial with two Nucleus 8 processors, both LE Set PHY
-commands completed at 2M in both directions before the first CoCs
-opened. Both active links reached 20 ms with latency 5 and a six-second
-supervision timeout. Brief startup crackle remained, and the PipeWire
-log recorded staged-packet expiries later in the run. There was no
-matched control. AX210, 1M-only peers and non-ASHA MT7922 peripherals
-still need comparative hardware testing.
-
-Related BlueZ discussion:
-https://lore.kernel.org/linux-bluetooth/cover.1797037665.git.cochcoder@prot=
-on.me/
-
-The test kernel also carried the separate CE v8 series:
-https://lore.kernel.org/linux-bluetooth/20261218232240.784882-1-cochcoder@p=
-roton.me/
+Add a management command to request an interval on an existing central
+LE link. Use the active link's latency and supervision timeout, validate
+the effective interval with subrating, and leave the stored reconnect
+parameters alone. Report whether the request was queued and let the HCI
+completion report the outcome of the controller procedure.
 
 AI assistance: gpt-6.2-astra
 AI assistance: gpt-6.2-sol
 
-Codex helped analyze traces, develop the changes and run offline checks.
+Codex helped implement the command and its offline validation.
 
-Changes in v2:
-- Rebase on Bluetooth-next 0c7c851510a2. Append the MT7922 quirk
-  after HCI_QUIRK_BROKEN_LL_PRIVACY to resolve the CI apply failure.
-- No functional changes from v1.
+Signed-off-by: Kyle Pepper <cochcoder@proton.me>
+---
+ include/net/bluetooth/mgmt.h |   7 +++
+ net/bluetooth/mgmt.c         | 118 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 125 insertions(+)
 
-Previous version:
-https://lore.kernel.org/linux-bluetooth/20261219060120.116861-1-cochcoder@p=
-roton.me/
-
-Codex prepared the rebase and offline checks.
-
-Kyle Pepper (2):
-  Bluetooth: Add a management command to update the active LE interval
-  Bluetooth: btmtk: Request LE PHY update on MT7922 central links
-
- drivers/bluetooth/btmtk.c        |   6 +-
- include/net/bluetooth/hci.h      |   7 ++
- include/net/bluetooth/hci_sync.h |   1 +
- include/net/bluetooth/mgmt.h     |   7 ++
- net/bluetooth/hci_event.c        |   3 +
- net/bluetooth/hci_sync.c         |  60 ++++++++++++++++
- net/bluetooth/mgmt.c             | 118 +++++++++++++++++++++++++++++++
- 7 files changed, 200 insertions(+), 2 deletions(-)
-
-
-base-commit: 0c7c851510a20a7151e0df64861ed380f17e07dc
+diff --git a/include/net/bluetooth/mgmt.h b/include/net/bluetooth/mgmt.h
+index 17bdd63..308bedc 100644
+--- a/include/net/bluetooth/mgmt.h
++++ b/include/net/bluetooth/mgmt.h
+@@ -912,6 +912,13 @@ struct mgmt_cp_load_conn_subrate {
+ } __packed;
+ #define MGMT_LOAD_CONN_SUBRATE_SIZE=092
+=20
++#define MGMT_OP_UPDATE_LE_CONN_INTERVAL=090x005F
++struct mgmt_cp_update_le_conn_interval {
++=09struct mgmt_addr_info addr;
++=09__le16 interval;
++} __packed;
++#define MGMT_UPDATE_LE_CONN_INTERVAL_SIZE=099
++
+ #define MGMT_EV_CMD_COMPLETE=09=090x0001
+ struct mgmt_ev_cmd_complete {
+ =09__le16=09opcode;
+diff --git a/net/bluetooth/mgmt.c b/net/bluetooth/mgmt.c
+index 51dea11..b0f4de5 100644
+--- a/net/bluetooth/mgmt.c
++++ b/net/bluetooth/mgmt.c
+@@ -130,6 +130,7 @@ static const u16 mgmt_commands[] =3D {
+ =09MGMT_OP_MESH_SEND,
+ =09MGMT_OP_MESH_SEND_CANCEL,
+ =09MGMT_OP_HCI_CMD_SYNC,
++=09MGMT_OP_UPDATE_LE_CONN_INTERVAL,
+ };
+=20
+ static const u16 mgmt_events[] =3D {
+@@ -8353,6 +8354,121 @@ static void conn_update_sync_destroy(struct hci_dev=
+ *hdev, void *data, int err)
+ =09hci_conn_put(data);
+ }
+=20
++struct le_interval_update {
++=09struct hci_conn *conn;
++=09u16 interval;
++};
++
++static int update_le_interval_sync(struct hci_dev *hdev, void *data)
++{
++=09struct le_interval_update *update =3D data;
++=09struct hci_conn *conn =3D update->conn;
++=09struct hci_conn_params params =3D {};
++=09u16 interval =3D update->interval;
++=09int err =3D 0;
++
++=09hci_dev_lock(hdev);
++
++=09if (!hci_conn_valid(hdev, conn) || conn->state !=3D BT_CONNECTED) {
++=09=09err =3D -ENOTCONN;
++=09=09goto unlock;
++=09}
++
++=09if (conn->le_conn_interval =3D=3D interval)
++=09=09goto unlock;
++
++=09params.conn_min_interval =3D interval;
++=09params.conn_max_interval =3D interval;
++=09params.conn_latency =3D conn->le_conn_latency;
++=09params.supervision_timeout =3D conn->le_supv_timeout;
++
++=09err =3D hci_check_conn_params(interval, interval, params.conn_latency,
++=09=09=09=09    params.supervision_timeout);
++=09if (err)
++=09=09goto unlock;
++
++=09/* Timeout in 10 ms units must exceed twice the effective interval. */
++=09if (params.supervision_timeout * 4 <=3D (u64)interval *
++=09    (params.conn_latency + 1) * max_t(u16, conn->le_subrate, 1)) {
++=09=09err =3D -EINVAL;
++=09=09goto unlock;
++=09}
++
++=09hci_dev_unlock(hdev);
++
++=09return hci_le_conn_update_sync(hdev, conn, &params);
++
++unlock:
++=09hci_dev_unlock(hdev);
++=09return err;
++}
++
++static void update_le_interval_destroy(struct hci_dev *hdev, void *data,
++=09=09=09=09       int err)
++{
++=09struct le_interval_update *update =3D data;
++
++=09hci_conn_put(update->conn);
++=09kfree(update);
++}
++
++static int update_le_conn_interval(struct sock *sk, struct hci_dev *hdev,
++=09=09=09=09   void *data, u16 len)
++{
++=09struct mgmt_cp_update_le_conn_interval *cp =3D data;
++=09u16 interval =3D le16_to_cpu(cp->interval);
++=09struct le_interval_update *update;
++=09u8 status =3D MGMT_STATUS_INVALID_PARAMS;
++=09struct hci_conn *conn;
++
++=09if (!lmp_le_capable(hdev)) {
++=09=09status =3D MGMT_STATUS_NOT_SUPPORTED;
++=09=09goto complete;
++=09}
++
++=09if ((cp->addr.type !=3D BDADDR_LE_PUBLIC &&
++=09     cp->addr.type !=3D BDADDR_LE_RANDOM) ||
++=09    !bacmp(&cp->addr.bdaddr, BDADDR_ANY) ||
++=09    interval < 6 || interval > 3200)
++=09=09goto complete;
++
++=09hci_dev_lock(hdev);
++=09conn =3D hci_conn_hash_lookup_le(hdev, &cp->addr.bdaddr,
++=09=09=09=09       le_addr_type(cp->addr.type));
++=09if (!conn || conn->state !=3D BT_CONNECTED) {
++=09=09status =3D MGMT_STATUS_NOT_CONNECTED;
++=09=09goto unlock;
++=09}
++
++=09if (conn->role !=3D HCI_ROLE_MASTER) {
++=09=09status =3D MGMT_STATUS_NOT_SUPPORTED;
++=09=09goto unlock;
++=09}
++
++=09update =3D kmalloc_obj(*update);
++=09if (!update) {
++=09=09status =3D MGMT_STATUS_NO_RESOURCES;
++=09=09goto unlock;
++=09}
++
++=09update->conn =3D hci_conn_get(conn);
++=09update->interval =3D interval;
++
++=09if (hci_cmd_sync_queue(hdev, update_le_interval_sync, update,
++=09=09=09       update_le_interval_destroy) < 0) {
++=09=09update_le_interval_destroy(hdev, update, 0);
++=09=09status =3D MGMT_STATUS_FAILED;
++=09} else {
++=09=09status =3D MGMT_STATUS_SUCCESS;
++=09}
++
++unlock:
++=09hci_dev_unlock(hdev);
++complete:
++=09return mgmt_cmd_complete(sk, hdev->id, MGMT_OP_UPDATE_LE_CONN_INTERVAL,
++=09=09=09=09 status, &cp->addr, sizeof(cp->addr));
++}
++
+ static int load_conn_param(struct sock *sk, struct hci_dev *hdev, void *da=
+ta,
+ =09=09=09   u16 len)
+ {
+@@ -10061,6 +10177,8 @@ static const struct hci_mgmt_handler mgmt_handlers[=
+] =3D {
+ =09{ mgmt_hci_cmd_sync,       MGMT_HCI_CMD_SYNC_SIZE, HCI_MGMT_VAR_LEN },
+ =09{ load_conn_subrate,       MGMT_LOAD_CONN_SUBRATE_SIZE,
+ =09=09=09=09=09=09HCI_MGMT_VAR_LEN },
++=09[MGMT_OP_UPDATE_LE_CONN_INTERVAL] =3D { update_le_conn_interval,
++=09=09=09=09=09   MGMT_UPDATE_LE_CONN_INTERVAL_SIZE },
+ };
+=20
+ void mgmt_index_added(struct hci_dev *hdev)
 --=20
 2.56.1
 
