@@ -1,85 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797715447;
-	b=5hYqlH80mbQUsgKNtiDVkvQhjFv0x7WwNdwGjblapeI1QlqJkSPoP3Q9PaoJEA7/mr2Y
-	 ZSQ2oZnqnGWMy63NGrxN/RTdHBqrOyqEGVD01/vdE+HEJwAOfn0Goyl18SghsLvpQ6NaD
-	 vvYvi/JI3U9SE4qMnXBY/DGa6A+T88PY2kYoZ62Ocqm2Ex8eyv4BCgQBSfuRy72XLN7aA
-	 Uzd3NHJt9+FwMaHWGAvfjC+jVR4lldlzrMpwpBP4QUqflW31nLRvhN8zHR40Gxp5b0aVj
-	 tBH4O5hDB61GRS7YwIJCC2aPw4ybgPKwKZmoTgBunWi9IFthCHQP8yu/JEVvIfL+oag==
+	t=1797726323;
+	b=o2zQZa3JNC80XqQVG8Fu0RVUHjVM7mgeCiM1T+/yhcwcRMMbYwAVH8KLpYqxiYwaIBtY
+	 y60p9balA1tgJs1XYp9oqpTvnw8NAHyEjtat2km/joePWjllOkbmenKK7ehbhRR7iGI8m
+	 AU/3SI/HFwwfTEcc1ZDxsJmnV+yKSRyuuxDOxp8hNqwDmorwBBVUz/Er+kRFJGToNVTjm
+	 5rEOMHAvvGR6RziTMICpm9fEdPAAkfuXeUwzR/IRwKVHkiMMc3197J/cEtlHUU4xCwN5L
+	 eo+BpYX7JWcik57H8hw6YNVpkJxrbkUOl6YOgqocEB6cpn5CNxN7d9WHRrDoX4/25cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797715447;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=wmSXODh8G3WWtzECuuM9kzg5A1u0Ea1dwxqZirMZJKQ=;
-	b=f/D8DSSQ11WjKYTuqL9QFy9ddrdWxd4dzdBQ7MohCcWdSfd3oB9Y4r0E+2mKnvwrPyhA
-	 NPW6X5eDGbtS7aZTu2fTiA2y4UCHxqJUzVkxX5cOLVvPEshkn9tQbyNwf/TGMusjzsH7k
-	 gDqJsgXA0vwm2Bft/YYs+Pv+vw/txeWaQEcZaceTztTxKc00714B3FGZj1gPAZWR+IKqT
-	 36JkmHY7wzVSS7HGBKvFj2+ZcU3Tlfy1T+ls6DDWQKWem1VcpiGbSnCf5p87FJiAnLWha
-	 xniWI7qwHuPyO8+JkH7k6Xof0vdnxYtasKSVgBBDeGZVvbpsLgoWRS+/Y28k2plrqwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797726323;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=grLd44rKISp7wRdmvNdKql6cXRAko5CfSGdrx+cDDOE=;
+	b=MwotWmJqHqZHUaS8aRMDPVhEv9av9YOisztWlpwUtruAEXQmA/OkU9TG3qzHhAVQPBHV
+	 tJz7Z4Ev6dP6P9QKrRZ/ISeX41HQz+uaqxvqlf2icoLbZVb3pVgLw3em2AET07T+eZ2Fl
+	 FLTcJhF+1PvVb3ksBPIjSJY8ukhkHXxRMH5hdKIM5jgup9NpvZu4GzKi9L7n3UO6WB3We
+	 nP1sf+X6MCWf4DNGyMbJJOw6voVq7vljoBq41zRk3IayrawXfjjY6WqslpPx9uAuH+49s
+	 fWqVFewDENhqnR0Q7HsW/cUuqyFj2nvErDUi9GKfccE4DVpmAekV4lNZEun5C4UPrnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AhXXh063;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=ozg6syfkunerbjvzfe6tb3nw5y.protonmail2 header.b=v5hlh6bD;
+	arc=none smtp.remote-ip=109.224.244.16
+Received: from mail-24416.protonmail.ch (mail-24416.protonmail.ch [109.224.244.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5181D606A32F
-	for <linux-bluetooth@vger.kernel.org>; Sat, 19 Dec 2026 21:24:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5181D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B17F606A332
+	for <linux-bluetooth@vger.kernel.org>; Sun, 20 Dec 2026 00:25:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B17F606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AhXXh063
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so2289661b3a.1
-        for <linux-bluetooth@vger.kernel.org>; Sat, 19 Dec 2026 13:24:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797715447; x=1798320247; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=wmSXODh8G3WWtzECuuM9kzg5A1u0Ea1dwxqZirMZJKQ=;
-        b=AhXXh0637T1LNuntuzwNB5f5YP8p702sVoSEnX5vkzclK0AqQbUCKRnaei+aSn7JS5
-         myD+wXqMqJbUBXr7mKc/T6MLbfRMOOkWeapR5CeQXHnMiW3ggIeTD9gZsqjgA6Bta0EF
-         Pv3f0ROvrGNe6IIzDvu+nPrxSThmIWvyyVPtDx2mc4YB8evOHdfkn86hLSkE3c6SDcTP
-         /RkOkb1N3M2PGBk7q8KhOfkRbvGNUX5csB5YFde/Gohk6t2mfjdTyzU4chB3gP44Ytvj
-         Xhto8EHDQMN62gICAEt7V/I5IrDt9w38W2f3gjBLqnYkmDMO0hWqK6DfN45t/FBqDrsH
-         HflA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797715447; x=1798320247;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=wmSXODh8G3WWtzECuuM9kzg5A1u0Ea1dwxqZirMZJKQ=;
-        b=w9zUdxttYXoXhEbTEAHQbTtf1YuX67+JXp3bh0cRUKPs05Z2v+1xifIBDSSkYtkx2l
-         NZuOXH3pCmWl9rdgA91JmVftTRzhT76IgFk0Su5H1MxSxlIKOcbu2pTPo3nRkjZHY/0w
-         fMI2SWPWW4AfhhUUqAPbaHmHnFYDh56JhQtIa37rEtjjiAvRuu5HqDurEe1yF+5X222/
-         V0HULdslPMmjAmsmWN2s3J0U0yS2mJmawYlaV40E2IkOdI89EBJXHHz0ZCtUdBZu31Xb
-         2osG3NSDuvWmUx0eY1pwzcrKQjJyphjWgQOTvdVAnD2qMicHy6rzRWymq7bEB16yPTf0
-         Ie/g==
-X-Gm-Message-State: AB4q+uE0UnToz8BACsnpzIYknBeyjvxSRuEYtdjg6y2z5IqXNEGnh35a
-	isDIp5EdDjwLIZppFceOszIpQHg2TriGkgGcItZilKmrse1nwaYAJSB6SyRA/2Xo
-X-Gm-Gg: AZFdTZfociKv4vxizNd5VxRQPqREKhOo8ZvrLI7qDGUtyv+G4dNwMqSXtMZcbMd7ZPI
-	bd6sl4z5TwnqxQ6Wd1yKTZawPTcND5+olH3+oG6d85UeQ9TF6LZiwdX90p+OI1fWlhCruvuUCVr
-	KwdkzWFiM1CJw12QmTXtnWLlm7qd2SUqZ3o7aXtu2q3wnvy6GUtlIQ/zPt96pmzeKrT1TVktnTD
-	qi6eEZ/7pmJJXwI2MDhqAgKdG6//gnGgyY12DLTH/RWcAfX08gqtGItgSOUI4I66mehb7W9TDRU
-	05+wAEBcKMzQ7zFnsRsS6rNwaaiGzAiQoT3n9qC9n189T8in379Nfx/gOp2euBLSN6tSCGGndhE
-	pkgvnfYVfKlYxKVXuneEqemZkiQDL/GWIbHMJ9ztB0PAcDrAzBs4PlIl37FcUiQNlt1JCnIRKGG
-	uuIcCnOTYjLcmhSQPX/v8/Tc3mplMl2PVV9npCxkJb6zvm/4q/RfxGTCRxd25d7rc7nUQaKf4gf
-	pxpb2WuspJvR9FVOSS8KzF2bFKb3IscFAs/MVqG4Oe587bqw/TjSlfdhp0kepufcWCmi/bGgnuP
-	FRSw6TBkW0VQVzEkkie2zR5rwiiyic6igUOzELyvGTPXRu0/vIDC+V+zSdIzyQ==
-X-Received: by 2002:a05:6a00:348d:b0:8f2:3c99:cc7a with SMTP id d2e1a72fcca58-8f2460c9eadmr2305103b3a.12.1797715446601;
-        Sat, 19 Dec 2026 13:24:06 -0800 (PST)
-Received: from [172.17.0.2] (ec2-3-42-157-177.us-west-2.compute.amazonaws.com. [3.42.157.177])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623a8b5sm1899011b3a.9.2026.12.19.13.24.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 13:24:06 -0800 (PST)
-Message-ID: <6b26f5f6.dc44fddb.3c90d3.4a30@mx.google.com>
-Date: Sat, 19 Dec 2026 13:24:06 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============1240268994956220604=="
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=ozg6syfkunerbjvzfe6tb3nw5y.protonmail2 header.b=v5hlh6bD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=ozg6syfkunerbjvzfe6tb3nw5y.protonmail2; t=1797726321;
+	x=1797985521; bh=grLd44rKISp7wRdmvNdKql6cXRAko5CfSGdrx+cDDOE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=v5hlh6bDXz/4QPt+rVDMuuWXmFBd9xrsTwX/pT2W9FSEko4UN35WCARtjcB7BZRWe
+	 USHec1G36yJnd5Bz4Pmy2Bp5YYKqhGJgYSURIrM+eBFSjjX8DHnjr2bMzVD0VcccjP
+	 llUwQKnmBjIBZwXkXanQuzFWA0WbxW6H7HkN1wslodWsonl/LPO5n6xGkF/eJOd8bg
+	 v1xHsxOQ5gZdbl4PbeFMGqe4ds4Q5QElL3Jwq5rAmQbMFH3Y8MIlBj0jvLuC+uYrVZ
+	 0dbHOwH9ZWqFOddkhvPv+3J3N0kV2sYP4tq9I63EiReR6kcJRK9JNrwRHV/IB8Bt8E
+	 v+D2tc1h8S3iw==
+Date: Sun, 20 Dec 2026 00:25:14 +0000
+To: linux-bluetooth@vger.kernel.org, artu72@gmail.com
+From: Kyle Pepper <cochcoder@proton.me>
+Cc: luiz.von.dentz@intel.com, marcel@holtmann.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v6] Bluetooth: btusb: support larger LE packets on TP-Link UB500
+Message-ID: <20261220002447.835582-1-cochcoder@proton.me>
+In-Reply-To: <5a7311d6f4cc94931fd753e5fe0d54a2a65f631a.1793315289.git.cochcoder@proton.me>
+References: <20261013032742.497402-1-cochcoder@proton.me> <20261029023235.1280321-1-cochcoder@proton.me> <20261029023235.1280321-2-cochcoder@proton.me> <7136cfd8f427b90d6d931a836e93dad5ea6164a0.1793296023.git.cochcoder@proton.me> <5a7311d6f4cc94931fd753e5fe0d54a2a65f631a.1793315289.git.cochcoder@proton.me>
+Feedback-ID: 97716137:user:proton
+X-Pm-Message-ID: b3f1253498963a40f6baf3fdacae601c0adb8a31
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,91 +64,99 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, deepspace185@gmail.com
-Subject: RE: net: check linear skb access and type Bluetooth reads
-In-Reply-To: <20261219181423.3038-2-deepspace185@gmail.com>
-References: <20261219181423.3038-2-deepspace185@gmail.com>
-Reply-To: linux-bluetooth@vger.kernel.org
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
---===============1240268994956220604==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+The TP-Link UB500 (2357:0604) reports a 27-byte LE ACL MTU with eight
+packet credits on firmware 0xdfc6d922 and 0x09a98a6b. This fragments
+167-byte HCI packets carrying ASHA audio. Both firmware versions
+carried whole 167-byte packets with the larger host MTU. A direct HCI
+test on 0xdfc6d922 also delivered 251-byte packets intact, with one
+packet outstanding at a time.
 
-This is automated email and please do not reply to this email!
+For those firmware versions, set the host LE ACL MTU to 251 after
+initialization when the controller reports 27 bytes, eight LE packet
+credits and a maximum LE TX data length of 251. Check the available
+credits as well. Leave other firmware versions and buffer reports alone.
 
-Dear submitter,
+Keep the reported packet count, available credits and BR/EDR
+accounting unchanged. This is an HCI packet sizing workaround.
 
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1249025/
+AI assistance: gpt-6.2-sol
 
----Test result---
+Codex helped review the firmware comparison, revise the USB and
+firmware matching, check the source and prepare the retest.
 
-Test Summary:
-CheckPatch                    PASS      3.92 seconds
-VerifyFixes                   PASS      0.06 seconds
-VerifySignedoff               PASS      0.05 seconds
-GitLint                       FAIL      1.37 seconds
-SubjectPrefix                 FAIL      0.34 seconds
-BuildKernel                   PASS      20.21 seconds
-CheckAllWarning               PASS      23.57 seconds
-CheckSparse                   WARNING   24.95 seconds
-BuildKernel32                 PASS      20.50 seconds
-CheckKernelLLVM               PASS      21.69 seconds
-TestRunnerSetup               PASS      478.16 seconds
-TestRunner_l2cap-tester       PASS      14.26 seconds
-TestRunner_iso-tester         PASS      11.58 seconds
-TestRunner_bnep-tester        PASS      3.10 seconds
-TestRunner_mgmt-tester        PASS      84.46 seconds
-TestRunner_rfcomm-tester      PASS      4.39 seconds
-TestRunner_sco-tester         PASS      5.39 seconds
-TestRunner_ioctl-tester       PASS      4.44 seconds
-TestRunner_mesh-tester        PASS      4.39 seconds
-TestRunner_smp-tester         PASS      4.26 seconds
-TestRunner_userchan-tester    PASS      3.16 seconds
-TestRunner_6lowpan-tester     PASS      4.33 seconds
-IncrementalBuild              PASS      39.25 seconds
-
-Details
-##############################
-Test: GitLint - FAIL
-Desc: Run gitlint
-Output:
-[RFC,net-next,v2,1/7] net: skbuff: bound typed reads and pulls to the linear head
-
-1: T1 Title exceeds max length (81>80): "[RFC,net-next,v2,1/7] net: skbuff: bound typed reads and pulls to the linear head"
-[RFC,net-next,v2,2/7] Bluetooth: btintel: parse FSEQ information as typed records
-
-1: T1 Title exceeds max length (81>80): "[RFC,net-next,v2,2/7] Bluetooth: btintel: parse FSEQ information as typed records"
-[RFC,net-next,v2,3/7] Bluetooth: btusb: use typed accesses for Qualcomm vendor headers
-
-1: T1 Title exceeds max length (86>80): "[RFC,net-next,v2,3/7] Bluetooth: btusb: use typed accesses for Qualcomm vendor headers"
-[RFC,net-next,v2,4/7] Bluetooth: inspect device dump control records without pulling
-
-1: T1 Title exceeds max length (84>80): "[RFC,net-next,v2,4/7] Bluetooth: inspect device dump control records without pulling"
-[RFC,net-next,v2,6/7] Bluetooth: RFCOMM: couple frame and control reads to their types
-
-1: T1 Title exceeds max length (86>80): "[RFC,net-next,v2,6/7] Bluetooth: RFCOMM: couple frame and control reads to their types"
-##############################
-Test: SubjectPrefix - FAIL
-Desc: Check subject contains "Bluetooth" prefix
-Output:
-"Bluetooth: " prefix is not specified in the subject
-"Bluetooth: " prefix is not specified in the subject
-##############################
-Test: CheckSparse - WARNING
-Desc: Run sparse tool with linux kernel
-Output:
-net/bluetooth/hci_event.c: note: in included file (through include/net/bluetooth/hci_core.h):
-
-
-https://github.com/bluez/bluetooth-next/pull/1421
-
+Signed-off-by: Kyle Pepper <cochcoder@proton.me>
 ---
-Regards,
-Linux Bluetooth
+Changes in v6:
+- Restrict the override to the two observed firmware versions.
+- Preserve the reported LE credits and leave other reports alone.
+- Clarify that the 251-byte HCI test and the Link Layer length report
+  are separate observations.
+
+With two N8s, both firmware versions stayed silent at MTU 27. At MTU
+251, 0xdfc6d922 and 0x09a98a6b were clear through the clip with two ASHA
+sequence discontinuities. Observed HCI completions accounted for all
+outgoing packets on the older firmware. Peak outstanding depth reached
+eight on that run.
+
+Andrea, can you retest on the N7 audio and lmk if it still sounds metalic?
+Also, I'm still unsure but I think that 0xdfc6d922 struggles with getting
+onto 2M rather than 1M unlike 0x09a98a6b for some reason.
+
+Previous revision:
+https://lore.kernel.org/linux-bluetooth/5a7311d6f4cc94931fd753e5fe0d54a2a65=
+f631a.1793315289.git.cochcoder@proton.me/
+
+ drivers/bluetooth/btusb_main.c | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.=
+c
+index 3da2402..6e32e25 100644
+--- a/drivers/bluetooth/btusb_main.c
++++ b/drivers/bluetooth/btusb_main.c
+@@ -2994,6 +2994,22 @@ static int btusb_setup_realtek(struct hci_dev *hdev)
+ =09return ret;
+ }
+=20
++static int btusb_ub500_post_init(struct hci_dev *hdev)
++{
++=09/* Match the HCI revision and LMP subversion after firmware download. *=
+/
++=09if (!((hdev->hci_rev =3D=3D 0xdfc6 && hdev->lmp_subver =3D=3D 0xd922) |=
+|
++=09      (hdev->hci_rev =3D=3D 0x09a9 && hdev->lmp_subver =3D=3D 0x8a6b)))
++=09=09return 0;
++
++=09if (hdev->le_mtu !=3D 27 || hdev->le_pkts !=3D 8 || hdev->le_cnt !=3D 8=
+ ||
++=09    hdev->le_max_tx_len !=3D 251)
++=09=09return 0;
++
++=09hdev->le_mtu =3D 251;
++=09bt_dev_info(hdev, "LE ACL MTU 27 -> 251; LE packets 8 unchanged");
++=09return 0;
++}
++
+ static int btusb_recv_event_realtek(struct hci_dev *hdev, struct sk_buff *=
+skb)
+ {
+ =09if (skb->len >=3D HCI_EVENT_HDR_SIZE + 1 &&
+@@ -4747,6 +4763,9 @@ static int btusb_probe(struct usb_interface *intf,
+ =09    (id->driver_info & BTUSB_REALTEK)) {
+ =09=09btrtl_set_driver_name(hdev, btusb_driver.name);
+ =09=09hdev->setup =3D btusb_setup_realtek;
++=09=09if (data->udev->descriptor.idVendor =3D=3D cpu_to_le16(0x2357) &&
++=09=09    data->udev->descriptor.idProduct =3D=3D cpu_to_le16(0x0604))
++=09=09=09hdev->post_init =3D btusb_ub500_post_init;
+ =09=09hdev->shutdown =3D btrtl_shutdown_realtek;
+ =09=09hdev->reset =3D btusb_rtl_reset;
+ =09=09hdev->hw_error =3D btusb_rtl_hw_error;
+
+base-commit: 0c7c851510a20a7151e0df64861ed380f17e07dc
+--=20
+2.56.1
 
 
---===============1240268994956220604==--
