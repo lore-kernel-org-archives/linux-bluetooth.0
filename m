@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.122
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797726323;
-	b=o2zQZa3JNC80XqQVG8Fu0RVUHjVM7mgeCiM1T+/yhcwcRMMbYwAVH8KLpYqxiYwaIBtY
-	 y60p9balA1tgJs1XYp9oqpTvnw8NAHyEjtat2km/joePWjllOkbmenKK7ehbhRR7iGI8m
-	 AU/3SI/HFwwfTEcc1ZDxsJmnV+yKSRyuuxDOxp8hNqwDmorwBBVUz/Er+kRFJGToNVTjm
-	 5rEOMHAvvGR6RziTMICpm9fEdPAAkfuXeUwzR/IRwKVHkiMMc3197J/cEtlHUU4xCwN5L
-	 eo+BpYX7JWcik57H8hw6YNVpkJxrbkUOl6YOgqocEB6cpn5CNxN7d9WHRrDoX4/25cQ==
+	t=1797726655;
+	b=SJTHNaBayF+jpGr7jxcGi8+OalTZjeVdD7mab+itWbLnLhqxTZpcaS7Kn+1RL7fIgTvb
+	 CUGoTnY4l6C0nho+tt/s2tBbjAyu8S+sgSqM7jPGafDBzx1NUxFhx1Uo9WLdbyvvtUOIv
+	 BXY3B5zn4w/83KC6eW0PUa4T/vvwZw8kp753RY7IQX7OkEk3RbmViiMvh9O14p2NffeW+
+	 KuJu2eDDmwUwawKXvfDcGuLapwu2EVgXfJlTkZaiKqMXRVBqpcizPoOVPuJ4iUKNEojBG
+	 guLRow1SgcpKuDB+lTRKjBpK3PgG8JZjxHKH7wziqRyyxpUtvYn7bnLYu8Bh+QNMg7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797726323;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797726655;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=grLd44rKISp7wRdmvNdKql6cXRAko5CfSGdrx+cDDOE=;
-	b=MwotWmJqHqZHUaS8aRMDPVhEv9av9YOisztWlpwUtruAEXQmA/OkU9TG3qzHhAVQPBHV
-	 tJz7Z4Ev6dP6P9QKrRZ/ISeX41HQz+uaqxvqlf2icoLbZVb3pVgLw3em2AET07T+eZ2Fl
-	 FLTcJhF+1PvVb3ksBPIjSJY8ukhkHXxRMH5hdKIM5jgup9NpvZu4GzKi9L7n3UO6WB3We
-	 nP1sf+X6MCWf4DNGyMbJJOw6voVq7vljoBq41zRk3IayrawXfjjY6WqslpPx9uAuH+49s
-	 fWqVFewDENhqnR0Q7HsW/cUuqyFj2nvErDUi9GKfccE4DVpmAekV4lNZEun5C4UPrnw==
+	bh=F8N2238gh2tB2JfnBLZ+lGfCTUwa8h/Spru+HGEee/4=;
+	b=WisVjDxm8HmpP0jTA3OLo1t1ToEoKAfDXDkAhu4ZmylfcryKlg4/iwpb1q8CA1cknpkg
+	 JORkaNsUSD7nKO6WbN9cMD8igxtKTTem/velIdhA7sfsDEWAveo8YRn96ir9DXcZPzpXs
+	 PHRfVdcMBWjtpWrkmC/JU+F9R19xbpeE65YPWKgJdUyNksWpIynMVcA/y9qVxaIFKkHQL
+	 5RapTG3H8EEpLppgyEmzmva5UV0GMr/Q1SmX0xmkQScjWUtgGn64nXcPKq1vd17+hfFjO
+	 gUk/JhxgtGgZ5C73zmHwpzimXf5DHSuPzi5UP9MXnVqpRd0/PzFG1HGhzTJdH5noY6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=proton.me;
 	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=ozg6syfkunerbjvzfe6tb3nw5y.protonmail2 header.b=v5hlh6bD;
-	arc=none smtp.remote-ip=109.224.244.16
-Received: from mail-24416.protonmail.ch (mail-24416.protonmail.ch [109.224.244.16])
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=XWIUHnwf;
+	arc=none smtp.remote-ip=109.224.244.122
+Received: from mail-244122.protonmail.ch (mail-244122.protonmail.ch [109.224.244.122])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B17F606A332
-	for <linux-bluetooth@vger.kernel.org>; Sun, 20 Dec 2026 00:25:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B17F606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64525606A32F
+	for <linux-bluetooth@vger.kernel.org>; Sun, 20 Dec 2026 00:30:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64525606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=ozg6syfkunerbjvzfe6tb3nw5y.protonmail2 header.b=v5hlh6bD
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=XWIUHnwf
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=ozg6syfkunerbjvzfe6tb3nw5y.protonmail2; t=1797726321;
-	x=1797985521; bh=grLd44rKISp7wRdmvNdKql6cXRAko5CfSGdrx+cDDOE=;
+	s=protonmail2; t=1797726652; x=1797985852;
+	bh=F8N2238gh2tB2JfnBLZ+lGfCTUwa8h/Spru+HGEee/4=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=v5hlh6bDXz/4QPt+rVDMuuWXmFBd9xrsTwX/pT2W9FSEko4UN35WCARtjcB7BZRWe
-	 USHec1G36yJnd5Bz4Pmy2Bp5YYKqhGJgYSURIrM+eBFSjjX8DHnjr2bMzVD0VcccjP
-	 llUwQKnmBjIBZwXkXanQuzFWA0WbxW6H7HkN1wslodWsonl/LPO5n6xGkF/eJOd8bg
-	 v1xHsxOQ5gZdbl4PbeFMGqe4ds4Q5QElL3Jwq5rAmQbMFH3Y8MIlBj0jvLuC+uYrVZ
-	 0dbHOwH9ZWqFOddkhvPv+3J3N0kV2sYP4tq9I63EiReR6kcJRK9JNrwRHV/IB8Bt8E
-	 v+D2tc1h8S3iw==
-Date: Sun, 20 Dec 2026 00:25:14 +0000
-To: linux-bluetooth@vger.kernel.org, artu72@gmail.com
+	b=XWIUHnwfQdnGaf+0JMSjLiqAGOD3enTdP4wbL4nJR2ct6s6b9jcMEdolmpVB4s/PU
+	 1jaOe+dqP9SYu3mbPQb9yEqTMmuqUrsqz7RqJiVuJm83g91ZwYeb+cfcRko9Hiwi9s
+	 EHMDZ7An11KGGVyeeZOeuHO1UV8m5Lj3KalFAWFjGzm/B+4dxXuDUcnV3hFdUu0NHj
+	 r/V59v2CQf8xnJzQhNdtehxwvOfDEgH/BfqarFp0r+EfNC5is/YRdkfmHko9rsJT1t
+	 SknMYV7BeghFw+6lhJpnBJcXwlGtDkCsHGK6ulyrAETZR3A91m1xhzwlpqzfUsbW3y
+	 oty7ChBjbX/NQ==
+Date: Sun, 20 Dec 2026 00:30:46 +0000
+To: linux-bluetooth@vger.kernel.org
 From: Kyle Pepper <cochcoder@proton.me>
-Cc: luiz.von.dentz@intel.com, marcel@holtmann.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v6] Bluetooth: btusb: support larger LE packets on TP-Link UB500
-Message-ID: <20261220002447.835582-1-cochcoder@proton.me>
-In-Reply-To: <5a7311d6f4cc94931fd753e5fe0d54a2a65f631a.1793315289.git.cochcoder@proton.me>
-References: <20261013032742.497402-1-cochcoder@proton.me> <20261029023235.1280321-1-cochcoder@proton.me> <20261029023235.1280321-2-cochcoder@proton.me> <7136cfd8f427b90d6d931a836e93dad5ea6164a0.1793296023.git.cochcoder@proton.me> <5a7311d6f4cc94931fd753e5fe0d54a2a65f631a.1793315289.git.cochcoder@proton.me>
+Cc: luiz.dentz@gmail.com, marcel@holtmann.org, artu72@gmail.com, Kyle Pepper <cochcoder@proton.me>
+Subject: [RFC PATCH v3 0/2] Live LE interval requests and MT7922 PHY selection
+Message-ID: <20261220003017.853093-1-cochcoder@proton.me>
+In-Reply-To: <20261219081013.669804-1-cochcoder@proton.me>
+References: <20261219060120.116861-1-cochcoder@proton.me> <20261219081013.669804-1-cochcoder@proton.me>
 Feedback-ID: 97716137:user:proton
-X-Pm-Message-ID: b3f1253498963a40f6baf3fdacae601c0adb8a31
+X-Pm-Message-ID: ab0a68636fd74a37e9e48a4bc3292de88970b29e
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -67,93 +67,63 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-The TP-Link UB500 (2357:0604) reports a 27-byte LE ACL MTU with eight
-packet credits on firmware 0xdfc6d922 and 0x09a98a6b. This fragments
-167-byte HCI packets carrying ASHA audio. Both firmware versions
-carried whole 167-byte packets with the larger host MTU. A direct HCI
-test on 0xdfc6d922 also delivered 251-byte packets intact, with one
-packet outstanding at a time.
+Two changes for review. The first gives BlueZ a way to request the
+streaming interval without storing a short timeout for the next ACL.
+The second tries early PHY selection on eligible MT7922 central links,
+where ATT and CoC share the same PHY. The opcode is provisional.
 
-For those firmware versions, set the host LE ACL MTU to 251 after
-initialization when the controller reports 27 bytes, eight LE packet
-credits and a maximum LE TX data length of 251. Check the available
-credits as well. Leave other firmware versions and buffer reports alone.
+In one MT7922 trial with two Nucleus 8 processors, both LE Set PHY
+commands completed at 2M in both directions before the first CoCs
+opened. Both active links reached 20 ms with latency 5 and a six-second
+supervision timeout. Brief startup crackle remained, and the PipeWire
+log recorded staged-packet expiries later in the run. There was no
+matched control. Non-ASHA MT7922 peripherals still need testing.
 
-Keep the reported packet count, available credits and BR/EDR
-accounting unchanged. This is an HCI packet sizing workaround.
+Andrea Mastellone tested patch 1 with BlueZ RFC v4 on AX210 with
+Nucleus 7 (1M only) and Nucleus 8 processors. The live requests kept
+latency 5 and the six-second timeout, including on later connections.
+After a forced drop during or shortly after streaming, the first
+reconnection stalled at encryption. Recovery took about eight seconds
+with the six-second timeout versus 1.5 to two seconds with one second.
+The MT7922 PHY patch and real link-loss detection were outside the
+scope of that test.
 
+Related BlueZ discussion:
+https://lore.kernel.org/linux-bluetooth/cover.1797037665.git.cochcoder@prot=
+on.me/
+
+The test kernel also carried the separate CE v8 series:
+https://lore.kernel.org/linux-bluetooth/20261218232240.784882-1-cochcoder@p=
+roton.me/
+
+AI assistance: gpt-6.2-astra
 AI assistance: gpt-6.2-sol
 
-Codex helped review the firmware comparison, revise the USB and
-firmware matching, check the source and prepare the retest.
+Codex helped analyze traces, develop the changes and run offline checks.
 
-Signed-off-by: Kyle Pepper <cochcoder@proton.me>
----
-Changes in v6:
-- Restrict the override to the two observed firmware versions.
-- Preserve the reported LE credits and leave other reports alone.
-- Clarify that the 251-byte HCI test and the Link Layer length report
-  are separate observations.
+Changes in v3:
+- Shorten the patch 1 subject to fit the Bluetooth CI GitLint limit.
+- Record Andrea's AX210 results. No source changes from v2.
 
-With two N8s, both firmware versions stayed silent at MTU 27. At MTU
-251, 0xdfc6d922 and 0x09a98a6b were clear through the clip with two ASHA
-sequence discontinuities. Observed HCI completions accounted for all
-outgoing packets on the older firmware. Peak outstanding depth reached
-eight on that run.
+Previous version:
+https://lore.kernel.org/linux-bluetooth/20261219081013.669804-1-cochcoder@p=
+roton.me/
 
-Andrea, can you retest on the N7 audio and lmk if it still sounds metalic?
-Also, I'm still unsure but I think that 0xdfc6d922 struggles with getting
-onto 2M rather than 1M unlike 0x09a98a6b for some reason.
+Codex prepared the v3 mail text and checked the subject lengths.
 
-Previous revision:
-https://lore.kernel.org/linux-bluetooth/5a7311d6f4cc94931fd753e5fe0d54a2a65=
-f631a.1793315289.git.cochcoder@proton.me/
+Kyle Pepper (2):
+  Bluetooth: Add mgmt command to update the live LE interval
+  Bluetooth: btmtk: Request LE PHY update on MT7922 central links
 
- drivers/bluetooth/btusb_main.c | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ drivers/bluetooth/btmtk.c        |   6 +-
+ include/net/bluetooth/hci.h      |   7 ++
+ include/net/bluetooth/hci_sync.h |   1 +
+ include/net/bluetooth/mgmt.h     |   7 ++
+ net/bluetooth/hci_event.c        |   3 +
+ net/bluetooth/hci_sync.c         |  60 ++++++++++++++++
+ net/bluetooth/mgmt.c             | 118 +++++++++++++++++++++++++++++++
+ 7 files changed, 200 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.=
-c
-index 3da2402..6e32e25 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -2994,6 +2994,22 @@ static int btusb_setup_realtek(struct hci_dev *hdev)
- =09return ret;
- }
-=20
-+static int btusb_ub500_post_init(struct hci_dev *hdev)
-+{
-+=09/* Match the HCI revision and LMP subversion after firmware download. *=
-/
-+=09if (!((hdev->hci_rev =3D=3D 0xdfc6 && hdev->lmp_subver =3D=3D 0xd922) |=
-|
-+=09      (hdev->hci_rev =3D=3D 0x09a9 && hdev->lmp_subver =3D=3D 0x8a6b)))
-+=09=09return 0;
-+
-+=09if (hdev->le_mtu !=3D 27 || hdev->le_pkts !=3D 8 || hdev->le_cnt !=3D 8=
- ||
-+=09    hdev->le_max_tx_len !=3D 251)
-+=09=09return 0;
-+
-+=09hdev->le_mtu =3D 251;
-+=09bt_dev_info(hdev, "LE ACL MTU 27 -> 251; LE packets 8 unchanged");
-+=09return 0;
-+}
-+
- static int btusb_recv_event_realtek(struct hci_dev *hdev, struct sk_buff *=
-skb)
- {
- =09if (skb->len >=3D HCI_EVENT_HDR_SIZE + 1 &&
-@@ -4747,6 +4763,9 @@ static int btusb_probe(struct usb_interface *intf,
- =09    (id->driver_info & BTUSB_REALTEK)) {
- =09=09btrtl_set_driver_name(hdev, btusb_driver.name);
- =09=09hdev->setup =3D btusb_setup_realtek;
-+=09=09if (data->udev->descriptor.idVendor =3D=3D cpu_to_le16(0x2357) &&
-+=09=09    data->udev->descriptor.idProduct =3D=3D cpu_to_le16(0x0604))
-+=09=09=09hdev->post_init =3D btusb_ub500_post_init;
- =09=09hdev->shutdown =3D btrtl_shutdown_realtek;
- =09=09hdev->reset =3D btusb_rtl_reset;
- =09=09hdev->hw_error =3D btusb_rtl_hw_error;
 
 base-commit: 0c7c851510a20a7151e0df64861ed380f17e07dc
 --=20
