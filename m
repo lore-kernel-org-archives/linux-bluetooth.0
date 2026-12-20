@@ -1,60 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797726681;
-	b=pqECbYV3YgyCobi/OSqGkzR3moigtyEpRc276ZofhfATRKfk1qO5v7rp6i8JzhvsGT8f
-	 N5GLGOTXGsxhkd+PgyCRpLTrz1vq5yEFTjyMuAvJQkBUIcAlXDtHj5TYQ6IqdRTrbmmDG
-	 sMstTpM5d884WBc0MpawV/9WfRfGmpuYmwDtrKhjCuDhB4KtjIQhumCNwxxIYqm2H7nu5
-	 Uflzf/lPcNsuTptJUmYK1IPKOe4W7RXhktC0YHsFl7xKlwM7BGSK/gKgqq8+imYYZ4pdK
-	 fNZhT8w9CrZXftvXY3raKIfFBp4buCKHjuOzo3VQFVNVNbNkHN6O2l9nr6BIc9gsEgA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797726681;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=EFMxjyct8Zz+fTQTEbWWa75m+YXwC86sDFUNryRDsjw=;
-	b=Zcb5Q9qfNhkV56P/OC2C7DS8FToelrHdRiWFcxXvImuQXEG/eVEscRxCHV98N3d99egb
-	 s2jpcLgiklGgSWBxvC8cQy3DgBHAnvJPpm8cuBUNU06SiKBY+RsUoNbgkl9NyE7In8dEU
-	 9Njq4cVj3r+Ui3BwcPiu45DdthjyNPIB2Ljj5bIkRRyHbgf5APcF6bVVQM6X3/AuVN6i5
-	 kQd4ZA1ta2cSpKkAsRBrnI6bXcxQ5dwl+RXKcX76YPPl3nKwv9LKjiPg/1b48yrGj8WbF
-	 hhY6RoI7SxRHHJOr22QP6R6Fb//7O0fRwoaHolTHuGzsGtF+yg3Mdx4hFj8SWOhIKJA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=t2I25DLR;
-	arc=none smtp.remote-ip=109.224.244.18
-Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.229.139
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797729612;
+	b=HhRlsRQo0AB3442x9yD1jHsTI+duzJUKEQYD6Ezxg0DXRu+6ahj631l6Dio0leDlFEGi
+	 18mXID8HbWYTBZ8tFbXfI9dIN1e/4op21ZpdJGNnEZht2OMX60XkfY3ALt4STILGQhc3W
+	 EtysJFvXKJhQV+p0v8i6ji9e4tmzIFAQMcT+dkdGtwOqTLP3Nz7Ee88zJX6vvoU9DPzK7
+	 cfioZja1waPqXw0JKE01TlmV6l3MLjmeuch5HLbt0yTdgJWgZ/16M75ZbR5/N0Es1as3r
+	 D90N/bqr+fGQu5A832BLeqSMIzSGX/FxBEljyYfQVyAxzb3R6Tq3a1qyc+nEUM9LSFA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797729612;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=C9ppdFSYaLs+IOTOU2YAUN6bfMNvJfMQ0kIlzQx/5pA=;
+	b=CZpmXFjjpb8411HOUM5GwQyuFAdB5Sps81nZ7GiaG9N0O+f7Mk5Iq7Ro8dB5RiRsB/V/
+	 ddDpb/IglhN9N4y09if9WqgeXDcllXMt6xwyXvaSxO7+itMqdIdD6l/XcK3zvOg2cKe1H
+	 uYFcKM1pBLLchyc3CQCtdsLVxontRDqnYgK9HF8GAvSPX1YGL7A3CG73zL28MjdDSlsF/
+	 bzRZ8SUo5M1wEU+iijV87muh7cbG/dxEr4oEeQ7Muu2+zFXgiwq96LbjQYZ2kky04JoLQ
+	 mCfJG/2W0r3vBt1fHziXANwLro/y1ys+ZChpBm0mLItuiyDMqs1i6vzXQEJaja1TWgA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xHUk69Q7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.229.139
+Received: from mail-dl2-f11.google.com (mail-dl2-f11.google.com [74.125.229.139])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE48606A334
-	for <linux-bluetooth@vger.kernel.org>; Sun, 20 Dec 2026 00:31:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BE48606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83838606A683
+	for <linux-bluetooth@vger.kernel.org>; Sun, 20 Dec 2026 01:20:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83838606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=t2I25DLR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797726678; x=1797985878;
-	bh=EFMxjyct8Zz+fTQTEbWWa75m+YXwC86sDFUNryRDsjw=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=t2I25DLRFsSKk9YSPD13N0lNNC7w0UXo87eYnFvegzdRWRBQZeWzVWzfz43XGw+if
-	 0OJ8O4ABxBeMQtu4yUoMPoO9BVGuyKDJP/iaNmweuDsPQaId+g4k1x/G6hG189SyNk
-	 xzs2R76Gs3PCoJ6FNwaMUWsOhpvm/vPh8XI95G1AtqQROyEQrWU3GmcYvfI9SzQvUQ
-	 DwqmFTHPmOKvURsfXb5tTpzqZHjIXQQDDbXuBNqqqzTPdYYg0lCZbGMYN3fP//CIcF
-	 JMK2zabqSTcJW16uKy3jhWLgloo/23BlPFfNxFlqWNLaRvJSbAa9riGKd5biHFN+Hv
-	 yBT/g8VQyyYJg==
-Date: Sun, 20 Dec 2026 00:31:12 +0000
-To: linux-bluetooth@vger.kernel.org
-From: Kyle Pepper <cochcoder@proton.me>
-Cc: luiz.dentz@gmail.com, marcel@holtmann.org, artu72@gmail.com, Kyle Pepper <cochcoder@proton.me>
-Subject: [RFC PATCH v3 2/2] Bluetooth: btmtk: Request LE PHY update on MT7922 central links
-Message-ID: <20261220003017.853093-3-cochcoder@proton.me>
-In-Reply-To: <20261220003017.853093-1-cochcoder@proton.me>
-References: <20261219060120.116861-1-cochcoder@proton.me> <20261219081013.669804-1-cochcoder@proton.me> <20261220003017.853093-1-cochcoder@proton.me>
-Feedback-ID: 97716137:user:proton
-X-Pm-Message-ID: f81a8a370df04045703d58038b774c6d7836bb89
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xHUk69Q7
+Received: by mail-dl2-f11.google.com with SMTP id a92af1059eb24-1b623183791so191919c88.0
+        for <linux-bluetooth@vger.kernel.org>; Sat, 19 Dec 2026 17:20:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797729611; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hobqrcHbwYS4Jeo0BuQGsB5fPip0Ml7y2mXGREtFteHbNRzxhFULqnK+d7xeMM6cm2
+         wUDx1V8Wc33WpYk79dsjqCdlH//14zrQ+ugqSviVaoBeA84HENq4VJ8k/BD+KvAW9mMn
+         ZDlMIOEWI+GpKmyLixpDrOJTsKE0RWOTKnhzIkQyLgye5vFgVV64q2CeBlRGOHzJVugz
+         d+BRVVHNfuGxIaAuN+t1MiVuQcK67RHrr4jb52bPNY2Qc/7nT2zXbDik4tAVK+WwNIIX
+         TxjLggDWWNtJV2cO89BNmv0jW0RfSfn17F2IZGT553BsL01hE8+kraWhAAgIt707webJ
+         xslg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:references
+         :in-reply-to:dkim-signature;
+        bh=C9ppdFSYaLs+IOTOU2YAUN6bfMNvJfMQ0kIlzQx/5pA=;
+        fh=ce+JZj+NMbYgJ87kgp7lN6xVKCq8kMNBt/7SuAtB6T8=;
+        b=LlaEclLmv/J0j8yuSNlESduOs7lH/um2sL2p1Mg148PYBFr+HwipU7zCbBqAQI+8q+
+         +Vah0yNWSRU6TlbU/642DlE5cM01wW6QndtFj/VR9U7li0LMCt1SjWKD19KQ0pIiz8Yg
+         ekIzeyr0BpOQ/MFUyRDJimIKTIuDj6Vt5KwFzeasFXRbMTzSP07wsUfbhq7VUcPsDB3z
+         IavnKnMPjvj67SIhOgki87OuKSQPSBCL7hJX+NVBCsXUvj0qtNqH+GLqusqwuxhXN+V6
+         cmLvd10uAFtecOAC2yQBej6xhcXRHrVGxdEZkRCYYkPqSv86k2gOFcv+UefHX29M0/5R
+         J0nw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797729611; x=1798334411; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=C9ppdFSYaLs+IOTOU2YAUN6bfMNvJfMQ0kIlzQx/5pA=;
+        b=xHUk69Q7+TO8QL9FKBUicttEnD5sXdXBy8pLmP6ybObQR/1rXYAS4hEZeMqGjinrnz
+         g9CNLwHFC8+/bieRIYHOly3oueggsmA0PdqvNFhmqN9agzrc53MJPG+1g6I1Epc7Q+SL
+         Q1lVtAClIpQKN9q8jcabutUnJTRcsiNgjHMeCNuSIJS6nwEJNeyzNWDeh3Jwqu7PdpCM
+         XQ9GvDceQEyCSvvVoXlfDFPXlxeBH2ankHAAQG0ghNaCUrb7BasAOtZqINPUHNOxz4HF
+         2mqRaKsZOOMfpKaJ9MBpGVFAkfigrx4d2RATWb97GR8RLJ8Yr5Ud8xArBXTmpvOpnvC1
+         cKjA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797729611; x=1798334411;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=C9ppdFSYaLs+IOTOU2YAUN6bfMNvJfMQ0kIlzQx/5pA=;
+        b=gPOcJYM+6TBKoMeUQmvD6AqSJWehqotpQwfLHDiodu/vNRNa9yCpBQ+hoxqiAAR1hm
+         DrFRTgaJCFROLzXSP+yQ6+0Wwd7e+mhCDHH0azzkF4Rzrxb+Aa1gLHOU351kP1T/ntaF
+         fznLrMccCJkaPujJEpTyxkQ72nSR1GMqqhqlaR113yUwrYKrEPr7/jmFnnXX9lOIJrqo
+         dphFZ/0IIQ15Hygvx4A0kCCmKuNiI6vOsO4iutHct18M4rVs0J9eVX24fOzzc3ODQQj4
+         TSyAn0cecUyJ+5wjJB/rzsmZaQGBvIO7sp7wDUXZtwj78nBd/zI0U5BbytzbMTq5nC/6
+         kfLg==
+X-Forwarded-Encrypted: i=1; AL+hErHpiNWhslP3JdYIUg/gOSzoHjkb/RHnFpO8TcF60+dKE27mTdYQ6OsZBMieDwiwEFM10rspsrgQ9jECZKA3P9Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEs3zvbZVHvDq4mUKodL+UXvJnbB5dEupJzjS11wb0nhUwfAVLW
+	cd6UJFt4wwHK15GyJyKrMsNQDBwc6QovBUThs2k5ZaP90Goumt7Wb85VtjTtF4GjoFCQWG62qnJ
+	c36jp2arCBCTkesgDcsE4VS+gyqvnSnU=
+X-Gm-Gg: AZFdTZe0SudwkIK5UYxGGv4QBI6AlnWWx5vFBx7sYDH0/rMbzi5WeNYItpyFmwk1TcR
+	sHdpxbEoRqWEhepcWK5DkyI7hXn9bnLcRURbmIsGe9GaScF1qIPQDpJF9ENrRufyvqQuGq2DYwK
+	9JHcpXa+vjildM15BESYRNDbtnrEDw9EEiaLmV5QalGXnWiKQf/BzFqEV/057hQln7A4Fb6Ukkd
+	kRm40B9A84F4cgG6vuEXQIpck/Ae8rtCuHUPar2Jlor8LrIWH6fLcTMBMEUHg+YDYa6oWCLWkxN
+	ejlBOzn+WaD3fcotn53n7EdXhrO67aaqFRwOb4Ee4qeQBK0a8oqgXs7ENoviCfIM/elUnAP4S+4
+	XFcqEuKpgwR2q1/1dZh8mkugSadWCN3z0nf5wEJR7DZYPvKzU6kspP9v+cqtGhC8RLS9iySrc9S
+	Ulb9pH
+X-Received: by 2002:a05:701a:6983:10b0:1b2:42db:8a1d with SMTP id
+ a92af1059eb24-1c150e6c42cmr3033138c88.29.1797729611467; Sat, 19 Dec 2026
+ 17:20:11 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Sat, 19 Dec 2026 17:20:10 -0800
+In-Reply-To: <20261217-btintel-pcie-ptl-0-1797493497@gmail.com>
+References: <20261217-btintel-pcie-ptl-0-1797493497@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -64,186 +108,34 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+From: wu qianyou <qianywu@gmail.com>
+Date: Sat, 19 Dec 2026 17:20:10 -0800
+X-Gm-Features: Aa3M54rZv24WEB8JFqYJ9NFkNc9zIs5mxw9sTqHOrCIf3RDom485CNMZVZwG9Hc
+Message-ID: <CAFJmquBp901YvumKNLXRa0EQQmoCpVnsdoy5-SkA9ykRxxTXPg@mail.gmail.com>
+Subject: Re: [PATCH 0/2] Bluetooth: btintel_pcie: Fix PTL DMAR MGAW faults and
+ enable runtime PM
+To: Marcel Holtmann <marcel@holtmann.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
+	linux-bluetooth@vger.kernel.org
+Cc: Kiran K <kiran.k@intel.com>, 
+	Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
+Content-Type: text/plain; charset="UTF-8"
 
-MT7922 accepts LE Set Default PHY with 1M, 2M and Coded enabled,
-but some Nucleus 8 connections stay on 1M until the host sends LE Set
-PHY. On the same peer, AX210 moves to 2M without a host request.
+Hi all,
 
-Send LE Set PHY after remote feature exchange on new MT7922 central
-links where 1M and 2M are preferred and no PHY update has arrived.
-Keep 1M available and leave Coded and HDT selection alone. Serialize the
-command and wait only for Command Status in the worker.
+Please drop/hold this series for now. The Sashiko/NIPA review flagged
+several valid issues that need deeper investigation and rework before
+resubmitting:
 
-Link: https://lore.kernel.org/linux-bluetooth/8d9189b77a33ba6c0f5554979bb49=
-7c262312bcb.1797037665.git.cochcoder@proton.me/
-AI assistance: gpt-6.2-astra
-AI assistance: gpt-6.2-sol
+- Patch 1: Clamping the DMA mask to 32-bit globally affects all devices
+  in btintel_pcie_table (risking ZONE_DMA32 allocation pressure on direct
+  DMA) without yet root-causing how the 48-bit DMAR fault address
+  (0xd500ee910000) is produced under VT-d with MGAW = 42.
+- Patch 2: Wiring runtime PM into open/close needs proper handling for
+  HW rfkill wakeup from D3, D3cold (_PR3) power loss, S3 direct-complete,
+  concurrent reset_work() FLR/PLDR and threaded MSI-X synchronization,
+  and avoiding pm_runtime_allow() in probe().
 
-Codex analyzed the HCI captures and implemented and tested the PHY
-request. The observed controller behavior predates the kernel change.
+Thanks for the review feedback, and sorry for the noise.
 
-Signed-off-by: Kyle Pepper <cochcoder@proton.me>
----
- drivers/bluetooth/btmtk.c        |  6 ++--
- include/net/bluetooth/hci.h      |  7 ++++
- include/net/bluetooth/hci_sync.h |  1 +
- net/bluetooth/hci_event.c        |  3 ++
- net/bluetooth/hci_sync.c         | 60 ++++++++++++++++++++++++++++++++
- 5 files changed, 75 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/bluetooth/btmtk.c b/drivers/bluetooth/btmtk.c
-index 1869815..283695c 100644
---- a/drivers/bluetooth/btmtk.c
-+++ b/drivers/bluetooth/btmtk.c
-@@ -1858,9 +1858,11 @@ int btmtk_usb_setup(struct hci_dev *hdev)
-=20
- =09btmtk_data->dev_id =3D dev_id;
-=20
--=09/* MT7922 needs per-link requests despite suggested defaults. */
--=09if (dev_id =3D=3D 0x7922)
-+=09if (dev_id =3D=3D 0x7922) {
-+=09=09/* MT7922 needs a per-link request despite suggested defaults. */
- =09=09hci_set_quirk(hdev, HCI_QUIRK_NEEDS_LE_SET_DATA_LEN);
-+=09=09hci_set_quirk(hdev, HCI_QUIRK_NEEDS_LE_SET_PHY);
-+=09}
-=20
- =09err =3D btmtk_register_coredump(hdev, btmtk_data->drv_name, fw_version)=
-;
- =09if (err < 0)
-diff --git a/include/net/bluetooth/hci.h b/include/net/bluetooth/hci.h
-index a189f26..6036dd5 100644
---- a/include/net/bluetooth/hci.h
-+++ b/include/net/bluetooth/hci.h
-@@ -400,6 +400,13 @@ enum {
- =09 */
- =09HCI_QUIRK_BROKEN_LL_PRIVACY,
-=20
-+=09/*
-+=09 * When this quirk is set, the host requests a PHY update after LE
-+=09 * feature exchange on central links where 1M and 2M are preferred.
-+=09 * Set this during controller setup.
-+=09 */
-+=09HCI_QUIRK_NEEDS_LE_SET_PHY,
-+
- =09__HCI_NUM_QUIRKS,
- };
-=20
-diff --git a/include/net/bluetooth/hci_sync.h b/include/net/bluetooth/hci_s=
-ync.h
-index eab827d..8c8fd23 100644
---- a/include/net/bluetooth/hci_sync.h
-+++ b/include/net/bluetooth/hci_sync.h
-@@ -196,6 +196,7 @@ int hci_le_read_remote_features(struct hci_conn *conn);
- int hci_acl_change_pkt_type(struct hci_conn *conn, u16 pkt_type);
- int hci_le_set_phy(struct hci_conn *conn, u8 tx_phys, u8 rx_phys, u16 phy_=
-opts);
- int hci_le_set_data_len(struct hci_conn *conn);
-+void hci_le_reapply_phy(struct hci_conn *conn);
- int hci_le_set_cig_params_sync(struct hci_dev *hdev, u8 cig_id);
- int hci_le_create_big_sync(struct hci_conn *conn, struct bt_iso_qos_ext *q=
-os,
- =09=09=09   u8 num_bis);
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index 31cbb40..efeb0b1 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -7520,6 +7520,8 @@ static void hci_le_remote_feat_complete_evt(struct hc=
-i_dev *hdev, void *data,
- =09=09=09    (conn->le_features[0] & HCI_LE_DATA_LEN_EXT) &&
- =09=09=09    hdev->le_def_tx_len > 27)
- =09=09=09=09hci_le_set_data_len(conn);
-+
-+=09=09=09hci_le_reapply_phy(conn);
- =09=09}
-=20
- =09=09if (conn->state =3D=3D BT_CONFIG) {
-@@ -8246,6 +8248,7 @@ static void hci_le_read_all_remote_features_evt(struc=
-t hci_dev *hdev,
- =09=09=09conn->le_rx_def_phys &=3D ~HCI_LE_SET_PHY_HDT;
- =09=09}
-=20
-+=09=09hci_le_reapply_phy(conn);
- =09=09hci_le_eks_oppt_encrypt(conn);
- =09}
-=20
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index 1213df2..58ecf10 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -8839,6 +8839,66 @@ int hci_le_set_phy(struct hci_conn *conn, u8 tx_phys=
-, u8 rx_phys, u16 phy_opts)
- =09return (err =3D=3D -EEXIST) ? 0 : err;
- }
-=20
-+static void le_reapply_phy_complete(struct hci_dev *hdev, void *data, int =
-err)
-+{
-+=09hci_conn_put(data);
-+}
-+
-+static int le_reapply_phy_sync(struct hci_dev *hdev, void *data)
-+{
-+=09const u8 phys =3D HCI_LE_SET_PHY_1M | HCI_LE_SET_PHY_2M;
-+=09struct hci_cp_le_set_phy cp =3D {};
-+=09struct hci_conn *conn =3D data;
-+=09u8 rx_phys;
-+
-+=09hci_dev_lock(hdev);
-+
-+=09if (!hci_conn_valid(hdev, conn) || HCI_CONN_HANDLE_UNSET(conn->handle) =
-||
-+=09    (conn->state !=3D BT_CONNECTED && conn->state !=3D BT_CONFIG)) {
-+=09=09hci_dev_unlock(hdev);
-+=09=09return -ECANCELED;
-+=09}
-+
-+=09rx_phys =3D hdev->le_rx_def_phys;
-+=09if (!(conn->le_features[1] & HCI_LE_PHY_CODED))
-+=09=09rx_phys &=3D ~HCI_LE_SET_PHY_CODED;
-+
-+=09/* Keep 1M available and leave other PHY policies alone. */
-+=09if (conn->le_tx_phy || conn->le_rx_phy ||
-+=09    conn->le_tx_def_phys !=3D phys || conn->le_rx_def_phys !=3D phys ||
-+=09    rx_phys !=3D phys) {
-+=09=09hci_dev_unlock(hdev);
-+=09=09return 0;
-+=09}
-+
-+=09cp.handle =3D cpu_to_le16(conn->handle);
-+=09cp.tx_phys =3D phys;
-+=09cp.rx_phys =3D phys;
-+
-+=09hci_dev_unlock(hdev);
-+
-+=09/* Wait for Command Status, without holding up the next ACL for the
-+=09 * over-the-air PHY update.
-+=09 */
-+=09return __hci_cmd_sync_status(hdev, HCI_OP_LE_SET_PHY, sizeof(cp), &cp,
-+=09=09=09=09     HCI_CMD_TIMEOUT);
-+}
-+
-+void hci_le_reapply_phy(struct hci_conn *conn)
-+{
-+=09struct hci_dev *hdev =3D conn->hdev;
-+
-+=09if (!hci_test_quirk(hdev, HCI_QUIRK_NEEDS_LE_SET_PHY) ||
-+=09    conn->state !=3D BT_CONFIG || conn->role !=3D HCI_ROLE_MASTER ||
-+=09    !(hdev->commands[35] & BIT(6)) || !le_2m_capable(hdev) ||
-+=09    !le_2m_capable(conn) || hdt_capable(hdev))
-+=09=09return;
-+
-+=09if (hci_cmd_sync_queue_once(hdev, le_reapply_phy_sync, hci_conn_get(con=
-n),
-+=09=09=09=09    le_reapply_phy_complete))
-+=09=09hci_conn_put(conn);
-+}
-+
- /* LE Set CIG Params v2 */
- static int hci_le_set_cig_params_v2_sync(struct hci_dev *hdev, u8 cig_id)
- {
---=20
-2.56.1
-
-
+Best regards,
+Qianyou Wu
