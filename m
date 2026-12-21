@@ -1,64 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874881;
-	b=TDzC+lVTn9Rr0FahRZwksHVGqB0r4+c1E/cRFn59JyrmzCPS0NlBLw/bL8sU1iF8D77s
-	 pq5OrEk8ieqfUgEvbGnWfSSfKrovDxWbhzkn3iLtYcqxwonJ0CBDmHJbq/+e/Yv+TId/c
-	 y8kP53VKjcFhgJd4VH/khTQM5GwiDeK3LHFfsuNlCxRGSQy15q6rhH4xAnmArFwYP0y15
-	 uM6vw6dUrUnNtNClOhT3b9UEPxe5/oLezZmo/hxYs5wRyZCvbaLy6ylyjxc6FEju29xpw
-	 +r1MnmenxKAM45oS4+7+A2+RTd1vZK0PgWuvLefJTqHnhotZx6Khi082iXW8kfEeBag==
+	t=1797874934;
+	b=ab1AD1L0zc1kCGGHYfxAw9+nwvCZFXHlYVp5q6ehSyPxOUsxaD4sVycYAGQRKxzryiQ3
+	 YwsS/EWKMQZykuUCw01WNOUZzCSGSLCv7NN7Q9uXrm1wmLIMK/Jll5trLAYinCQUS406I
+	 YDB8gFEWhdM+Q9qZu5nDtw6VKdOoJfC3LfRawIdLBaIjPoCXjRlhh7+UdOOvkzMmkcNv4
+	 Efe03fzC5fH+ytk8wfp1/fQVMMg0W7704QXUzr3yS8BTbyrST/Q7TJIGG6xe5MVTVfMcA
+	 pU1VVpfd2Hyy0rrT5GA6NpekX/Wth2yg2XGKjE3BhGg2S0Kgma+XmWkstSvtmuhzKBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874881;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874934;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Op62oByYwHkiA5nhkmRDRSMv7zl7cn3aCZt8uyc6bkk=;
-	b=QOSgTpBjuXCPOSypWEp6dtX23U9iWcdRa3vy8fXM8Kgu8IgM/b0XIFfIn2ivQgpodk3A
-	 ImVlimMB+IWM57ghFYMPS/9XhOH/pthDCIFWl7Ifgv8PZi7KLfIyuwulGtg/d7rYh2eL7
-	 BDUwDWzKkHwlVFq2tLohOtdNDAoXt85nWKZqJxXS64YPQeuF+v9mMskrEadpZYF0wRly5
-	 IiG/+v+S6Zsc8YRv+9WXeNfSv1DTmrqtctyQluD1ytI51j/J1PtXUtidZSh2H0pLh+XXw
-	 eVCHUhAl40wmU15Ai0lkuHz4nBIqV/k/BZkfw3dJQFNzQx46idiqP+ftM7NSKy9AR4A==
+	bh=T2VIPhfHtzJavdcTZ3HJyt+/HIdmzkBzKEZeLkierY4=;
+	b=uK+wzy3McDVT8CshXozT4WrzVBz0nUkwl4cgolM717nPruQHSXxP34fJ85qYs8voZAVk
+	 ALUQot+/5Oe/coyiX9qcK8O7fQTLkKwnj6N1U0JjHsiN5//CZE7wURDHrNxHdpZi1Sc0s
+	 tjUsg++MrnQEVYUdRIFUpxICQPExwm+bJLrCexf1Baq5mUPasG0BK9POqu/LK1p72ZwIS
+	 3rg0yvryqYS9m6S22kARyjoAGPsMVni9j3mlC9cKfOeFJrSaUXkIEjibnY8Q/rDFxAxfH
+	 63XNwmEKEdZApnKjk9WCm9o3ZZ2ty7MDGQI5SYzNy3KBQbhe0HBM+bb93jleAheTERw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvazaHzL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pu44r9+2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB9F615AE81;
-	Mon, 21 Dec 2026 17:41:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A74B061635A5;
+	Mon, 21 Dec 2026 17:42:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvazaHzL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5166F1F000DE;
-	Mon, 21 Dec 2026 17:41:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pu44r9+2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBF311F000D9;
+	Mon, 21 Dec 2026 17:42:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874880;
-	bh=Op62oByYwHkiA5nhkmRDRSMv7zl7cn3aCZt8uyc6bkk=;
+	s=k20260515; t=1797874934;
+	bh=T2VIPhfHtzJavdcTZ3HJyt+/HIdmzkBzKEZeLkierY4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TvazaHzLibR17myYjhxS3cFwPIeKCu4MdfZeo57tVNo+qHSWv1kb15FxB0rZxaOWC
-	 0YJznIebR+T3xkZp+3100agjJRkI8kjVgiC+dAHbHL0qZeVAj7+Z02+yMfU+o6pk8J
-	 qZDam1fP6YZTEh5QpFu6ZEIq23w9stKHpnXpjsnxztYCEEjBEOmgqxwuiZrtEL3ATt
-	 0mZGw8zzrP4SNLpoohSLl4SloawOk0jgkcegQkPfNlJ4z06q/63uxXHxNV6ZGx2t4V
-	 FnmrEIGlOwRPs6wxhBtJ4bTtHDTmVif5Ro6xr9zf4eWcC5Bbu0hgW/BjUDqpG6uJcN
-	 xtSdodh8pzqzw==
+	b=Pu44r9+2bLtXbQ3pF5OaP3Qe27XKtYhYe52juQhQeFE+jEUN8QiP6q7fVwNzfGBo7
+	 9YFWMSMJ2VH5QBwLvd+qb9Dla78H6KcgFFyJt6hpWMnrNnoOxvqM7/m6O7fqyKS9LH
+	 O2pNBweB3yzCbQQ1AJLocA97+G5v5gC12K0dYKedTajzLEe2d53i/Esg6flnne7zvp
+	 YEGI3hDlolNilk2i7NBETUd4clOqkPwPyrPsJtDfBcinJqDD+WzS2XvcIehY6FeznE
+	 4qWCvyfSnX6aTA/AAFyqRr/7qa6l9ulVcpbzgmiGFdGIfwWGDcfT4Xgsgc2Q0txwLD
+	 NzMGAAOPETCDQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Cen Zhang <zzzccc427@gmail.com>,
+Cc: Chris Lu <chris.lu@mediatek.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
 	marcel@holtmann.org,
 	johan.hedberg@gmail.com,
 	luiz.dentz@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
+	matthias.bgg@gmail.com,
 	linux-bluetooth@vger.kernel.org,
-	netdev@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] Bluetooth: L2CAP: Hold the listener while notifying child teardown
-Date: Mon, 21 Dec 2026 12:03:50 -0500
-Message-ID: <20261221171316.1184659-915-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] Bluetooth: btmtk: Route firmware debug event to the diag channel
+Date: Mon, 21 Dec 2026 12:04:21 -0500
+Message-ID: <20261221171316.1184659-946-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,382 +75,314 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Chris Lu <chris.lu@mediatek.com>
 
-[ Upstream commit 4020751fd0df45ce5029a5dd69e1bb68a25cb4dd ]
+[ Upstream commit 13095bb5ce1f3b5d720de252e1410d178cf1155b ]
 
-A pending child's listener must remain alive until the child's teardown
-callback finishes notifying it. l2cap_sock_teardown_cb() saves the raw
-bt_sk(sk)->parent pointer, calls bt_accept_unlink(), then invokes
-parent->sk_data_ready(). The accept queue holds a reference to the
-child, but the callback takes no reference to the listener across
-unlink.
+MediaTek controllers may emit a firmware debug event on the ACL channel
+using the reserved handle 0x0efd, which shows up in the ACL header as
+0x2efd once the start fragment flag is included.
 
-When an incoming child has not been accepted, HCI disconnection can
-reach l2cap_conn_del() and the child's teardown callback while another
-task closes the listener. The listener channel has no connection, so the
-child's connection and channel locks do not serialize listener release.
-The following ordering is possible:
+Neither btmtk_usb_recv_acl() nor btmtksdio_recv_acl() recognizes it, so
+the packet is passed to the HCI core, which has no connection with that
+handle and complains:
 
-  HCI child teardown                 Listener release
-  lock the child socket
-  save parent
-  bt_accept_unlink(sk)
-                                     drain the empty accept queue
-                                     bt_sock_unlink()
-                                     shut down the listener channel
-                                     sock_orphan()
-                                     l2cap_sock_kill()
-  parent->sk_data_ready(parent)
+  Bluetooth: hci0: ACL packet for unknown connection handle 3837
 
-If no other reference delays freeing the listener, the final
-notification reads sk_data_ready through freed socket storage. The child
-lock cannot stop listener release once the child is no longer on the
-accept queue.
+Handle it the same way as the existing firmware debug logging packets and
+forward it to the diagnostic channel instead.
 
-Take a listener socket reference before unlinking the child and release
-it after sk_data_ready() returns. While the child remains queued, its
-socket lock prevents listener cleanup from completing the dequeue, so
-the listener is still alive when the reference is acquired. The
-reference then protects the notification after unlink without changing
-lock order or the ordering of queue removal and wakeup.
+Confirmed with MTK internally that this event's wire format is fixed:
+firmware always sends it as a single ACL_START packet and never splits
+it into a continuation (ACL_CONT, which would show up as 0x1efd). Add a
+comment above the switch spelling that out for this and the other
+vendor-reserved handles already handled here (0xfc6f, 0x05ff, 0x05fe),
+so review tooling doesn't keep flagging the apparent lack of a matching
+continuation case.
 
-KASAN report as below:
+Verified on MT7922: under the condition that triggers this firmware
+debug event, it is now routed to the diag channel instead of reaching
+the host as an unknown ACL packet.
 
-    ==================================================================
-    BUG: KASAN: slab-use-after-free in l2cap_sock_teardown_cb+0x467/0x490
-    Read of size 8 at addr ffff88810b99b188 by task kworker/u17:3/516
-
-    Workqueue: hci1 hci_rx_work
-    Call Trace:
-     <TASK>
-     dump_stack_lvl+0x93/0xd0
-     print_report+0xce/0x630
-     ? l2cap_sock_teardown_cb+0x467/0x490
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __virt_addr_valid+0x20d/0x410
-     ? l2cap_sock_teardown_cb+0x467/0x490
-     kasan_report+0xe0/0x110
-     ? l2cap_sock_teardown_cb+0x467/0x490
-     l2cap_sock_teardown_cb+0x467/0x490
-     l2cap_chan_del+0x123/0x8f0
-     l2cap_conn_del+0x31b/0x740
-     ? hci_cmd_sync_submit+0x264/0x320
-     ? __pfx_l2cap_disconn_cfm+0x10/0x10
-     l2cap_disconn_cfm+0x87/0xd0
-     hci_disconn_complete_evt+0x30f/0x990
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     hci_event_packet+0x894/0xc70
-     ? __pfx_hci_disconn_complete_evt+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_hci_event_packet+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? free_zapped_rcu+0xd0/0x1e0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lockdep_hardirqs_on_prepare+0xea/0x1a0
-     ? __pfx_hci_cmd_sync_complete+0x10/0x10
-     ? trace_hardirqs_on+0x18/0x160
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     hci_rx_work+0x367/0xf00
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     process_one_work+0x908/0x19c0
-     ? __pfx_process_one_work+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_is_held_type+0x8f/0x100
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     worker_thread+0x65c/0xe40
-     ? __pfx_worker_thread+0x10/0x10
-     kthread+0x34f/0x460
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork+0x659/0x940
-     ? __pfx_ret_from_fork+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __switch_to+0x74f/0xf80
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork_asm+0x1a/0x30
-     </TASK>
-
-    Allocated by task 502:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     __kasan_kmalloc+0xaa/0xb0
-     __kmalloc_noprof+0x2d7/0x770
-     sk_prot_alloc+0x13e/0x260
-     sk_alloc+0x37/0xb40
-     bt_sock_alloc+0x40/0x3b0
-     l2cap_sock_create+0x116/0x310
-     bt_sock_create+0x171/0x330
-     __sock_create+0x2c4/0x730
-     __sys_socket+0x141/0x210
-     __x64_sys_socket+0x77/0xc0
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-    Freed by task 502:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     kasan_save_free_info+0x3b/0x60
-     __kasan_slab_free+0x5f/0x80
-     kfree+0x307/0x580
-     __sk_destruct+0x64f/0x790
-     sk_destruct+0xb3/0xd0
-     __sk_free+0xdd/0x370
-     sk_free+0x51/0x80
-     l2cap_sock_kill+0x17a/0x2a0
-     l2cap_sock_release+0x1d0/0x310
-     __sock_release+0xb8/0x270
-     sock_close+0x21/0x30
-     __fput+0x39f/0xa60
-     fput_close_sync+0xff/0x200
-     __x64_sys_close+0x8c/0xf0
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-    The buggy address belongs to the object at ffff88810b99b000
-                                                                which
-                                belongs to the cache kmalloc-2k of size
-                                2048
-    The buggy address is located 392 bytes inside of
-                                                                freed
-                                2048-byte region [ffff88810b99b000,
-                                ffff88810b99b800)
-
-    The buggy address belongs to the physical page:
-        page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0
-    pfn:0x10b998
-    head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
-    flags: 0x200000000000040(head|node=0|zone=2)
-    page_type: f5(slab)
-        raw: 0200000000000040 ffff888100042f00 dead000000000100
-    dead000000000122
-        raw: 0000000000000000 0000000000080008 00000000f5000000
-    0000000000000000
-        head: 0200000000000040 ffff888100042f00 dead000000000100
-    dead000000000122
-        head: 0000000000000000 0000000000080008 00000000f5000000
-    0000000000000000
-        head: 0200000000000003 fffffffffffffe01 00000000ffffffff
-    00000000ffffffff
-        head: 0000000000000000 0000000000000000 00000000ffffffff
-    0000000000000000
-    page dumped because: kasan: bad access detected
-
-    Memory state around the buggy address:
-     ffff88810b99b080: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-     ffff88810b99b100: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-    >ffff88810b99b180: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-                          ^
-     ffff88810b99b200: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-     ffff88810b99b280: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-    ==================================================================
-
-Assisted-by: LLM
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Signed-off-by: Chris Lu <chris.lu@mediatek.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This should be backported to 7.3.6. It is a three-line fix for a use-
-after-free with a KASAN report, the buggy code is unchanged in this tree
-since 2012, and the upstream commit applies cleanly here.
+I have what I need. My recommendation for 7.3.6 is **YES**: it's a two-
+line change with no realistic risk, it applies cleanly, and the error
+message it silences on popular MediaTek Bluetooth chips has been
+reported by many users. It's a borderline call, because the bug causes
+log noise and lost debug data, not a crash or corruption. The full
+walkthrough follows.
 
 ## Phase 1: Commit message
 
-- **1.1 Subject.** Subsystem "Bluetooth: L2CAP:". The verb is "Hold": it
-  takes a reference to keep the listener socket alive. This is a fix for
-  a use-after-free.
-- **1.2 Tags.**
-  - Assisted-by: LLM.
-  - Signed-off-by: Cen Zhang (author) and Luiz Augusto von Dentz
-    (Bluetooth maintainer, who applied it).
-  - No Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc: stable.
-  - The body includes a full KASAN slab-use-after-free report.
-- **1.3 Body.**
-  - The child teardown path, `l2cap_sock_teardown_cb()`, saves the raw
-    `bt_sk(sk)->parent` pointer.
-  - It then calls `bt_accept_unlink(sk)` and
-    `parent->sk_data_ready(parent)`, holding no reference on the parent.
-  - Once the child is off the accept queue, a concurrent `close()` of
-    the listener can run `cleanup_listen`, unlink, shutdown,
-    `sock_orphan` and `l2cap_sock_kill`, and free the parent.
-  - The final `sk_data_ready` call then reads freed memory.
-  - The KASAN report confirms this: the read is in
-    `l2cap_sock_teardown_cb` from `hci_rx_work`, and the free is in
-    `l2cap_sock_kill` from `l2cap_sock_release` from `close()`.
-- **1.4 Hidden fix?** No. It is openly a use-after-free fix.
+**1.1 Subject.** Subsystem `Bluetooth: btmtk:`; verb "Route" (no "fix").
+Intent: send the MediaTek firmware debug event (ACL handle 0x2efd) to
+the diag channel instead of the HCI core.
+
+**1.2 Tags.**
+- Signed-off-by: Chris Lu (MediaTek, the author) and Luiz Augusto von
+  Dentz (Bluetooth maintainer, who applied it).
+- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Link: or Cc:
+  stable. That's expected for a commit under review.
+
+**1.3 Body.**
+- MTK firmware sends a debug event on the ACL channel using reserved
+  handle 0x0efd (0x2efd with the start-fragment flag).
+- Neither `btmtk_usb_recv_acl()` nor `btmtksdio_recv_acl()` recognises
+  it, so it reaches the HCI core, which logs `Bluetooth: hci0: ACL
+  packet for unknown connection handle 3837`.
+- MTK confirms the event is always one ACL_START packet. The new comment
+  documents that for all the vendor-reserved handles.
+- Verified on MT7922.
+
+Record: symptom is a spurious error-level kernel message, and the
+firmware debug data never reaches the diag/monitor channel.
+
+**1.4 Hidden fix?** Yes, in a mild sense: it's quirk-style handling of a
+vendor-reserved handle, not a feature.
 
 ## Phase 2: Diff
 
-- **2.1** One file, `net/bluetooth/l2cap_sock.c`, about 3 lines of code
-  plus a comment. Only `l2cap_sock_teardown_cb()`, default (connected or
-  pending) branch.
-- **2.2** Before: unlink the child, then notify the parent through a raw
-  pointer. After: `sock_hold(parent)`, unlink, notify,
-  `sock_put(parent)`.
-- **2.3** A missing reference causes a use-after-free.
-- **2.4** The fix is obviously correct, as long as the parent is still
-  alive when `sock_hold()` runs. I checked that it is:
-  - Teardown holds the child's socket lock (`lock_sock_nested`,
-    `l2cap_sock.c:1746`) and the child is still queued with `->parent`
-    set.
-  - Listener release must dequeue every child through
-    `bt_accept_dequeue()`, which calls `lock_sock(child)`
-    (`af_bluetooth.c:310`). That blocks until teardown drops the child
-    lock.
-  - The final `sock_put(parent)` may now free the listener in hci
-    workqueue (process) context. `l2cap_sock_destruct()` only calls
-    `l2cap_sock_put_chan` (already NULL after kill), frees the `rx_busy`
-    list and purges skb queues. No sleeping locks, so this is safe.
-  - Lock order is unchanged.
+**2.1 Inventory.**
+- `drivers/bluetooth/btmtk.c`: +8 lines (7 comment, 1 `case 0x2efd:`) in
+  `btmtk_usb_recv_acl()`.
+- `drivers/bluetooth/btmtksdio.c`: +8 lines, same shape, in
+  `btmtksdio_recv_acl()`.
+
+Record: two files, one real line each, surgical.
+
+**2.2 Flow.**
+- Before: handle 0x2efd → `hci_recv_frame()` → `hci_acldata_packet()` →
+  `l2cap_recv_acldata()` finds no connection → `kfree_skb` →
+  `bt_dev_err(... 3837)`.
+- After: handle 0x2efd → `hci_recv_diag()` → marked `HCI_DIAG_PKT` →
+  `hci_rx_work` sends it to the monitor (btmon "vendor diag") →
+  `default: kfree_skb`.
+
+**2.3 Mechanism.** Category (h), hardware workaround: a missing vendor-
+reserved handle in an existing quirk table. It is handled exactly like
+0x05ff and 0x05fe.
+
+**2.4 Quality.** Obviously correct and identical to the neighbouring
+cases. The only theoretical risk is a real link that the controller
+assigns handle 0x0efd. MTK says the handle is reserved, and this path
+runs only for MTK controllers (`btusb_main.c:4393`, `btmtksdio.c:489`).
 
 ## Phase 3: Git history
 
-- **3.1 Blame.** The `bt_accept_unlink` / `parent->sk_data_ready` lines
-  come from c0df7f6e06e1ae (2012) and 676d23690fb62b (2014). The bug has
-  existed for a long time and is in this tree.
-- **3.2 Fixes:** none to follow.
-- **3.3 Related history.** Upstream is 4020751fd0df4 (first in
-  next-20261015, now in origin/master at v7.4-rc5).
-  - This tree already has much of the recent L2CAP accept-queue
-    hardening: `bt_accept_get` (4bd0b274054f2), e83f5e24da741,
-    ab1513597c6cf, 66d6ef18548ae, 6dbe2ac00eb33 and 878dd63b28288.
-  - The fix is standalone. No later upstream commit references it as
-    Fixes:.
-- **3.4 Author.** Cen Zhang is a regular contributor of Bluetooth race
-  fixes. The patch was applied by the subsystem maintainer.
-- **3.5 Dependencies.** None. `sock_hold`/`sock_put` are core helpers.
+- **3.1 Blame.** The `btmtk.c` switch comes from 6dc22ab9f085a (Chris
+  Lu, 2024, moved from btusb). The `btmtksdio.c` switch comes from
+  db57b625912ab (Sean Wang, 2021). Both are in 7.3.6.
+- **3.2 Fixes: tag.** None.
+- **3.3 Series.** Patch 1/3 of v2 "firmware debug event routing and WMT
+  FUNC_CTRL status fixes". The cover letter calls the three patches
+  "independent fixes". Patches 2/3 (78b6abd6c7a75) and 3/3
+  (8879e3e0a84a8) carried Fixes: tags and are already in this tree.
+- **3.4 Author.** Chris Lu is MediaTek's Bluetooth driver engineer and a
+  regular contributor to these files (he also wrote 857bb01373d39 here).
+- **3.5 Prerequisites.** None. `git apply --check` of upstream
+  13095bb5ce1f3 on v7.3.6 succeeds for both files.
 
 ## Phase 4: Mailing list
 
-- **4.1** `b4 dig` found a single revision (v1) at patch.msgid.link/pm-
-  bluetooth-objects-candidate-0072-v4-c08f7303b91238d86930@gmail.com.
-  There were no review comments.
-- **4.2** Sent to Marcel Holtmann, Luiz von Dentz, linux-bluetooth and
-  LKML. The patchwork-bot says Luiz applied it to bluetooth-next.
-- **4.3** BlueZ CI: build, sparse, LLVM, 32-bit and l2cap-tester all
-  passed. The only failure was checkpatch's "Call Trace without Fixes:"
-  warning.
-- **4.4** Standalone patch, not part of a series.
-- **4.5** My lei search for stable-list discussion was unreliable: it
-  timed out and returned 32,688 unrelated messages, none with this
-  subject. I found no stable discussion, but that is unverified.
+- **4.1 Revisions.** `b4 dig -a` shows v1 (2026-08-26, standalone, only
+  bluez.test.bot replied), v1 as 1/3 (2026-09-11), and v2 1/3
+  (2026-09-14, applied). The only v1→v2 change is the comment, added
+  after a review question about the missing ACL_CONT case. No NAKs.
+- **4.2 Recipients.** marcel, johan.hedberg, luiz.dentz, sean.wang
+  (MTK), linux-bluetooth, linux-mediatek, LKML. The patchwork bot
+  confirms it was applied to bluetooth-next.
+- **4.3 Bug reports.** `lei` on lore found the exact message on MediaTek
+  hardware in many reports:
+  - bugzilla 80791, comments 2023–2026 (one titled `must be hidden
+    behind "debug"`)
+  - bugzilla 220564, "ACL packet for unknown connection handle 3837 and
+    sound interruption", MT7925 0489:e111, several reporters
+  - bugzilla 221706/221707 (MT7921), where the reporter blamed the
+    message as the "root cause"
+  - bugzilla 222151 (MT7925), where the reporter notes it "doesn't
+    correlate with the failures"
+  - an MT7925 HFP report that ties 0x0EFD to firmware diag data
 
-## Phase 5: Code semantics
+  Frequency ranges from a few per minute to every few minutes. It's
+error level and not rate-limited, and it repeatedly sends people looking
+at the wrong cause.
+- **4.4** Siblings are independent and already in this tree.
+- **4.5** No stable-specific discussion found. Lore web search hit an
+  anti-bot page; `lei` worked.
 
-- **5.1–5.4** `l2cap_sock_teardown_cb` is `.teardown` in
-  `l2cap_chan_ops`. It is reached from `hci_rx_work` →
-  `hci_disconn_complete_evt` → `l2cap_disconn_cfm` → `l2cap_conn_del` →
-  `l2cap_chan_del`, matching the KASAN trace.
-  - Trigger: a remote Bluetooth disconnect for a pending, not yet
-    accepted child, racing with a local `close()` of the listening L2CAP
-    socket.
-  - A remote peer can trigger the HCI side over the air. Locally, any
-    process with an L2CAP listening socket can do the close.
-- **5.5** The same raw-parent pattern exists elsewhere in Bluetooth
-  socket code. Not investigated further; only L2CAP is fixed here.
+## Phase 5: Semantics
 
-## Phase 6: Local tree (v7.3.6)
+- **Callers.** `btmtk_usb_recv_acl` is reached through `data->recv_acl`
+  for every MTK USB controller (MT7921/7922/7925 and others), on the RX
+  path for every ACL packet. `btmtksdio_recv_acl` is reached through the
+  H4 receive table.
+- **Callees.** `hci_recv_diag()` (hci_core.c:2953) only queues to `rx_q`
+  as a diag packet; `hci_rx_work` copies it to the monitor and frees it.
+- **Reachability.** The firmware emits it on its own; no user action is
+  needed beyond normal Bluetooth use.
+- **Similar pattern.** Qualcomm 0x2EDC (0b00bee940cb1, "Reclassify
+  Qualcomm WCN6855 debug packets"). It is not in the 6.18.y, 6.12.y,
+  6.6.y or 6.1.y stable branches, so that precedent was not backported.
 
-- **6.1** The buggy code is present unchanged at
-  `net/bluetooth/l2cap_sock.c:1767-1769`.
-- **6.2** `git apply --check` succeeds with only a 14-line offset.
-- **6.3** No other fix for this window is in the tree.
+## Phase 6: Local tree
+
+- `git describe` gives v7.3.6. Both switch statements exist without
+  0x2efd, so the bug is present.
+- The patch applies cleanly. The sibling fixes are already here; no
+  other fix for 0x2efd exists in the tree.
 
 ## Phase 7: Subsystem
 
-Bluetooth L2CAP is an important protocol, widely used on laptops, phones
-and embedded systems. It is very actively developed, with many recent
-race fixes in the same accept-queue area.
+Bluetooth driver for very common laptop Wi-Fi/BT combo chips. Importance
+is IMPORTANT. The driver is actively maintained, with many recent btmtk
+fixes in 7.3.y.
 
 ## Phase 8: Impact and risk
 
-- **8.1 Who is affected:** systems with Bluetooth that run L2CAP
-  listening sockets (bluetoothd profiles, for example).
-- **8.2 Trigger:** a remote disconnect racing with the listener being
-  closed. The window is narrow but real: KASAN hit it.
-- **8.3 Failure mode:** slab use-after-free on a function-pointer read
-  (`sk_data_ready`), so a crash or possible control-flow hijack.
-  Severity HIGH.
-- **8.4 Risk/benefit:** high benefit, very low risk (balanced hold/put,
-  no lock changes).
+- **Who is affected:** users of MediaTek MT79xx Bluetooth (USB and
+  SDIO), common in current laptops (Lenovo Legion and others).
+- **Trigger:** firmware-initiated during normal use; frequency varies by
+  firmware and conditions.
+- **Failure mode:** a spurious error-level dmesg line, plus lost diag
+  data for btmon. Severity LOW-MEDIUM: no crash and no corruption, but
+  widely reported and it misleads debugging.
+- **Risk:** extremely low. One `case` label is added, behaviour is
+  identical to the existing debug handles, and the rest is a comment.
 
 ## Phase 9: Synthesis
 
 **For:**
-- Real use-after-free with a KASAN trace.
-- Tiny, obviously balanced refcount fix.
-- Applied by the maintainer; l2cap-tester passed.
-- Applies cleanly; the buggy code has existed since 2012.
+- Many user reports of the spurious error on popular hardware.
+- Quirk-like hardware handling with a one-line functional change.
+- Tested by the vendor on MT7922.
+- Clean apply; siblings from the same series are already in 7.3.y.
+- It also makes the firmware debug data visible to btmon again.
 
-**Against:** no reviews beyond CI and the maintainer's acceptance.
-
-**Unresolved:** whether the stable list discussed it (search failed).
+**Against:**
+- Cosmetic in effect: the packet was dropped either way.
+- No stable nomination from the author or maintainer.
+- The comparable Qualcomm fix was not taken into stable.
 
 **Stable rules checklist:**
-1. Obviously correct and tested: PASS. Balanced hold/put; the hold
-   happens while the parent is pinned by the child lock; CI passed.
-2. Fixes a real bug: PASS (KASAN report).
-3. Important issue: PASS (use-after-free, crash or security).
-4. Small and contained: PASS (about 3 lines, one function).
+1. Obviously correct and tested: PASS (vendor-verified, mirrors the
+   existing cases).
+2. Fixes a real bug that bothers people: PASS (multiple bugzilla
+   reports).
+3. Important issue: FAIL in the strict sense. It's log noise and lost
+   diagnostics, not a crash.
+4. Small and contained: PASS (2 functional lines).
 5. No new features or APIs: PASS.
-6. Applies to this tree: PASS (clean).
+6. Applies to the local tree: PASS.
 
-**Exception categories:** none apply; this is an ordinary bug fix.
+**Exception category:** close to a hardware quirk (a vendor-reserved
+handle filtered for one chip family).
+
+**Decision:** borderline. The near-zero risk, the many real user reports
+on common hardware, and the quirk-like nature outweigh the low severity.
 
 ## Verification
 
-- [Phase 1] Read the commit message from the prompt and from upstream
-  4020751fd0df4. Tags: Assisted-by: LLM and two SoBs; no Fixes:,
-  Reported-by: or Link:.
-- [Phase 2] Read the local `l2cap_sock_teardown_cb()` (lines 1729-1781),
-  `bt_accept_unlink()` (`af_bluetooth.c:257`), `bt_accept_dequeue()`
-  (`lock_sock(child)` at line 310), `l2cap_sock_release()`,
-  `l2cap_sock_cleanup_listen()`, `l2cap_sock_kill()` and
-  `l2cap_sock_destruct()`. Confirmed the race ordering and that the
-  final `sock_put` is safe there.
-- [Phase 3] `git blame`: lines from c0df7f6e06e1ae (2012) and
-  676d23690fb62b (2014). `git describe --contains`: next-20261015. No
-  later commit references it as Fixes:.
-- [Phase 3] `git log` on `l2cap_sock.c` and `af_bluetooth.c`: the tree
-  already has 4bd0b274054f2, 66d6ef18548ae, 6dbe2ac00eb33 and
-  878dd63b28288.
-- [Phase 4] `b4 dig -a`: one revision only. `b4 dig -m`: thread holds
-  the BlueZ CI (all pass except a checkpatch warning) and the patchwork-
-  bot "applied to bluetooth-next by Luiz"; no review replies.
-- [Phase 4] UNVERIFIED: whether the stable list discussed it (lei search
-  failed).
-- [Phase 6] `git describe HEAD`: v7.3.6. `git apply --check` of the
-  upstream patch: succeeds with offset 14.
-- [Phase 8] Failure mode taken from the KASAN trace: use-after-free on a
-  freed listener sock in the hci_rx_work path.
+- [Phase 1] Read the upstream commit 13095bb5ce1f3 message: no Fixes,
+  Reported-by or stable tags.
+- [Phase 2] Diff read: one `case 0x2efd:` in each driver, plus a
+  comment.
+- [Phase 3] `git blame`: the switch statements come from 6dc22ab9f085a
+  and db57b625912ab, both in the tree.
+- [Phase 3] `git log` on both files: sibling patches 78b6abd6c7a75 and
+  8879e3e0a84a8 are already in 7.3.6.
+- [Phase 3] `git describe --contains`: first upstream release is
+  v7.4-rc1.
+- [Phase 3] `git apply --check` on v7.3.6: clean.
+- [Phase 4] `b4 dig -a`: v1 (08-26), v1 1/3 (09-11), v2 1/3 (09-14,
+  applied); v2 changes only the comment.
+- [Phase 4] v1 and v2 thread mboxes: only CI bot replies, no NAKs;
+  patchwork bot confirms the bluetooth-next apply; cover letter says the
+  three patches are independent.
+- [Phase 4] `lei` search found reports of "handle 3837" in bugzilla
+  80791, 220564, 221706/221707 and 222151 and in an MT7925 HFP report.
+- [Phase 5] `hci_acldata_packet` (hci_core.c:3843) and
+  `l2cap_recv_acldata` (l2cap_core.c:7985) confirmed: an unknown handle
+  means free plus `bt_dev_err`.
+- [Phase 5] `hci_recv_diag` and `hci_rx_work` confirmed: copy to
+  monitor, then free.
+- [Phase 5] `btmtk_usb_recv_acl` is wired only for MTK devices
+  (btusb_main.c:4393).
+- [Phase 5] Qualcomm precedent 0b00bee940cb1 is not present in the
+  stable 6.18.y, 6.12.y, 6.6.y or 6.1.y branches.
+- [Phase 6] `git describe HEAD` gives v7.3.6; the code without 0x2efd is
+  present at btmtk.c:1063 and btmtksdio.c:472.
+- UNVERIFIED: exact frequency of the event on any given firmware
+  version. It's based only on user reports, which range from several per
+  minute to roughly every 10 minutes.
+- UNVERIFIED: the "sound interruption" in bugzilla 220564 is not caused
+  by this. One reporter fixed it with a speaker factory reset, and the
+  bugzilla 222151 reporter found the message doesn't correlate with
+  their failures, so the fix is not claimed to fix audio.
 
 **YES**
 
- net/bluetooth/l2cap_sock.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/bluetooth/btmtk.c     | 8 ++++++++
+ drivers/bluetooth/btmtksdio.c | 8 ++++++++
+ 2 files changed, 16 insertions(+)
 
-diff --git a/net/bluetooth/l2cap_sock.c b/net/bluetooth/l2cap_sock.c
-index cb35370310300..c7aa1b4cf9efc 100644
---- a/net/bluetooth/l2cap_sock.c
-+++ b/net/bluetooth/l2cap_sock.c
-@@ -1760,8 +1760,14 @@ static void l2cap_sock_teardown_cb(struct l2cap_chan *chan, int err)
- 		sk->sk_err = err;
+diff --git a/drivers/bluetooth/btmtk.c b/drivers/bluetooth/btmtk.c
+index ed53e1d8902ca..3ea0d1ef90168 100644
+--- a/drivers/bluetooth/btmtk.c
++++ b/drivers/bluetooth/btmtk.c
+@@ -1061,6 +1061,13 @@ int btmtk_usb_recv_acl(struct hci_dev *hdev, struct sk_buff *skb)
+ 	struct btmtk_data *data = hci_get_priv(hdev);
+ 	u16 handle = le16_to_cpu(hci_acl_hdr(skb)->handle);
  
- 		if (parent) {
-+			/*
-+			 * Keep the listener alive after unlinking the
-+			 * child.
-+			 */
-+			sock_hold(parent);
- 			bt_accept_unlink(sk);
- 			parent->sk_data_ready(parent);
-+			sock_put(parent);
- 		} else {
- 			sk->sk_state_change(sk);
- 		}
++	/* The handles below are vendor-reserved values MTK firmware uses to
++	 * tag out-of-band debug/dump data on the ACL channel rather than a
++	 * real connection. Each is always sent as a single, complete
++	 * ACL_START packet, so unlike genuine connection data they never
++	 * arrive fragmented (e.g. 0x2efd is never followed by an ACL_CONT
++	 * continuation, 0x1efd).
++	 */
+ 	switch (handle) {
+ 	case 0xfc6f:		/* Firmware dump from device */
+ 		/* When the firmware hangs, the device can no longer
+@@ -1082,6 +1089,7 @@ int btmtk_usb_recv_acl(struct hci_dev *hdev, struct sk_buff *skb)
+ 		fallthrough;
+ 	case 0x05ff:		/* Firmware debug logging 1 */
+ 	case 0x05fe:		/* Firmware debug logging 2 */
++	case 0x2efd:		/* Firmware debug event */
+ 		return hci_recv_diag(hdev, skb);
+ 	}
+ 
+diff --git a/drivers/bluetooth/btmtksdio.c b/drivers/bluetooth/btmtksdio.c
+index 4d996d18652c0..f7bdaebf660d1 100644
+--- a/drivers/bluetooth/btmtksdio.c
++++ b/drivers/bluetooth/btmtksdio.c
+@@ -469,6 +469,13 @@ static int btmtksdio_recv_acl(struct hci_dev *hdev, struct sk_buff *skb)
+ 	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);
+ 	u16 handle = le16_to_cpu(hci_acl_hdr(skb)->handle);
+ 
++	/* The handles below are vendor-reserved values MTK firmware uses to
++	 * tag out-of-band debug/dump data on the ACL channel rather than a
++	 * real connection. Each is always sent as a single, complete
++	 * ACL_START packet, so unlike genuine connection data they never
++	 * arrive fragmented (e.g. 0x2efd is never followed by an ACL_CONT
++	 * continuation, 0x1efd).
++	 */
+ 	switch (handle) {
+ 	case 0xfc6f:
+ 		/* Firmware dump from device: when the firmware hangs, the
+@@ -478,6 +485,7 @@ static int btmtksdio_recv_acl(struct hci_dev *hdev, struct sk_buff *skb)
+ 		fallthrough;
+ 	case 0x05ff:
+ 	case 0x05fe:
++	case 0x2efd:		/* Firmware debug event */
+ 		/* Firmware debug logging */
+ 		return hci_recv_diag(hdev, skb);
+ 	}
 -- 
 2.53.0
 
