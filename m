@@ -1,74 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797856347;
-	b=PbE4HYQKIK6PEbbur6KkbQTsvJwnqJYIGCa5zeuM0yLDOMz84ocm8yB4a2cH6TJdSHYK
-	 8/b2j0OuIGkCg96FS7D0tp5y3Xj9M8mJ9VY/aEFBPsWCC5EPr4Rt/Tb+coprizV1Bzf2/
-	 U8/yjlgOxhIwHHRYW75TOKyxRyQT1YykBE+hlV/J66wtp5aowutQ7tJBUbqXNCIqKXlQk
-	 hMfyzfr50QI9DIiC9NO8fxCaQeQpEGS1HytDCM6ta7qrkAi9htz+wyzcsjL9nHDLkaMH1
-	 xtYxEYB7ALXwFtTB6HwOp4vtMh0n63hKINgXdNihS+AuScuKCqOCCt/OMNcAoLblVsQ==
+	t=1797858667;
+	b=VNBIh/6k5/zZkIoATvVe4dsvtUDm0PaEDnbZdPFI/uX+DDV/ZAkqeJFtWuy9aa9TT8ot
+	 e7Vrtb2jjdzuPvP1/r+0hInzlxKXYLfPKl6Ru0nbQvwTDtnXIu9pjiuqiN5wJWci9dLdT
+	 wm93OfqEFHXO/hf1/1mHjDOkf3C6sMmlvNC2/BPL5JDfcoysijdphwPOj8JZjBjgVSdPK
+	 lvdG2tp6a6Q8RNMRRYZ3sH1MRXbibcRWJn0PiBTUG+1OeTqHwfxQ10cU6i6+vfC54Imu/
+	 sF2HXy3iwBr2K7cIw7kVjPeJ2gypCtxFKcBmIuufxkBXYjxaeg6tGcUIC9OzcTcK5WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797856347;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797858667;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=5hndC9iJBEwtbzQ8myO6B/Y/PVXY/GoTSa0qq2PNcAE=;
-	b=uZVAkoZshL+58i+yZUkVMITLmsxSau6ug6THHvva7Zgo8UvaxxKSJYvakylGZeuY2fH8
-	 gutmmczodHNCtK6TLBxLiMC3XvwuN+xWu/Zg5ROkb+zKl/D2lo07pD6nsembgNrkhBRJ9
-	 rMMFNwyhw83dYagfRNBZsI9ZCBby6WKC7UZTO18ZFIAQJMqJYBip3g4ruJOJpj884hgsD
-	 D9YJn6pUSTygLon7g6mzbXWKK82NEmD5Wbzv+EZ61gN+bRdrBHxRl7/lnKUbyPTyC1AgL
-	 pLF3bFS/E4eHvnjzqS1jxpI95x7ALOq9n+B9oRbQYXAiwVN16lTsjUUiUGljAl7Hmrg==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=S5AzFPkchVjSTWSP7zR4vh+dcGrFGfk5009rPB4GrI4=;
+	b=2Aee4cCIzQ0B8iBSYXOx1FI8AuaGHtwNsf6nxofN/qrB1+lfL72SNw2vLQgZ8/uUMDUM
+	 H1bAnLJHFljgtKHrbS1UlHp1RaLYz2EAQXPMGknsJcmpp/bu28yI11wN8JyCjWREjs3KQ
+	 6iE3Bo8QHh8pM+8pnTeaDmAmKnjH82XGqYnf1LC2mnUQsOcq+VIwsMWwszKfChC8MY2sl
+	 R4lkEt+8ADvKK6NPcGMJWYPKipRanlU/XmUMBTadaKtpCS6jNay8Z8V3AbfRsOqg0eQp0
+	 Esd8swzhKh3eeJrgplbHXynlDZmJ9jatM08fI7jRqJ9F0uoL3hbBTziCVGsE9FkSPHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OXrCeX24;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NrYXsNQA;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48681606A337
-	for <linux-bluetooth@vger.kernel.org>; Mon, 21 Dec 2026 12:32:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48681606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C3F8606A31A
+	for <linux-bluetooth@vger.kernel.org>; Mon, 21 Dec 2026 13:11:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C3F8606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OXrCeX24
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NrYXsNQA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797856347; x=1829392347;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=5hndC9iJBEwtbzQ8myO6B/Y/PVXY/GoTSa0qq2PNcAE=;
-  b=OXrCeX24t5nGtBmuPYEQVDwG6xIqKakkB9d1SUUAsPIJpLoIR0BkNlTC
-   JQ2ldmWAeNEeoKG9lvL+ZmOC9R+IX5SRPUBAO5/zP21HjEZm2FP1ki1IM
-   3kuP+BimN6LFOa0H3T+F6YZaZvRpAcUnN+cCI0pLjkZ8zo/OCPojmlv8G
-   7EveYfv0DIj80mH7skn+k3sqTHsduZZGcjNgqffhbBDnp2ryMLm0CHUhX
-   hqLrND3LQWf+2UlnqE5Ju2TNa5VYRHmkIEdSsI0JnoNk8djzqJ6UMrmqf
-   gBBoOk3Olpw9DH5SGmBfIDUZBHXx0rc5xIKMtjB2qBrmMP9B6cOBd9lld
-   w==;
-X-CSE-ConnectionGUID: CSknJ46JTyGUKXHuM7mfAQ==
-X-CSE-MsgGUID: kYI4Eb5BROOQw6WYOttF7Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6542178"
+  t=1797858666; x=1829394666;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=S5AzFPkchVjSTWSP7zR4vh+dcGrFGfk5009rPB4GrI4=;
+  b=NrYXsNQAvQJ/6yYLDXFWbQcE8++MDMt2yKbOtODD/R159rsGu07MEemp
+   1tMWiTf1W5HQ02Of4LHy16xzfxxicEEChf9kMsbHZwPKi92NcNXgbeAbe
+   0AZqanp1AfWclHO7JQf2lu4WfIEm+hKyo3GSa02U21JA5HdWOnHN78zr5
+   phAkvHIPvE5U9uksXvz/So1wNk+8eekn70lpq87T7ZlSzk3ZmQi3+o587
+   3d2JhQsLQ0fHlr0xSCycZo+XOEVGmdm+/Ejl9/xCZjTdg9acQbfimP2aV
+   yAUme/ib3LvfUbbx/fScjTnCOKkxlMB2eKAH2E280/a0QcIrAE0mEPNJo
+   g==;
+X-CSE-ConnectionGUID: nDHYTgJlQU21UYcm8zFXUA==
+X-CSE-MsgGUID: O/fhJ1MAREWAYPRVEq0zpA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6949535"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6542178"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 04:32:26 -0800
-X-CSE-ConnectionGUID: fp0HLR4rTJu6yILce+w+Ww==
-X-CSE-MsgGUID: nIbg5fGpQs2rlX9a2Th9FA==
+   d="scan'208";a="6949535"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 05:11:05 -0800
+X-CSE-ConnectionGUID: yvSEPT+tQ0m5I9y/al3qpQ==
+X-CSE-MsgGUID: Y0Jmvj1fQTGg3bXQXQhGcA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="19450216"
+   d="scan'208";a="18991082"
 Received: from weba0534.iind.intel.com ([10.66.185.45])
-  by fmviesa010.fm.intel.com with ESMTP; 21 Dec 2026 04:32:23 -0800
+  by fmviesa009.fm.intel.com with ESMTP; 21 Dec 2026 05:11:03 -0800
 From: Sai Teja Aluvala <aluvala.sai.teja@intel.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: kiran.k@intel.com,
 	chethan.tumkur.narayan@intel.com,
 	Sai Teja Aluvala <aluvala.sai.teja@intel.com>
-Subject: [PATCH v1] Bluetooth: btintel: Add FSEQ support to the Intel BT driver
-Date: Mon, 21 Dec 2026 13:54:45 +0530
-Message-ID: <20261221082445.201586-1-aluvala.sai.teja@intel.com>
+Subject: [PATCH v2] Bluetooth: btintel: Add FSEQ support to the Intel BT driver
+Date: Mon, 21 Dec 2026 14:33:26 +0530
+Message-ID: <20261221090326.235024-1-aluvala.sai.teja@intel.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221082445.201586-1-aluvala.sai.teja@intel.com>
+References: <20261221082445.201586-1-aluvala.sai.teja@intel.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -101,13 +104,22 @@ in the pack and the selected image to help diagnose failures.
 
 Signed-off-by: Sai Teja Aluvala <aluvala.sai.teja@intel.com>
 ---
- drivers/bluetooth/btintel.c      | 353 ++++++++++++++++++++++++++++---
+v2:
+- Latch fseq_exec_result in btintel_wait_fseq_execution() so the logged
+  value matches the one that decided the result.
+- Flush rx_work and purge rx_skb_q before retrying the firmware download
+  in btintel_pcie_setup(), so a late FSEQ executed event from the failed
+  attempt cannot complete the next one.
+
+v1: Initial patch.
+
+ drivers/bluetooth/btintel.c      | 355 ++++++++++++++++++++++++++++---
  drivers/bluetooth/btintel.h      |  12 ++
- drivers/bluetooth/btintel_pcie.c |  47 ++++
- 3 files changed, 387 insertions(+), 25 deletions(-)
+ drivers/bluetooth/btintel_pcie.c |  52 +++++
+ 3 files changed, 394 insertions(+), 25 deletions(-)
 
 diff --git a/drivers/bluetooth/btintel.c b/drivers/bluetooth/btintel.c
-index fc147773c201..56a0c2194a5f 100644
+index fc147773c201..31b854bb73d6 100644
 --- a/drivers/bluetooth/btintel.c
 +++ b/drivers/bluetooth/btintel.c
 @@ -74,6 +74,17 @@ struct btintel_bpmo {
@@ -312,7 +324,7 @@ index fc147773c201..56a0c2194a5f 100644
  	if (err < 0) {
  		if (err == -EALREADY) {
  			/* Firmware has already been loaded */
-@@ -3960,6 +4045,200 @@ static int btintel_try_load_unlocker(struct hci_dev *hdev,
+@@ -3960,6 +4045,202 @@ static int btintel_try_load_unlocker(struct hci_dev *hdev,
  	return 0;
  }
  
@@ -418,6 +430,7 @@ index fc147773c201..56a0c2194a5f 100644
 +static int btintel_wait_fseq_execution(struct hci_dev *hdev)
 +{
 +	struct btintel_data *data = hci_get_priv(hdev);
++	u8 result;
 +	int err;
 +
 +	err = btintel_wait_on_flag_timeout(hdev, INTEL_FSEQ_EXECUTING,
@@ -429,9 +442,10 @@ index fc147773c201..56a0c2194a5f 100644
 +		return err == -EINTR ? err : -ETIMEDOUT;
 +	}
 +
-+	if (READ_ONCE(data->fseq_exec_result) != BTINTEL_FSEQ_EXECUTED_SUCCESS) {
++	result = READ_ONCE(data->fseq_exec_result);
++	if (result != BTINTEL_FSEQ_EXECUTED_SUCCESS) {
 +		bt_dev_err(hdev, "FSEQ execution failed (result 0x%02x)",
-+			   READ_ONCE(data->fseq_exec_result));
++			   result);
 +		return -EIO;
 +	}
 +
@@ -513,7 +527,7 @@ index fc147773c201..56a0c2194a5f 100644
  int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
  				 struct intel_version_tlv *ver)
  {
-@@ -4001,6 +4280,17 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
+@@ -4001,6 +4282,17 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
  	/* Resolve UEFI variable trust before DSBR and SAR consume them */
  	btintel_get_guid_lock_status(hdev);
  
@@ -531,7 +545,7 @@ index fc147773c201..56a0c2194a5f 100644
  	/* Legacy unlocker flow (BlazarI / BlazarIW / BlazarU / Gale Peak):
  	 * Boot ROM -> unlocker.sfi -> IML -> OPFW
  	 *
-@@ -4057,6 +4347,19 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
+@@ -4057,6 +4349,19 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
  			return err;
  	}
  
@@ -599,7 +613,7 @@ index 750b563d1a7c..8b437992e3e4 100644
  
  #define btintel_set_flag(hdev, nr)					\
 diff --git a/drivers/bluetooth/btintel_pcie.c b/drivers/bluetooth/btintel_pcie.c
-index ee92e889458d..4ecf0b7868fc 100644
+index ee92e889458d..02ebefc7ef98 100644
 --- a/drivers/bluetooth/btintel_pcie.c
 +++ b/drivers/bluetooth/btintel_pcie.c
 @@ -192,6 +192,12 @@ struct btintel_pcie_fwtrigger_evt {
@@ -677,6 +691,18 @@ index ee92e889458d..4ecf0b7868fc 100644
  			case 0x02:
  				/* When switching to the operational firmware
  				 * the device sends a vendor specific event
+@@ -5114,6 +5161,11 @@ static int btintel_pcie_setup(struct hci_dev *hdev)
+ 		btintel_pcie_dump_debug_registers(hdev);
+ 		btintel_pcie_disable_interrupts(data);
+ 		btintel_pcie_synchronize_irqs(data);
++		/* Drop events of the failed attempt, e.g. a late FSEQ executed
++		 * event, so they cannot complete the next download.
++		 */
++		flush_work(&data->rx_work);
++		skb_queue_purge(&data->rx_skb_q);
+ 		err = btintel_pcie_reset_bt(data);
+ 		if (err) {
+ 			bt_dev_err(hdev, "Failed to do shr reset: %d", err);
 -- 
 2.53.0
 
