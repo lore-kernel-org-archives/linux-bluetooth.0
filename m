@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874253;
-	b=H36e2guDEXF2+6l9Js3nVVY5EL9nnokORagDHIJOJoPaVVBV/y4pYjvZMz+tIqDtRC3Q
-	 q4GKLsbk3VNzG0YL9uqBWm954Owhni4mkpoJrMHE9IKxy+Es2Na4MUy5cgsJ9KDWm4h7u
-	 lv0D2bCbcT3LKmslCFdC9ArzmBDsRnl2xUW6kRuysqRO0UPJUMlsibGJT0GhVWagsOi0K
-	 xdnvlUukykcGU5ObjpAx/Xo7+x71YibHI7OzPUzvG7kgiU744S5VAu+GFqgpGuPTI90nR
-	 LX5p7VmUBaITwSkjnudK2GfdXxgBFvTLpzbljpJ/QE9ZAKpT5XB5ec90bRS0aZcVSOg==
+	t=1797874417;
+	b=ChBy1KLxCjPMtUqIi1Ggdh9hkoT9hcezbvhVNRLp2mGyXOAo4O8YjG405MNrHpiUs3BP
+	 K7VJEXf1EZqmiIw3AO9nHu7y1baHGLyQdCXhkNw+xT+N/E7Z7XbB/irT1sou1I4tT+3hE
+	 FFflEdo1lVLsud/2u+aha5wmj7DM2ZqjbjLrq393HJR6VAKGHn5MMGxPP/CrSS2rsv/yz
+	 4euZTdRj1wuqgqwPdQbfFxOaycc58mqyJCuOT42dS8UWn46MlS4EuEn9JdeaQ0Ft4gD6x
+	 oTeYLe/GnAHrv6NS7pvmPd5XpEg4tsJtjeuhz7DEmEXV5fN9aDdgV7MzDNUx80v5pmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874253;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874417;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=CP4BZuUgPPEdHc3woy1+qBUWyhaqBviR8Et3v8ojqqg=;
-	b=ymWqKpdoX4ZyuVe04GG8hXYugUiFwrbGwpnKhZmsownCaAsEZDc+Sh22SDh42oE2EAHy
-	 eWf4pcQm/ufn70B+MgbCM5b6kUspvp8H9iOInL0yTk3bpTZdNEU9Vd/w26NejKoASRXwV
-	 /lgrnuDqvZNTZrnl9v6XlBFxiRb71wIqVkcaI36X44ATcsBPbqL6mxqSCr5INw5G59+9A
-	 dGKvjkoQgtua3WkLYwZZlMVwJxsmiesgpywqtDauMelSKYM1xfFXq8SMPPsgZaGWZEm/q
-	 i2iMBjwxVBDeE5c1QMrnMUfzZFpQsjGzoZyephgTzXVAWDrWhKq18onphycMVWcCaSQ==
+	bh=95e+w5UUbbov374+8T7Q4/kRPhL9XPNnmUAbp3WfMUo=;
+	b=VA5RY25ZtHOtdWJ9jr403YyCk6/9Wgq0QUD6rJe11wR3Ti37tUViONfpg3M1MYPgqaZg
+	 gI3Hjc9fjuskWRd69bctYg+GshWcA3NThqWg+bWnfdtxB9C8EoWqStDpno+urJRJimkCW
+	 s3uMSRL27kfW9lKwYSIhWoGhlzs5Ag9uOHMLQyER+UiPds3ck7XISZ1sfVRt0jz/YH5Y+
+	 Ee30310bqJsx2pepbVpXmuvKbqWhnFFCuWzlr0eqhaNR3zhf46HpcK8ABn3jjmTfoY9xm
+	 MAPOUXdYxpJa4NMoWN9k2UN+LNB4Z8rW33gxKr9qe7n7SQ5ISvEP8ayZ33OY8MzrK0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ji+7AMEI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaysMkkh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C75136098ADF;
-	Mon, 21 Dec 2026 17:30:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9726607C8A3;
+	Mon, 21 Dec 2026 17:33:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ji+7AMEI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 659F21F00AE8;
-	Mon, 21 Dec 2026 17:30:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaysMkkh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38BF01F000DB;
+	Mon, 21 Dec 2026 17:33:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874253;
-	bh=CP4BZuUgPPEdHc3woy1+qBUWyhaqBviR8Et3v8ojqqg=;
+	s=k20260515; t=1797874417;
+	bh=95e+w5UUbbov374+8T7Q4/kRPhL9XPNnmUAbp3WfMUo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ji+7AMEII63tv1LijHBquLkFJdszo8zhaQxI0+tH9w5NNEGjX5nSYasKBfAUAOtWP
-	 zkf4QlHIoT3OEWqnZlsPE0AA4ZYqrXR0xweIBaLOfz+6bK39uni/qIF4AolG8XhsI/
-	 ii32f5t9MgERbfu6TAT30VfABMVOdrN+XIcqxzyQI70x0DrZxCJbBOhFcquHrbOAgK
-	 SOZqWbuIiCoXmpXnyaRaL6mjcUf6SnoLV1f1d2NBSL67e5Pmovz4KHH1odnD9FzENp
-	 ozy/pS9ZA8DMXvKVkdCIE8O9EcBEXNwtLC8KA8/Bh7Mm8FAHcUFhcvWTNP5onjLzes
-	 XywnAN/ITyqng==
+	b=IaysMkkh8qlN85PKze50lwHPK0sMYJDhOxYRL/TFpc6uGQAJEDSxhK/1e0+AmosLF
+	 oIpXqGLZO3ttooTBqTiqGNV03hQqP4TpUbV4AigQygAv2vwV1FJCLbVH2Ub9m/9LiP
+	 rsf5NrQHUuGbh7TaeqR4AOzfongOmg51ugpiuAq0EYf9RL8Xa/Y53QSvs4JNiyJNi5
+	 K7yDCTz0SvZtjCjDYxTPabgBBiBnD6Q5cdI0lrcocLjKCoRBTFKiKkqFfjGn3VDxjT
+	 /NLY/T+e+OUqEeB8g6S5/Ip0n5rwxw93SR1biOtWZx2fGU/ap+CF1C+B4DtZoD60di
+	 vy9+qk86oeECg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Catherine L <catherine.l@intel.com>,
+Cc: Shuai Zhang <shuai.zhang@oss.qualcomm.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
 	marcel@holtmann.org,
@@ -51,9 +51,9 @@ Cc: Catherine L <catherine.l@intel.com>,
 	luiz.dentz@gmail.com,
 	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] Bluetooth: btusb: Add support for Intel Otter Peak2 (OrP2)
-Date: Mon, 21 Dec 2026 11:57:59 -0500
-Message-ID: <20261221171316.1184659-564-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] Bluetooth: hci_qca: Reopen the UART after enabling QCA2066
+Date: Mon, 21 Dec 2026 11:59:25 -0500
+Message-ID: <20261221171316.1184659-650-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,165 +72,460 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Catherine L <catherine.l@intel.com>
+From: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
 
-[ Upstream commit 69bf0c2b348ff9da580cba5b6a15d0c125a449f3 ]
+[ Upstream commit a57a255ce204b51327ac4e840a7726b0ab9a1942 ]
 
-$ lsusb
-Bus 003 Device 003: ID 8087:0043 Intel Corp.
+QCA2066 does not reopen the UART after the controller is enabled, which
+causes RX/TX out-of-sync errors. The UART has to be reopened once the
+controller is powered on.
 
-$ cat /sys/kernel/debug/usb/devices
-T:  Bus=03 Lev=01 Prnt=01 Port=09 Cnt=02 Dev#=  3 Spd=12   MxCh= 0
-D:  Ver= 2.01 Cls=e0(wlcon) Sub=01 Prot=01 MxPS=64 #Cfgs=  1
-P:  Vendor=8087 ProdID=0043 Rev= 0.00
-C:* #Ifs= 2 Cfg#= 1 Atr=e0 MxPwr=100mA
-I:* If#= 0 Alt= 0 #EPs= 3 Cls=e0(wlcon) Sub=01 Prot=01 Driver=btusb
-E:  Ad=81(I) Atr=03(Int.) MxPS=  64 Ivl=1ms
-E:  Ad=02(O) Atr=02(Bulk) MxPS=  64 Ivl=0ms
-E:  Ad=82(I) Atr=02(Bulk) MxPS=  64 Ivl=0ms
-I:* If#= 1 Alt= 0 #EPs= 2 Cls=e0(wlcon) Sub=01 Prot=01 Driver=btusb
-E:  Ad=03(O) Atr=01(Isoc) MxPS=   0 Ivl=1ms
-E:  Ad=83(I) Atr=01(Isoc) MxPS=   0 Ivl=1ms
+qca_regulator_init() already enables the controller and then reopens the
+UART, but QCA2066 does not go through it. QCA2066 was added with its own
+SoC type and handled in the default case.
 
-Signed-off-by: Catherine L <catherine.l@intel.com>
+Let QCA2066 go through qca_regulator_init() as well, and handle it in the
+other places that check the SoC type in the same way. This also applies
+the baudrate switching, flow control, shutdown and probe handling of
+those chips to QCA2066. btqca.c checks the SoC type in the same way, so
+the firmware version is also shown in the log.
+
+Signed-off-by: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This should be backported to 7.3.y. It adds one USB ID to an existing
-Intel table, and without it Intel Otter Peak 2 Bluetooth doesn't work at
-all on this tree.
+**Backport `a57a255ce204` to the checked-out v7.3.6 tree, together with
+its follow-up `45e28b01e4d0`.** This tree recognizes QCA2066, but its
+power-on path can assert `BT_EN` and return without reopening the UART.
+The author reports RX/TX synchronization errors on that hardware. The
+candidate routes QCA2066 through the existing power-on sequence that
+reopens the port. The follow-up handles the case where that reopen
+fails. Both patches applied cleanly in order and the affected driver
+objects compiled. [Local power-on path](/home/sasha/linux-
+cve/drivers/bluetooth/hci_qca.c:1843) · [Upstream series](https://lore.k
+ernel.org/all/20261110092929.234617-1-shuai.zhang@oss.qualcomm.com/)
 
-**What it fixes.** In 7.3.6, `8087:0043` has no explicit entry, so it
-matches the catch-all Intel entry with `BTUSB_IGNORE`
-(`drivers/bluetooth/btusb_main.c:521-522`). `btusb_probe()` then returns
-`-ENODEV` (`btusb_main.c:4212-4213`). The patch adds the ID with
-`BTUSB_INTEL_COMBINED`, the same flags as its neighbours, so the
-existing Intel setup path picks the device up.
+### Phase 1 — Commit message
 
-**Phase 1: commit message**
-- Record: subsystem `Bluetooth: btusb:`; verb "Add support"; adds Intel
-  Otter Peak2 USB ID 8087:0043.
-- Record: tags are the author's SoB and the Bluetooth maintainer's SoB
-  (Luiz von Dentz). No Reported-by, Tested-by, Link, Fixes or Cc:
-  stable.
-- Record: the body is only `lsusb` and the debugfs USB device dump,
-  which shows `Driver=btusb` bound, so it was run on real hardware. The
-  interface list shows only alternate setting 0, so the device does not
-  use the newer Bulk Serialization Mode.
-- Record: this is a new-device-ID patch, not a disguised bug fix.
+- **1.1 Record:** Subsystem `Bluetooth: hci_qca`. Action `Reopen`. The
+  claimed intent is to synchronize the host UART with QCA2066 after
+  controller power-on.
+- **1.2 Record:** The commit has exactly two trailers, `Signed-off-by:
+  Shuai Zhang <shuai.zhang@oss.qualcomm.com>` and `Signed-off-by: Luiz
+  Augusto von Dentz <luiz.von.dentz@intel.com>`. The reviewer’s
+  suggested `Fixes:` tag appears in the mailing-list discussion.
+- **1.3 Record:** The author reports RX/TX out-of-sync errors and
+  attributes them to QCA2066 taking the default SoC branch. Earlier
+  submissions identify RTS/CTS as the signals involved. The commit gives
+  no affected version, failure rate, crash trace, or reproducer.
+  [Original submission](https://lore.kernel.org/all/20261015092224.26215
+  8-1-shuai.zhang@oss.qualcomm.com/)
+- **1.4 Record:** This is an explicit hardware bug fix. The important
+  operation is the port reopen after enabling the controller. The
+  firmware-version log is a secondary change.
 
-**Phase 2: diff**
-- Record: one line added to `quirks_table[]` in btusb; no code logic
-  changes.
-- Record: before the patch the device is ignored by btusb. After it, the
-  device goes through `btintel_configure_setup()` and the Intel
-  send/reset hooks (`btusb_main.c:4360-4378`).
-- Record: falls under the hardware ID exception. The line is obviously
-  correct and only affects this one device.
+### Phase 2 — Diff analysis
 
-**Phase 3: git history**
-- Record: upstream commit is 69bf0c2b348ff, released in v7.4-rc1 and not
-  in v7.3. The surrounding Intel table, including the 0x0040 Lizard Peak
-  2 entry, already exists in this tree.
-- Record: there is a follow-up, 5ba2dc0439c62 ("annotate Intel Otter
-  Peak 2 USB ID"). It carries a `Fixes:` tag but only moves the line and
-  rewrites the comment, so it is optional.
-- Record: no prerequisites. The only non-merge btintel commit between
-  v7.3 and the OrP2 commit is a btintel_pcie change, which doesn't touch
-  the USB path. The other btintel deltas reached the OrP2 base through
-  netdev merges, and 7.3.6 already has all of them plus one more
-  (`btintel: Zero version data before parsing TLVs`).
-- Record: Bulk Serialization Mode (c2163c83e76b9) came just before this
-  commit but isn't needed, because the device has no alternate setting
-  1.
-- Record: the author is an Intel Bluetooth contributor with other
-  btintel/btintel_pcie ID patches.
+**2.1 Record:** `drivers/bluetooth/hci_qca.c` gains 13 lines and
+`drivers/bluetooth/btqca.c` gains one. All 14 additions select existing
+behavior for `QCA_QCA2066`, across nine functions in one driver family.
+There are no deletions. [Upstream
+diff](https://git.kernel.org/bluetooth/bluetooth-next/c/a57a255ce204)
 
-**Phase 4: mailing list**
-- Record: v1 → v2, both 2026-09-02; v2 is what was applied. Paul
-  Menzel's review was only about ordering, the comment and the author
-  name format; Luiz insisted on the 80-column limit. No objections to
-  the change itself, and it was applied to bluetooth-next by the
-  maintainer.
-- Record: no stable discussion found on lore. The only hit for "Otter
-  Peak" on the stable list was an unrelated Qualcomm "otter" device
-  tree.
+**2.2 Record:** The following covers each changed branch, including the
+paired setup, flow-control, and probe changes.
 
-**Phase 5: code paths**
-- Record: the only path is `btusb_probe()`, then the Intel combined
-  setup in `btintel`, when this device is enumerated. Nothing else is
-  affected.
+| Function | Effect on QCA2066 |
+|---|---|
+| `qca_power_on` | The default path optionally asserts `BT_EN` and waits
+150 ms. The new path calls `qca_regulator_init()`, which handles power,
+pulses `BT_EN` when present, sets the initial speed, and finishes with
+`qca_port_reopen()`. |
+| `qca_set_baudrate` | The settling delay after sending the controller’s
+baud-rate command changes from 300 ms to 1–10 ms. |
+| `qca_check_speeds` | Validation now accepts either configured speed.
+Previously it required both initial and operating speeds. |
+| `qca_set_speed` | Two additions disable hardware flow control and
+deassert RTS around the operating-speed change, then restore both on the
+common exit path, including on error. |
+| `qca_setup` | Two additions move the SoC-version read ahead of the
+operating-speed change and skip the later read. The early branch also
+applies the board-address quirk when indicated and marks the controller
+AOSP-capable when configured. |
+| `qca_uart_setup` | After HCI reset, setup requests and logs the
+firmware build information. A failed query returns an error from this
+function. |
+| `qca_power_off` | On the GPIO-managed path, shutdown deasserts
+`BT_EN`, waits 100 ms, disables managed power resources, and samples
+`SW_CTRL` when available. |
+| `qca_serdev_probe` | Four additions allocate `bt_power`, select the
+power-sequencer or regulator/GPIO path, handle an absent enable GPIO,
+and propagate errors acquiring `SW_CTRL`. The regulator path also
+changes how the optional sleep clock is acquired and enabled. |
+| `qca_serdev_remove` | Removal calls `qca_power_off()` when `vregs_on`
+is set, before unregistering the UART device. |
 
-**Phase 6: this tree**
-- Record: `git describe` gives v7.3.6. In this tree `btusb.c` has been
-  renamed to `btusb_main.c` (10ed5a995f9f8, carried as a dependency of
-  another backport). With the path adjusted, the patch applies cleanly
-  (`git apply --check`, hunk at offset -2). `git am -3` rename detection
-  should handle it as well.
-- Record: no equivalent change is already in this tree.
+- **2.3 Record:** The defect is hardware sequencing. `qca_port_reopen()`
+  closes and reopens the serial device and restores flow control. Its
+  existing comment identifies RTS/CTS synchronization as the reason. The
+  probe allocation matters because `qca_regulator_init()` dereferences
+  `bt_power`. [Reopen and regulator helpers](/home/sasha/linux-
+  cve/drivers/bluetooth/hci_qca.c:1748)
+- **2.4 Record:** Reusing the existing sequence is a direct fix. The
+  main regression concern is a failed reopen leaving the port closed
+  while the driver still considers it ready. The companion fixes that.
+  The shorter baud-rate delay, clock handling, and mandatory firmware
+  query also expand what needs hardware validation. [Companion
+  patch](https://git.kernel.org/bluetooth/bluetooth-next/c/45e28b01e4d0)
 
-**Phases 7–8: impact and risk**
-- Record: peripheral driver area, but these are Intel Bluetooth chips on
-  Wildcat Lake laptops.
-- Record: the trigger is every boot on that hardware. Without the patch
-  Bluetooth is missing entirely; with it the risk is close to zero,
-  since only devices with this exact VID:PID are affected.
+### Phase 3 — Git history
 
-**Phase 9: stable rules**
-1. Obviously correct and tested: PASS (one table line, run on hardware).
-2. Real user-facing problem: PASS (Bluetooth unusable on OrP2).
-3. Importance: PASS under the device-ID exception.
-4. Small: PASS (1 line).
-5. No new features or APIs: PASS (device ID only).
-6. Applies to this tree: PASS once the path is adjusted to
-   `btusb_main.c`.
+- **3.1 Record:** Blame and the original diff identify `a7f8dedb4be2` as
+  the introduction. It added the QCA2066 enum and DT/ACPI matches while
+  leaving power-on in the default branch. Ancestry places it in v6.7-rc1
+  and v6.7, after v6.6. It is an ancestor of local `HEAD`. Later commit
+  `f29bc37dfc4a` rearranged the chipset definitions.
+- **3.2 Record:** The candidate has no `Fixes:` trailer. Bartosz
+  Golaszewski suggested `a7f8dedb4be2` in review, independently matching
+  the history. Intervening QCA2066 changes cover capabilities, firmware
+  handling, and board ID. The omission remains visible at `HEAD`.
+  [Reviewer’s reply](https://lore.kernel.org/all/au5qgd73yj54e4xvesadrue
+  bszqujclc7ltv4ikrzcbppnbakv@lld7zw5aug3z/)
+- **3.3 Record:** Recent file history includes `4e93c65f8782`, which
+  guards serial writes during power-off, and `bdea21b3be43`, which logs
+  the firmware build version. Neither supplies the missing power-on
+  reopen. The candidate was patch 1 of 2.
+- **3.4 Record:** Shuai Zhang is a recurring contributor to this driver.
+  The path-limited author history includes WCN7850 power control
+  (`7b75867803a8`) and QCA restart handling (`fa21e86caba2`). The local
+  Bluetooth driver maintainers are Marcel Holtmann and Luiz Augusto von
+  Dentz. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:4750)
+- **3.5 Record:** All symbols and helpers required by patch 1 exist
+  locally. It applies and compiles independently. Patch 2,
+  `45e28b01e4d0`, addresses the existing failed-reopen error path that
+  patch 1 makes reachable during QCA2066 power-on. That safeguard is
+  absent locally.
 
-**Verification**
-- [Phase 1] Read 69bf0c2b348ff in origin/master: one-line table
-  addition; tags as above.
-- [Phase 2] `btusb_main.c:521-522` (Intel catch-all with `BTUSB_IGNORE`)
-  and `:4212` (`return -ENODEV`) confirm the device is currently
-  rejected.
-- [Phase 3] `git merge-base --is-ancestor`: the commit is in v7.4-rc1,
-  not in v7.3.
-- [Phase 3] `git log v7.3..69bf0c2b348ff` on the btintel/btusb files
-  shows no needed prerequisites. `git diff v7.3 HEAD` vs `git diff v7.3
-  69bf0c2b348ff` on btintel shows HEAD is a superset.
-- [Phase 3] Read 5ba2dc0439c62: cosmetic reorder and comment only.
-- [Phase 4] `b4 dig -a`: v1 and v2 found; read the v2 thread and the v1
-  reviews; patchwork-bot confirms it was applied to bluetooth-next.
-- [Phase 4] lei search of linux-bluetooth and stable for "Otter Peak":
-  no objections and no stable thread.
-- [Phase 6] `git apply --check` with the path rewritten: applies
-  cleanly.
-- UNVERIFIED: which Intel hardware variant OrP2 reports. The patch was
-  run against a btintel USB setup path that 7.3.6 already fully
-  contains, so this tree should handle it the same way.
+### Phase 4 — Mailing-list evidence
 
-I left the lore download directory `/tmp/orp2-dig` in place because a
-safety check blocked removing it. You can run `rm -r /tmp/orp2-dig`
-yourself.
+- **4.1 Record:** `b4 dig` matched v4 patch 1 by exact patch ID. `b4 dig
+  -a` returned v4. The cover letter and earlier threads establish v1
+  through v4. V1 reopened inside the default path, v2 used a separate
+  QCA2066 case, v3 added failed-reopen protection, and v4 reused
+  `qca_regulator_init()`. The author explicitly asked reviewers to hold
+  v3 for revision. The latest submission I found was v4, with no
+  outstanding objection in its thread. [V3 discussion](https://lore.kern
+  el.org/all/20261028111839.2148515-1-shuai.zhang@oss.qualcomm.com/) ·
+  [V4 cover letter](https://lore.kernel.org/all/20261110092929.234617-1-
+  shuai.zhang@oss.qualcomm.com/)
+- **4.2 Record:** `b4 dig -w` confirmed that both Bluetooth maintainers,
+  Bartosz Golaszewski, `linux-bluetooth`, `linux-arm-msm`, and `linux-
+  kernel` received the patch. Golaszewski gave a series-level `Reviewed-
+  by`. BlueZ CI reported passes for kernel builds, 32-bit and LLVM
+  builds, sparse, warnings, and test-runner setup. [Series review](https
+  ://lore.kernel.org/all/yoohpncycrbpxufelwjsa3le5sha5um2jhajprv5qjwbfol
+  z2d@kqdywa5qlivb/) · [CI results](https://lore.kernel.org/all/6af2fe30
+  .95e3f73a.2f341e.982b@mx.google.com/)
+- **4.3 Record:** The author’s submission is the hardware problem report
+  I could verify. I found no separate affected-user count, hardware test
+  result, or syzbot report.
+- **4.4 Record:** V2 review raised the risk of closing the port again
+  after a failed reopen. Patch 2 tracks the actual open state and guards
+  the serial flush. This is the technical reason to carry the pair. [V2
+  review](https://lore.kernel.org/all/CAMRc=Mc_8kt5aU8L_qOxuKCOzVAf5iCQB
+  T8TKG5LYjT0QwaE9Q@mail.gmail.com/) · [Patch 2](https://lore.kernel.org
+  /all/20261110092929.234617-3-shuai.zhang@oss.qualcomm.com/)
+- **4.5 Record:** Searches of the stable archive by subject and
+  synchronization symptom found no matching discussion. The retrieved
+  review threads contain a suggested `Fixes:` tag and no explicit stable
+  nomination.
+
+### Phase 5 — Code semantics
+
+- **5.1 Record:** The nine modified functions are listed in Phase 2. No
+  function is added.
+- **5.2 Record:** Serdev registers `qca_serdev_probe` and
+  `qca_serdev_remove` as callbacks. `qca_setup()` calls
+  `qca_check_speeds()`, `qca_power_on()`, `qca_set_speed()`, and
+  `qca_uart_setup()`. `qca_regulator_init()` also calls
+  `qca_set_speed()`, which calls `qca_set_baudrate()` for an operating-
+  speed change. Callers of `qca_power_off()` include setup-error
+  recovery, protocol close, HCI shutdown, and removal. [Driver
+  setup](/home/sasha/linux-cve/drivers/bluetooth/hci_qca.c:1911)
+- **5.3 Record:** The significant callees are the serdev open/close
+  operations, the power and GPIO helpers, `hci_uart_set_flow_control()`,
+  and the controller version/build-info commands. The flow-control
+  helper explicitly sets both hardware flow control and RTS on serdev.
+  [Flow-control implementation](/home/sasha/linux-
+  cve/drivers/bluetooth/hci_ldisc.c:335)
+- **5.4 Record:** HCI device open reaches `hci_dev_init_sync()` →
+  `hci_dev_setup_sync()` → `hci_uart_setup()` → `qca_setup()` →
+  `qca_power_on()`. Device registration queues power-on work. Userspace
+  can also reach open through `HCIDEVUP`, which checks `CAP_NET_ADMIN`.
+  This is a normal controller-initialization path. [HCI
+  setup](/home/sasha/linux-cve/net/bluetooth/hci_sync.c:5319) · [UART
+  callback](/home/sasha/linux-cve/drivers/bluetooth/hci_serdev.c:178) ·
+  [Ioctl permission check](/home/sasha/linux-
+  cve/net/bluetooth/hci_sock.c:1136)
+- **5.5 Record:** WCN6855 already follows the corresponding power-on,
+  speed, setup, probe, and teardown branches. QCA2066 also has existing
+  firmware-specific handling. The candidate retains that handling.
+
+### Phase 6 — Applicability to this checkout
+
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, commit
+  `1a0388846138`. Both the `qcom,qca2066-bt` and `QCOM2066` matches
+  exist. The local power-on switch omits QCA2066. The tree also contains
+  an Arduino Monza board description with this controller on an enabled
+  UART, an enable GPIO, and a sleep clock. [Local match
+  table](/home/sasha/linux-cve/drivers/bluetooth/hci_qca.c:2782) ·
+  [Board description](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts:566)
+- **6.2 Record:** `git apply --check` passed with line offsets only. In
+  an isolated copy of v7.3.6, the candidate compiled with QCA UART
+  support enabled. The companion then applied cleanly and the combined
+  driver objects compiled.
+- **6.3 Record:** The path-limited history search and direct inspection
+  found no equivalent fix. Local `qca_setup()` still retries by closing
+  and opening serdev, and local `hci_uart_flush()` still flushes the
+  serial device before checking `HCI_UART_PROTO_READY`. [Retry
+  path](/home/sasha/linux-cve/drivers/bluetooth/hci_qca.c:2058) · [Flush
+  path](/home/sasha/linux-cve/drivers/bluetooth/hci_serdev.c:94)
+
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** **PERIPHERAL** by affected population. The change is
+  specific to the Qualcomm Bluetooth UART driver and QCA2066.
+- **7.2 Record:** The subsystem is active. The last 20 local
+  `drivers/bluetooth/` commits include QCA firmware handling, USB packet
+  ordering, and multiple driver fixes. The QCA2066 omission itself dates
+  to the original device support.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** Users of UART-attached QCA2066 controllers with
+  `CONFIG_BT_HCIUART_QCA` are affected. That option depends on HCI UART
+  and serdev support. [Driver Kconfig](/home/sasha/linux-
+  cve/drivers/bluetooth/Kconfig:241)
+- **8.2 Record:** The trigger is controller initialization after power-
+  on. The driver takes the affected branch whenever it runs that
+  sequence for QCA2066. How often this produces observable errors on
+  hardware is unverified. The direct userspace power-up path examined
+  requires `CAP_NET_ADMIN`.
+- **8.3 Record:** **MEDIUM for the documented symptom.** The author
+  reports loss of UART synchronization during bring-up. Setup can retry
+  and ultimately return an error, making Bluetooth unavailable if
+  initialization fails. The number of devices that exhaust retries is
+  unknown.
+- **8.4 Record:** **High benefit for the affected hardware, low-to-
+  moderate regression risk.** The fix reaches a real board configuration
+  and the changes are limited to one SoC. The companion addresses the
+  concrete error-path concern. Remaining hardware uncertainties are the
+  shorter baud-rate delay, sleep-clock behavior, and firmware response
+  to the new build-info request.
+
+### Phase 9 — Decision
+
+- **9.1 Record:** The evidence for backporting is the reported hardware
+  failure, the verified omission in v7.3.6, an existing helper that
+  performs the required sequence, series review, passing CI, and
+  successful local application and compilation. The evidence for caution
+  is the additional QCA2066 behavior changed alongside the reopen and
+  the need to cover reopen failure. Hardware success rate and firmware
+  coverage remain unverified.
+- **9.2 Record:** The six requested stable criteria are assessed below.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The sequence reaches the
+documented reopen helper. Series review, upstream CI, and local object
+builds passed. Physical QCA2066 validation is unverified. |
+| Fixes a real user-affecting bug | PASS | The author reports RX/TX
+synchronization errors. The local driver follows the identified faulty
+path. |
+| Important issue | PASS | Reliable Bluetooth controller bring-up is a
+functional hardware requirement. |
+| Small and contained | PASS | 14 added lines across two Qualcomm
+Bluetooth files, all gated on QCA2066. |
+| No new feature or API | PASS | It selects existing driver behavior for
+supported hardware. |
+| Applies to this tree | PASS | Candidate and companion applied in
+sequence without edits and compiled on v7.3.6. |
+
+- **9.3 Record:** The hardware-workaround exception applies. QCA2066
+  already has a driver, match entries, and an in-tree board user.
+- **9.4 Record:** Include the candidate for this checkout and carry
+  `45e28b01e4d0` immediately afterward so a failed reopen is handled
+  safely.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Resolved the exact non-merge commit on `origin/master`. Read its
+complete message and trailers and compared them with the supplied
+candidate. |
+| 2 | Inspected the per-file numstat, every diff hunk, and the
+surrounding functions. Counted 14 added code lines and 84 unchanged
+context lines in the standard three-line-context diff. |
+| 3 | Ran targeted blame on power-on, firmware setup, and QCA2066 device
+data. Inspected the introduction, later chipset reordering, author
+history, file history, and maintainer entries. Ancestry checks verified
+the introduction in v6.7-rc1, v6.7, and local `HEAD`. |
+| 4 | Ran `b4 dig` with the default lookup, `-a`, `-w`, and `-m`.
+Retrieved and read v1–v4, review replies, and CI results. Direct web
+fetches failed, but `b4` retrieved the threads. A stable-list control
+query returned messages, while the candidate-specific stable queries
+returned no matches. |
+| 5 | Semcode was unavailable. Traced function references, callback
+registration, flow control, HCI setup, teardown, and the userspace
+permission check directly in source. |
+| 6 | Verified the tag, Makefile version, match tables, board DTS,
+missing power-on case, and clean patch application. Initial builds of
+the isolated source copy lacked build-support files. After adding those
+files from the same `HEAD`, the candidate’s two objects compiled, then
+all three objects touched by the pair compiled. The reviewed checkout’s
+driver files remained unchanged. |
+| 7 | Read the Bluetooth entries in `MAINTAINERS` and the 20 most recent
+local commits under `drivers/bluetooth/`. |
+| 8 | Checked the Kconfig dependencies, board wiring, setup retry path,
+firmware-query error return, sleep-clock handling, and companion’s port-
+state guards. Physical QCA2066 behavior, failure frequency, and
+affected-user count remain **unverified**. |
+| 9 | Compared those results with the checked-out stable rules,
+including their explicit hardware-quirk provision. |
 
 **YES**
 
- drivers/bluetooth/btusb_main.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/bluetooth/btqca.c   |  1 +
+ drivers/bluetooth/hci_qca.c | 13 +++++++++++++
+ 2 files changed, 14 insertions(+)
 
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index f7a7e96a50131..700339f9538b5 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -504,6 +504,7 @@ static const struct usb_device_id quirks_table[] = {
- 	{ USB_DEVICE(0x8087, 0x0037), .driver_info = BTUSB_INTEL_COMBINED },
- 	{ USB_DEVICE(0x8087, 0x0038), .driver_info = BTUSB_INTEL_COMBINED },
- 	{ USB_DEVICE(0x8087, 0x0039), .driver_info = BTUSB_INTEL_COMBINED },
-+	{ USB_DEVICE(0x8087, 0x0043), .driver_info = BTUSB_INTEL_COMBINED }, /* Otter Peak 2 */
- 	{ USB_DEVICE(0x8087, 0x0040), .driver_info = BTUSB_INTEL_COMBINED }, /* Lizard Peak 2 */
- 	{ USB_DEVICE(0x8087, 0x07da), .driver_info = BTUSB_CSR },
- 	{ USB_DEVICE(0x8087, 0x07dc), .driver_info = BTUSB_INTEL_COMBINED |
+diff --git a/drivers/bluetooth/btqca.c b/drivers/bluetooth/btqca.c
+index 60735b70d89ad..9f54e33e4250f 100644
+--- a/drivers/bluetooth/btqca.c
++++ b/drivers/bluetooth/btqca.c
+@@ -983,6 +983,7 @@ int qca_uart_setup(struct hci_dev *hdev, uint8_t baudrate,
+ 	switch (soc_type) {
+ 	case QCA_WCN3991:
+ 	case QCA_WCN6750:
++	case QCA_QCA2066:
+ 	case QCA_WCN6855:
+ 	case QCA_WCN7850:
+ 		/* get fw build info */
+diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
+index fda05b0403b0c..d693e28427251 100644
+--- a/drivers/bluetooth/hci_qca.c
++++ b/drivers/bluetooth/hci_qca.c
+@@ -1387,6 +1387,7 @@ static int qca_set_baudrate(struct hci_dev *hdev, uint8_t baudrate)
+ 	case QCA_WCN3991:
+ 	case QCA_WCN3998:
+ 	case QCA_WCN6750:
++	case QCA_QCA2066:
+ 	case QCA_WCN6855:
+ 	case QCA_WCN7850:
+ 		usleep_range(1000, 10000);
+@@ -1474,6 +1475,7 @@ static int qca_check_speeds(struct hci_uart *hu)
+ 	case QCA_WCN3991:
+ 	case QCA_WCN3998:
+ 	case QCA_WCN6750:
++	case QCA_QCA2066:
+ 	case QCA_WCN6855:
+ 	case QCA_WCN7850:
+ 		if (!qca_get_speed(hu, QCA_INIT_SPEED) &&
+@@ -1517,6 +1519,7 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
+ 		case QCA_WCN3991:
+ 		case QCA_WCN3998:
+ 		case QCA_WCN6750:
++		case QCA_QCA2066:
+ 		case QCA_WCN6855:
+ 		case QCA_WCN7850:
+ 			hci_uart_set_flow_control(hu, true);
+@@ -1552,6 +1555,7 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
+ 		case QCA_WCN3991:
+ 		case QCA_WCN3998:
+ 		case QCA_WCN6750:
++		case QCA_QCA2066:
+ 		case QCA_WCN6855:
+ 		case QCA_WCN7850:
+ 			hci_uart_set_flow_control(hu, false);
+@@ -1889,6 +1893,7 @@ static int qca_power_on(struct hci_dev *hdev)
+ 	case QCA_WCN3991:
+ 	case QCA_WCN3998:
+ 	case QCA_WCN6750:
++	case QCA_QCA2066:
+ 	case QCA_WCN6855:
+ 	case QCA_WCN7850:
+ 		ret = qca_regulator_init(hu);
+@@ -2011,6 +2016,7 @@ static int qca_setup(struct hci_uart *hu)
+ 	case QCA_WCN3991:
+ 	case QCA_WCN3998:
+ 	case QCA_WCN6750:
++	case QCA_QCA2066:
+ 	case QCA_WCN6855:
+ 	case QCA_WCN7850:
+ 		if (qcadev && qcadev->bdaddr_property_broken)
+@@ -2044,6 +2050,7 @@ static int qca_setup(struct hci_uart *hu)
+ 	case QCA_WCN3991:
+ 	case QCA_WCN3998:
+ 	case QCA_WCN6750:
++	case QCA_QCA2066:
+ 	case QCA_WCN6855:
+ 	case QCA_WCN7850:
+ 		break;
+@@ -2306,6 +2313,7 @@ static void qca_power_off(struct hci_uart *hu)
+ 		break;
+ 
+ 	case QCA_WCN6750:
++	case QCA_QCA2066:
+ 	case QCA_WCN6855:
+ 		gpiod_set_value_cansleep(qcadev->bt_en, 0);
+ 		msleep(100);
+@@ -2460,6 +2468,7 @@ static int qca_serdev_probe(struct serdev_device *serdev)
+ 	case QCA_WCN3991:
+ 	case QCA_WCN3998:
+ 	case QCA_WCN6750:
++	case QCA_QCA2066:
+ 	case QCA_WCN6855:
+ 	case QCA_WCN7850:
+ 		qcadev->bt_power = devm_kzalloc(&serdev->dev,
+@@ -2479,6 +2488,7 @@ static int qca_serdev_probe(struct serdev_device *serdev)
+ 	case QCA_WCN3991:
+ 	case QCA_WCN3998:
+ 	case QCA_WCN6750:
++	case QCA_QCA2066:
+ 	case QCA_WCN6855:
+ 	case QCA_WCN7850:
+ 		if (!device_property_present(&serdev->dev, "enable-gpios")) {
+@@ -2522,6 +2532,7 @@ static int qca_serdev_probe(struct serdev_device *serdev)
+ 
+ 		if (!qcadev->bt_en &&
+ 		    (data->soc_type == QCA_WCN6750 ||
++		     data->soc_type == QCA_QCA2066 ||
+ 		     data->soc_type == QCA_WCN6855 ||
+ 		     data->soc_type == QCA_WCN7850))
+ 			power_ctrl_enabled = false;
+@@ -2530,6 +2541,7 @@ static int qca_serdev_probe(struct serdev_device *serdev)
+ 					       GPIOD_IN);
+ 		if (IS_ERR(qcadev->sw_ctrl) &&
+ 		    (data->soc_type == QCA_WCN6750 ||
++		     data->soc_type == QCA_QCA2066 ||
+ 		     data->soc_type == QCA_WCN6855 ||
+ 		     data->soc_type == QCA_WCN7850)) {
+ 			dev_err(&serdev->dev, "failed to acquire SW_CTRL gpio\n");
+@@ -2614,6 +2626,7 @@ static void qca_serdev_remove(struct serdev_device *serdev)
+ 	case QCA_WCN3991:
+ 	case QCA_WCN3998:
+ 	case QCA_WCN6750:
++	case QCA_QCA2066:
+ 	case QCA_WCN6855:
+ 	case QCA_WCN7850:
+ 		if (power->vregs_on)
 -- 
 2.53.0
 
