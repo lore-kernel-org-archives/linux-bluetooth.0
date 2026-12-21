@@ -1,62 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873484;
-	b=wQ8HUFN6OD4mfS0rI3tjaxoY5WjwqDNUELjkUoPncVEEoNobEpH2Bqf7uph+TPtL/sWi
-	 zOs1dsKdcqWf78PLB1ZaTGETh6rWYXiorAu3OK/z/Dt4vPMHBLXCF6qFz9VsXR8OOSg2y
-	 pw1WUa+nl+hxaEGZ0bGWFp8IP/Yi+M2u7yURTBoz2wH5GC2c3AonN6i3+uJCxGPxCWVCZ
-	 UUwyWehNtnYH4i2QZqeFvmV2eGlhrWFdSWOoVXYUExzgYBUpeu4L1tv2Mnye7DnuvzmVy
-	 wBsfUVbbsdUscaJBaC5R0w4HG7s2gTP/Gm8sc/TcBM/3Qd10byMZJmJVd0YFe+U+9bA==
+	t=1797874111;
+	b=H9x3QO6fsMKygvU75CYCNYJO/enDaQZhAAo9GxmTG/qWqMIcc0p27fIcu3DvmrVZqUZ8
+	 zMfXZLCpGqcSzEBV+SEItRTgUMrJqw82QB8ROMcgUStvty4wmEY7B4MHJUcDEj6Nx35Gf
+	 orYAzYEkTizuNu5hHn3wtBeiyTK1ET/v9dL7R3IYggRuCeDLeh2EMMAJLAWuUB9Qo5Pno
+	 HcdSSd1isQzd+KJYstidc0dLdRLRObAhz1RdSyNklgSFgAgZfuhhJaRL27IdwtP66IWXi
+	 QURnldg9wMRNyk5UHJtYMqhoSVybZqAFEsLAQTyk70qop1Db7ImXAWkJHhvdzGACe5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873484;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874111;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=nubeu/TSS2C8uVXlit8Fc2dg6QEKCmtZaxVhYuP70mY=;
-	b=ftt7yE+HcqWRWvRz9PfSLc+RhxRFuLOeQIgcjq1dwUjqqz/en4qWd61c1nQaEbG+JiM7
-	 RtdMkvmVJcbz2mnwf6NJZlDt5Wr8UCgtW+K12QrPm2o6Qxsx9+0XiAICXwGY4Sh/T8LI6
-	 lGeSLCxGhZ7JNEzPhxNwpzWHawJ1IcLBE5ZOOZ1okav+EZN13fhgKDHHGu1NuHt2WlKhZ
-	 H3xeJhm/juNAkI+kZ88D9JkOpFeWirz9JhMImC1jNrnTKzVF0+yVdYWVcceGnR9u4IOoC
-	 WL6K/WNeU1L2P7yep/kEQjXjwHLz1LydILhmsdm6NINSmkDyfMg3uII3PGRxYqNY5XQ==
+	bh=QS0QY0/RmkF8qTrDNnGBc7mcONvTeeK2Om0tykQlXwU=;
+	b=iWjftu1E9OoDu2qafBMh1rY7yFfxOveNYvssm6gG4FZ5GNxnp6GJOxOR+Vi7w/sicygg
+	 g157Dyz+FeLUOXSk5jVuMoHTevXzzLrMfhCTGEbbD2KmWFABY2y0xZZGkZOYr6NKC9cVY
+	 9xmiIPsr8kL5hzFZ0gBms/+X4wy4Axb4Bd6Zk2epcbK+81xglA91r+3hBROsf+TYlSQTZ
+	 TblQJ6VPQRIaibXQDF7eUaklqgAOQjeWIPgkAlRKOd/TGLwzWmNxRcS8s+NrrzREd+Q6H
+	 V/0UNwTKjifXKGI/RvciPgx1RMdfaDkmaeJU+130pnKMAIn8ezUeE52WAxG5MWk7vCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bVz4njVg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="b9/gymU3";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B433560726F5;
-	Mon, 21 Dec 2026 17:18:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B9BC60A44FE;
+	Mon, 21 Dec 2026 17:28:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bVz4njVg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48E391F000D9;
-	Mon, 21 Dec 2026 17:18:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9/gymU3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0F171F000DC;
+	Mon, 21 Dec 2026 17:28:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873484;
-	bh=nubeu/TSS2C8uVXlit8Fc2dg6QEKCmtZaxVhYuP70mY=;
+	s=k20260515; t=1797874111;
+	bh=QS0QY0/RmkF8qTrDNnGBc7mcONvTeeK2Om0tykQlXwU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bVz4njVg0TAY3sjuZLBDt8tqy/lqt6O+qWKeNSpKD7X9qBlDovGDdnJLMNkZI9CxY
-	 LPewBR66ZOsD7mWZqk9V2eIkMSNYy3meJvGr6Dazuq17rhe2XH/bOya9zSFki3svCR
-	 kBwMgGANNcniQs4KjMGy56REvAsCbUkOuMiAclKCZhgIcOTLUrDEYXMOazlRAOryQ2
-	 O0zY8FGWxPEsJXGykN5PzUiLb0hCbtv2mgj856esFb7tWrTyj31TkG7hJDT5TKMTE/
-	 3J6J3kh1XXOwsQUrFMguyNo58B7zSUxmtNuY7rxBwT5RzzrUoGqsWf9mEzjTeRlz1X
-	 FCdHogApxA/gA==
+	b=b9/gymU3A0MAS1EKolMbioKImX/7IElLM3l3eramyQWNUp6Wq7iXx8d6Ut36/KP+H
+	 nPfSYkDringQjAaHtr3YPYC5tF+Z/QLnU2FqZa2pY0R69F9kiQljq0HaqSeDLjcwK2
+	 fb8DNtQOw1zvW3xBgzeYuSZO9YkA/4QOG6x99O1BUruJPQWSV+iwjSRk9Vnd4V4lg6
+	 9OgOt0cHc+BUvha7wHOW/UAfR/CyIIo/Xop2Xs1u3PlENU7TJzlVlkyhkd0/HuEGdi
+	 aqJjr0c0R0Hc+8qNCUGgJO/9p/X02UYLwGAgVzcsNAL2rZQvSP4mJRqxpfVXyrEL9Z
+	 yxGjtMDFsXTkQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: ZhaoJinming <zhaojinming@uniontech.com>,
+Cc: Pauli Virtanen <pav@iki.fi>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
 	marcel@holtmann.org,
 	johan.hedberg@gmail.com,
 	luiz.dentz@gmail.com,
-	matthias.bgg@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
 	linux-bluetooth@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] Bluetooth: btmtksdio: fix deadlock in close and reset paths
-Date: Mon, 21 Dec 2026 11:51:09 -0500
-Message-ID: <20261221171316.1184659-154-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] Bluetooth: L2CAP: make concurrent l2cap_set_timer() refcounting safe
+Date: Mon, 21 Dec 2026 11:56:41 -0500
+Message-ID: <20261221171316.1184659-486-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,301 +77,263 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: ZhaoJinming <zhaojinming@uniontech.com>
+From: Pauli Virtanen <pav@iki.fi>
 
-[ Upstream commit 533d6d13d60509a260d86b7b1808bed19bec637b ]
+[ Upstream commit aba67d585b993a5a2d6c93181bd2ec50a25cf4c7 ]
 
-btmtksdio_close() and btmtksdio_reset() call cancel_work_sync() on
-bdev->txrx_work while holding the sdio host lock, which is also acquired
-by btmtksdio_txrx_work().  If txrx_work is queued when close/reset runs,
-a worker thread may start it after the host lock is taken and block in
-sdio_claim_host(), while cancel_work_sync() waits for the work to
-finish.  The host lock is only released after cancel_work_sync()
-returns, so both sides wait forever, deadlocking close/reset.
+Since l2cap_set_timer() does not check return value of
+schedule_delayed_work(), two concurrent calls may result to l2cap_chan
+refcount leak.
 
-Fix this by releasing the sdio host lock before calling
-cancel_work_sync(), then re-acquiring it afterwards.
+Change the refcounting by using mod_delayed_work() and checking its
+return value.
 
-In btmtksdio_close() the interrupt is already disabled by
-sdio_release_irq(), which also unregisters the IRQ handler, so no new
-work can be scheduled and cancel_work_sync() fully quiesces txrx_work.
+Code paths aside from l2cap_chan_busy() hold chan->lock, so this has
+little correctness impact.
 
-btmtksdio_reset() must additionally unregister the IRQ handler before
-dropping the host lock: btmtksdio_txrx_work() unconditionally re-enables
-the device interrupt (C_INT_EN_SET) when the handler is still registered,
-so an in-flight worker would re-enable interrupts and be rescheduled
-while the device is being reset, defeating the cancellation.  The IRQ is
-re-claimed by btmtksdio_open() when the HCI device is re-opened after
-the reset.
-
-This mirrors the pattern already used by btmtksdio_flush(), which
-cancels the work without holding the host lock.
-
-Signed-off-by: ZhaoJinming <zhaojinming@uniontech.com>
+Signed-off-by: Pauli Virtanen <pav@iki.fi>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Backport analysis: "Bluetooth: btmtksdio: fix deadlock in close and
-reset paths"
+**Recommendation: YES for 7.3.y.** It fixes a real but narrow refcount
+leak in a path userspace can reach. The change is four lines, applies
+cleanly to v7.3.6 with no prerequisites, and the rest of its series is
+already here.
 
-The upstream commit is 533d6d13d6050 (in mainline, first seen in
-next-20261015). The local tree is **v7.3.6**.
+## Phase 1: Commit message
 
-### Phase 1: Commit message forensics
-- **1.1** Subsystem is `Bluetooth: btmtksdio:`. The verb is "fix". It
-  claims to fix an ABBA-style deadlock between `cancel_work_sync()` and
-  `sdio_claim_host()` in close and reset.
-- **1.2** Tags:
-  - Signed-off-by from ZhaoJinming (author) and Luiz Augusto von Dentz
-    (Bluetooth maintainer, who applied it).
-  - No Fixes:, Reported-by:, Tested-by: or Reviewed-by:. No Link:
-    either, though lore has the thread.
-- **1.3** The bug: close and reset take the SDIO host, then
-  `cancel_work_sync(&txrx_work)`. `txrx_work` also calls
-  `sdio_claim_host()`. If the worker has started and is waiting for the
-  host, `cancel_work_sync()` waits for the worker, and the worker waits
-  for a host that is only released after `cancel_work_sync()` returns.
-  Both block forever. The reset variant also has to drop the IRQ
-  handler, because the worker re-enables `C_INT_EN_SET` while the
-  handler is registered.
-- **1.4** This is an explicit deadlock fix, not a hidden one.
+- **1.1 Subject.** "Bluetooth: L2CAP:", verb "make … safe". It hardens
+  timer refcounting against concurrent callers.
+- **1.2 Tags.** Author SoB is Pauli Virtanen. Committer SoB is Luiz
+  Augusto von Dentz, the Bluetooth maintainer. There are no Reported-by,
+  Tested-by, Reviewed-by, Fixes, Link or Cc: stable tags.
+- **1.3 Body.** `l2cap_set_timer()` ignores the return value of
+  `schedule_delayed_work()`. Two concurrent calls can each take a
+  channel reference while only one work item ends up queued, so one
+  reference leaks. The author says every caller except
+  `l2cap_chan_busy()` holds `chan->lock`, so the impact is small. No
+  symptom, stack trace or version is mentioned.
+- **1.4 Hidden fix?** Yes. This is a refcount-leak fix written up as a
+  safety improvement.
 
-Record: Bluetooth / btmtksdio, "fix". The symptom is a permanent hang in
-HCI close (hciconfig down, rfkill, suspend, rmmod) or in the command-
-timeout reset path.
+## Phase 2: Diff
 
-### Phase 2: Diff analysis
-- **2.1** One file, `drivers/bluetooth/btmtksdio.c`, +22/−0. It touches
-  `btmtksdio_close()` and `btmtksdio_reset()` and is a surgical single-
-  file change.
-- **2.2**
-  - In close, `sdio_release_host()` is added before `cancel_work_sync()`
-    and `sdio_claim_host()` after it. The IRQ has already been released
-    at that point.
-  - In reset, the patch adds `sdio_release_irq()` and then
-    `sdio_release_host()` before `cancel_work_sync()`, and
-    `sdio_claim_host()` after it.
-- **2.3** Category: deadlock / lock ordering. The work item waits on the
-  host lock while the lock holder waits on the work item.
-- **2.4** The fix is obviously correct.
-  - It copies `btmtksdio_flush()`, which already calls
-    `cancel_work_sync()` without holding the host.
-  - The extra `sdio_release_irq()` in reset is safe when close later
-    runs it again. I checked `drivers/mmc/core/sdio_irq.c:342`: the
-    handler teardown is guarded by `if (func->irq_handler)`, so the
-    second call only rewrites the IENx register.
-  - `sdio_card_irq_put()` has `WARN_ON(!host->claimed)`. The patch calls
-    `sdio_release_irq()` while still holding the host, so that is
-    satisfied.
-  - After the reset, `hci_reset_dev()` injects a hardware error event.
-    That runs `hci_error_reset()`, which calls `hci_dev_do_close()` and
-    then `hci_dev_do_open()`, and `btmtksdio_open()` calls
-    `sdio_claim_irq()` again. So the IRQ is restored.
-  - Regression risk is low. Between the reset and the reopen there is a
-    short window with no RX interrupt, but the device is being reset at
-    that point anyway.
+- **2.1 Scope.** One file, `include/net/bluetooth/l2cap.h`, +4/−5, only
+  in the inline `l2cap_set_timer()`. A single-function surgical change.
+- **2.2 Before and after.**
+  - Before: `if (!cancel_delayed_work(work)) hold(chan);
+    schedule_delayed_work(work, timeout);`. Cancel and schedule are two
+    separate steps.
+    - If two callers both see "not pending", both take a reference, but
+      the second `schedule_delayed_work()` returns false. That leaves 2
+      references for 1 queued work, which is a leak.
+    - The same happens if one caller's cancel succeeds (it keeps the old
+      reference) while the other's cancel fails (it takes a new one).
+  - After: take the reference first, then call `mod_delayed_work()`. If
+    it returns true, the work was already pending and already owned a
+    reference, so the new one is dropped. `mod_delayed_work()` grabs the
+    pending bit and requeues as one step (`work_grab_pending` with
+    interrupts disabled), so concurrent callers keep exactly one
+    reference per queued work.
+- **2.3 Bug class.** Reference counting: an extra `l2cap_chan_hold()`
+  with no matching put, so the channel is never freed.
+- **2.4 Fix quality.** Obviously correct. `l2cap_clear_timer()` already
+  uses the same "hold per queued instance" rule.
+  - The workqueue is unchanged: in this tree `schedule_delayed_work()`
+    already queues on `system_percpu_wq`.
+  - Disabled work behaves the same as before. Channel timers are never
+    disabled anyway; `disable_delayed_work_sync` is only used on the
+    conn timers, at l2cap_core.c:1886-1887.
+  - No new locking. Regression risk is very low.
 
-### Phase 3: Git history
-- **3.1** Blame:
-  - `cancel_work_sync()` in close comes from 26270bc189ea4 ("move
-    interrupt service to work"), which landed in the 5.17 merge window.
-  - `cancel_work_sync()` in reset comes from 8fafe702253d50 (2022),
-    which landed in the 5.19 merge window.
-  - Both are in this tree, so the bug has been there for years.
-- **3.2** There is no Fixes: tag. By blame, the bug's origin is
-  26270bc189ea4 for close and 8fafe702253d50 for reset, and both are
-  present.
-- **3.3** Recent file history in this tree already includes several
-  neighbouring btmtksdio fixes:
-  - a257407e2bbbb, infinite loop in `txrx_work`
-  - b0c0b37940115
-  - 155e3003d1e61
-  - fa0ad2d277c7a
-  - 8879e3e0a84a8
-  - 7b60ee5f46f2e
-  - 5ded5ed32847c and bdcbed92b7b37, the backports of 8c947cd1c27d6 and
-    a2bb734c36876, which come after 533d6d13 in mainline
+## Phase 3: Git history
 
-  The patch is standalone, not part of a series.
-- **3.4** The author sends occasional fixes to many subsystems
-  (hci_serdev UAF, virtio_bt, stmmac and others). They are not the
-  maintainer, but the maintainer applied it.
-- **3.5** No dependencies. It uses only existing SDIO APIs.
+- **3.1 Blame.** The hold/cancel/schedule logic comes from c2ec9c1bbd17,
+  371fd8356325, 17cd3f374be6 and 6f74b6f36fc0 (2011-2012, around v3.3).
+  The pattern has been in every tree since.
+- **3.2 Fixes tag.** None, so there is nothing to follow.
+- **3.3 Series.** This is patch 14/16 of "Bluetooth: L2CAP: fix and
+  annotate l2cap_conn::chan_l locking". Upstream it is aba67d585b993.
+  - Nine series members are already in v7.3.6: patches 01–04, 06, 07
+    (878dd63b2828), 08, 11 and 16.
+  - Patches 10 and 15 are absent, and 05/09/12/13 were not checked.
+    Patch 14 does not depend on any of them; it only touches the inline
+    helper.
+- **3.4 Author.** Regular Bluetooth contributor with many L2CAP locking
+  fixes in this cycle; the maintainer applied it.
+- **3.5 Dependencies.** `system_percpu_wq` exists in this tree
+  (workqueue.h:466). `git apply --check` succeeds cleanly on v7.3.6.
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig -a` found two versions:
-  - v1, 2026-08-06. Luiz replied that "Sashiko found a problem". v1 only
-    dropped the host lock in reset.
-  - v2, 2026-08-10. It adds `sdio_release_irq()` in reset so an in-
-    flight worker cannot re-enable interrupts. The applied commit is v2,
-    and patchwork-bot confirmed it was applied to bluetooth-next
-    (fca8fe614904).
-- **4.2** Recipients were Marcel Holtmann, Luiz von Dentz, linux-
-  bluetooth, the MediaTek maintainers, linux-mediatek, linux-arm-kernel
-  and LKML.
-- **4.3** There is no external bug report. The fix comes from code
-  analysis.
-- **4.4** Standalone single patch. The v2 CI run passed checkpatch, the
-  32- and 64-bit builds, sparse and the incremental build.
-- **4.5** The lore search for stable discussion timed out, so this is
-  UNVERIFIED.
+## Phase 4: Mailing list
 
-### Phase 5: Semantic analysis
-- **5.1** Affected functions: `btmtksdio_close()` and
-  `btmtksdio_reset()`.
-- **5.2** Callers:
-  - `close` is called from `hci_dev_close_sync()`
-    (`net/bluetooth/hci_sync.c:5734`) and from `btmtksdio_remove()`.
-  - `reset` is called from `hci_cmd_timeout()` (`hci_core.c:1441`, a
-    delayed work on `hdev->workqueue`) and from the root-only sysfs
-    `reset_store` (`hci_sysfs.c:114`).
-- **5.3** `txrx_work` runs on system_wq via `schedule_work()`. It does
-  `pm_runtime_get_sync()` and then `sdio_claim_host()`. `mmc_claim_host`
-  is only re-entrant for the task that already holds it, so a worker
-  thread blocks.
-- **5.4** The race is reachable.
-  - `hci_dev_close_sync()` calls `->flush` (which cancels the work) and
-    only later calls `->close`. In between, the device IRQ is still
-    registered and can schedule `txrx_work` again.
-  - In reset, a command timeout is exactly when a late device interrupt
-    tends to arrive and schedule the work.
-  - A deadlock hangs the cmd_timeout worker and the system_wq worker.
-    Any later close then hangs on
-    `cancel_delayed_work_sync(&hdev->cmd_timer)`.
-- **5.5** `btmtksdio_flush()` already uses the correct pattern.
+- **4.1 Thread.** `b4 dig` finds https://patch.msgid.link/c7b6bea07c6617
+  1e17ead1faeec6a9b07d307e00.1788013041.git.pav@iki.fi. There is a
+  single revision (v1).
+  - The only replies are BlueZ CI (build, sparse and l2cap-tester pass;
+    checkpatch notes are on other patches), the patchwork applied
+    notice, and a maintainer note about conflicts in other patches.
+  - No NAKs and no comments on patch 14.
+- **4.2 Reviewers.** Sent to linux-bluetooth and applied by the
+  maintainer. No explicit Reviewed-by.
+- **4.3 Bug report.** None. The cover letter says the bugs were found by
+  adding context-analysis lock annotations.
+- **4.4 Series.** See 3.3. Patch 14 stands alone.
+- **4.5 Stable list.** A `lei` search for `l2cap_set_timer` finds only
+  this patch and a 2012 jiffies fix. No stable discussion.
 
-### Phase 6: Local tree
-- **6.1** The local code is identical to the patch's preimage (I read
-  lines 767–792 and 1300–1351).
-- **6.2** `git apply --check` of 533d6d13 succeeds. Hunk 2 applies at an
-  offset of −3 lines.
-- **6.3** No earlier or alternative fix for this is present.
+## Phase 5: Code semantics
 
-### Phase 7: Subsystem
-- **7.1** Bluetooth driver for MediaTek SDIO parts (MT7663, MT7668,
-  MT7921, MT7902). These are used in Chromebooks and ARM boards.
-  Criticality is PERIPHERAL to IMPORTANT.
-- **7.2** The driver is actively maintained, with many recent fixes
-  already taken into 7.3.y.
+- **5.1 Function.** `l2cap_set_timer()`, reached through
+  `__set_chan_timer`, `__set_ack_timer`, `__set_retrans_timer` and
+  `__set_monitor_timer`. About 30 call sites in l2cap_core.c, plus
+  l2cap_sock.c:1605.
+- **5.2 Unlocked caller.** Verified: `l2cap_sock_recvmsg()` holds only
+  `lock_sock` and calls `l2cap_chan_busy(pi->chan, 0)` at
+  l2cap_sock.c:1347.
+  - That calls `l2cap_tx(LOCAL_BUSY_CLEAR)`. If `CONN_RNR_SENT` is set,
+    it calls `__set_monitor_timer()` without `chan->lock`
+    (l2cap_core.c:2917-2933 and 2985-2998).
+  - Mainline still has this unlocked call.
+- **5.3 Racing callers.** These hold `chan->lock` and can set the same
+  timers concurrently:
+  - `l2cap_monitor_timeout()` takes the lock and drives `MONITOR_TO`,
+    which calls `__set_monitor_timer`.
+  - Receive-path `RECV_FBIT` handling calls `__set_retrans_timer`.
+- **5.4 Reachability.** Requires an ERTM channel, the local-busy state
+  (socket receive buffer was full), a userspace `recvmsg()`, and
+  incoming frames or a timer expiring at the same moment. A local
+  process can trigger it; the timing window is narrow.
+- **5.5 Similar patterns.** `l2cap_clear_timer()` already conditions its
+  put on the `cancel_delayed_work()` return value. Only the set side was
+  unsafe.
 
-### Phase 8: Impact and risk
-- **8.1** Driver-specific: users of MediaTek SDIO Bluetooth.
-- **8.2** Triggers are close or power-off racing with RX/TX activity,
-  and the command-timeout reset path on MT7921 with a reset GPIO. The
-  race window is real. Unprivileged users cannot trigger it directly.
-- **8.3** Failure mode is a permanent deadlock with hung tasks;
-  Bluetooth becomes unusable, and suspend/shutdown/rmmod may hang.
-  Severity HIGH to CRITICAL.
-- **8.4** Benefit is medium-high and risk is low (22 lines, mirrors an
-  existing pattern, reviewed through two versions, maintainer-applied).
+## Phase 6: This tree
 
-### Phase 9: Synthesis
-- **For:** real deadlock, verified by reading the code; the bug is years
-  old and present in this tree; the fix is small and copies an existing
-  pattern; the v1 issue was fixed in v2 and the maintainer applied it;
-  applies cleanly here; sibling btmtksdio fixes are already in 7.3.y.
-- **Against:** no reproducer or user report; driver-specific.
-- **Unresolved:** whether there was any stable-list discussion, because
-  the lore search timed out.
+- **6.1** The tree is v7.3.6 (Makefile 7.3.6). The buggy code is present
+  at l2cap.h:844-856.
+- **6.2** Clean apply verified. Mainline's version is identical to the
+  patch, with no later changes.
+- **6.3** No other fix for this race is present, and mainline has no
+  follow-up fixing aba67d585b993.
 
-Stable rules checklist:
-1. Obviously correct: PASS.
-2. Fixes a real bug: PASS (deadlock).
-3. Important issue: PASS (hang).
-4. Small and contained: PASS (+22 lines, one file).
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS (clean apply with a −3 line offset).
+## Phase 7: Subsystem
 
-No exception category applies; it is a plain bug fix.
+- **7.1** Bluetooth L2CAP is IMPORTANT: it is used widely on laptops,
+  phones and embedded devices. ERTM users include classic profiles such
+  as OBEX/GOEP over L2CAP; that profile list is from memory, not
+  verified.
+- **7.2** The subsystem is very active, with heavy locking-fix churn
+  this cycle, much of it already in 7.3.y.
 
-### Verification
-- [Phase 1] Read the full message of 533d6d13d6050 with `git show`. Only
-  SoB tags; maintainer Luiz von Dentz applied it.
-- [Phase 2] Diff is +22/−0 in `btmtksdio_close()` and
-  `btmtksdio_reset()`. `drivers/mmc/core/sdio_irq.c:342-373` confirms a
-  second `sdio_release_irq()` is safe and that `sdio_card_irq_put()`
-  requires the host to be claimed.
-- [Phase 3] `git blame`: close's `cancel_work_sync()` comes from
-  26270bc189ea4 (5.17 merge window), reset's from 8fafe702253d50 (5.19
-  merge window); both are in v7.3.6.
-- [Phase 3] `git log 533d6d13..origin/master --grep=533d6d13` found no
-  follow-up fixes.
-- [Phase 3] The local file history shows the later mainline commits
-  8c947cd1c27d6 and a2bb734c36876 already backported, as 5ded5ed32847c
-  and bdcbed92b7b37.
-- [Phase 4] `b4 dig -a` found v1 (2026-08-06) and v2 (2026-08-10).
-- [Phase 4] The thread mbox shows Luiz pointing to a Sashiko finding on
-  v1, a CI pass on v2, and patchwork-bot confirming v2 was applied to
-  bluetooth-next.
-- [Phase 5] Confirmed `hdev->reset` is called from `hci_cmd_timeout`
-  (`hci_core.c:1441`) and sysfs (`hci_sysfs.c:114`), and that `->flush`
-  runs before `->close` in `hci_sync.c`.
-- [Phase 5] Confirmed `__hci_reset_dev` injects a hardware error event,
-  which queues `error_reset` and leads to close followed by open, so the
-  IRQ is claimed again.
-- [Phase 6] `git describe` gives v7.3.6. `git apply --check` succeeds,
-  with hunk 2 at offset −3.
-- UNVERIFIED: whether stable@ discussed this fix (the lei query timed
-  out).
-- UNVERIFIED: whether anyone has actually hit the deadlock. The fix is
-  based on code analysis and no reporter is listed.
+## Phase 8: Impact and risk
 
-The commit fixes a real deadlock in this tree's close and reset paths
-with a small change that follows an existing pattern, was reviewed
-through two versions, and applies cleanly here.
+- **8.1 Affected users.** Bluetooth users with ERTM channels.
+- **8.2 Trigger.** A race between userspace `recvmsg()` clearing local
+  busy and the locked receive or timer paths. It is rare, can be driven
+  by an unprivileged local socket user, and depends on timing.
+- **8.3 Failure mode.** An `l2cap_chan` reference leaks and the channel
+  is never released. That is a memory/resource leak per hit, not a
+  crash. Severity is LOW-MEDIUM.
+- **8.4 Risk vs. benefit.** Benefit is low-moderate: it closes a real
+  refcount leak on a userspace-reachable path. Risk is very low: a four-
+  line inline change using standard workqueue semantics. The balance
+  favours backporting.
+
+## Phase 9: Synthesis
+
+**For:**
+- A verified unlocked concurrent caller exists in this tree, so the
+  refcount bug is real.
+- The fix is tiny, obviously correct, maintainer-applied and CI-tested.
+- No dependencies, clean apply, and the code has been there since around
+  v3.3.
+- The rest of the series is already in 7.3.6.
+
+**Against:**
+- The author says it has "little correctness impact".
+- There is no report or reproducer.
+- The worst outcome is a leak, not a crash.
+
+**Unresolved:** how often this happens in practice is unknown.
+
+**Stable rules:**
+
+| Rule | Result |
+|---|---|
+| 1. Obviously correct and tested | PASS (CI l2cap-tester; in mainline
+since Sept 2026) |
+| 2. Fixes a real bug | PASS (verified unlocked caller) |
+| 3. Important issue | PASS, marginally (refcount leak) |
+| 4. Small and contained | PASS (+4/−5, one function) |
+| 5. No new features or APIs | PASS |
+| 6. Applies to this tree | PASS (`git apply --check`) |
+
+**Exception categories:** none.
+
+**Decision:** the fix is small and safe, has no dependencies, and closes
+a real refcount leak in a path userspace can reach. It also keeps 7.3.y
+consistent with the rest of this series, which is already here.
+
+## Verification
+
+- [Phase 1] Read the upstream commit aba67d585b993 via `git show`: tags
+  are the two SoBs only.
+- [Phase 2] Diff is +4/−5 in `l2cap_set_timer()`. Confirmed
+  `schedule_delayed_work()` uses `system_percpu_wq` in this tree
+  (workqueue.h:857).
+- [Phase 3] `git blame` puts the code in 2011-2012 (c2ec9c1bbd17,
+  17cd3f374be6, 371fd8356325, 6f74b6f36fc0).
+- [Phase 3] Subject search over v7.3..HEAD: nine of the eleven series
+  patches checked are present (07/16 is 878dd63b2828). Patches 10 and 15
+  are absent.
+- [Phase 3] `git apply --check` of the format-patch succeeds on v7.3.6.
+- [Phase 4] `b4 dig` and the saved thread: single v1, patch 14/16, no
+  reviewer comments or NAKs, CI passed (including l2cap-tester), applied
+  to bluetooth-next by Luiz.
+- [Phase 4] `lei` lore search for `l2cap_set_timer`: no stable requests
+  or related reports.
+- [Phase 5] Verified `l2cap_sock_recvmsg()` calls `l2cap_chan_busy(…,
+  0)` under `lock_sock` only. Verified `l2cap_tx` LOCAL_BUSY_CLEAR calls
+  `__set_monitor_timer()`. Verified `l2cap_monitor_timeout()` takes
+  `chan->lock`.
+- [Phase 5] Channel timers are never disabled; only the conn timers use
+  `disable_delayed_work_sync`.
+- [Phase 6] Mainline `l2cap_set_timer()` matches the patch, and there is
+  no follow-up fix.
+- UNVERIFIED: what else a leaked `l2cap_chan` keeps alive (for example
+  its membership in the global channel list).
+- UNVERIFIED: how often the race happens in practice; no reports were
+  found.
 
 **YES**
 
- drivers/bluetooth/btmtksdio.c | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ include/net/bluetooth/l2cap.h | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/bluetooth/btmtksdio.c b/drivers/bluetooth/btmtksdio.c
-index ba907845d8257..4d996d18652c0 100644
---- a/drivers/bluetooth/btmtksdio.c
-+++ b/drivers/bluetooth/btmtksdio.c
-@@ -779,8 +779,16 @@ static int btmtksdio_close(struct hci_dev *hdev)
+diff --git a/include/net/bluetooth/l2cap.h b/include/net/bluetooth/l2cap.h
+index 9dc7fc5b2a275..84d024900385d 100644
+--- a/include/net/bluetooth/l2cap.h
++++ b/include/net/bluetooth/l2cap.h
+@@ -853,12 +853,11 @@ static inline void l2cap_set_timer(struct l2cap_chan *chan,
+ 	BT_DBG("chan %p state %s timeout %ld", chan,
+ 	       state_to_string(chan->state), timeout);
  
- 	sdio_release_irq(bdev->func);
+-	/* If delayed work cancelled do not hold(chan)
+-	   since it is already done with previous set_timer */
+-	if (!cancel_delayed_work(work))
+-		l2cap_chan_hold(chan);
++	l2cap_chan_hold(chan);
  
-+	/* No new work can be scheduled after sdio_release_irq(), so cancel the
-+	 * work outside the sdio host lock. btmtksdio_txrx_work() also claims
-+	 * the host, so canceling it while holding the lock would deadlock.
-+	 */
-+	sdio_release_host(bdev->func);
-+
- 	cancel_work_sync(&bdev->txrx_work);
+-	schedule_delayed_work(work, timeout);
++	/* put(chan) if timer was already queued so it already has a ref */
++	if (mod_delayed_work(system_percpu_wq, work, timeout))
++		l2cap_chan_put(chan);
+ }
  
-+	sdio_claim_host(bdev->func);
-+
- 	btmtksdio_fw_pmctrl(bdev);
- 
- 	clear_bit(BTMTKSDIO_FUNC_ENABLED, &bdev->tx_state);
-@@ -1321,8 +1329,22 @@ static void btmtksdio_reset(struct hci_dev *hdev)
- 
- 	sdio_writel(bdev->func, C_INT_EN_CLR, MTK_REG_CHLPCR, NULL);
- 	skb_queue_purge(&bdev->txq);
-+
-+	/* Unregister the IRQ before releasing the host lock so that a
-+	 * concurrently running btmtksdio_txrx_work() cannot re-enable the
-+	 * device interrupt (C_INT_EN_SET) and be rescheduled while the device
-+	 * is being reset. btmtksdio_txrx_work() also claims the host, so the
-+	 * work must be cancelled outside the sdio host lock to avoid a
-+	 * deadlock. The IRQ is re-claimed by btmtksdio_open() when the HCI
-+	 * device is re-opened after the reset.
-+	 */
-+	sdio_release_irq(bdev->func);
-+	sdio_release_host(bdev->func);
-+
- 	cancel_work_sync(&bdev->txrx_work);
- 
-+	sdio_claim_host(bdev->func);
-+
- 	gpiod_set_value_cansleep(bdev->reset, 1);
- 	msleep(100);
- 	gpiod_set_value_cansleep(bdev->reset, 0);
+ static inline bool l2cap_clear_timer(struct l2cap_chan *chan,
 -- 
 2.53.0
 
