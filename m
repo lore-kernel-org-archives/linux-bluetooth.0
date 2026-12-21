@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874945;
-	b=Z4/ZI3IsqPiUUCWP24bbMjrmUJcelNrk9KfoKv+RnhMRibryhtveWVkwfDFaDkrbY/9T
-	 e5tniF/xHvd2btBcL1LEkhlk4GjjJEzdpnofhoZPzG0aVwEbn/mbwPdaFZV0hFNFU6lNW
-	 zdWOov4Kjg2jYxQtpiyh8bwUXVxJiiAb7Gk65fvg0fpbrQTHmvx5xFNgOpO/jmLDT8G3b
-	 TW+05KmNS2A2uE4ngNUJtIvyNUFAOIDZn+TTggSawlKxVws0fJty0qfq7SD2eQ7SiDGFd
-	 xmKA/8uLE9shnHqLK66trfAN2fbXgeCkBYInvSsHHTfMo7ewnqW6Mu8cLDXpzty2/jg==
+	t=1797875174;
+	b=jEaZ7k5hqWOUiCtDtc4OwSx6p86KzLaZVG0mnKA/KNpFBtj6u0+kSyPn/Jf5rMufzbOr
+	 EJ5vkXPP1iV7H5sYjwkT3J8icmP95SlDcJxwnpLcyu8sJ2hfr9PsYLiHpxr74ARMTV/gs
+	 6vdFsk1c7Yu0+7MFEIZRSUcLWTqv2jRHWmrViJanH0Fcm06SGclbdouYnmc4zFQtoy5C8
+	 0OJWvzXuZg7/IydI2GxXKuSVO7ExrlUp5i6mQMrcZsswM2PZUSFli5xjWjRN6v+hX/1k6
+	 JGkmXkrvB3B8PP8Tk8hf/px4o3m2ejHENUeqDPVQgXyFWfHecLOfMh6xpuMMd6jENkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874945;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875174;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=C9dzy3r9N6h0kn6SGf8hwY5kwnjk0G4pBDTTRMl+EI4=;
-	b=VFh5iu/KouseDG7Cq0AUZxdV3XC7cPiNmwHOu6n9FU4CYNHLTUvfH09ewHGhJ/iKOemx
-	 kSOXDSLW4I/E6HPQSWwE1D2bfIedAKravQht5T0w1dWR9voHObcYGJ+VJfjpKKNMGjLVK
-	 1oPVGGVLZft9aMKJ9woGarnY8YFtRz4JVeP4xZU8HB9Q8GiwPiNu/xDG22HnxUS+M9tWL
-	 BbQYJ6T1JHqPKSDPkDGrl1/GMTXYnog3ZNcFikA89VU+vPdRmRy/kjSUv2fX6+ERP+qB6
-	 VjSsnCBrSo9NPP9z78Z82K4pCHaV6XosprZQpWL3uCdtehpAs1R1ZJyK3E7rfIZBs6Q==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=wIGPeCrJwyhrbEzzoS0rnvZ5ZCwwnE+Q7U12ARo4c2A=;
+	b=zySpDPhE5kooGCLeC7gjGWzezCcpmfuF08MRAewGSapUGnXZ7q8iadWahGn2cA3ht7mw
+	 wiY4NvpfmcV6/NZDdbF3EbZU/FAAOh/FuwWrAEMqxkw5WbFVpVG6h7lYHF6Znpgc6nLWI
+	 7lmBEtlfWLj/TdIz+PPPlcz2fgnH9DYG4/g8hnMe5tyETQbGRC4zqk0NN6FDkRJe7nBcy
+	 gtgagrDnfnisJONvZQTgYXH2xxOIX4jnGNTzdaRmyO9pfIsFnuDzNcQM0f+2xCmPBwKtW
+	 4p6O90YYJ8JARKPGwdHsCl+s2AXLj6ck3Jh6qHJhApySgZSvsY2UfvBFHngmxekwuqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OY1IOavQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fZG8XzQZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 052ED60C3717;
-	Mon, 21 Dec 2026 17:42:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81583608A8CE;
+	Mon, 21 Dec 2026 17:46:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OY1IOavQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF8301F000D9;
-	Mon, 21 Dec 2026 17:42:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fZG8XzQZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 587991F000DA;
+	Mon, 21 Dec 2026 17:46:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874944;
-	bh=C9dzy3r9N6h0kn6SGf8hwY5kwnjk0G4pBDTTRMl+EI4=;
+	s=k20260515; t=1797875174;
+	bh=wIGPeCrJwyhrbEzzoS0rnvZ5ZCwwnE+Q7U12ARo4c2A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OY1IOavQ7paMcLMJI/+J7lQStiq9Hx29RnnnVUWX9BWOtnxQZ1ZEmT886sd39vFTH
-	 0NLSIdlMmGYfFrOaKzW3Ujv3SDlT8DT41y/qpIE08ABFFYtGBanwWo0OGs1c0Olw9T
-	 GZVDvLodrK7s7zRwHgGLo/93Sp1dOugdUO68cz9aBzPXmIUgQNrAlZHNEK3XZBdzjn
-	 vj0fNBV8f16yQUfqRVh575Hvu1+1toXkbmylCRnTlNPQM/mCmZTzajz8ClHZSRo1iE
-	 x3BVrPXE9f9TUzCWcwwi1Lev9Oo75BATFRbPTWIOiTYRIZKO8OawJkzs5xu28spRmg
-	 uJwBykJQVkm5w==
+	b=fZG8XzQZiSDOe75jEBFZr7kh3LQnek/4JN5813QjCaknkLprXZ4ZR5G3TgN4sCOMA
+	 9pi4sq/6YnJ8tiEZR1TnTvBaFOcFVsQCMs7wUidw3JiBjv8lZ6Rt95R7uqlgdQCoTK
+	 KYEZTuDCo8424eLGEtC38hTSqq3oCxdIXwYl9YN6ZRaNtxcry+Q0tE5G0Pv+mHeWd+
+	 gfsZgfF7Peaj0MqqNEQA9IPcntuVDtZlpLD9HxI/GlGZToWQqgfl9Qae74milBQyiF
+	 XdjO5MlECavLIpYev+c56+6D5yaW2GXaYT+BJhn9uqAd3b+kJ+xjE0yYN5xYeoKL5R
+	 VFtDkdY/tFv9g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Konstantin Nazarov <qwertyuiopyyy@gmail.com>,
+Cc: Aritra Das <aritra.rohit2003@gmail.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
 	marcel@holtmann.org,
@@ -51,9 +51,9 @@ Cc: Konstantin Nazarov <qwertyuiopyyy@gmail.com>,
 	luiz.dentz@gmail.com,
 	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] Bluetooth: btusb: add ASUS 0b05:1825 to QCA Rome quirks
-Date: Mon, 21 Dec 2026 12:04:27 -0500
-Message-ID: <20261221171316.1184659-952-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] Bluetooth: btusb: Add USB ID 13d3:3556 for RTL8821CE
+Date: Mon, 21 Dec 2026 12:06:37 -0500
+Message-ID: <20261221171316.1184659-1082-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,225 +69,201 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Konstantin Nazarov <qwertyuiopyyy@gmail.com>
+From: Aritra Das <aritra.rohit2003@gmail.com>
 
-[ Upstream commit cfa67a1dbfd9425044f6eef037a114b2d108f436 ]
+[ Upstream commit 7adde1e5216e984480a7e29f00028951fd7f3dc1 ]
 
-The Bluetooth controller with USB ID 0b05:1825 found on ASUS
-systems uses a Qualcomm QCA Rome chipset, but is currently matched
-only by the generic Bluetooth USB entry.
+The onboard Realtek RTL8821CE combo card on the ASUS PRIME B550-PLUS
+AC-HES presents its Bluetooth function as USB ID 13d3:3556. This ID is
+missing from quirks_table, so btusb matches the device only through the
+generic Bluetooth class entry in btusb_table and driver_info stays zero.
+BTUSB_REALTEK is therefore never set, btrtl never runs, and the
+controller keeps executing its on-chip ROM firmware instead of loading
+rtl_bt/rtl8821c_fw.bin and rtl_bt/rtl8821c_config.bin.
 
-Without BTUSB_QCA_ROME, the driver does not load the QCA rampatch and
-NVM firmware. BLE scanning also repeatedly reports:
+In that state BLE HID peripherals are unusable. A HHKB Hybrid keyboard
+pairs and enumerates as a HID device, then the link drops within 10-30
+seconds, repeatedly. The same keyboard is stable on the same host under
+other operating systems.
 
-    Bluetooth: hci0: unexpected event for opcode 0x2005
+Adding the ID lets btusb run the Realtek setup path:
 
-Mark the device as BTUSB_QCA_ROME with wideband speech support, in
-line with the other QCA Rome USB IDs.
+  Bluetooth: hci0: RTL: examining hci_ver=08 hci_rev=000c lmp_ver=08 lmp_subver=8821
+  Bluetooth: hci0: RTL: rom_version status=0 version=1
+  Bluetooth: hci0: RTL: loading rtl_bt/rtl8821c_fw.bin
+  Bluetooth: hci0: RTL: loading rtl_bt/rtl8821c_config.bin
+  Bluetooth: hci0: RTL: cfg_sz 10, total sz 34926
+  Bluetooth: hci0: RTL: fw version 0x75b8f098
 
-Similar issue but with different device id. After patching bluetooth is
-working fine, no unexpected events in log.
+With the firmware loaded the same keyboard has stayed connected for over
+11 hours without a single drop.
 
-Link: https://lore.kernel.org/linux-bluetooth/20260928143655.22223-1-qstrydom0@gmail.com
+Device descriptor:
 
-Tested-on: Qualcomm Atheros QCA6174 SoC integrated in motherboard
-ASUS Z170I PRO GAMING, USB device id: 0b05:1825
+T:  Bus=01 Lev=01 Prnt=01 Port=04 Cnt=02 Dev#=  2 Spd=12   MxCh= 0
+D:  Ver= 1.10 Cls=e0(wlcon) Sub=01 Prot=01 MxPS=64 #Cfgs=  1
+P:  Vendor=13d3 ProdID=3556 Rev=01.10
+S:  Manufacturer=Realtek
+S:  Product=Bluetooth Radio
+S:  SerialNumber=00e04c000001
+C:  #Ifs= 2 Cfg#= 1 Atr=e0 MxPwr=500mA
+I:  If#= 0 Alt= 0 #EPs= 3 Cls=e0(wlcon) Sub=01 Prot=01 Driver=btusb
+E:  Ad=02(O) Atr=02(Bulk) MxPS=  64 Ivl=0ms
+E:  Ad=81(I) Atr=03(Int.) MxPS=  16 Ivl=1ms
+E:  Ad=82(I) Atr=02(Bulk) MxPS=  64 Ivl=0ms
+I:  If#= 1 Alt= 0 #EPs= 2 Cls=e0(wlcon) Sub=01 Prot=01 Driver=btusb
+E:  Ad=03(O) Atr=01(Isoc) MxPS=   0 Ivl=1ms
+E:  Ad=83(I) Atr=01(Isoc) MxPS=   0 Ivl=1ms
 
-Signed-off-by: Konstantin Nazarov <qwertyuiopyyy@gmail.com>
+Signed-off-by: Aritra Das <aritra.rohit2003@gmail.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I've finished checking, and the scratch files are cleaned up. Here is
-the analysis.
+## Analysis: Bluetooth: btusb: Add USB ID 13d3:3556 for RTL8821CE
+(upstream 7adde1e5216e9, in v7.4-rc1)
 
-# Backport analysis: `Bluetooth: btusb: add ASUS 0b05:1825 to QCA Rome
-quirks` (upstream cfa67a1dbfd94) for 7.3.6
+**Local tree:** v7.3.6. In 7.3.y the btusb driver now lives in
+`drivers/bluetooth/btusb_main.c`. The file was renamed by the stable
+backport 10ed5a995f9f8, which is upstream be58267a34ae.
 
-## Phase 1: Commit message forensics
-- **1.1 Subject.** `Bluetooth: btusb:`, verb "add". It adds a USB ID to
-  the QCA Rome quirk table. Record: this is a device ID / quirk
-  addition.
-- **1.2 Tags.**
-  - Link: the 0b05:1868 sibling patch on lore.
-  - "Tested-on: QCA6174 on ASUS Z170I PRO GAMING, 0b05:1825". This is
-    the author's own hardware test.
-  - SoB from the author and from Luiz Augusto von Dentz, the Bluetooth
-    maintainer.
-  - No Reported-by, Fixes:, Cc: stable or Reviewed-by.
+### Phase 1: Commit message
+- **1.1 Record:** The subsystem is Bluetooth/btusb. The verb is "Add" (a
+  device ID). It adds the 13d3:3556 Realtek RTL8821CE ID to
+  `quirks_table`.
+- **1.2 Record:** The only tags are the author's SoB (Aritra Das) and
+  the SoB of the Bluetooth maintainer Luiz von Dentz. There are no
+  Fixes:, Reported-by:, Tested-by: or Link: tags.
+- **1.3 Record:** Without the ID, the device binds only through the
+  generic class entry, so `driver_info` is 0. BTUSB_REALTEK is never
+  set, btrtl never runs, and the controller stays on its ROM firmware.
+  BLE HID devices then disconnect every 10-30 seconds. With the ID, the
+  rtl8821c firmware and config load, and the link stayed up for 11+
+  hours. The commit includes dmesg output and the full USB descriptor.
+- **1.4 Record:** This is an openly stated hardware enablement fix, not
+  a hidden one.
 
-  Record: maintainer-applied, tested on real hardware by the submitter.
-- **1.3 Body.** The QCA6174 (Rome) controller at 0b05:1825 binds only
-  through the generic `USB_DEVICE_INFO(0xe0, 0x01, 0x01)` entry. Without
-  the quirk, btusb never loads the rampatch or NVM firmware, and BLE
-  scanning keeps logging `unexpected event for opcode 0x2005`. With the
-  patch applied, the author says Bluetooth works. Record: the user-
-  visible symptom is a controller running without its firmware, with
-  broken BLE scanning.
-- **1.4 Hidden fix?** It is not hidden. This is an ordinary device ID
-  quirk that makes existing hardware work.
+### Phase 2: Diff
+- **2.1 Record:** One file, +2 lines, one entry in the `quirks_table`
+  initializer. No function changes.
+- **2.2 Record:** Before, 13d3:3556 matched only
+  `USB_DEVICE_INFO(0xe0,0x01,0x01)` (btusb_main.c:83) with `driver_info`
+  0. After, the fallback `usb_match_id(intf, quirks_table)` in
+  `btusb_probe()` (btusb_main.c:4204-4210) returns `BTUSB_REALTEK |
+  BTUSB_WIDEBAND_SPEECH`, and the Realtek setup path (line 4274) runs.
+- **2.3 Record:** Category (h), a device ID addition to an existing
+  driver.
+- **2.4 Record:** The entry has the same flags as the sibling 8821CE IDs
+  0x3529 and 0x3533. The change cannot affect any other device.
 
-## Phase 2: Diff analysis
-- **2.1 Scope.** One file, +2 lines. The only change is one new entry in
-  the `quirks_table[]` array.
-- **2.2 Effect.** `USB_DEVICE(0x0b05, 0x1825)` is added with
-  `BTUSB_QCA_ROME | BTUSB_WIDEBAND_SPEECH`, the same flags as every
-  other entry in that block.
-- **2.3 Category.** (h) Hardware workaround / device ID. At
-  `btusb_main.c:4417`, `BTUSB_QCA_ROME` sets:
-  - `setup_on_usb = btusb_setup_qca`
-  - `shutdown = btusb_shutdown_qca`
-  - `set_bdaddr`
-  - `reset = btusb_qca_reset`
-  - `HCI_QUIRK_SIMULTANEOUS_DISCOVERY`
-  - `btusb_check_needs_reset_resume()`
-- **2.4 Quality.** The fix is obviously correct, because it is identical
-  in form to the neighbouring entries. The only risk is to the device
-  with this exact VID:PID.
+### Phase 3: Git history
+- **3.1 Record:** The 8821CE block came from 1eec3b95b5ce7 (2022,
+  13d3:3529). 0x3533 was added by 525459da4bd62a in 2025. Both are in
+  this tree.
+- **3.2 Record:** There is no Fixes: tag. This is a missing ID, not a
+  regression.
+- **3.3 Record:** A sibling commit, ac043b566ac3e ("Add Realtek
+  RTL8821CE device 13d3:3558", also in v7.4-rc1), adds the entry that
+  this patch uses as trailing context. ac043b566ac3e is not in 7.3.y.
+  The candidate has no code dependency on it, only a textual one.
+- **3.4 Record:** The author is a one-off contributor. The maintainer
+  applied the patch.
+- **3.5 Record:** The only dependency is the context issue described in
+  Phase 6.
 
-## Phase 3: Git history
-- **3.1 Blame.** QCA Rome support dates from 3267c884cefa8 (2015, "Add
-  support for QCA ROME chipset family"), so the infrastructure has been
-  in place for a long time. The local tree has the btusb split
-  (backported as 10ed5a995f9f8), so `btusb_main.c` exists here.
-- **3.2 Fixes: tag.** There is none to follow.
-- **3.3 Related commits.** Upstream, d54601f21faf1 "add ASUS 0b05:1868
-  to QCA Rome quirks" (2026-09-28) comes immediately before this commit
-  in the same table block. That sibling is **not** in 7.3.6, and it is
-  not in queue-7.3 or staging-7.3.
-- **3.4 Author.** Konstantin Nazarov; this is their only upstream
-  commit. Luiz von Dentz (maintainer) applied it.
-- **3.5 Dependencies.** There is no functional dependency. The
-  dependency is textual: this patch's trailing context is the 0b05:1868
-  entry.
+### Phase 4: Mailing list
+- **4.1 Record:** `b4 dig -a` found a single v1 (msgid
+  20260903170322.47004-1-aritra.rohit2003@gmail.com) and a patchwork-bot
+  "applied" notice. There were no later revisions and no objections.
+- **4.2-4.5 Record:** `b4 dig -w` and lore were not checked. The
+  maintainer SoB shows the right people reviewed it. A two-line ID
+  addition does not justify more digging.
 
-## Phase 4: Mailing list
-- **4.1** `b4 dig -a` shows three revisions:
-  - v1 (2026-09-30): the author withdrew it as "based on the wrong
-    tree".
-  - v2: the same change, on the right tree.
-  - v3 (2026-10-01): style fixes only.
+### Phase 5: Semantics
+- **Record:** No functions change. Only `btusb_probe()` consumes the
+  entry, and only when this VID:PID is plugged in.
+- **Record:** btrtl.c:192-198 in this tree has the `RTL_ROM_LMP_8821A`,
+  rev 0xc, HCI_USB entry with `rtl_bt/rtl8821c_fw` and
+  `rtl_bt/rtl8821c_config`. This matches the commit's log
+  (lmp_subver=8821, hci_rev=000c), so the Realtek path works here.
+- **Record:** 0x3556 does not appear anywhere else in btusb_main.c, so
+  there is no conflicting entry.
 
-  The committed version is v3, the latest. There were no NAKs and no
-review objections.
-- **4.2** It went to Marcel Holtmann and Luiz von Dentz plus linux-
-  bluetooth, and Luiz applied it. The BlueZ CI on v3 passed every check,
-  including CheckPatch, BuildKernel, BuildKernel32, CheckSparse,
-  CheckKernelLLVM and IncrementalBuild.
-- **4.3** There is no separate bug report; the author is the user who
-  hit the problem. The linked 0b05:1868 thread describes the same
-  symptom on another ASUS ID, and Luiz applied that one the same day.
-- **4.4** This is a standalone patch, not part of a series. The 1868
-  patch is an independent sibling.
-- **4.5** `lei` found nothing about 0b05:1825 on the stable list.
+### Phase 6: Local tree
+- **6.1 Record:** The driver, the 8821CE table and the btrtl support all
+  exist in this tree. The ID is absent.
+- **6.2 Record:** I adjusted the patch path to btusb_main.c and tested
+  it:
+  - `git apply --check` failed, because the trailing context contains
+    the 0x3558 entry that 7.3.y lacks.
+  - `patch -p1` with fuzz also failed.
+  - Applying ac043b566ac3e first worked, and the candidate then applied
+    cleanly with an offset only. The resulting table is 3529, 3533,
+    3556, 3558, identical to v7.4-rc5.
+  - Otherwise the patch needs a trivial one-line context fixup.
+- **6.3 Record:** `presence.sh` reports both 7adde1e5216e9 and
+  ac043b566ac3e as ABSENT in pending-7.3.
 
-## Phase 5: Semantic analysis
-- **5.1** No functions are modified; only table data changes.
-- **5.2–5.4** `quirks_table` is matched in `btusb_probe()` on USB
-  enumeration. That path runs whenever the device is present: at every
-  boot and on every hotplug.
-- **5.5** The same pattern appears for 0b05:1868 and for the other
-  `0cf3:*`/`0489:*` Rome IDs. A grep confirms nothing in
-  `drivers/bluetooth/` matches 0x1825 yet.
+### Phase 7: Subsystem
+- **Record:** This is Bluetooth USB, an IMPORTANT driver that ships on
+  many desktop boards and laptops. The subsystem is active, and device
+  ID additions to btusb are routinely taken into stable.
 
-## Phase 6: Local tree (v7.3.6)
-- **6.1** The QCA Rome quirk path and the table exist here, and the
-  0x1825 entry is missing, so the bug exists in this tree.
-- **6.2 Applying the patch.**
-  - `git apply --check` and `patch --dry-run` (fuzz 2) both **fail** on
-    7.3.6, because the trailing context line `{ USB_DEVICE(0x0b05,
-    0x1868), ...` is not present here.
-  - On a scratch copy of the 7.3.6 file, applying d54601f21faf1 first
-    and then this patch: both apply cleanly in sequence.
+### Phase 8: Impact and risk
+- **Who is affected:** Owners of this IMC/AzureWave RTL8821CE module,
+  such as the ASUS PRIME B550-PLUS AC-HES onboard combo card.
+- **Trigger:** Every boot with the device present.
+- **Failure mode:** BLE peripherals are unusable because of repeated
+  disconnects. This is MEDIUM-HIGH for affected users: their hardware
+  does not work properly.
+- **Risk:** Very low. It is two lines in an ID table and only affects
+  this VID:PID.
 
-  Record: take d54601f21faf1 as a prerequisite (itself a 2-line device
-ID addition with the same symptom), or adjust context.
-- **6.3** No other fix for this ID is present.
+### Phase 9: Synthesis
+- **Evidence for:** It is a textbook device ID addition to an existing
+  driver. The commit documents a real hardware failure and verifies the
+  fix. It has the maintainer's SoB and carries essentially no risk.
+- **Evidence against:** It does not apply without help in 7.3.y, which
+  is purely a context problem.
+- **Stable rules checklist:**
+  1. Obviously correct: PASS. The entry matches its siblings exactly.
+  2. Fixes a real bug: PASS. BLE disconnects were reported with logs.
+  3. Important issue: PASS, under the device ID exception.
+  4. Small and contained: PASS. +2 lines.
+  5. No new features or APIs: PASS. Only a device ID.
+  6. Applies to this tree: PASS, either with ac043b566ac3e (13d3:3558,
+     itself an equally valid ID backport) queued first, or with a
+     trivial context fixup.
+- **Exception category:** New device ID for an existing driver.
 
-## Phase 7: Subsystem
-- **7.1** Bluetooth USB driver. Its importance is in hardware support:
-  QCA6174 is a common combo chip on desktop boards.
-- **7.2** btusb is actively developed, with ID and quirk additions
-  arriving routinely.
+### Verification
+- [Phase 1] Parsed the tags: only the author's and maintainer's SoBs. No
+  Reported-by:, Link: or Fixes:.
+- [Phase 2] Read `btusb_probe()` (btusb_main.c:4204-4210): the
+  `quirks_table` fallback runs only when `driver_info` is 0, which
+  confirms the mechanism.
+- [Phase 3] `git blame` on the 8821CE block: 1eec3b95b5ce7 (2022) and
+  525459da4bd62a (2025), both present.
+- [Phase 3] `git merge-base --is-ancestor`: 7adde1e5216e9 and
+  ac043b566ac3e are both in v7.4-rc1 and neither is in HEAD.
+  10ed5a995f9f8 (the rename) is a 7.3.y stable backport of be58267a34ae.
+- [Phase 4] `b4 dig -c -a`: a single v1 and a patchwork "applied"
+  notification.
+- [Phase 5] btrtl.c:192-198 has the 8821C USB entry with the rtl8821c
+  fw/config names.
+- [Phase 6] Test-applied in a scratch copy: the patch alone fails on
+  context (0x3558). With ac043b566ac3e first, both apply with offsets
+  only.
+- [Phase 6] `presence.sh`: both commits are ABSENT in pending-7.3.
+- UNVERIFIED: the `b4 dig -w` recipient list and the content of the
+  BlueZ CI reply.
 
-## Phase 8: Impact and risk
-- **8.1** Affected users: owners of ASUS boards with a 0b05:1825
-  QCA6174.
-- **8.2** The problem triggers at every boot on that hardware.
-- **8.3** Failure mode: no firmware is loaded and BLE scanning is
-  broken, with repeated error messages. Severity is MEDIUM to HIGH for
-  those users, since Bluetooth does not work properly.
-- **8.4** Benefit is high for affected users. Risk is minimal: 2 lines
-  of table data that only affect this VID:PID.
-
-## Phase 9: Synthesis
-**For:**
-- Classic device ID / quirk addition to an existing driver.
-- Real-hardware test by the submitter.
-- Applied by the maintainer; CI clean.
-- Same pattern as the sibling ID.
-- Practically zero regression risk.
-
-**Against:**
-- It does not apply cleanly to 7.3.6 without the 0b05:1868 sibling
-  d54601f21faf1, which is a trivial context dependency.
-
-**Unresolved:** none that affect the decision.
-
-**Stable rules:**
-1. Obviously correct and tested: PASS (Tested-on real hardware, CI
-   PASS).
-2. Fixes a real bug: PASS (the controller is unusable without firmware).
-3. Important: PASS under the device-ID/quirk exception.
-4. Small: PASS (+2 lines).
-5. No new features or APIs: PASS (only a new ID for an existing driver
-   path).
-6. Applies to the local tree: PASS with prerequisite d54601f21faf1. It
-   FAILS standalone.
-
-**Exception category:** device ID addition / hardware quirk.
-
-**Decision:** YES. Backport d54601f21faf1 along with it (before it) so
-the patch applies without hand edits. The 1868 patch is itself a valid
-backport candidate for the same reason.
-
-## Verification
-- [Phase 1] `git show cfa67a1dbfd94`: confirmed the message, tags and
-  2-line diffstat. Upstream is in next-20261015 and origin/master.
-- [Phase 2] Diff: one `quirks_table[]` entry with `BTUSB_QCA_ROME |
-  BTUSB_WIDEBAND_SPEECH`. Read `btusb_main.c:4417-4424` in 7.3.6 to
-  confirm what that flag enables.
-- [Phase 3] `git log -S BTUSB_QCA_ROME v7.3 --
-  drivers/bluetooth/btusb.c`: earliest hit is 3267c884cefa8 (2015).
-- [Phase 3] `git log origin/master -- drivers/bluetooth/btusb_main.c`:
-  d54601f21faf1 (0b05:1868) comes just before cfa67a1dbfd94.
-- [Phase 3] `merge-base --is-ancestor`: neither d54601f21faf1 nor
-  cfa67a1dbfd94 is in HEAD. The split is present locally as
-  10ed5a995f9f8.
-- [Phase 3] Author query: this is Konstantin Nazarov's only upstream
-  commit.
-- [Phase 4] `b4 dig -a`: v1/v2/v3 found, v3 applied. The v1 withdrawal
-  was "wrong tree". v3 changelog: "Fixed code styling issues".
-- [Phase 4] `lei` on the v3 thread: BlueZ CI all PASS, no reviewer
-  objections.
-- [Phase 4] 1868 thread: patchwork-bot shows Luiz applied it to
-  bluetooth-next.
-- [Phase 4] `lei` search of the stable list for "0b05:1825": no hits.
-- [Phase 5] grep: no existing 0x1825 entry in `drivers/bluetooth/`. The
-  generic `USB_DEVICE_INFO(0xe0,0x01,0x01)` is at line 83.
-- [Phase 6] `git describe`: v7.3.6.
-- [Phase 6] `git apply --check` and `patch --dry-run` on 7.3.6: hunk
-  FAILED. Applying d54601f21faf1 and then this patch on a scratch copy
-  of the 7.3.6 file: both clean.
-- [Phase 6] grep of `~/stable-queue` queue-7.3/staging-7.3/releases:
-  neither sibling is queued or released.
-- UNVERIFIED: the runtime behaviour on the 0b05:1825 hardware. I relied
-  on the author's Tested-on statement.
+**Backport note:** Queue ac043b566ac3e (13d3:3558) before this patch, or
+fix up the one line of context by hand.
 
 **YES**
 
@@ -295,18 +271,18 @@ backport candidate for the same reason.
  1 file changed, 2 insertions(+)
 
 diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index 7c0362246c46d..67c0c4a971ff7 100644
+index dc12898cf4fd3..f7a7e96a50131 100644
 --- a/drivers/bluetooth/btusb_main.c
 +++ b/drivers/bluetooth/btusb_main.c
-@@ -269,6 +269,8 @@ static const struct usb_device_id quirks_table[] = {
- 	{ USB_DEVICE(0x0489, 0xe03c), .driver_info = BTUSB_ATH3012 },
- 
- 	/* QCA ROME chipset */
-+	{ USB_DEVICE(0x0b05, 0x1825), .driver_info = BTUSB_QCA_ROME |
-+						     BTUSB_WIDEBAND_SPEECH },
- 	{ USB_DEVICE(0x0b05, 0x1868), .driver_info = BTUSB_QCA_ROME |
+@@ -527,6 +527,8 @@ static const struct usb_device_id quirks_table[] = {
  						     BTUSB_WIDEBAND_SPEECH },
- 	{ USB_DEVICE(0x0cf3, 0x535b), .driver_info = BTUSB_QCA_ROME |
+ 	{ USB_DEVICE(0x13d3, 0x3533), .driver_info = BTUSB_REALTEK |
+ 						     BTUSB_WIDEBAND_SPEECH },
++	{ USB_DEVICE(0x13d3, 0x3556), .driver_info = BTUSB_REALTEK |
++						     BTUSB_WIDEBAND_SPEECH },
+ 	{ USB_DEVICE(0x13d3, 0x3558), .driver_info = BTUSB_REALTEK |
+ 						     BTUSB_WIDEBAND_SPEECH },
+ 
 -- 
 2.53.0
 
