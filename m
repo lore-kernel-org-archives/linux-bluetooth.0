@@ -1,97 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797854819;
-	b=4tpQtyCUUK8AGgwLYaJM5Zef7WAbAJXEPWUIx7WS7P/s2z+6PPDjQMcuNq4sgYjunj8Q
-	 oUd/Oz6QV9chmnkPOZV7XyqqI5Wby49SnYGLUhkOTPvlad9piifbvviGirj/h8VSKsQwc
-	 inFdXm4dA/8JnNzQalHXUSvOhBTUeV2R4/pImRckvS6bnen8iyaPh1mbSEgH43drgIRJZ
-	 8ghnl98DbWDj4SvK8xeYDBdI0db3WBmLYnq7ZVAmri3z5+B0N8uxhE/uKf2oWGStELHsh
-	 L/2mTQZ7QdeT5MsnvovlTO7vo3vXTw2XbeDPx82ktpukevqhJGacW138k2Q89HqfHWQ==
+	t=1797856347;
+	b=PbE4HYQKIK6PEbbur6KkbQTsvJwnqJYIGCa5zeuM0yLDOMz84ocm8yB4a2cH6TJdSHYK
+	 8/b2j0OuIGkCg96FS7D0tp5y3Xj9M8mJ9VY/aEFBPsWCC5EPr4Rt/Tb+coprizV1Bzf2/
+	 U8/yjlgOxhIwHHRYW75TOKyxRyQT1YykBE+hlV/J66wtp5aowutQ7tJBUbqXNCIqKXlQk
+	 hMfyzfr50QI9DIiC9NO8fxCaQeQpEGS1HytDCM6ta7qrkAi9htz+wyzcsjL9nHDLkaMH1
+	 xtYxEYB7ALXwFtTB6HwOp4vtMh0n63hKINgXdNihS+AuScuKCqOCCt/OMNcAoLblVsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797854819;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797856347;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=VaPcBbWJa3/Ewsu5MG4Gz6Y/LZwOsmxmMUqM0CcJy1M=;
-	b=uGML7dKSz+rPSyU962AnUSNWVSZegYjDAUaspJgSc9eGsIRF8ImhwL/MQAbwXiHdjxwE
-	 g9Y/EmJwqeRZus5u0O0NmUzCAzzFJ8BKUVVbHamwKiXDjLRBJssaGXxxEzEFZANTEl0XI
-	 6rnsk1ucodlEoDNem9xi8j7N4mIdfPVCXpAaYGGz9jcBODsPU6Q0OZUIbU/5BcTIVN2MM
-	 ImoaOP7BaURx+S5VQSdk96nsIYVLzPdrK8FbiW0JmCkPypqiZQgdua0Tmz4HU4st2GGIr
-	 hbxjem1hnHWqcsLjvsXJmwbtOUgZw9WHdEMrfYlHtl9xCcwKIUJ5ySUf0n+/TV1RUew==
+	bh=5hndC9iJBEwtbzQ8myO6B/Y/PVXY/GoTSa0qq2PNcAE=;
+	b=uZVAkoZshL+58i+yZUkVMITLmsxSau6ug6THHvva7Zgo8UvaxxKSJYvakylGZeuY2fH8
+	 gutmmczodHNCtK6TLBxLiMC3XvwuN+xWu/Zg5ROkb+zKl/D2lo07pD6nsembgNrkhBRJ9
+	 rMMFNwyhw83dYagfRNBZsI9ZCBby6WKC7UZTO18ZFIAQJMqJYBip3g4ruJOJpj884hgsD
+	 D9YJn6pUSTygLon7g6mzbXWKK82NEmD5Wbzv+EZ61gN+bRdrBHxRl7/lnKUbyPTyC1AgL
+	 pLF3bFS/E4eHvnjzqS1jxpI95x7ALOq9n+B9oRbQYXAiwVN16lTsjUUiUGljAl7Hmrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=B5pEHDzu;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OXrCeX24;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F01A2606A33E
-	for <linux-bluetooth@vger.kernel.org>; Mon, 21 Dec 2026 12:06:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F01A2606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48681606A337
+	for <linux-bluetooth@vger.kernel.org>; Mon, 21 Dec 2026 12:32:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48681606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=B5pEHDzu
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so3885197c88.1
-        for <linux-bluetooth@vger.kernel.org>; Mon, 21 Dec 2026 04:06:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OXrCeX24
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797854818; x=1798459618; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VaPcBbWJa3/Ewsu5MG4Gz6Y/LZwOsmxmMUqM0CcJy1M=;
-        b=B5pEHDzuQNULcB0qvZmYcl3etZAaA93jDmvOlj/7wxuMZYbYzxo35h7byFV+QhPD6u
-         x+MNMbCfUTQqLn0AkSNIzeWqV7eoHuRi+9rAiUa5CfnEXr7fY2FYzHoKNOofY5ql66ao
-         axc/NAAe9z4OLbLQzN+YugMiKy+PEn61qISt8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797854818; x=1798459618;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VaPcBbWJa3/Ewsu5MG4Gz6Y/LZwOsmxmMUqM0CcJy1M=;
-        b=nFugNiodHKxVjsxnhAgx/DCYZ2qNbEpuuXITz1w5yJj1dA4bYlOGXjQxfRWX+5kiNC
-         yZCl9tsRUbrtPLuvKQoFLabvYK0P8D6sw9homRo4c7SGM1ASVUCy4AQm2LD/TJjTAWPs
-         76oCMXWw0zSDr49OfAei7JGJK+/EpAB+Ph9MQQpj2RZW6WEQKIcRFeu9A2O7sZQEBqw6
-         eUy3mNJ6KXA3Jm7n1PhVC7YTdfErT6dInNJntfDh0Oe+oKVioaQ+WpoQe5mzV6CKXzPA
-         3v2/nDo5jb/HQdCNBSQusl9YusxORtFwa9rtvNNGxvzwq9UabYWYH5cttnWsvUkZXoAR
-         WGlw==
-X-Gm-Message-State: AB4q+uHQmPq/pMu15h2S454XbJxfT1734qSHMaomjozpTF1fG+vhTCJH
-	d9tG9zZiYfgAs6JhJk8KBmnDBM960YuuYqY4Bx4sktH3b9ehGS+H0FSnUlPZn62N9zKcchdCFMP
-	aak+ifYTFCWu6yA/R
-X-Gm-Gg: AZFdTZcHtTNUasgKTOlJmWULpAz/H9Z2npbg/FmfkE1YHnQkwWVfR5Gmo9espY8W2Bf
-	6OO26d9ZeHhBTBF62ocSWG1P86bFMflrxqQBmoE8rM8f4bS951JiKUAHLOBgA3rGPqtxmYIm+BN
-	ZS5q5iKbVTRnf9VZOqgZ27d/fNFzXdBxDWIihE8UCsMDaf6DN61yEcDcEmVvXRDTmWNlNVYEZnm
-	9X8zH5z3Lu+UcG7+1TRtrpg6ChwMV1dlIGIWxtZCA8rKaT/fk6CPvV2GkM5z0iME9XjA8Dup9aT
-	Xlg4J7XQgd1OVUMEKkU7sKSwFhiHFbUIpprMWAV4V0eNoJoLzhvOwnwQxmxnUnD9mvoGhh+fk45
-	2fZmcVk++oUdpuObntnxX/tiuayMMeKYTwbBBAuxKRaEyQA9WICdEMpPjdww9nF9p1hVVC3gAA5
-	5OBInPhCTMywmh9zD/gUty7HNrRwZCrRiXlmXZpWsV/JkoN5PS3kroOBov62wthjoNtMGMzXeH9
-	vXxm/+n0YenRZ+42lCBbWF37jGsZRLiWXczVYCz1cXcjolu9yChoTLMC7KEyjegPHPxd9WYqbno
-	eLwGc/x8yvTLBUuBfm+JT12ITn1AdHp+IDOd777mNw4hy4w7np5zoIiJkre87BofWJjd6fJUAyl
-	CBBdLtbh/nqPy7trY19Q=
-X-Received: by 2002:a05:701a:cc1c:20b0:1ba:5489:6067 with SMTP id a92af1059eb24-1c1c3fba7bdmr6038897c88.31.1797854817854;
-        Mon, 21 Dec 2026 04:06:57 -0800 (PST)
-Received: from localhost (108.126.126.34.bc.googleusercontent.com. [34.126.126.108])
-        by smtp.gmail.com with UTF8SMTPSA id a92af1059eb24-1c15f8c886csm26016777c88.10.2026.12.21.04.06.54
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 04:06:57 -0800 (PST)
-From: Padmini K M <padminikm@chromium.org>
-To: linux-bluetooth@vger.kernel.org,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Sean Wang <sean.wang@mediatek.com>,
-	Mark Chen <mark-yw.chen@mediatek.com>,
-	Chih-Ying Chiang <chih-yin.chiang@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-mediatek@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Padmini K M <padminikm@chromium.org>,
-	stable@vger.kernel.org
-Subject: [PATCH] Bluetooth: btmtksdio: fix UAF in btmtksdio_probe() error path
-Date: Mon, 21 Dec 2026 12:06:49 +0000
-Message-ID: <20261221120649.1263452-1-padminikm@chromium.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797856347; x=1829392347;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=5hndC9iJBEwtbzQ8myO6B/Y/PVXY/GoTSa0qq2PNcAE=;
+  b=OXrCeX24t5nGtBmuPYEQVDwG6xIqKakkB9d1SUUAsPIJpLoIR0BkNlTC
+   JQ2ldmWAeNEeoKG9lvL+ZmOC9R+IX5SRPUBAO5/zP21HjEZm2FP1ki1IM
+   3kuP+BimN6LFOa0H3T+F6YZaZvRpAcUnN+cCI0pLjkZ8zo/OCPojmlv8G
+   7EveYfv0DIj80mH7skn+k3sqTHsduZZGcjNgqffhbBDnp2ryMLm0CHUhX
+   hqLrND3LQWf+2UlnqE5Ju2TNa5VYRHmkIEdSsI0JnoNk8djzqJ6UMrmqf
+   gBBoOk3Olpw9DH5SGmBfIDUZBHXx0rc5xIKMtjB2qBrmMP9B6cOBd9lld
+   w==;
+X-CSE-ConnectionGUID: CSknJ46JTyGUKXHuM7mfAQ==
+X-CSE-MsgGUID: kYI4Eb5BROOQw6WYOttF7Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6542178"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6542178"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 04:32:26 -0800
+X-CSE-ConnectionGUID: fp0HLR4rTJu6yILce+w+Ww==
+X-CSE-MsgGUID: nIbg5fGpQs2rlX9a2Th9FA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="19450216"
+Received: from weba0534.iind.intel.com ([10.66.185.45])
+  by fmviesa010.fm.intel.com with ESMTP; 21 Dec 2026 04:32:23 -0800
+From: Sai Teja Aluvala <aluvala.sai.teja@intel.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: kiran.k@intel.com,
+	chethan.tumkur.narayan@intel.com,
+	Sai Teja Aluvala <aluvala.sai.teja@intel.com>
+Subject: [PATCH v1] Bluetooth: btintel: Add FSEQ support to the Intel BT driver
+Date: Mon, 21 Dec 2026 13:54:45 +0530
+Message-ID: <20261221082445.201586-1-aluvala.sai.teja@intel.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -103,106 +80,603 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In btmtksdio_probe(), devm_device_init_wakeup() and
-devm_gpiod_get_optional() are called after hci_register_dev() has
-already succeeded and published the hci_dev (including queuing
-hdev->power_on work). If either call returns an error (such as
--EPROBE_DEFER from devm_gpiod_get_optional() or -ENOMEM from
-devm_device_init_wakeup()), btmtksdio_probe() returns that error
-without calling hci_unregister_dev() or hci_free_dev().
+Some controllers need FSEQ to run before the operational firmware is
+loaded. After the IML boots, Read Version tells us whether FSEQ is
+required. If it is, load the PCIe FSEQ pack and pick the image whose
+CNVi and platform both match the controller, then wait for the FSEQ
+download and its execution result before moving on to the operational
+firmware. If either step fails, setup stops rather than carrying on with
+a half-ready controller. If an earlier attempt left the controller in
+IML, run FSEQ before preparing the operational firmware. The FSEQ result
+event is awaited for HCI_CMD_TIMEOUT, and FSEQ images bypass the
+operational firmware version check so a required download is never
+skipped. FSEQ is PCIe only: the FSEQ TLVs are ignored on other buses
+whatever their length, so USB setup behaves exactly as before, and
+controllers that don't need FSEQ keep the existing flow. Validate
+firmware images before they are parsed: reject images shorter than their
+CSS header before the version scan runs or any header data is sent to
+the controller, and bounds-check the commands walked by the version scan
+so a truncated image cannot cause an out-of-bounds read. Log the records
+in the pack and the selected image to help diagnose failures.
 
-The driver core then runs devres_release_all() and frees the
-devm-allocated struct btmtksdio_dev while the stranded hci_dev remains
-registered on hci_dev_list, causing a use-after-free when the queued
-power-on worker (btmtksdio_open() / btmtksdio_setup()) or a subsequent
-HCI operation dereferences hci_get_drvdata(hdev).
-
-Calling devm_gpiod_get_optional() after hci_register_dev() also races
-with btmtksdio_setup(), which reads bdev->reset asynchronously.
-
-Initialize device wakeup and acquire the optional reset GPIO before
-allocating and registering the HCI device so that no fallible operation
-remains after hci_register_dev() succeeds.
-
-Fixes: ce64b3e94919 ("Bluetooth: mt7921s: Support wake on bluetooth")
-Fixes: 8fafe702253d ("Bluetooth: mt7921s: support bluetooth reset mechanism")
-Cc: stable@vger.kernel.org
-Signed-off-by: Padmini K M <padminikm@chromium.org>
+Signed-off-by: Sai Teja Aluvala <aluvala.sai.teja@intel.com>
 ---
- drivers/bluetooth/btmtksdio.c | 51 +++++++++++++++++++----------------
- 1 file changed, 28 insertions(+), 23 deletions(-)
+ drivers/bluetooth/btintel.c      | 353 ++++++++++++++++++++++++++++---
+ drivers/bluetooth/btintel.h      |  12 ++
+ drivers/bluetooth/btintel_pcie.c |  47 ++++
+ 3 files changed, 387 insertions(+), 25 deletions(-)
 
-diff --git a/drivers/bluetooth/btmtksdio.c b/drivers/bluetooth/btmtksdio.c
-index b6e16716b169..679ccdd21c48 100644
---- a/drivers/bluetooth/btmtksdio.c
-+++ b/drivers/bluetooth/btmtksdio.c
-@@ -1428,6 +1428,33 @@ static int btmtksdio_probe(struct sdio_func *func,
- 	INIT_WORK(&bdev->txrx_work, btmtksdio_txrx_work);
- 	skb_queue_head_init(&bdev->txq);
+diff --git a/drivers/bluetooth/btintel.c b/drivers/bluetooth/btintel.c
+index fc147773c201..56a0c2194a5f 100644
+--- a/drivers/bluetooth/btintel.c
++++ b/drivers/bluetooth/btintel.c
+@@ -74,6 +74,17 @@ struct btintel_bpmo {
+ 	u8	chain_b[BTINTEL_BPMO_NUM_MODULATIONS];
+ } __packed;
  
-+	/*
-+	 * Acquire wakeup and optional reset GPIO before publishing hdev so
-+	 * probe cannot fail after hci_register_dev() has succeeded.
++enum btintel_fseq_download {
++	BTINTEL_FSEQ_DOWNLOAD_NOT_REQUIRED = 0x00,
++	BTINTEL_FSEQ_DOWNLOAD_REQUIRED = 0x01,
++};
++
++enum btintel_fseq_platform {
++	BTINTEL_FSEQ_PLATFORM_NVL = 0x00,
++};
++
++#define BTINTEL_FSEQ_ENTRY_TYPE			0xf5e9f5e9
++
+ enum {
+ 	DSM_SET_WDISABLE2_DELAY = 1,
+ 	DSM_SET_RESET_METHOD = 3,
+@@ -106,6 +117,17 @@ struct cmd_write_boot_params {
+ 	u8  fw_build_yy;
+ } __packed;
+ 
++struct btintel_fseq_header {
++	__le32 type;
++	__le32 length;
++	__le32 identity;
++	__le32 cnvr;
++	__le32 version;
++	__le32 digest;
++	__le32 reserved_major;
++	__le32 reserved_minor;
++} __packed;
++
+ static struct {
+ 	const char *driver_name;
+ 	u8         hw_variant;
+@@ -686,6 +708,9 @@ int btintel_parse_version_tlv(struct hci_dev *hdev,
+ 			      struct intel_version_tlv *version,
+ 			      struct sk_buff *skb)
+ {
++	version->fseq_download_required = BTINTEL_FSEQ_DOWNLOAD_NOT_REQUIRED;
++	version->fseq_platform_id = BTINTEL_FSEQ_PLATFORM_NVL;
++
+ 	/* Consume Command Complete Status field */
+ 	if (!skb_pull(skb, 1))
+ 		return -EINVAL;
+@@ -796,6 +821,31 @@ int btintel_parse_version_tlv(struct hci_dev *hdev,
+ 			memcpy(version->platform_id, tlv->val,
+ 			       sizeof(version->platform_id));
+ 			break;
++		case INTEL_TLV_FSEQ_DOWNLOAD_REQUIRED:
++			/* FSEQ is PCIe only; ignore the TLV on other buses */
++			if (hdev->bus != HCI_PCI)
++				break;
++
++			if (tlv->len < sizeof(u8))
++				return -EINVAL;
++
++			if (tlv->val[0] > BTINTEL_FSEQ_DOWNLOAD_REQUIRED)
++				return -EINVAL;
++
++			version->fseq_download_required = tlv->val[0];
++			break;
++		case INTEL_TLV_FSEQ_PLATFORM_ID:
++			if (hdev->bus != HCI_PCI)
++				break;
++
++			if (tlv->len < sizeof(u8))
++				return -EINVAL;
++
++			/* Intentionally unchecked so that IDs of future platforms are accepted;
++			 * FSEQ image selection fails if the pack has no matching record.
++			 */
++			version->fseq_platform_id = tlv->val[0];
++			break;
+ 		default:
+ 			/* Ignore rest of information */
+ 			break;
+@@ -1334,6 +1384,11 @@ static bool btintel_firmware_version(struct hci_dev *hdev,
+ 
+ 	while (fw_ptr - fw->data < fw->size) {
+ 		struct hci_command_hdr *cmd = (void *)(fw_ptr);
++		size_t remain = fw->size - (fw_ptr - fw->data);
++
++		/* Never read past the end of a truncated image */
++		if (remain < sizeof(*cmd) || cmd->plen > remain - sizeof(*cmd))
++			return false;
+ 
+ 		/* Each SKU has a different reset parameter to use in the
+ 		 * HCI_Intel_Reset command and it is embedded in the firmware
+@@ -1343,6 +1398,9 @@ static bool btintel_firmware_version(struct hci_dev *hdev,
+ 		if (le16_to_cpu(cmd->opcode) == CMD_WRITE_BOOT_PARAMS) {
+ 			struct cmd_write_boot_params *params;
+ 
++			if (cmd->plen < sizeof(*params))
++				return false;
++
+ 			params = (void *)(fw_ptr + sizeof(*cmd));
+ 
+ 			*boot_addr = le32_to_cpu(params->boot_addr);
+@@ -1416,15 +1474,61 @@ int btintel_download_firmware(struct hci_dev *hdev,
+ EXPORT_SYMBOL_GPL(btintel_download_firmware);
+ 
+ static int btintel_download_fw_tlv(struct hci_dev *hdev,
+-				   struct intel_version_tlv *ver,
++				   const struct intel_version_tlv *ver,
+ 				   const struct firmware *fw, u32 *boot_param,
+-				   u8 hw_variant, u8 sbe_type)
++				   u8 hw_variant, u8 sbe_type,
++				   bool check_version)
+ {
+-	int err;
+ 	u32 css_header_ver;
++	size_t hdr_len;
++	int err;
+ 
+-	/* Skip download if firmware has the same version */
+-	if (btintel_firmware_version(hdev, ver->min_fw_build_nn,
++	/* iBT hardware variants 0x0b, 0x0c, 0x11, 0x12, 0x13, 0x14 support
++	 * only RSA secure boot engine. Hence, the corresponding sfi file will
++	 * have RSA header of 644 bytes followed by Command Buffer.
++	 *
++	 * iBT hardware variants 0x17, 0x18 onwards support both RSA and ECDSA
++	 * secure boot engine. As a result, the corresponding sfi file will
++	 * have RSA header of 644, ECDSA header of 320 bytes followed by
++	 * Command Buffer.
++	 *
++	 * CSS Header byte positions 0x08 to 0x0B represent the CSS Header
++	 * version: RSA(0x00010000) , ECDSA (0x00020000) , HYBRID (0x00069700)
++	 *
++	 * Validate the image before anything parses its contents.
 +	 */
-+	err = devm_device_init_wakeup(bdev->dev);
++	if (fw->size < CSS_HEADER_OFFSET + sizeof(u32)) {
++		bt_dev_err(hdev, "Firmware too small (%zu bytes)", fw->size);
++		return -EBADF;
++	}
++
++	css_header_ver = get_unaligned_le32(fw->data + CSS_HEADER_OFFSET);
++	if (css_header_ver != BTINTEL_RSA_HEADER_VER &&
++	    css_header_ver != BTINTEL_HYBRID_HEADER_VER) {
++		bt_dev_err(hdev, "Invalid CSS Header version: 0x%8.8x", css_header_ver);
++		return -EINVAL;
++	}
++
++	/* Header bytes consumed by each download path */
++	if (css_header_ver == BTINTEL_HYBRID_HEADER_VER)
++		hdr_len = BTINTEL_CMD_BUFFER_OFFSET;
++	else if (hw_variant <= 0x14)
++		hdr_len = RSA_HEADER_LEN;
++	else
++		hdr_len = RSA_HEADER_LEN + ECDSA_HEADER_LEN;
++
++	if (fw->size <= hdr_len) {
++		bt_dev_err(hdev, "Firmware too small (%zu bytes, need > %zu)",
++			   fw->size, hdr_len);
++		return -EBADF;
++	}
++
++	/* Skip download if firmware has the same version. The version being
++	 * compared is that of the operational firmware, so it doesn't apply
++	 * to FSEQ images, which must always be downloaded.
++	 */
++	if (check_version &&
++	    btintel_firmware_version(hdev, ver->min_fw_build_nn,
+ 				     ver->min_fw_build_cw,
+ 				     ver->min_fw_build_yy,
+ 				     fw, boot_param)) {
+@@ -1446,25 +1550,6 @@ static int btintel_download_fw_tlv(struct hci_dev *hdev,
+ 	if (ver->img_type == BTINTEL_IMG_OP)
+ 		return -EINVAL;
+ 
+-	/* iBT hardware variants 0x0b, 0x0c, 0x11, 0x12, 0x13, 0x14 support
+-	 * only RSA secure boot engine. Hence, the corresponding sfi file will
+-	 * have RSA header of 644 bytes followed by Command Buffer.
+-	 *
+-	 * iBT hardware variants 0x17, 0x18 onwards support both RSA and ECDSA
+-	 * secure boot engine. As a result, the corresponding sfi file will
+-	 * have RSA header of 644, ECDSA header of 320 bytes followed by
+-	 * Command Buffer.
+-	 *
+-	 * CSS Header byte positions 0x08 to 0x0B represent the CSS Header
+-	 * version: RSA(0x00010000) , ECDSA (0x00020000) , HYBRID (0x00069700)
+-	 */
+-	css_header_ver = get_unaligned_le32(fw->data + CSS_HEADER_OFFSET);
+-	if (css_header_ver != BTINTEL_RSA_HEADER_VER &&
+-	    css_header_ver != BTINTEL_HYBRID_HEADER_VER) {
+-		bt_dev_err(hdev, "Invalid CSS Header version: 0x%8.8x", css_header_ver);
+-		return -EINVAL;
+-	}
+-
+ 	if (hw_variant <= 0x14) {
+ 		if (sbe_type != 0x00) {
+ 			bt_dev_err(hdev, "Invalid SBE type for hardware variant (%d)",
+@@ -2632,7 +2717,7 @@ static int btintel_prepare_fw_download_tlv(struct hci_dev *hdev,
+ 	/* Start firmware downloading and get boot parameter */
+ 	err = btintel_download_fw_tlv(hdev, ver, fw, boot_param,
+ 					       INTEL_HW_VARIANT(ver->cnvi_bt),
+-					       ver->sbe_type);
++					       ver->sbe_type, true);
+ 	if (err < 0) {
+ 		if (err == -EALREADY) {
+ 			/* Firmware has already been loaded */
+@@ -3960,6 +4045,200 @@ static int btintel_try_load_unlocker(struct hci_dev *hdev,
+ 	return 0;
+ }
+ 
++static int btintel_select_fseq(struct hci_dev *hdev,
++			       const struct firmware *bundle,
++			       const struct intel_version_tlv *ver,
++			       struct firmware *selected)
++{
++	const size_t prefix_len = offsetof(struct btintel_fseq_header, identity);
++	const size_t metadata_len = sizeof(struct btintel_fseq_header) - prefix_len;
++	const u8 *selected_data = NULL;
++	size_t selected_len = 0;
++	size_t offset = 0;
++	u16 cnvi;
++
++	cnvi = INTEL_CNVX_TOP_PACK_SWAB(INTEL_CNVX_TOP_TYPE(ver->cnvi_top),
++					INTEL_CNVX_TOP_STEP(ver->cnvi_top));
++
++	while (offset < bundle->size) {
++		u32 fseq_version, fseq_digest, reserved_major, reserved_minor;
++		size_t remaining = bundle->size - offset;
++		const struct btintel_fseq_header *record;
++		u32 type, length, identity, record_cnvr;
++		u16 record_cnvi, platform_id;
++		size_t sfi_len;
++		const u8 *sfi;
++
++		if (remaining < sizeof(*record)) {
++			bt_dev_err(hdev, "Truncated FSEQ record header at offset %zu",
++				   offset);
++			return -EINVAL;
++		}
++
++		record = (const void *)(bundle->data + offset);
++		type = get_unaligned_le32(&record->type);
++		length = get_unaligned_le32(&record->length);
++		if (type != BTINTEL_FSEQ_ENTRY_TYPE) {
++			bt_dev_err(hdev,
++				   "Invalid FSEQ record marker 0x%08x at offset %zu",
++				   type, offset);
++			return -EINVAL;
++		}
++
++		if (length < metadata_len || length > remaining - prefix_len) {
++			bt_dev_err(hdev,
++				   "Invalid FSEQ record length %u at offset %zu",
++				   length, offset);
++			return -EINVAL;
++		}
++
++		identity = get_unaligned_le32(&record->identity);
++		record_cnvr = get_unaligned_le32(&record->cnvr);
++		fseq_version = get_unaligned_le32(&record->version);
++		fseq_digest = get_unaligned_le32(&record->digest);
++		reserved_major = get_unaligned_le32(&record->reserved_major);
++		reserved_minor = get_unaligned_le32(&record->reserved_minor);
++		record_cnvi = __swab16(identity & 0xffff);
++		platform_id = identity >> 16;
++		sfi_len = length - metadata_len;
++		sfi = (const u8 *)record + sizeof(*record);
++		if (!sfi_len) {
++			bt_dev_err(hdev,
++				   "Empty FSEQ SFI at record offset %zu",
++				   offset);
++			return -EINVAL;
++		}
++
++		bt_dev_dbg(hdev, "FSEQ @%zu type=%08x len=%u id=%08x digest=%08x",
++			   offset, type, length, identity, fseq_digest);
++		bt_dev_info(hdev,
++			    "FSEQ CNVi=%04x platform=%04x CNVr=%08x version=%08x reserved=%08x/%08x",
++			    record_cnvi, platform_id, record_cnvr, fseq_version,
++			    reserved_major, reserved_minor);
++
++		/* The platform ID TLV is optional and defaults to NVL (0) when
++		 * absent. The record must match both the CNVi and the platform
++		 * ID.
++		 */
++		if (!selected_data && record_cnvi == cnvi &&
++		    platform_id == ver->fseq_platform_id) {
++			selected_data = sfi;
++			selected_len = sfi_len;
++		}
++
++		offset += (size_t)length + prefix_len;
++	}
++
++	if (!selected_data) {
++		bt_dev_err(hdev,
++			   "No FSEQ entry for CNVi 0x%04x platform 0x%02x",
++			   cnvi, ver->fseq_platform_id);
++		return -ENOENT;
++	}
++
++	selected->data = selected_data;
++	selected->size = selected_len;
++	bt_dev_info(hdev, "Selected FSEQ SFI: CNVi=0x%04x platform=0x%02x",
++		    cnvi, ver->fseq_platform_id);
++
++	return 0;
++}
++
++static int btintel_wait_fseq_execution(struct hci_dev *hdev)
++{
++	struct btintel_data *data = hci_get_priv(hdev);
++	int err;
++
++	err = btintel_wait_on_flag_timeout(hdev, INTEL_FSEQ_EXECUTING,
++					   TASK_INTERRUPTIBLE,
++					   HCI_CMD_TIMEOUT);
 +	if (err) {
-+		dev_err(&func->dev, "failed to initialize device wakeup\n");
++		btintel_clear_flag(hdev, INTEL_FSEQ_EXECUTING);
++		bt_dev_err(hdev, "FSEQ execution event timeout or interruption");
++		return err == -EINTR ? err : -ETIMEDOUT;
++	}
++
++	if (READ_ONCE(data->fseq_exec_result) != BTINTEL_FSEQ_EXECUTED_SUCCESS) {
++		bt_dev_err(hdev, "FSEQ execution failed (result 0x%02x)",
++			   READ_ONCE(data->fseq_exec_result));
++		return -EIO;
++	}
++
++	bt_dev_info(hdev, "FSEQ execution succeeded, version 0x%08x",
++		    READ_ONCE(data->fseq_version));
++
++	return 0;
++}
++
++static int btintel_download_fseq(struct hci_dev *hdev,
++				 const struct intel_version_tlv *ver,
++				 u32 *boot_param)
++{
++	struct btintel_data *data = hci_get_priv(hdev);
++	const struct firmware *bundle;
++	struct firmware selected = {};
++	char fwname[128];
++	ktime_t calltime;
++	u32 cnvi, cnvr;
++	int err;
++
++	cnvi = INTEL_CNVX_TOP_PACK_SWAB(INTEL_CNVX_TOP_TYPE(ver->cnvi_top),
++					INTEL_CNVX_TOP_STEP(ver->cnvi_top));
++	cnvr = INTEL_CNVX_TOP_PACK_SWAB(INTEL_CNVX_TOP_TYPE(ver->cnvr_top),
++					INTEL_CNVX_TOP_STEP(ver->cnvr_top));
++	snprintf(fwname, sizeof(fwname),
++		 "intel/ibt-%04x-%04x-pci-fseq.sfi", cnvi, cnvr);
++
++	err = firmware_request_nowarn(&bundle, fwname, &hdev->dev);
++	if (err) {
++		bt_dev_err(hdev, "Failed to load FSEQ pack %s (%d)",
++			   fwname, err);
 +		return err;
 +	}
 +
-+	restore_node = false;
-+	if (!of_device_is_compatible(bdev->dev->of_node, "mediatek,mt7921s-bluetooth")) {
-+		restore_node = true;
-+		old_node = bdev->dev->of_node;
-+		bdev->dev->of_node = of_find_compatible_node(NULL, NULL,
-+							     "mediatek,mt7921s-bluetooth");
++	bt_dev_info(hdev, "Found FSEQ pack: %s", fwname);
++	err = btintel_select_fseq(hdev, bundle, ver, &selected);
++	if (err)
++		goto done;
++
++	/* Enough to read the CSS version; the common download path validates
++	 * the full header length for that version.
++	 */
++	if (selected.size < CSS_HEADER_OFFSET + sizeof(u32)) {
++		bt_dev_err(hdev, "FSEQ SFI is too small (%zu bytes)",
++			   selected.size);
++		err = -EBADF;
++		goto done;
 +	}
 +
-+	bdev->reset = devm_gpiod_get_optional(bdev->dev, "reset",
-+					      GPIOD_OUT_LOW);
-+	if (restore_node) {
-+		of_node_put(bdev->dev->of_node);
-+		bdev->dev->of_node = old_node;
-+	}
-+	if (IS_ERR(bdev->reset))
-+		return PTR_ERR(bdev->reset);
++	WRITE_ONCE(data->fseq_exec_result, BTINTEL_FSEQ_EXECUTED_FAILURE);
++	WRITE_ONCE(data->fseq_version, 0);
++	btintel_clear_flag(hdev, INTEL_FIRMWARE_FAILED);
++	btintel_set_flag(hdev, INTEL_FSEQ_EXECUTING);
++	btintel_set_flag(hdev, INTEL_DOWNLOADING);
++	calltime = ktime_get();
 +
- 	/* Initialize and register HCI device */
- 	hdev = hci_alloc_dev();
- 	if (!hdev) {
-@@ -1491,29 +1518,7 @@ static int btmtksdio_probe(struct sdio_func *func,
- 	 */
- 	pm_runtime_put_noidle(bdev->dev);
++	err = btintel_download_fw_tlv(hdev, ver, &selected, boot_param,
++				      INTEL_HW_VARIANT(ver->cnvi_bt),
++				      ver->sbe_type, false);
++	if (err)
++		goto clear_flags;
++
++	err = btintel_download_wait(hdev, calltime, 5000);
++	if (err)
++		goto clear_flags;
++
++	err = btintel_wait_fseq_execution(hdev);
++	goto done;
++
++clear_flags:
++	btintel_clear_flag(hdev, INTEL_DOWNLOADING);
++	btintel_clear_flag(hdev, INTEL_FSEQ_EXECUTING);
++done:
++	release_firmware(bundle);
++	return err;
++}
++
+ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
+ 				 struct intel_version_tlv *ver)
+ {
+@@ -4001,6 +4280,17 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
+ 	/* Resolve UEFI variable trust before DSBR and SAR consume them */
+ 	btintel_get_guid_lock_status(hdev);
  
--	err = devm_device_init_wakeup(bdev->dev);
--	if (err)
--		bt_dev_err(hdev, "failed to initialize device wakeup");
--
--	restore_node = false;
--	if (!of_device_is_compatible(bdev->dev->of_node, "mediatek,mt7921s-bluetooth")) {
--		restore_node = true;
--		old_node = bdev->dev->of_node;
--		bdev->dev->of_node = of_find_compatible_node(NULL, NULL,
--							     "mediatek,mt7921s-bluetooth");
--	}
--
--	bdev->reset = devm_gpiod_get_optional(bdev->dev, "reset",
--					      GPIOD_OUT_LOW);
--	if (IS_ERR(bdev->reset))
--		err = PTR_ERR(bdev->reset);
--
--	if (restore_node) {
--		of_node_put(bdev->dev->of_node);
--		bdev->dev->of_node = old_node;
--	}
--
--	return err;
-+	return 0;
++	/* A previous setup attempt may have failed at the FSEQ stage and left
++	 * the controller in IML. FSEQ must still run before operational
++	 * firmware is prepared, so handle it here for that initial state.
++	 */
++	if (hdev->bus == HCI_PCI && ver->img_type == BTINTEL_IMG_IML &&
++	    ver->fseq_download_required == BTINTEL_FSEQ_DOWNLOAD_REQUIRED) {
++		err = btintel_download_fseq(hdev, ver, &boot_param);
++		if (err)
++			return err;
++	}
++
+ 	/* Legacy unlocker flow (BlazarI / BlazarIW / BlazarU / Gale Peak):
+ 	 * Boot ROM -> unlocker.sfi -> IML -> OPFW
+ 	 *
+@@ -4057,6 +4347,19 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
+ 			return err;
+ 	}
+ 
++	/* IML download is common to all controllers. Whether FSEQ is required is
++	 * reported only by the Read Version after IML boot, so check it here,
++	 * before downloading operational firmware. FSEQ applies to PCIe only;
++	 * USB setup is unchanged. It was already handled above if setup started
++	 * in IML, in which case the controller is no longer in IML here.
++	 */
++	if (hdev->bus == HCI_PCI && ver->img_type == BTINTEL_IMG_IML &&
++	    ver->fseq_download_required == BTINTEL_FSEQ_DOWNLOAD_REQUIRED) {
++		err = btintel_download_fseq(hdev, ver, &boot_param);
++		if (err)
++			return err;
++	}
++
+ 	/* Transition to Operational Firmware
+ 	 * If image type returned is BTINTEL_IMG_IML, then controller supports
+ 	 * intermediate loader image.
+diff --git a/drivers/bluetooth/btintel.h b/drivers/bluetooth/btintel.h
+index 750b563d1a7c..8b437992e3e4 100644
+--- a/drivers/bluetooth/btintel.h
++++ b/drivers/bluetooth/btintel.h
+@@ -46,9 +46,16 @@ enum {
+ 	INTEL_TLV_FIPS_STS = 0x3b,
+ 	INTEL_TLV_UNLOCK_POLICY = 0x3c,
+ 	INTEL_TLV_PLATFORM_ID = 0x3d,
++	INTEL_TLV_FSEQ_DOWNLOAD_REQUIRED = 0x3f,
++	INTEL_TLV_FSEQ_PLATFORM_ID = 0x40,
+ 	INTEL_TLV_FW_ID = 0x50
+ };
+ 
++enum btintel_fseq_exec_result {
++	BTINTEL_FSEQ_EXECUTED_SUCCESS = 0x00,
++	BTINTEL_FSEQ_EXECUTED_FAILURE = 0x01,
++};
++
+ struct intel_tlv {
+ 	u8 type;
+ 	u8 len;
+@@ -120,6 +127,8 @@ struct intel_version_tlv {
+ 	bdaddr_t otp_bd_addr;
+ 	u8	unlock_policy;
+ 	u8	platform_id[6];
++	u8	fseq_download_required;
++	u8	fseq_platform_id;
+ 	u8	crc_sts, sec_sts, patch_sts;
+ };
+ 
+@@ -268,6 +277,7 @@ enum {
+ 	INTEL_WAIT_FOR_D0,
+ 	INTEL_UNLOCKER_LOADED,
+ 	INTEL_TOP_RESET,
++	INTEL_FSEQ_EXECUTING,
+ 
+ 	__INTEL_NUM_FLAGS,
+ };
+@@ -279,6 +289,8 @@ struct btintel_data {
+ 	u8	guid_lock_status;
+ 	u32 boot_addr;	/* PCIe only; 0 if the firmware has no BOOT_ADDR */
+ 	bool	unlocker;
++	u8	fseq_exec_result;
++	u32	fseq_version;
+ };
+ 
+ #define btintel_set_flag(hdev, nr)					\
+diff --git a/drivers/bluetooth/btintel_pcie.c b/drivers/bluetooth/btintel_pcie.c
+index ee92e889458d..4ecf0b7868fc 100644
+--- a/drivers/bluetooth/btintel_pcie.c
++++ b/drivers/bluetooth/btintel_pcie.c
+@@ -192,6 +192,12 @@ struct btintel_pcie_fwtrigger_evt {
+ 	__le16	reserved2;
+ } __packed;
+ 
++struct btintel_pcie_fseq_executed_evt {
++	u8	evt_id;
++	u8	result;
++	__le32	version;
++} __packed;
++
+ static LIST_HEAD(btintel_pcie_recovery_list);
+ static struct workqueue_struct *btintel_pcie_reset_wq;
+ static DEFINE_SPINLOCK(btintel_pcie_recovery_lock);
+@@ -278,6 +284,8 @@ static const char *btintel_pcie_pm_event_str(u32 event)
+ 	}
  }
  
- static void btmtksdio_remove(struct sdio_func *func)
-
-base-commit: 0c7c851510a20a7151e0df64861ed380f17e07dc
++#define BTINTEL_FSEQ_EXECUTED_EVENT	0x07
++
+ /* Returns true when firmware traces are routed to the WiFi DBGC. In that
+  * mode the host must not allocate DBGC buffers and must not publish their
+  * addresses in the context info.
+@@ -2994,6 +3002,38 @@ static void btintel_pcie_msix_tx_handle(struct btintel_pcie_data *data)
+ 	}
+ }
+ 
++static void btintel_fseq_executed(struct hci_dev *hdev, struct sk_buff *skb)
++{
++	const struct btintel_pcie_fseq_executed_evt *evt;
++	struct btintel_data *data = hci_get_priv(hdev);
++	struct hci_event_hdr *hdr = (void *)skb->data;
++	u8 result = BTINTEL_FSEQ_EXECUTED_FAILURE;
++	u32 version = 0;
++
++	evt = (void *)(skb->data + HCI_EVENT_HDR_SIZE);
++
++	if (skb->len != HCI_EVENT_HDR_SIZE + sizeof(*evt) ||
++	    hdr->plen != sizeof(*evt)) {
++		bt_dev_err(hdev, "Invalid FSEQ executed event length %u",
++			   skb->len);
++	} else {
++		result = evt->result;
++		version = le32_to_cpu(evt->version);
++		if (result > BTINTEL_FSEQ_EXECUTED_FAILURE) {
++			bt_dev_err(hdev,
++				   "Invalid FSEQ executed result 0x%02x",
++				   result);
++			result = BTINTEL_FSEQ_EXECUTED_FAILURE;
++		}
++	}
++
++	WRITE_ONCE(data->fseq_exec_result, result);
++	WRITE_ONCE(data->fseq_version, version);
++
++	if (btintel_test_and_clear_flag(hdev, INTEL_FSEQ_EXECUTING))
++		btintel_wake_up_flag(hdev, INTEL_FSEQ_EXECUTING);
++}
++
+ static int btintel_pcie_recv_event(struct hci_dev *hdev, struct sk_buff *skb)
+ {
+ 	struct hci_event_hdr *hdr = (void *)skb->data;
+@@ -3006,6 +3046,13 @@ static int btintel_pcie_recv_event(struct hci_dev *hdev, struct sk_buff *skb)
+ 
+ 		if (btintel_test_flag(hdev, INTEL_BOOTLOADER)) {
+ 			switch (skb->data[2]) {
++			case BTINTEL_FSEQ_EXECUTED_EVENT:
++				if (btintel_test_flag(hdev, INTEL_FSEQ_EXECUTING)) {
++					btintel_fseq_executed(hdev, skb);
++					kfree_skb(skb);
++					return 0;
++				}
++				break;
+ 			case 0x02:
+ 				/* When switching to the operational firmware
+ 				 * the device sends a vendor specific event
 -- 
-2.98.0.rc2.307.g244b56dba8-goog
+2.53.0
 
