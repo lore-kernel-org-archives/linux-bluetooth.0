@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797861767;
-	b=UMLwXArzhqmlqQCGMVHUSukjS6Tz+6kNpPb0Cgrg0hPD2WwybKf5RAckkNAH0ocVLKxp
-	 v4th/kEco+hqIo3y2vr4pK4F4IJb98bJZDGnXlSp8yak7pfq7hEBFzwuNe2d68rxON21t
-	 zU1lhgSR+te1NOfR4ypqCcC0m/4gyyLCstm5rZF19YUUXjoUEfPp/sgbGJVpeyDSGy08q
-	 u+e0YJttXAzdEe99hytHjD7CIUpVT3yoRDLtJ4YJBZBIDIDBbJEoMPDvQxDAbAajJIqSZ
-	 L9eHw2l00wSoyT/R9f0zDXxNpI4epAS2nbZGvnjO54TuGxleTDuDxANhdSmZi1a1ixA==
+	t=1797862670;
+	b=pWcgXYcJOhNwtZvWaf0bUV35FA6U1J1gqncqvFlnproKI4q0ZlyZoD4U95ekg6MeDxwM
+	 llba+tRvL6MvplWSlblcoLJUKNN4QYLI413MtEgctNztST+Wo8NGDkaSJGL8wJeGvWLMp
+	 fg7tW71+e4h8q3ExhLQTz+yypiwkQRVjCWo3gg/g1JjAL0MNiAg3N5pZ/y6+mOlR4JQX6
+	 dbN38tWQGnNW5bN4KMFsbUPhArhjg2JkNjallfqrFGR4XTnbMSeLIPWqMwQPwfiL9B4JZ
+	 TkEN9xQGrT1HxUhX0pBQbOXu5whUJuqItWxM7CrPcOQ5+bz8pWMyfUMxwfVMjZFNQ8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861767;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=MaU1qruoKfiZoNrXVP3iuX7CyogEFKZIah1VrHR8ZsY=;
-	b=h1jNmZERXFUciS+B7t920VpP5J+3Q7kNlf8P9vU90yd88l34YH2Jt/mnyf7tSup6DLZe
-	 41fhVqzHIE8hkoTrauY2Asg2yN9JGOr1p2k+OXWhi+oNHCOGoPjPSKhT89muLJPHUQYQE
-	 E/bLPYLShOBoNqua4va0lTWoOyZUB5BuXgZvpoR+89rTRcMyfKCyaouqWgO0FT0lo+eKS
-	 E8aGwLoe+w6ozZcnahNjTFOmiQwbcHg/gNq0gEywzlHQWCCsX0jPcepnPMYTI3FXktECc
-	 ExDlRO3UA6jTx12hbOCD9iyMg+lnUB9dcLX8bpsCejFGj/WNVdXTd8o3x3bT1CIxoZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797862670;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Ln50yZnaMrN11OfIVxZ3EVNU3v04D2C2M0Y+d8aGWBs=;
+	b=NWV+d/C7YYwSVJZx32TLHpdVTuIM8ouX90MRqE/sFMNQigZAkfG5QM+7TvT/mA7simyr
+	 hKLn15bot/wx02HC+yqoDGvbefAJ/Yjn9bPxgwiuNPT6LcqTrs4XaFMTQPtJNbvxYNk+v
+	 7O5F4U34HLTdtIsbnvPVSfP8S1GtO5pcDVKr0UbSq9NjoEJerPwuTBGSB3oMOpylCY4vP
+	 NwfG4o3ZYWLwEhTzJdEioJu8R1iZrKWBB1+ioQFKkugTYd36xoT3uH7Y3zDbGxnnV0uEN
+	 yYiDEg73xrTvXUTPjwDJSftVDuKIeXeN5tLtYh/q6fgzpT3eSJ3nPJy7ORLcf1dKCvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=oQZYCX2S;
-	arc=none smtp.remote-ip=46.101.248.176
-Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DD26B606A31A;
-	Mon, 21 Dec 2026 14:02:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD26B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=empyreal.works;
+	spf=pass smtp.mailfrom=empyreal.works;
+	dkim=pass header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=Z8uqOyP5;
+	arc=none smtp.remote-ip=185.70.43.18
+Received: from mail-4318.protonmail.ch (mail-4318.protonmail.ch [185.70.43.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03F2C606A31A;
+	Mon, 21 Dec 2026 14:17:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03F2C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=empyreal.works
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=empyreal.works
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=oQZYCX2S
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=MaU1qruoKfiZoNrXVP3iuX7CyogEFKZIah1VrHR8ZsY=;
-	b=oQZYCX2SKLgHJV+4g81RUqY0Ajcc9/M/gSmMRo4ylpTX+qRRT0Z3InbAmtDlon
-	b3ofhfE3BgsVoytfxBqCkiZezdgO4kTlZVHlbkkjzFk0XXiajj3De/YCvwCrbx7w
-	emDjDLX3GbD7yuNmfd/ygPlJ6cA32HPm8u9BwpIp9jJzc=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgCHeCB_MSlrT7m+AA--.63704S2;
-	Mon, 21 Dec 2026 22:02:39 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wC3oup6MSlruLMxAQ--.48830S2;
-	Mon, 21 Dec 2026 22:02:35 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Marcel Holtmann <marcel@holtmann.org>,
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [BUG] Bluetooth: mgmt: deadlock cancelling discov_off synchronously
- under hdev->lock
-Date: Mon, 21 Dec 2026 22:02:34 +0800
-Message-ID: <179786175489.243262.6848034149942584182@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=Z8uqOyP5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=empyreal.works;
+	s=protonmail2; t=1797862656; x=1798121856;
+	bh=Ln50yZnaMrN11OfIVxZ3EVNU3v04D2C2M0Y+d8aGWBs=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=Z8uqOyP5aQ1rIk9cfuWLwkQES4KeuiSreuGzX5/HaAF6sbUdnmJC9GfdXEuSyK7S/
+	 tgD99u4HXhtMGnGRVPFRWdK5VDjjop/aM97LWKCpdT3ZP/LZjZieEoIdcI7uOJMIRM
+	 Ihe43iq2mnTmUjS+0FfcJx1d///qpk4dFoMTUuJLc/IvVxynNxURWzpfYbLy8ihJuC
+	 1iVa5H1/0sI8hketr6yh5pYuGNYlqX+I81K6+xOHBoPZOpjtq7YyVRZEn2Gq0iKHJL
+	 J1DBoO8Bnb1FP0TOVK9BP5wUjimVLtDm6G/g9XDBvQAHFoI7QXYUEaJ7bWRcIua3qY
+	 v+i5Asg/X0xVA==
+Date: Mon, 21 Dec 2026 14:17:30 +0000
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>
+From: Andrei Rusu de Castro <arc@empyreal.works>
+Cc: Xiuzhuo Shang <xiuzhuo.shang@oss.qualcomm.com>, Kevin Dewald <kevin@simpleble.org>, linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH v2] Bluetooth: MGMT: Fix discovery stuck in STARTING on failed start
+Message-ID: <20261221-bt-mgmt-start-discovery-v2-9b41e2d0@empyreal.works>
+In-Reply-To: <20261214-bt-mgmt-start-discovery-c4128f6b@empyreal.works>
+References: <20261214-bt-mgmt-start-discovery-c4128f6b@empyreal.works>
+Feedback-ID: 182420409:user:proton
+X-Pm-Message-ID: b76566ce3ddcffa9257e3d0eaec2a2c66946603a
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -62,111 +64,90 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgCHeCB_MSlrT7m+AA--.63704S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxGF1xAryrXr4xKrWrZFWxCrg_yoWrtF4kp3
-	93GFy3C3y8Jr43Gr9xXF4xAF18uwnrXa17tr43X3yrA3yFvrZFyF18XFyFvFyjgrZ7AF48
-	ZF10q393ZryDCw7anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvYb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	1Y6r17M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
-	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2xSY4AK6svPMxAIw28IcxkI7VAK
-	I48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4
-	xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1D
-	MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I
-	0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWx
-	JVW8Jr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07
-	jJSdkUUUUU=
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQYICGsn9OU70AAAsx
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+start_discovery_complete() updates hdev->discovery.state without holding
+hdev->lock and only after sending the command completion reply:
 
-During source inspection of Linux v7.4-rc4 (7cd8495c0f16), I found an
-AB-BA deadlock in the Bluetooth mgmt layer when mgmt_index_removed()
-cancels &hdev->discov_off synchronously while holding hdev->lock.
+- For BR/EDR inquiry, discovery.state remains in DISCOVERY_STARTING
+  until start_discovery_complete() runs. Replying before setting
+  DISCOVERY_FINDING lets a client that immediately sends Stop Discovery
+  observe DISCOVERY_STARTING and fail with MGMT_STATUS_REJECTED.
 
-I am sending this as a bug report rather than a patch because
-hdev->discov_off runs on the ordered hdev->req_workqueue and
-mgmt_index_removed() is called from both device removal and
-reconfiguration paths (including HCI_USER_CHANNEL and unconfigured
-device transitions) where unsynchronized cancellation or moving the
-synchronous cancel into hci_dev_close_sync() introduces new races or
-workqueue ordering hazards.
+- For LE and interleaved discovery, le_set_scan_enable_complete() moves
+  discovery.state to DISCOVERY_FINDING before start_discovery_sync()
+  returns. A concurrent Stop Discovery or scan completion can advance
+  the state to DISCOVERY_STOPPING or DISCOVERY_STOPPED before
+  start_discovery_complete() runs, and the unlocked post-reply write
+  then clobbers it back to DISCOVERY_FINDING, leaving discovery stuck
+  and rejecting later Start Discovery requests with MGMT_STATUS_BUSY.
 
-1. Deadlock in mgmt_index_removed()
------------------------------------
-In net/bluetooth/mgmt.c:10080, mgmt_index_removed() requires the caller
-to hold hci_dev_lock(hdev) and calls cancel_delayed_work_sync(&hdev->discov_off)
-at net/bluetooth/mgmt.c:10108:
+Match stop_discovery_complete() from commit 60b10121db60 ("Bluetooth:
+MGMT: Fix discovery stuck after a failed Stop Discovery") on the start
+side: update discovery.state under hci_dev_lock() before replying, while
+keeping the -ECANCELED early return ahead of hdev->lock because
+hci_dev_close_sync() already holds hdev->lock and resets discovery to
+DISCOVERY_STOPPED. Move to DISCOVERY_FINDING on success only while still
+in DISCOVERY_STARTING, and reset to DISCOVERY_STOPPED on failure from
+DISCOVERY_STARTING or DISCOVERY_FINDING (when simultaneous interleaved
+discovery enabled LE scanning before BR/EDR inquiry failed).
 
-  Path A (device unregister / ioctl / config change):
-    hci_unregister_dev()         (net/bluetooth/hci_core.c:2781-2783)
-    or hci_sock_bound_ioctl()    (net/bluetooth/hci_sock.c:1332-1334)
-    or set_external_config()     (net/bluetooth/mgmt.c:8608, 8625)
-    or set_public_address()      (net/bluetooth/mgmt.c:8664, 8680)
-      -> hci_dev_lock(hdev)
-      -> mgmt_index_removed(hdev) (net/bluetooth/mgmt.c:10080)
-        -> cancel_delayed_work_sync(&hdev->discov_off) (mgmt.c:10108)
+Fixes: abfeea476c68 ("Bluetooth: hci_sync: Convert MGMT_OP_START_DISCOVERY"=
+)
+Cc: stable@vger.kernel.org
+Signed-off-by: Andrei Rusu de Castro <arc@empyreal.works>
+---
+v2:
+  - Check mgmt_pending_valid() once at entry instead of twice so the
+    completion reply is sent and the pending command is freed on the
+    normal success path (fixing mgmt-tester "Stop Discovery - BR/EDR
+    (Inquiry) Success 1").
+  - Also reset DISCOVERY_FINDING to DISCOVERY_STOPPED on failure when
+    simultaneous interleaved discovery already enabled active LE scan
+    before inquiry failed, and describe the concrete state races in the
+    commit message.
+ net/bluetooth/mgmt.c | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
-  Path B (discov_off delayed work on hdev->req_workqueue):
-    discov_off()                 (net/bluetooth/mgmt.c:1057)
-      -> hci_dev_lock(hdev)      (net/bluetooth/mgmt.c:1064)
+diff --git a/net/bluetooth/mgmt.c b/net/bluetooth/mgmt.c
+index 51dea11b269f..bb4e66c318bc 100644
+--- a/net/bluetooth/mgmt.c
++++ b/net/bluetooth/mgmt.c
+@@ -6282,12 +6282,27 @@ static void start_discovery_complete(struct hci_dev=
+ *hdev, void *data, int err)
+ =09if (err =3D=3D -ECANCELED || !mgmt_pending_valid(hdev, cmd))
+ =09=09return;
+=20
++=09hci_dev_lock(hdev);
++
++=09/* Update the state before replying so a client acting on the
++=09 * completion sees it, without overwriting a concurrent Stop Discovery
++=09 * or scan completion that already moved past STARTING. On failure,
++=09 * also reset DISCOVERY_FINDING in case simultaneous interleaved
++=09 * discovery enabled LE scanning before inquiry failed.
++=09 */
++=09if (err) {
++=09=09if (hdev->discovery.state =3D=3D DISCOVERY_STARTING ||
++=09=09    hdev->discovery.state =3D=3D DISCOVERY_FINDING)
++=09=09=09hci_discovery_set_state(hdev, DISCOVERY_STOPPED);
++=09} else if (hdev->discovery.state =3D=3D DISCOVERY_STARTING) {
++=09=09hci_discovery_set_state(hdev, DISCOVERY_FINDING);
++=09}
++
++=09hci_dev_unlock(hdev);
++
+ =09mgmt_cmd_complete(cmd->sk, cmd->hdev->id, cmd->opcode, mgmt_status(err)=
+,
+ =09=09=09  cmd->param, 1);
+ =09mgmt_pending_free(cmd);
+-
+-=09hci_discovery_set_state(hdev, err ? DISCOVERY_STOPPED:
+-=09=09=09=09DISCOVERY_FINDING);
+ }
+=20
+ static int start_discovery_sync(struct hci_dev *hdev, void *data)
+--=20
+2.56.1
 
-If discov_off() starts running on hdev->req_workqueue and blocks on
-hci_dev_lock(hdev) while Path A holds hdev->lock and enters
-cancel_delayed_work_sync(&hdev->discov_off), both contexts deadlock.
-
-2. Why a simple change is unsafe
---------------------------------
-1) Switching mgmt_index_removed() to asynchronous cancel_delayed_work()
-   without draining in-flight discov_off() allows discov_off() to acquire
-   hdev->lock after mgmt_index_removed() unlocks it and run
-   hci_cmd_sync_queue(hdev, set_discoverable_sync, ...) (mgmt.c:1075)
-   and mgmt_new_settings(hdev) (mgmt.c:1077) concurrently with
-   HCI_USER_CHANNEL bring-up in hci_sock_bound_ioctl() (hci_sock.c:1336)
-   or HCI_CONFIG transitions in set_external_config() /
-   set_public_address().
-2) Moving cancel_delayed_work_sync(&hdev->discov_off) into
-   hci_dev_close_sync() (net/bluetooth/hci_sync.c:5956) is unsafe:
-   - hdev->req_workqueue is a single-threaded ordered workqueue
-     (alloc_ordered_workqueue() at net/bluetooth/hci_core.c:2668) on
-     which both hdev->discov_off (mgmt.c:1645, 1756) and work items
-     calling hci_dev_close_sync() execute — including hdev->cmd_sync_work
-     via hci_power_off_sync() (hci_sync.c:6531) and hci_power_on_sync()
-     (hci_sync.c:6151), as well as hci_power_on() (hci_core.c:942),
-     hci_power_off() (hci_core.c:985), and hci_error_reset()
-     (hci_core.c:1000).  Flushing a work item on hdev->req_workqueue from
-     inside hci_dev_close_sync() introduces a workqueue self-flush
-     dependency (notice hci_dev_close_sync() uses non-sync
-     cancel_delayed_work() / disable_delayed_work() for power_off and
-     le_scan_disable at hci_sync.c:5970-5978 for this reason).
-   - When HCI_UP is already cleared, hci_dev_close_sync() returns early
-     at net/bluetooth/hci_sync.c:5991-5995 before reaching the HCI_MGMT
-     block.
-   - set_external_config(), set_public_address(), and
-     hci_sock_bound_ioctl() invoke mgmt_index_removed() without calling
-     hci_dev_close_sync().
-
-3. Possible fix directions
---------------------------
-1) Use cancel_delayed_work() in mgmt_index_removed() and synchronize
-   discov_off() against HCI_MGMT / HCI_USER_CHANNEL / HCI_CONFIG /
-   HCI_UNREGISTER (and !hdev_is_powered(hdev)) under hdev->lock, while
-   relying on destroy_workqueue(hdev->req_workqueue) in hci_release_dev()
-   (hci_core.c:2811) for final teardown — provided no caller of
-   mgmt_index_removed() requires synchronous quiescing before
-   re-enabling management or opening user channel.
-2) Or drop hdev->lock around cancel_delayed_work_sync(&hdev->discov_off)
-   at the callers of mgmt_index_removed() (outside hdev->req_workqueue)
-   while ensuring index-removal state prevents re-arming discov_off.
-
-I have not reproduced this on hardware; it was found by code inspection
-against v7.4-rc4.  Maintainer guidance on the preferred synchronization
-between mgmt_index_removed() and discov_off() would be appreciated.
-
-Thanks.
 
