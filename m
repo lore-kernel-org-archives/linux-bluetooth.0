@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797948453;
-	b=IebhDqTFI5T/bxXbwkhbfq6UBdEekqjqzB3jnjq0++ngp4hRDgsBXD8E1TIhffTdrQu0
-	 Zkz+QZ7kb9FG02NEfiAL336a3mneoa7ayFitg4uRuJfXyOsWn1B8XLxoz2dYRIv32251L
-	 IVHdaxdPseJmQU0eajsspfh2p98tR5TsmMBXA6Mi/57V3DSGQtrLbY3HyAgWLbakPhmgt
-	 +Ejg7wao7IoOVbv6f3GQ5inVw+9uyZ6A+GD85cs4ZQeZys8hBpC3Az2PSd0n3K6cmCcd3
-	 FhQDf1km5lDlCgkT7XYPyknfgNOn8EUjInhUlUTXrwvRE3smkMws3IbAVQrby5xRNAw==
+	b=VYw5kbBunaIEGDL7zZNBNwnXKqH1YTbb3+2T6HI4/b0js7B6Gqyxo+qrkbu8q86Y66XF
+	 PVbyPKTLcGTdB3VEcquhKqBSVpvdYAwKkoSUT6+AYe47UJP+ew/k0/KWkJrpAH88SnH1D
+	 hCTaQUpaR8HtdpwqVIvpF5Z3QVq2q9YueBpNmmkg8LFb8TQicIdfYydKYDFTGaqNemPwj
+	 m5MXVGr/GbwaDK2rI8pYXYcc44Npg6TG9yZncZ3JKKLoDRCHTWrZHcmX4SsPxSsLuDeGl
+	 nSDU9TQ2a/x/1tcCQKE8aYGo5cwUui6T0dsJR72gK4v/Bj4oqBbVEfzCMoz94qwurqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797948453;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=A0aaJ2qqRGevoDkngcNGPkEnaI+mmf9VC4HxhOPzCaM=;
-	b=cOyUKHOijeIxbgCWli3mnMEJQtQ66k2kBIHnLRFjxWephcYIaSKlKMEKLI8GFxLrMmmv
-	 z2VZ7n1TJJ61ULB/5D3N7rLOwkM/yK6pLp0NWxlW0EWkGzTzqvkwpPKGODuvTqQn2WqbX
-	 ZIJjDik/xx+jq1Yfw7EZJukpTknmWoTNM4D6NKMQLmThbn1g1WbjdGKPSSGNFcNsapIOv
-	 W2lh9l3cZR9v2uMUzdfqHWSVTP8Iq2SkiJ1vioDwYphCz7Dhu1VAWywZd7TRGKII0phAU
-	 aW7CZvvpo9NzXXRF+IlyIXKuTfgTO23ZkhvsSxZwP2mYmth2l4Lw7TmQlSAULxuJqfA==
+	bh=VKFHAlKki1J5oKGpCvKOWkhZeP1R0uhgPUA/ledI7gg=;
+	b=d98uaecyd4iavmFj7OnGSFUBdi0pWa9t+s6yFXGmG48057gHVljWDpuGFX9muZ85axxc
+	 cXJGJzWmxSnak+6ugqT5emlMudGa61dSGDtF89GkWeww7Pd7gARdjIH4PldRuSpPiaA8X
+	 PNSZnu1WPok6OxwrJTejfY8+T4mYTjr8z3aNxp7Q5ydengi6Lr4J6gYIZCyOkvw98X4Bv
+	 RVGS9QtTlPdUXDrRkCSnC9/7vRug8+3KzdKpQdjcnPq0marUwNSzXdI6FwVHhnZENjQim
+	 iiaWT/7+cNrxxa8aInH/auL0s2MXPUFrinRarGH7Oy0T6fJoxlZArvLZB2ZsCQDmD0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sz6dW4SG;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MGk5GdKt;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 913AF606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B579606A338
 	for <linux-bluetooth@vger.kernel.org>; Tue, 22 Dec 2026 14:07:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 913AF606A333
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B579606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sz6dW4SG
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bbe5374f4fso326125e9.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MGk5GdKt
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4eff9a7079dso39986f8f.2
         for <linux-bluetooth@vger.kernel.org>; Tue, 22 Dec 2026 06:07:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797948451; x=1798553251; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=A0aaJ2qqRGevoDkngcNGPkEnaI+mmf9VC4HxhOPzCaM=;
-        b=sz6dW4SGm+xvEqL37g6d7Vv7nFNjidH4KIYq4u6X4ZzoPFzvNHa73diAk8eQzGpBBO
-         BGED/sGzOCwTbRusbiYp+P4nFcQFfYHppdRqiI8/ppi2+NJjDyqOY7s1CLzh8bNsQRU1
-         29eS99Fvz+YAu1SntPcGsiA/Ba9hc1F0CS9Y82um2o04z4f/+1FVPJef0Zi3SRfRKc0y
-         iU226WxbeisnN1zRJAF0MBxAb2BfT0Z+uXS28zFToL+LMnxjOiuXpXE832CDmdyO6tkX
-         LtW2Nsvx2Zj0kHsSWgBdrPqPiKMlRyfl4oaGjSSkLwmEYY0jSUEfWK2UbUT3bjfm3Rtn
-         +y0w==
+        bh=VKFHAlKki1J5oKGpCvKOWkhZeP1R0uhgPUA/ledI7gg=;
+        b=MGk5GdKtoWI78e1EfxqGYzsV6jirfSA3Kyjxu0pEFnUYDkzQgJhF4KS2HlGX2E6bDd
+         4qIcH/gHE0ydOsIXRsqnnPS5WtSQbtL4/SmssF6dN+4CaaNb/N2xrR4WOMUwS7xxM3qI
+         wQMlagYAAUqwv7/kl6058WkTfpHc0ahdSXWi8kBrQSGjLNr6qu8A62A/ZQZAKB/CxxdZ
+         4m3bQIC1fw7TvsHa6frXPEdZ+0+YKtLt/DlQzad3FU/2sl/hs6Eil2qQglpLfvmJrDfa
+         ewfJxWwtvQOJVWBFMo2W3dOuC/xVrLDwvhN4JMZjtFnrUhxqRMwmoS8TwjhlFmuEUsvK
+         ehZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797948451; x=1798553251;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=A0aaJ2qqRGevoDkngcNGPkEnaI+mmf9VC4HxhOPzCaM=;
-        b=pGUSqkJ+9g7abpk5E5JHI8TYw7iLYDWUz7KVfB44cdv271rsK7Dczb0+ipYb4YptNa
-         nwS0fceCT83+tPw6O/4mjiIoX2ggAUGTm3NXqixWuTGdfUi0e+FGErp3sBig/Ye31VCa
-         bchT89nxA3w6yxu4f7QswKG8oLrkZ5Lrevmr34qE2ZGi3QItw78ds1vXQ7jw+2iKGKCk
-         hRzUxRhT3Bh0e9rvgOkhyQBAib1E6JMu2hwImHtvzr5X0GPYdmo2DEJ2C+qh0R3NcVCl
-         JVMrh3rH27YmBgdnXHatqNFH1qyDCf7PtIdHjGN1rCgD6EjKGYyMi/IVGwr/4WYVKxzw
-         hmDw==
-X-Gm-Message-State: AB4q+uE0B8nU7hGbXnWBsN+g2nIYBL4PVXgJ+Urp7sqCEcAmP8K1e2rO
-	Nnxqw/wj2TqghV7F+lRnMNkUkYnj5mHeINsM3dZyIfKwOMD5Sga9GfE+MLxPyHof
-X-Gm-Gg: AZFdTZd0AHQ9atSgC6j90FJ9yrLhQX66H70CTgfXfyTUFsWKWjwT3aUs18pG5GOyqLp
-	lNSzHxMiiGxe8VN9As2vqfrSwDV/urQVyDurqv+Hmf90mwdRbg2FKSLbmHdeh98Ov7/OttSrrRM
-	j1Sbh/EtRL4E9QURI35udAoLb2UI6ebybH3iaXFXbZe7e6LKV/6FrtSka9gUUk9XHCQKX1+MXLh
-	YikIEygN9yKZXsvTJ9Qcvf2PdOeXhMzmGlpHE+VKgPr2fx0TgzputDBIFnIQbAz9BubdsBDfAqk
-	jJXXtxdT6aCzNVcPvycxWlP+2p3OtdTSQ7hKdl6WyWhOcBJ9rKDszlZ/clk+xB6sfLQqUJnHwrg
-	R/gJkAf7f6QgUhUCAJ2ltxnBjudIyzFVHDWlEgjTyMdyVD6qND3y0/tcG4MbaVYs6sIFDY+NXEr
-	S7BhQJ255FeBA5Ic0v8rLA1YNvC2pF8AP4+1+Gg+LmwTYi2xHpVN+etgSTQuLecgH7NR8wABzSS
-	iLj4B8vO7DIg+8bMRm6+hjzmlRoqXcbSZYCI21SAGhAHdxa1phuUDqSgIGg0YCJYEcsH7c4sWwP
-	Bg+WuTPu6idqXy+k5uGJa8UQWbLoh/YbvgeueLd2ee/GvfsdQDuQkU6b9eMCnhClGfh3K2RYKlA
+        bh=VKFHAlKki1J5oKGpCvKOWkhZeP1R0uhgPUA/ledI7gg=;
+        b=DQrhaqblXFaE/GrHsxo2o87V/DWKY8veyzEgGvZAroiGXcLqjaImCgJ7wjw7rzkn+I
+         WAUkWoISFgDAWR8kGkLQ/8lCSAgQHhoScvIvR+Tk8DbRCITJ8W4o2MgoBhqMeQfyzbA8
+         6r/wKsih8+rwPCkV/JRN1WjcdUthLJJRn+C4ZzKA72ektiWBlrSZcwvTQo+fBVe1gwF2
+         Uh5y8iqSxFTcDmYNDVEKP9lGxS1n3HQ2qd1PN+oNr2xiUFhb8IuUAgBgUkb+2mGk/eYh
+         1wRatgXGoexaWuvgHsJw5oUfHLdXAok2m4/cdW/4Wzc7hQ+TbtuLOY4Rt3qjt9rFWLAx
+         UEZQ==
+X-Gm-Message-State: AB4q+uFcqS0kRLX1VqhPTFGgiU2WA6pNK8EMCcXDUre6y/wq3urSooST
+	Zvpj1BWvD9rZ/vRgOX9jGZPTRfgyZmoxdUJyrBaenRG+10zwKHXh6oXdlMnYsA0t
+X-Gm-Gg: AZFdTZefwbIUlNcQ9iEKr9m7Bv7ffFtrtVDtG+yxproCEBVGmhmMSzLxZZVbJ56ayyY
+	r44IXrDq8WuG3VYa+40UubFyzrodoxffbdplPGmWN8uSyqoYPgECeLhw0e4ehrEe9CnamIIHRiL
+	wqV4LPWXvlfW1I8Hdl2E7FuseGf9MPai1dhDOqpAdQonRK+2vHdp+Fj7WKLhieqlHssmDmLI3Qy
+	YK5+ndmT7CHB57NXK1knEznHJQJHOYSfudEXr5QzASmInChRCZS3J9bnLCQmsK5DGx2drbEaIj9
+	WcPFDOKfK898AXtQnF1zrJ3aRM9s/1hcNvmVA53PEQt7m8bW4kEpqk32DZVZOifASk6K9W7qdu2
+	eOzILpFZ2RvAX/jnUvpGukghme0otpUPgp0By97opmGoFuLUQ3vMlkRsfWzREx0RGO196imWDtt
+	IfSD0UvS8c6hxm85UaTa9hfe+Mo1AguorV1n0vrdTjOf0061PqJaECHzKWA51HxDjybic1AZ/jo
+	Cd4QOViIgrUIXelflm9i311J2m2QGrvoMhXl6MBH+lAsMiQrLO8GBC7X59UjkWLpGGqq6Tid6/J
+	SGtpDq2GPhoqC+2ziOOnaBoBWGALX/z/Png5VLWxOkPAJy1rKttyuqIR38PoiWTKGCiUH2ddMvk
 	=
-X-Received: by 2002:a05:600c:4930:b0:4bb:6c01:de9c with SMTP id 5b1f17b1804b1-4bdcf89498fmr29039465e9.2.1797948450856;
-        Tue, 22 Dec 2026 06:07:30 -0800 (PST)
+X-Received: by 2002:a7b:c319:0:b0:4bd:9efd:c3a4 with SMTP id 5b1f17b1804b1-4bdcf80e067mr32689375e9.0.1797948451350;
+        Tue, 22 Dec 2026 06:07:31 -0800 (PST)
 Received: from localhost.localdomain ([2001:9e8:b3a5:7b00:6edb:a554:bdbe:1b26])
         by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f95dcsm301629175e9.7.2026.12.22.06.07.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 06:07:30 -0800 (PST)
+        Tue, 22 Dec 2026 06:07:31 -0800 (PST)
 From: Roland Schober <rolandschober1968@gmail.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: Roland Schober <rolandschober1968@gmail.com>
-Subject: [RFC PATCH 1/7] Bluetooth: hci_sync: Disable PA before removing an advertising set
-Date: Tue, 22 Dec 2026 15:07:12 +0100
-Message-ID: <20261222140718.653612-2-rolandschober1968@gmail.com>
+Subject: [RFC PATCH 2/7] Bluetooth: hci: Add Periodic Advertising with Responses definitions
+Date: Tue, 22 Dec 2026 15:07:13 +0100
+Message-ID: <20261222140718.653612-3-rolandschober1968@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261222140718.653612-1-rolandschober1968@gmail.com>
 References: <20261222140718.653612-1-rolandschober1968@gmail.com>
@@ -98,102 +98,123 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The controller answers LE Remove Advertising Set and LE Clear Advertising
-Sets with Command Disallowed while periodic advertising is enabled on
-a set (Core specification, Vol 4, Part E, 7.8.59 and 7.8.60). Both are
-sent without disabling periodic advertising first.
+Add the HCI definitions of the advertiser side of Periodic Advertising
+with Responses (PAwR), from the Bluetooth Core Specification 5.4:
 
-A BIG is the one user of periodic advertising so far. Its own removal
-disables periodic advertising, but powering the controller off does not:
-hci_power_off_sync() clears the advertising sets before the connections
-are terminated, so with a BIG running the command fails and the power
-off with it:
+ - the LE feature bit of the PAwR advertiser;
+ - LE Set Periodic Advertising Parameters [v2], which adds the subevent
+   and response slot timing to the periodic advertising parameters;
+ - LE Set Periodic Advertising Subevent Data, by which the host hands
+   the controller the data of the next subevents;
+ - LE Periodic Advertising Subevent Data Request, by which the
+   controller asks for that data;
+ - LE Periodic Advertising Response Report, which carries the responses
+   received in the response slots of a subevent.
 
-  Bluetooth: hci0: Opcode 0x203d failed: -16
-
-  # btmgmt power off
-  Set Powered for hci0 failed with status 0x0a (Busy)
-
-The BlueZ emulator accepts both commands in that state, which is why no
-tester shows it. With the emulator following the specification [1] the
-BAP broadcast cases of test-functional fail, as the controller is power
-cycled between two cases.
-
-Disable periodic advertising in the removal itself, for one set in
-hci_remove_ext_adv_instance_sync() and for all of them before LE Clear
-Advertising Sets.
-
-[1] https://patchwork.kernel.org/project/bluetooth/patch/20261127085525.264299-8-rolandschober1968@gmail.com/
-
-Fixes: eca0ae4aea66 ("Bluetooth: Add initial implementation of BIS connections")
-Assisted-by: Claude:claude-fable-5-2
+Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Roland Schober <rolandschober1968@gmail.com>
 ---
- net/bluetooth/hci_sync.c | 37 +++++++++++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
+ include/net/bluetooth/hci.h      | 58 ++++++++++++++++++++++++++++++++
+ include/net/bluetooth/hci_core.h |  3 ++
+ 2 files changed, 61 insertions(+)
 
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index 1213df28abd8..6f19bcf5778c 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -2267,6 +2267,13 @@ int hci_remove_ext_adv_instance_sync(struct hci_dev *hdev, u8 instance,
- 	if (err)
- 		return err;
+diff --git a/include/net/bluetooth/hci.h b/include/net/bluetooth/hci.h
+index a189f264ddfe..762c9d052cba 100644
+--- a/include/net/bluetooth/hci.h
++++ b/include/net/bluetooth/hci.h
+@@ -679,6 +679,7 @@ enum {
+ #define HCI_LE_ISO_BROADCASTER		0x40
+ #define HCI_LE_ISO_SYNC_RECEIVER	0x80
+ #define HCI_LE_LL_EXT_FEATURE		0x80
++#define HCI_LE_PAWR_ADVERTISER		0x08	/* byte 5 */
+ #define HCI_LE_CS			0x40
+ #define HCI_LE_CS_HOST			0x80
+ #define HCI_LE_SCI			0x01	/* byte 9 - Shorter Connection Intervals */
+@@ -2314,6 +2315,37 @@ struct hci_cp_le_set_host_feature {
+ 	__u8     bit_value;
+ } __packed;
  
-+	/* The controller refuses to remove an advertising set which has
-+	 * periodic advertising enabled.
-+	 */
-+	err = hci_disable_per_advertising_sync(hdev, instance);
-+	if (err)
-+		return err;
++struct hci_le_per_adv_subevent_data {
++	__u8    subevent;
++	__u8    response_slot_start;
++	__u8    response_slot_count;
++	__u8    data_len;
++	__u8    data[] __counted_by(data_len);
++} __packed;
 +
- 	if (instance) {
- 		hci_dev_lock(hdev);
++/* What fits one command next to handle and num_subevents */
++#define HCI_MAX_PER_ADV_SUBEVENT_DATA_LEN	253
++
++#define HCI_OP_LE_SET_PER_ADV_SUBEVENT_DATA	0x2082
++struct hci_cp_le_set_per_adv_subevent_data {
++	__u8    handle;
++	__u8    num_subevents;
++	__u8    subevents[];
++} __packed;
++
++#define HCI_OP_LE_SET_PER_ADV_PARAMS_V2		0x2086
++struct hci_cp_le_set_per_adv_params_v2 {
++	__u8    handle;
++	__le16  min_interval;
++	__le16  max_interval;
++	__le16  periodic_properties;
++	__u8    num_subevents;
++	__u8    subevent_interval;
++	__u8    response_slot_delay;
++	__u8    response_slot_spacing;
++	__u8    num_response_slots;
++} __packed;
++
+ #define HCI_OP_LE_READ_ALL_LOCAL_FEATURES	0x2087
+ struct hci_rp_le_read_all_local_features {
+ 	__u8    status;
+@@ -3400,6 +3432,32 @@ struct hci_evt_le_big_info_adv_report {
+ 	__u8    encryption;
+ } __packed;
  
-@@ -2396,6 +2403,32 @@ int hci_schedule_adv_instance_sync(struct hci_dev *hdev, u8 instance,
- 	return hci_start_adv_sync(hdev, instance);
- }
++#define HCI_EVT_LE_PER_ADV_SUBEVENT_DATA_REQ	0x27
++struct hci_evt_le_per_adv_subevent_data_req {
++	__u8    handle;
++	__u8    subevent_start;
++	__u8    subevent_data_count;
++} __packed;
++
++struct hci_le_per_adv_response {
++	__s8    tx_power;
++	__s8    rssi;
++	__u8    cte_type;
++	__u8    response_slot;
++	__u8    data_status;
++	__u8    data_len;
++	__u8    data[] __counted_by(data_len);
++} __packed;
++
++#define HCI_EVT_LE_PER_ADV_RESPONSE_REPORT	0x28
++struct hci_evt_le_per_adv_response_report {
++	__u8    handle;
++	__u8    subevent;
++	__u8    tx_status;
++	__u8    num_responses;
++	__u8    responses[];
++} __packed;
++
+ #define HCI_EVT_LE_ALL_REMOTE_FEATURES_COMPLETE 0x2b
+ struct hci_evt_le_read_all_remote_features_complete {
+ 	__u8    status;
+diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
+index c3acafaaeb7f..00f310265bcf 100644
+--- a/include/net/bluetooth/hci_core.h
++++ b/include/net/bluetooth/hci_core.h
+@@ -2163,6 +2163,9 @@ void hci_conn_del_sysfs(struct hci_conn *conn);
+ /* Periodic advertising support */
+ #define per_adv_capable(dev) (((dev)->le_features[1] & HCI_LE_PERIODIC_ADV))
  
-+/* The controller refuses to clear the advertising sets while one of them has
-+ * periodic advertising enabled.
-+ */
-+static int hci_disable_per_advertising_all_sync(struct hci_dev *hdev)
-+{
-+	u8 instances[HCI_MAX_ADV_INSTANCES];
-+	struct adv_info *adv;
-+	u8 i, n = 0;
-+	int err;
++/* Periodic Advertising with Responses support */
++#define pawr_adv_capable(dev) ((dev)->le_features[5] & HCI_LE_PAWR_ADVERTISER)
 +
-+	hci_dev_lock(hdev);
-+	list_for_each_entry(adv, &hdev->adv_instances, list) {
-+		if (adv->periodic_enabled && n < ARRAY_SIZE(instances))
-+			instances[n++] = adv->instance;
-+	}
-+	hci_dev_unlock(hdev);
-+
-+	for (i = 0; i < n; i++) {
-+		err = hci_disable_per_advertising_sync(hdev, instances[i]);
-+		if (err)
-+			return err;
-+	}
-+
-+	return 0;
-+}
-+
- static int hci_clear_adv_sets_sync(struct hci_dev *hdev, struct sock *sk)
- {
- 	int err;
-@@ -2408,6 +2441,10 @@ static int hci_clear_adv_sets_sync(struct hci_dev *hdev, struct sock *sk)
- 	if (err)
- 		return err;
- 
-+	err = hci_disable_per_advertising_all_sync(hdev);
-+	if (err)
-+		return err;
-+
- 	return __hci_cmd_sync_status_sk(hdev, HCI_OP_LE_CLEAR_ADV_SETS,
- 					0, NULL, 0, HCI_CMD_TIMEOUT, sk);
- }
+ /* CIS Master/Slave and BIS support */
+ #define iso_capable(dev) (cis_capable(dev) || bis_capable(dev))
+ #define iso_enabled(dev) (le_enabled(dev) && iso_capable(dev))
 -- 
 2.47.3
 
