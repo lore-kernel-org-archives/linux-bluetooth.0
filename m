@@ -1,85 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797896443;
-	b=Ncus5yaoX/d/vYw9sv2F/ZwcVz3MxkWr1Crc1n5F7HOCP8637E9t1qPa48p2Q590Rhnw
-	 SMOuZugyWScOwA/9BvPA81iZ8YoIqI/qdjvrmiiCyceFGIlo8l1pupRULSlMleA+S4t8Q
-	 9GUdh5uI+tPjFnIlLL/Psh4O7sWXYabOMK7ozgpj/oWtAQxQXlLkcNNPDYTJ8QK/twsEU
-	 zZECrE4S7B0ZppY2PgXAfm6mlNrrCgh9oMg9kPt7247W/tvEiXaTrvxbcTa3nzPt4j41T
-	 1h3ZfCh3/2UCks7mb/uKYXNSei93GlAtB+1MlgN01YVEfDFJefOyQ+BOkbVFQgz/U+w==
+	t=1797921028;
+	b=b3enmcL+fYJErxsv/1x2JxgDZgbEe/E1wpCf/kO6+w+E7INAhP29KTw2DduTajObkcco
+	 3/UgwiF7LCH1RVLoufTZUZm0mnoweVEjUhF9qVRBnRkL+Cu27y0OQZBSxTUilT7vNsM3K
+	 mmKcPFm6RjbpCOIqp2e4DJHbFuRFceBrOkfKERBJr/hmM68ISlHNKys3zssEo9ba+LIvK
+	 tHgGg9P4YnQiSHURmUuScWP+vvpMs8yW0sWFp0tznetpp5xPCSGn08ktBZ6mTt3WXp0Oz
+	 enA7z158B01sjZvjfk2oVJ7uxxOnqeEN8TR1M/0/YWGcxu+my4L5CCOPNkfS2kCjlUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797896443;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=DviZ6vZXPqhgjdEUi8rm/9PeEyS2gVfegSl7cuq1Vcc=;
-	b=1QO2uJREUKflSxzdoIl5Q5L7gDjkGq2Twrg1r9xx7nsRg8zutd31sAtS3K4c0VjzQHT6
-	 ngG40iotrE0pj6BhkV5TlZz6dD9KvrPUSUr+oXplT+O85r3ZGwHKHUW//9bffeggPKj3Z
-	 uAK8VIUUjD4JOiqKT/DFEXcAytkoBvsmOJgZQI6u8FaLikdnRvkr59u1MzONFSJQLUlXs
-	 GY/f7jX9/d4Kw3JM2lloXrS3gLcUARu2Wxmj6U3sXrutzK5dqAx7lCDRWxRR7Hugv2PcB
-	 jfBcsJs06Zg2ac4k9fWXln2eFVHzyyjfaRLZgtflplKIZhfi77XzKTMLNhGS38bDuYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797921028;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=4ozu5Akfbo1Mzi9P1Tc7Hhp3tVkO/arhMyKHEQtSRwU=;
+	b=XV08w/aLOzGJIBFe3v8rvzWiu5e7rTfGsuhnzVEwg5PKZmMLOrgNC9iliOA8e6PjrWR/
+	 pH0V03mdxgT/2runZqUWd+MlQnzMPa9N5kQ5M/2+0KXsS7aEla6KX/40CznK9n8XzZ3BX
+	 tpnVOVS2u+k8zmqHSv4Xnz68V0XOAvq9DXdqJYLH3R23lB/UuXniwZ96cAPqgv/dcA1SK
+	 XvbDXgg1EEZkqRbC39c6DbgRb+h3nzoTJWfiLSPLCpFv8PweX6I0VFoWC8jT68yxfVa6A
+	 D7SjleIuQhXIuSAkETjpWYeNiNYxvI/Ii1eIVf4GiGU+C2k5hK3FTqUd7DrxJoYMfgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=boQhKvs5;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bHddpePk;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF711606A31A
-	for <linux-bluetooth@vger.kernel.org>; Mon, 21 Dec 2026 23:40:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF711606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79393606A31A
+	for <linux-bluetooth@vger.kernel.org>; Tue, 22 Dec 2026 06:30:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79393606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=boQhKvs5
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso154250b3a.0
-        for <linux-bluetooth@vger.kernel.org>; Mon, 21 Dec 2026 15:40:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797896442; x=1798501242; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=DviZ6vZXPqhgjdEUi8rm/9PeEyS2gVfegSl7cuq1Vcc=;
-        b=boQhKvs5VQ/dVhU0bS/IAmS5IJNf2x5o2s2Q19xF+S/gQ6YqmghTnwgXa+pgF9+bKp
-         /LGkoWl8n/psEkS3MuC74gWpaA0ChJSsmts4i1m/JE7RbarhZHwqYs4vkaHI5p71treQ
-         EaSE16KM+BU6p7JtwTwK6l92iHVX3ZCszHgdqqm955Fbdz4VO+L52ytrRApW1+flWtcD
-         pAbIfM02TKa5gDiijV0mtHv/jp8JlKm2UD9M3uxfoz3TjRYbRhz69TZdZIng/woSayW0
-         NXBzlT33Fpzto+QkR+gOZ8U++2U2aBPOSsbKlnXCWVMuVoZ7uyDaIPisJtJyZozi6APX
-         2gXA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797896442; x=1798501242;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=DviZ6vZXPqhgjdEUi8rm/9PeEyS2gVfegSl7cuq1Vcc=;
-        b=15yT3Y87M1vOzUxWgi/QoGckKCG0NOzHsHzC6dkrpfFGATXMhfmlUgDqBekNESMj4o
-         BPwfVbyvQszKti41b+MQcNcbexeoJ7JSgNDJ3RoWdItJVN9Q/KUorhxTw1jmZsPgClvs
-         IbVLv4+3npx6xLEims9jv54+aiTKKIRDFz3U+GTzzCk3T4zYXqH9pWFHN9ZRpsOArCTF
-         9uDokN+ioxbrojmIy+cOqEOv00aiaIdULxDK+yyzIDT4ko/d1ATGZz8Nt2pEURzgI01X
-         /AyxcTO5Hr2L91fVwbwE90iNr8ifKK8Myckk3TypQzXg1RDK4PpYTSDpk/2ZzUullmGi
-         +nBg==
-X-Gm-Message-State: AB4q+uGWHW/On2xAebGuhzsuSBZgMEllIp7voa03nGFe5DxBNdMUvHHH
-	Tx22WJwyol8UbKPui4nyc+sBbmwl7o8K+LYFxF1GTlm1tCL/kxje7B46V2KG0w==
-X-Gm-Gg: AZFdTZdCtPTawClDUAMotX5MtZRBApLbNjiIdTW9cPjSestg/R8RTeUOyxEzvTI7EpM
-	5EIVqnml2wDVilA12hXZtPJPrhxh0qYG4YITvzJQZ8entimy0gnHYg1brJudWJlkkAyEjHfrNFC
-	jl00ntSBHleSsCVlFuV+rDcjuQlVfZrx8CQSS5ANr0Y044Qq/G7zSFPuFGljl0EbqK65HWu+kub
-	DiqQIN6k9f2ksRY8hB5beqwHncp9W0Sh9i19occFpShRRORv+mQUF4K6GYZcEj+vvlYfosx8fDz
-	bQmoOMHXRMyLlaqDhGdDGAyIdiNq3d72pVxv6eRENlobnW52LYal8TpfEqly5+e9eWHHoZ/VVUn
-	18X143Frw24NvO2CxwHr7l1XFuY4PeiW7oJ5ppXKPl196MZqKDO0duZOd6w/hm9zXVyRdvP3hjO
-	sCFgbuwT1zkn5KE2QQwV+9NqS8tgWsU2/6kUvLZi8N5LZYxp+D9wYlj+WsO+MY+S30ouosVSsOK
-	eQGwy5JQNiZTmjpcho5gq2WTWxWUe9YEcNS/7vw75WhA295L93/d9oPXD/G7/1Q5usd29DoZFwt
-	ddDwzb5CJyWeFEleVQbw58/aAFBh7cgO/6p+OdSw9gv90Wf5T15yMncwyaez7w==
-X-Received: by 2002:a17:90b:2642:b0:3b9:b7d3:8d98 with SMTP id 98e67ed59e1d1-3bbbb44e53bmr318632a91.21.1797896442104;
-        Mon, 21 Dec 2026 15:40:42 -0800 (PST)
-Received: from [172.17.0.2] (ec2-3-42-157-113.us-west-2.compute.amazonaws.com. [3.42.157.113])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb719a2b06sm5335321a91.2.2026.12.21.15.40.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 15:40:41 -0800 (PST)
-Message-ID: <6b29b8f9.a8299a71.10b260.87ff@mx.google.com>
-Date: Mon, 21 Dec 2026 15:40:41 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============8267977430926790864=="
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bHddpePk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=4o
+	zu5Akfbo1Mzi9P1Tc7Hhp3tVkO/arhMyKHEQtSRwU=; b=bHddpePkWITJqn5z+R
+	yhuVkHCfOX4Hl6MJf4Sv0cKxSypsSutCswm9Dssq29SUHU/nF5rPCYvnNHhdXfnq
+	qO6emlKNUbwTI1YLI73HwiO5YUk2akyKrgzinFeZO+AV/6Jq5gntljrq7Yi9pvKh
+	ZUZRdQSuXNQi1mQv2MVLovdgY=
+Received: from shaos.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wAn7876GCprl3zUQA--.61611S2;
+	Tue, 22 Dec 2026 14:30:18 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: marcel@holtmann.org,
+	luiz.dentz@gmail.com
+Subject: [PATCH] Bluetooth: rfcomm: enforce socket receive memory limit
+Date: Tue, 22 Dec 2026 06:30:18 +0000
+Message-Id: <20261222063018.1681677-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,49 +59,55 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, frederic.danis@collabora.com
-Subject: RE: client/btpclient: Security Level reporting
-In-Reply-To: <20261221162142.1373440-2-frederic.danis@collabora.com>
-References: <20261221162142.1373440-2-frederic.danis@collabora.com>
-Reply-To: linux-bluetooth@vger.kernel.org
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wAn7876GCprl3zUQA--.61611S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ZFW7uw1kKr43KF18tw15twb_yoW8WF4fpa
+	yDt3WrWF4kArn5JrZ7tF4xJrWrZ34kuF1akFWkuw15ZF93Jw48Ja4xKFWUXF47CrWDC3y2
+	vF4jga1kury7XrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UpE_iUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8hqpt2sqGPoQVAAA3R
 
---===============8267977430926790864==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Bluetooth: rfcomm: enforce the socket receive memory limit
 
-This is automated email and please do not reply to this email!
+rfcomm_sk_data_ready() accounts and queues every received frame before it
+throttles the DLC. A connected peer that keeps sending after flow control is
+asserted can grow the socket receive queue beyond sk_rcvbuf.
 
-Dear submitter,
+Reserve the receive-memory charge before queueing the skb. Drop a frame that
+would exceed the limit and throttle the DLC.
 
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1250473/
-
----Test result---
-
-Test Summary:
-CheckPatch                    PASS      1.17 seconds
-GitLint                       PASS      0.83 seconds
-BuildEll                      PASS      13.45 seconds
-BluezMake                     PASS      204.29 seconds
-MakeCheck                     PASS      12.75 seconds
-MakeDistcheck                 PASS      103.85 seconds
-CheckValgrind                 PASS      252.19 seconds
-CheckSmatch                   PASS      185.62 seconds
-bluezmakeextell               PASS      66.50 seconds
-TestFunctional                PASS      1459.36 seconds
-IncrementalBuild              PASS      219.48 seconds
-ScanBuild                     PASS      719.05 seconds
-
-
-
-https://github.com/bluez/bluez/pull/3085
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
 
 ---
-Regards,
-Linux Bluetooth
+Tested: Full x86-64 bzImage build of the final patch; QEMU HCI-emulator
+        flood and both normal read controls; final receive accounting stayed
+        at SO_RCVBUF; git apply --check; strict checkpatch.pl.
+Reproducer: The HCI test source and baseline/patched logs are available to
+        maintainers on request.
+Patch summary:
+https://gist.github.com/shaos26/a6330751664156d6710e69e55733bb6d
 
+ net/bluetooth/rfcomm/sock.c |    8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
---===============8267977430926790864==--
+diff --git a/net/bluetooth/rfcomm/sock.c b/net/bluetooth/rfcomm/sock.c
+index 2f43c75350350..2dc41a79fd185 100644
+--- a/net/bluetooth/rfcomm/sock.c
++++ b/net/bluetooth/rfcomm/sock.c
+@@ -54,7 +54,13 @@ static void rfcomm_sk_data_ready(struct rfcomm_dlc *d, struct sk_buff *skb)
+ 		return;
+ 	}
+ 
+-	atomic_add(skb->len, &sk->sk_rmem_alloc);
++	if (atomic_add_return(skb->len, &sk->sk_rmem_alloc) > READ_ONCE(sk->sk_rcvbuf)) {
++		atomic_sub(skb->len, &sk->sk_rmem_alloc);
++		rfcomm_dlc_throttle(d);
++		kfree_skb(skb);
++		return;
++	}
++
+ 	skb_queue_tail(&sk->sk_receive_queue, skb);
+ 	sk->sk_data_ready(sk);
+ 
+
