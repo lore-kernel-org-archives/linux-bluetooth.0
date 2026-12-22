@@ -1,78 +1,38 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797931790;
-	b=hmpKLPFheOqcdvMKvKBb5zMu25c0DlZpI8Xr8pDJwxOsfsmVW+vx3jgQ7lP6H5QyGOer
-	 ghdDD+uZI4LHYnjaJcNjB/1+eWgYkvJhQkeRweIiqyXcj1PexNsr579PYI5IO+inTcsJk
-	 rqCunR8oIgYOrQ2OvbyGeHjBsIw9ncnR6h8Nv0dII2xjJE/DAvJpLrR1Yo77Ldk2NnH1J
-	 PvqEonoEEl6NhXpwUZ5i9py3tww9ikqw0QRAfH6GFlcLCFE2QdW8MK0llZ/LjRS8Hyq6m
-	 4JWrUcRxTaMIRGt0GKb4eV8B2zZN4PL8aBkCo825P69Vw2lzJQqe5bnYkuL6dg35HDA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797931790;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1Ac02T/tTqG/qwP5mXqZhMPV7+K6JJs4/C7x8m45x14=;
-	b=qQltmFS3ySjY1lW5nzWgCsRJ2asteXrmXiz+iq87sSR70w9nZmRITVbQdVY4BFqOdVg9
-	 nLQcGeMqhxPMKsE/Xw69YrpcTebfujvXZYz3o1MEnnjCTk74JVEM+V/SdPLX2JZHXeQEi
-	 fMVjQkbgB+kDSG9D+Q/181RNC3Zfvt16oWOMGwpXdd2YxSWWhQvE8DhtkFG8mqxcgVpw/
-	 JgCliDIlK5EHOmWfC9IOTkfb0aVGkJlCKJRhJJ8LlnItinWwGnt6byWkqWSevfusf9WhS
-	 uU19BXMM0OafQNUko6S2H55VCuBlJYyA+rRD9SxIl+xDvWJ3Yn6uCXrI5ukjUwIQ4pQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kmU4Myxl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 586ED606A333;
-	Tue, 22 Dec 2026 09:29:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kmU4Myxl
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797931790;
-	b=rivMhiBtSU2ss+OJFkOSZdrMsJDxmJC1/nBDvSu+S4N1r7U5mj84kQcXeCgCBny80JCb
-	 IFVXz29acn+Tg7Kf+vBE32oi+a5UxAEMNzxV2+SK0mrUJygPOvRD0tB5r6kSVqSrx+YvD
-	 LQ22YI+ZF4RO3gp/IvWlVPV4KCnhP8CDidTfyHNREA4xDX4QCRJ0fGzbqw2/Fb+B2KDsr
-	 xm4Gw2jH+V98ueD/p8jGLeTNP9TA1nsrn6ITOQPlf8w2M4dIShl3sL+usC6IBpouqBxHB
-	 Lfq2Zf0WFFKmJa6cJUjDYs3pUaWiPyV4VgCrzMhlUdxQcLAeIE9OiqIqWUxSO8TsUPQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797931790;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1Ac02T/tTqG/qwP5mXqZhMPV7+K6JJs4/C7x8m45x14=;
-	b=kvUGGvJU/U2xDXvOJtPK5+qfYIVRB9bcDCrjmDG5LyC/jx+/dDl+PBS/yPawNLnFnRRb
-	 BGOOSOqr9aCxYnMSctd+IrxwEd4t9rwv+7WalOQtYxNwpdVD++VCEAHFSrjDh/1FmBpFl
-	 pCgrbrc0Wdie2e2tmtsYXfPUfA3s163t9GXzz+udTYN8uTpg8yuxQPUUGUYrNSNtuz6wT
-	 ZNA0QZEk2lrcbURpRVkdm9k8xagFFDExv+Jx8ZTaht8b0rPJEvHkdcuJi6UrRm6z1RDSB
-	 9K5HBjWFmCXyG1fjKZLbPv9AD8yxT2IR31a/PtPzZfSFwqRC/nOkQIeNAfqyRd31ImQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=50.85.10.2
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797932229;
+	b=MNHWM7cgz01Ceehvh0XDfEQ1dICyC7hRV2/RSwoH38EPLH25x+VXCgLUKeYCPcfF0FMf
+	 hTV/XBI3WPdnosgHWhPOd4cRSybmgM5f9uaPsQQ7N5B/ebERdvG7dkSvH8MExFbnh4iSp
+	 JmiuQd2Dj9PyG4pAZ2YWGe4fyoOa5yCAvBHg3UE+ZPKXJEPLzIg7Z238ohfJGWsRizxVm
+	 YhlnM9MsVzjISKxeNBRQhuoLEp70eKzm1BHlBizBxWujThxgwvIBsHx/gJk4h9v6h4qiT
+	 F7htMq3OBHKNj3oUs//IXsfP+07OAvxSQFHhiOlxn2JXe72uCgNpeEvOogQSqUVve/w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797932229;
+	h=DMARC-Filter:MIME-Version:Subject:Content-Language:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Bar:X-Rspamd-Report:X-Rspamd-Score:
+	 X-Rspamd-Action:To:Received:Message-ID:Date:From:DKIM-Signature;
+	bh=8mGzpgRHUglP6+GTRiIg0z7Sc85PVPmGjoatrFTzMEs=;
+	b=Kcz3AUCeosbIP8BTJjMmYSGSRR7nc3WJMdU1FafruJ0GHp5507g2pVzJq3UkE03hbMrm
+	 ++/KYErbKTEn4WEtk9lm87ZvtEVaKuw//2ZCT26EHG4gUQ34mSiBkY/z1UPLmcSdTw5WP
+	 WyMEIDzynmYoPR3yi2kJuKPa44M7/7u50qht9MGeJ3pzX4Jr319XPP4R8GYGTQDUZpUnS
+	 6OoWvACYjVipqnPCrlsFUb9YkJ1st6XWMds+mSoYIfuiWC8Kb82gki/Ia4WEp1hTh58GM
+	 TIgejjxzpFhEPNK8lG2HeJwt1ChZCoIzqoJzNeo3ptloRcgPvHPTdPfRstZJ498yi0Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=duck.com;
+	spf=pass smtp.mailfrom=duck.com;
+	dkim=pass header.d=duck.com header.i=@duck.com header.a=rsa-sha256 header.s=postal-KpyQVw header.b=t483e08y;
+	arc=none smtp.remote-ip=50.85.10.2
+Received: from smtp-outbound26.duck.com (smtp-outbound26.duck.com [50.85.10.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 655EC1F000DA;
-	Tue, 22 Dec 2026 09:29:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797931789;
-	bh=1Ac02T/tTqG/qwP5mXqZhMPV7+K6JJs4/C7x8m45x14=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kmU4MyxlcseyIlhHX4VIgVzqJc3uiBKHKbBXyXT5BCzONiQqxrouYThs8gRq/zOUK
-	 W0gU5rbUHwZ+nYJBIeNSLtlFzZu07LdJzTdAveXsESalwx305YvQItzxnu0+cgm6Le
-	 k5Lzu/2zM84r9UhN2jO8dm7hDO/L6I7yHFPtHysHn69PAr8kApP6CCtyZS9AUFKade
-	 X748iLVxfSRfZrIRdyoFtzJoufJnq4McUK66pp15D5gbx2Xfij2rcs4NIpZtAbavNr
-	 SidyqC1MfHy9tZNK7KDP8T67qKoyTsGLN1QC7t1nmeDSetknlPGj9FOedemiA3M6NL
-	 4BXutDAJhmYNg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E484D56701;
-	Tue, 22 Dec 2026 09:29:48 +0000 (UTC)
-From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 09:29:43 +0000
-Subject: [PATCH 1/2] dt-bindings: net: bluetooth: realtek: Add RTL8822ES
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04599606A31A
+	for <linux-bluetooth@vger.kernel.org>; Tue, 22 Dec 2026 09:37:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04599606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=duck.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=duck.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=duck.com header.i=@duck.com header.a=rsa-sha256 header.s=postal-KpyQVw header.b=t483e08y
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -82,80 +42,60 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-rtl8822es-bt-v1-1-106cae069e73@gmail.com>
-References: <20261222-rtl8822es-bt-v1-0-106cae069e73@gmail.com>
-In-Reply-To: <20261222-rtl8822es-bt-v1-0-106cae069e73@gmail.com>
-To: Marcel Holtmann <marcel@holtmann.org>, 
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Vasily Khoruzhick <anarsoul@gmail.com>, 
- Alistair Francis <alistair@alistair23.me>, Max Chou <max.chou@realtek.com>, 
- Hilda Wu <hildawu@realtek.com>, linux-bluetooth@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797931788; l=1965;
- i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
- bh=HrPTxihDRDHvx/jth1GKZVZQgRTB0cPE3TkOPZ/KHmI=;
- b=/u0AEt5amLEt1bzAnwikv+VbZavUdYSrHYCBnaW8RxyeFe9xnFb3OhSKrTMsAokOBmnjFhsQa
- 41Mk84CfqrlC0gXoMm8qirHAsPugjtEk4DfgmxzmDRA9o/cEdsJqp1t
-X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
- pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
-X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
- auth_id=1898
-X-Original-From: Mayank Raut <msingh2127@gmail.com>
-Reply-To: msingh2127@gmail.com
+Subject: [REGRESSION] Bluetooth: LE link dropped after 2 s if remote features
+ take longer
+Content-Language: en-US
+Content-Type: text/plain;
+	charset=UTF-8;
+	format=flowed
 Content-Transfer-Encoding: 7bit
+X-Rspamd-Bar: /
+X-Rspamd-Report: FROM_DN_EQ_ADDR(1) R_DKIM_ALLOW(-0.1) MIME_GOOD(-0.1) DMARC_POLICY_ALLOW(-0.5) R_SPF_ALLOW(-0.2) R_DKIM_ALIGNED(-0.1)
+X-Rspamd-Score: 0
+X-Rspamd-Action: no action
+To: linux-bluetooth@vger.kernel.org
+Received: by smtp-inbound1.duck.com; Tue, 22 Dec 2026 04:37:01 -0500
+Message-ID: <C3390118-87EF-411C-9D13-C56A46A07815.1@smtp-inbound1.duck.com>
+Date: Tue, 22 Dec 2026 04:37:01 -0500
+From: jabla3000@duck.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=duck.com; h=From:
+ Date: Message-ID: To: Content-Transfer-Encoding: Content-Type:
+ Content-Language: Subject: MIME-Version; q=dns/txt; s=postal-KpyQVw;
+ t=1797932221; bh=8mGzpgRHUglP6+GTRiIg0z7Sc85PVPmGjoatrFTzMEs=;
+ b=t483e08yy8OvQPidb2Sf0WFsFxXPyEd6zvgxh2m9EmlaMyVpyAWw+c+bXqFfovCtoBKvbUikJ
+ Oi8lhQu/A65UW6pl8u14CQw+BUStHXzfZKRKyI0gdIaE4lDc1WgOHYuLOPzkm9UOa8YMPPFo6lH
+ i5HvxHmVx2ryFsi3WmIDW4g=
 
-From: Mayank Raut <msingh2127@gmail.com>
+Hi,
 
-The RTL8822ES has an SDIO Wi-Fi function and a Bluetooth function on a
-UART, like the RTL8822CS. Its Bluetooth part uses the same H5 transport
-and setup sequence, and the driver identifies the chip variant at run
-time. Document it with realtek,rtl8822cs-bt as the fallback, as for the
-RTL8852BS.
+since v6.19 the host drops an auto-connected LE link after 2 seconds if
+LE Read Remote Features Complete has not arrived by then. My mouse ends
+up in a loop of connect and disconnect whenever a second LE link is up.
 
-Signed-off-by: Mayank Raut <msingh2127@gmail.com>
----
- .../devicetree/bindings/net/bluetooth/realtek,bluetooth.yaml     | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+This comes from a106e50be74b ("Bluetooth: HCI: Add support for LL
+Extended Feature Set"). hci_le_read_remote_features_sync() waits
+HCI_CMD_TIMEOUT for the event. On timeout le_read_features_complete()
+drops the last reference while the connection is still in BT_CONFIG.
+Up to v6.18 the event handler dropped it without any host timeout.
 
-diff --git a/Documentation/devicetree/bindings/net/bluetooth/realtek,bluetooth.yaml b/Documentation/devicetree/bindings/net/bluetooth/realtek,bluetooth.yaml
-index ffdf13b0561d..9a871c37f5ec 100644
---- a/Documentation/devicetree/bindings/net/bluetooth/realtek,bluetooth.yaml
-+++ b/Documentation/devicetree/bindings/net/bluetooth/realtek,bluetooth.yaml
-@@ -4,14 +4,15 @@
- $id: http://devicetree.org/schemas/net/bluetooth/realtek,bluetooth.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
- 
--title: RTL8723BS/RTL8723CS/RTL8821CS/RTL8822CS/RTL8852BS Bluetooth
-+title: RTL8723BS/RTL8723CS/RTL8821CS/RTL8822CS/RTL8822ES/RTL8852BS Bluetooth
- 
- maintainers:
-   - Vasily Khoruzhick <anarsoul@gmail.com>
-   - Alistair Francis <alistair@alistair23.me>
- 
- description:
--  RTL8723BS/RTL8723CS/RTL8821CS/RTL8822CS/RTL8852BS is a WiFi + BT chip.
-+  RTL8723BS/RTL8723CS/RTL8821CS/RTL8822CS/RTL8822ES/RTL8852BS is a WiFi + BT
-+  chip.
-   WiFi part is connected over SDIO, while BT is connected over serial. It
-   speaks H5 protocol with few extra commands to upload firmware and change
-   module speed.
-@@ -29,7 +30,9 @@ properties:
-               - realtek,rtl8821cs-bt
-           - const: realtek,rtl8723bs-bt
-       - items:
--          - const: realtek,rtl8852bs-bt
-+          - enum:
-+              - realtek,rtl8822es-bt
-+              - realtek,rtl8852bs-bt
-           - const: realtek,rtl8822cs-bt
- 
-   device-wake-gpios:
+A peer with a high peripheral latency can need longer than that. Time
+until the event with my mouse (Lenovo WL310, interval 7.5 ms, latency
+48) on a Realtek RTL8852CE:
 
--- 
-2.43.0
+   only LE link:         about 1.1 s
+   second LE link up:    about 2.2 s (measured with the timeout removed)
 
+A Logitech MX Master 3 on an Intel AC 9260 gets cut the same way:
+https://github.com/bluez/bluez/issues/3068
 
+That one does not reconnect at all afterwards. After the timeout
+HCI_CMD_PENDING stays set and hdev->req_skb still holds the features
+command. The late features event then completes the wait of the
+Disconnect. hci_abort_conn_sync() deletes the connection before
+Disconnect Complete arrives. There is no Device Disconnected event and
+the device does not return to pend_le_conns. I took this part from the
+code and the timings in that issue. I have not reproduced it.
+
+A patch from Andrei A. Bykov replaces the old hdev->req_skb in this
+case. Only another part of it was applied (a2de9855e7e0):
+https://lore.kernel.org/r/20261125130828.18441-2-andreiab9019@gmail.com
