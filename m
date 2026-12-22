@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797948390;
-	b=xPEv+NcDPZww6PdyLaeyyM5itXELLh8qosq3UWTK5B0ehrRJkJUTuCGNP6Qwy2z38y3s
-	 zHpPSFLt0Q1k0Eo+SDlJ+REHjby5sllHrPHtPipolJixvNDRR47wPnpSMjtAK0na7WUOr
-	 yP4aFzYz06DFMYWlkesOkXkaq58eYiFfgqkxZSU8QC6M/3DRUQkRpbH8+AeXYiHPiUJkQ
-	 XIJNInKY1bgM4doaZlHqeljqOCsEcHFIJi7oSgnWbxSlKa5U3Dh6S7TVmtC/yxDA8v+4u
-	 mCCwhgx3S+ehHbFL1fQI8j9pgd8UPpaF8qsItRg45wqWIUmR6zP4DFzieWAhm6fMjYQ==
+	t=1797948452;
+	b=wk8dyXSjmW/d8VT/MtfhOQttS/Sav2FtYgioCcBmHMz7LfeWC4OEvsVockwDBMNggubj
+	 WcEZxiSck6T497ME3bOhTGhfPoOmDqiY+NeGMa6PhQWzOOBq/Ww+WuXiQE/XvBEAG5Zut
+	 X9Lpjq8vAMb/GVgqfvWwx2ROrzznhT6hLB7FHyyLr8JSCYrREEVwR1AXdUyLu8Pz/qrKL
+	 tdhcaoS7WhY3P/JSO9c+uE/3PdCoiHTX7bmViJbNGnMKAiaonWz7aOGzC1AlDyjn2TgQU
+	 e80o9m/j2vMdqvRkP9Y+faUgAYMg7d06dK3UqyKUgmi0dTxQpjqKHIgRlzTTbNy+grg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797948390;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797948452;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
-	 Content-Language:Cc:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=LBrSKqS9q2egjqkdPNoWjvxJ/e5JIoNuWFFbrpistU4=;
-	b=P0zlTMT5VAhjqR15TlGkTj0sW45sPGQAvKkLQzt1eKE5iPPKoCcg9Q/qYeENm8lx3E5z
-	 x0zkpxhJJa7aMMtyLJIZ01SpcNDaDu7OhiNODkZf1lYM/lyFkRMhwbp51cF3xZDOGFf+Y
-	 Gmxk7p/x+3BF9ADDHS32S0yXM8c/ua2a7wPjWkygtC/mzlVFjD7/nSwX+M0jUYJMYffQp
-	 IUpBH++4a+Cnwf3CtsHI3gCmpdNo6yUroO6JQHDBhGr9KQRDQFUsMJFONBUeoQLIVHtdz
-	 v/GnBwjPuEBd+au+kUMYNBiGveNHqvLDf05Ls8zxD6sEWc8hSCoIyzoOajYguz3GXxw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=0iFwmBPiMwrQWEFxuNpOqPglkJQQG7uPGv5an7E1QDM=;
+	b=Lq6VMVPKv555BTtRna1FkvjOczzdymWYca4sp02th0IZT6qhzhEfIDt6FNmDV2Jq8Bky
+	 x1JS6hQCA2/4xr1IMe/n0B6MdIrlJQrC+o4OzEZECVuhziUNpzgY7d871h0wXBwijokc3
+	 9SmpPj2XzcM1kd9lGO6Fd4+5g3REpz6KMtRdIOhrtHccSt9BCATb1OJyEFmekQrlu11u/
+	 cKirY+PxD1QxausWi+mCgKbpbPi2Kbv1g507o2DHYOgfV+oqPW+LBnVDtZ0QkLWmr6Mkk
+	 3U4EWAubqdN1xcrUS9dC8dwFXkofQOEqpl3b4ngF3BFbr3+4oc3Y8L3GiPnjFAUxbIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0unkiyar;
-	arc=none smtp.remote-ip=209.85.167.46
-Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MtI3BufE;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2315F606A31A
-	for <linux-bluetooth@vger.kernel.org>; Tue, 22 Dec 2026 14:06:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2315F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 249F1606A31A
+	for <linux-bluetooth@vger.kernel.org>; Tue, 22 Dec 2026 14:07:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 249F1606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0unkiyar
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c3a4128725so461822e87.3
-        for <linux-bluetooth@vger.kernel.org>; Tue, 22 Dec 2026 06:06:29 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MtI3BufE
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f076c2b102so65595f8f.1
+        for <linux-bluetooth@vger.kernel.org>; Tue, 22 Dec 2026 06:07:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797948388; x=1798553188; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:cc
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LBrSKqS9q2egjqkdPNoWjvxJ/e5JIoNuWFFbrpistU4=;
-        b=0unkiyar0yvpI69jFzQpVcwQe693S8JnN8Q97P38RTWilAj1Op5HjXxhHrwealxxHf
-         p94Qza+/k6pJvuSdjTgstiMNx+AqgYHmQSmt4KLkMHlQ1D7IFtid/k52ZEY+0cH/OfWr
-         TvCaOcQbehmHlWxvAqa/6YnY8GFTmAuElWGNsmjRzKTVcrB86Y2hF2OJKCcw1XmIquCa
-         4eVMT4OkRLAsJ9Vp1TUeUuOtbHslzZBk6DjXAFpLaGchCJvkw5zAiTAtgVqV1HzoVUx9
-         psZZI820wwpsbyfVyFrJIfO84YlwGmuMB8CuHR+Y5O2NfYx0JvsXJqxrBZb/tAhy1JEM
-         Y51Q==
+        d=gmail.com; s=20260707; t=1797948450; x=1798553250; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0iFwmBPiMwrQWEFxuNpOqPglkJQQG7uPGv5an7E1QDM=;
+        b=MtI3BufEQRGkKLYXWtX4EfvCXya6aq75ZU0Eiz7pS4Q8cLFwxKLbh60VDhRf6HjgLI
+         8viVv5/9Qc2XzlA8u2MA6azJZT+PDOPbtEgcASLPMBKSCVODdedLtwYXbvhtXPd6lNl0
+         dDaxY/uLfXXIt2JGeRy3n4wQ2xqHaYtV95FhcAo+f1r4I2pNXulGGpE0W0LCd+z/8Izu
+         foBBVYIS+LHg+S7O/5/Eschzw7h6Tq1/5KaHamOiltKxV7vO/15rAuPLAJCLbkYTKFMK
+         VQ3mAj2wBcFFvTjIsdyatnDfLiAXququHVbGZYvhEE73A0ZilE8r0n8QC3hJmxA1m1CA
+         wGpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797948388; x=1798553188;
-        h=content-transfer-encoding:content-type:in-reply-to:from:cc
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797948450; x=1798553250;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LBrSKqS9q2egjqkdPNoWjvxJ/e5JIoNuWFFbrpistU4=;
-        b=M8lySV90kyNBvwZmPLV1OB5phF+jNjJU9Qrecg8bmzg6PZrVT1QMbdaEzcTqAanrEo
-         wm2mRgnqeFgHzlaJ/1fFIK2kuUyOGu/AHd2EdeGttA11Uu+KhikKRQ5D2/LK3/C2keuZ
-         Ocy9BnLnGeGvAMxpqnYOF4vwJuvtq5i/7ViUbKDPB+QHAh+4dTg/K66ShGo815l12X0N
-         njMIIfQrTdS4o8dhwGSdhhrGNX/3IUaZcF7ScRmrTFgcwmcsjkve6pC8cCbtaQxA5JeL
-         HfKMfFCpWsdbo6bYNepn8ldlEVXfU0TiJSa7WnTqHUikuWPohAl4SYHJJyquM14mkMqQ
-         t9WA==
-X-Forwarded-Encrypted: i=1; AL+hErF4zxjfdVLC8tj2dgK36tVMnygctCPKotJ3lqOmLzkYHcE8fTiWkFpenkXYOcAGE1CNKSaxUR8cdoJEfKhwKT8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGY3PmSriQ64TgQr1cZQdL4/ZsyXZ050Cc8oD3grHlYpf+WDRgH
-	62HhtojhtCO7SlAtQfVcRCKELwxyur2o391QIIQIbz9rq/W3yla6vQqc
-X-Gm-Gg: AZFdTZdhWUWS5Y+EPYsmScYa1Q5Op22ZYXYNnZCr17sbzC3Qf3JOaCZ1Z9LWNOmf9V8
-	57oE9s8wioS6KaFS0khCY9jWtg5zEphK7C53PpmKZlDRnzQI/znJ3VPdERVOYjPf7nXp/J8+yuL
-	tr+5fpHk87NGYRrOKoYggK/4uVM1PcqZBKCwupxiqS7nQglSkV+lPAcUV+pvKTD3w+SxYDkF5E+
-	6Q/drElOnSVxw4iApLe7/tCaQtJI3PmVxOtqsMM0Q091exZALVf4xnW3FrikH0F3URDi1AjsOgI
-	VdH6edvYkznIooXODki565b0S0AfPRcdMDDYcxQNY1qU8sOp9VXeaPFSMSE9zw2Czo8RqQUSvrs
-	NNBvz+DUSUeNGsS3Ryeanhh94y+NtRQhdjhnJsqJbqfT6u1cn5SReN9RCOaZ/93SBMd2MSQ1xV3
-	PMNvqdN0yhYX0gBpktzbZT5jc8qf9G3szylvo73XuoWjtIkOoxKShIbsjIVU0J1N2IhJxSrT62V
-	3KfA9JX0i1Wiyyt2oCtR+eJOZsggYUHCBAYGWXiH/yo9vt2WoepwpQ08gaKN0TwmroAsbKO8vxb
-	Jh71FUp1+UCvIJYy4as/aVYE++DDGMsuqudgVsDmtO0egCq4Xahg2OAiLwpg92hBwnpdu2IjTFi
-	o18O9PNmRO+KzqAtuKuzvSAcnGrcSoVhlK54wHKYX+Jmo
-X-Received: by 2002:ac2:4bce:0:b0:5c3:aa1a:5200 with SMTP id 2adb3069b0e04-5c5a3d09ff7mr591327e87.30.1797948388001;
-        Tue, 22 Dec 2026 06:06:28 -0800 (PST)
-Received: from [192.168.5.5] (95.56.156.142.dynamic.telecom.kz. [95.56.156.142])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c591da08d2sm1220613e87.19.2026.12.22.06.06.26
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 06:06:27 -0800 (PST)
-Message-ID: <92b2a5f3-508b-4f31-835a-3bcba8865743@gmail.com>
-Date: Tue, 22 Dec 2026 19:06:25 +0500
+        bh=0iFwmBPiMwrQWEFxuNpOqPglkJQQG7uPGv5an7E1QDM=;
+        b=GMirInhgd19pHpiYS2rmPAsejGKUQBWyFCZvNzi6kdPXbQIVkyat4+ZslS4B3oRPgw
+         tgwt7V3l29We5pQwxR76LHxKgS46kcS2che4cBmwHVodDUpBhuyLUASBYsvHGXbc1IWn
+         VndKU9QREbfdnrMdlXj/9hbNzUtmS7H8SdQQJJ+5YYfUiHF7GS79m2PtEP/1TMLaMYaT
+         4XN7RnlxwGPIPCpxuUQUi2CdJRz6oOGERRRp5xCzAAsve+QO8M57LpY/b1Tm+NT4PJJb
+         vc1WSBltR9lvu84/saLa6tbkyYFdggVht1RpT/ZPES652ELWdR5qXcWSyHlEdK5P16rl
+         W55w==
+X-Gm-Message-State: AB4q+uH8ma1KhPt/PmUWyzQplVox61XFYePREw9jm+fDl1gDXjac1TpZ
+	GNbUwDBZ1Gc0P9yvfP1quQf+ug6tSnoxocDwaSiPTFTkRBVTetzzLY1X0y+pfrHq
+X-Gm-Gg: AZFdTZcmtZO6H6JyV/xDfi3xCTHNtPR2LQJ93jkTd9K4gXYZEH879fvWpdOBjzpoAJg
+	Wy7xHIOjItiAn0oopTRfgp7tWMnmOzJLmL5sQ60jg3P6h/nowto3eQgsTxcMVtgJLN4Zuf7zbpk
+	gvhZuQFxynAVO+HfuW44L1nqZrEB7bNsatDhlpzo5oZ96eIlmxpWt2+lWo8qgfBxuiS618dPguI
+	A2GTb0hW2yi+Cpd/Ct0o4H2BRaAt+xRqMvrMPiHXKYfx4IdOlEBYbW2sT5hdmQAziAGCYY07s31
+	UUDNrq78NU93pJg2kh2nnm89sYQeOmDYyzBgAH5iWc906IN5oMk05Z/WtCF5mJYCL9nCO9e00Am
+	2o5oKdf5oqDvKY+1Tib5hmnx3G2RcL9CUqSV1/6JZqCB1nGJygI1uHyVdqSBVmzTwTRSKx/ufmC
+	KY5K+yrnkUGGlKcbw/bAu9CnHsiKWuCmE2JlHzXZJRI881767b2Mp4kFEbMVIO0nIVnVE7MBbSC
+	CL9BvAP9wxLvV5YMuZAozoDVEAj+AvUlkv5GHR/RhsIqPflZ1KlS1jEzvo6tHwyU0Hk++PQbFhK
+	DZvMajCqg74Cpeql+ua3HJpoTOee6YXTnZII8ZW5ILhXR5kpFlzXmn2902DWzwuWrBZEuaKz/xg
+	=
+X-Received: by 2002:a05:600d:17:b0:4bd:d20f:7998 with SMTP id 5b1f17b1804b1-4bdd20f7ea5mr28696695e9.1.1797948450391;
+        Tue, 22 Dec 2026 06:07:30 -0800 (PST)
+Received: from localhost.localdomain ([2001:9e8:b3a5:7b00:6edb:a554:bdbe:1b26])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f95dcsm301629175e9.7.2026.12.22.06.07.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 06:07:30 -0800 (PST)
+From: Roland Schober <rolandschober1968@gmail.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: Roland Schober <rolandschober1968@gmail.com>
+Subject: [RFC PATCH 0/7] Bluetooth: PA: Periodic advertising sockets
+Date: Tue, 22 Dec 2026 15:07:11 +0100
+Message-ID: <20261222140718.653612-1-rolandschober1968@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -92,136 +92,71 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: Incoming BR/EDR ACL links never get EDR packet types; A2DP
- stutters (MediaTek MT7922 0e8d:e025)
-To: Sandeep Datta <datta.sandeep@gmail.com>, linux-bluetooth@vger.kernel.org
-References: <CABMMkDOX1Q92yq98+Jhr9D+VgrC128bcY13cvA-KhC5r6x5ZNA@mail.gmail.com>
-Content-Language: en-US
-Cc: chris.lu@mediatek.com, linux-mediatek@lists.infradead.org
-From: Alexey Zagorodnikov <xglooom@gmail.com>
-In-Reply-To: <CABMMkDOX1Q92yq98+Jhr9D+VgrC128bcY13cvA-KhC5r6x5ZNA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Hi,
+Hi Luiz,
 
-I can reproduce this on an MT7925, including with the latest firmware in
-linux-firmware.
+this is the socket for periodic advertising, as discussed after I
+withdrew the MGMT series [1]: BTPROTO_PA, advertiser side only, plain
+periodic advertising and Periodic Advertising with Responses (PAwR).
+A socket is one train:
 
-Note: an AI assistant (Claude) did the HCI analysis and helped write this
-mail. The numbers are from my hardware, and I confirmed the result by ear.
+  bind()        controller and advertising SID
+  setsockopt()  BT_PA_PARAMS, BT_PA_ADV_DATA
+  connect()     to BDADDR_ANY: start the train
+  sendmsg()     periodic advertising data, or with PAwR subevent data
+  recvmsg()     with PAwR: subevent data requests, response reports
+  close()       end the train
 
-Setup:
-   Laptop:     HP ZBook Ultra G1a
-   Controller: MediaTek MT7925, USB 0e8d:8c38 (btusb/btmtk)
-   Kernel:     7.3.9 (Manjaro)
-   Userspace:  BlueZ 5.88, PipeWire 1.6.12, WirePlumber 0.5.21
-   Remote:     soundcore V20i earbuds, A2DP AAC 48 kHz stereo
+One train per controller, and nothing else advertises while it runs.
+Power off, suspend and Set Low Energy off end it with an error on the
+socket.
 
- > Incoming link (remote-initiated, bad)
+ 1    The fix sent on 27 November [2], unchanged.
+ 2    The HCI definitions of PAwR.
+ 3    A PA_LINK on a controller without ISO buffers.
+ 4    The socket: start and end of a train.
+ 5    The exclusion of other advertising while a train runs.
+ 6    sendmsg() for the periodic advertising data.
+ 7    PAwR.
 
-Same here: Connect Request, Accept Connection Request (role: central),
-Role Change, Connect Complete, Max Slots Change (5), and no Connection
-Packet Type Changed event. On an outgoing link the event arrives about
-25 ms after Connect Complete, with packet type 0xee1c.
+Tested with pa-tester, a BlueZ tester which I will send once the
+socket is applied, with the other testers, and with a simulated Nordic
+controller and a PAwR responder. Until then, two Read Exp Feature cases
+of mgmt-tester fail, as the list has one more UUID.
 
-I played the same 8 s test signal in each case. It needs about 375 AAC
-packets. Latency is from ACL TX to Number of Completed Packets:
+[1] https://lore.kernel.org/linux-bluetooth/20261211092645.139008-1-rolandschober1968@gmail.com/
+[2] https://lore.kernel.org/linux-bluetooth/20261127213437.121157-1-rolandschober1968@gmail.com/
 
-   link      firmware        packet type cmd   packets  median p95
-   incoming  20261016233221  none                  152  444 ms  475 ms
-   outgoing  20261016233221  at creation           376  5.6 ms   13 ms
-   incoming  20261016233221  sent on live link     377   54 ms  113 ms
-   incoming  20261126113256  none                  152  448 ms  478 ms
-   incoming  20261126113256  ~0.5 s after connect  377  5.8 ms   13 ms
+Thanks,
+Roland
 
-The command is Change Connection Packet Type with 0xcc18, as in your
-test. Each time, the controller answered with status success and 0xee1c,
-and the audio recovered without a reconnect. In the 54 ms case the AFH
-map was down to 20-38 channels, which may explain the higher latency.
+Roland Schober (7):
+  Bluetooth: hci_sync: Disable PA before removing an advertising set
+  Bluetooth: hci: Add Periodic Advertising with Responses definitions
+  Bluetooth: Allow an advertising PA_LINK without ISO buffers
+  Bluetooth: PA: Add periodic advertising sockets
+  Bluetooth: Keep other advertising off the train of a PA socket
+  Bluetooth: PA: Set the periodic advertising data with sendmsg()
+  Bluetooth: PA: Add Periodic Advertising with Responses
 
- > 2. If the former, would dropping the hci_ver < 2.0 condition (always
- > sending Change Connection Packet Type with conn->pkt_type for incoming
- > ACL links) be acceptable?
+ include/net/bluetooth/bluetooth.h |  32 +-
+ include/net/bluetooth/hci.h       |  59 +++
+ include/net/bluetooth/hci_core.h  |  14 +
+ include/net/bluetooth/hci_sync.h  |   6 +
+ include/net/bluetooth/pa.h        |  56 ++
+ net/bluetooth/Makefile            |   2 +-
+ net/bluetooth/af_bluetooth.c      |   4 +
+ net/bluetooth/hci_conn.c          |  16 +-
+ net/bluetooth/hci_core.c          |   5 +-
+ net/bluetooth/hci_event.c         |  59 +++
+ net/bluetooth/hci_sync.c          | 105 +++-
+ net/bluetooth/mgmt.c              | 100 +++-
+ net/bluetooth/pa.c                | 847 ++++++++++++++++++++++++++++++
+ 13 files changed, 1296 insertions(+), 9 deletions(-)
+ create mode 100644 include/net/bluetooth/pa.h
+ create mode 100644 net/bluetooth/pa.c
 
-I see the same condition in hci_conn_complete_evt() in current mainline.
-As a workaround I run a small userspace service that sends the command
-about 0.5 s after an incoming connection. That fixes it here.
+-- 
+2.47.3
 
-On 11/23/26 21:33, Sandeep Datta wrote:
-> Hi,
->
-> Note: this report was written with an AI assistant (Claude), which also did
-> the btmon analysis. I ran the tests on my hardware and confirmed the results
-> (the manual packet-type change fixed the stutter), but please treat the
-> kernel-code statement below as unverified.
->
-> A2DP to a neckband headset stutters badly when the headset opens the ACL
-> link (its normal auto-connect at power-on), and is perfect when the host
-> opens the link. The difference is the packet types the link may use.
->
-> Setup
->    Kernel 7.0.0-43-generic (Ubuntu), BlueZ 5.72,
->    PipeWire 1.0.5 / WirePlumber 0.4.17
->    Controller: MediaTek 0e8d:e025 (btusb, btmtk), BT 5.x
->    Remote: "Harmonics Z7" neckband earbuds; LMP features include
->            EDR ACL 2 Mbps,
->            3- and 5-slot EDR ACL; no 3 Mbps
->    A2DP SBC 48 kHz joint stereo, bitpool 2..38, identical in both cases
->
-> Outgoing link (host-initiated, good)
->    < HCI Command: Create Connection (0x01|0x0005)
->            Packet type: 0xcc18   (DM1 DH1 DM3 DH3 DM5 DH5, EDR not excluded)
->    > HCI Event: Connect Complete (0x03)  Status: Success
->    > HCI Event: Max Slots Change (0x1b)  Max slots: 5
->    > HCI Event: Connection Packet Type Changed (0x1d)
->            Status: Success   Packet type: 0xee1c
->            (2-DH1/3/5 allowed, 3-DH* not, BR DM/DH 1/3/5 allowed)
->
-> Incoming link (remote-initiated, bad)
->    > HCI Event: Connect Request (0x04)
->    < HCI Command: Accept Connection Request (0x01|0x0009)  Role: Central
->    > HCI Event: Role Change (0x12)  Role: Central
->    > HCI Event: Connect Complete (0x03)  Status: Success
->    > HCI Event: Max Slots Change (0x1b)  Max slots: 5
->    (no Change Connection Packet Type from the host, no 0x1d event)
->
-> A2DP media on each link, same stream, from btmon's Number of Completed
-> Packets latency and the TX timestamps of the media channel:
->
->                                  incoming link      outgoing link
->    TX completion latency median  385 ms             14 ms
->                          p95     677 ms             47 ms
->                          max     912 ms             75 ms
->    media packets/s               ~19 (gaps <=480ms)  ~54 (steady ~19 ms)
->
-> Test: on a stuttering incoming link, sending by hand
->
->    hcitool cmd 0x01 0x000f <handle lo> <handle hi> 0x18 0xcc
->
-> (Change Connection Packet Type, same 0xcc18 mask the kernel uses for
-> outgoing connections) returns Command Status success and a 0x1d event with
-> 0xee1c, and the stutter stops immediately with no reconnect. Doing this on
-> every incoming ACL Connection Complete (small userspace daemon on a raw HCI
-> socket) fixes the problem completely.
->
-> As far as I can tell, hci_conn_complete_evt() only sends Change Connection
-> Packet Type for incoming links when hdev->hci_ver < BLUETOOTH_VER_2_0, so on
-> modern controllers incoming links are left with whatever packet types the
-> controller picks by default, and this controller apparently doesn't enable
-> EDR there.
->
-> Questions:
->    1. Is the host expected to set packet types on incoming links, or should
->       the controller allow all supported types by default (i.e. is this a
->       MediaTek firmware issue)?
->    2. If the former, would dropping the hci_ver < 2.0 condition (always
->       sending Change Connection Packet Type with conn->pkt_type for incoming
->       ACL links) be acceptable? I can test a patch on this hardware.
->
-> I have a full btsnoop capture of both cases and can share the relevant parts
-> (link keys redacted) on request.
->
-> Thanks
-> Sandeep Datta
