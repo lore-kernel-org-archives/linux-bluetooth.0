@@ -1,95 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798043464;
-	b=j9S38NVLgiMgka9bp9Er/eJnuRGr0t9/+W0TBismy8vyODjIZMreqVsXgvZSQK+RPeqg
-	 PVnF3Hv5USEYEvLAa2/seRbgIl6LIxn+UxsruTppg5R0Kj5khHZ+9tRVaPKM8/a1ATKNI
-	 Wom1kltJLb7WhPI//xViUaSOxzFQFQ2awJz8+WNLGPQeV8CjMIImLGJZ6+hh8R4LIVWb0
-	 nDTsXKMqtbgn0tf6x2hyqY/VPXs4ONZ6Uv82UgRTJs8RtJ7X5YkVdeTBAB3VqtNSmuYaX
-	 u1IlL0Rp2zzjTrb76uHnIAXGT5a/yDPDP6QM+BOjx6Ulg8xgevvXQfn1c7WfCvkuwnQ==
+	t=1798044131;
+	b=hdQBJQWp1bjta6AFP6koj5jOc8TWazOf6O2Tn8PiqypHoTHgG4YiGzw1veyPPYFrp7Jc
+	 yVp+vqYzb8HXBlc0+c2hHsty+yGwsRH3GYS8JZuxD0EQMC8UmaLoAHNkum+Q4Cpj3MZI5
+	 nSyEESaKcmzO/nP5SuELUroQ559t9T8i7XUzXQhqKjFCGOTdjd6vnOil+CklsmanTKYvg
+	 ttD7s2VwK9A4S8x1Ge7HqxHoQpL4DxYyewmYz1ytXqs8b9y/+k6VYdgdbWvnxmb08YdRu
+	 w/z3NM5l8A/BNYUWJVo3ApMOMjSiGu1TaK+ZC65BQamAhvzKZjpsMo/6CW0a1mVTPDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798043464;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798044131;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=BoUUgWIUU5tows6pKPYUlOWqW+9GCjU5YrBEibgWZxc=;
-	b=B/fddAhMsHf7aqMK7DKs6JSQnyO3FDsEL2ogkryJTtSdlYv7pWb4RSDD8xcmu105kP3x
-	 y7tHS+LzBar6sxqGAL8C3dPxB74GMg/revJv6GSQKY5tUSPkcDsWkZ7Nk2f//7ZQFADRP
-	 72i1Uw4QLpMLTxag1ITQxHNFpnAjAPiErmXsjcDO9ZR5Q/cPW4Dl9z+v03YaGMn1wuOuj
-	 Zmh3ws2dXNYg9aj9tE8gvboDedIMFrDcP7UQGdSqP3T7SP15PYNmhU9OcW+w1NWdo5zNz
-	 OroO4RLoNckrlhQGzGpcF4Hh8KH8Z6wN+Lj1jmg2+MxvlBAGjwxWihAC1SNUiflrAFA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=v/vZP2TRvOG9yiOtoxnlDr2TO3APwWgYrtee4o7zrII=;
+	b=m2I0cE7Ow46zXgxMqcrt6UL6aPJ8BGPS7ZdDceD2oCN0HoyCa+ArhA2SsgxOrQRhlilb
+	 SEYs8lmnfuzZJEWS/hT+EhpqTwzZNWAyotHqk15MFu0wPbE+zbxS5Vw5UvG/Zhnl/KS1C
+	 G9WJr02jqUy72rq+6OA+xe+U6e4lz98dg/cNEfBIK1wZ8vGWUG+RnnKc5/vD9Q1sP28TY
+	 GubtfQ8Uvvsd3HzrGHf2Tnj0sKbmpuEmMYkO9L82oK1niLpbSvxDjmrsH/H70tG8ANDb4
+	 InyEfu5FmQmAbpRWi/WzIE+GsdRLK1vOrUmIYUbN58x4TYUVIEfsvt9xhjDnFZ8oFpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dtQP8aYn;
-	arc=none smtp.remote-ip=209.85.161.45
-Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K81Mzh7G;
+	arc=none smtp.remote-ip=209.85.219.44
+Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C67E606A338
-	for <linux-bluetooth@vger.kernel.org>; Wed, 23 Dec 2026 16:31:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C67E606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4AFB606A31A
+	for <linux-bluetooth@vger.kernel.org>; Wed, 23 Dec 2026 16:42:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4AFB606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dtQP8aYn
-Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-702fd86d674so1996296eaf.2
-        for <linux-bluetooth@vger.kernel.org>; Wed, 23 Dec 2026 08:31:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K81Mzh7G
+Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-9264d351a2eso14141756d6.1
+        for <linux-bluetooth@vger.kernel.org>; Wed, 23 Dec 2026 08:42:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798043463; x=1798648263; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BoUUgWIUU5tows6pKPYUlOWqW+9GCjU5YrBEibgWZxc=;
-        b=dtQP8aYnRfvM2jbdOXASm2RUUL8oOb+JdSi5Kablnod4LC1XhuS+N//Crsb+eJ6K1p
-         Dh8qiWG6enmAMMUkz8WA6SFlHy5kchNe25fSZixPRG9Y7TLaL0sTvs3KA6kn4sKnL9F4
-         +PxCCP/55yXsSl609zRX2beQxzuI4KJX9SZsFz4cHe/05wOu/7O6DwbdkkWVQ0T33iBc
-         0kXnzG1/gsx01VC9HIZCuDEZr7qCUxzDlEEHRzydTaWWGo44vxOgrqxZqUlDPxyMjB2C
-         VwJ9WP2iaM1uHyOdSU3fe+HsfS7hbH0LICQSZ/ZoBGNgjVY8CkONzR1fN3Z+fNUcejgG
-         Imag==
+        d=gmail.com; s=20260707; t=1798044130; x=1798648930; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=v/vZP2TRvOG9yiOtoxnlDr2TO3APwWgYrtee4o7zrII=;
+        b=K81Mzh7GLq6r/aybMU7QZAe8iRDF6yZQd5wyPJB/80xbUErlnZ4rQQvm7KKI4byW79
+         IxE1EqPpOnEZkun/kEXb7M9fy7ZcbZLsy3g37YZbN0tO4EzvOpsukXQGsnL4V78phXXT
+         jrE7J93vLIdpWXXemsd5HF8XwTIffH66ylFnvW9C/Pln2mbQ8y0yaCrCQSECU8FBaoBj
+         hM2n4cSdWMlRweQhawhaKF9ta8q3j7cgSG8mSUPCZK9hJCUYXD+RxPE+EoEw6F84DRiY
+         59T7y+ATJJmtjfrfOh65Eq73m+5vp8iSG+/k7DbvhQ4AuAZV0wOoJxhH/DKI+0y2LN0F
+         pgVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798043463; x=1798648263;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BoUUgWIUU5tows6pKPYUlOWqW+9GCjU5YrBEibgWZxc=;
-        b=mP559d1NqVUThDoqxndHdRn9OpPVj96LNv52OhfyXiAZ7072fEn06a1LVGJ1mZa7iz
-         m/rtXwH1vxfI4lHyxE/bv6r78XEWvZq4HC28IxTucToJnlicYAXpcW1BYnOqWV9QgNmy
-         258fc1WuvKfmFunG9G2MhXxK0E2V0BGTTrMkq5pDfn3Nc/BuHYOAF0Ly+9pChLvVKroe
-         mSB7lvDxjMtsZfGkfcXmlQtpOAJ78f5vdTA62fbS7scvjH+Tl60YjHHacCQ3Lk5Shx0U
-         woGoKUxyZwlfWDIKZBA2l2t5tb47qKqTij3ROveFQz2V5cE6GvTOd4TN6j+5n4/8RqfT
-         nF2g==
-X-Gm-Message-State: AB4q+uG5VIMi0MypNi0ZQdxRd7HnkU6Jdz4ZvAwlZhOoGcf9KZ/Wcy51
-	LRKQ59+RNcrEamz8gsbD4q2n/ycsXBmXHekTBA1M+taNSRh3Z1lDv3wu
-X-Gm-Gg: AZFdTZfgQkSQpBO3cHaWriM4M6WrN81ffAk1OGAKrDAQmGesgx2h/5Gw96LuYsmoCV6
-	GD9EX+bg3ydyPp/WeDc1OOLNfhN7tIQjJ1PExBbgIQuKOKnd7izuWXuU2L/qP6zruvvjDo0wFTJ
-	kXtFPJ6wXO5Lkr8Cz6TZrtoJg3oMZU00vKhvEpskUumOXxpsq60ra32P5YCCmTIKBE6Dj7bLND6
-	6FQ1T1rTNdg3EHQXLbyiOLI1/tKZsESAlPI5Y01CRFYZMjgAR8DcJ6ziQGtiKfeWeOPCDZOLpX6
-	2BclZsOGSe8pJYzqGF65hqY0bxv1OjfSKRMfBFFwHQW7g8qcRDFgCxXUo5+/fAt4njK3yfZeajv
-	J+0Sws2iYVcUiGeBNctAKBJFF447yycZWEiYQQk8EuY5+N5+s0tgvtoYSzGjTP08uNQITPUDCrb
-	6Wx1G8pucPCbS06D7e4K/z/2FRRAW4Y0WgdgqHXAvY9E5/QhqIBLi/9Ems0pdEP3tpTcDtIMkny
-	TxrnVssb5bTYUw/d8DTbgz/2QIX6hWsutH1fEhx99iKybDfFsL9+5IQWbCAJjYTU1Nn0Ero/cg1
-	146qzOfpgyRwB6bcJRvldfbXAS2jV96Sl752WiA0jAmoGIavSkA02VHrZEjrS5V/wovWGEsnAr8
-	we4GxQz/NoaYU8aEnlgMwp1ceXFOdN6ljULBNMJw=
-X-Received: by 2002:a4a:e90e:0:b0:71b:436b:6f91 with SMTP id 006d021491bc7-73ac4d773b3mr4770461eaf.40.1798043463483;
-        Wed, 23 Dec 2026 08:31:03 -0800 (PST)
-Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e60e175bbsm10529218eaf.2.2026.12.23.08.31.02
+        d=1e100.net; s=20260707; t=1798044130; x=1798648930;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=v/vZP2TRvOG9yiOtoxnlDr2TO3APwWgYrtee4o7zrII=;
+        b=CViZ3MT/oc7efN5yGWuuz7MwV9zPw/GzLRBzuA8WaeRBxHwImnw7x1wCf8QYR+j7J1
+         XwBBDVZ2ELUCJFKHLo2njYIYCoQO5tJNqCzF1F6cxqT+2OgzAoC8oqL8KCI3ozRp3eVT
+         cq0vKPgacaP8allJI8n7gYpLRCxTklrQ7mUIg7YGRZIclmpUaPUMQlCkW8408RULRF6D
+         6RDsEcLh58Bb+a/JuThbBvb1NLhQ4X8sZCPHlrbIhFGm9tG3R5YgHXdyWr32c/C4wAmC
+         I1DfM0rvNfgtQd6Aelc39EUQA4zmxLRa8vtm5HbcfnVXAeZvTvsVj6BCVqD6EUZPO/89
+         Konw==
+X-Gm-Message-State: AB4q+uE3UxsFOzTa0eOpl49MDr8WBho3DjWyj8AkbNNAf6+nShMvf5BM
+	x1qivjMUvh46u7ITM+346M89R7jdCorgXMGG9JSvpmqcAMYPkuPEu80spdS4hQ==
+X-Gm-Gg: AZFdTZeHIh6Zbg6+ePIbAFGVxQMVJX+udlmESDJse5RT0OSNAxYko9IwPdNImTyuDSP
+	UxPnrqPUgvF1T7rrGi4/6C+Gl7bL2s/gOc98fn9aMFGhZ4MZiTEBMFBEhbiVpwXiR3yLfBZc1Fs
+	qdc97uW7ZZiCCQyHBQHo2A012KRrQrReZqueD9vVZ7fFp8Dgpr8wMWs0AAKJR0xDcuMuvm23ETY
+	HVlvEzMr2gIB1LK8p7bZU67gL5MpEYtkx1187dTMGURSEZMivoPFg9yp+K05LzzlKNBWdDtB3hg
+	Fp71nEx7/M1gBH+IVG7Ew8VjVJvYB6entaH4FtBRhgE7gZBvhnOXNTa6cTEze7vnNvy79GQ6yzb
+	IdXxaOpKLeTHphHpUnj6Sv+5CXp+Qocdr2jgGBLGAfm9D/Av/RWZbLnEvbq0Tsmy0TWgtE3D5zq
+	mvxgjoUO3gNbEqounBapSQ5oSqcdjkgtTs3bMENVUz/wkbLnTswYWkfuOiFpp4GD1Es9r9lq1n5
+	W5hIb3hnfE0SFjK740ibqXIKYZN+zEEHvAaljO+RwL8tO+Hbh2Va91yI31IgxO9nvwojnVPovza
+	fLyI2/Kd
+X-Received: by 2002:a05:6214:3201:b0:924:9154:15fd with SMTP id 6a1803df08f44-9249fe8fd45mr110967216d6.56.1798044129692;
+        Wed, 23 Dec 2026 08:42:09 -0800 (PST)
+Received: from [172.17.0.2] ([48.217.155.22])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef40935sm111795246d6.40.2026.12.23.08.42.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 08:31:03 -0800 (PST)
-From: Luyao Bai <bailuyao1997@gmail.com>
-To: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Sean Wang <sean.wang@mediatek.com>
-Cc: linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH] Bluetooth: btmtksdio: Don't abort WMT command wait on signals
-Date: Wed, 23 Dec 2026 16:30:59 +0000
-Message-ID: <20261223163059.3461166-1-bailuyao1997@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        Wed, 23 Dec 2026 08:42:08 -0800 (PST)
+Message-ID: <6b2bf9e0.8d4db4dd.236bc4.d770@mx.google.com>
+Date: Wed, 23 Dec 2026 08:42:08 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============2910532811727885988=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -99,59 +89,41 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, akolesnik@astralinux.ru
+Subject: RE: monitor: Harden print_packet against untrusted input
+In-Reply-To: <20261223094410.321251-2-akolesnik@astralinux.ru>
+References: <20261223094410.321251-2-akolesnik@astralinux.ru>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-mtk_hci_wmt_sync() waits for the answer to a WMT command with
-TASK_INTERRUPTIBLE. It runs in the task that calls the HCIDEVUP and
-HCIDEVDOWN ioctls, so a pending signal ends the wait at once and the
-command is abandoned. On shutdown the driver then closes the device
-without waiting for the answer to the function-off command.
+--===============2910532811727885988==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Wait with TASK_UNINTERRUPTIBLE instead, as btmtk.c has done since
-commit 099799fa9b76 ("Bluetooth: btmtk: Fix wait_on_bit_timeout
-interruption during shutdown"). HCI_INIT_TIMEOUT still bounds the wait.
+This is an automated email and please do not reply to this email.
 
-This was found with a static analysis script. The hit was then checked
-by an AI code review agent, and I confirmed it by reading the code.
+Dear Submitter,
 
-Tested in QEMU with a test module in place of the SDIO transport that
-answers WMT commands after 500 ms: 5 HCIDEVDOWN calls that received a
-signal all gave up the function-off command without this patch, and all
-waited for its answer with it.
+Thank you for submitting the patches to the linux bluetooth mailing list.
+While preparing the CI tests, the patches you submitted couldn't be applied to the current HEAD of the repository.
 
-Fixes: 9aebfd4a2200 ("Bluetooth: mediatek: add support for MediaTek MT7663S and MT7668S SDIO devices")
-Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
+----- Output -----
+
+error: patch failed: monitor/packet.c:603
+error: monitor/packet.c: patch does not apply
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
+
+Please resolve the issue and submit the patches again.
+
+
 ---
- drivers/bluetooth/btmtksdio.c | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+Regards,
+Linux Bluetooth
 
-The fix, this changelog and the test code were drafted with an AI coding
-assistant; I reviewed the analysis and the change before sending.
 
-An HCIDEVUP that receives a signal still fails with -EINTR after this
-patch, in the next __hci_cmd_sync() of the setup. That is outside this
-driver and not changed here.
-
-diff --git a/drivers/bluetooth/btmtksdio.c b/drivers/bluetooth/btmtksdio.c
-index f63a05f6c6c6..e4d73dba7c08 100644
---- a/drivers/bluetooth/btmtksdio.c
-+++ b/drivers/bluetooth/btmtksdio.c
-@@ -202,12 +202,7 @@ static int mtk_hci_wmt_sync(struct hci_dev *hdev,
- 	 * WMT command.
- 	 */
- 	err = wait_on_bit_timeout(&bdev->tx_state, BTMTKSDIO_TX_WAIT_VND_EVT,
--				  TASK_INTERRUPTIBLE, HCI_INIT_TIMEOUT);
--	if (err == -EINTR) {
--		bt_dev_err(hdev, "Execution of wmt command interrupted");
--		clear_bit(BTMTKSDIO_TX_WAIT_VND_EVT, &bdev->tx_state);
--		goto err_free_wc;
--	}
-+				  TASK_UNINTERRUPTIBLE, HCI_INIT_TIMEOUT);
- 
- 	if (err) {
- 		bt_dev_err(hdev, "Execution of wmt command timed out");
-
-base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
--- 
-2.43.0
-
+--===============2910532811727885988==--
