@@ -1,39 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798009107;
-	b=HpLr7AT/wyiBoFgs5i0/rQY7eB5a892jR8vxXamz8YQa2TfxHNJZzsKxs472QG/Hlbyi
-	 uQDbmFbb08G+nj5bF5D77ZSELAjfBIviL0twppKuEEVcvxe/MHMn6IHJRCr8mfPdJx9/T
-	 K7JWvJW2ELoRzjVCSeiV0MPcLUpRN5svBrUEapFL+AFOAlVanxQCoEaqizJZRIyf9aGm1
-	 btFIW2HAlCjZRIOPBwAxikPZfvFL4vFao/uIYe6l1UixUGJTp0c+f1AM9m+Fy33R1/Z4Q
-	 sctvET8LL3Tjh2+oH/f5BuvOPqMmDoI1hhICYM1euy5vg38Mg86IQ8nrJTkKxCDlWaQ==
+	t=1798009108;
+	b=JlGaxkeThTl35CzwTDrAFQFcouv9SICTnctd6gBEGz4VpS3nZkYA5Dm49KUsRcoMNWDJ
+	 M1uBws6m3ZinT78rs0gZSbY58XohEGZZuT2c9LCrMuAht6jDS7nYowKb4fmN7HZEgYfjm
+	 0mpYOzgoW7/KliKqphOxnqTK7V60hf6CCz1rLolpzV8Fu+ZxrrAK/ejT8iU1/PNU6FjuH
+	 t+b1uux8JNCnfhae/xAAdSVEgmE3H6wiywpLctvqMrdjCbPfFHkxr/zjlySDumMuTQGOy
+	 HPmWHrByioKcHxTN/KDjmUF+o5uoAIG/cZ4Qlo7+T65MOjyw6OhfUFol5QgHrS2c2EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798009107;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798009108;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=XSSYrFStnTFIE6g5lXfJeAdBBol8WtbeT2EiYWoMtlY=;
-	b=4SWPNotR6GRp/wUp0GIKdumYETlrgofU4o07bQI1Km9DuvWEC1z4jPeJTeCE93QliGlm
-	 WSJZpwGveEPJ3Y659k1UQoCp4lTqjpTiEqqydT7wNyzfA9GG8sNzFzxzICQxdATRaIB6T
-	 5+ocvDz9Au0w6kmXh6kFNzHfc9BynK0AKma4gIoGripPooCyUHBTX2R5p6jeYib9jXGeJ
-	 BK+nyKWCaVKp9symLsaGR4MHt6HecVSaxipHdSda+BpwSNUOfC0QUOgu3bwDSGilwK8nx
-	 tKR3Z4odGfDNQijTtsXjA+CnF3qQxqOruZl+26qdJ+/ja43fDzMzd6c5OHIl822Pe4Q==
+	bh=2ygy7cb1gPLuopP6KMBPo9GHcWCZhgldAAVm5tSPqAs=;
+	b=YDOY28LwhFnJPRK51rpHLmUvJ0xSBWLUZErnwiqwxnv2jpKCWdIIldO7uRRNEhMnzHrD
+	 XMoZrVPxguQzrNiAn2l1AzKCodofRlOTDPdcuKIA2IsfLQangMWhhILdt/QtQBZPsmaOq
+	 MO7KNA/smftRcS5INQuV4+4Hi0+qO2jHcVweLz0u5pCTsYhxzEfLrlsBoag/QIMhcL4sJ
+	 zTe+uS5sJWhMpUxCDv0YxGZ8mvsy9DZMVbcRa7oHtlJRBhL9rh64xj6pAsedWzrcBap6p
+	 281FrPn3rNtqWxdBj/6xs7bD8FWUNWn7Ae6upRbs9VkXkXaxDnKFVHI9qlKAn66GSWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=open-hieco.net;
 	spf=pass smtp.mailfrom=open-hieco.net;
-	arc=none smtp.remote-ip=115.124.28.173
-Received: from out28-173.mail.aliyun.com (out28-173.mail.aliyun.com [115.124.28.173])
+	arc=none smtp.remote-ip=115.124.28.98
+Received: from out28-98.mail.aliyun.com (out28-98.mail.aliyun.com [115.124.28.98])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63550606A684;
-	Wed, 23 Dec 2026 06:58:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63550606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F43B606A69A;
+	Wed, 23 Dec 2026 06:58:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F43B606A69A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2321715|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0222462-0.182102-0.795652;FP=3290154595661729665|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033068002237;MF=wanglin@open-hieco.net;NM=1;PH=DS;RN=21;RT=21;SR=0;TI=SMTPD_---.kU9uP40_1798009100;
-Received: from localhost.localdomain(mailfrom:wanglin@open-hieco.net fp:SMTPD_---.kU9uP40_1798009100 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1546244|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00974713-0.0108375-0.979415;FP=2652306596636077187|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045023102;MF=wanglin@open-hieco.net;NM=1;PH=DS;RN=21;RT=21;SR=0;TI=SMTPD_---.kU9uP.7_1798009095;
+Received: from localhost.localdomain(mailfrom:wanglin@open-hieco.net fp:SMTPD_---.kU9uP.7_1798009095 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 14:58:21 +0800
+          Wed, 23 Dec 2026 14:58:16 +0800
 From: Lin Wang <wanglin@open-hieco.net>
 To: Borislav Petkov <bp@alien8.de>,
 	Yazen Ghannam <yazen.ghannam@amd.com>,
@@ -56,9 +56,9 @@ Cc: Pu Wen <puwen@hygon.cn>,
 	linux1394@lists.linux.dev,
 	linux-edac@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 08/11] RAS/AMD/ATL: Match AMD CPUs only
-Date: Wed, 23 Dec 2026 14:57:57 +0800
-Message-ID: <20261223065800.470334-9-wanglin@open-hieco.net>
+Subject: [PATCH 04/11] Bluetooth: btusb: Preserve the wakeup workaround on Hygon
+Date: Wed, 23 Dec 2026 14:57:53 +0800
+Message-ID: <20261223065800.470334-5-wanglin@open-hieco.net>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261223065800.470334-1-wanglin@open-hieco.net>
 References: <20261223065800.470334-1-wanglin@open-hieco.net>
@@ -73,48 +73,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ATL matches CPUs with either X86_FEATURE_SMCA or X86_FEATURE_ZEN.
-Clearing the Zen flag on Hygon would still leave the SMCA match.
+On Hygon, the Zen flag enables the wakeup quirk for MT7922 and
+MT7925 devices connected directly to a USB root hub. The quirk
+prevents autosuspend when remote wakeup is required.
 
-Restrict both entries to AMD CPUs. ATL depends on the AMD northbridge
-cache, which will no longer be initialized on Hygon.
-
-Older Hygon systems with an AMD-compatible DF layout lose UMC address
-translation through ATL.
+Match Hygon explicitly to retain this behavior when Hygon stops
+setting the Zen flag.
 
 Signed-off-by: Lin Wang <wanglin@open-hieco.net>
-Reviewed-by: Yazen Ghannam <yazen.ghannam@amd.com>
 ---
- drivers/ras/amd/atl/core.c | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ drivers/bluetooth/btusb_main.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/ras/amd/atl/core.c b/drivers/ras/amd/atl/core.c
-index d77dacdd4f56..e116c9d61030 100644
---- a/drivers/ras/amd/atl/core.c
-+++ b/drivers/ras/amd/atl/core.c
-@@ -176,18 +176,17 @@ static void check_for_legacy_df_access(void)
+diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
+index 3da24026a4c2..24d4f7f819f3 100644
+--- a/drivers/bluetooth/btusb_main.c
++++ b/drivers/bluetooth/btusb_main.c
+@@ -3159,10 +3159,10 @@ static int btusb_send_frame_mtk(struct hci_dev *hdev, struct sk_buff *skb)
+ 	}
  }
  
- /*
-- * This library provides functionality for AMD-based systems with a Data Fabric.
-+ * This library provides functionality for AMD systems with a Data Fabric.
-  * The set of systems with a Data Fabric is equivalent to the set of Zen-based systems
-  * and the set of systems with the Scalable MCA feature at this time. However, these
-  * are technically independent things.
-  *
-  * It's possible to match on the PCI IDs of the Data Fabric devices, but this will be
-- * an ever expanding list. Instead, match on the SMCA and Zen features to cover all
-- * relevant systems.
-+ * an ever expanding list. Instead, match AMD CPUs with either SMCA or Zen.
-  */
- static const struct x86_cpu_id amd_atl_cpuids[] = {
--	X86_MATCH_FEATURE(X86_FEATURE_SMCA, NULL),
--	X86_MATCH_FEATURE(X86_FEATURE_ZEN, NULL),
-+	X86_MATCH_VENDOR_FEATURE(AMD, X86_FEATURE_SMCA, NULL),
-+	X86_MATCH_VENDOR_FEATURE(AMD, X86_FEATURE_ZEN, NULL),
- 	{ }
- };
- 
+-static inline bool platform_is_ryzen(void)
++static inline bool platform_has_wakeup_quirk(void)
+ {
+ #ifdef CONFIG_X86
+-	return boot_cpu_has(X86_FEATURE_ZEN);
++	return boot_cpu_has(X86_FEATURE_ZEN) || boot_cpu_has(X86_FEATURE_HYGON);
+ #else
+ 	return false;
+ #endif
+@@ -3208,8 +3208,8 @@ static int btusb_mtk_setup(struct hci_dev *hdev)
+ 		 *
+ 		 * Their popularity on other platforms is unclear. While there
+ 		 * is still a chance that the quirk may exist on other
+-		 * platforms, be cautious and only apply the quirk to direct
+-		 * children of Ryzen platforms's root hubs for the time being.
++		 * platforms, limit the quirk to devices attached directly to a
++		 * root hub on AMD Zen or Hygon systems.
+ 		 *
+ 		 * In most cases the root hub is on the SoC or PCH, which needs
+ 		 * the quirk. Unfortunately, this can't distinguish root hubs on
+@@ -3222,7 +3222,7 @@ static int btusb_mtk_setup(struct hci_dev *hdev)
+ 		 * Theoretically, we could retrieve the root hub's PCI vendor ID
+ 		 * with some hierarchy magic, but that's too intrusive...
+ 		 */
+-		if (platform_is_ryzen() && is_direct_child_of_root_hub(data->udev))
++		if (platform_has_wakeup_quirk() && is_direct_child_of_root_hub(data->udev))
+ 			set_bit(BTUSB_WAKEUP_BROKEN, &data->flags);
+ 		break;
+ 	case 0x7663:
 -- 
 2.43.0
 
