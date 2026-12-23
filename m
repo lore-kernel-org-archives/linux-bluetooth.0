@@ -1,59 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=87.98.172.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798039275;
-	b=rc+WvTPNy1eSd8aYwMYTCa6EI9ljR7hkSoR5gaP5lCwCBKhvsnRoHr0x98bQkNgrDSQs
-	 kjkC/e4BmCd5GmPnT1dcu48rGKvZ4H9ei6EZttV3FrbkDz3JpXlGUnHNguZsuSMm2zsAD
-	 eFkk/wQzq6JvtSlaMAt9DcoEEwwyPte8xDV9M/ZdDj/ejJQE02pyTGURJghsxBZX4XeAs
-	 zWW4dwNL/Ic93XuEMn2cGzGWyMRmevForMFvraWC78V/iT/NSBxcaZ04c9thzh3rfg07a
-	 wauMu4ej0OX9gJJVDGzb1ulGnAsq/FOrCrVdE6l2e1Ks2B8AUiGY3iMcvVK34XpVoCg==
+	t=1798042389;
+	b=XqV5VSaVoVhus8wO/B3dNmMOenRj1mshOMdLUoio/fNTV74ucpu9r5GgIABeabsHTv71
+	 J0muvvOSi3r5A9719c5fx0Ke/0OW/11TdliCtGKUjUfveO1KRh/6rUODAB8S52rz2PrvC
+	 +AVI03eikcwly0NTtYMbo4iLRs0ZrugC0yUYhBC9oZ7Ehe7XNt36oj2edwtOrxtdEHISQ
+	 ug2anxMt3G3O0Jn+XN4CXU3pweF8TK9QaKsCEN19zgq4oOHCkEBh80Zd+gvgsIh+fP/eJ
+	 TOhEjBqpSnSa76HterEPTKlcsieOT418s/xETV9qzvmiYVlwP15we+g5pYznu3mp45A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798039275;
-	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
-	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=vAiItBFQ2Qrh3drM4QjdCZf44BAca8U6xY5aXlOe0fs=;
-	b=PHfJv68mbAv6Cu+00j2HLEWShyUSsJw5IGgIcI3jruAU+72IHGZ9RhMigsao3ObQ7yMA
-	 6BgjasKdkH6V8+crJk7u0z+BDBL81lsfdAR6MQNcYoih9oKl+h5AMiWyMQ5Sney5ToJUk
-	 4j2GHce8hMw/x8OwAY7JJhW4VljYVNeWeNE7kJWIa8yCrVxnvzQ0mmd1cYzCPN8YQPj8A
-	 yjgO1QTFAdHFO913oMuYo6rY4n7H5yehrZJK19OkUKIp9hNTo9yQKZeKwOUx+Wid0HfG5
-	 gZItT4D4iGz/5OzFSuWnX7LOxklcBmRDa7fZWDihXYhuoWFgM7IFvdRERwhMTDT38IA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798042389;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=oeMUtwl7aieZKHowl+3Q8TasDVyWATffOYbcIOSooes=;
+	b=qAR1lLvGz4h3Zis4VQ9VFLw0tKSWmQG8Zylg1OQepMr03aLO1PA3ofzw1rvixKr+5zCf
+	 nvwip2WhjasgbIBYrATWn0l9FhsU6vZrilK2VqCgDozWSUG7xSjoMR3CVcm9QbGVm6Z9D
+	 6BvN2bvnZQsmrqmXX3ZVPdmq0/+fxZOJRhXoun64N3L7w/XOMM3Iy5bAEE2dKMYTOynBp
+	 LK7i5rFKj7TYJeA4Y2TS3bB8jHHDQczLseSZdf1fUoEkfvSHMxMzgc7wsLVTkEroonChY
+	 I4TzxFMaIoVVAPid/hf13Cs64xYwVGj53tElzxa9iGTl9NxbKk3/vGFjwu1ROKFWvXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=larochette.me;
-	spf=pass smtp.mailfrom=larochette.me;
-	dkim=pass header.d=larochette.me header.i=@larochette.me header.a=rsa-sha256 header.s=ovhmo4160331-selector1 header.b=s95mLYq0;
-	arc=none smtp.remote-ip=87.98.172.75
-Received: from 4.mo560.mail-out.ovh.net (4.mo560.mail-out.ovh.net [87.98.172.75])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZeKGVoO+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57FE8606A31A
-	for <linux-bluetooth@vger.kernel.org>; Wed, 23 Dec 2026 15:21:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57FE8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=larochette.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=larochette.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1D19606A31A;
+	Wed, 23 Dec 2026 16:13:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=larochette.me header.i=@larochette.me header.a=rsa-sha256 header.s=ovhmo4160331-selector1 header.b=s95mLYq0
-Received: from director7.ghost.mail-out.ovh.net (unknown [10.110.54.112])
-	by mo560.mail-out.ovh.net (Postfix) with ESMTP id 4jvbL86vBGzBCJK
-	for <linux-bluetooth@vger.kernel.org>; Wed, 23 Dec 2026 15:21:04 +0000 (UTC)
-Received: from ghost-submission-7d56dd4568-hh5vx (unknown [10.110.113.149])
-	by director7.ghost.mail-out.ovh.net (Postfix) with ESMTPS id A152BC051F;
-	Wed, 23 Dec 2026 15:21:04 +0000 (UTC)
-Received: from larochette.me ([37.59.142.108])
-	by ghost-submission-7d56dd4568-hh5vx with ESMTPSA
-	id VJ/QGuDmK2t/8A8Ag5Ve2w
-	(envelope-from <david@larochette.me>); Wed, 23 Dec 2026 15:21:04 +0000
-Authentication-Results:garm.ovh; auth=pass (GARM-108S002473fa115-98ce-42ec-94ce-88a825fd8cab,
-                    02A18AEA5B305A3027BE2C3C9C160D5E26A33855) smtp.auth=david@larochette.me
-X-OVh-ClientIp:77.130.96.129
-From: David LAROCHETTE <david@larochette.me>
-To: linux-bluetooth@vger.kernel.org
-Cc: david@larochette.me
-Subject: [PATCH BlueZ] obexd: Add ErrorCode and ErrorMessage to Transfer1
-Date: Wed, 23 Dec 2026 16:20:40 +0100
-Message-ID: <20261223152040.2451485-1-david@larochette.me>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZeKGVoO+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 290121F000D9;
+	Wed, 23 Dec 2026 16:13:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798042389;
+	bh=oeMUtwl7aieZKHowl+3Q8TasDVyWATffOYbcIOSooes=;
+	h=From:To:Cc:Subject:Date;
+	b=ZeKGVoO+K43CaOtZOclwuIiMfTtVi4zIt0X65WCQCZWqPzl0dizRkXA8ehPsGrxFY
+	 xqG5nGm/QSuSVZQEfz+MOIiIp0NPOnK3vMDGMZKP2aPOETuCMScxiC5GbLt9YMdz63
+	 bLdM0Htu6Pi2k/p5H2jmmqQFpP/q6xnd6holLlvjdgJbh/aW6TKX1Ev55Rpvu3g4Bh
+	 5UZORck8ohkZBNclCz4i7SsD3jV3iq3BiDu0jr9gQCnC+361s6gZ0NPV2Ct/OsxMMw
+	 F7y7zbpnIN8UG/xncp3YKL5Lh0G0FsVhqD+TRi9kP8Cz+rSCfGmDUWbMz5TD4kI9/A
+	 teE1xm7XXxILA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	"Gustavo F. Padovan" <gustavo@padovan.org>,
+	Andrei Emeltchenko <andrei.emeltchenko@intel.com>,
+	Gustavo Padovan <gustavo.padovan@collabora.co.uk>,
+	Jakub Pawlowski <jpawlowski@google.com>,
+	Johan Hedberg <johan.hedberg@intel.com>,
+	Jukka Rissanen <jukka.rissanen@linux.intel.com>,
+	linux-bluetooth@vger.kernel.org,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Masatake YAMATO <yamato@redhat.com>,
+	Maxim Krasnyansky <maxk@qualcomm.com>,
+	Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>
+Subject: [PATCH v3 0/9] Bluetooth: Fix L2CAP, SMP, and HCI issues (batch 2)
+Date: Wed, 23 Dec 2026 16:10:23 +0000
+Message-ID: <20261223161304.2290575-1-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -63,193 +67,108 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 16636297026286873708
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: 0
-X-VR-SPAMCAUSE: dmFkZTE1hhcxRS9H+S09GeQrFdRdk1M1OhT3erFWSxvECzmY81RqZZOTfWbNhRoLGY+0EN+xtfq/HMioAlREVtI22iLgMq16lQSLBr4PvGhcKBb6S8QSqJsDTpaXC8U6cM/vYkXBc/Hcqq49zSDqgOD4zCoPGlU14Y9SaCqy2oSGg7bDPyG/c0yeQOEft41OXANU9rdrz0IdsQ7xL50/741ziw56loeU7pcb8eCOiNPRhBtFoUJTvS9RwKdh6UfNW02eCmkyi4kCsimNtgKiSndxP8ucDvpBKvjlIfJfz694eB93vaMclXiFQkkhqrU+9dYiUVMk5u5wfmgijSYCShpQHb3IpMzG3llFr2CziCzkK4UaDG+sgEh09YPoWXDe+k+QSqu0Soe6v6mmeqQUMcEN1kERxxQB/g/r8kMbfYqH92lokkW62PO1ZhDMSgVx92BtGl1DbpXBPsimCpacJdNH640/oHnGtNYkizsQ7mDTQp2bPZ9QwToeFKOScx9NH1UClfxPBstWw7Fkm/rxeZmqPVcVGdCkfq8l2kx2/xrUoBJs6qKgtMzWokmIozQkb/BoRIE3huUZ/plZMxJitgygT4muVI4RCwgVm2S+cm1YBgfh409FsgX8NKIkrL4kqKogw19ofPS+T1vmw+yc6w9mPu5s7wjXxw7nWiOcIT9SnfP2JA
-DKIM-Signature: a=rsa-sha256; bh=vAiItBFQ2Qrh3drM4QjdCZf44BAca8U6xY5aXlOe0fs=;
- c=relaxed/relaxed; d=larochette.me; h=From; s=ovhmo4160331-selector1;
- t=1798039265; v=1;
- b=s95mLYq0XpLtIZ1j3x057gGNGz1hhbV8+Ncp0ahHC055c8b/gMHfNT16hKdyrykTUE91HTj5
- GZ/cF3SdeqTboeBm/DWlHdEFr77QVJdaY2zjKBGBBy8Ulqvs8Hv5P781y+tia+ciYsQ71C74JpA
- 4KJfgcu3bty+8G5g6uu9vc37lJNEKdiEaukwiagxiMUK9C3JbHFtqzxqEZB1feAAg0ULz3c9aaI
- 0CZ6hXp7i7MQO96qQajTG80ZRTd+8gNiqapJMC7p6Tk2pWgFI+D/AiS8sYyy68i5dfrGko5RJb6
- sgw7Wmv8vEu+MAhfnB/UhNEhv90E24fLuOiIyDWyPRZYw==
 
-When a transfer fails, org.bluez.obex.Transfer1 only goes to Status "error":
-the reason (for example the OBEX response "Unsupported Media Type" of a
-phone that refuses the file type) is only written to the obexd log, so a
-client cannot tell the user why the transfer failed.
+These issues were reported by Sashiko.
 
-Keep the error of xfer_complete() and expose it as two optional read-only
-properties: ErrorMessage (text) and ErrorCode (OBEX response code, only when
-the remote device answered with an error response). They are set before
-Status changes, so a client that sees "error" can read them.
+This series resolves nine issues across Bluetooth L2CAP, SMP, and HCI
+covering socket teardown, SMP channel lookup, scanning connection
+refcounting, procfs parent inode caching, unbound LE CoC mode
+initialisation, debugfs unregister synchronisation, abort connection
+pointer validation, and IRK/LTK RCU writer serialisation.
 
-Co-Authored-By: Claude <noreply@anthropic.com>
-Signed-off-by: David LAROCHETTE <david@larochette.me>
----
-Context (not part of the commit message):
+v2 => v3:
+ - Rebase onto latest linux-next
+ - Reorder the four clean v2 patches first (patches 1-4) as requested by
+   Luiz Augusto von Dentz, and shorten subjects where needed for GitLint
+ - L2CAP (patch 5): pair all L2CAP chan->mode stores with WRITE_ONCE()
+   and lockless readers with READ_ONCE()
+ - hci_debugfs (patch 6): synchronise vendor_diag_write() against
+   hci_unregister_dev() using refcount-free hci_dev_srcu_read_lock() and
+   hci_dev_srcu_read_unlock() helpers alongside hci_req_sync_lock()
+ - hci_sync (patch 7): snapshot conn state/type/handle under hdev->lock
+   after hci_conn_valid(), clear params->conn without double-dropping
+   conn->refcnt and run hci_connect_le_scan_cleanup() before the
+   fallback disconnect path, and preserve MGMT disconnect notifications
+   in hci_le_conn_failed()
+ - SMP IRK/LTK (patches 8-9): cover both LE and BR/EDR CTKD in
+   smp_cancel_and_remove_pairing(), prefer exact hcon->dst matches while
+   handling RPA-to-identity address transitions in unpair_device(),
+   publish list_replace_rcu() before cleaning up stale identity-address
+   duplicates in smp_notify_ltk(), and zero LTK key material via
+   call_rcu()/kfree_sensitive() with rcu_barrier() in bt_exit()
 
-I am working on KDE Bluedevil's bluedevil-sendfile, which sends files through
-org.bluez.obex.ObjectPush1. An Android phone refuses a file named *.kdbx with
-"Unsupported Media Type" (it accepts the same bytes named *.txt), and the user
-is told nothing. The silent failure itself is a Bluedevil bug (KDE bug 530814,
-fixed in KDE MR !294). Once Bluedevil reports the failure, it can only say that
-it failed: the only trace of the reason is the obexd log, since Transfer1 exposes
-Status "error" and nothing else.
+v1 => v2:
+ - Rebase onto latest linux-next
+ - hci_conn (now patch 3): release params->conn before overwriting it in
+   hci_conn_params_set() so a replaced scanning connection reference is
+   not leaked
+ - hci_debugfs (now patch 6): hold hci_req_sync_lock() around the
+   HCI_UNREGISTER check and HCI_QUIRK_NON_PERSISTENT_DIAG handling in
+   vendor_diag_write()
+ - hci_sync (patch 7): keep routing BIS/PA links through
+   hci_disconnect_sync(), fall back to local cleanup for non-BIS/PA
+   connections with an unset handle, and disconnect connections that
+   acquired a handle while cancelling or rejecting
+ - SMP IRK list (patch 8): update existing IRK entries in place under
+   irks_lock (mirroring link_keys_lock in commit e428ab70fb33) so
+   readers holding hdev->lock across sleeping points cannot observe a
+   freed entry, make hci_add_irk() void, and call hci_remove_irk()
+   after releasing l2cap_chan_lock
+ - SMP LTK list (patch 9): make hci_add_ltk() void, copy immutable LTK
+   fields under ltks_lock, remove the newly added LTK on OOM in
+   smp_notify_ltk(), unlink active SMP LTKs and run hci_remove_ltk()
+   after l2cap_chan_unlock(), return key encryption size by value from
+   hci_conn_key_enc_size() under rcu_read_lock(), drop stale
+   identity-address duplicates, use kfree_sensitive(), and document the
+   locking rules
 
-This patch exposes the error that xfer_complete() already has, so that a client
-can show it. ErrorMessage is always set on failure; ErrorCode only when the
-remote device answered with an OBEX error response. Both are set before Status
-changes, so they can be read on the same PropertiesChanged signal.
+Cc: "Gustavo F. Padovan" <gustavo@padovan.org>
+Cc: Andrei Emeltchenko <andrei.emeltchenko@intel.com>
+Cc: Gustavo Padovan <gustavo.padovan@collabora.co.uk>
+Cc: Jakub Pawlowski <jpawlowski@google.com>
+Cc: Johan Hedberg <johan.hedberg@intel.com>
+Cc: Jukka Rissanen <jukka.rissanen@linux.intel.com>
+Cc: linux-bluetooth@vger.kernel.org
+Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Marcel Holtmann <marcel@holtmann.org>
+Cc: Masatake YAMATO <yamato@redhat.com>
+Cc: Maxim Krasnyansky <maxk@qualcomm.com>
+Cc: Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>
 
-Tested with obexd 5.88 on Fedora and a real phone: the refused transfer reports
-ErrorMessage "Unsupported Media Type" and ErrorCode 79 (0x4f); an accepted
-transfer has neither property. Applies cleanly to current master. I am open to
-other names or to a different shape if you prefer.
+Lee Jones (9):
+  Bluetooth: L2CAP: Unlink BT_OPEN child sockets during teardown
+  Bluetooth: SMP: Protect conn->smp lookup in smp_conn_security()
+  Bluetooth: hci_conn: Take reference when reusing scanning conn
+  Bluetooth: Cache parent socket inode for bt_seq_show()
+  Bluetooth: L2CAP: Set LE flow control mode for unbound LE CoC
+    connect()
+  Bluetooth: hci_debugfs: Synchronise vendor_diag_write() with
+    unregister
+  Bluetooth: hci_sync: Validate conn by pointer in hci_abort_conn_sync()
+  Bluetooth: SMP: Serialise identity_resolving_keys writers with
+    irks_lock
+  Bluetooth: SMP: Serialise long_term_keys writers with ltks_lock
 
-This patch was prepared with AI assistance (Claude); I reviewed it and tested it
-on real hardware.
+ include/net/bluetooth/bluetooth.h |   1 +
+ include/net/bluetooth/hci_core.h  |  28 ++-
+ include/net/bluetooth/l2cap.h     |   2 +
+ net/bluetooth/6lowpan.c           |   2 +-
+ net/bluetooth/af_bluetooth.c      |   7 +-
+ net/bluetooth/hci_conn.c          |  63 +++++-
+ net/bluetooth/hci_core.c          | 173 +++++++++++++--
+ net/bluetooth/hci_debugfs.c       |  23 +-
+ net/bluetooth/hci_event.c         |  59 +++---
+ net/bluetooth/hci_sync.c          |  83 +++++++-
+ net/bluetooth/l2cap_core.c        |  93 ++++----
+ net/bluetooth/l2cap_sock.c        |  34 +--
+ net/bluetooth/mgmt.c              |  46 +++-
+ net/bluetooth/rfcomm/core.c       |   2 +-
+ net/bluetooth/smp.c               | 339 +++++++++++++++++++++---------
+ net/bluetooth/smp.h               |   2 +-
+ 16 files changed, 712 insertions(+), 245 deletions(-)
 
- doc/org.bluez.obex.Transfer.rst | 16 ++++++++
- obexd/client/transfer.c         | 65 ++++++++++++++++++++++++++++++++-
- 2 files changed, 79 insertions(+), 2 deletions(-)
-
-diff --git a/doc/org.bluez.obex.Transfer.rst b/doc/org.bluez.obex.Transfer.rst
-index f053def..5152843 100644
---- a/doc/org.bluez.obex.Transfer.rst
-+++ b/doc/org.bluez.obex.Transfer.rst
-@@ -77,6 +77,22 @@ object Session [readonly]
- 
- The object path of the session the transfer belongs to.
- 
-+byte ErrorCode [readonly, optional]
-+```````````````````````````````````
-+
-+OBEX response code (without the final bit) with which the remote device
-+refused the transfer, for example 0x4f for "Unsupported Media Type".
-+
-+Only present when **Status** is **"error"** and the failure is an error
-+response of the remote device (not a cancellation, a timeout or a disconnection).
-+
-+string ErrorMessage [readonly, optional]
-+````````````````````````````````````````
-+
-+Human readable reason of the failure, as logged by obexd.
-+
-+Only present when **Status** is **"error"**. It is set before **Status** changes.
-+
- string Name [readonly, optional]
- ````````````````````````````````
- 
-diff --git a/obexd/client/transfer.c b/obexd/client/transfer.c
-index d8ecb60..2a8a40d 100644
---- a/obexd/client/transfer.c
-+++ b/obexd/client/transfer.c
-@@ -75,6 +75,9 @@ struct obc_transfer {
- 	gint64 transferred;
- 	gint64 progress;
- 	guint progress_id;
-+	gboolean has_error_code;
-+	uint8_t error_code;	/* OBEX response code, if the remote refused */
-+	char *error_message;
- };
- 
- static GQuark obc_transfer_error_quark(void)
-@@ -383,6 +386,44 @@ static gboolean get_session(const GDBusPropertyTable *property,
- 	return TRUE;
- }
- 
-+static gboolean error_code_exists(const GDBusPropertyTable *property,
-+								void *data)
-+{
-+	struct obc_transfer *transfer = data;
-+
-+	return transfer->has_error_code;
-+}
-+
-+static gboolean get_error_code(const GDBusPropertyTable *property,
-+					DBusMessageIter *iter, void *data)
-+{
-+	struct obc_transfer *transfer = data;
-+
-+	dbus_message_iter_append_basic(iter, DBUS_TYPE_BYTE,
-+						&transfer->error_code);
-+
-+	return TRUE;
-+}
-+
-+static gboolean error_message_exists(const GDBusPropertyTable *property,
-+								void *data)
-+{
-+	struct obc_transfer *transfer = data;
-+
-+	return transfer->error_message != NULL;
-+}
-+
-+static gboolean get_error_message(const GDBusPropertyTable *property,
-+					DBusMessageIter *iter, void *data)
-+{
-+	struct obc_transfer *transfer = data;
-+
-+	dbus_message_iter_append_basic(iter, DBUS_TYPE_STRING,
-+						&transfer->error_message);
-+
-+	return TRUE;
-+}
-+
- static const GDBusMethodTable obc_transfer_methods[] = {
- 	{ GDBUS_METHOD("Suspend", NULL, NULL, obc_transfer_suspend) },
- 	{ GDBUS_METHOD("Resume", NULL, NULL, obc_transfer_resume) },
-@@ -398,6 +439,8 @@ static const GDBusPropertyTable obc_transfer_properties[] = {
- 	{ "Filename", "s", get_filename, NULL, filename_exists },
- 	{ "Transferred", "t", get_transferred, NULL, transferred_exists },
- 	{ "Session", "o", get_session },
-+	{ "ErrorCode", "y", get_error_code, NULL, error_code_exists },
-+	{ "ErrorMessage", "s", get_error_message, NULL, error_message_exists },
- 	{ }
- };
- 
-@@ -454,6 +497,7 @@ static void obc_transfer_free(struct obc_transfer *transfer)
- 	g_free(transfer->filename);
- 	g_free(transfer->name);
- 	g_free(transfer->type);
-+	g_free(transfer->error_message);
- 	g_free(transfer->session);
- 	g_free(transfer->path);
- 	g_free(transfer);
-@@ -672,10 +716,27 @@ static void xfer_complete(GObex *obex, GError *err, gpointer user_data)
- 	if (transfer->status == TRANSFER_STATUS_SUSPENDED)
- 		g_obex_resume(transfer->obex);
- 
--	if (err)
-+	if (err) {
-+		/* Publish the reason before the status, so that a client
-+		 * that sees "error" can read it at once. */
-+		g_free(transfer->error_message);
-+		transfer->error_message = g_strdup(err->message);
-+		g_dbus_emit_property_changed(transfer->conn, transfer->path,
-+					TRANSFER_INTERFACE, "ErrorMessage");
-+
-+		transfer->has_error_code = err->domain == G_OBEX_ERROR &&
-+						G_OBEX_PROTO_ERROR(err->code);
-+		if (transfer->has_error_code) {
-+			transfer->error_code = err->code;
-+			g_dbus_emit_property_changed(transfer->conn,
-+					transfer->path, TRANSFER_INTERFACE,
-+					"ErrorCode");
-+		}
-+
- 		transfer_set_status(transfer, TRANSFER_STATUS_ERROR);
--	else
-+	} else {
- 		transfer_set_status(transfer, TRANSFER_STATUS_COMPLETE);
-+	}
- 
- 	if (callback == NULL)
- 		return;
 -- 
-2.56.1
+2.98.0.rc2.307.g244b56dba8-goog
 
