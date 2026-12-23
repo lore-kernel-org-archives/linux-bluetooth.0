@@ -1,39 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798009110;
-	b=t0uYGbi/2y7DrQcbyDktjC8l8oAyCj5aSa68QLZKdgnuydzJOipZSXFIZfDckkYPUFfk
-	 IoxO0bIiF0YRSdPGilFAeqL/WqdGCmStsvFIYNjJd/0zONipKQ49BCAR19rJHoqb8ydsM
-	 v8n6PWP6qb+RNcWUzEUG/I7Spr84/JQ2wVDBD3q4Wa1PHHJLXYqOblI04A13IkYUKYtrm
-	 tcL5O3pJIIGexqmwMmbQI6uM0aexQ4+Nx3F+wqgsFy6+MguY6FL2Rj/Ufo05bzSIXUenx
-	 H7TRMfZbDOSS8tajUCno242xwHh/CTbr6+/oBApYIvTl0t6wQXPdyFxdbagpeUfBwzA==
+	t=1798009106;
+	b=tTLNIkugyzszAas46pC2XuRLi3nCJlxGHAJJuc8lQdQwa2wDrMo9S/mIyRtQ7Lh0YQ10
+	 yFejtOI0mSHkRRcOLlWluxOoy9EKAUPK6UJbxoCR0j8QoNWJYzvbVmWmns7HsjTvHb894
+	 QAZMel6EDIoe8t22o8NpsS5HaW27K9h0UDJUhvTJ4WYv9cV0GKOCCXHsxHs7DoE2X5aal
+	 uzHC++q9gR9eLb1yQv3+JWt/GCdE/Uq/28ZGNbiiStUOSrYuJspuKmcpPuI+r57S5x4bN
+	 C0dhDCOsI2rbd8jjWzVt53224WEFOy4/a40NJXGyFNuEtjardObJcyVpgAnvhQwcnJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798009110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798009106;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=NN5audpNRD1o/rLNKoCWN1sKYuB6wvwOuYLeClsbxek=;
-	b=TjqURioHxOVTuATftS2/VFvQPnSG/cG3FFvwWNcXFMs7lSTDqxxDxwFJJpUitkyTSh2D
-	 JOSxLWs7PppA8bafWNuUf7xASgx/lKzfZ+gFPvQv28iQO4nEllJowLLJexKtLvdCtN+1x
-	 MEFERoLfHrOKa3Zg43jrKnfXR2+5UO13f/HKYyCJYRdlVZ09aOEm4yneqSwCYUtPl9rZL
-	 w2ubKCqEUNfEO12yflH/A6v2k3Jpvd6V+isx4yveQY7CnKdQmiuq1BJrdMY07N6ieVxVG
-	 JIsa5S7iRZXd/3wTaeyouOaXx+ZrkGVAWEMVMv+VPG6D+gTmtnk97pzuS2wJmgK0mDw==
+	bh=QcpPwN3U/Q//znO5VeGZSSNHtSNd6xY3MD0SivDBijU=;
+	b=HdX3vu9uxTudxFe8WFIkFZ5baDDIR0gTlNMRfvKJijKVPoKQ92lNdSvAhsByuPYKXB4O
+	 gN0bwGSL7BLOuYyg+eHXo20qkGOsnPp+vNjimALB7E3tVjrubReZQanonU069seGt5HU2
+	 rLLw5D93+Ea00tEpR7+KEERielY2xKV9hRZRGXTzx4FOzlhC5hmbH+UfLKO1WXw6NYQZr
+	 Hn5ZiVwu65Jsot4mGwBh7sop0uxebwOUHEH3GbduH+8W7yNdxWUha6cwj0o3C/BqTFw1a
+	 i8n5g07Yy+RdGMLXxZ539UV1vusuMHlbTo6w9EQ8s5T/Hy59y2iboXV1SSHWsVQhWHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=open-hieco.net;
 	spf=pass smtp.mailfrom=open-hieco.net;
-	arc=none smtp.remote-ip=115.124.28.123
-Received: from out28-123.mail.aliyun.com (out28-123.mail.aliyun.com [115.124.28.123])
+	arc=none smtp.remote-ip=115.124.28.98
+Received: from out28-98.mail.aliyun.com (out28-98.mail.aliyun.com [115.124.28.98])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71839606A681;
-	Wed, 23 Dec 2026 06:58:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71839606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4DED60A2606;
+	Wed, 23 Dec 2026 06:58:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4DED60A2606
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1930451|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0130309-0.00110684-0.985862;FP=2560692389811946959|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024159255;MF=wanglin@open-hieco.net;NM=1;PH=DS;RN=21;RT=21;SR=0;TI=SMTPD_---.kU9uP6T_1798009103;
-Received: from localhost.localdomain(mailfrom:wanglin@open-hieco.net fp:SMTPD_---.kU9uP6T_1798009103 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.409682|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00323995-0.00153095-0.995229;FP=2849780470243755067|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=wanglin@open-hieco.net;NM=1;PH=DS;RN=21;RT=21;SR=0;TI=SMTPD_---.kU9uOzY_1798009094;
+Received: from localhost.localdomain(mailfrom:wanglin@open-hieco.net fp:SMTPD_---.kU9uOzY_1798009094 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 14:58:24 +0800
+          Wed, 23 Dec 2026 14:58:15 +0800
 From: Lin Wang <wanglin@open-hieco.net>
 To: Borislav Petkov <bp@alien8.de>,
 	Yazen Ghannam <yazen.ghannam@amd.com>,
@@ -56,9 +56,9 @@ Cc: Pu Wen <puwen@hygon.cn>,
 	linux1394@lists.linux.dev,
 	linux-edac@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 10/11] x86/cpu/hygon: Use X86_FEATURE_HYGON instead of X86_FEATURE_ZEN
-Date: Wed, 23 Dec 2026 14:57:59 +0800
-Message-ID: <20261223065800.470334-11-wanglin@open-hieco.net>
+Subject: [PATCH 03/11] ACPI: Preserve existing policies on Hygon
+Date: Wed, 23 Dec 2026 14:57:52 +0800
+Message-ID: <20261223065800.470334-4-wanglin@open-hieco.net>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261223065800.470334-1-wanglin@open-hieco.net>
 References: <20261223065800.470334-1-wanglin@open-hieco.net>
@@ -73,35 +73,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The shared CPU and driver paths now recognize Hygon explicitly.
-Neither amd64_edac nor AMD ATL matches Hygon any more.
+On Hygon, ACPI uses the Zen flag to select C3 bus-master handling and
+the PS/2 IRQ override policy. It also uses the flag to force storage D3
+when the FADT advertises low-power S0 idle.
 
-Set X86_FEATURE_HYGON in place of X86_FEATURE_ZEN. This selects the
-Hygon reset decoder and keeps Hygon out of AMD SMN initialization.
+Match Hygon explicitly so these policies no longer depend on Hygon
+setting the Zen flag.
 
 Signed-off-by: Lin Wang <wanglin@open-hieco.net>
 ---
+ arch/x86/kernel/acpi/cstate.c | 3 ++-
+ drivers/acpi/resource.c       | 2 +-
+ drivers/acpi/x86/utils.c      | 3 ++-
+ 3 files changed, 5 insertions(+), 3 deletions(-)
 
-Notes (hygon-node-deps):
-    Apply after the EDAC, ATL and AMD northbridge changes in this series.
-    The switch also disables AMD SMN access on older Hygon systems.
-
- arch/x86/kernel/cpu/hygon.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/arch/x86/kernel/cpu/hygon.c b/arch/x86/kernel/cpu/hygon.c
-index 0e0ada26947f..4b133d3c7d3f 100644
---- a/arch/x86/kernel/cpu/hygon.c
-+++ b/arch/x86/kernel/cpu/hygon.c
-@@ -214,7 +214,7 @@ static void init_hygon(struct cpuinfo_x86 *c)
- 	init_spectral_chicken(c);
+diff --git a/arch/x86/kernel/acpi/cstate.c b/arch/x86/kernel/acpi/cstate.c
+index 0281703da5e2..99d8ac5c31f3 100644
+--- a/arch/x86/kernel/acpi/cstate.c
++++ b/arch/x86/kernel/acpi/cstate.c
+@@ -89,7 +89,8 @@ void acpi_processor_power_init_bm_check(struct acpi_processor_flags *flags,
+ 		 */
+ 		flags->bm_control = 0;
+ 	}
+-	if (cpu_feature_enabled(X86_FEATURE_ZEN)) {
++	if (cpu_feature_enabled(X86_FEATURE_ZEN) ||
++	    cpu_feature_enabled(X86_FEATURE_HYGON)) {
+ 		/*
+ 		 * For all AMD Zen or newer CPUs that support C3, caches
+ 		 * should not be flushed by software while entering C3
+diff --git a/drivers/acpi/resource.c b/drivers/acpi/resource.c
+index 2df99406a420..f6a61b003719 100644
+--- a/drivers/acpi/resource.c
++++ b/drivers/acpi/resource.c
+@@ -770,7 +770,7 @@ static bool acpi_dev_irq_override(u32 gsi, u8 triggering, u8 polarity,
+ 	 * this override breaks active low IRQs on AMD Ryzen 6000 and
+ 	 * newer systems. Skip it.
  	 */
+-	if (boot_cpu_has(X86_FEATURE_ZEN))
++	if (boot_cpu_has(X86_FEATURE_ZEN) || boot_cpu_has(X86_FEATURE_HYGON))
+ 		return false;
+ #endif
  
--	set_cpu_cap(c, X86_FEATURE_ZEN);
-+	set_cpu_cap(c, X86_FEATURE_HYGON);
- 	set_cpu_cap(c, X86_FEATURE_CPB);
- 
- 	cpu_detect_cache_sizes(c);
+diff --git a/drivers/acpi/x86/utils.c b/drivers/acpi/x86/utils.c
+index b6ef5dfb662a..56350ae0cf11 100644
+--- a/drivers/acpi/x86/utils.c
++++ b/drivers/acpi/x86/utils.c
+@@ -247,7 +247,8 @@ bool acpi_device_override_status(struct acpi_device *adev, unsigned long long *s
+  */
+ bool force_storage_d3(void)
+ {
+-	if (!cpu_feature_enabled(X86_FEATURE_ZEN))
++	if (!cpu_feature_enabled(X86_FEATURE_ZEN) &&
++	    !cpu_feature_enabled(X86_FEATURE_HYGON))
+ 		return false;
+ 	return acpi_gbl_FADT.flags & ACPI_FADT_LOW_POWER_S0;
+ }
 -- 
 2.43.0
 
