@@ -1,98 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.179
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797999230;
-	b=K1mKrKap6tdashfmIf5Aw7BxG1UmEB8Fvt2ORxzvEg7VJbpNewIGo0nDt6USKDv4kda3
-	 kYzAgnQ9gPWxT6oqjeTC1RlyQzW/DTYE8N6hKTujIbgzVCu5oBdgywHLkr2+ln2j3U4un
-	 6Q/LJnzbFWc5b8a1FwsCQoVTKzdGpVe2AWdzEr2Kn/lRFBBRSZF9yxHJrxndSVyMRjgyz
-	 XpLKRUmflCGHPXn+XZbh/N8b0n5Oy4GNtcz9wIbmN+7xoYQcpUowYe6CtL9aU285wA4eU
-	 kJ1Dls70RW91Fth5nkTGBcQMX1NVFW2zKrUsRYdg1WACqWk/tQyZclClTMcWle3VEpw==
+	t=1798005730;
+	b=TaoTv4/OgOAbn6M0dOY6vu3wRVBkEBjb4a+Nt+ySWbJVVKV3dOGe9SDdTci8hloBsIdD
+	 8zTjcQHpXzfoGobQa7Yn4VCX/76Fu+F1sy7VQOXMNJ0X4tgL0rA/SDCnqpaAITQNSESX6
+	 Ckx/Ce5eZQWgWUlyf0Un9ldN0iFNWTqvhAsfE0Rlb+OQXnWAlMtODudgGycl3FD0Psaps
+	 faYgTTOUzxaqInfv/U4D75jOvLDFp4Oxhu6r8iHt8PFPw0JDI/EXW3nxO63ceEv5TzYPZ
+	 q/fTglfJA8NqXQAugItgvj50JLd4AKTSu+WGKSuR9NA+QGciBOOblTq/fdCe11RZk3Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797999230;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798005730;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=Vf5o0MTrRUcU4X2W3DriiI0tQV2yDIwb6ayPl9puJA4=;
-	b=fj64r9700319I0QqGPhgbx+BzPYlv6puou0Ky0YJroujztpAUoQPZC0i2QWWsQQEd5yd
-	 6ROah6uxI8OgmF2bcA8agPuUwt8yPxxId2UJ6OotLpR/wclr6RqJ/0ObNqPACwTJr9aBr
-	 2gUyWUq/2XkfuLkzUJrJ7ZDEVXZHeS4zDnydZUbuBIl8GEuTLuaaJtT2nlllhdsGIj0Ni
-	 E6zmnYAqZ0+8fCmYad0G6L7iudARSFAOnfGML40RagVqvPXMV19YryAYpNU1T0+9ihqn4
-	 hUqI1Oqhu3I6QGDvvvSPR2+O9zVfM7ZXmUHDc5IM62IEB7SmSiEfyt3I7mNqokIfaTw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=2zEmtYGckoBJssw89iMzJ2nopnCWCgpCYD0DV3BwCsQ=;
+	b=W5+ArR5lBcLD55Iu1F/DsNP51CKUDdocNbUgq33/dS3/O9/9CGBBYEizOjmGgcuj7FDT
+	 mVnuH+IkkxFx1t01dl4AcrJ2PzQ6KBCEBsqZfaDrC4dGbYB80NVUwCbz34kbhwVbOIK3O
+	 YRIuPe08pJOFVF8ThwAwk0MI8sd1SuARTF9nYSuk4X4Snm8T/HmRctFFLJrVAWCXQtFsY
+	 Zn5/thTnBuVlmMjAdS7r3tBdORrWhH6heqY0r3b089rmiP82HgfsU9lJO+k/CwoKggaDc
+	 jhaIzerqI2XteJgz4IOiNyeHbz5wmiIPfIry7/+aPlgzgJ7y6xNG0ZXrkFD2+fl/mmw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=allthenticate.com;
-	spf=pass smtp.mailfrom=allthenticate.com;
-	dkim=pass header.d=allthenticate.com header.i=@allthenticate.com header.a=rsa-sha256 header.s=google header.b=hG9m76Dv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.179
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PEvyzmel;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DFAC606A31A
-	for <linux-bluetooth@vger.kernel.org>; Wed, 23 Dec 2026 04:13:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DFAC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=allthenticate.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=allthenticate.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF753606A31A
+	for <linux-bluetooth@vger.kernel.org>; Wed, 23 Dec 2026 06:02:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF753606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=allthenticate.com header.i=@allthenticate.com header.a=rsa-sha256 header.s=google header.b=hG9m76Dv
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce14e1622d4so592818a12.1
-        for <linux-bluetooth@vger.kernel.org>; Tue, 22 Dec 2026 20:13:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797999229; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PEvyzmel
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b8791443e0so200299a12.0
+        for <linux-bluetooth@vger.kernel.org>; Tue, 22 Dec 2026 22:02:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798005728; cv=none;
         d=google.com; s=arc-20260327;
-        b=pn/TKkh+8lYO9RCyjtD3AVls0/3ywFL/tEPdbNRxYqrfo9tBdflya+MTQ7JFMmgan+
-         jRDoGYh7NPAsUWuMmxhBbSwrHI6zhoRNTfLU7/ZPAeqlD0riDSl8rm76qRri1TX1VDso
-         kVH6taP59N9hIQnZyiYa6htY461u0CfGPR9jZDqU7d+I/Uxk8SKalYAVgwWk8jBDEUqr
-         t6m7dtKJ4sGFg/g7ZEm35Vd5CutWhR6gWrWwgnfnVoJgiZINuUTvcpDwPkM4lpKClWTX
-         1QaBZsVSXA0xlgWGOAQQ+QS7qqg/q9waGh9EvVdaa5xVMhg63dVtbw5gEf2Uhs2JMn0R
-         y3Gg==
+        b=DBdQ67reLvuqDDyEzaXVdQDwydUcwTVM4C3rgQYl6sEsnIE6LMH/JVOrZEHOYs5VK/
+         ivYYagtKSQErc+2cfGUTqc6Y2AQOnLJlv0RqjPKdpyH93SNCwbe7cHWPvM1EA+LL16MN
+         ZAfPRsWR1hKs1SA+022tTb907XFJ6k9rlL6uQej/L8uJ2nWADPpz/muU3Do0J9pkalJE
+         c34ghOImsGR+oMpfWoFlUi4QWg9L6kY7c2fjbb3Dr9ZWEwwHkgIKePpAhwVPuQ1rX6ae
+         nYrpzgRJLMSHjqjXrih5Pw13Vzg+KQWxrJUMI3UGhc5gTnhYrgBzOR8D0ZY/L5GsgJ84
+         ysyw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=Vf5o0MTrRUcU4X2W3DriiI0tQV2yDIwb6ayPl9puJA4=;
-        fh=4lGQI6056MBa4/oovMyIYaKLn+Wz/24RGvUivMmQP8E=;
-        b=NqcO3sswBtZhGj4xyT3o1i9Fllejqfu+NxfzCYN72uF7hi7aijTHQeAmB2i57rNQoq
-         INHsF1rtGuqL6WCxKt/KHmXAxxNotx4fIp/v7cd3IUWjXB6P/FH38FdyKt5oPomM/FqA
-         UEUgRMfMceFfoE6JHsmga2iO1OoxIBGm2phsoA3lR2+e3j2mx+xIghXa/IICfRsbfjrE
-         oTe/10ayD0tADU6TomicjaWi0vjgiuzVb7IRV7MZArx8Bd97CDPeh0QsVFYKbvnUdKwY
-         Lh2ZnL0q7DHppPB/5BbO2OQLsQhiduzKPFQj8Q8NJEEHOR9EUzq7nb8A1TIthRTGoUVA
-         iIWg==;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=2zEmtYGckoBJssw89iMzJ2nopnCWCgpCYD0DV3BwCsQ=;
+        fh=3tFj/yq0bPDW1mU5QrQG1xuACd8nDcp/PXkiluOLKLQ=;
+        b=RKC7K12jZFVwNjT3o9flv8bi1S70kQbLnHzh9Nb9iv9Iok9cTIRmVSalblN9aNmOgJ
+         QxZ/+VLpnTjQBQ7iQ9pZP8C/0TKmZZJeKqIJZQMs/XAYQ7ReHKglVyGtkdmzZ8NBe/is
+         Zi11wLPsP+8E5eX+4ZYbWpD2/YahKLEp3TgItt8/BfLO8QD70MyhuOnqVVU05841TeRp
+         vzUqUGfKN0qFZ5Fzcoc6FVVbhxqKYETge+A5FIDm+1upr4tyKal92d5+IjBPJs4CglOi
+         e2UkbFOmjYBCxrOdW1xqt1uWB+CoslVfxUqQrN7zAfz+Klggiq+wOWF4LbPGqZsCQlv3
+         7tHA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=allthenticate.com; s=google; t=1797999229; x=1798604029; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Vf5o0MTrRUcU4X2W3DriiI0tQV2yDIwb6ayPl9puJA4=;
-        b=hG9m76DvMV3ESrVTBAKtCASld/3ou3ti8JseiCoY/mQbXso2Wly8Zbfn1gv8NgpCXd
-         N7y6IWRpANtoh4kUYjktuRGNckHYjTK8YbaV/1bNk5Ld0bN3an3BGvtC8ap0aGfWq0kt
-         Bann7dkSlidR7wIMBPI0Fq+hKbxPXP9/6FisjTN3QEn2HfcuRGnhF00JKSRaIQXa7smQ
-         9FKCR59eXvDOurRqBla9wiK9CDWPvgkmarAZC++zP3ddSn2azCxW+qPR8O3R5xKPra8m
-         V9pg87ugAtVYZH3PlgyuOtIjXW7rd+9icpHI95nSnwPI7C2GNcJJkTZ2EP2amoqoF50c
-         G2qA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797999229; x=1798604029;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798005728; x=1798610528; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Vf5o0MTrRUcU4X2W3DriiI0tQV2yDIwb6ayPl9puJA4=;
-        b=gjX0eKUsh7EXhhn8rPQ3HwBa7ijINQRXzqedS6NYDfL9oN3RPuV67z4eOQiVmn7hz4
-         jUhHe76LcwU4u7dimX8fSuKR/gLN6ZIhr3rgdECapAKBhgwbcf6jDg16JT9FAKTQYa/o
-         /oOpPB6R0ovNiWZKfwXQ49eguv75LiV5JOYMhHohi8pBAYOsvQL8AvFrk1EPr+Lv3I5A
-         2Az1fe0bEF4pHooTJ/+LjfJEdmeDj0iU8zeIsr0o9xDG9RwHGtvJ4Iipwbss5fKCh1aZ
-         4Iuyb0WioqrdzC549WN2uHbDaByRNJoErFGp8BNFhMHy4FBBaadRASl/cT/fTTXmKKKd
-         ePzg==
-X-Gm-Message-State: AB4q+uE3Fj40pFZCGmAlQFqjFzKXxcb7tgwWkbeok8rY/ZpPaMgP6y1u
-	tRQMdfSuU9btu/8mUTaFQWDhTppvx7lVHWLaBDQG7d4Zcc2tM1xf4qWRCzvOuR3BSri6seT0uxM
-	RWgOUfazkeHBUKA46uCNh4LjgKslk3Cr6QSF5dmsmOcW+xnYhHZ1xq369Cg==
-X-Gm-Gg: AZFdTZektf1Q/qzXWtWatfbEGZQQz8y2zh5LzA6BxqpogzAtXFnmJbdQRptN3ICr3gx
-	nnlvr+rYBDSYkLIUfdg/Ox3FXo5RyU538Z7dZaJV86HBT74ANQt/Cq4Qt1VJsnAxgCx4ZGwpHcL
-	guW88yLsnUzHdQ6b5GH/lZGKgReTQ0CbzLHZBAjS6vku/7osw/2L/HvhJOhNFPs07THijV1YPIQ
-	BmFQLszX8aoxS+qeHUdrDGzm8yU3SbZa/Q+6HdwYAgXhtz7k/XTK4S9fsJ0xvJlnjAp35kFk5W8
-	jx4dNOeVIG0N2Tdl+5Tosb/cUeI+p744ZQYCBFsUlb0uK02cp+PBgXAJZkZXkK7AcWoR6MhJJS7
-	VUlsCKNvvb/46Q4fNBa9nvCzj5ge5MpNIF3KI1hcXXGvTqqe1mQciLwqS1iRM5HzX5xcrkYUbLv
-	QlOvfTx+wskt7kGoYdCQr8kfzN+zjvMDPTRrGCtjI7SPJTBzYwiAUgmt1x4XAJLXL6TPtPFRYwC
-	miNtHNeXzziqmo7VatywCLGNx2v3PkQMfmwTL4rWrEXP4z5cy+KX8eh6OJBId0uZobUYFyuUTil
-	yRelZxaEOQ==
-X-Received: by 2002:a17:90b:5907:b0:3bb:b2d9:47d with SMTP id
- 98e67ed59e1d1-3bbbbbd0af9mr3372520a91.66.1797999229229; Tue, 22 Dec 2026
- 20:13:49 -0800 (PST)
+        bh=2zEmtYGckoBJssw89iMzJ2nopnCWCgpCYD0DV3BwCsQ=;
+        b=PEvyzmelEPfAhht82i9YUSqBOEBd3VT1iKXYRkOmpfvMgowy/jtWg10oL9f3r9EmEl
+         rY8uBgfDxRH3nVz1ir24UMyQ1L0s28cDLU6Yji/N1f5zNI67ruVZoqWBZ2LUmNP/4zvE
+         l26OGuH5baGAdcJhF+hjWwhEPmV9j1JnFnVlzHv43Sm9vF8DPoRnzXVYxNvY4lnjFrjz
+         ooBuPPwgKQETVnoq5nX3DUJL19hRXd5U1KutFs4YkAFaVM2I5m4UGp0L46DzWXKnxpcx
+         YZY4M0OOnIQIZp0PJbQbQVQ2uwewljIU/6p3hCiICW9h3830pcScY8N6rfGZ1o+EvgNd
+         PiyQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798005728; x=1798610528;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=2zEmtYGckoBJssw89iMzJ2nopnCWCgpCYD0DV3BwCsQ=;
+        b=VmpMYWaTLeuHte8rejMDAtVy63TwcCEaCfSPFQwyHBRHMcF1wo5CjNH+yMsihaL4vH
+         RV518p6hkUOgLgek2VjAd5kE+rfTbivbiUijU4Q94XrOWoRvjOvSFbsctfM/JVeh+psv
+         1KWT5mBu9w+jOVWitcI5iAhr7eskQRAfGXauAwPSMYSFCcnNN3IkhpxHKK+8eZW/dpzT
+         FCyOy3VebwjqovLTUmTSM+hVqKfZelEgRGhxQHe3vPbMoylCleMWgbwzx+xYXPfYUH9M
+         gcThbR7LlywrBygv0vvbzemuaTRMS0+yCrsUYGsjOd7NvS4PxDIc5vogWOzs3vPmneoV
+         btgA==
+X-Gm-Message-State: AB4q+uGVBlGbVur8clylKvJtJkOqGnLMl0Fq245LhbIz/wqY6Yc07K2m
+	D4HUNKuuCYZ+LGi0d9j289b1qhcIGe85U2+iLj4zQyCrIlIxc5Q/Wif6Ii+/UX3X6MWCtqZ1Ca8
+	KmtYVOgJMWx699dLOyMS3UfMIBdahH5Q=
+X-Gm-Gg: AZFdTZetLw6AZyDm8LlYJR2t9qUDV5TJq8UuJI1LL5XEZ6t1qdi4VfO8vWWolH9m9w2
+	f8p//VM3trmKpWjXkWxGgFRNv3QqhJz+AUNNFBatUqCnxz9lkJRrqQ0OuAwxtMIo6UEyvq0Wvt7
+	1CnzCfL6z5hom7CAjZF6WYJFiK312cz8Uu9ahhChmHPKC02+piEkqP7NqFadIaNW9zMeU/pnn8l
+	jGAfJK0eukcteMYZMxgXxiv8Sb5J5sgHIWbZydEvTQkMSnHd2fp2QjtMMQVuVzSi439PiR2Q+2E
+	lxuyv90B69AWr6y+m6D0mmF4+4OgVGPYZJ8oJXxUqo/HeqQd5x0nIl566F+xAFQS4ZCzqXh0+9m
+	IknhMQRAZoy7/YXqexnn6j5RuuLQFSZZZI2szXJk3MStFH0wqP7x8B2Myt0DNJadSTs8gI7oVRI
+	eodL/xxGi3l/iV/FY=
+X-Received: by 2002:a17:906:24d2:b0:c59:97fe:642 with SMTP id
+ a640c23a62f3a-c59ea4a0400mr331653266b.0.1798005727893; Tue, 22 Dec 2026
+ 22:02:07 -0800 (PST)
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -102,129 +103,72 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Chad Spensky <chad@allthenticate.com>
-Date: Tue, 22 Dec 2026 22:13:12 -0600
-X-Gm-Features: Aa3M54q2mtQ82MYM3dpA49z2RLbMJARiMxJSXILyCrnzn-H1cqAfA9ACMJeqlV0
-Message-ID: <CAPkAZdwNZNtk_LNnS_bYGYLYr1XtnFsyEKE7g0fdn73b64ZJtA@mail.gmail.com>
-Subject: [BUG] btrtl: RTL8852CU (13d3:3586) stops reporting LE Connection
- Complete while eSCO is open
-To: linux-bluetooth@vger.kernel.org
+References: <CAMuMMbpaW4fW8of9du4qtiCQ5AumNcXZ0ijKZf6kCBhEN67Tqg@mail.gmail.com>
+In-Reply-To: <CAMuMMbpaW4fW8of9du4qtiCQ5AumNcXZ0ijKZf6kCBhEN67Tqg@mail.gmail.com>
+From: Roland Schober <rolandschober1968@gmail.com>
+Date: Wed, 23 Dec 2026 07:01:56 +0100
+X-Gm-Features: Aa3M54r-gF4J9yJEzeetiBoROeTu3JFVUMfDXmxnuTC1NvK8HOIU-I3JG3jB7es
+Message-ID: <CAC3RtN97cH-OQEwsv=_Bf3-V_Gcsi_5F6fPg7nNg+DFHO14FbA@mail.gmail.com>
+Subject: Re: [RFC BlueZ] PAwR support in BlueZ: D-Bus API or PA sockets?
+To: Kazem Firouzmandi <kazem.firouzmandi@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org, 
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Hi,
+Hi Kazem,
 
-On an RTL8852CU combo controller, while a headset's eSCO link is open,
-the controller intermittently stops reporting LE connections: for an
-incoming connection it sends LE Channel Selection Algorithm with no LE
-Enhanced Connection Complete before it, then Disconnection Complete
-with reason 0x3e. It keeps doing that, returns no advertising reports
-to an extended scan that it accepted, and loses track of its BR/EDR
-handles. Only HCI Reset (powering the adapter off and on) recovers it.
+thanks for trying the socket on real hardware. My series covers only
+the advertiser; the synchronized side was left for later on purpose,
+so your responder role and PAST do not overlap with it.
 
-Hardware and software
-- Gigabyte X670 GAMING X AX V2 onboard Wi-Fi/BT, USB 13d3:3586
-  (Wi-Fi side: 10ec:c852, rtw89_8852ce, 5 GHz 160 MHz)
-- RTL: examining hci_ver=0c hci_rev=000c lmp_ver=0c lmp_subver=8852
-- RTL: btrtl_initialize: key id 0
-- RTL: loading rtl_bt/rtl8852cu_fw_v2.bin, rtl_bt/rtl8852cu_config.bin
-- RTL: fw version 0x040d7225 (same blob as linux-firmware master)
-- Kernel 7.0.0-48-generic (Ubuntu 26.04), BlueZ 5.85
-- The host is an LE peripheral (BlueZ GATT server, extended
-  advertising) with an Android phone as central; a Sony WH-1000XM5
-  headset is connected over BR/EDR (A2DP, and HFP with mSBC for calls),
-  also connected to the phone (multipoint).
+Before the socket I tried the advertiser side of PAwR over MGMT: new
+MGMT commands for the train, its data and the subevent data, used
+from the mgmt menu of bluetoothctl, in 20 RFC rounds up to [1]. I
+withdrew it in favour of the socket. A train there was an ordinary
+advertising instance, and most review rounds found races between
+queued MGMT commands and the removal of that instance, one step
+deeper each time. With a socket the train has one owner, and its
+lifetime is the socket's.
 
-What a normal connection looks like on this controller (btmon):
+One thing to know before you build further on the socket: v2 will
+change the interface in details. struct bt_pa_params has a hidden
+padding byte today, which becomes an explicit reserved field that
+must be zero. I will mention any other change in the v2 cover letter.
 
-> HCI Event: LE Meta Event (0x3e) plen 31          #54620 334.001944
-      LE Enhanced Connection Complete (0x0a)
-        Status: Success (0x00)
-        Handle: 25
-        Role: Peripheral (0x01)
-        Connection interval: 45.00 msec (0x0024)
-        Supervision timeout: 5000 msec (0x01f4)
-> HCI Event: LE Meta Event (0x3e) plen 6           #54622 334.002780
-      LE Advertising Set Terminated (0x12)
-        Handle: 2
-        Connection handle: 25
-> HCI Event: LE Meta Event (0x3e) plen 4           #54631 334.039946
-      LE Channel Selection Algorithm (0x14)
-        Handle: 25
-        Algorithm: #2 (0x01)
+In BlueZ I have only pa-tester and the PAwR advertiser of the
+emulator, which I will send once the kernel series is applied. I am
+not working on a D-Bus API; that question I leave to Luiz.
 
-Every connection in our captures without eSCO open looks like that,
-with Channel Selection Algorithm 9-39 ms after the Connection Complete.
-
-The failure, with the headset's eSCO link (handle 2) open:
-
-> HCI Event: LE Meta Event (0x3e) plen 4          #161164 799.053091
-      LE Channel Selection Algorithm (0x14)
-        Handle: 25
-        Algorithm: #2 (0x01)
-> HCI Event: Disconnect Complete (0x05) plen 4    #161213 799.233096
-        Status: Success (0x00)
-        Handle: 25
-        Reason: Connection Failed to be Established (0x3e)
-
-There was no LE Connection Complete for handle 25 before that event,
-which Core 5.4 Vol 4 Part E 7.7.65.20 requires. We saw five of these
-within 3.5 minutes (one for handle 24, four for handle 25), every one
-with eSCO open. Three connections in the same capture, one also with
-eSCO open, completed normally, so it is intermittent. In the same
-state:
-
-- LE Set Extended Scan Enable completes with status 0 but no LE
-  Extended Advertising Report follows
-- BR/EDR: Disconnect for the eSCO handle got Command Status 0 and no
-  Disconnection Complete; Setup Synchronous Connection got Command
-  Status 0 and no completion; a later Disconnect for the headset's ACL
-  handle got Command Status 0x02 (Unknown Connection Identifier)
-- powering the adapter off and on recovered it at once
-
-A related state seen the day before, after the headset's HFP link
-dropped (no eSCO at the time of the capture): the controller sent ACL
-data on handle 25 for an LE link the host never got a Connection
-Complete for, and the kernel logged "ACL packet for unknown connection
-handle 25". Advertising was not re-enabled and LE Set Extended Scan
-Enable returned 0x12. HCI Reset recovered that too.
-
-How we reproduce it
-1. Host advertising as a connectable LE peripheral; phone linked to it.
-2. Headset connected to the host, switched to the hands-free profile
-   (pactl set-card-profile <card> headset-head-unit) with a stream
-   playing so the eSCO link stays open.
-3. Within a few minutes the phone's link times out, and its
-   reconnections fail as above.
-It happened in one of two 3-minute runs; the run that passed had the
-same setup. A large Wi-Fi download on the same chip also delays A2DP
-completions (PipeWire logs "Missing completion reports for packet").
-
-Two kernel observations from the same sessions, in case they are
-useful:
-
-1. hci_sync_conn_complete_evt() logs "Ignoring HCI_Sync_Conn_Complete
-   event for existing connection" after a rejected SCO request. Here
-   the headset requested a SCO link while eSCO (handle 2) was up, the
-   host rejected it (Reject Synchronous Connection Request, reason
-   0x0d) and the controller answered with Synchronous Connection
-   Complete status 0x0d. The SCO_LINK lookup finds nothing, the
-   ESCO_LINK fallback finds the live eSCO connection, and its handle is
-   set, so the message fires for a failed completion. Checking
-   ev->status before the fallback would avoid it.
-
-2. Once, when the headset's HFP link dropped:
-
-   WARNING: net/bluetooth/hci_conn.c:585 at hci_conn_timeout+0x8d/0xf0
-   [bluetooth], CPU#2: kworker/u99:1/3325137
-   CPU: 2 UID: 0 PID: 3325137 Comm: kworker/u99:1 Not tainted
-   7.0.0-48-generic #48-Ubuntu
-   Workqueue: hci0 hci_conn_timeout [bluetooth]
-
-   That is WARN_ON(refcnt < 0). We have no HCI capture of it.
-
-We have btmon captures of both states and can send them, or test a
-firmware update or patch. Is there a newer RTL8852C BT firmware than
-0x040d7225?
+[1] https://lore.kernel.org/linux-bluetooth/20261211092645.139008-1-rolandschober1968@gmail.com/
 
 Thanks,
-Chad
+Roland
+
+Am Mi., 23. Dez. 2026 um 03:43 Uhr schrieb Kazem Firouzmandi
+<kazem.firouzmandi@gmail.com>:
+>
+> Hi Luiz and Roland,
+>
+> I built on Roland's PA socket RFC [1], added kernel support for the
+> responder role and PAST, and wired up bluetoothctl through a small
+> D-Bus API in bluetoothd.
+>
+> I tested both roles with an nRF54L15 DK passed through to QEMU/KVM.
+> From bluetoothctl I started a PAwR train and got replies from a badge.
+> Then I switched roles. The badge received the DK's replies with both
+> direct sync and PAST. For PAST I had to wait for a connection parameter
+> update to finish.
+>
+> Before I go further, would you prefer a D-Bus API for PAwR, or should
+> bluetoothctl and other applications use BTPROTO_PA directly?
+>
+> If D-Bus makes sense, would you extend LEAdvertisingManager1 and
+> LEAdvertisement1 or keep periodic advertising separate?
+>
+> Is anyone already working on this in BlueZ? I'd be happy to share my
+> prototype and coordinate the work.
+>
+> Thanks,
+> Kazem Firouzmandi
+>
+> [1] https://lore.kernel.org/linux-bluetooth/20261222140718.653612-1-rolandschober1968@gmail.com/
