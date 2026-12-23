@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798061804;
-	b=zIfr0dQu03g1gTt7DM1duHMxxkE1wjhmi3N0dI+12HlwJpR5T/AlXLyjTkN1KvDGJVJA
-	 +P+WbJzrUM5hNGey9Ku/U24yznfsTG6g5cMUBJ6cqQ5aJ+BjT8eZwenxohMd3ECHJ0Z19
-	 Wq6tFWeFCUs3V8SQq0u0OKuGjNnZovmKreR14WL+Bsfmo50km+Tp0X6s3E+1VqThzZuUU
-	 8VW3PVvMUolBRlmqsHEY5PSNGo0aQ7OwTowSSa9NpCi97qqf5NSCawFdKoml/3ruxUvbl
-	 9xych1VIyXhR9XknX64ATJh+LOLJPWKWQvi7UF5Kz51xsfGNVdF+O2SRJ7cDCYGDOJw==
+	t=1798061806;
+	b=IWV8fj+vWQeaDuEobq6Cb7h65I2W1suieDXDf2vQHG4FaLU31l4NLavF6JYgrRnwmzCF
+	 nQXaHy7rvvq1IBZ8TgY6BPJyYueH0lPiCySoTAtWAPSt8Lfa0WU4cfR+jQBTh/5iWE0jE
+	 sWFoh4QkJWuWv1L7SKHWKETHiFK7WyHMjubEnoJ9rYWi3bg4jR8GuVMrGg4NhpCtv2TLZ
+	 Ayy8QXUk+02ziJRSbmn5l+a4s9NcwN+cNRWfu8fB5+ZleRwTuxemPsKVknjxEwvHNoWTD
+	 9s3zus9F1Jy0/69g5VBd1rBe/zhekHKdC1ulzznxbEnbFh6fj38xqxHQlb/g/qcCMLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798061804;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798061806;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
 	 Reply-To;
-	bh=GtspXGlw9gljS6v+1StetvewisTPEqpACV2i9m/aheI=;
-	b=4VHHLvIIE5KMIRDtqUN3KyeV2tJK2Ay0HFhH8tfCe9zIhWFzfXK0l3EVK8mJQYLC9QRX
-	 vBxcLOyI8m397q+u65Af5ioi7HQoShTZ3X55tLYq6iyRLVdFA1XyvBJu0ofPpZBYYAwSU
-	 SiEDlTCfqpBl4TF8qmOjndlWgfZf37z8qdRlV3GSKQVg4miLNGNBDLETQPqcJZrVP0+Ed
-	 NtNCYW0g2HhnsdJFsW1e7fjUsSKvICalhdp4qUbbHXEpAYdWTi6bbENtY1iyKTvvtoHEf
-	 WF5OUzxLan+8Wag8bN2wCj4PHgZ0vGmx6Ck9ymCjwpINl1SRQlHFb//SfoBXdZdJTRw==
+	bh=5vJbhIGovuKUIXbiGSO1blNjO4h1DSfv9TlA6OOGhWQ=;
+	b=h+0cr8e6bp4X2AnwqusMOawgA3TJtrkF33m9dZei8Y1xDElWqjcwbi367t6mZhX6ALTS
+	 V1tSnaw7S/HtejWbPHgjsoQi8Q7OmHNIjq9appr4rqsBhIvPEePpufiKN5IUwtpniToIS
+	 V8fedDyRQ1wMFFCY3XdEAZ1DZwfvzV47EKWo7uJ5iZPAgRvwsQMS7Z5wudl4w10s46aNG
+	 Sh2BvghgRWmBDnmXJqyifhnTSnESaelDDVwlj31x2CmIJRJ25rOtrPU6rtdcxViu1jFkA
+	 0OlTwgifT+s9oMf+6hSGqlglKH0jiJ9rjJT14I0mSl7yo2pieaJK++cpI/BlMyJY7Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fm7GlEgP;
-	arc=none smtp.remote-ip=209.85.161.46
-Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RsXSrrSa;
+	arc=none smtp.remote-ip=209.85.161.52
+Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE302606A31A
-	for <linux-bluetooth@vger.kernel.org>; Wed, 23 Dec 2026 21:36:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE302606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27FE1606A31A
+	for <linux-bluetooth@vger.kernel.org>; Wed, 23 Dec 2026 21:36:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27FE1606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fm7GlEgP
-Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-716b58a4365so1272353eaf.3
-        for <linux-bluetooth@vger.kernel.org>; Wed, 23 Dec 2026 13:36:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RsXSrrSa
+Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-721a72788bcso774487eaf.1
+        for <linux-bluetooth@vger.kernel.org>; Wed, 23 Dec 2026 13:36:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798061803; x=1798666603; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798061805; x=1798666605; darn=vger.kernel.org;
         h=reply-to:references:in-reply-to:subject:to:from:mime-version
          :content-type:date:message-id:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=GtspXGlw9gljS6v+1StetvewisTPEqpACV2i9m/aheI=;
-        b=Fm7GlEgP7g/N6KoxdSQcSpv+jxaPeSe07HCOMcQigY643RSxpWWNe+VUNQmQwmrp1X
-         ducKP2kHX1LeNMD3h+1vYRc1a1OGzribKr7n23+td3rSr6yi3Tnct1x18Gog3FnU/QF2
-         eQraeE10yd8miT8+O/CoLEBWJujGAGTGWekxIUoke+ytY9nWFOZGDnC2djwXuiIRBTkN
-         ZysWf7hgl/hLm2JY95ZN6jaVVS7dwEpBOKdUJIZm0JH0dkrYUT+egmYuYyD1UHyJ8YXv
-         xKXP8lr5MqMn4oYHoQ4Qrwu54eTCZDcWSZS40kTzKrslf5dxe0/yWd3dGNpwliTEyS5f
-         tGQA==
+        bh=5vJbhIGovuKUIXbiGSO1blNjO4h1DSfv9TlA6OOGhWQ=;
+        b=RsXSrrSaGaDyZ8Z9YA9h4Ig4eBPn3jwkcLyqCANrS8iQVUQEr5A+F1Kupxq4nwO+3T
+         eK7z7zpZJDnUCBb1qTi+c+mNBPAWjd4fDhZoHKUz3biowwIu+DqryZSdFBpDHMKZILcm
+         neY8867QdU4oTQnkEcmzkAKFezlEqGPBm3E+1gZTXiogbtspdCkrj1eRD5+8app4o8lQ
+         t+obQC2QTn+iB89MiIgv5PPFG3Iyz1/Jnq4Fc+PZumDeQNFPFB4FwoFG2zeVsp8Yjo33
+         g4uR0G2PDkh1sh/U+9smkYqvr7KqBSuuA1GhZi6jaiWPSMiyo1jZiv7QJQc9/W50z8kK
+         uQ0Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798061803; x=1798666603;
+        d=1e100.net; s=20260707; t=1798061805; x=1798666605;
         h=reply-to:references:in-reply-to:subject:to:from:mime-version
          :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=GtspXGlw9gljS6v+1StetvewisTPEqpACV2i9m/aheI=;
-        b=kDumNdZ5t0chRjQKC/4Me0jpbEuMZJ3G3Hn7z9xTCwcoSdkCiWA/GJ81O8QKyKw1xf
-         6BA/XgOnPvr23Dyvi/y6YnyCa4KqiBQbj75T6985vmiFZNX0/+dUPTtCdzrjznX1V/Ip
-         6cHyRK5OU5qKF9KZbJi1rjVhq4foPRcDyfyuB1JySsezwGTzfx/3nbELa0KF2qiDbQmQ
-         rLRlfh0r9ma5hzGTX8fdBzwfaOT/ancuWPh950DDlLM+zo85yuxzFeKZkBfIwSvDRzh4
-         bwQTHNmqdhRLd8K92pNyg+28s3DEWHq78rE8LeqvYuuzCNHzp3iiOb/b22ttKdfc9aPA
-         ku/w==
-X-Gm-Message-State: AB4q+uG8o4CXMshmnb1pkUcB/kpEL5JZ1r+93W0rUto5DcuMeM1ZylCr
-	U6clD+hk7zZPwj8QvMcKkvpcfGSptGuDP065S3SWFbubFczV/LQYutVsFi+Vf4ve
-X-Gm-Gg: AZFdTZfRhsQT6Isu7/wyoPR+tmO8wSf2ONBjx3vp9x+U1o3uFWvXqcUJhRdqtB80US4
-	Jaa02r2uaJKAbRSmYd4BEzjVnwIYduXq2tczF9v1iC63W1RtjRRnLUpKLm58V1g/AGEBHw6BSsk
-	xRipJGLYmxpRdb+HH/xpZvou7k75dtXyAMxAtTyPEOG62nyoLykvMEvgmK3rPicziF7jq/1gRTY
-	UHS5N743dI4L8nToc51EjkTd18iamM8Ps9AoD3gDJjaVurKuB75eS5j92D2hcF5bebLjh/oNetQ
-	jhsn7tb5mPRya5TDuAcBvxe1SlLwjK20aWNqFgN/sDjYrMlonsKHg6+alTOxTN7NOQ6NSSFxVlm
-	f3f83Lwf81edo51LpnuTIK9BysPN9yZ33yL638+lPze7epn9FElyJd99RPqHHHB8RdbrgvxZ3fL
-	J+mR1x4XUlloXJrNXBGr2huOyLdBV2ULZoyzRgPKL7Z5m8FAwiixIk2QLc+X1sGW5Nl3NBi5rkG
-	GBbCSPzf0JRLnFlQhYOOUj8KOiGDJaxpDZ3VSOHFpob4ahMpJmTBpiNtGcZnDT4gSvCsJmHeRLE
-	MyoLVqI=
-X-Received: by 2002:a05:6820:2c88:b0:71a:fe3f:82d9 with SMTP id 006d021491bc7-73ac97930cfmr4267360eaf.84.1798061802808;
-        Wed, 23 Dec 2026 13:36:42 -0800 (PST)
+        bh=5vJbhIGovuKUIXbiGSO1blNjO4h1DSfv9TlA6OOGhWQ=;
+        b=P+ztDOM/JkThY3FV+bJFV4Oodwi1qcUGR1mICi9PSOcDtDP5ZOg/KqBJfNgPG458sO
+         AO57GfL94pSxaO4A7ygHOgZMWSkh1z2pMwtr2+mZlexl0Dcg6ZQa3yCL3mKLtryHJS+8
+         CYILv1dtopcabZ82VeCap43cynnwklAsB0H+V4CletmBN7Bdkgo3yK3rCeFKIUr4aLVU
+         dWzCTjUpYVZ2leHM8/bZcplyp+dwFEYApSxe6AJZhsFiFI6JzSqbAkSGuNegnFyZ3+jR
+         OzwoER+t4+Fjoi7ttE98zupklc5srC4yOnZdwoGJys22AVggZBiNj3iVeNPXrrBFMQju
+         MbmQ==
+X-Gm-Message-State: AB4q+uGW3yYW4GII9OP2FyLvRv8Np7EsoDO1hl6yOkbAB6uYGQeRreEy
+	yUsQsXkhS+2P73URscE/sii+Kl9CJRKvxGCUCE0PwWr4HMzbm++FMLII7OyWWi2J
+X-Gm-Gg: AZFdTZem8+GtlEy7FlKgOrN+KkxmOvKCmwYZNw3IlkbUIAaAUTZs8l2ZoNTs79SiSOu
+	TJZwc3yCB8enRYYp7LbgIx9Z2mI5/jtG9NIipYXBk6iIdqF4LhpkuEOSvc/qFME3KvFdZpmgi7A
+	PmaGisQ5qCaiIZwv4qhn+PdK4+DVT6bGBL/dRVzEpj/IPXyPVB/twcDFvuejTkR1LJnOXniaNbO
+	yWxrMK+kDtBJ5cyeabX/PZ68qeeY5JPBhrINfxWkmLCnwVXykjRfxM2tKKcJerJVHfaLuci/2UZ
+	UVo/tlbRKMb0ydiREwgJSOggrbC3IYq6NemguA1SF2Z29DjKQtJSADScL1PmzDTe9kS796RY1l4
+	JYtPCC1yZ78pP8PblCIPUqst0+xAawOPzFuxkZzvfZAN+3671BFdCXRnwGNqV+WZHaKIMJ3uoSb
+	iHrriOm7kHtHn0za39TL9YkqmuY3+2IXtSsQ980MQzimptx+bLEO3UAxIYLcPhkRovZYx6yI1iU
+	wfC/gJLcFcgswTI+LYi2kCZ4p7u+jHB4dFRMjMMpcff7NRnx4wfRQuk0h3lfVskM4wD8rOeZNoG
+	0bH2neW+UL+Y6wtr1ZaQ6/ldZj3W
+X-Received: by 2002:a05:6820:8105:b0:71c:602d:16f9 with SMTP id 006d021491bc7-73ac8df12c4mr4974581eaf.86.1798061805139;
+        Wed, 23 Dec 2026 13:36:45 -0800 (PST)
 Received: from [172.17.0.2] ([20.84.158.52])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d202636sm15063132a34.21.2026.12.23.13.36.42
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab918sm15265960a34.6.2026.12.23.13.36.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 13:36:42 -0800 (PST)
-Message-ID: <6b2c3eea.e7863585.11d177.2575@mx.google.com>
-Date: Wed, 23 Dec 2026 13:36:42 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============9024540975286197298=="
+        Wed, 23 Dec 2026 13:36:44 -0800 (PST)
+Message-ID: <6b2c3eec.54bfc450.331a40.ba90@mx.google.com>
+Date: Wed, 23 Dec 2026 13:36:44 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============2312171248595600615=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -91,12 +91,12 @@ Precedence: list
 MIME-Version: 1.0
 From: bluez.test.bot@gmail.com
 To: linux-bluetooth@vger.kernel.org, simon.mikuda@streamunlimited.com
-Subject: RE: [BlueZ,v4,1/4] doc/org.bluez.MediaTransport: Add Mute property
-In-Reply-To: <20261208162039.2591293-1-simon.mikuda@streamunlimited.com>
-References: <20261208162039.2591293-1-simon.mikuda@streamunlimited.com>
+Subject: RE: [BlueZ,v5,1/2] device: Run reverse service discovery on the bonded bearer
+In-Reply-To: <20261208135755.2128625-1-simon.mikuda@streamunlimited.com>
+References: <20261208135755.2128625-1-simon.mikuda@streamunlimited.com>
 Reply-To: linux-bluetooth@vger.kernel.org
 
---===============9024540975286197298==
+--===============2312171248595600615==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -109,9 +109,9 @@ This series was picked up by the CI more than 2 weeks ago and the pull
 request created for it is still open, which means the series was never
 applied to the tree.
 
-   Series:       [BlueZ,v4,1/4] doc/org.bluez.MediaTransport: Add Mute property
-   Pull Request: https://github.com/bluez/bluez/pull/3003
-   Created:      2026-12-08 20:40:42+00:00
+   Series:       [BlueZ,v5,1/2] device: Run reverse service discovery on the bonded bearer
+   Pull Request: https://github.com/bluez/bluez/pull/2999
+   Created:      2026-12-08 20:40:20+00:00
 
 The pull request has been closed and no further action is taken on this
 series.
@@ -124,4 +124,4 @@ picked up again.
 Regards,
 Linux Bluetooth
 
---===============9024540975286197298==--
+--===============2312171248595600615==--
