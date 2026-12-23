@@ -1,92 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798065455;
-	b=YJui52RQ7oXi2MrbIo4YuEioHMbpV/qgqJw3DoU3Dbv1tNViv2fhCwZmYVhBWv+rY7/D
-	 46RKwhFP5zXvDbdXFgLmSlxeTAN95+iawtTRb/nGdgUAiYRqG8aTmuCZ6jIF67rORNWnr
-	 PM6mO6MG4q7x+fxEMoTj8F43nv5jTe5FrOaJj3A5yL7t3VFkAlFHHg5nYRXrYPkTwtG4L
-	 UbOwNCWxaei34YaJe50yQKisAAk1zDbi730CLOUZNSRIzOZ8lOmBVyD2QaeJxoQ0XLKLT
-	 log18udO951tkctbYK2DjAPVutvAmspGSOrP9wQEXQEQZ4/VqDcOfvhqKenE+vUbChA==
+	t=1798065815;
+	b=pXgykQ9xEz+yiJk3RcsUcvqEb4rCo7S/SEzBEOCMGiewROCs2EX9wCpXL8Tg8DGp8dUv
+	 CySWV7gwECimmnR5Yhotr1EvozvW1hPRlnQup+eyjk3y/DU+vOxkf+Xw8pXhElDkuSDID
+	 nLXEPOhpBPt+Yb4RxjAfyAVo9t1MPFdZ4CyVJugwI9MQQjckrHFjyWo1SKKNuIzg/PNpP
+	 wjDoi9kkhxfEEn++iRWAiyrkTa7fuvrCQ+n93CySxUTzVBvW1RqiyDPfLHiqArDv3vrlJ
+	 v+aIKJuCc7X/LEVqe/8jDPd985m6zvAL4Ror7GqdC1Ae4/FQVLTbUGitLz8ErqesnvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798065455;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798065815;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=m3XtzHwr5zXsY4ckSATqU8FWe1WtaGRvxzalkKkxbsI=;
-	b=ifbLgA8wiFlqN6y949vRhcx8jinbqHKFeGwsY7A3to9WCdYcXIY29lHoE+hmnhMYBNjG
-	 Vx7/TDRmIIt76bIzzsinTcmzf53gqUtZth9YKWdtutIqBVgjRasO4nvsUXUfd9ewRRy7v
-	 pP5XYDDw5t6U1BaIvH8xuLu03vsRcvUm0k7EwIVLI8PN5G+3pDOg10LpT9nIzEwsJ2mU8
-	 ePbctOs7BggbJEeIA0nKEyO+Ljjzsp3yP9QT1tIcmS/L6rZVT+YQH6ngfeITk/QclhCdv
-	 2bv/1qatwtbvCCTxLmA0nBgj5naGbw8Pe4LlhKlms/0aIN1SjBC2d0VZlgB53lc+D6g==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=KHyO4asJxqQhvtyBihPAadyIfgx5BglSXat0HKyuGoM=;
+	b=Q6J+HNCIr2tfd6yXofiAwwqg+DpGy35gcNsuMmyDnoonfn3NMPRvBipWTe6y8QIXtgsI
+	 HkxMUzLXGj244gBqXbYHhLd5/hbOphZ4ls1LslQOgfwmI49rm4MWQfR4Ul5axm+Qw9e1Q
+	 bJa35+mJwaJMuXaexAbhfN1zSAtS9zFXB3EDeTqxa8PGZBwGKGbOpG2ixZUoB4pz8qLtF
+	 500M0wmdhc3Sz6AoPTel1TdW3leLaPZI9o6hpoNC8wD3ZyqBvk/BpLDdI/zGoy+10Lp7C
+	 byLQ14Ts/bWex8xix2gc2GgYXW/N6RmVkoZCwLkoComWvbu66HDPOWieY1yYsAhchJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hectorzelaya.dev;
-	spf=none smtp.mailfrom=hectorzelaya.dev;
-	dkim=pass header.d=hectorzelaya.dev header.i=@hectorzelaya.dev header.a=rsa-sha256 header.s=google header.b=eLxZYB1p;
-	arc=none smtp.remote-ip=209.85.128.177
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y9VgWTwQ;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AC65606A31A
-	for <linux-bluetooth@vger.kernel.org>; Wed, 23 Dec 2026 22:37:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AC65606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hectorzelaya.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=hectorzelaya.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA7E9606A31A
+	for <linux-bluetooth@vger.kernel.org>; Wed, 23 Dec 2026 22:43:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA7E9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hectorzelaya.dev header.i=@hectorzelaya.dev header.a=rsa-sha256 header.s=google header.b=eLxZYB1p
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b92245c36dso15592267b3.3
-        for <linux-bluetooth@vger.kernel.org>; Wed, 23 Dec 2026 14:37:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y9VgWTwQ
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4eff3b8cf92so1319098f8f.0
+        for <linux-bluetooth@vger.kernel.org>; Wed, 23 Dec 2026 14:43:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=hectorzelaya.dev; s=google; t=1798065454; x=1798670254; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m3XtzHwr5zXsY4ckSATqU8FWe1WtaGRvxzalkKkxbsI=;
-        b=eLxZYB1pQvSu4rKKebNYxpyyEwR9hDmJ9dz/qoNqNfTGct5MCikHz5OfMn5uJHOrft
-         /b4gxUehOZ1PRqgD0h7sWoJ409uq01N7RRushRujTGQiSf+jEpJ6nZCJzGQJuWedt2MZ
-         fAi4w0yPEEJirsGJEHaeqUVvpYlXyNLOQ5sg0xOI0/I/Sw8t81S9gipOdikQ5UivhCGV
-         rQZ3+eff81s1StrxMIr1zL6eQvj1NcrpLv0DmUOV39VrweTN3Mg0vgd8YmOQGzeU8eqp
-         EQiVGN7weQoJ/pZaE1J4Fgb3+581tvzACBqavhHaj9QPErpC6+iWKEWIIuBEAZabZyp8
-         7/vg==
+        d=gmail.com; s=20260707; t=1798065813; x=1798670613; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KHyO4asJxqQhvtyBihPAadyIfgx5BglSXat0HKyuGoM=;
+        b=y9VgWTwQBUmFh9VunFK2S+9H5OE71LJenAJzyfr5guG1K9mRowInLcqvo/MD+jL2xo
+         ziwqP0wdwryexOKyMO2Qa9B6qXZ7SbOitVVdwoWM+uWEYlrKcV3fZKnj9EHYj8daXy2N
+         3ikoXbS9uRCuwkyxkVGPyQceKi0ZOK+qELGLuGZjSC4c3tq0X3NLG1HYfgjW2TVOa3JY
+         1Fbv8WaC086UUVArIKxIdmtoOoUjOO25dzPp3edQmB1P967zWI9C3Sgx7LYlzTsgUbLL
+         f1QEpJF16YwLYJoAp35eBNSLlpEgqjkVv43tBxOn9G07/3pNesnuguR8z9g1oqzjpaul
+         XAdw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798065454; x=1798670254;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=m3XtzHwr5zXsY4ckSATqU8FWe1WtaGRvxzalkKkxbsI=;
-        b=ooYK8R8qLSjlJzDwLFS65fPYEf//YPzL23Vy+/nC5uT7LpMkiQZ7kbZbbrbqsWNIJS
-         hrBTMACCqJWj1VnyIapo89+moXgImax0qx9s4ytwsdS+LbeA9Wrltksk+a5deqhcm/GY
-         TUEpz4fxpba042AsPEvOo9T1b4sLP7rJv58i3eN8AeEkfx1Pb4MTegnh9FwBHpXhQpPB
-         obhnvOQHxBFUH6CjNBftEtqFnXcAYuo0FgInBCjFbDyavJIWioryjGrr+3JTnlozKDNE
-         9Qe3iO4UmT53TJWfE9oyAzp8c+Y/bX6FXQ2hENqK1l4JLy2KOYDGZirH4QdEWyIxa4vi
-         99ow==
-X-Gm-Message-State: AB4q+uGQO3JTvmqVQU3H57RssnnPBoQaZ9YAsJ+fubqwXojOkI06OHgl
-	fGKtH0mYwUWnBUv6T8XMHHda7lGMbG4TJys7q3EqTB3Hkfpzy/tNmsUH/cyk7/vP8wlRH30uHeb
-	axgWMx+zc
-X-Gm-Gg: AZFdTZe060sMcYRqOvVulSSPLsf+RYDokDHQZgmF04f4rsgG9wPX96bAu1HqCv1aF6w
-	4QRrLuV63kD/AddwQseOWUJwFVN8ZdOkhoQ8F5ZcondrS+dIX0Vl7ehIE+iAHTjzlytKcUW+J2l
-	xTMY/UTkljBfI8plz8odHuHYCACJRDFiLeWtxbbgVxoJYYpr0TNF1RKMtjPOngOr2gGNQd+rfs9
-	KwJ0hH7kQxMNsEcJl9JNXlIdGdq8GooF3JgvMS5bEk23st0oU1WxMzV59v8Nym9F9bERDwcRhfx
-	wKeAjBTr5kXlrUwtDsQ7xA+p648czNKpe5JudXtv8wdaEC/SvH73zAuXzwdiz0lmIb/x9F3CAj6
-	DEh5hirViSP11pZfsfwcd6R/1XqdpCDR1VhtlThPC1bA28cOsuzYvRUJpMminpQUrwYfDGp5gYh
-	5Z0uzZhpQlG8YIBlK2uPXfHy4m2yb0028S9cCvbp6XuHZ+cnYBWa4E/5yGXMotFje9Ol9A1FCyK
-	E3tSjWi+Vm71xK90V3Z0uZH/kqOriTCJ7So4xEL+ivhEnx6jQL3m7nC4KKh82B8xb3TPqdqYDBH
-	hyNJJfk06gpRUJicH8GEiuX4elnpbt6J4SQg/jcXm6QdFRE2IwSjRA==
-X-Received: by 2002:a05:690c:4483:b0:8b9:2229:f2ae with SMTP id 00721157ae682-8b92229f650mr18310897b3.23.1798065454103;
-        Wed, 23 Dec 2026 14:37:34 -0800 (PST)
-Received: from g14-laptop ([190.150.67.195])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2ef25dbsm68102037b3.34.2026.12.23.14.37.32
+        d=1e100.net; s=20260707; t=1798065813; x=1798670613;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KHyO4asJxqQhvtyBihPAadyIfgx5BglSXat0HKyuGoM=;
+        b=wdFG2JwZqAsIZFueajvY+TlJVsFCcfY7U9ILTtOlCqhwFiICPNnAXD4r8DHcXc+zhP
+         ENqvORgEMPpoeJXfQ8igkQjv/41Hvyyf6q6wXVsHmgUCaZxhCuPaJ+Iba7XF6byYyF9L
+         YyHuEU/ef0XIcQQxc01xbCl7f3E1c1VD83z632j1aLijzibPjl2mFZGNdJ5rrwz5GQDj
+         9q8jcqPFH7/qAoHvJUJuqx9uqEIjZQ+EHWQ4eqSDUK1AjOrU95KPyaOutLJhhSIrB3L0
+         lPFGJ8aO54GmQuQwZa5yQfFtXu2PkAH/SoEyfUDs73bYQfa+ej6bKiKLd8aYjQ8++XhB
+         nD9Q==
+X-Gm-Message-State: AB4q+uEhbPP49FKipZkNe3Caf8o4rKIPLb3YYJh4jI5wVhuDYsxZ4G2h
+	f+EO8IFdZPUqIXItdyG5Tk8uboS2qFLnWmuFAwjBqlP14BLHtI9/TTxJ9R8N
+X-Gm-Gg: AZFdTZcfLUUre1TYne0cRE3P3vA82ce9S79uAVdvYEhAXo6ZgtwO9RGW8UKARsmZXqo
+	7TNvG/oj8bQehDlosNOb9crdHlmuaR2ow8A2rGi1GUa5bznge0ZyhnADcJRQtUiESgUucmIo8eH
+	BYBakqthbsFBFZ6XS00Jyl8hDjwvJ5/6biYZDrXFFeWxGwHTj7uyLRJdUp+svxLUaBTzW/xw9ZM
+	5QZ1nhu5QOMFr6uj3XC4VnbKBpWPEgG4FOiVECeLkAYbuwqIEkQv2jn80irlMXbNJofdsCKlE4+
+	kozzv3CZ9Rjz5RZ2r9lY/bsHY7WNVJFLuLhj8+15H3VkVATQB7ELPCL+ynMCLDPjJCS5WYweTpD
+	KRxXXEck/QUUr6C/+f3Pe0L/nKxVYnG7pjsvUScz+EJoZ9XhKCjS9VOXHFt+kP0X/HWTAZmGPmY
+	dbC6a9bQ7cakPLMOtyMIfMZbKNGn1rioJuq8PXwhly8qXo1dmge0YIpzGLnQgQjV8Vjy439WTGy
+	hKALui5HyU5HfA+8PIwqkp7Re0bf9kglAvfKvPUmhJkRxI506iiH+YxKTBEA4vXIwSUstLdUArt
+	h0cvU/Xfwz/e52i4NK78/iUsMCa8xt4WQhKKVrMuLVYqsQu1wB8+yLXkvA1qJHuiMhqyJHg=
+X-Received: by 2002:a5d:6f0d:0:b0:4ef:f799:ceb8 with SMTP id ffacd0b85a97d-4effb7b54b4mr11029388f8f.2.1798065812830;
+        Wed, 23 Dec 2026 14:43:32 -0800 (PST)
+Received: from localhost.localdomain ([2001:41d0:303:db6b::])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff4c22bf5sm17098292f8f.54.2026.12.23.14.43.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 14:37:33 -0800 (PST)
-From: Hector Zelaya <hector@hectorzelaya.dev>
+        Wed, 23 Dec 2026 14:43:32 -0800 (PST)
+From: Tristan Madani <tristmd@gmail.com>
+X-Google-Original-From: Tristan Madani <tristan@talencesecurity.com>
 To: linux-bluetooth@vger.kernel.org
-Cc: Hector Zelaya <hector@hectorzelaya.dev>
-Subject: [PATCH BlueZ 2/2] audio: Honor RoleSwitch in A2DP/AVRCP listeners
-Date: Wed, 23 Dec 2026 16:36:48 -0600
-Message-ID: <20261223223648.190146-3-hector@hectorzelaya.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261223223648.190146-1-hector@hectorzelaya.dev>
-References: <20261223223648.190146-1-hector@hectorzelaya.dev>
+Cc: Tristan Madani <tristan@talencesecurity.com>
+Subject: [PATCH] device: Fix auth_retry timeout not being removed on device removal
+Date: Wed, 23 Dec 2026 22:43:23 +0000
+Message-ID: <20261223224323.974346-1-tristan@talencesecurity.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -98,41 +95,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Honor the RoleSwitch setting when registering the AVDTP and AVCTP
-listening sockets instead of always requesting the Central role.
+In device_remove(), auth_retry_id is zeroed before being passed to
+timeout_remove(), so timeout_remove() always receives 0 and the
+pending timer is never cancelled. If the timer fires after the device
+has been freed, the callback accesses stale memory.
 
-Assisted-by: Kiro:auto
+Commit 7ca747652dc4 ("device: Fix auth_retry timeout not being removed
+on reconnect") fixed the same misordering in device_add_connection()
+but missed the identical pattern in device_remove().
+
+Swap the two statements so timeout_remove() receives the real timer ID
+before it is cleared, matching the corrected order in
+device_add_connection().
+
+Fixes: 17a227b77b4e ("device: Limit the number of retries on auth failures")
 ---
- profiles/audio/a2dp.c  | 2 +-
- profiles/audio/avrcp.c | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ src/device.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/profiles/audio/a2dp.c b/profiles/audio/a2dp.c
-index d4d100986..15387c8b1 100644
---- a/profiles/audio/a2dp.c
-+++ b/profiles/audio/a2dp.c
-@@ -2867,7 +2867,7 @@ static bool a2dp_server_listen(struct a2dp_server *server)
- 				BT_IO_OPT_PSM, AVDTP_PSM,
- 				BT_IO_OPT_MODE, mode,
- 				BT_IO_OPT_SEC_LEVEL, BT_IO_SEC_MEDIUM,
--				BT_IO_OPT_CENTRAL, true,
-+				BT_IO_OPT_CENTRAL, btd_opts.role_switch,
- 				/* Set Input MTU to 0 for auto-tune attempt */
- 				BT_IO_OPT_IMTU, 0,
- 				BT_IO_OPT_INVALID);
-diff --git a/profiles/audio/avrcp.c b/profiles/audio/avrcp.c
-index 4ccd1f784..c324fca16 100644
---- a/profiles/audio/avrcp.c
-+++ b/profiles/audio/avrcp.c
-@@ -4685,7 +4685,7 @@ static struct avrcp_server *avrcp_server_register(struct btd_adapter *adapter)
- 	struct avrcp_server *server;
- 	bool browsing;
+diff --git a/src/device.c b/src/device.c
+index 062c990..b4b81a0 100644
+--- a/src/device.c
++++ b/src/device.c
+@@ -5689,8 +5689,8 @@ void device_remove(struct btd_device *device, gboolean remove_stored)
+ 	DBG("Removing device %s", device->path);
  
--	if (avctp_register(adapter, TRUE, &browsing) < 0)
-+	if (avctp_register(adapter, btd_opts.role_switch, &browsing) < 0)
- 		return NULL;
+ 	if (device->auth_retry_id) {
+-		device->auth_retry_id = 0;
+ 		timeout_remove(device->auth_retry_id);
++		device->auth_retry_id = 0;
+ 	}
  
- 	server = g_new0(struct avrcp_server, 1);
+ 	if (device->auto_connect) {
 -- 
-2.53.0
+2.47.3
 
