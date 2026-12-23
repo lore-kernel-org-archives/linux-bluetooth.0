@@ -1,79 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798022267;
-	b=ta4zl1KO8s66g6t6bF0aaFimWvm5Jp9k76TvMTPCDsy2sIISQPdu/omTnJp73lPi3Lub
-	 ZwePF5q+xmq54ohyIAGJn+4G+zjaboERvfWkzA0IfUsvFdg9u4bf14Q530Ee0EuUTyvys
-	 cg9CnHr7iJRlZSzxBrtqAI2DZ4PZRUqFCKE0W87yPj3iVMEWsM+8EPkE36WZZyFe/2T5y
-	 O3kKUhGc7/wqKzNYep5JiaF1TK3v0UmwFTLW8hJH5u87U6fdLfY2xuzCh1vGrdEFykC2w
-	 TZURCwllOQetWSSk3q2jNbRsFUGKQeV/6H5PwRogmKBiWOBZxfem3xQRhcToyeyZjuQ==
+	t=1798028103;
+	b=EOug1zqQFt8JRGeVn1Gd9oapXo1ziTvb8RzmKFWVQUC7R8ikCmghzoakiQ0Jqis3PQuF
+	 F4dTXnvs0YG8iUhCQT3/qbv+GSEHhDSe5xWGsfBrAU6IUw7VyM45VxLBk9uGIqFK/vmoh
+	 +ssLHEPQ76sOwWB+WxeLa3dz11KwKuYHNV1uHLCyPIOk09bFnC1DF3r1yxo0hfUdvdFwu
+	 dw0wjr9sqUQozNihGbC86CwtF3gbRezoFVvephBfKJ5YJf50MBPA6/XkMH2/G5Rw0KSWM
+	 DWcQVGjDIuMitBi+rzTImqEjKiSJkYLPVaOBVGrih4nVGCBQ0xiZA+j28447SvIqFiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798022267;
-	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
-	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
-	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
-	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
-	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
-	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-Bugzilla-URL:Auto-Submitted:MIME-Version;
-	bh=dTJIR0Kspt4PvoRKCD/3wipc0T/a2mlbfduyW2s7O0w=;
-	b=cwOUQ94ebBq3PdRiL7zfx5CF5E3IuxLXiwjsuFvyIBUBu0DxWBtAwxt7JNHxP3NVXV1R
-	 hu0kGDGbd1JtSGNgzDXWEaL6NCrskQTz+j50V5xCcZ4ZWudgKY9/+amq8CSZZHZVkX6aD
-	 DyAhGF3OTLKUq4Ktpv0nAQmom3BcjN/7Y7MJQ+D0KKbKfDyNYYUfAdv2XFZAYb8HKUzZk
-	 fGIn5K1+WZJGMQusK4JnbiIbdzsiMWsBWMfa4CRx1HHeGxMzyyd5ju2AqFrV2ZDzITiwI
-	 a7hhYJ0lS0J0n5swgeO+P0NyPf+PQJXHBN789R5CR6hfN6cFdVQxjFnqvUSK0SBZz4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028103;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bf0+rp717UH/duCS8ofW1ewehT3+2mcIVI1jdL7Vjio=;
+	b=1h7JalMkKQLnpyZMLqogz2wAkOatwxmqFviUFTx5Rh6x9tkMtmQJQqeRk/UNa5NXo8Ow
+	 J+YgpON1LwLAFhYEi7KYZLQXnMn8lEDXIMODFgUiqSY6jhiugLiSfeQhpLdQEbLprjsmA
+	 rl82vXLLjYQ68Twhj3nXNaX6IwMggqyvl22aUm1QF558WJGAjr/98BVH8SWHm1OlQm85D
+	 FbZCbO5Ny0bJApqpDPJ4ICx52A00LvOgieUcKHKRrFX9htvLw/DxaiXzIUol6fK5OD5gk
+	 EmZHkpKzcWEnEhtUQWW/MlZMeQiUtRESh1o2UyL7lEdFGg2IugsOEWmKpzRcco6+ojg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dh/6qvX3";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Vj/3YgU0";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A70C606A31A
-	for <linux-bluetooth@vger.kernel.org>; Wed, 23 Dec 2026 10:37:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BDAF606A68E;
+	Wed, 23 Dec 2026 12:15:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dh/6qvX3
-Received: by smtp.kernel.org (Postfix) with ESMTPS id 296051F000D9
-	for <linux-bluetooth@vger.kernel.org>; Wed, 23 Dec 2026 10:37:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vj/3YgU0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8318A1F000DE;
+	Wed, 23 Dec 2026 12:15:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798022267;
-	bh=dTJIR0Kspt4PvoRKCD/3wipc0T/a2mlbfduyW2s7O0w=;
-	h=From:To:Subject:Date:In-Reply-To:References;
-	b=dh/6qvX34X+04VFujKVTWE0yZ3pMCkOKasBVEgWJZ8Y9rvj5yqYntInE1e5owspEy
-	 0EjK0MzoinML6/qMGGildQ1eIORLRuhdtcFoHiJxKtEdAnfKSySQSqaLYg6hFj9em1
-	 6TgYxuZlzZ+2NzIHnpPbV86mVFrKxTEYr2IDNbD47uG93g+LGprI6swWQ/uXUHEqxs
-	 /30bCYAVPOMtfi+yKwT7Rg+f4RCwTOJpdo+rzh3U23aHDkRMBNeV2bMKhghiUTpTXh
-	 8xMsRPfbjsAB1w5eQZD6gCP7+L9vGSx/5+OvTEr+zb/yEeyg2ZDmjbl1OTHpNst991
-	 plKYXnhQmTg4w==
-Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
-	id 186ED240069E; Wed, 23 Dec 2026 10:37:47 +0000 (UTC)
-From: bugzilla-daemon@kernel.org
-To: linux-bluetooth@vger.kernel.org
-Subject: [Bug 222383] Bluetooth: btrtl: RTL8852AU (0bda:385a) disconnects HFP
- headset after 30s with LMP Response Timeout (0x22)
-Date: Wed, 23 Dec 2026 10:37:46 +0000
-X-Bugzilla-Reason: AssignedTo
-X-Bugzilla-Type: changed
-X-Bugzilla-Watch-Reason: None
-X-Bugzilla-Product: Drivers
-X-Bugzilla-Component: Bluetooth
-X-Bugzilla-Version: 2.5
-X-Bugzilla-Keywords: 
-X-Bugzilla-Severity: normal
-X-Bugzilla-Who: tunamert@mail.com
-X-Bugzilla-Status: NEW
-X-Bugzilla-Resolution: 
-X-Bugzilla-Priority: P3
-X-Bugzilla-Assigned-To: linux-bluetooth@vger.kernel.org
-X-Bugzilla-Flags: 
-X-Bugzilla-Changed-Fields: 
-Message-ID: <bug-222383-62941-sRK9TQEWBD@https.bugzilla.kernel.org/>
-In-Reply-To: <bug-222383-62941@https.bugzilla.kernel.org/>
-References: <bug-222383-62941@https.bugzilla.kernel.org/>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Bugzilla-URL: https://bugzilla.kernel.org/
-Auto-Submitted: auto-generated
+	s=k20260515; t=1798028102;
+	bh=bf0+rp717UH/duCS8ofW1ewehT3+2mcIVI1jdL7Vjio=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Vj/3YgU0ck1/aHs/Q2iK+fZiXzRj8Wk13hu3gCOCn1tgUpq4e907QmU4ZtW/YareY
+	 NK7ltitF8QySnWx/h5nlOlouOBS7nTgEOTHDikd5PixMzra5aoQSIUIwcEP1wxB9kk
+	 J8ltoM9UP4zY9JTnUJes3gDFAFDnIR9duzMTeV2riHAILPTtiCCc6y6lp0zVYEGSzB
+	 OI6uNB3BCxLHJhlPYignjn1KtTvSsOk4T0tw5ynxps3A1+nOEo/DkJimwec3b7nt64
+	 NoyLRV6tAx3ySDADJTyVT4wiPKjSQkWA9zMgq7i8aMgscAVt1tolBHQJ76Cc+Pswtx
+	 ive1J3UVSqQ1g==
+Date: Wed, 23 Dec 2026 13:14:57 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Mayank Raut <msingh2127@gmail.com>
+Cc: Conor Dooley <conor+dt@kernel.org>, Max Chou <max.chou@realtek.com>, 
+	Marcel Holtmann <marcel@holtmann.org>, Vasily Khoruzhick <anarsoul@gmail.com>, 
+	Rob Herring <robh@kernel.org>, linux-bluetooth@vger.kernel.org, devicetree@vger.kernel.org, 
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Alistair Francis <alistair@alistair23.me>, Hilda Wu <hildawu@realtek.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: net: bluetooth: realtek: Add RTL8822ES
+Message-ID: <20261223-gregarious-chirpy-bird-a0b1fa@quoll>
+References: <20261222-rtl8822es-bt-v1-0-106cae069e73@gmail.com>
+ <20261222-rtl8822es-bt-v1-1-106cae069e73@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -83,21 +60,29 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261222-rtl8822es-bt-v1-1-106cae069e73@gmail.com>
 
-https://bugzilla.kernel.org/show_bug.cgi?id=3D222383
 
---- Comment #3 from Tuna Mert (tunamert@mail.com) ---
-SOLVED / ROOT CAUSE CONFIRMED:
+On Tue, 22 Dec 2026 09:29:43 +0000, Mayank Raut wrote:
+> The RTL8822ES has an SDIO Wi-Fi function and a Bluetooth function on a
+> UART, like the RTL8822CS. Its Bluetooth part uses the same H5 transport
+> and setup sequence, and the driver identifies the chip variant at run
+> time. Document it with realtek,rtl8822cs-bt as the fallback, as for the
+> RTL8852BS.
+> 
+> Signed-off-by: Mayank Raut <msingh2127@gmail.com>
+> ---
+>  .../devicetree/bindings/net/bluetooth/realtek,bluetooth.yaml     | 9 ++++++---
+>  1 file changed, 6 insertions(+), 3 deletions(-)
+> 
 
-Extracting the signed Realtek RTL8852A Windows firmware
-(rtl8852a_mp_chip_bt40_fw_asic_rom_patch_new.dat, fw version 0xdfb7e373, to=
-tal
-sz 54763) from HP's official Windows Bluetooth driver package (sp142110.exe,
-driver 1.9.1046.3002) and loading it in place of linux-firmware-realtek's
-rtl8852au_fw.bin (fw version 0x244f91b6, total sz 63299) completely resolves
-the 30-second 0x22 LMP Response Timeout disconnect on the built-in 0bda:385a
-controller. Both A2DP audio and HFP microphone work indefinitely.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
---=20
-You are receiving this mail because:
-You are the assignee for the bug.=
+Best regards,
+Krzysztof
+
+
+
+
