@@ -1,85 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798047956;
-	b=mcxL1d/P0Pe57gDsfoqWIQiOA6MViNnP6CKO/ZuqKV38tNP05ulZeUeXxMRwIgELQpA9
-	 BD+xnNeKiqFBzeWD91lRy7GEs3ThOgyJIoqDTvJJF+Cai6Q746qpxSTgxQ1Q93yT2vA30
-	 XQaO2LglLgwP8cLH/dAjv9lkBRIKomwqrnyDImpOdhHxLrbznWIcwD23vBAT9GzapYSzp
-	 +bDZav1dqCz3KjYjLSPUsU1J0UgJXaDH2bgHcL5GeLMjOoTcsUZ0nmhk840fetNqETqKW
-	 vMyLf84O5NE1s1hWRw3UgeKFVz2yHS9tZ3jvO/M1g8I5gZ4A6Kq8nAir/XzTrqEE2uw==
+	t=1798048861;
+	b=YZdepV976p6sL0WMCAUSyQYCx+GKqHeNedklYK2w9TvAslXGtJb+7sSy3YUF+9SWHbDg
+	 jbTAevMiLfnjvErdD9Au7pg5p+Te1e4UvImwloQdUGC+XyMRKicRt26Do0jkZBOPAOoGk
+	 aANwueU5NNwFqik9EMRQlE8IZqC8d85m4SO/zocUfXtYNbUPuYXszfsGgeZLzkAnX6ce/
+	 fYOl1wycguaRAN2mrT8vv8wOOpLcIyidxZV4ZpM7IIUR/IkZ3unBpMuc5sg7EekFkmqF4
+	 92jbXuUlqrNkYX97ly4abZle+daIOMEo0LRWJENxGncjpzrU/aZS8UaUwJOgOy9OZeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798047956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798048861;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=ECfnNri90SBCBWEffehEtKqh+cEslpBhN1X2IDRGtKU=;
-	b=Brs4jMsEHJ4ngFMj8tZtaIBK2kDKUkzNsuTu8X/9+uVltIG+swOTl8DQEY3yGN9upK3g
-	 KtEmVW+dPXZVQrxIS/uhULwJlZAqaJ7GoOnBol6uIfvfn4U7CPR+hXq4GO1O4HP6XUKUo
-	 yv0qZ8aNDZ+n8nws915ak8Jf8UPS4IQVF7XV+h9VxbUit/q1jYGJCOUhqU1OfXyqc18dF
-	 b8rEU33lU77mwkQ21dNcb4k1wpke231A4C+ahqWOzhqgbAUaUXKoe+E4LU/sCezUjKcKh
-	 QFcG9CVMomRq5QkctWX5v1ngIe/7Ziy6vZ/srTZ8UenaTo0njhW1nPLV83tvsalKJRA==
+	 MIME-Version:User-Agent:Content-Language:To:Cc:From:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=g24fmlxIYChCiS9qUvNkZKBvGuFbsH5gCAjmV4I++4w=;
+	b=kcEDKYhBEyqWwZBSnUiKFhyfNS7OpotKl5EyRBJykNiGUNop6TCNUM+p08DZ3AcnVpag
+	 4gGOlUmW/QRRg35HGj4JeDktKF7QHMC7clG8WgmGTlLGviNVfddk9XtnUI4lKHHsPBzMZ
+	 l316iSGaKhAsMVfwDjCPDWHBA9kqLEjQUcUOuNy8diIlq32W/e/ckVnvG4yfnIXZtqcEQ
+	 ppDIwgn41qFF79dR0ElBG/ynHMO6x7mTEBnBdXjnB5wjEK1fxtgEZft4fm9H4gqckISzA
+	 I2s0aPJdgSNsvvtj4uaY814B15I0676JR+Ss8+aXV6+ubt163tFkJ3PXBsY58s7BILQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tw03wVoT;
-	arc=none smtp.remote-ip=209.85.219.45
-Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
+	dmarc=pass header.from=attekmi.com;
+	spf=pass smtp.mailfrom=attekmi.com;
+	dkim=pass header.d=attekmi.com header.i=@attekmi.com header.a=rsa-sha256 header.s=google header.b=pw4Xa4Fe;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDDFA606A31A
-	for <linux-bluetooth@vger.kernel.org>; Wed, 23 Dec 2026 17:45:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDDFA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57EFA606A31A
+	for <linux-bluetooth@vger.kernel.org>; Wed, 23 Dec 2026 18:01:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57EFA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=attekmi.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=attekmi.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tw03wVoT
-Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-9264e81898bso15918656d6.3
-        for <linux-bluetooth@vger.kernel.org>; Wed, 23 Dec 2026 09:45:55 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=attekmi.com header.i=@attekmi.com header.a=rsa-sha256 header.s=google header.b=pw4Xa4Fe
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso15377615e9.0
+        for <linux-bluetooth@vger.kernel.org>; Wed, 23 Dec 2026 10:01:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798047955; x=1798652755; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ECfnNri90SBCBWEffehEtKqh+cEslpBhN1X2IDRGtKU=;
-        b=tw03wVoTe7/l19LbciFKlD0IJXSv34QoOMThTUGL5iu2+IM9huQrRooMYjbjZ9O6xI
-         EGbAhYs08W2LLVXGrG3C4m38ab+/aJAuEsV6QVRJQC6xcnEl7cblbqMEN0VKQ/1c7DjD
-         Tbu4cw0qW60YjfqqGBbJkdYtwsTgteu5ATPA3FYCugP5NQlkR/fI6rukdBx9ukAQOd/i
-         j0+AGfz3FWL7oLs5JSNVFz9Dmwela6HiM6eU0/KukJNCUxsklvnPHhEvPXnh1zwXHSR2
-         aRI+E3tgQ/pNHyOQR8L4JaSPXUZSdEQonVmTVUH+Q+z02mc/p8nvhi8S7AjyHnNN+AXa
-         T8fw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798047955; x=1798652755;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+        d=attekmi.com; s=google; t=1798048859; x=1798653659; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=ECfnNri90SBCBWEffehEtKqh+cEslpBhN1X2IDRGtKU=;
-        b=ZDektz19BtewTteOlQOGXWfd8GN0rTF3c/g+39FP9efQI50lryPtNcAZbC+pWG1yLI
-         E053wgNMA5Uu+EdKLj9hTnWyesaeuglrtaZ99Im3068wKRcNs/Yeiri4hfx4hnyT4q2b
-         FDCpZjqim0HR61kAwTax6juGhy92pnwIusKkX5Kn43f0tfGRBTwigTp/++phelN3mh6z
-         3hKiGw0eH85plNCwvDU4YwQfrQyKVn9FHwQr40r6TfBNeumrP3X1YP2IFUrTSZIYgQ2G
-         cdkSDo7DAzC6G4gnwAAIx9OBRO4Syf/K/kgQgV7lUzFrk4TZu1GnvFiT/CPDgUNzUDKx
-         6jYg==
-X-Gm-Message-State: AB4q+uHP5LMcWXMduA228vWviTixD/lxUhewLR3t6JMFF9rX6W82r03e
-	3nBYU7OFzVl0xPxzWWjL6QBdtQcmdmzQUOnK1SlrGuYtVtFHRNtJRcsSK1AErg==
-X-Gm-Gg: AZFdTZcgL/YnN426+LfQJO2fvvZC/TGtqwm0QeZ4G1xLgz+E+cGFHnAPrIzrAF8RzaL
-	R02uVOLbH9jfkCubYjgdRM0v1ERpXgGXder3ZzFXZrqLAS611DvtkcPjACxek+g3NEUydrzZcAZ
-	6GV+m9ppJz9TwhbG0V8qZRPgOduIq5PJo7XMZoDAjZ8arMk9AjGCUdErSFUJuzE7DDq5+KV8hFz
-	mwz0E2JgsnBpAVYOCa/8uvwWTnyE6SY0ymh0Rny2ifBV2zpsWNinsX0mrUFskxhoubgHYmPl3t7
-	NC2vOXqFQ2SmxaaBMogIGctqQwBgQdoZHtOMhIfeknlKaKsP0e3SxMFJ4OcXZTeJ6Er3v8brbsr
-	kQQcgSlSCR1NIXUnQRmJJN0gH4uG77Hu9waW9/UgTWiGSjP7FWczOCi3x+XMtqh6zTJJ90edzhu
-	P8ihydH52naHNjWFwnsdHkFX20GXYF3erVtEST74c2PvE87Z/Mmp/2VRIHjRAVue30CHQhv6USo
-	syj+B6+NbXBvF5rvHT1seeCs3SKtTYaVloigBcqjYru2XhsCBKjbek72qetTkjKQBK46I42sGSD
-	TE/gtVdySJo=
-X-Received: by 2002:a05:622a:5cc:b0:560:48fd:ac67 with SMTP id d75a77b69052e-5608f514475mr112837661cf.76.1798047954624;
-        Wed, 23 Dec 2026 09:45:54 -0800 (PST)
-Received: from [172.17.0.2] ([68.220.157.198])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef15f87sm115467406d6.8.2026.12.23.09.45.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 09:45:54 -0800 (PST)
-Message-ID: <6b2c08d2.50c87877.736f2.aed6@mx.google.com>
-Date: Wed, 23 Dec 2026 09:45:54 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============4485290785154854601=="
+        bh=g24fmlxIYChCiS9qUvNkZKBvGuFbsH5gCAjmV4I++4w=;
+        b=pw4Xa4Feqya/SSI2SsI4OOrP14x2QpD+eO6xZsyHHPTx78Q8HhuBVPDI0eKS1wyA3D
+         7dg9Sbz8Ih2AcgtrfTxY+NuonIx0wGMtiJiEDHISrYgJ+tqraLIRKhfbr/eFgJhCjxPJ
+         03GE7pYweJgHKq8iIJIWdR7iMCGIm3P5Cr4JOY27v+tB8nTfYuaICYqArdyKNxMHdk39
+         KdXzGi2CtiMMUXDUXcdPX/gSfhx7HQwWiNeQVHvg/Rb6eNi2mC5dFMeXDW+Y/QnabdyX
+         jwUjqDtZ7KInV58Q+fKkkEBpaeQPuR3HgpL8Qklagb8/RZh45B5U1EfNIqh667+M9UKB
+         h+4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798048859; x=1798653659;
+        h=content-transfer-encoding:content-type:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=g24fmlxIYChCiS9qUvNkZKBvGuFbsH5gCAjmV4I++4w=;
+        b=ASTtLoSGmqLUN7qRRkU+PVAFfLcqIH1DePIDMQV/Q2BIDQCmwZ8T4fzYAncxsb+Q2O
+         dMkUsoj2bYDLBJ9sNHuR2XeoXeLQQG3l9GS2qUdTryoRzy/Ci1NdtvMSy8OKXv/7bcod
+         neawafuvphwubtJyvhJQBP2kP5es6JFPisZCagLdnUZEdU6zej1pFMQCcYj3MicGiZxq
+         Bq9RR4hnB4RXhQ5qkzs/gnqlpsswtnJA5EVHKY1S12lpDKudD46z9XbSbL/TLlC17CTg
+         HG8RXgYtfzjRRpAqDZLni+we39T55V5L0xnrPUCSVccwstzdk/soTsp0Bbv9mi6k1DWH
+         sfLw==
+X-Gm-Message-State: AB4q+uG/BH5dXkK2AufMRRl2T8zccz37YLQutHsY8E12sQA40g2U2vrt
+	D1cszb34iYsJycR0fXTUH0n7J2jZ5vGmp0zslmCUjChhWKVtBc/yDxRbfDc4nNvXYkHVskamWBQ
+	tdPNosjQ=
+X-Gm-Gg: AZFdTZdAm3UoQ8p7fCgdM6oXAfPd96xnsKXiJ4U6w4DTCO5Q5Fh7kCQWvt6BLMGV9tr
+	SgycncMA23pvAbqpddsNCsKbQwTwmB8BmqNUUhb+4wNv+7tlA00FaHrTlZUm5KPy3ZCGb3YtOEu
+	7Thjm/flkdSKAe8zan/JtzOf0XeAyxCfEVq6tpEyy5dXSAuGCYOlN60JCEKz0u3ls5B27MWVlM/
+	6vFLTIOOeKS0RGp8b87HdQQO1zeBxWFBt+MPQaorKWxBs8gyM+6aAM3LCLSVtm5Ui/yjEAAtsDy
+	Jt64g0Qod07yI2yt0O1RnRE8L5d46aWykhVLsS1wPhsj+hsYeZPs7PQXgxivD29jWDQIK02VE0P
+	KFI5DYQftjrSr0W2xjCfnORRevB2VscB9VRQFQS3bZJsLQKUm01ostBLat2GFElymCNS/caQtKx
+	2pBlMMmG9VgqBjA8i0eU9HFngIJTF/YNHuQ6sqqpK6QYQnzr6bMLgy8Ry0u8f8pdajqtm3DtPsM
+	e3DXhRyei20mafK2/pjXKz6awxhxab33u3Mn3kVOMixPQrNPXbhDb/nqGSvE9MLP2MRB4O5pKlM
+	IVeMDR1GEtNCEGRjkbtt7d9F8p8udML6hRbwxBZiY2GqRTFNhOjz4UsKOm7d13S6BPMfCE7E0LG
+	NXar4eSgtE24EFCDNZszBf4WaTMU6p1nGRviOpTeJeaSPBUhEBBrX
+X-Received: by 2002:a05:600c:4e41:b0:4bd:8bd5:f38a with SMTP id 5b1f17b1804b1-4bdcf892644mr108139865e9.10.1798048859012;
+        Wed, 23 Dec 2026 10:00:59 -0800 (PST)
+Received: from ?IPV6:2a02:2f04:c20a:ac00:194b:f9ca:7931:fa2a? ([2a02:2f04:c20a:ac00:194b:f9ca:7931:fa2a])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc8598d1fsm126874765e9.4.2026.12.23.10.00.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 23 Dec 2026 10:00:58 -0800 (PST)
+Message-ID: <21bfdbf2-c13f-4f23-a26f-d69e5e87c3cc@attekmi.com>
+Date: Wed, 23 Dec 2026 20:00:56 +0200
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,91 +91,95 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, david@larochette.me
-Subject: RE: [BlueZ] obexd: Add ErrorCode and ErrorMessage to Transfer1
-In-Reply-To: <20261223152040.2451485-1-david@larochette.me>
-References: <20261223152040.2451485-1-david@larochette.me>
-Reply-To: linux-bluetooth@vger.kernel.org
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: linux-bluetooth@vger.kernel.org
+Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+ Sean Wang <sean.wang@mediatek.com>
+From: Oleh Kurudz <oleh.kurudz@attekmi.com>
+Subject: btusb: MT7925 (0e8d:e025) ACL throughput degrades until reconnect,
+ gone with enable_autosuspend=0
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
---===============4485290785154854601==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Hi,
 
-This is automated email and please do not reply to this email!
+On a MediaTek MT7925 combo (USB 0e8d:e025) BR/EDR ACL throughput to an
+A2DP headset sometimes drops to roughly a quarter of normal and stays
+there until the headset reconnects. Audio gets artifacts and dropouts.
+Since I disabled USB autosuspend for btusb, it has almost stopped.
 
-Dear submitter,
+Hardware / software
+-------------------
+   Laptop:     Lenovo ThinkPad L14 Gen 6 (21S9S02H1Y), BIOS R2UET33W (1.33)
+   Controller: MT7925, USB 0e8d:e025, btusb + btmtk
+               "BT HW ver: 0x7925, SW ver: 0x0000, Build Time: 
+20261016233221"
+               firmware mediatek/mt7925/BT_RAM_CODE_MT7925_1_1_hdr.bin
+               (linux-firmware 20261124)
+   Kernel:     7.3.9-300.fc45.x86_64 (also seen on 7.3.4)
+   BlueZ:      5.88, PipeWire, A2DP with AAC
+   Peer:       "Studio Wireless" headphones, local side is central
 
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1252396/
+Symptom
+-------
+While streaming, an HCI ACL packet normally completes (Number of Completed
+Packets) about 6 ms after it is sent. In the bad state it takes 20-60 ms.
+ From a btmon capture of the bad state (15 s, 562 ACL packets, average
+dlen 326):
 
----Test result---
+   send -> completed latency: median 25.0 ms, p90 33.7 ms
 
-Test Summary:
-CheckPatch                    FAIL      0.58 seconds
-GitLint                       FAIL      0.33 seconds
-BuildEll                      PASS      16.19 seconds
-BluezMake                     PASS      237.24 seconds
-MakeCheck                     PASS      13.71 seconds
-MakeDistcheck                 PASS      122.53 seconds
-CheckValgrind                 PASS      291.79 seconds
-CheckSmatch                   PASS      240.62 seconds
-bluezmakeextell               PASS      78.10 seconds
-TestFunctional                PASS      1609.61 seconds
-IncrementalBuild              PASS      237.25 seconds
-ScanBuild                     PASS      885.55 seconds
+That is roughly 100 kbit/s, too little for the stream, so PipeWire lowers
+the bitrate and audio breaks up. RSSI, link quality and the AFH map
+(76/79) are fine. PipeWire reports no errors. Turning Wi-Fi off does not
+help. Exit Sniff Mode returns 0x0c (link already active). Reconnecting
+the headset fixes it every time.
 
-Details
-##############################
-Test: CheckPatch - FAIL
-Desc: Run checkpatch.pl script
-Output:
-[BlueZ] obexd: Add ErrorCode and ErrorMessage to Transfer1
-WARNING:COMMIT_LOG_LONG_LINE: Prefer a maximum 75 chars per line (possible unwrapped commit description?)
-#96: 
-When a transfer fails, org.bluez.obex.Transfer1 only goes to Status "error":
+Recovery without reconnecting
+-----------------------------
+Sending HCI_Change_Connection_Packet_Type (0x040f) with packet_type
+0xcc18 (all BR/EDR types allowed) on the connection brings latency back
+to normal at once. However the Packet Type Changed event reports
+pkt_type=0xee1c both on connect and after this "fix". As far as the host
+can see, the packet type never changes, so the command seems to reset
+some state inside the controller.
 
-WARNING:BAD_SIGN_OFF: Non-standard signature: Co-Authored-By:
-#106: 
-Co-Authored-By: Claude <noreply@anthropic.com>
+I run a small daemon that watches the HCI monitor channel and sends this
+command when the median ACL latency is above 15 ms over 5 s. Its log
+gives a fairly objective count of how often the bad state happens.
 
-WARNING:BAD_SIGN_OFF: 'Co-authored-by:' is the preferred signature form
-#106: 
-Co-Authored-By: Claude <noreply@anthropic.com>
+Autosuspend correlation
+-----------------------
+By default btusb has enable_autosuspend=Y, and the interface had
+power/control=auto with autosuspend_delay_ms=2000. On 2026-12-21 at
+about 17:35 (UTC+2) I set enable_autosuspend=0 (modprobe.d) and wrote
+"on" to the device's power/control. Nothing else changed.
 
-WARNING:BLOCK_COMMENT_STYLE: Block comments use a trailing */ on a separate line
-#246: FILE: obexd/client/transfer.c:721:
-+		 * that sees "error" can read it at once. */
+   2026-11-30 .. 2026-12-21 (autosuspend on):  159 recoveries in ~21 days
+                                               (~7.5/day, ~118 connections)
+   2026-12-21 .. 2026-12-23 (autosuspend off):   3 recoveries in ~42 hours
 
-/home/runner/work/bluez/bluez/src/patch/15122785.patch total: 0 errors, 4 warnings, 119 lines checked
+Since then there have been no audible problems. All 3 remaining
+recoveries happened within three minutes, on a new connection made about
+8 minutes after a system resume from s2idle. Later resumes were not
+followed by any. So the controller's suspend/resume path, which system
+sleep also goes through, looks like the common factor. With runtime PM,
+the device can autosuspend during playback pauses while the ACL link
+stays up.
 
-NOTE: For some of the reported defects, checkpatch may be able to
-      mechanically convert to the typical style using --fix or --fix-inplace.
+I have not yet run a controlled A/B test (re-enable autosuspend, pause
+for longer than 2 s, resume, measure). I can do that, plus get btmon
+traces of a good run, a bad run and the recovery, if it helps.
 
-/home/runner/work/bluez/bluez/src/patch/15122785.patch has style problems, please review.
+Questions
+---------
+- Is there a known issue with MT7925 firmware after a USB remote wakeup
+   or runtime resume while an ACL link is active?
+- Would a quirk that disables runtime autosuspend for 0e8d:e025 (or for
+   MT7925 in btmtk) be acceptable? Or is a firmware fix expected?
 
-NOTE: Ignored message types: COMMIT_MESSAGE COMPLEX_MACRO CONST_STRUCT FILE_PATH_CHANGES MISSING_SIGN_OFF PREFER_PACKED SPDX_LICENSE_TAG SPLIT_STRING SSCANF_TO_KSTRTO
+A btmon capture of the bad state (~210 KB) is available on request.
 
-NOTE: If any of the errors are false positives, please report
-      them to the maintainer, see CHECKPATCH in MAINTAINERS.
-
-
-##############################
-Test: GitLint - FAIL
-Desc: Run gitlint
-Output:
-[BlueZ] obexd: Add ErrorCode and ErrorMessage to Transfer1
-
-23: B1 Line exceeds max length (81>80): "it failed: the only trace of the reason is the obexd log, since Transfer1 exposes"
-
-
-https://github.com/bluez/bluez/pull/3091
-
----
-Regards,
-Linux Bluetooth
-
-
---===============4485290785154854601==--
+Thanks,
+Oleh Kurudz
