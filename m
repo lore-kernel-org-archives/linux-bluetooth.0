@@ -1,72 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=37.230.196.243
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798100507;
-	b=GkyWWwhSsWYOxsnBSwODXb6KtqWIGPW8ZjEzROgULhBm4Kb4iAcFLkxarx96zNMTkMR6
-	 /Bfc3SlecSm5vOSeMMfPSmkSCNCXfAYPLRTdnNCVdNbZx4oGRyRnKReosEegSAilKwrR7
-	 CEL+V7pez+T41Zn+T5tJO362oH/fstBeD8daUzBHI7l7BW8j3V+eZ/XsndppoNFK5H9qR
-	 Wl7FWNUSzt2RrQdHcWK6t329jy9BPqO2urCY6Shp0mi0rO1WAHE+0Ad4tYKtgsmga1Rqq
-	 a/v0gTmF2Nkr/+wyXfVbWUw9iVzAVmkBOKPtxZ48h9EX10ZX5ajpVbOYhvxvwUL0n1A==
+	t=1798101397;
+	b=YqP6dRItClS7eUzio75qm2pYtTal/YZxgawvKpJIxEi6wIbZhPRAiL3362/9gtGDaw6Z
+	 lwjZah0Kfqs1S1gQiTamK308uSbjoNNol/ky/959k+cM5xJaSaYY9VpHI4CYEdFTDASUF
+	 J2v0tfu6vaA+PWHhOBzsjkGON4vGC+G1Oc28wWpApoK+/jRwLL9i/ofWJwk8sAIRqM6tt
+	 nsTWADxxBolT0KPzNZ0zNRefAsVOdAPvVrflKowlhRnHdQAmF64Gza0VyiLmHqL2W9GaN
+	 eQteC6M6fZiNkwQitrwOOd8bvmy/tLO1iGf7QomeIS2iLPfd7xxgUx7/EBZkpAxZiYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798100507;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-KSMG-AntiPhishing:X-KSMG-AntiSpam-Auth:
-	 X-KSMG-AntiSpam-Envelope-From:X-KSMG-AntiSpam-Info:
-	 X-KSMG-AntiSpam-Interceptor-Info:X-KSMG-AntiSpam-Lua-Profiles:
-	 X-KSMG-AntiSpam-Method:X-KSMG-AntiSpam-Rate:X-KSMG-AntiSpam-Status:
-	 X-KSMG-AntiSpam-Version:X-KSMG-AntiVirus:X-KSMG-AntiVirus-Status:
-	 X-KSMG-LinksScanning:X-KSMG-Message-Action:X-KSMG-Rule-ID;
-	bh=sBQFH6k6Sd3KdCtKa7E0lBA2+joW/sy3effQBPGTqKQ=;
-	b=TlanIEvpVJPGVVEq/bE4rhqL+jWZGjjMO2xkCQABjQXlEGJwXKrZwGMCHPnseD5/jl6V
-	 xpGx+QYgLRMdUV1qdjNnUJftIGrCyvv+3f8fWkZ/57Hou9tIScByRWDAezINnoEQf6b1o
-	 OUxXuu0phROjTjHd1C8nu0ASi4HVzyEZVtgAOaDhL3HTIdiiv2mDHZhc89CQ+2FoyC79Z
-	 rxk23o8LBia2a4K2w+3EUXUQEeat9pKWcxk5aVYVjroR7i+u7tHPWrD7cjqNM6tvW9u07
-	 ZaD9BLEPKPdf8yDuK2PNN7nAQr+eR81rs8Xh5/MqlLp5x6rLBmbvrhMApshNaXJSgRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798101397;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=4NZACgNj0XGTSfn7RN2JWAox9gGLvs8E8v2TR2iAWx0=;
+	b=mBk1WGlAtxwOzYu1x8fU/8l2Tv6mUBPhA9wr1Id42qKqujScuqYQx3/fcFDTTLQuqGk1
+	 WOtYjAfP2AgnRofYt5WI6bh1nr44Icjogo/2aWcZ//KZnMgbFRiXjrGgK5ggJzQielN8P
+	 tnkz7A3Js81XjsMRViCVUzmENO1p2kxX9dSYdHNFamYcaTJLq96YkLfXptiFUJKBAL5vn
+	 m27IARv+brHr67xCOswulAtyvWM5TovTSb7lWt8vyMWmK1/GDnl1z3IuD/2GgrhsZy9jo
+	 0sV20ChOJoK/CIKAMVnLyhnvcR2ipzrllJH1tItI3tlXWVdE3Ml1uwcrGOfbMqJY2gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=astralinux.ru;
-	spf=pass smtp.mailfrom=astralinux.ru;
-	dkim=pass header.d=astralinux.ru header.i=@astralinux.ru header.a=rsa-sha256 header.s=mail header.b=TnoGbbnr;
-	arc=none smtp.remote-ip=37.230.196.243
-Received: from mail-gw01.astralinux.ru (mail-gw01.astralinux.ru [37.230.196.243])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TTCHnZkH;
+	arc=none smtp.remote-ip=209.85.210.45
+Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D8B7606A31A
-	for <linux-bluetooth@vger.kernel.org>; Thu, 24 Dec 2026 08:21:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D8B7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=astralinux.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=astralinux.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C7FD606A31F
+	for <linux-bluetooth@vger.kernel.org>; Thu, 24 Dec 2026 08:36:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C7FD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=astralinux.ru header.i=@astralinux.ru header.a=rsa-sha256 header.s=mail header.b=TnoGbbnr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=astralinux.ru;
-	s=mail; t=1798099987;
-	bh=6LTlCZEToVDnmLm6Q9k6YlgcBhW3iRgbwdpY6z6ZtCM=;
-	h=From:To:Cc:Subject:Date:From;
-	b=TnoGbbnrHuaWJdT50VPD00CoqH0rlCFhb9lRKUTq+n1iIYqcFu3carq6Yd1t3KhQD
-	 9vzAMjVck0TrICVhgNg89dcjEPD/X+YZ/5xxDUx10krJ6xIAifMnZTPYFOZVHPXVvm
-	 gEhOCwCCCKV1lDuO9L1dL9Pgps2E/4HHBpQraB9fssndBiLKVp0nLONO2hD61plzAv
-	 BfHyRRsyShFURomrnnSX7NJrNCr1WJZ+lSovmjWNu41XDeWvBpFRdghex4GD3g7SLa
-	 lGYjfQMq8GSq8nshv9E8BzVKijXwp7k0De3A5IqcEd+S5oHi9l0qVfsFhekR958SpZ
-	 FahFzGg5DwSUg==
-Received: from gca-sc-a-srv-ksmg01.astralinux.ru (localhost [127.0.0.1])
-	by mail-gw01.astralinux.ru (Postfix) with ESMTP id CFC4427BF7
-	for <linux-bluetooth@vger.kernel.org>; Thu, 24 Dec 2026 11:13:07 +0300 (MSK)
-Received: from mail.astralinux.ru (unknown [10.205.207.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail-gw01.astralinux.ru (Postfix) with ESMTPS
-	for <linux-bluetooth@vger.kernel.org>; Thu, 24 Dec 2026 11:13:02 +0300 (MSK)
-Received: from 401ffc8846f1.devsec.astralinux.ru (unknown [10.203.69.54])
-	by mail.astralinux.ru (Postfix) with ESMTPA id 4jw1np0zcJzSxj;
-	Thu, 24 Dec 2026 11:13:02 +0300 (MSK)
-From: Andrey Kolesnik <akolesnik@astralinux.ru>
-To: linux-bluetooth@vger.kernel.org
-Cc: Andrey Kolesnik <akolesnik@astralinux.ru>
-Subject: [PATCH BlueZ] monitor: Bound untrusted USER_LOGGING fields in print path
-Date: Thu, 24 Dec 2026 08:12:56 +0000
-Message-Id: <20261224081256.345617-1-akolesnik@astralinux.ru>
-X-Mailer: git-send-email 2.39.5
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TTCHnZkH
+Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-8654be80da9so1782561a34.2
+        for <linux-bluetooth@vger.kernel.org>; Thu, 24 Dec 2026 00:36:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798101396; x=1798706196; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=4NZACgNj0XGTSfn7RN2JWAox9gGLvs8E8v2TR2iAWx0=;
+        b=TTCHnZkH4BCLZxLCNOdZinTLXfATugQ3iOwNAGLhuaHdE9YRgHAsS5xuYQsjwwcE20
+         DSc4bzj1JlFCB0fdkbi1xOXM1oIzsaX3ZIPz+FQuIxPaNq2w01BDJ0vYqpMy5W3EtjBZ
+         VOwRMley+tneT8HqBIDsmvBDe/MCurLe/9hhBz18dE+OVVkl3TqMIFuw6edK86Cl6M6B
+         DbH4BzTVeOaLd2XdQ3YaFa6FQNleDxwK7nSkGGDKcABFI27qIgjOpXQMgZjs0vmj5yUK
+         ETd2wu3zf0iOn0za2l4x36VAxUvoxeS8Ipj5lsviebjgS1eem3w/3Yph0b668uF5Ilyr
+         RA7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798101396; x=1798706196;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=4NZACgNj0XGTSfn7RN2JWAox9gGLvs8E8v2TR2iAWx0=;
+        b=JXokvW85V28vtaAZZetvRjdoP9zuT9Q/bctc3fzfWS9vY2UudQwSULTAjB8Z144mOf
+         U+NiKRh/Iv8rIOa9sf7P/BgmPC0oBJ0HyVVG+n35QisdGKLIzW1U378gD/Ctx9jdP/9H
+         +wg/me+7B7YX5ttPIVFNdnSO70pmPJToss4sVshLgWdaMC+ukXd7a6vljzW0BlF+b0vE
+         aHBz38vaNvO0KhJ8PzDBrYIyDUPw552HshD1msCkLqK4oa7NvCRHEBcTFpzInFS21tss
+         APgclQk74UIorRXmMb/CZolAxu1J5MTr+hpm96q2qXlV0F8B7A++ygdiCz2ofjuf4qrC
+         P+Bw==
+X-Gm-Message-State: AB4q+uH0vVJ4EryxT1UzWWNVEyRVhGodkOC/3o8l0fmykr5U43rtC8G3
+	qPvPCnjDdRPfEb5eAJOUK7Rfn/e4ZNVPvl+oEgmofxwxFo+8KOIgXGFk5nuZkQ==
+X-Gm-Gg: AZFdTZfSxsbRxYbsZ621Oinv0kltiXk6bE4Zalk/dvd3g6+PSu25nRLGXuH7xij1IHP
+	e7cvMyjGMlBbSk6GTxeFIa9qC/trtuj8Ugp74gklZEJKfkrC3pxZVaMP2/xsoLiOWvatOdVhcpk
+	0m6UmKK/mMp9zhYXIL8NEzNQlE5l5fOqfABgn9WyYgfsJmoD+pPDqE6vkdj/3af13E/jzwMtyeB
+	9zZQGsBd16ddmzWuNqKsLqk+paOQHZKN13HBcX3/evnV10n2OCfgopPi5+xjzOws8Xd4IuxUSjq
+	YRUUH3NvX/gWzP5PB482Ct40kGtHLTuZRO9zNgJ8CiNKaxIFcot8ExHEWYf2HVBdSFdFnl+HeqW
+	aN9P2gKKpnRukm86wE43OBKf/XZFzxocN7Y7i1aVw1UoDpbQnHSTJYXWlVLvCXbNaOim81Bp8N0
+	ezEo+v/i4a/HIUzEU9eFDmDbWSH0cGZJL9XYfd7o1Qf6ohDg+SxFVSUC7AgJW2uy6TeCHdpwz21
+	vsyBaKZjfj5P0loyys/lWDdIpK8hEKb982z2zOb+1Cz+zQ6OFBGejlM3xuWYVcIGISH7byGvsgj
+	qKLpUt21+A==
+X-Received: by 2002:a4a:e681:0:b0:71b:3f6d:6149 with SMTP id 006d021491bc7-73ac7113c76mr5284762eaf.62.1798101396143;
+        Thu, 24 Dec 2026 00:36:36 -0800 (PST)
+Received: from [172.17.0.2] ([20.118.214.241])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866537172e9sm15323217a34.2.2026.12.24.00.36.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 00:36:35 -0800 (PST)
+Message-ID: <6b2cd993.e0717153.3c4265.8a52@mx.google.com>
+Date: Thu, 24 Dec 2026 00:36:35 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============6950462066385093969=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -76,110 +89,77 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-KSMG-AntiPhishing: NotDetected
-X-KSMG-AntiSpam-Auth: dkim=none
-X-KSMG-AntiSpam-Envelope-From: akolesnik@astralinux.ru
-X-KSMG-AntiSpam-Info: LuaCore: 139 0.3.139 774ac3deb691ec43dc651ed21a61d7679e3f8555, {Tracking_internal2}, {Tracking_from_domain_doesnt_match_to}, astralinux.ru:7.1.1;mail.astralinux.ru:7.1.1;d41d8cd98f00b204e9800998ecf8427e.com:7.1.1;127.0.0.199:7.1.2, {Tracking_test_seen_ips_negative}, {Tracking_test_seen_urls_domains_negative}, FromAlignment: s
-X-KSMG-AntiSpam-Interceptor-Info: scan successful
-X-KSMG-AntiSpam-Lua-Profiles: 208750 [Dec 24 2026]
-X-KSMG-AntiSpam-Method: none
-X-KSMG-AntiSpam-Rate: 0
-X-KSMG-AntiSpam-Status: not_detected
-X-KSMG-AntiSpam-Version: 6.1.1.29
-X-KSMG-AntiVirus: Kaspersky Secure Mail Gateway, version 2.1.0.7854, bases: 2026/12/24 04:31:00 #29043836
-X-KSMG-AntiVirus-Status: NotDetected, skipped
-X-KSMG-LinksScanning: NotDetected
-X-KSMG-Message-Action: skipped
-X-KSMG-Rule-ID: 1
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, junlin.zhang@oss.qualcomm.com
+Subject: RE: Add QCA6595 Bluetooth support
+In-Reply-To: <20261224-qca6595-bt-support-v2-1-7c2117cba675@oss.qualcomm.com>
+References: <20261224-qca6595-bt-support-v2-1-7c2117cba675@oss.qualcomm.com>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-The BTSNOOP_OPCODE_USER_LOGGING handler trusts the ident_len field of
-the frame without validating it against the data actually received:
+--===============6950462066385093969==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-	ul = data;
-	ident = ul->ident_len ? data + sizeof(*ul) : NULL;
-	packet_user_logging(..., ident,
-				data + sizeof(*ul) + ul->ident_len,
-				size - (sizeof(*ul) + ul->ident_len));
+This is automated email and please do not reply to this email!
 
-ul is dereferenced before confirming size covers the header, and
-ident_len is never bounded by the remaining length. A short or crafted
-frame therefore makes ident point past the payload and makes the message
-length (size - (sizeof(*ul) + ident_len)) underflow. ident is then used
-as a plain C string even though nothing guarantees it is NUL-terminated,
-and the message is printed with "%s" the same way, reading past the end
-of the frame.
+Dear submitter,
 
-Reject frames that do not carry the full header or whose ident_len
-exceeds the payload, copy ident with strndup() so it is bounded and
-NUL-terminated, and likewise copy the message before printing it, as
-packet_system_note() already does. The binary l2cap path keeps using the
-raw data so decoding is unaffected.
+Thank you for submitting the patches to the linux bluetooth mailing list.
+This is a CI test results with your patch series:
+PW Link:https://patchwork.kernel.org/series/1252908/
 
-Signed-off-by: Andrey Kolesnik <akolesnik@astralinux.ru>
+---Test result---
+
+Test Summary:
+CheckPatch                    FAIL      1.44 seconds
+VerifyFixes                   PASS      0.10 seconds
+VerifySignedoff               PASS      0.11 seconds
+GitLint                       PASS      0.53 seconds
+SubjectPrefix                 FAIL      0.20 seconds
+BuildKernel                   PASS      20.64 seconds
+CheckAllWarning               PASS      23.46 seconds
+CheckSparse                   PASS      25.48 seconds
+BuildKernel32                 PASS      20.44 seconds
+CheckKernelLLVM               PASS      20.35 seconds
+TestRunnerSetup               PASS      482.26 seconds
+IncrementalBuild              PASS      20.84 seconds
+
+Details
+##############################
+Test: CheckPatch - FAIL
+Desc: Run checkpatch.pl script
+Output:
+[v2,1/2] dt-bindings: bluetooth: add qcom,qca6595-bt
+WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
+#207: 
+new file mode 100644
+
+total: 0 errors, 1 warnings, 41 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15123914.patch has style problems, please review.
+
+NOTE: Ignored message types: UNKNOWN_COMMIT_ID
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+
+
+##############################
+Test: SubjectPrefix - FAIL
+Desc: Check subject contains "Bluetooth" prefix
+Output:
+"Bluetooth: " prefix is not specified in the subject
+
+
+https://github.com/bluez/bluetooth-next/pull/1442
+
 ---
- monitor/packet.c | 22 +++++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+Regards,
+Linux Bluetooth
 
-diff --git a/monitor/packet.c b/monitor/packet.c
-index badf6b6f1..98727b8f3 100644
---- a/monitor/packet.c
-+++ b/monitor/packet.c
-@@ -4808,7 +4808,7 @@ void packet_monitor(struct timeval *tv, struct ucred *cred,
- 	const struct btsnoop_opcode_user_logging *ul;
- 	char str[18], extra_str[24];
- 	uint16_t manufacturer;
--	const char *ident;
-+	char *ident;
- 
- 	if (index != HCI_DEV_NONE) {
- 		index_current = index;
-@@ -4916,12 +4916,22 @@ void packet_monitor(struct timeval *tv, struct ucred *cred,
- 		packet_system_note(tv, cred, index, data, size);
- 		break;
- 	case BTSNOOP_OPCODE_USER_LOGGING:
-+		if (size < sizeof(*ul))
-+			break;
-+
- 		ul = data;
--		ident = ul->ident_len ? data + sizeof(*ul) : NULL;
-+		if (ul->ident_len > size - sizeof(*ul))
-+			break;
-+
-+		if (ul->ident_len)
-+			ident = strndup(data + sizeof(*ul), ul->ident_len);
-+		else
-+			ident = NULL;
- 
- 		packet_user_logging(tv, cred, index, ul->priority, ident,
- 					data + sizeof(*ul) + ul->ident_len,
- 					size - (sizeof(*ul) + ul->ident_len));
-+		free(ident);
- 		break;
- 	case BTSNOOP_OPCODE_CTRL_OPEN:
- 		control_disable_decoding();
-@@ -15622,6 +15632,7 @@ void packet_user_logging(struct timeval *tv, struct ucred *cred,
- {
- 	const char *label;
- 	const char *color;
-+	char *str;
- 
- 	if (priority > priority_level)
- 		return;
-@@ -15660,7 +15671,12 @@ void packet_user_logging(struct timeval *tv, struct ucred *cred,
- 		return;
- 	}
- 
--	print_packet(tv, cred, '=', index, NULL, color, label, data, NULL);
-+	str = strndup(data, size);
-+	if (str) {
-+		print_packet(tv, cred, '=', index, NULL, color, label, str,
-+			     NULL);
-+		free(str);
-+	}
- }
- 
- void packet_hci_command(struct timeval *tv, struct ucred *cred, uint16_t index,
--- 
-2.47.3
 
+--===============6950462066385093969==--
