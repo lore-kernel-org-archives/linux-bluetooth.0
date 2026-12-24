@@ -1,85 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798129935;
-	b=3LSzyrWBFvLwfvGcsbmFERngCQZDCgUFqqM1dsQDSS8qlU7krlXNIWAYLkJcEEvTtVC9
-	 rpRJCLOPPT2sYemJZGFTrQfFfY4wUpRBPcxtcKguBfH/DgDeYVxIRh9D2E8rtNVBjsqhc
-	 Lt1yUN/gniF22gpm0k+RrvHssp9V7mZM0kj5DclEqT+EO4cVXSR4uKbIls448gO6b4jut
-	 +R82RrXqbs5HAo6fgQia1G37Se8vthi2Oe1zw2lMv3Cl23stCH4FEh79+m6BHU/Rp4K61
-	 q8Ld4SU76KOOlazxrgUuGeblj6UlS14ZYLw2Y8p0NoYlIdMW5NvlghtvidJsPH6BoHw==
+	t=1798134250;
+	b=R/ZpA+iDH3xeUaalWIdG5aZMxLyaBLwfwgIXIf+CxUGIOQo0dowewdxZ1XGC4rKxXckn
+	 e7UHvTLsgeicMAgiHk7AvV38lrNq1pWDQw4UHs1txXrwxv55s2cdI5bj+aEJhL6ssq07S
+	 APWv+RgjI8PhQ0VZXdQ5ye44mIEk/KwqS8lZenbif1yWnSbQNZwKpSoS1/hm9ujT7jmMQ
+	 TuTctuS1n/yXegBItDqOzCoQRqS0fTwhfc8tMT2FaK/WG8KLLivfSG3ZgleXVnlCdKTZV
+	 gDSZE1gRrlOvWjO1x/gDDnUKJEBvzSywuLlCYhnv781qfn1hznxYFmErb2McPChJrdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798129935;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=H9VmpofHNF6fubwWFEcllv4IC6bkGZQSeCSqQfZ9adk=;
-	b=fQegMGLfHadIPOSndZaEGcZXGgNfs+/D+Ax/zla3rgbiHtldFpYtIPPdOlNwYGfPn8Ys
-	 sK+RhwJtsgTtdDCikh4kSX4kjqdfu74AfxEWuGjgjYWbxPLGDtfNCj4zwiXgrvfjdTgUh
-	 w5xJAGN6VGgbw39jgA216zPAwBz1ZQSgncJrj0MecSOO3mNCtBeMDYY37GKm4Hb1cna7F
-	 w6XY4ySKHZOXm61i3iIa0x1l5n7dGShtZ7rkqgtcvQzEuTsbzwXC5c1eoNWnwR8adYsr6
-	 zaQowSTz+BEgAb74kat2j+hddIFz3Bt/VnZiX1apAY9TdAvsuxtni8ntF1/lf3K1q8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798134250;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=DszAcgCx76uzPp4kAoUifNT6bqQkzdYtIMYgSt05LXE=;
+	b=p8XsmoJrL5f7kXXtT3RmMdEdxMLPS4PxGl+d725L3KGoHovF8+EzTqa4UMqHwaefg+RL
+	 EKosNnIcnsMGL24aSgXRD2bnP2JxrOFkJhXQhAGhNfdiWOLuUBba1Cbm8lcP18HDE8nF0
+	 rgnrAEqTBKhvUiO9Jg7edLpgcFCuFp2l4WXuvM4hogzRB4MUkl+OCk3FEcWRG3kUqTD0d
+	 ZYN+NSstdHLVhJbNx3JXZJtk8jArQeYic1YPtsND5fElECrn2jBIPCboaAXich/niBpvl
+	 PcIvW/fKgKwOMafnd09dcg0thOB8/pIznaNbj9WZidGuXCfLS4zQKChOQXsb30qHqNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IrCOwcJn;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=JlgYzykf;
+	arc=none smtp.remote-ip=109.224.244.118
+Received: from mail-244118.protonmail.ch (mail-244118.protonmail.ch [109.224.244.118])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C69E606A31A
-	for <linux-bluetooth@vger.kernel.org>; Thu, 24 Dec 2026 16:32:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C69E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D162D606A333
+	for <linux-bluetooth@vger.kernel.org>; Thu, 24 Dec 2026 17:44:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D162D606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IrCOwcJn
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so1452455a91.0
-        for <linux-bluetooth@vger.kernel.org>; Thu, 24 Dec 2026 08:32:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798129935; x=1798734735; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=H9VmpofHNF6fubwWFEcllv4IC6bkGZQSeCSqQfZ9adk=;
-        b=IrCOwcJnwbCviDr5WSFL2E7001jzNA7nbNpojFf/Wjr7nmTJsWsxRL4yYiKiZPfRTt
-         oqiudLwezKtLwLt1omjEOblLSqqFX1j5aMvdTXJKTohIqFvIYKPs/vqO+tqFxP+yKZz/
-         hlimGWDxBofvBIxEhVQvzdS5gzxIvG1mY5XWIdLe9Q1c7seDxg874LSeiwHjMpZowKrA
-         YBzzRn5X+v42OdTJHBfeDE/GJYRWS/jLaCtlG1MFt8z459PtI5YPQAiv942e2ew2dHCN
-         FVKJCYp4ITMEIcUF/OX2yHgBxos1JAojNIQ7FZEZfYkkPnp9vSzMq78AInPBh22dcjQ5
-         LeaQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798129935; x=1798734735;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=H9VmpofHNF6fubwWFEcllv4IC6bkGZQSeCSqQfZ9adk=;
-        b=XDIAyTb1Id6+Go28UNKeL3LOKK7m1DiYhXqgLWHVWBx9JmP9dip1oLHpwGJvk8Ll04
-         Ju8QWSoBegsINWvsgceZy+SGTSX9h4KGtnGylONuDCnSDY9aX7Pvc93LGUJoLnS4qzxf
-         kXKIuhoCC3HgoxZCRF9UW3lZUeMel7iAis1kIta65GCEOb13mVnsQ5651aV+45Sya8jl
-         PkW0EyWUK/rZKtLdx+ZGZszxzDFW00Xzc97Wnw9YwsmmI3hPTIg2oH9SvGkQWRadVhWB
-         qpsXta8fDfF4Q9kp4F97h6ofe92oKz30Bx61sCsL8q+2bXqKNG9PINTAHjVeAT6a6ElI
-         6W6w==
-X-Gm-Message-State: AB4q+uG20s9L4l/c4C3LC8jBjHqczJXNKhcXIoKdA3UDeRBw2HPcJV5V
-	61gwdcvfCGhPi4i4dGQiHi8gLkUPtm/tKvBDFntatKoZ9Q/Fb0U/BOeIrbpTXA==
-X-Gm-Gg: AZFdTZf0wb0KMqNKyCn+7yZxLqc5gWweTxHE05foGs8AiWdU/Ry5ER6qHdB2rlXEtgx
-	yAnSBKON8xCkjdOYrI92yV3aJpazrphBRThi7R+rIL4E+4KWut/jYIeoidQnlUjyQIidh12cVax
-	bpXVrWSh57ONQPkzKxapQmTAeqZZUZGEpIT2PhstH+nlbKr6jy/746tlBjW25f341cMnqeoMym9
-	iRX5a+b7ig0Kh8z5CEYBGMFf1RVpf+fAs2R7eudsYfjX1X/ShnwnGvkFYYSq7eXuaHnD1a/f99d
-	UlXAy05y6rH//x6swpCtkPVQfGA+yLt9pFeVcTiLy+HN2OPqXyl0S7oAxkFclszl7S2XqjUihUJ
-	xBgeLEEePEfkoX39dBk1LIpZclDdYwDOB9nfT8GOgl1Gb8wzUKA4WxJfKqK7pRUAFJ5qciS+jy2
-	UDM+E2b/u0E60R7CZ/uDJvWe0RW66/7uxCQ9acNSWz2Yu/CICuxa+psHuPOPUf+hlS21g71Dq04
-	pbyeqKWWAqPuQQrcli1CEJzlQHJLTRIvD5o1Xj0/SF8rp2eCGve0a9L1k0uxGCnHC3jLaD2YFlS
-	ZcjWqadf
-X-Received: by 2002:a17:90b:384c:b0:3bb:c4b9:3ae9 with SMTP id 98e67ed59e1d1-3bbc4b94901mr7681270a91.26.1798129934659;
-        Thu, 24 Dec 2026 08:32:14 -0800 (PST)
-Received: from [172.17.0.2] ([20.99.236.254])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9afd23eb2sm28516000a91.1.2026.12.24.08.32.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 08:32:14 -0800 (PST)
-Message-ID: <6b2d490e.90095e73.191b0c.179b@mx.google.com>
-Date: Thu, 24 Dec 2026 08:32:14 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============4218063671645439363=="
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=JlgYzykf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1798134245; x=1798393445;
+	bh=DszAcgCx76uzPp4kAoUifNT6bqQkzdYtIMYgSt05LXE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=JlgYzykfVtePezT2eHTNrVvAQAEdd0hQdeuLs32Obhg+mhVfhr8WAm/cwvpo+/MYT
+	 H7oVedxO9/I13PvtVg2Onj+RdvKIGTKZQZgnaf8m6rrnNGHzL92V+c8x17XIl9MA6i
+	 ipSxZXrIo1+H7KzC2efveYjaSlQARcr1sDpkN+kqkIWS05bjoUc6mVdPGN8c3pwVe0
+	 SrZY4PtF9LB7lrWnwmSLSWUngDmtI/1/lu+DOfzPMpb3/nIpIOV1oRe/EqF+M79yGc
+	 FdhedW1re3pp8DJMlkKBOyMcihTh2jWCQOiNlpXTT+EMZbPLzAiMV9W1JHJODaZqlz
+	 Sm26tGkmK38Xw==
+Date: Thu, 24 Dec 2026 17:43:58 +0000
+To: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
+From: Yun Wang <arsenova@a7snv.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev, Zhao Li <enderaoelyther@gmail.com>
+Subject: [PATCH 6.12.y 0/4] Bluetooth: hci_serdev: fix hang when unbinding during setup
+Message-ID: <20261224174346.3616894-1-arsenova@a7snv.com>
+In-Reply-To: <2026-12-23-1-daily-reply-0005@kernel.org>
+References: <20261215115054.4052254-1-arsenova@a7snv.com> <2026-12-23-1-daily-reply-0005@kernel.org>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: 829124647be6b6b4c800ecc505aa9190bfd61ace
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,71 +64,59 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, akolesnik@astralinux.ru
-Subject: RE: [BlueZ] monitor: Bound untrusted USER_LOGGING fields in print path
-In-Reply-To: <20261224081256.345617-1-akolesnik@astralinux.ru>
-References: <20261224081256.345617-1-akolesnik@astralinux.ru>
-Reply-To: linux-bluetooth@vger.kernel.org
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
---===============4218063671645439363==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+These are the backports for 6.12.y, on top of 6.12.123.
 
-This is automated email and please do not reply to this email!
+6.12.123 has 21139b3ac62a ("Bluetooth: hci_serdev: Fix use-after-free in
+hci_uart_unregister_device()"). It fixes the oops I reported, but now
+unbinding hci_uart_qca while the controller setup is still running can
+hang forever. Patch 4 fixes that and needs patches 2 and 3. Patch 1
+keeps hci_qca from writing to the serial port after it is closed; 7.3
+and 6.18 already have it.
 
-Dear submitter,
+Tested on 6.12.123 in arm64 QEMU with KASAN and lockdep, hci_uart_qca
+bound to an emulated WCN3990 on a serdev UART. Boots that hung while
+unbinding during setup:
 
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1252959/
+  Unbinds per boot                    6.12.123   with the series
+  10, at fixed delays after bind       2 of 8         0 of 8
+  14, aimed at the baudrate change     4 of 4         0 of 4
 
----Test result---
+Unbinding after setup works too, in 3 boots with the series: adapter up,
+adapter down, HCI socket and "ibs" debugfs file held open, and 10
+bind/unbind cycles.
 
-Test Summary:
-CheckPatch                    PASS      0.28 seconds
-GitLint                       FAIL      0.20 seconds
-BuildEll                      PASS      15.95 seconds
-BluezMake                     PASS      231.14 seconds
-MakeCheck                     PASS      0.72 seconds
-MakeDistcheck                 PASS      118.50 seconds
-CheckValgrind                 PASS      118.35 seconds
-CheckSmatch                   WARNING   236.81 seconds
-bluezmakeextell               PASS      76.02 seconds
-TestFunctional                FAIL      1652.91 seconds
-IncrementalBuild              PASS      237.39 seconds
-ScanBuild                     PASS      893.75 seconds
+The older use-after-free I mentioned on December 15 is still there:
+qca_serdev_remove() powers the chip off while setup may be reopening the
+port. KASAN reported it in 1 of 15 boots without the series and in 0 of
+15 with it. Michael McAllister's pending series "Bluetooth: qca: Power
+off WCN3950 safely" (v4) [1] fixes it.
 
-Details
-##############################
-Test: GitLint - FAIL
-Desc: Run gitlint
-Output:
-[BlueZ] monitor: Bound untrusted USER_LOGGING fields in print path
+The backports and the tests were done with the help of an AI assistant
+(Claude).
 
-6: B3 Line contains hard tab characters (\t): "	ul = data;"
-7: B3 Line contains hard tab characters (\t): "	ident = ul->ident_len ? data + sizeof(*ul) : NULL;"
-8: B3 Line contains hard tab characters (\t): "	packet_user_logging(..., ident,"
-9: B3 Line contains hard tab characters (\t): "				data + sizeof(*ul) + ul->ident_len,"
-10: B3 Line contains hard tab characters (\t): "				size - (sizeof(*ul) + ul->ident_len));"
-##############################
-Test: CheckSmatch - WARNING
-Desc: Run smatch tool with source
-Output:
-monitor/packet.c:2293:26: warning: Variable length array is used.monitor/packet.c: note: in included file:monitor/bt.h:4220:52: warning: array of flexible structuresmonitor/bt.h:4208:40: warning: array of flexible structures
-##############################
-Test: TestFunctional - FAIL
-Desc: Run test-functional
-Output:
-FAIL functional.test_bap::test_bass_past_earbuds_transport_acquire[hosts20-vm3]: AssertionError: Failed to acquire: org.bluez.Error.Failed
+[1] https://lore.kernel.org/all/179571958163.81221.3368253997777320112.wcn3=
+950-poweroff-v4-0@michaelmcallister.org/
+
+Ibrahim Abdelkader (1):
+  Bluetooth: hci_qca: Do not write to the serial port after it is closed
+
+Michael McAllister (1):
+  Bluetooth: hci_serdev: Unregister HCI before freeing the TX buffer
+
+Zhao Li (2):
+  Bluetooth: hci_serdev: serialize flush with transmit work
+  Bluetooth: hci_serdev: stop write_work before closing the port
+
+ drivers/bluetooth/hci_qca.c    | 14 +++++---
+ drivers/bluetooth/hci_serdev.c | 61 ++++++++++++++++++++++++++++------
+ 2 files changed, 61 insertions(+), 14 deletions(-)
 
 
-https://github.com/bluez/bluez/pull/3099
-
----
-Regards,
-Linux Bluetooth
+base-commit: 013075f5de70b3c9e3d12bd3fd15e18faad91552
+--=20
+2.98.0
 
 
---===============4218063671645439363==--
