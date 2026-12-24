@@ -1,64 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.88.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798075877;
-	b=ocStTVMQ0AT1AtBx+Dn+4s9s54wCzq4UJVgE3i1HkK8l24/7aVNa+iUiBSG2ZslpLgET
-	 tu4ObT0b+4z1Ffa30pNJNOkrLJFl0CwqTjSBemxXZXIi56zEHWOtXYifsE8hWzVqbbKUS
-	 pgqHyBwqZlOg8tzS+qCp73TNJzhwt0wpwhcCZgoIvoQ05GXVsYZRENlbtnKbsFuGNmpEQ
-	 ODevLgiWtShCBrI33E9HFuiBaoyL+tj2NpQMBs8gBZJ436odNLJCvB6JKII2IIYFfxoTB
-	 BZi1ykVnocvOMZtgtKZoc9PK6j+vNZGP5elYmOAjmntqYwVZ6Bla82QC3UvuW7llRGA==
+	t=1798079874;
+	b=ITxi5hIwDKzvJ63qLCDwCABGDe8+1Gv1i1xjk6rFmjjfJYeqtNIoWXnK4kcTXcLh8XIh
+	 wo9ezhivuiAl/94j7KlTvMSxPf2/B1S5vwnS4fpfnUqZcy673Jk/HWuoT+GlDMlJqHjHA
+	 bzCUwQksuK97RGZ5wsDAm9ZvsMgGSX5Oia0L7LFqugz/MbYrxxQnpnEyYbBKE2nJEhCbj
+	 IwsP/6xwQi+9181evC5AHC/XictDiVLkWml6/dbUv5Z0Nvy+HRcn84Gxbo7PJd9HAlO+u
+	 nASLTe5u/PTJ3TKbwPcT7Kw+juThAYpzwKUHX7mmmUeIqRPgtouyHEIiEuUthOQhcPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798075877;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:From:To:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Info-Out:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-JNJ;
-	bh=mmb1Y8yDJx/VIYxnhNSKQCB/C2of3ONFHfghMqivBug=;
-	b=O+lURncqTIOoVCph14B4SiwOE0LSdOFdTQoSjMyFiQOCYqyJQFSuTnyAs5qsgURW02Ob
-	 eC+ny8CrCyEPtpevjMcPmgqexLshEhcEOFVXYyPPdaCAvFDVlNSLj3KA1/g5M0UFY3usn
-	 xegO56jy7+z4apzJ/jTUENrbwsObNdD45kwqHh28zXyFd4tRNdX79rmTlEKvFo94RzybH
-	 6okox/vE7QhY+xiV5PKrEjdIqXoPloj+wuDOvmNcf2/6XcMhYdjiyFgAGIij7UDIR01Il
-	 KLFCChgQGYL+numaz1dLBVzJT92qblMAoUBmSbtpi9VN1MQ7hbkfzrZs/Nk6184eGMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798079874;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=K2X2kNiPI1oPBNqYy06/8XkBRITn3QaNIy4fr3dVDqM=;
+	b=w9sSboS4SdnrtLvxEtwllu/7qSJ8nTgYvz4J1iyu6L0xVTh8mnV6g9EfDEQ887C+JRHN
+	 zgzPf1CNktR+fNneM17ybro3ysCPgJnRYIpTbxaR/FW/SgOM5vBevGN0qz9IupSR6zjDp
+	 ZvaVVxO7x1RrCn89RHFIhQ11sPjepR9HdkO9zr5MbvvJzNyNNak+0ypIJVX3jQWT6HPX/
+	 N7OaCvso3HgB1tZ6r6+7wgV1D9FWNVDHGzvFmzyNKw24+v+2IdsT602RFqerEGB3VJnf3
+	 THIPN8HBruF8l+I1n09HoVq8nRPdfAXGGLzuj6V+HTcOhAOL3NRe35UI51FoqIyU8Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=txemaleon.com;
-	spf=pass smtp.mailfrom=txemaleon.com;
-	dkim=pass header.d=txemaleon.com header.i=@txemaleon.com header.a=rsa-sha256 header.s=sig1 header.b=IECXHhfn;
-	arc=none smtp.remote-ip=57.103.88.11
-Received: from outbound.ci.icloud.com (ci-2007a-snip4-8.eps.apple.com [57.103.88.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=miiUGUl1;
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC631606A337
-	for <linux-bluetooth@vger.kernel.org>; Thu, 24 Dec 2026 01:31:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC631606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=txemaleon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=txemaleon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF573606A31A
+	for <linux-bluetooth@vger.kernel.org>; Thu, 24 Dec 2026 02:37:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF573606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=txemaleon.com header.i=@txemaleon.com header.a=rsa-sha256 header.s=sig1 header.b=IECXHhfn
-Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-central-1k-60-percent-9 (Postfix) with ESMTPS id 0DDC918000A8
-	for <linux-bluetooth@vger.kernel.org>; Thu, 24 Dec 2026 01:31:13 +0000 (UTC)
-X-ICL-RepId: 01a2a5ac-7aa2-7dd7-9f7f-44e3242d1f43
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=txemaleon.com; s=sig1; t=1798075875; x=1829611875; bh=mmb1Y8yDJx/VIYxnhNSKQCB/C2of3ONFHfghMqivBug=; h=From:To:Subject:Date:Message-ID:Content-Type:MIME-Version:x-icloud-hme; b=IECXHhfnzPFbkZfVjx+AQKR7A+cdw9GgF/rjHjdPOsro0rJCO3DUOa0pHZH993ovjSMQaJw9OAIt/miP5kGnfcm/K/bzwJOvX9C2ocwRcfjxt1sFabDzYpVdJC+R6KQ4WSSXsz2h8Eco51SMeLdnY0Pv4mwHtXSWh8xLBG9bExAWvutjJFrJJ7EK/01u7vMl+wxva6AXBeNsMFXTTbVj6Knzv5m4nU6lbNsdQm4jCzeBkrfIUolKxAgemN1PqdSihDHxeMEcX0URRACK5Sn0pViASG760TgRFxWI6n4HwYW1gTPyq3jz/9KNyrF3kocIlxwLCHhTIwkDqg5WAyl9fw==
-mail-alias-created-date: 1322136416000
-Received: from [127.0.0.1] (unknown [17.57.156.36])
-	by p00-icloudmta-asmtp-us-central-1k-60-percent-9 (Postfix) with ESMTPSA id 04322180012C
-	for <linux-bluetooth@vger.kernel.org>; Thu, 24 Dec 2026 01:31:12 +0000 (UTC)
-From: Txema =?utf-8?q?Le=C3=B3n?= <soy@txemaleon.com>
-To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ v4 3/3] policy: Release AVRCP after the last A2DP role
-Date: Thu, 24 Dec 2026 02:30:45 +0100
-Message-ID:
- <179807584232.3673799.6497195013652331368.bluez-v4-3@txemaleon.com>
-In-Reply-To:
- <179807584231.3673799.6263663728024223291.bluez-v4-0@txemaleon.com>
-References:
- <CABBYNZL+su7JPP_qY05T5ANdQsOa9UqskbbynAbYS6S-GczBMw@mail.gmail.com>
- <cover.1797012617.git.soy@txemaleon.com>
- <179807584231.3673799.6263663728024223291.bluez-v4-0@txemaleon.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=miiUGUl1
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-952c36154ceso232255285a.0
+        for <linux-bluetooth@vger.kernel.org>; Wed, 23 Dec 2026 18:37:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798079873; x=1798684673; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=K2X2kNiPI1oPBNqYy06/8XkBRITn3QaNIy4fr3dVDqM=;
+        b=miiUGUl1Xn1PV9BjsWuLcKJYXTrmCGYVTOrr9jl0Y9NcnN31DZ00cOvEaXKw63QAe1
+         SMF9gU5wLwTa/M0gd5rSSAs21sNA0HmJf2unzuhDwz1THhNixH+o/51/xnuf0w0kCecl
+         f3AIvPB1bQNi9uKyx7+i9Nw7/jQ8eGdP5WvjiY6z80d9pd4qSvYG2/3o/2CDu7lX4zir
+         HyG033BIwnzihsXHcGHcn+JclGbwDpPuG+xgB5DuUBt31Gt9yOdXIlIyCKqCbnwSwh09
+         yqgg90XvmQ7FyTTQHU748ZFySCR4O4DwmIj1QU7zsIUbQDg7xJdbDIss5H9empSN2PGl
+         SXQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798079873; x=1798684673;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=K2X2kNiPI1oPBNqYy06/8XkBRITn3QaNIy4fr3dVDqM=;
+        b=guXOr0TyZrFDqW/ZR/C50o6f/C6k4fQaUZBd6pPQm886f+rwlLa5SHJa3v24V67XQX
+         +rH3q5Uyt4o44oWbgB1yJnP7uBHu+Zp8ioktamMzRW3qhiqK60KFOeuUI9B4rlristcB
+         uXVygDO2uqC9PdFtwMa1xGTW3IuoCjjYIR6EzqTJf4muRDXyHxmB/wBcGBCsym6AO+/z
+         FqH6RozPGGzqkj//EUUhMwYRFDYtV88H7SBpqWVgnNdL/Hj0yGPbJU8+dBFPK3V9ZeC9
+         WRNEQYDBon22+sDH2Dgu9rEPZ6m4FrcokGxk1VWqGQY+qBzYOIvOGbwZ7LDCz6KqcJM0
+         /FVQ==
+X-Gm-Message-State: AB4q+uH/3a7rQ+Y4iY6zHXftOlJUInR9+ckOh2mZThGqoaCG9Ma8hvG5
+	UStGli8knj7NJc0Ydolo5HchlLLAzEsBKfGLnhxANyvPh4ubOC5+SDK/9BllFg==
+X-Gm-Gg: AZFdTZftHXBmSbcMHexxLDjZSFZ5JmNdWJrTE0Z71hUibD5cDqDi+C59+LlAe2B94dQ
+	MzCzX7eHHpq3ypLX4rYBUWjm+FQbvYGP6uvQMyZsYjSkMmIBFo+i+4QsLzGqyP/i2a2kx+tKudo
+	ctdlW9ByqFZdKTNNkzpFMQddlhC730JjNqTy3LtrJnAyRKvInQQFj04ygeO5GyATIldY9yPSjEo
+	YFQ1qitRQ12K3bj46Xy2AEuhKiXte7Cjv07RWV/0qzKQV5w0vukgA4fzFYP/0Yqpur8umtP4Dyk
+	O9bWvnVOS1X0m/zH/Ts9n1S5D2SDO5wGuj73mePOQwqDM8Zf5iBe+E/Ru6vYgyn1bGETaH6yubj
+	ySB4do8mSNyaWct2kGA1fLIjypmZDOGJ05Jl9LyY2L1bJHUVzkFoVmznljLX1k8LX4cN/8sZGL1
+	mS5E7GyO1gLzz/0iccKRjbu0MoY2bqhBp6cqiKqYy9ha9Jw1mywybDfD95sQt6xAEUNLBXt1Mif
+	AXTFqgIsdgSngly9umPMTq5VeBaAH6m+o6m9ApWaRisa3yqQLLRgT3vMEroFTMcW1CjYcxc7u+b
+	hQsjHu45/A==
+X-Received: by 2002:a05:620a:3f97:b0:94b:5af:3200 with SMTP id af79cd13be357-95628aacf89mr1408026985a.2.1798079872930;
+        Wed, 23 Dec 2026 18:37:52 -0800 (PST)
+Received: from [172.17.0.2] ([48.216.220.17])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-95316516c2dsm1025862185a.10.2026.12.23.18.37.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 18:37:52 -0800 (PST)
+Message-ID: <6b2c8580.126b5116.121fdc.3d02@mx.google.com>
+Date: Wed, 23 Dec 2026 18:37:52 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============5030065782127827546=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -68,318 +89,113 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Proofpoint-ORIG-GUID: GiBeJtrxsc4hr0xfMRfZat19nskWjMwF
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAwNSBTYWx0ZWRfX/30l0688wNBe
- hnLOeFcndYd+yU1+9zyIXH+f0nilg9zUUhcfVjzyi9S/8DL79FUoUf1pWLhfUfWc2te4T1W2QBw
- sN+1kZ0bKEZ03T91rlwaIaPmaEg7R90=
-X-Authority-Info-Out: v=2.4 cv=fJisTpae c=1 sm=1 tr=0 ts=6b2c75e2
- cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
- a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=M51BFTxLslgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Lz8lNifEoAKVmCoaIBl5:22
- a=EPDU2cQNRbYHwGr9Fgaz:22 a=NEAV23lmAAAA:8 a=a_x_VM6zl9mBqRCl4c4A:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAwNSBTYWx0ZWRfX9MWZYUwicioN
- 0DKpdpGuOyMlugSroFYUBtUUYzqv2Vw6bE5RMY8XTV4UZQic95oQOBc+ySO7iJjdJ8gkaFCfXeS
- FtmSu/3Ao9aHTDCS4Mqsvct4BoRaeFdjgi1O+FQiZks/3H/SMzi0KlK9cHb20DQXQzO5nlKurqo
- gVNKSm2V48QUHAJUVH0Tx4OJ2GuWPj2AVYvKzsT7G7OGcsX4dASb36vNnwyPq6bdT+tY33bB5Gr
- o9kGsKUZiThOwqFHLlPqksGpwG6bb29CFDZG2cNP65BXDZaFlb2K62CgcBwPDY9AVAUG9ConjTG
- bTncfGF/jUxVshYE/LuZ+8xrTziDGsyW7KdKKvAj+BuEa8v5/oS8rFQbiYjRVA=
-X-Proofpoint-GUID: GiBeJtrxsc4hr0xfMRfZat19nskWjMwF
-X-JNJ: AAAAAAAB5aKTg/qy6PXwccBIzA/boHQfE4r+/if1d5zjzpKRfhjTT/j0AWVOcGhrZx8eBt
- vvCoH5ExxiQgqwuFSztzs3s8MXzpLlXr86qmzTyxEi5+m4NSQ2yf7QkSC64lZfUAk6qHN4
- UexXHj3n3U/A0tXRnTpsts3s/HlrXOpcLZrYOxckGPpyJcLirF/Su5DwnyOac5rn1gizWa
- 1r6zxy85vgfX22wWgErI/D1fzZzTyONc4fqW0q2USXG2m7B1xDwl89G3MSPuGcCK3GfcWa
- x6g9zhz3lnVX9xj0JAP5sZ7hhyWyj8cgUA9KRQOKqd2qzPtSuOA2JXVbJtJ3ehbGZAVOQl
- rI+43FA1m6KsF5xmf9B60OTAqf/EtWFMKBwPV6rjG6GR3Fz30pFjidt+juQn1uqxGFVZRp
- f7+090vS3aQqtzm+vnqpArHs9OY0m3U0wv9ZnYA8bJYJC5P4r8QIgvoaCE6L+o7pnxmRfR
- sQ2qFHtbqZ8fw6JBJCYH7uLUld9zQRfvj67MguBuJhF3WH/MpZzHKsMrv9f++HqQ/Ed8Er
- oskgJ72kkVONzXwe2UvvS0Ud742jr3mTIPHkuy2NHBqkCTKDZoGnkZFb9vjyWHRxW7LIjj
- HTkwA1kcnz51jbxaUPBrHPuHHQyrNfww08z5KZBMHUfD/cFS+mEPZ+MLkj4MatmEFbqACc
- yYT+MLj4I8n5QTP1sQ4tEARgRQYv6jCrmgMJbLkDQZBbAa9bkwSXV5GlhY0Ux2Ts5peUeW
- wyoGlpn9J8kpD9b+eFJVCXFH2GXu3mVTCeJlAj3tPcDKBKeXpSiw6X9/Vu+L/JckMeDLGs
- OCvkyVlM4/3mwUwSt+ZdcV5CBgiwsT7dds7ulsIyWgOf+DpQWEZIPZET0nSOv8TWCM14tQ
- 0rzli0z8SNVm4UsluXizP+hNRZUtmQV71/um24rE0F9NEx5Zj03geSARAPqTpRnFnu8J1t
- YQ0A47Msi272GXe4M6/3MnACDWEe93ncA8RPi6lL84VsVMKvKnZFk9mRVIyR9xVXfDzPmV
- oG6hXLXkoqUpLLjBvaBNq/k1/bTEhEvW2Z+uVmIRRwgHFymx86nSk9NI4IAxq1/O9xICcs
- r6VyqPk4LIgzkkAVOPc9easHRsXrcEv4yNZwFIOIzWvC0NThwKx8uCGx5kPFmWLSBE4MT4
- gSUBT0t4JwT05GjXgPXKskSEq84JNKHIEj3CKJz1K0vJtT3FzsEe/9SZPRySOPiQzk6a2B
- MFuZ+xwmVX6yGA==
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, wmartindale@gmail.com
+Subject: RE: arm64: dts: broadcom: bcm2712: rpi-5: Pass the Wi-Fi and Bluetooth addresses
+In-Reply-To: <20261223-rpi5-wifi-bt-address-v2-1-59039f70c480@gmail.com>
+References: <20261223-rpi5-wifi-bt-address-v2-1-59039f70c480@gmail.com>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-A failed reverse A2DP connection can cut off volume control during
-playback. Both AVRCP roles share AVCTP, so check both audio roles
-after handling retries, even if the matching control role is absent.
+--===============5030065782127827546==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Release only after audio was established and all attempts have ended.
-Recheck when a retry produces no state change. Let pending AVRCP
-requests complete and the profile finish initialization before closing
-the session, checking for new audio once more at idle.
+This is automated email and please do not reply to this email!
 
-When an A2DP service disappears, cancel any pending retry even if
-its AVRCP role has gone away. Only look up existing policy state
-during removal so an unused service leaves no new entry.
+Dear submitter,
 
-Fixes: fe4cbedb1e08 ("plugins/policy: Reword audio policy code in a simple plugin")
-Link: https://github.com/bluez/bluez/issues/2994
-Assisted-by: Codex:GPT-6
+Thank you for submitting the patches to the linux bluetooth mailing list.
+This is a CI test results with your patch series:
+PW Link:https://patchwork.kernel.org/series/1252643/
+
+---Test result---
+
+Test Summary:
+CheckPatch                    PASS      1.33 seconds
+VerifyFixes                   PASS      0.13 seconds
+VerifySignedoff               PASS      0.13 seconds
+GitLint                       PASS      0.67 seconds
+SubjectPrefix                 FAIL      0.25 seconds
+BuildKernel                   PASS      27.30 seconds
+CheckAllWarning               PASS      31.11 seconds
+CheckSparse                   PASS      33.17 seconds
+BuildKernel32                 PASS      27.85 seconds
+CheckKernelLLVM               PASS      27.51 seconds
+TestRunnerSetup               PASS      642.05 seconds
+TestRunner_l2cap-tester       PASS      16.30 seconds
+TestRunner_iso-tester         PASS      12.75 seconds
+TestRunner_bnep-tester        PASS      3.13 seconds
+TestRunner_mgmt-tester        PASS      87.46 seconds
+TestRunner_rfcomm-tester      FAIL      4.47 seconds
+TestRunner_sco-tester         PASS      5.50 seconds
+TestRunner_ioctl-tester       PASS      4.57 seconds
+TestRunner_mesh-tester        PASS      4.41 seconds
+TestRunner_smp-tester         PASS      4.34 seconds
+TestRunner_userchan-tester    PASS      3.18 seconds
+TestRunner_6lowpan-tester     PASS      4.39 seconds
+IncrementalBuild              PASS      26.87 seconds
+
+Details
+##############################
+Test: SubjectPrefix - FAIL
+Desc: Check subject contains "Bluetooth" prefix
+Output:
+"Bluetooth: " prefix is not specified in the subject
+"Bluetooth: " prefix is not specified in the subject
+##############################
+Test: TestRunner_rfcomm-tester - FAIL
+Desc: Run rfcomm-tester with test-runner
+Output:
+WARNING: possible circular locking dependency detected
+7.3.0-g4d9c63b58189 #1 Not tainted
+------------------------------------------------------
+kworker/u5:2/72 is trying to acquire lock:
+ffffffffad702578 (rfcomm_mutex){+.+.}-{4:4}, at: rfcomm_security_cfm+0x4d/0x390
+
+but task is already holding lock:
+ffffffffad6dc598 (hci_cb_list_lock){+.+.}-{4:4}, at: hci_encrypt_cfm+0xce/0x680
+
+which lock already depends on the new lock.
+
+
+the existing dependency chain (in reverse order) is:
+
+-> #2 (hci_cb_list_lock){+.+.}-{4:4}:
+       __mutex_lock+0x19a/0x2480
+       hci_remote_ext_features_evt+0x5c1/0xc80
+       hci_event_packet+0x82a/0xc40
+       hci_rx_work+0x827/0xdd0
+       process_one_work+0x8c3/0x1600
+       worker_thread+0x619/0x1010
+       kthread+0x3a6/0x530
+       ret_from_fork+0x490/0x940
+       ret_from_fork_asm+0x19/0x30
+
+-> #1 (&hdev->lock){+.+.}-{4:4}:
+       __mutex_lock+0x19a/0x2480
+       hci_release_dev+0x15c/0x1190
+       device_release+0xca/0x250
+       kobject_put+0x151/0x2f0
+       device_release+0xca/0x250
+       kobject_put+0x151/0x2f0
+       l2cap_chan_put+0x215/0x2a0
+       l2cap_sock_release+0x1e1/0x230
+       sock_release+0x60/0x160
+       rfcomm_session_del.isra.0+0x141/0x1d0
+       rfcomm_run+0x6e1/0x4c70
+       kthread+0x3a6/0x530
+       ret_from_fork+0x490/0x940
+       ret_from_fork_asm+0x19/0x30
+...
+Total: 13, Passed: 13 (100.0%), Failed: 0, Not Run: 0
+
+
+https://github.com/bluez/bluetooth-next/pull/1440
+
 ---
- plugins/policy.c | 143 +++++++++++++++++++++++++++++++++++++++--------
- 1 file changed, 120 insertions(+), 23 deletions(-)
+Regards,
+Linux Bluetooth
 
-diff --git a/plugins/policy.c b/plugins/policy.c
-index c0004e743..26d40ca00 100644
---- a/plugins/policy.c
-+++ b/plugins/policy.c
-@@ -82,6 +82,8 @@ static bool auto_enable = false;
- 
- struct policy_data {
- 	struct btd_device *dev;
-+	bool a2dp_lost;
-+	unsigned int avrcp_release;
- 
- 	unsigned int source_timer;
- 	uint8_t source_retries;
-@@ -177,6 +179,9 @@ static void policy_remove(void *user_data)
- {
- 	struct policy_data *data = user_data;
- 
-+	if (data->avrcp_release)
-+		g_source_remove(data->avrcp_release);
-+
- 	if (data->source_timer > 0)
- 		timeout_remove(data->source_timer);
- 
-@@ -231,6 +236,82 @@ static bool policy_has_audio_profile(struct btd_device *dev)
- 	return false;
- }
- 
-+static btd_service_state_t policy_state(struct btd_service *service)
-+{
-+	return service ? btd_service_get_state(service) :
-+						BTD_SERVICE_STATE_UNAVAILABLE;
-+}
-+
-+static bool policy_a2dp_busy(struct btd_device *dev, const char *uuid)
-+{
-+	btd_service_state_t state;
-+
-+	state = policy_state(btd_device_get_service(dev, uuid));
-+	return state != BTD_SERVICE_STATE_DISCONNECTED &&
-+					state != BTD_SERVICE_STATE_UNAVAILABLE;
-+}
-+
-+static struct btd_service *prepare_avrcp_release(struct policy_data *data)
-+{
-+	struct btd_device *dev = data->dev;
-+	struct btd_service *ct, *tg;
-+
-+	if (!data->a2dp_lost || data->sink_timer || data->source_timer ||
-+			policy_a2dp_busy(dev, A2DP_SINK_UUID) ||
-+			policy_a2dp_busy(dev, A2DP_SOURCE_UUID))
-+		return NULL;
-+
-+	timeout_remove(data->ct_timer);
-+	data->ct_timer = 0;
-+	timeout_remove(data->tg_timer);
-+	data->tg_timer = 0;
-+
-+	ct = btd_device_get_service(dev, AVRCP_REMOTE_UUID);
-+	tg = btd_device_get_service(dev, AVRCP_TARGET_UUID);
-+
-+	/* Both AVRCP roles share AVCTP. Wait for either pending request. */
-+	if (policy_state(ct) == BTD_SERVICE_STATE_CONNECTING ||
-+			policy_state(tg) == BTD_SERVICE_STATE_CONNECTING)
-+		return NULL;
-+
-+	if (policy_state(tg) == BTD_SERVICE_STATE_CONNECTED)
-+		return tg;
-+
-+	if (policy_state(ct) == BTD_SERVICE_STATE_CONNECTED)
-+		return ct;
-+
-+	/* A later standalone AVRCP connection is a separate session. */
-+	data->a2dp_lost = false;
-+	return NULL;
-+}
-+
-+static gboolean policy_release_avrcp(gpointer user_data)
-+{
-+	struct policy_data *data = find_data(user_data);
-+	struct btd_service *service;
-+
-+	data->avrcp_release = 0;
-+	service = prepare_avrcp_release(data);
-+
-+	if (service) {
-+		data->a2dp_lost = false;
-+		policy_disconnect(data, service);
-+	}
-+
-+	return G_SOURCE_REMOVE;
-+}
-+
-+static void policy_check_avrcp(struct policy_data *data)
-+{
-+	if (!data || !prepare_avrcp_release(data) || data->avrcp_release)
-+		return;
-+
-+	/* AVRCP still uses the session after reporting CONNECTED. */
-+	data->avrcp_release = g_idle_add_full(G_PRIORITY_DEFAULT_IDLE,
-+				policy_release_avrcp, btd_device_ref(data->dev),
-+				(GDestroyNotify) btd_device_unref);
-+}
-+
- static void policy_clear_grace_timer(struct policy_data *data)
- {
- 	if (data->grace_timer > 0) {
-@@ -330,6 +411,8 @@ static bool policy_connect_sink(gpointer user_data)
- 	if (service != NULL)
- 		policy_connect(data, service);
- 
-+	policy_check_avrcp(data);
-+
- 	return FALSE;
- }
- 
-@@ -343,6 +426,17 @@ static void policy_set_sink_timer(struct policy_data *data)
- 							data, NULL);
- }
- 
-+static struct policy_data *policy_a2dp_data(struct btd_device *dev,
-+					struct btd_service *control,
-+					btd_service_state_t state)
-+{
-+	/* A retry may outlive the corresponding AVRCP role. */
-+	if (state == BTD_SERVICE_STATE_UNAVAILABLE)
-+		return find_data(dev);
-+
-+	return control ? policy_get_data(dev) : NULL;
-+}
-+
- static void sink_cb(struct btd_service *service, btd_service_state_t old_state,
- 						btd_service_state_t new_state)
- {
-@@ -351,11 +445,10 @@ static void sink_cb(struct btd_service *service, btd_service_state_t old_state,
- 	struct btd_service *controller, *hs;
- 
- 	controller = btd_device_get_service(dev, AVRCP_REMOTE_UUID);
--	if (controller == NULL)
-+	data = policy_a2dp_data(dev, controller, new_state);
-+	if (!data)
- 		return;
- 
--	data = policy_get_data(dev);
--
- 	switch (new_state) {
- 	case BTD_SERVICE_STATE_UNAVAILABLE:
- 		if (data->sink_timer > 0) {
-@@ -378,13 +471,6 @@ static void sink_cb(struct btd_service *service, btd_service_state_t old_state,
- 				data->sink_timer = 0;
- 			}
- 		}
--
--		if (data->ct_timer > 0) {
--			timeout_remove(data->ct_timer);
--			data->ct_timer = 0;
--		} else if (btd_service_get_state(controller) !=
--						BTD_SERVICE_STATE_DISCONNECTED)
--			policy_disconnect(data, controller);
- 		break;
- 	case BTD_SERVICE_STATE_CONNECTING:
- 		break;
-@@ -513,6 +599,8 @@ static bool policy_connect_source(gpointer user_data)
- 	if (service != NULL)
- 		policy_connect(data, service);
- 
-+	policy_check_avrcp(data);
-+
- 	return FALSE;
- }
- 
-@@ -535,11 +623,10 @@ static void source_cb(struct btd_service *service,
- 	struct btd_service *target;
- 
- 	target = btd_device_get_service(dev, AVRCP_TARGET_UUID);
--	if (target == NULL)
-+	data = policy_a2dp_data(dev, target, new_state);
-+	if (!data)
- 		return;
- 
--	data = policy_get_data(dev);
--
- 	switch (new_state) {
- 	case BTD_SERVICE_STATE_UNAVAILABLE:
- 		if (data->source_timer > 0) {
-@@ -562,13 +649,6 @@ static void source_cb(struct btd_service *service,
- 				data->source_timer = 0;
- 			}
- 		}
--
--		if (data->tg_timer > 0) {
--			timeout_remove(data->tg_timer);
--			data->tg_timer = 0;
--		} else if (btd_service_get_state(target) !=
--						BTD_SERVICE_STATE_DISCONNECTED)
--			policy_disconnect(data, target);
- 		break;
- 	case BTD_SERVICE_STATE_CONNECTING:
- 		break;
-@@ -640,6 +720,8 @@ static void controller_cb(struct btd_service *service,
- 	case BTD_SERVICE_STATE_DISCONNECTING:
- 		break;
- 	}
-+
-+	policy_check_avrcp(data);
- }
- 
- static void target_cb(struct btd_service *service,
-@@ -689,6 +771,8 @@ static void target_cb(struct btd_service *service,
- 	case BTD_SERVICE_STATE_DISCONNECTING:
- 		break;
- 	}
-+
-+	policy_check_avrcp(data);
- }
- 
- static void reconnect_reset(struct reconnect_data *reconnect)
-@@ -784,11 +868,14 @@ static void service_cb(struct btd_service *service,
- 						void *user_data)
- {
- 	struct btd_profile *profile = btd_service_get_profile(service);
-+	struct btd_device *dev = btd_service_get_device(service);
- 	struct reconnect_data *reconnect;
-+	bool sink = g_str_equal(profile->remote_uuid, A2DP_SINK_UUID);
-+	bool source = g_str_equal(profile->remote_uuid, A2DP_SOURCE_UUID);
- 
--	if (g_str_equal(profile->remote_uuid, A2DP_SINK_UUID))
-+	if (sink)
- 		sink_cb(service, old_state, new_state);
--	else if (g_str_equal(profile->remote_uuid, A2DP_SOURCE_UUID))
-+	else if (source)
- 		source_cb(service, old_state, new_state);
- 	else if (g_str_equal(profile->remote_uuid, AVRCP_REMOTE_UUID))
- 		controller_cb(service, old_state, new_state);
-@@ -798,13 +885,23 @@ static void service_cb(struct btd_service *service,
- 			g_str_equal(profile->remote_uuid, HSP_HS_UUID))
- 		hs_cb(service, old_state, new_state);
- 
-+	if (sink || source) {
-+		if (new_state == BTD_SERVICE_STATE_CONNECTED)
-+			policy_get_data(dev)->a2dp_lost = false;
-+		else if (old_state == BTD_SERVICE_STATE_CONNECTED)
-+			policy_get_data(dev)->a2dp_lost = true;
-+
-+		if (new_state == BTD_SERVICE_STATE_DISCONNECTED ||
-+				new_state == BTD_SERVICE_STATE_UNAVAILABLE)
-+			policy_check_avrcp(find_data(dev));
-+	}
-+
- 	/* Cancel grace timer if an audio profile connected naturally.
- 	 * Only A2DP connectivity cancels the timer: a non-audio profile
- 	 * (HFP, HID, etc.) may connect after the security block window
- 	 * without resolving the A2DP failure the timer is meant to catch.
- 	 */
- 	if (new_state == BTD_SERVICE_STATE_CONNECTED) {
--		struct btd_device *dev = btd_service_get_device(service);
- 		struct policy_data *data = find_data(dev);
- 
- 		if (data && data->grace_timer > 0 &&
+
+--===============5030065782127827546==--
