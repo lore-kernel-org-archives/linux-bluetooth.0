@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.88.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.90.196
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798075870;
-	b=YQmQsNAS/hLuI7GiK+l7lurXW/Fv8TQS6YygHDSjbO/kQu2Mq4mpePzmVJj1gjGR9UTB
-	 t73qZV1WQrcWJksoqKuSpLCnh3gRkYqnM85duFD2Lu2rSL8a3bx7Y6qRYj70LXknp3N3X
-	 SSMGA8GuNulM5f1SLr9RWLMIy8shYrf0lrelCqfBSSD0Y6n9AGELO7IZTsAuACG8CruV2
-	 9vHmSSsS4WL2hiFEVk8xZtgGWYHObW4w3cVSzxyIxrrBgkm5y1DcVhbWVRIcqsMsH5Ypa
-	 pFMZJgkBWsC1DR1b9KrYhWVmVIbjCxX59AbA0OkDX8gqRNqTm+BHMbmxKajtToPgS8w==
+	t=1798075872;
+	b=jSPX9rXU/jVKz7Ji1ixGgC4OiyKR+zI9KvgIGLoLOKZrJOrRKB2Mw0O0EZiUFNkNGNTQ
+	 JEoPbqxhk2aJ2n7whAN13Das17n26xjZs0HnX8+1FFC3ebFdQa4n9UpixmJtk1IDCOV3k
+	 ySfdJqdQHg5MZmT0KqB57/npCGoMDnu3WmqW+AG1iquRLMiNS2qsV/y5Jihe1K7qEp+vA
+	 aCYSCAomUrDWiqIN+BMwugS6znLZ4IQyefmIvtPigCl20z0o3km1D+11kWNmn9w9QDI6X
+	 ViKj4vFEZNa57bYA2AbFJy6D0fB2JyU2pFLKHTzQN+ISuACZw3aHIyphnARzv8kqJ7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798075870;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798075872;
 	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
 	 mail-alias-created-date:Received:From:To:Subject:Date:Message-ID:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 MIME-Version:X-Authority-Info-Out:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
-	bh=TfKpEL/sV+9yOqRKirIBtmFHbzrpKtNouXEj3io4Fsw=;
-	b=fCFeLXbPU3C7pRogFdc0/OdwmSRu5AyjqKLmZce3JWNfk8WkYGzF9hSR44jOQBW8dCGX
-	 i1pNvzxg5mkHch0Po7DgjNvyiXH9TukqcAV6bmlMfE2jO5IVseyr1XTLH28nEvFtBSvmm
-	 JeYMiFeekw+CSXuQXdRCdnhez26hH8GIjBGAHFi6FiGlpsWqzN2qAcc4ZIIIHSrdtZpAl
-	 EWBPVQCugCA6eDVMD0w0zDI9w2XLOK1DyuV0j9hZJu5fw93CfYxcjkVY8TqTaMUvxIfJh
-	 j7OIuC3NundEmIDpT/jlWofobu3SN7NRzCfcTBi3OiYmAoL4dzq9G+b85QNqJUcwfNQ==
+	bh=SHBX7ThL9x1H1+VSUqdgOU+Uc+mEiPR/T7Za0YMG1vI=;
+	b=smWZwyHY8DbryPt6ztfD+J4wDRcyNC6AbZmYawM1Y/uecT6b9CWK7arIvdV7qtqwXfe5
+	 DigpUlhg0uh9MzHRmgvSK2b/jFhHYOf9Xn7W7x4nHyY6xAiSsooyImBwoGQ0m/m4fTDFl
+	 sOcr99hASLjFKZqR0e36c+CSCpzLKjt6U2Q09M2yOY7cio4/Iw0rgWJI/LiEyWEB3V00C
+	 kttRSD+wsgyEdJgRHLGk8ePQmyrpNXcq4Yql9nkBPVRa+EsRVGUpbNU1Bg+fldXEVANkg
+	 ckRGAOktZGAzLRuAHGy4QE4HzIrSofwd88gIpBpxMfStUPXDq/hqK0IeNAuDeoimJJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=txemaleon.com;
 	spf=pass smtp.mailfrom=txemaleon.com;
-	dkim=pass header.d=txemaleon.com header.i=@txemaleon.com header.a=rsa-sha256 header.s=sig1 header.b=vHA3PaDQ;
-	arc=none smtp.remote-ip=57.103.88.77
-Received: from outbound.ci.icloud.com (ci-2007h-snip4-4.eps.apple.com [57.103.88.77])
+	dkim=pass header.d=txemaleon.com header.i=@txemaleon.com header.a=rsa-sha256 header.s=sig1 header.b=UC5N1vo5;
+	arc=none smtp.remote-ip=57.103.90.196
+Received: from outbound.ci.icloud.com (ci-2006g-snip4-5.eps.apple.com [57.103.90.196])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EDEC606A31A
-	for <linux-bluetooth@vger.kernel.org>; Thu, 24 Dec 2026 01:31:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EDEC606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F9E7606A31A
+	for <linux-bluetooth@vger.kernel.org>; Thu, 24 Dec 2026 01:31:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F9E7606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=txemaleon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=txemaleon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=txemaleon.com header.i=@txemaleon.com header.a=rsa-sha256 header.s=sig1 header.b=vHA3PaDQ
+	dkim=pass (2048-bit key, unprotected) header.d=txemaleon.com header.i=@txemaleon.com header.a=rsa-sha256 header.s=sig1 header.b=UC5N1vo5
 Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-central-1k-60-percent-4 (Postfix) with ESMTPS id 7C67C1800216
-	for <linux-bluetooth@vger.kernel.org>; Thu, 24 Dec 2026 01:31:07 +0000 (UTC)
-X-ICL-RepId: 01a2a5ac-610e-79ee-90d0-5490422305a5
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=txemaleon.com; s=sig1; t=1798075869; x=1829611869; bh=TfKpEL/sV+9yOqRKirIBtmFHbzrpKtNouXEj3io4Fsw=; h=From:To:Subject:Date:Message-ID:Content-Type:MIME-Version:x-icloud-hme; b=vHA3PaDQGh6ExIwoAiVRegkZARn+t2hBWM1+w7a0tyRd8+IfRxUN45VchXDE6RtHkCwGRYJ+MMegA7oEWMXJNzMcunu6SwkDTImesFOE/DDpF7K5NACUSZoh8zfX8wJ8CXXWxAG3lqTs3fpw4EujYA8HFzdcek0hKt4K1Wq3iWHJtweT4SP1KneLiTdeFCaaijfLuXIE8ivOwPB065x2RzGt2LyC5VXeL53Bx8fDT14La5k8OEF9k/p/84LLVtwt8xswwkblGFKWYaicKA3+HaEWbBIvG49C23Qqpxt3sYm9lVSF52JZJ5ES9hi6Nba9rJ7FN0s0VnBn2Zi7xJP5Zw==
+	by p00-icloudmta-asmtp-us-central-1k-10-percent-0 (Postfix) with ESMTPS id 7A8281800291
+	for <linux-bluetooth@vger.kernel.org>; Thu, 24 Dec 2026 01:31:10 +0000 (UTC)
+X-ICL-RepId: 01a2a5ac-6cea-706e-9306-bb089e6ee9b3
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=txemaleon.com; s=sig1; t=1798075871; x=1829611871; bh=SHBX7ThL9x1H1+VSUqdgOU+Uc+mEiPR/T7Za0YMG1vI=; h=From:To:Subject:Date:Message-ID:Content-Type:MIME-Version:x-icloud-hme; b=UC5N1vo5TiZXjT3CuThrzPevpwiOi2scMQc60BjRt9W6i5FTm6ULtozhrTNdRtm8ZzZWmP/mNjRL84rfFsd/VNo+ae4F7ZaxPmTF8z2JmOgvCc7nzCe+fuH88/QjJlHPgpjjoEiO4D6uVSIQrT/iDY4xRCIEvaxO9XL00E+JIhkFexQwuH6qRAuXmvZuN+E7aFelNF9zlVDGePPcGDcIBgh7mvMsfQfy+eBoWUaCM465ivFr/rXmOVydPRS6PoqwxrAkJZ6IhFt2zGWV6cuPHC5D748bug9UAFhmdc0vvVSiQL5iX3xX2PUMJ9LGOuLyCWDZ18VqlGbWpnMr+96PyQ==
 mail-alias-created-date: 1322136416000
 Received: from [127.0.0.1] (unknown [17.57.156.36])
-	by p00-icloudmta-asmtp-us-central-1k-60-percent-4 (Postfix) with ESMTPSA id 75F4718001E6
-	for <linux-bluetooth@vger.kernel.org>; Thu, 24 Dec 2026 01:31:06 +0000 (UTC)
+	by p00-icloudmta-asmtp-us-central-1k-10-percent-0 (Postfix) with ESMTPSA id B65D11800238
+	for <linux-bluetooth@vger.kernel.org>; Thu, 24 Dec 2026 01:31:09 +0000 (UTC)
 From: Txema =?utf-8?q?Le=C3=B3n?= <soy@txemaleon.com>
 To: linux-bluetooth@vger.kernel.org
-Subject:
- [PATCH BlueZ v4 1/3] avrcp: Complete pending connections on session loss
-Date: Thu, 24 Dec 2026 02:30:43 +0100
+Subject: [PATCH BlueZ v4 2/3] a2dp: Keep the other stream's setup on abort
+Date: Thu, 24 Dec 2026 02:30:44 +0100
 Message-ID:
- <179807584231.3673799.13354916749663154525.bluez-v4-1@txemaleon.com>
+ <179807584232.3673799.10845160483609710879.bluez-v4-2@txemaleon.com>
 In-Reply-To:
  <179807584231.3673799.6263663728024223291.bluez-v4-0@txemaleon.com>
 References:
@@ -69,76 +68,78 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Authority-Info-Out: v=2.4 cv=JvRkP84C c=1 sm=1 tr=0 ts=6b2c75db
+X-Authority-Info-Out: v=2.4 cv=crQOAF4i c=1 sm=1 tr=0 ts=6b2c75de
  cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
  a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=M51BFTxLslgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=AZoGnDOZhPiq548KR6q9:22
- a=CDQGe5fn93Z7WzS2Hg05:22 a=NEAV23lmAAAA:8 a=CXRxZXGQZloJV1Qx_6EA:9
+ a=M51BFTxLslgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=fajnDIswKVxD1YtQT70F:22
+ a=x1C4zziCqCbxjpHT2gcQ:22 a=NEAV23lmAAAA:8 a=CSL1YhnIq7yXF48tWEUA:9
  a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: qsVZza_8tfl5vEQWKIx4-mhszYfMEMgU
-X-Proofpoint-GUID: qsVZza_8tfl5vEQWKIx4-mhszYfMEMgU
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAwNSBTYWx0ZWRfXyECkEvf1v584
- DgNJeU8FFak4Uug500fB5jLFoXdlJVdHm1vvQB9KwGWXYUtdVZWO5ZPQwbyLdSBsuaYD0c4Ppgs
- wk5W49ECpusWkvrCWVGzanZRAcb38RM=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAwNSBTYWx0ZWRfX/ONjRDstjF/s
- FWM8BrJ43uCgsQ3x+fQFovtzuhlkJ4UuqbcEozRwemd/JyFfZX5oG8jLzY5fLOMh8kaL0I4CNNU
- zhzFeSyaxPt/9ku7F0xgPx7rcZFj56cxG8pVK4IAvmfJTX7awX0I+0PiSBJ9FzMpi13KTnwsDdt
- Sbscj3T3zHRtjNtgZsDWbrpSuOVoXLnBdL5wqnKD/QmDbnnzHUqPkACYrPT0FoSTPsewLXinGVS
- NNIit50fmj6X4X8UgKtWKSIX5CVGZvvyDV5Pd/Tx5YqJeY9w+y73oTxM+U+FiopiZA+U8kC4CMR
- R3vYsYIhPGSWCvk2RxX6rHQWurz0Imz3dhrJor2IWIvbgknTpYOxzPYipbzOvM=
-X-JNJ: AAAAAAABxvPLD1dXGc+FezVFRkGuoeiZnqn0wwrPs3WvGfo0A0YTHSHLlCinvzaU/zQtDs
- P6X2Qti4X8c9Od18fWEP5ZXkvplcqSnO8V0zze2+UiUP5HhIEcDFeJpk+LBQcUx5PJY//n
- Fn6M67GTYMj/LRbZDjJbxqcI51MOrEsNHxGYg0+fEplW7plh5d0+V2doyzZzrOB+XjlMm+
- E33rBEceE5yWady0zhbfw+oNjGlFnO0tDdG3GurM6Yv7jYMmbv6mVr1s5NBiKGGzwokjxG
- YdlrdFwUEi5KgwgShcRpKXInGtJIfmIaiAf8cd1UknzQ1UeC6O5aiLGdch8G7pmXACcNp/
- ClDC2WHJedN872RuSdWbmYCc88GejEyFdaT/lcstCv2sKcnOX2MfXgBVpKSmzdwGLnNWHl
- c+tDGZvZTYwSmcliRtxvZilKTxYxXDqyG7Fe2M3nYJc04SQzSzNvy9fHyIpO7sapjHpiPc
- n3mM3wOwjdu/FNzf+yCi789k0xEf0w8KuBksNWiP+mqXtgoxW35vw2aXtz5ypxRPNmH7ne
- M2QGTg0pkBwBXabWHmLpQM4cdGWyYhpCv6lPmjWZHJfvJuNrT8QiEHIvKNtThyMdiXRmM3
- caHS6JeQIxf7HuNGmLr+Mqh0OXMqwhp8JHelzjCMgalzNV9WL0P3K3lqXA38qllsyREsF8
- Ftw70f0BLyTqxcLA5dOumY4qqjSDh5w1H19cLMFv89vY1BrLdaPKL1NZhirq94GQ4LsruR
- kS+UYQE5WNju2+v+enmKmfrr4WWhH4b3d09HXyNJh7EENxQF+Q2n2fx4oUaKlYSXfX/ZGX
- tZANuJxh70I3CRf2mALR7DG4QDvDViFvKWHPUIvZ06ufV7cXp0SZrpLgBlMdJDW3XYwdxB
- ND0/9kx9Y5+UgYtbE8Id9s/hKApnnh8t0KKOz/7PV0YDYSMKsAfKI/rG1lOgNDTDKKDxqB
- 1fNwl/p+EYa6yyl5hVo648VldI0VRGWGqUPi9fdSIoTmcp5gUJDNNkT+2KYrs2x1v6Wjgb
- U3r2GYpC9DCIJuqLXcNxjsqLl4nytpkmwbZky7LD7wRjjDqwZr59vxgGW6PJA+B7ZjqD39
- fFc25V+HIW7HX2f+jPHu6KbwxsBL32F80D7gLoRuVH9cUfa4mbTbO4E7J7ZuyHU3XZeZDz
- rMpyfP6aCimKMjhSCi+VO6Un/hHedM5ymSniHuAnMa3ULuu7dV8z3Ke5Iyjt21oexjBCpD
- tA3v7klLTr0m/sK656N5/mjSH0yHkxiO+yzzkbhG+Q==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAwNSBTYWx0ZWRfX2QiNBGygrzGx
+ oNyfCls+uThiGhrv1Ax8xlptN6kYztLTJG9F57484oaBVMnPKH6tqSPFDkaYZ8Wmw2Bt+j3OTDF
+ Cusn62RtL+Pfkxuu3H7GHpxt9dT7SuY=
+X-Proofpoint-GUID: oh7FmsbDk8bAdhj8wuevxWw03Bu0e9KS
+X-Proofpoint-ORIG-GUID: oh7FmsbDk8bAdhj8wuevxWw03Bu0e9KS
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAwNSBTYWx0ZWRfX8mYp9T+E6by1
+ Z8i1V5DdO/zcqls4ZtrVgV66aBpCU0tRD/dVS5JBI+HeSxrsmhPEh9v7WpW8i5aeKP/kQncD0Gz
+ Vs10sB9lr4WdxC7zWKVWx7xIjhjd4zvH2RifVtn3ZVNxBQoozuDRi27wyjnDrY30e4eUYKka0hi
+ ucczFbCz5+2+soBME58I0U8o7LGuYkrkeyMfsOS5xY/Yrg/a9qjgDVUCap4WHNo+DNVZXn+iG4m
+ fX7zqCVTKlJAeuY7rvceAIgL+u/2/xgrqUCsBVoi97hv5aht8L6CegCHera0DZW7LEWWsj88FjX
+ L/SaQPNjGjmJf4HOGnBcaEICwXYfCOn0NKr0iG59YmXpFSTXh8HJqHvtP05lBE=
+X-JNJ: AAAAAAABVY+Z7CVngR++jJ5C/qvME55RVwaOfnmJmVrLTBEg+nXqQN5xuQvz0ly8ORiYl2
+ mes1KZmqXLYGflm0uG2YVvsuK8ORSsiYJBU4p/dOUcO4vBm9bB+JguE53HgK1x/ZzD4TNv
+ dhbBtCvZgJ3e9K9tbK1xFLujSgkae6UNsV9rCaLMGxdwCb0fvBoveP0Vz86cHOgtN+o2nz
+ uL4GpFr3lIuwGaeoftbNv5r9hrYmiwfuZOl9i7I1DjOocSUcKK37ghZKc9xz0YKkYX98K/
+ vYQL6k/XgccNTYvlx2vL8smJgPVX7tQ6E/UjQUfSHPlX3VI9eubvRHBwFCe5VLTmvHmQta
+ m2Jro7lUgRmaFV4+p2/QLqOgveDX879CWDntLqHRWKYYUhgMH1Vyg7nZ5HXHtrKGfwSs4p
+ WgQAAcGH5Ab6xgide9+AOi4sUnT1GwuinKlJtOjFLEgB5e2tXhYbynZ5loC1df8hZrOVLE
+ IR7DYEMDeTI50Am9VLsWaWO+RQUY6B5E8PxtRv1QBoLcw00uIHWuZV1Wn2z1k7O9LQsBjr
+ rQEJ9HCbOL6EjmdvlyOZWNKr/uIAv0ZxTzvx2r1MDb84ss0aaNkEz9KyViZvKCppUkp7TJ
+ WyJZgFOnGRb73ge7bz938s5kX0d2XtIbz8gkV4U20TouiAFSDy+4YB4ryC/qF4ge1xKqT/
+ mhOkrlgOAl8p3cwJhdhxG/MpkrRh8z7VVJlv7OZSl76yThhXdCY7Jr3GSCYFGSbKyblUnj
+ EzypoIBE3xsqA22noqUgCOnI9nsxwWrUehtAFduCTM06uaooICvw5+Gj4v2FqEB/VfEOI6
+ LLyKLTsIT4OQdztoBlIcLLSOYcfsC4ns08J0DB1hJ8QeTAWitTOmj5HDifcwDNsP/WyzPk
+ +5eADoofliQxWaYGqDLHSAqVmnE0uv9NUOoyIWLXtOP393XuwmlNNu5n1hWSf69Zyl5smW
+ RmxTi+A874Fwvl5nJYVhHYlhvCeOlEtsiEoKpaDeTg3fDWIYCDGM9V5basLz49JWtY+Vha
+ cSKo6u2UbJl46za9ZrYYgXcRbSZCbG095XTSuS7WOhzOlpXyQVRVqdbaVGTDGhC6f+AU2F
+ DydVpliW5MRMF3+HXM9CDLFN50E+AyVuf4DzdSfurM8rT9g18BQkG58Ib7Xk6hWxXEpN64
+ oM+i/xiaI5rvTomE6nTYKF9KpDyU/dhLX1f7miVtfe7k2FP1yKTcbpCYTaUMOhkXIxhSYa
+ V89F/IWHmYGlVw==
 
-AVCTP can go away after registering the control handler but before
-SDP completes. Checking the handler ID then leaves ConnectProfile
-waiting for a reply. Complete each role according to its service
-state so a pending caller gets the connection error.
+Removing one endpoint while the opposite A2DP role is configuring
+can drop the last reference to the pending setup. A later rejection
+then leaves that role connecting and AVRCP cannot be released.
 
-Fixes: 2048cc6a2737 ("avrcp: Defer init until service discovery completes")
+Keep the reconfiguration path, but only release a matching stream.
+On cancellation, detach the aborted stream and drop the temporary
+reference locally. The abort reply can arrive after the setup has
+been cleared or reused by a different stream.
+
+Fixes: 2934e194f3ff ("Handle new ipc messages properly and adapt the plugins.")
 Link: https://github.com/bluez/bluez/issues/2994
 Assisted-by: Codex:GPT-6
 ---
- profiles/audio/avrcp.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ profiles/audio/a2dp.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/profiles/audio/avrcp.c b/profiles/audio/avrcp.c
-index 4ccd1f784..632ab8b77 100644
---- a/profiles/audio/avrcp.c
-+++ b/profiles/audio/avrcp.c
-@@ -4579,7 +4579,8 @@ static void session_destroy(struct avrcp *session, int err)
+diff --git a/profiles/audio/a2dp.c b/profiles/audio/a2dp.c
+index d4d100986..e1f5fb8e5 100644
+--- a/profiles/audio/a2dp.c
++++ b/profiles/audio/a2dp.c
+@@ -1745,7 +1745,7 @@ static void abort_cfm(struct avdtp *session, struct avdtp_local_sep *sep,
+ 	if (!setup)
+ 		return;
  
- 	service = btd_device_get_service(session->dev, AVRCP_TARGET_UUID);
- 	if (service != NULL) {
--		if (session->control_id == 0)
-+		if (btd_service_get_state(service) ==
-+					BTD_SERVICE_STATE_CONNECTING)
- 			btd_service_connecting_complete(service, err);
- 		else
- 			btd_service_disconnecting_complete(service, 0);
-@@ -4587,7 +4588,8 @@ static void session_destroy(struct avrcp *session, int err)
+-	if (setup_reconfigure(setup))
++	if (setup_reconfigure(setup) || setup->stream != stream)
+ 		return;
  
- 	service = btd_device_get_service(session->dev, AVRCP_REMOTE_UUID);
- 	if (service != NULL) {
--		if (session->control_id == 0)
-+		if (btd_service_get_state(service) ==
-+					BTD_SERVICE_STATE_CONNECTING)
- 			btd_service_connecting_complete(service, err);
- 		else
- 			btd_service_disconnecting_complete(service, 0);
+ 	setup_unref(setup);
+@@ -3546,7 +3546,7 @@ gboolean a2dp_cancel(unsigned int id)
+ 			if (!setup->cb) {
+ 				DBG("aborting setup %p", setup);
+ 				if (!avdtp_abort(setup->session, setup->stream))
+-					return TRUE;
++					setup->stream = NULL;
+ 			}
+ 
+ 			setup_unref(setup);
