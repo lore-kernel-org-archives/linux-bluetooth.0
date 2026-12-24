@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798135739;
-	b=lagXhDbSggZSaRDLZ2lScL6BhAxxvd+tSb58Rwkxwj8SbKUzbpdT65aLf8a6TceOwqf2
-	 mHx5nE4HXrTJQ7hYox6hoaJ+w+Mj/ILQQ8d5FdBEBlb8Ttv3DhcTX9VHKQPc3l9hzGD4d
-	 JMU7TIRWZhUChUGGJlXbBUZ1R2+DGBUMgKjZjDA+F4SFdwZpZkaSMJIpfbe6DHdqPcnV2
-	 SHgAaWMSd/mFi9l2Bk+x2XE/l+5anqK40EiYNmtjtMxN4Hxwl/Z2OuZMRft2w6Z9+ccoy
-	 bolJGmyOlbRch/KSHaS9LNMYLWGnERvII5W6t8PunnX7theRHCcV3Sr7rILuaNnLYbg==
+	t=1798135751;
+	b=Ca45d81pxOEZT+uBu+s645hKcxRuRgclekZpkJhANux1jgW3xWb4mjBbmdNqkLYikkwJ
+	 Vd0Tx0cGb8P/2THv+hvkjEAquoGQe3AX2eYVpZtnxfuZRqA4R0voyTZe+hYdGM5E5/au4
+	 nHcMmghXOv9tmetNFSfODTXJIS7E9/LJTo2KYMLz/yoSxN0RWAyS0ad8r7HUi6r2+x+18
+	 xsBSTOgEZI4M5MfTMbBPN2wzXTdmS0t+1xrHcDhYQqXNqjzcYlqc/oW8+3NeakgMtz7e8
+	 Jij8sAgBGByzk58JXJ6Z3wE7PLHo0fQVjdRyXcF772BrUAmfXHVCt5NVpozT34dCmiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798135739;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798135751;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=nQGpUlqPRJ1mif/FPp8WnrsxTc3w+wBzKw1Oazp3S1s=;
-	b=K4SD311znt5CyVqZYhl46rGFaPDsoVaCz2YjuY3ofi3cWnBck66kcuEgIlUhJBdNWhhL
-	 8VwTyXQZQU7NE8zFU0lBUP7tYnIVPpmzmWE3qG5yY7z/Jt5N7K8H5+PqmmzjsN1w0xNjL
-	 43DIb96FmICq6UDTlfY0l1+V5gK4euIqjM4TDFjP+wFvTKGi1LsHlKqEyoVST+yiV/1XB
-	 UUNyQApur4mp4a9GRqUb+zv7tTM7lLcQKKsRZHFxqTVykJmwXvfp6inWL71TyfKo/Vn3N
-	 ole7NB+RK1tIw0DlRtVGyC2DKh1u4nPVLn+x0kpFuUTUijeUbi2BzjNeKCCKk0LnmCQ==
+	bh=C+FiqydzcUYHcs6zjPERkn0j3Ddge03bbVyqKGf3TsU=;
+	b=VLAhKJSl1woD+fP3gxFPaDbild5JdgSTj2HuKRWRXGO1ggPWrqDfZEjyn531BBAA3W9R
+	 kRcbc3+puGBGKD2jX7LfGjKTrOrxfIkm0oBqOn8witvBDk1PDOZNjM9RAeeBtE5f18cNV
+	 vuSjTrVxTw8bb/m+ILaAWVa2rxZTspLqmbFp/nBjaii429REJ2/NNgYa9c97Io7pxT8YA
+	 hWYh0yInp4OQSdDRQu6Z2XVP8//EwlD+YWpO9KAsEcRYo4kBo+3Scr6spyo5bSZhaiIsg
+	 m5G6Sidqhz/XD5I01NNriShtGrfdNIgzH0KQ3ILSA8sBl4rmCRuiYUFRzHlip0H1cQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=a7snv.com;
 	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=rtV+HkxB;
-	arc=none smtp.remote-ip=185.70.43.98
-Received: from mail-4398.protonmail.ch (mail-4398.protonmail.ch [185.70.43.98])
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=hHxcQ6wQ;
+	arc=none smtp.remote-ip=185.70.43.17
+Received: from mail-4317.protonmail.ch (mail-4317.protonmail.ch [185.70.43.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D129606A321;
-	Thu, 24 Dec 2026 18:08:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D129606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27CB8606A337;
+	Thu, 24 Dec 2026 18:09:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27CB8606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=rtV+HkxB
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=hHxcQ6wQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1798135736; x=1798394936;
-	bh=nQGpUlqPRJ1mif/FPp8WnrsxTc3w+wBzKw1Oazp3S1s=;
+	s=protonmail; t=1798135748; x=1798394948;
+	bh=C+FiqydzcUYHcs6zjPERkn0j3Ddge03bbVyqKGf3TsU=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=rtV+HkxBQOubUyPaca6Vd3Q3gX+JUDKXcpU0OBgmEq4oS8dpw/CGMW3AGoA7DeyJU
-	 vWjNqhUg34wzYkepPMEJnKRz4qFy3Oaoa8e5rDg4C8X5Ur1dCb7m+8R5uxHcfidkj1
-	 YQ7RSTsNen5z70LdC2wiH5cZ8Hf5zAPXSgoYNPhAE81I2DzLIkC8MWkIHefyXLlwx5
-	 g97C0azvJ7JhErZ0V3z82Icyu7Vsn1JWjL3TUN9e04DocnrCUgcFTW/XfwG4oVdw4q
-	 B7MJlDLHRMJaMjOxy6AnITUra2BJ0wpywYOVVgMC/BlLYhdv5/8KbS88Ja61UR+fvC
-	 wOxbRF542ZFYQ==
-Date: Thu, 24 Dec 2026 18:08:50 +0000
+	b=hHxcQ6wQ+Nnzc45XuzzEqigCLKhRuM+FcJgyAkFdG1SYNAer6H+sPFPBTffKZPcsx
+	 pvq8sovVeXTeMVKHizoDmJE3cAAJXG4VosbfOcdBSN9xJpa0QD1gUrDpDbzz9dHyOK
+	 pPhDSovKTJs5wyTF95Uz616cp6wpfN/G0ce54vPhAU3Vk7xtv7PmouGejE9CcveLNv
+	 ffcPkJzY4bKzdJiwevFU3TmSYexaGkeuQ3YHrbZwuKP/dgt26fs2FeWp0m8rSsciV2
+	 XwgdVx1+DXc84VUlbAOdhre86xL7Qd3+DUwbujBD6l3HrvJg6WbYSinbLcEOjfwPcp
+	 KLxfyq7uTpwnw==
+Date: Thu, 24 Dec 2026 18:08:56 +0000
 To: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
 From: Yun Wang <arsenova@a7snv.com>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev
-Subject: [PATCH 6.1.y 0/2] Bluetooth: hci_serdev: fix hang when unbinding during setup
-Message-ID: <20261224180843.4019872-1-arsenova@a7snv.com>
-In-Reply-To: <2026-12-23-1-daily-reply-0005@kernel.org>
-References: <20261215115054.4052254-1-arsenova@a7snv.com> <2026-12-23-1-daily-reply-0005@kernel.org>
+Subject: [PATCH 6.1.y 1/2] Bluetooth: hci_qca: Do not write to the serial port after it is closed
+Message-ID: <20261224180843.4019872-2-arsenova@a7snv.com>
+In-Reply-To: <20261224180843.4019872-1-arsenova@a7snv.com>
+References: <20261215115054.4052254-1-arsenova@a7snv.com> <2026-12-23-1-daily-reply-0005@kernel.org> <20261224180843.4019872-1-arsenova@a7snv.com>
 Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: 56b103a53c8e7b463e02280b1fdd69a43ae6d128
+X-Pm-Message-ID: aa7a819dc3894aaf89aea3afe080689b18ee659c
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -67,65 +67,88 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-These are the backports for 6.1.y, on top of 6.1.196.
+From: Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>
 
-6.1.196 has 21139b3ac62a ("Bluetooth: hci_serdev: Fix use-after-free in
-hci_uart_unregister_device()"). It fixes the oops I reported, but now
-unbinding hci_uart_qca while the controller setup is still running can
-hang forever. Patch 2 fixes that. Upstream it comes after ee43bade37c4
-("Bluetooth: hci_serdev: serialize flush with transmit work") and
-62fd917f6d2d ("Bluetooth: hci_serdev: stop write_work before closing the
-port"). Both need disable_work(), which 6.1.y does not have, so patch 2
-is adapted to work without them. Patch 1 keeps hci_qca from writing to
-the serial port after it is closed; 7.3 and 6.18 already have it.
+commit 4e93c65f87825e1e012bce56615320aeb123815d upstream.
 
-Tested on 6.1.196 in arm64 QEMU with KASAN and lockdep, hci_uart_qca
-bound to an emulated WCN3990 on a serdev UART. Boots that hung while
-unbinding during setup:
+hci_uart_close() closes the serdev port if HCI_QUIRK_NON_PERSISTENT_SETUP
+is set (for example, for the WCN399x family). A failed hci_dev_open_sync()
+following a successful qca_setup() calls hdev->close() but not
+hdev->shutdown(), so the port is closed while power->vregs_on is left true.
+qca_serdev_remove() then passes its power->vregs_on test and calls
+qca_power_off(), which writes to the closed port unconditionally.
 
-  Unbinds per boot                    6.1.196    with the series
-  10, at fixed delays after bind       2 of 8         0 of 8
-  14, aimed at the baudrate change     4 of 4         0 of 4
+Seen on a WCN3988 by unbinding the driver after a controller failure. The
+trace below is from a 7.0.0 based kernel, where qca_power_off() was still
+named qca_power_shutdown():
 
-Unbinding after setup works too, in 3 boots with the series: adapter up,
-adapter down, HCI socket and "ibs" debugfs file held open, and 10
-bind/unbind cycles.
+  Unable to handle kernel NULL pointer dereference at virtual address
+  0000000000000038
+  Call trace:
+   tty_set_termios+0x50/0x238 (P)
+   ttyport_set_baudrate+0x84/0xc0
+   serdev_device_set_baudrate+0x24/0x40
+   qca_power_shutdown+0x158/0x1fc [hci_uart]
+   qca_serdev_remove+0x54/0x68 [hci_uart]
+   serdev_drv_remove+0x1c/0x2c
+   device_remove+0x4c/0x80
+   device_release_driver_internal+0x1cc/0x224
+   device_driver_detach+0x18/0x24
+   unbind_store+0xb4/0xc0
 
-Unbinding during setup can leave the regulators on and print a warning
-from _regulator_put(), because setup turns them on again after the
-driver has turned them off. Before 21139b3ac62a that was so too. 6.1.196
-did not do it in my tests (0 of 15 boots), because setup fails there
-when it is interrupted; with the series setup can finish again, and the
-warning is back (15 of 15 boots). Powering off in qca_close(), as
-upstream does since 9ff5ff0b9175 ("Bluetooth: hci_qca: Fix BT not
-getting powered-off on rmmod"), makes it go away. That is not part of
-this series. A rarer warning, from _regulator_disable(), was in 1 of 15
-boots both with and without the series.
+Check HCI_UART_PROTO_READY, which hci_uart_close() clears in the same place
+it closes the port, before writing to it. The regulator disable is left
+unconditional so the controller is still powered down.
 
-The older use-after-free I mentioned on December 15 is still there:
-qca_serdev_remove() powers the chip off while setup may be reopening the
-port. KASAN reported it in 1 of 15 boots without the series and in 0 of
-15 with it. Michael McAllister's pending series "Bluetooth: qca: Power
-off WCN3950 safely" (v4) [1] fixes it.
+The dangling serport->tty that turns this into a use-after-free is
+addressed in a separate patch.
 
-The backports and the tests were done with the help of an AI assistant
-(Claude).
+Fixes: fa9ad876b8e0 ("Bluetooth: hci_qca: Add support for Qualcomm Bluetoot=
+h chip wcn3990")
+Signed-off-by: Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+[ Keep qca_power_shutdown() as it is here, where the serial writes and
+  qca_regulator_disable() share one switch case. ]
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: Yun Wang <arsenova@a7snv.com>
+---
+ drivers/bluetooth/hci_qca.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-[1] https://lore.kernel.org/all/179571958163.81221.3368253997777320112.wcn3=
-950-poweroff-v4-0@michaelmcallister.org/
-
-Ibrahim Abdelkader (1):
-  Bluetooth: hci_qca: Do not write to the serial port after it is closed
-
-Michael McAllister (1):
-  Bluetooth: hci_serdev: Unregister HCI before freeing the TX buffer
-
- drivers/bluetooth/hci_qca.c    | 14 ++++++++++----
- drivers/bluetooth/hci_serdev.c | 18 ++++++++++++++----
- 2 files changed, 24 insertions(+), 8 deletions(-)
-
-
-base-commit: bba45698ca6fbf59c8640ade52f99d6085ef2b71
+diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
+index 5881ecd74d88..be3c6c37ac3b 100644
+--- a/drivers/bluetooth/hci_qca.c
++++ b/drivers/bluetooth/hci_qca.c
+@@ -2081,8 +2081,8 @@ static void qca_power_shutdown(struct hci_uart *hu)
+ =09enum qca_btsoc_type soc_type =3D qca_soc_type(hu);
+ =09bool sw_ctrl_state;
+=20
+-=09/* From this point we go into power off state. But serial port is
+-=09 * still open, stop queueing the IBS data and flush all the buffered
++=09/* From this point we go into power off state. But serial port may
++=09 * still be open, stop queueing the IBS data and flush all the buffered
+ =09 * data in skb's.
+ =09 */
+ =09spin_lock_irqsave(&qca->hci_ibs_lock, flags);
+@@ -2103,8 +2103,14 @@ static void qca_power_shutdown(struct hci_uart *hu)
+ =09case QCA_WCN3990:
+ =09case QCA_WCN3991:
+ =09case QCA_WCN3998:
+-=09=09host_set_baudrate(hu, 2400);
+-=09=09qca_send_power_pulse(hu, false);
++=09=09/* Both of these write to the serial port which may have
++=09=09 * already been closed by hci_uart_close(), which closes
++=09=09 * the port if HCI_QUIRK_NON_PERSISTENT_SETUP is set.
++=09=09 */
++=09=09if (test_bit(HCI_UART_PROTO_READY, &hu->flags)) {
++=09=09=09host_set_baudrate(hu, 2400);
++=09=09=09qca_send_power_pulse(hu, false);
++=09=09}
+ =09=09qca_regulator_disable(qcadev);
+ =09=09break;
+=20
 --=20
 2.98.0
 
