@@ -1,47 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798187063;
-	b=0ESYPJF2F20I86TSy7KCamd+mu1UCSghON9nsi9xxeddwkMqOs21tjX2sz978S90QjyW
-	 5K3g0a1aPrQJSrGZPVEyaYVtAU37KDCelTwdre+zQ5lOwUWwRuOv/ZEcAWSGt6a27YIQN
-	 nvVSNPXuMB/toN0W/5YxmZzbOxxsVhP7Bj7tRv1zxX9bOMFFf0l5r6ahEJoRBdaTFSgHw
-	 KxpLjm8NTnZV4pEtKK8iRr47T+5mEKWWWG27F3URwU+8JTcQNeHoiIeL+dvfIf4p9BiPH
-	 Ge7sbMvLseTcoApajJ2P9axBcepotc01qd29lXkeRi1EaWFkfcdzrKW2iJDTtUmTWGg==
+	t=1798187115;
+	b=hRjBB0G/zc4SVrgqGUWyn/OcpraaE9c7CKzhypYsVfmYByz0yM9ChcKcfvs8y48tUy3Z
+	 oH0hCyNzIr9Rn+lsSFrlvWSCbAOa3g3LOyFVWolwGUyt8sXqKILWoSXUs1Tp2HCmQ9wHh
+	 24ggtLDgEuQV8bvTehsoDJ7NhiuH9PxxEbpzcAAT5d5WnGl9zEfs5m3xD3yZ8twr4hhA7
+	 xmjJEu7Vq67iHojxXTsvFGjVhTAXMmrybWmBbufVQY/yOTLd24wB27dtvC3GFU3Srl729
+	 2tk6aTzJ7gYzrfXLL2dqXE4hark19K61zXeTtfe3bUtSPPWXBlV+THCax0z3h1zllpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798187063;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pNQySRPotJidM2F0ebVlcu1u+N3GpB9QHaYfMHWPLWs=;
-	b=endqNV0LTzVp7O0hKc3uC/UpQHqbwajYBf1DiUhUH4r7zZUHb0awoRi26JayPCc2ajoA
-	 3XHLfr5ulf0aF9ezuKSUrNcNDbq5CK3k3c78aiWqK9TnFooD7U91PCGAYdxNN22HYJgcL
-	 iipM6PDlr6o9ug4zWTaUWKyLtwcmIOn/XfS3pkToQXLTCEj0kyJzBQKYoZEXqgN4g3sMx
-	 SO3J3c/hDqSLYkM7kAnxQ+bcpMtTq23QgA1mCvuwyM4LwBRs/KyVg8NpDYrXtxG/oB90Z
-	 tg+rFnv+DlPR9shNrYLtgoJ1S9oJIUG5a346GgU9BuWlbGMBjyZKsmv+qnPsZIDQ82Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798187115;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=yzrfAfZOluIOUponT4tIf5mg+2Uy+6A+vgO1aE1u5aA=;
+	b=SsDcUsYO1GM7RXY4OGfV3txDBdPZyBQcZdh5w+uapIS7vg4vcBN12nbCxGFFgSYrJ7wI
+	 iihDAwOV7EC8mJOm6No2MgH5g8bKlgbbsUc+a6ZusOHclF/XFNXtZ3hklYQc6rAnwa06M
+	 F9jgSFddxiodLYSlRNrYzStXNkwcjxRbPiPA99Z4OEV4GkoDZwBgRsHyVm1/LV9n5Dx5z
+	 ki3ppNWI+NXI+8rYf3b104TyV8uq6uoXpr+ncHhZypNfgAfIaK0+dPGjfu/J09MN/5Jk8
+	 RsY/DUTeKgGeuh9CxyV7Rd8LMVj+9x0vK4szc6dvGPDZqFwOe/9cTOaUta1U1whB++w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CwRIkSal;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nbzCqD6B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB3A8606A31A;
-	Fri, 25 Dec 2026 08:24:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC410606A31A;
+	Fri, 25 Dec 2026 08:25:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CwRIkSal
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 452021F000D9;
-	Fri, 25 Dec 2026 08:24:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nbzCqD6B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBEDA1F000D9;
+	Fri, 25 Dec 2026 08:25:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798187063;
-	bh=pNQySRPotJidM2F0ebVlcu1u+N3GpB9QHaYfMHWPLWs=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=CwRIkSalPAqJXekDJ21S2QvKQW4a8ZoRb9IdkfVrAN99iPVeai77GcvZkLrkwZVoH
-	 raG3FwXDftWh7RnzZFClo+pORt5B20ayZ/7w1oVGrzHViugLhHA4iL1cocmzIEhXRa
-	 JJU9zHQ8AREJYUQdDaXwDUYw9/Nh7nmgqD/AyEgXeHd7A3coC+btizHjZjmcQ2roMP
-	 3Q8OXcfhZaI6ISiXdNWJdsn4pLlNu8MtRwNbzTtqk/84+7CBoXYNC04LLuzWbW/tnE
-	 FAQ2dEEA/P7Bkc/xL7EA68e1ONGQtLyDj9TYtmrlWbNv590/ZfHTcpEoYTJvtdIU28
-	 BR6NsiSAts5bA==
-Message-ID: <d4f52cf8-a597-4630-9e85-6027e1cf604f@kernel.org>
-Date: Fri, 25 Dec 2026 09:24:18 +0100
+	s=k20260515; t=1798187115;
+	bh=yzrfAfZOluIOUponT4tIf5mg+2Uy+6A+vgO1aE1u5aA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nbzCqD6Blwu9OTlm97oLnXcJRa7wlxUxtV4xv+PaQ1cNqeVmg5ROhMR9QEMQN8uWg
+	 Hq3rKZXvjrNXXt6/0FK3CU+oB3FPyxGJtnlzbz7M5sVns5fniaefqzTfDJWhGjCj36
+	 ljz5sz2h/CEaMExjHFc7QYkhF1Wav17OdMn/9BKf7eQZxPkEo/XZk30ew3nhFZ3yii
+	 x3MLZpILwjcEwkQCt0FL/d/CgSOgAdsxGBvHvwuGdDpxPLvEGqpiEQ6xQI67Sanv9B
+	 tSUrirFJTOr8hDVr5Vagb7Cf1gye98kzSH+aFwjT917yFeFlS6piKWh7fgPyG9kph8
+	 sJc72kwF9yWxw==
+Date: Fri, 25 Dec 2026 09:25:12 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>, 
+	Marcel Holtmann <marcel@holtmann.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Balakrishna Godavarthi <quic_bgodavar@quicinc.com>, 
+	Rocky Liao <quic_rjliao@quicinc.com>, linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 2/2] Bluetooth: qca: add QCA6595 support
+Message-ID: <20261225-white-tarsier-of-pluck-ee6bb0@quoll>
+References: <20261225-qca6595-bt-support-v5-0-e46f548b0d61@oss.qualcomm.com>
+ <20261225-qca6595-bt-support-v5-2-e46f548b0d61@oss.qualcomm.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -51,86 +61,25 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 1/2] Bluetooth: dt-bindings: add qcom,qca6595-bt
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>,
- Marcel Holtmann <marcel@holtmann.org>,
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Balakrishna Godavarthi <quic_bgodavar@quicinc.com>,
- Rocky Liao <quic_rjliao@quicinc.com>, linux-arm-msm@vger.kernel.org,
- linux-bluetooth@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261225-qca6595-bt-support-v5-0-e46f548b0d61@oss.qualcomm.com>
- <20261225-qca6595-bt-support-v5-1-e46f548b0d61@oss.qualcomm.com>
- <20261225-sweet-therapeutic-dove-2edac7@quoll>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
- cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
- JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
- gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
- J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
- NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
- BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
- vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
- Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
- TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzSVLcnp5c3p0b2Yg
- S296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+wsGPBBMBCgA5AhsDBgsJCAcDAgYVCAIJCgsE
- FgIDAQIeAQIXgBYhBJvQfg4MUfjVlne3VBuTQ307QWKbBQJp2mE8AAoJEBuTQ307QWKbeaIP
- /ihHTkTW4KsN/DQ945JJbyu5tI0J80Wue7QyyLPglyKfhgb5cLLNPpOC8cCIJsc7+W3i2P38
- s2c1cOH6CYGE7E9ur3Vfme8NW2S2I/Z8VC7bZnzyS23wT17LrsdS/qCpx4o8U+pt/xdXDKph
- EGRYrIEmMpUWvyYzyYKGIe25FtaayIIKpq8eZYyFcp2f/sG5IkOW5uZzHPMPdcm87jU7fyuQ
- rAU2vx9r+ulUfQ/q9Z2roC/ode3l7t2pN7BCBCsUDp6JCrUyZrtT1e7EbA0ZRP3aOBNk2P2E
- DQOgJGjGdO5Yx2Y9LFtltu6JbsBJHi1syGRX3AtQYOMc4Y1WGoeZJmMlvKj2ZqqXNkcWi2DS
- IQEWB0uW6CqFsBBIMGDa+6OzdaVO/uAVXWDWml02Men3CILdI1MbVjoh8ECqYUY7OQ+JJvNN
- vnliuq5WM3Ghd3jg/LZZrxXjdIginRHFQCjIJYLKpLZWm1/iDFedcfzqRNYmTtqscdCNHW41
- oT3Z7BmO9xwdjuwBS6nmS6JJwkbf5Ot2QR4pB/DRU7ZwjT1qHe+9r9gF32wXVQatHNGK/VVu
- sfwOnkdxCWkp/qb2gdQRmZh+SedStWshigH6sNfuHBloF/q+hjMRc8b2m326OZdrbSHwY1Sz
- vti8Hn7n8NjdHO9LKB7BIdjkA9DA5WsqOuVCzsFNBFVDXDQBEADNkrQYSREUL4D3Gws46JEo
- Z9HEQOKtkrwjrzlw/tCmqVzERRPvz2Xg8n7+HRCrgqnodIYoUh5WsU84N03KlLueMNsWLJBv
- BaubYN4JuJIdRr4dS4oyF1/fQAQPHh8Thpiz0SAZFx6iWKB7Qrz3OrGCjTPcW6eiOMheesVS
- 5hxietSmlin+SilmIAPZHx7n242u6kdHOh+/SyLImKn/dh9RzatVpUKbv34eP1wAGldWsRxb
- f3WP9pFNObSzI/Bo3kA89Xx2rO2roC+Gq4LeHvo7ptzcLcrqaHUAcZ3CgFG88CnA6z6lBZn0
- WyewEcPOPdcUB2Q7D/NiUY+HDiV99rAYPJztjeTrBSTnHeSBPb+qn5ZZGQwIdUW9YegxWKvX
- XHTwB5eMzo/RB6vffwqcnHDoe0q7VgzRRZJwpi6aMIXLfeWZ5Wrwaw2zldFuO4Dt91pFzBSO
- IpeMtfgb/Pfe/a1WJ/GgaIRIBE+NUqckM+3zJHGmVPqJP/h2Iwv6nw8U+7Yyl6gUBLHFTg2h
- YnLFJI4Xjg+AX1hHFVKmvl3VBHIsBv0oDcsQWXqY+NaFahT0lRPjYtrTa1v3tem/JoFzZ4B0
- p27K+qQCF2R96hVvuEyjzBmdq2esyE6zIqftdo4MOJho8uctOiWbwNNq2U9pPWmu4vXVFBYI
- GmpyNPYzRm0QPwARAQABwsF2BBgBCgAgAhsMFiEEm9B+DgxR+NWWd7dUG5NDfTtBYpsFAmna
- YUkACgkQG5NDfTtBYptX+BAApg32CkxwNucNEi8WfWA8oKkW0y8YDuY6ORMo9FWNGiT/OTy0
- vyJrLocrpn86zwfjVp+eCrssPYh8eqJfnWqmYv6ACQtHPYzPZQ3mSo8H97Z01oUxITzCxpXm
- ZkLgPIqtDPcC2E3dPM/fVxcyowM8XsaMA9wcsaUYrta8toOq2b9tKcjleKMfMrm0gQ9u7wUc
- QbLkwj6TCLOwucb07GXzLTNF9PZmaDUpKAZjMjmrW+le+SFvQbhamx0rxLWPR0NWntXpbCn+
- +ACch03p/JyTBVktxFsFyCt7pTPE1kEaeuXBTe/a2D9iQvRxRW19LvuO2e59/u1wYUiH/orz
- wbIC2S4dBsPAPihL3ztOU1yE86GPyQtSE0kU+/7snnLt4QGi6PChf3t5gnNjAzjUUovO8rgI
- c+5yN5heq5loYHgK6OQ9OlHzsPHO9e9MOQcKlFycs1pyijFGzDwdNUm/SchK8iWT2QApTx4A
- K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
- n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
- qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261225-sweet-therapeutic-dove-2edac7@quoll>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261225-qca6595-bt-support-v5-2-e46f548b0d61@oss.qualcomm.com>
 
-On 25/12/2026 09:22, Krzysztof Kozlowski wrote:
-> On Fri, Dec 25, 2026 at 10:09:39AM +0800, Junlin Zhang wrote:
->> Add device tree binding documentation for the Qualcomm QCA6595
->> (Genoa) Bluetooth controller. QCA6595 is a UART-based Bluetooth
->> controller in M.2 Key-E form factor. When the PCIe device
->> (0x17CB:0x1102) is enumerated, the pwrseq-pcie-m2 driver
->> automatically creates a serdev child node; no regulator supplies
->> or enable GPIOs are needed in the Device Tree.
+On Fri, Dec 25, 2026 at 10:09:40AM +0800, Junlin Zhang wrote:
+> Add support for the Qualcomm QCA6595 (Genoa) Bluetooth controller.
+> QCA6595 is a UART-based Bluetooth controller in M.2 Key-E form
+> factor. Power sequencing is handled by the pwrseq-pcie-m2 driver.
 > 
-> Why? Device takes power from thin air?
+> The firmware uses the "gn" prefix: gnbtfw for the patch binary and
+> gnnv for the NVM configuration. The chip advertises wideband speech
+> and valid LE states capabilities.
+> 
+> Also fix a whitespace error in qca_power_off().
+> 
+> Signed-off-by: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
 
-Not mentioning that you GOT already this comment from Sashiko at v2.
-Again at v3, then v4 and v5.
-
-So you will get it now, next time at v6, v7 and every version you send,
-if you keep sending the same.
+Same comments as v4, v3 and maybe more...
 
 Best regards,
 Krzysztof
+
