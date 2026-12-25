@@ -1,85 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798185430;
-	b=Ez6xHT8QCYL1avoBlNjFX0tuVsZ7sp6SfYFsZkiVPHrYVKEGzHy5lpM6R9UYYgkIwYWQ
-	 PlIKNZ630krDHNAKV/FPdb4Y+VPefVIMsEH7mpEGmUHDpOKZULl1ZLEk4m0K3vFoHaHIs
-	 7Vvi7mwnALtKjZtWWqKA92WS+DNhWSgiC0HVB1qd8J9dIu7/fWPad0DCAckxA6dnt7a5z
-	 sK1EK3GeOyWmtBRAy7KOnOMMdqDz+ZxaKTrbDsCN69ZxFS448VwLb+GTNw588w75QbujE
-	 mRRXti7VvJbDQf7I61DJL8dE5BZNxFFtKURER3lfU0D+2ZK7WTeINtjVG+8UQfyFrSA==
+	t=1798186948;
+	b=tVhMRsgzSZv3yC+FQXjnCY9SJB6OZdA4Cgeo/NTFWsfzjUttBL9s/SjhEX2/1NSM+iKR
+	 9DpXIZt79461pM4Isx06gj5fuLFIFrbFLsMjyTbKmQ+7l5RS/ZMaXqGSlNAMjvvbsSGX8
+	 UF8n8LcxWbyovyrn0Lc6ZAa7bojru0/IHumT9KG/hrzCj7TW/5WlliQC2rcwjVZzXzLbF
+	 QtNDwKoqVJ1zdZ1PYInJkkxylww47pZYHKSQhyhRy+iOyg+WzwsCIOhobVKB9mgyquMiE
+	 S8JCWqPcCxia4psbogWR0PwpPjbKhBUMHyXknSbvxM/HXval8upT2207H+ZMmjXiexg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798185430;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=olAEMwGZHFA1V2to117Kt0Mk3UpYrYpsvBzuvshzG4w=;
-	b=jOP4GBwLP5BtCYArTeBXL1C+Fv1RFKU8/+OJQB6X/Ak/zQi3OOdWAMWR0hn5hODbTC1O
-	 DnvLOhqLsXs5z/isJ5EO63ENatGIUJjao/lnJRRV/kTt3tM8/yPavrmAIoOSwM0Huu62H
-	 LKvytHP2v/zR2au27tL5qNdl85auWIPyTuqw1uGocpS/ktp/LDKGb6nm0WMYQMktQpKWn
-	 QXk9BwoHBOCAGzY3XNse/GIrzwV6pvFFpLmMQcw6bpBduVBd/AjNvgMMVM4ksY9grtaJ+
-	 bmswCHNNz9vWiNy9kBh6mi+WK+tu6GYcKpxMksHd+vttA0Ky6eMlt0kbTwwfuxy7ylQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798186948;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=l//XqYCcoFK85sZyLfo177kNTP2OkIxshI+sRsZHFN0=;
+	b=vdpPBkH4a+sVJFW8UuJzDqpPTD0Na/4Wfbniu7haVHOA4AXyo4BU5IzcZQXauZYLswu1
+	 apzsoP80XX10Aox8H/F9H73bmGNEaSIEZOoZ9u5Ywjzoc70Yd6R4ghngUZiFRBaRHv+Dp
+	 eveVXt7/oZyje/5dOvWLHAmapNfhVXUD5CorxSbybrffoI9KKVdmle7dAqnSGIaWMQN8B
+	 cSq48TsJzY0egpLDg3nAZpLGRELTs51/U2EOWIOMm0BuNkTprvySsXkmXZsACB4EiiDsN
+	 aja3MEb5/wJBeMmAKHrkZDbYVONWq6vtSjm6YCeS0mmPPC88bu7JuIRSpySbE9RgjGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KQIpW1S3;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idq4Mlfo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE97606A31A
-	for <linux-bluetooth@vger.kernel.org>; Fri, 25 Dec 2026 07:57:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFE97606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D52CA606A31A;
+	Fri, 25 Dec 2026 08:22:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KQIpW1S3
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f71d900664so30581985ad.0
-        for <linux-bluetooth@vger.kernel.org>; Thu, 24 Dec 2026 23:57:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798185429; x=1798790229; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=olAEMwGZHFA1V2to117Kt0Mk3UpYrYpsvBzuvshzG4w=;
-        b=KQIpW1S3dpmN0l7tVbkMSQ14RQmF9l+4inM/8c9UeBXf8LINnWr5WwITgKaNnVX7XH
-         XvhahbYXhg2Bsqf4imyEeeZmyi+u5XeNQ644eYWx0rV/BUQRZhRB1elLKluODzXLRTWQ
-         lAeWV1/gTFTwjzga5eVJGL6vgOsMMHQ+uR5xjYYpFOeWcRc5pHrAPbLhMCCHGVJ5fk/n
-         6vscn9q0RmA5CyPgFdc9nE3VU54eerSwZKnYRDZyCukRCMcKwCQZoc7IIjbUX52MFjUt
-         88AH5fZd87PiZ7HPQGWxGd4xKE2liJQpWyF8lJQrBW4mKuaTmatATtNvKLZUZ5/s7eqY
-         ALDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798185429; x=1798790229;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=olAEMwGZHFA1V2to117Kt0Mk3UpYrYpsvBzuvshzG4w=;
-        b=BElH3/vYZ9GoyMCuqqzY27I7sVdfFK9KTw8kLfprA7jAKphT0Qj8NkmV6U6iGQbCDA
-         j5roXSxFnUFTC/fFZXdeFDgFBhGCtYMNQFlha3fZvCbObG+KMQOlhmgBZ7CRAdO39Woj
-         CEbKBxpJHcrBZHijJhPFs80BR0lou9/4KJKl+d3rksc33FPPD1wuVjrResrf5RLPBdg3
-         y6Xh9+bYGtSQlsAQUkxYBRGiy4bVHtwgL08PXdwIGVz0ERGYEn72PbFRC2iHydOHMmEw
-         3kVIBDnjj6TJfEzvnGMQbQDTBZe9qz21ACH0hFE6EPt1Dq/YKNhwti1rs84eoBwS0+xa
-         wXjQ==
-X-Gm-Message-State: AB4q+uH7P7j8Uo7+ahqPhgbcvixp62pBp4WO+0QVna84HqCXJcU/S6xt
-	lbteK3op+KjwMGnuhpNX5DGMYI/ISGbGtQLddVKWHeKeT/IgO300ULD8BP5F1A==
-X-Gm-Gg: AZFdTZd3mjV6Rl7NOk2RBfnggOxsg/sH1ERF9TlRtINxiSMam3e4LXIDNJ7HRf+rTVL
-	SoXo+4Ws9dwhTllPqo93roy28iCpihtDpQXsMKsha/XemIkbmgGSvCtobGMMnqq++hSYv+95ujW
-	zOtnYvJ9MOtH2bPRThCrWpn7fdmRh4aY2K5oDShmk6OxOZGUfr3M9aDTAtDtnLz/A6EaF0+IFhh
-	Mktus2Eiw0fwjT4ASCRD0E4olp9Xz3v+1N5eIBcRdESt39wnzsLKANt4p/kiRnJxO149mGYJYaw
-	GFsx0llAE1NUuHnvqSytD1jnwkTQyWh8FB51OZK1afp6K0d+E3ivGxt4h+k49c/RsIhumbvZV8b
-	gE4BRo71maVJ5YmRYcxAPKmHBolx8BSdWkOhhqpSIbFRRZFgvl5beYdqhRB6KUEPPJkUfDqLoGg
-	mikTuCR3pNg8g25PlXiJBO9cYcTrKi1X7j8mWKJgMyEQF/tP91U10VaRNGPWdeoDNVi5uIKsYUh
-	WxKvm3EDSKeu6yETQpA0Ypl98rIafeHDYD4H/gUQx8TUXq8fssCetCzqR9xXfRbz1eu+ALTl9UT
-	+PO40l0=
-X-Received: by 2002:a17:902:e54d:b0:2f5:5da4:1160 with SMTP id d9443c01a7336-2f77236153fmr115943655ad.45.1798185429218;
-        Thu, 24 Dec 2026 23:57:09 -0800 (PST)
-Received: from [172.17.0.2] ([4.246.62.230])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f727ade693sm107938225ad.12.2026.12.24.23.57.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 23:57:08 -0800 (PST)
-Message-ID: <6b2e21d4.1bdc9ea5.1ba130.5a29@mx.google.com>
-Date: Thu, 24 Dec 2026 23:57:08 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============8447159109444408719=="
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idq4Mlfo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6C8D1F000D9;
+	Fri, 25 Dec 2026 08:22:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798186948;
+	bh=l//XqYCcoFK85sZyLfo177kNTP2OkIxshI+sRsZHFN0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=idq4Mlfon5/EURt6dK14wmQwIPMmZZSV8HpKxI+0phsqqfNlSiOh71Tl9uztZGbrN
+	 76WGHYdlmnuIreoPSvz9Z6mC8qcgM980ejoSgYW4GsYPy9345Ro29Q/43EDkZw0/AV
+	 rBd2OspTEfby6kQe4OqxlmpuEvtXIAGOpu0ew2uWujORSshiyvih7uuGUGX36jotcl
+	 TBGNbiiL0TX2VFNz63BUwDF5H8Qu7MlfF1VZ7YGwyO7l97y0GLShrP3sMQqmZypmj2
+	 ygACZVVAT4wrL+En2wdviyR7aEZDG+8NbiUQQoVIZPmQny4uSdhk4cSpihRvFPHZGo
+	 5mHpZCZs1jSow==
+Date: Fri, 25 Dec 2026 09:22:25 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>, 
+	Marcel Holtmann <marcel@holtmann.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Balakrishna Godavarthi <quic_bgodavar@quicinc.com>, 
+	Rocky Liao <quic_rjliao@quicinc.com>, linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 1/2] Bluetooth: dt-bindings: add qcom,qca6595-bt
+Message-ID: <20261225-sweet-therapeutic-dove-2edac7@quoll>
+References: <20261225-qca6595-bt-support-v5-0-e46f548b0d61@oss.qualcomm.com>
+ <20261225-qca6595-bt-support-v5-1-e46f548b0d61@oss.qualcomm.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,72 +61,94 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, junlin.zhang@oss.qualcomm.com
-Subject: RE: Add QCA6595 Bluetooth support
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 In-Reply-To: <20261225-qca6595-bt-support-v5-1-e46f548b0d61@oss.qualcomm.com>
-References: <20261225-qca6595-bt-support-v5-1-e46f548b0d61@oss.qualcomm.com>
-Reply-To: linux-bluetooth@vger.kernel.org
 
---===============8447159109444408719==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Fri, Dec 25, 2026 at 10:09:39AM +0800, Junlin Zhang wrote:
+> Add device tree binding documentation for the Qualcomm QCA6595
+> (Genoa) Bluetooth controller. QCA6595 is a UART-based Bluetooth
+> controller in M.2 Key-E form factor. When the PCIe device
+> (0x17CB:0x1102) is enumerated, the pwrseq-pcie-m2 driver
+> automatically creates a serdev child node; no regulator supplies
+> or enable GPIOs are needed in the Device Tree.
 
-This is automated email and please do not reply to this email!
+Why? Device takes power from thin air?
 
-Dear submitter,
+> 
+> Signed-off-by: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
+> 
+> diff --git a/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595-bt.yaml b/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595-bt.yaml
+> new file mode 100644
+> index 000000000000..67b0f247a7ab
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595-bt.yaml
+> @@ -0,0 +1,40 @@
+> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/net/bluetooth/qcom,qca6595-bt.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Qualcomm QCA6595 Bluetooth
+> +
+> +maintainers:
+> +  - Balakrishna Godavarthi <quic_bgodavar@quicinc.com>
+> +  - Rocky Liao <quic_rjliao@quicinc.com>
+> +
+> +description:
+> +  Qualcomm QCA6595 (Genoa) is a UART-based Bluetooth controller in M.2
+> +  Key-E form factor. Power sequencing is managed by the M.2 connector;
+> +  no regulator supplies or enable GPIOs are needed in the Device Tree.
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - qcom,qca6595-bt
+> +
+> +required:
+> +  - compatible
+> +
+> +allOf:
+> +  - $ref: bluetooth-controller.yaml#
+> +  - $ref: qcom,bluetooth-common.yaml
+> +  - $ref: /schemas/serial/serial-peripheral-props.yaml#
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    serial {
+> +        bluetooth {
+> +            compatible = "qcom,qca6595-bt";
+> +            max-speed = <3000000>;
+> +        };
+> +    };
+> ---
+>  .../bindings/net/bluetooth/qcom,qca6595-bt.yaml    | 40 ++++++++++++++++++++++
+>  1 file changed, 40 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595-bt.yaml b/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595-bt.yaml
+> new file mode 100644
+> index 000000000000..67b0f247a7ab
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595-bt.yaml
+> @@ -0,0 +1,40 @@
+> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+> +%YAML 1.2
 
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1253472/
+I don't understand this diff.
 
----Test result---
+> +---
+> +$id: http://devicetree.org/schemas/net/bluetooth/qcom,qca6595-bt.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Qualcomm QCA6595 Bluetooth
+> +
+> +maintainers:
+> +  - Balakrishna Godavarthi <quic_bgodavar@quicinc.com>
+> +  - Rocky Liao <quic_rjliao@quicinc.com>
 
-Test Summary:
-CheckPatch                    FAIL      1.84 seconds
-VerifyFixes                   PASS      0.08 seconds
-VerifySignedoff               PASS      0.08 seconds
-GitLint                       PASS      0.43 seconds
-SubjectPrefix                 PASS      0.13 seconds
-BuildKernel                   PASS      30.73 seconds
-CheckAllWarning               PASS      34.64 seconds
-CheckSparse                   PASS      37.66 seconds
-BuildKernel32                 PASS      30.46 seconds
-CheckKernelLLVM               PASS      34.01 seconds
-TestRunnerSetup               PASS      747.00 seconds
-IncrementalBuild              PASS      30.26 seconds
+Best regards,
+Krzysztof
 
-Details
-##############################
-Test: CheckPatch - FAIL
-Desc: Run checkpatch.pl script
-Output:
-[v5,1/2] Bluetooth: dt-bindings: add qcom,qca6595-bt
-WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
-#205: 
-new file mode 100644
-
-total: 0 errors, 1 warnings, 80 lines checked
-
-NOTE: For some of the reported defects, checkpatch may be able to
-      mechanically convert to the typical style using --fix or --fix-inplace.
-
-/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15125383.patch has style problems, please review.
-
-NOTE: Ignored message types: UNKNOWN_COMMIT_ID
-
-NOTE: If any of the errors are false positives, please report
-      them to the maintainer, see CHECKPATCH in MAINTAINERS.
-
-
-
-
-https://github.com/bluez/bluetooth-next/pull/1445
-
----
-Regards,
-Linux Bluetooth
-
-
---===============8447159109444408719==--
