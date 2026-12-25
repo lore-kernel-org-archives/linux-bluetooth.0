@@ -1,66 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.120
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798237561;
-	b=5I6CpH3KsDE92LdE22R9xGkUtN0c/deZ+S1+ezE61BfstHe9vT/cjbOatJ9LtilBMjJr
-	 yteI+qSpEzvap27LJJTJVRBiNjbGLRHeC6urVkG57lWSV2W7Lbn6Jozm0s3qY9WO6wy9+
-	 cpHqnE2dA1kToZl/F+BPp2tLkam1zdS3CvnHozsALMcwZPZF0y/ptjF+YzDFak7l46KbX
-	 D3k4Ku4QOwvEhLaPNLOdw+lKhDzsK9DjzymufcCUbfI0FVEW63NFvoQPCtZNANBvLLpNQ
-	 YfYo8ulUSUw3QgH3FGgL2YIZd8n2TzVqurMFNxLk2ewfKLamvappiQkJNufp1yfOtpQ==
+	t=1798239049;
+	b=xycaf2ZbkEEZ9T+RR9gi4x2UKRRNirbr+hudArKIu/kXkPfFMm8sXC3mhL9C4+cxh4ts
+	 j+yp8qHGcBnrLUHyJhW0bynKXy7gk3vGs5Nh80vaQkhcQzzB9MbvGnaAn7YJMz6lZEiT1
+	 48v3tArcmpnZ0OXTJ/AnqeAUr0Lsotxo9tcngwdBwSBNO3b04rRYTKz990y9Plr898wFq
+	 NkL/bD53rvFQRQd0Ap6ffDcABl8RsU6zjWGeOuGSmQvvFsBbHuQEVwYw8PqnB3ZCiOpzl
+	 obQUvlhmr4K8ZhTSMdfgUQnnz5uzlwySGcnvVO1iW79LoqHroWMymTtzMQHROppiRkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798237561;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=mcilwIuX+zAXEJwq+urQOD65i0+cwzUiHlsA60dczrE=;
-	b=OzvP2pNaFgc9uCpKhUBKL/4zV4McvpLW4y3ge7pa/Cewm3O+dcl6gRzvBhxFcsgosrDM
-	 xMLpvfEhOEUI7FCp1uZpKln3Kh3n3WhrNulAiDH6hw9C7OBSfxwFL0bx5V8KeWw17XSkr
-	 FqQTUS0GRHbhu3GFHfzWsUMhhNOb8V9q3G/5otwfNfZSMpxL4wVB3uaGfqmGRPuMh/D6X
-	 MT+TtXTgIMwlYX7VsMCPyyQ05hhMRgiRVRvm/7UsLeFux44Yb2dATozav9U33hj+6894p
-	 lUb/Twda5XE3ExbwyrSJA04RMzRpSgSFkNBfL1A7PmDAQtepoVhf7zUhjpj1en3Zlcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798239049;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=pR6eEXrNAzU5yGgk7sHorpRxmpAs1o0vRUJDCujuAhc=;
+	b=2d7ScPUHpNI1lRdmNscXGAG2Oi7nPPPG69ifVioHdILfzGhP8f8NSfjgFHJGl0yiiIB7
+	 aIG2LZrGsnVqE22WnRoCplOHk5owMo2v3nZa9iiykXbWV0/QkMekKTW2MxUAJanlhSd+K
+	 j8hIa3GjMl2/jphV1uWF61X08odvmYcxMwgHImN1UP4wqdpiRhVXAgVSVMBgccl8lhepW
+	 6YIeJc+N0qyjAo2FSU3KTXxPFYecj4mOJPBhWVEX9FmX/ibAPy7YtAhQr+y9J0XmQ7LwH
+	 Zvx3kgaqawQh0nIDDhs6DStK64YYKNX35tlsECIZzQi1CBBf5qF4XoIVRvQffBQgzuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqEUV61D;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=iavXpNFY;
+	arc=none smtp.remote-ip=109.224.244.120
+Received: from mail-244120.protonmail.ch (mail-244120.protonmail.ch [109.224.244.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E87A4606A31A;
-	Fri, 25 Dec 2026 22:26:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEEBA606A320
+	for <linux-bluetooth@vger.kernel.org>; Fri, 25 Dec 2026 22:50:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEEBA606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqEUV61D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAAC11F000D9;
-	Fri, 25 Dec 2026 22:25:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798237560;
-	bh=mcilwIuX+zAXEJwq+urQOD65i0+cwzUiHlsA60dczrE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jqEUV61DkAJlCm4ttf6mBGObWyaviYlVJfhRAA82kz5pXqgOKlm6jq2dyXrwWhwZN
-	 bMT9UiGyE1wF+rRMMb3IvmwAY/PPrPcDq3rod6fagPSyKBrYBSLufITNZgj6Qk1RZi
-	 8H1ndVkfBGd9Sq2BZU6bivi6OxJHarlpDUEULq/tzAmVrgjH2uVrniXcQKdrVgpBFI
-	 TmfWvUtJbPMOgXjkahahUHlR587lA+HyoSN8PP3Tk6cz1HiT7caM6tBnMtlwwAYciE
-	 4Cnksb/875YvBzZ3g6nGqL1NNYdImyd5l0pea8UilCWY7tZ9R111WjTx/cXbWr9PWh
-	 mh5lK+088/gFA==
-From: Sasha Levin <sashal@kernel.org>
-To: Yun Wang <arsenova@a7snv.com>,
-	stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
-	ZhaoJinming <zhaojinming@uniontech.com>,
-	Michael McAllister <me@michaelmcallister.org>,
-	Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>,
-	linux-bluetooth@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Zhao Li <enderaoelyther@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=iavXpNFY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1798239045; x=1798498245;
+	bh=pR6eEXrNAzU5yGgk7sHorpRxmpAs1o0vRUJDCujuAhc=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=iavXpNFYDfypCQWYJt0vQX8loZpxL8xMpLk+pW03apE1xALinjgIAFqpCd9qe9uoi
+	 pForCR1CHfEq3Ht1dciA8r8xU89n2G/TFLCVn1kNIgzFPRfYSiJTjvHFyFLHVhuSFu
+	 XAaOfTKvtfCXDVJ/zf2qLO8ifJABn0nuRhcAxyOD4l3ihcXfVe3VLWM5IqR1Babiln
+	 jDy0HVxUauAkiibsxsmAhbOtu351NV5I9/exiup2izIQW8v0GaYengz2GOrlFkNdHu
+	 DhCO5YyBlhlUtwPE9opMTRfjH4vRUk/OH6WVMCbDwFEEc+c7hYiXsvk0XNSyFr56uQ
+	 TrwowYYgDdLyA==
+Date: Fri, 25 Dec 2026 22:50:40 +0000
+To: Sasha Levin <sashal@kernel.org>
+From: Yun Wang <arsenova@a7snv.com>
+Cc: stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev, Zhao Li <enderaoelyther@gmail.com>
 Subject: Re: [PATCH 6.12.y 0/4] Bluetooth: hci_serdev: fix hang when unbinding during setup
-Date: Fri, 25 Dec 2026 17:25:48 -0500
-Message-ID: <2026-12-25-1-daily-reply-r2-0001@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261224174346.3616894-1-arsenova@a7snv.com>
-References: <20261224174346.3616894-1-arsenova@a7snv.com>
+Message-ID: <qst0RJrX7ZD-hA5F1bujqsjE9qQh3U4HSHxJsMZBAPD0hBDd5YT1JyBDAVntrYXjD8pCNTGoFFPPKSKcz8UyVp9kw9kx6M9b0kHfWvHWIRY=@a7snv.com>
+In-Reply-To: <2026-12-25-1-daily-reply-r2-0001@kernel.org>
+References: <20261224174346.3616894-1-arsenova@a7snv.com> <2026-12-25-1-daily-reply-r2-0001@kernel.org>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: 73bb8301372f902100b7a527edfb35a65ab716c7
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -70,36 +64,21 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 24, 2026 at 05:43:58PM +0000, Yun Wang wrote:
-> 6.12.123 has 21139b3ac62a ("Bluetooth: hci_serdev: Fix use-after-free in
-> hci_uart_unregister_device()"). It fixes the oops I reported, but now
-> unbinding hci_uart_qca while the controller setup is still running can
-> hang forever. Patch 4 fixes that and needs patches 2 and 3. Patch 1
-> keeps hci_qca from writing to the serial port after it is closed; 7.3
-> and 6.18 already have it.
+On Sat, Dec 26, 2026 at 06:26 AM +0800, Sasha Levin wrote:
+> Could you send a v2 of the 6.12 series that takes the hci_qca commit
+> whole first, instead of folding its hunk into patch 2?
+>
+> The 6.6 and 6.1 series wait for the 6.12 v2, since newer trees go first.
+> No need to resend them unless you change them.
 
-Thanks for the backports and the testing.
+Sorry, my fault. I'll send v2 of the 6.12 series first.
 
-Patch 2 folds in the hci_serdev.c hunk of 45e28b01e4d0 ("Bluetooth:
-hci_qca: Don't use the serdev port after a failed reopen") and leaves
-out its hci_qca.c half, so a failed reopen on 6.12 still leaves
-HCI_UART_PROTO_READY set on a closed port. 6.18 and 7.3 took that commit
-whole, as a dependency of 62fd917f6d2d ("Bluetooth: hci_serdev: stop
-write_work before closing the port").
+6.6 and 6.1 have the same problem: when reopening the port fails, KASAN
+reports a use-after-free there too. So please don't take those two series
+yet, I'll send a v2 of them after the 6.12 one.
 
-Could you send a v2 of the 6.12 series that takes the hci_qca commit
-whole first, instead of folding its hunk into patch 2?
-
-The 6.6 and 6.1 series wait for the 6.12 v2, since newer trees go first.
-No need to resend them unless you change them.
-
-I also queued 54334774f6fa ("Bluetooth: hci_serdev: serialize receive
-callbacks with protocol teardown") for 6.12, 6.6 and 6.1. It touches
-hci_uart_receive_buf() only, so your v2 can sit on top of it or beside
-it.
-
--- 
 Thanks,
-Sasha
+Yun
