@@ -1,85 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.86.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798212501;
-	b=THf4jDg9TkBClp9T/rH/PweNTDBZofPCAo81CWVQ9jWwnD+BvcjUc0VW1z8+isq28IR5
-	 GAYPJohYLJ6gvc7WSL0tUFpTaFJWthV7rIbnfFVuH62cPA4dj7DoXSuTtBnd+iWJy/Uy1
-	 E2y86Q/4I9gbzQ01VntrAk2/XUS3znWPjs7Pidmar3tk+GLORVWRfVRBkdqoz8mytiYEg
-	 l/ZZNXJ9yFGeWts54EIeRUCM886V0oMf/pVCcuc51ujMWcakS93r06Czzb/QfAd6S+/xT
-	 yp+341oNfDCsUml1toy9CZHZm2NJjqZhvBTnVXwYMzbgZbuLVRJmjSp3H9Ja9GjQ6Gg==
+	t=1798222079;
+	b=Yfq+TF/RBpltlZdtozxCTeYDCqvc4Hr5wErQrHCxl7cN4jIkJb6ptqm8fxx5pYSK3mXx
+	 6ukQUz1mzsWJXbytVzpsXuVxWwV9HGexEFXEVbwYgf601QCltg6/fGTr/RaUqBtr5Q2Vy
+	 WH+ExDCnEFZkOL656fLs/m537wypFNM1XNuNPH1Ww/UJLHqafDvjZvPWvZ7qzxCnzJXi7
+	 261MmUvYZpvPTwX82xIYnEb218daGfqJN+/RNB4BMgyRgTvmiWqIHnsj5o5hqfnpcwKqd
+	 v4iyf5fR3qIy3V9HrrSVgUOpescC9wEhjqTMuI70Wr+siPvbSg7qplK27Q4DNnG7cqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798212501;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=x2fYFBXYYwPeyC+Zq+eJSuYP3HdWGDSG1Ktkp40X48o=;
-	b=ee9dBvQ6WR+LTauck/m1pRVGtzP5sChbQpJwg07D6xJT0xwt63BBxGz9od0iyhxOvoVD
-	 YaU7FnKIHuZmhIdgClsA6BuOL1DtglI0LqCybGR40a2lhzl9qnBiBlVa07lXrc4wKomJF
-	 XHYFkznF3bnd9H+epo3cGI2baDh+ndIAddcpEMZ6R16Hm53cIxja0S5Nnjf5ScyV1OXRB
-	 tQVDqFWPCK0sXbyCkSiJ3KZA6eEVaeHA+23g8uVz1YbuTSHQ4ddRx9goGbW2Fg193Dfwq
-	 2TnumbeccZBDi9tW3ptucz+pzFcfq1gl9q/TgIxWC2lTCbHhb+6eHMYriqzuKWJ7UUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798222079;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:From:Subject:To:Content-Language:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Info-Out:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
+	bh=QAof66IxQeSgxPwsv0kR8wuxtg1Eh3nkCf+grgEn6Yw=;
+	b=BMkSwUX9fVEEcEi5zY1XPtbVIIUwp/nEwX7HMNXg+FmefVXk6l6ggy1hM7cGn3qVwUqJ
+	 kDazmlNxC66Jz4oW04qeZq0v5wUz79KvWYpn9hIqJ3uRs9eSfYtp6PJNasl34kgLmho/K
+	 xbj7CT0GfuCSsnAGt73BJwGYquj4RDD3pVn1HMMvGV54XePg02hp2jUNRzjhvwSsn4J6Y
+	 gmzr/TjIxE2k8qq2ns8wZLI1NaIcZ9Ixk0I8TOOA1ONsAlLAH3l2W9n91gNmbq+E2iku0
+	 8Bg5FyZPucWwiFx9GRVconzlw8x5ngVToTjFcovCrYT48yalVxaLzVGbin0RYIdFRUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ijFO2idq;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=tawheed.cc;
+	spf=pass smtp.mailfrom=tawheed.cc;
+	dkim=pass header.d=tawheed.cc header.i=@tawheed.cc header.a=rsa-sha256 header.s=sig1 header.b="UnKjQ/De";
+	arc=none smtp.remote-ip=57.103.86.115
+Received: from outbound.qs.icloud.com (qs-2003l-snip4-2.eps.apple.com [57.103.86.115])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F44606A31F
-	for <linux-bluetooth@vger.kernel.org>; Fri, 25 Dec 2026 15:28:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1F44606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70996606A31A
+	for <linux-bluetooth@vger.kernel.org>; Fri, 25 Dec 2026 18:07:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70996606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tawheed.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tawheed.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ijFO2idq
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ce1525052a1so1319476a12.2
-        for <linux-bluetooth@vger.kernel.org>; Fri, 25 Dec 2026 07:28:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798212500; x=1798817300; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=x2fYFBXYYwPeyC+Zq+eJSuYP3HdWGDSG1Ktkp40X48o=;
-        b=ijFO2idq9nGU/d2ezSKWadTAKMrDS9QrlQ0ddeWVm3nr9VehexJi/rXSL7CB7atYu1
-         7fBlN8KIyl92eA618tJhlN+FtJAwoth8w/YeWiqWmqTHuGIF4d5TQDW/5fkTsXz4ir7o
-         MlC/YcaEGxCzzT5jlTz+yPIB4iFzAHGYfK9YHaout7eDINyw9HwPS+hMagrWL05pNA+K
-         uLqwQmQSXifiNVih0t2xxkeI2EEVTvb82nMUobbfJ/xAY1JBB968Podvp983N9JO903j
-         HGSkG47KqtotwQxL8iu6G6aYjuo+j7jb9t898zu31NoNP8Gfx0QPGjQ0oB8g3EBXM+OM
-         JyOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798212500; x=1798817300;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=x2fYFBXYYwPeyC+Zq+eJSuYP3HdWGDSG1Ktkp40X48o=;
-        b=2GKPZ9WtxiXOjGVc/fsFyxVJ2M/fMRFa9SusocdxuzI6Vc1mZ0VP6OVKMiYdVaZWFK
-         5rzeMqp5nEAghvCW/Yt9EKVJuJXVX6b4oliGgxKQo/67QC2vqo5bDJc6KXpNpDKUXeX7
-         NRmNj9a+Ha4WBRT1vQVOkdK43G1y8/eEn/y+hpiG+iEYd+d3Lq19SJA3UkDRJy4oBxMa
-         NQzYNRr0SGfnyi4w43wZ/94r4N+/lyOJJGfnjKuowa2EiksRhUyRJ2X70jtUKCQEjeIg
-         SnAjm67FeJixps7NEDpMQ3L+jdm/hGYh9zqIIyFZ32HX6kTmz58d5bsqwk2RM4Fxsms1
-         OxKg==
-X-Gm-Message-State: AB4q+uEL8RrMuCKiZJ/DIkzuBfq87hquOeH8njUeWUETEpAyl8GN1Pzz
-	8Kx3fCpq1CU0ee7RIy5i6WnICHwGpijbiwCa7IRtlno8kl1vqTeo+dJft9mPog==
-X-Gm-Gg: AZFdTZf5KXjhZMlmpFn1sCdpSTK91qiryeFnir44040x7t8yL1MGwuOzPTPulp6ns5t
-	tN+/LwCWJyrCO8IHyFEn8cfJH1n8bPFcUKfBHqmzpTZngpWtubknz8j3JYaxEY424zYnwZRparc
-	7Lwy+5nOL2lIVyKK77uEjIEmjT3edNVgUYLT2LST2NBJNWO6b1zSdG4EN1evHyy1uA6FX1tJ+XE
-	6STb25k58QpRPMrS3qZLc9MtbBnjyysvKqZoZBrUPyD49feHhG49Zcy+O3AYkeujN7mnI6pzTgy
-	bdthPBwVgCKlhlk6oP46ciYMhdAGGCwzEBZ710x2/CKeJSF+oA5Y/VEFy4MKdjgRsQVHpTu0cD6
-	1mZmC6xHy2rXrSaGEXgk73Mq7Xzvuc0fD3s0P5Qf6/TSRXtdJdqpTZUnG35A6NMZ9Hs+KXIBZJD
-	DYIzb0mdTR4WoPkhxiK7+58sIbGkE3krpRDjdRf3jH01Cfvo6hrdh/D5BXI+llXMomSZe7mn+0Z
-	a/kYmGg1WMqYPCYYwyCttA2XErokMLZNWUu7fjsXxzWP4T4EB7uY5Hk18oMF3i9z1SAt6nLVq78
-	l/3OGF+5fS5VkkC8aHC8um6VT+A5KNXrv+hTgiDPHXARsvJfV2wFev+Jy+E1ww==
-X-Received: by 2002:a05:6a21:8b0c:b0:42a:1e28:9980 with SMTP id adf61e73a8af0-430daddce55mr10732786637.13.1798212499958;
-        Fri, 25 Dec 2026 07:28:19 -0800 (PST)
-Received: from [172.17.0.2] (ec2-3-42-157-193.us-west-2.compute.amazonaws.com. [3.42.157.193])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce44d36f221sm7175434a12.15.2026.12.25.07.28.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 07:28:19 -0800 (PST)
-Message-ID: <6b2e8b93.29f0364d.3961fb.439a@mx.google.com>
-Date: Fri, 25 Dec 2026 07:28:19 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============8912670058422084059=="
+	dkim=pass (2048-bit key, unprotected) header.d=tawheed.cc header.i=@tawheed.cc header.a=rsa-sha256 header.s=sig1 header.b=UnKjQ/De
+Received: from outbound.qs.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-2d-60-percent-6 (Postfix) with ESMTPS id 8BCF430002C9
+	for <linux-bluetooth@vger.kernel.org>; Fri, 25 Dec 2026 18:07:56 +0000 (UTC)
+X-ICL-RepId: 01a2ae63-5a2b-7422-87be-3819d2342547
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tawheed.cc; s=sig1; t=1798222077; x=1829758077; bh=QAof66IxQeSgxPwsv0kR8wuxtg1Eh3nkCf+grgEn6Yw=; h=Message-ID:Date:MIME-Version:From:Subject:To:Content-Type:x-icloud-hme; b=UnKjQ/DeTHiAchTd4JZYRrZnLghxnipm1K0Y9d0G07S7ep75Rh9i5yAaGeCCB0rucvpkF3Vd6dzGrF93ulD3LGH78I44C93v/a8NhqxW6K0Cdjuq/kyIYI/5zGMLFLvvIsFSnTV7b3lDX50qYdaq8YplWHtlXv9FVEQkj5/HQcGXO9ak+iAMiTnEekki2I6AQnqG0pjFFTjMnSKRu/xCgRreWjmyXwtJ7TRNO2WpIf3VPj2WgDvDBQtUeF5ctPH3NGS5Gk+IFOmTxIJr6GvKNNsAylZmbcvYbZ6S6jsvSXSkJ2iaMlzXO04ZRnEahdCzo8yLuw3il/ZQr1eug7t3zg==
+mail-alias-created-date: 1711150425226
+Received: from [10.0.0.97] (unknown [17.57.155.37])
+	by p00-icloudmta-asmtp-us-east-2d-60-percent-6 (Postfix) with ESMTPSA id C7D803000236
+	for <linux-bluetooth@vger.kernel.org>; Fri, 25 Dec 2026 18:07:55 +0000 (UTC)
+Message-ID: <b5af70bb-4bed-4d31-b047-f348d99642ca@tawheed.cc>
+Date: Fri, 25 Dec 2026 13:07:54 -0500
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,241 +56,172 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, rolandschober1968@gmail.com
-Subject: RE: Bluetooth: PA: Periodic advertising sockets
-In-Reply-To: <20261225121533.2049115-2-rolandschober1968@gmail.com>
-References: <20261225121533.2049115-2-rolandschober1968@gmail.com>
-Reply-To: linux-bluetooth@vger.kernel.org
-
---===============8912670058422084059==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: Tawheed Makhdoomi <_@tawheed.cc>
+Subject: [PATCH BlueZ v2 1/2] gatt-database: Restore app CCCs on reconnect
+To: linux-bluetooth@vger.kernel.org
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDA3MiBTYWx0ZWRfX2Z6PyysOM5is
+ IlURTVeB3PHPQeEB45Jp4Q6nfBSNAEuZrEO9B+HlSp9tTI8/qM8Ef8gGt1+8f+ogF2qwjkjTNpT
+ 4wCEWdosISocXR+dMhMIY8BPzBmgYmw=
+X-Authority-Info-Out: v=2.4 cv=Vs62kO2n c=1 sm=1 tr=0 ts=6b2eb0fc
+ cx=c_apl:c_pps:t_out a=bsP7O+dXZ5uKcj+dsLqiMw==:117
+ a=bsP7O+dXZ5uKcj+dsLqiMw==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
+ a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=fajnDIswKVxD1YtQT70F:22 a=66zDSPFCUvy2ELiaIz_N:22 a=VwQbUJbxAAAA:8
+ a=s4QWKuXCb4Hc8WuBfKYA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: jtS2QT_ogjFBfxQB7kRteahalynioqHV
+X-Proofpoint-GUID: jtS2QT_ogjFBfxQB7kRteahalynioqHV
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDA3MiBTYWx0ZWRfXzUB9QA7deg6N
+ GdvOZirAKeWAsVe+8aSDd2ME848SQLgS0rG4K6KLGf9viOlw+2olDYELD0KITdNm1XK+zbXSHek
+ vJXq3s6Fc45vCguU8AretShRm1oWNLJb4fOuI594InmCP96FYjv12lTUVbYU2VLbwbhsbZ+EIKC
+ y9tDnw8JICVSdJIr4UXd4bxKQ713bNFOZwmgfTlzApSjchTfH84FDgh0Y7SHLNnGhx2DDFhFzqq
+ rujEAJxraulKFlnYV48vJ0/LMLUE43wz5aDa+7V4UFc9uqiZuvc9mKmav/sOzPtX/+Wxxx66O7y
+ +IHWE1gOjD/4v/uOz63baNXvYTS/vGM7+LFgrrGxVGKTUVq8oYTznMoAF5Ncn4=
+X-JNJ: AAAAAAABlfdXTz2HfRx7nC/u2af9Fn792gFrKntliV8zi1U1A8lGL4kwHpGmX/QSZJ3e7g
+ nQIryzMCuRok8Q0a4YJs3YoOYGSq0V69O+7BqSB2qcBwFskMxS9cVc8rJuG5W8Q7JpFfOl
+ X/tc4/wyHOvBGL7CUY8sMX0LScyyfIJjAb2OTRnovRYPzc/FUq09pkg6jYY4qRJKmFfD1w
+ L/naIw9oal+pLYxqEEc1N2AX15jiZGEj+4ZAKsM2eJNoROr8Kdf+vjj757h5Q0WgsNLjD6
+ tHaXMPuPos5j/52oEFrrySkTmLmXs5/Fiy6GjRmRGdJxbgPh+mquZk4kCEBdtoNPvZpunA
+ Y954m71HMlYquk8KmdTiNXKAJsK4G0PdNAAGiJOubCnubSk2xlXLWNSLYHFXwsBwQdRe3Q
+ zvKRggpMvhqYiBVug1A6mW9TZOYirhqZ9HCHiR2eFlR8RJ+5xr0csLIsEY23W/+VlZ0PUv
+ wMOqsMSsvEQThs9cuAV+UAjzLIiIxkBjtktIfNCpR9zBKl2IO46tI+wQEUcU3swKwAXuv/
+ 4t3IfGHlKO6eTkgBwc+Uf553BpsygMbDU+AWH3AJk9uD0wxCYZIRdko4PPuz7i+/nuPCij
+ LcqvduFd5boBPtsxSXCQVI8NPp7p6MIPgHn50NdNotRhcaYyf/YLFzIQfVQcBWZ0gNa2Kf
+ cpjiJoN+hYgdiRrORdSNedVfRBvoxREGnUklifY/XfAYnYrvW1DTBY/oRSE+9V147sIDXd
+ CX32e+8vDVObpq3jPvkCw7BRnKVwE7PJUUtNdffcXkBQAR5WCDSNrU4SWKhCQ95gSltBCu
+ BAXDSg6IoV+aF0XxqfBk9SN2+/UtSS28pVDX9vBTHrz4MdVy/oHlPNYg8Cj0i+LwVHuE10
+ MwSSpdJP39FSfdqik/wlnYj1r7MuUCoohsjoNKihy3yDgLFB6foidxooLg6/lf4Zn59Lr5
+ rjv4BplA0wThJWzAOEZNmhzwdq/BIJCkfFn2UCkijO+CxHCAj2cU0dW6ZJiAMhsCGrPIB9
+ S+YHPRvwIlTo/n4oRTgMTx51MzkH9RDhFXj8r5VJ/9Yz6uagwfFBV9YTKmwuKTrOGauQJm
+ Yz/zVJweCev+i/ZrC23CvblWN4hMKRY66pXzBkzYVmnCA9pZTqdVsp0luA67E4lqklgWmY
+ cMq3wRRJjDA6UnKJca4fuTJ+gie8vbIBMEepoNc3QmlJVbecuPzFoaF11c3Z1w4SzFEHXG
+ Taz2dW0BZ5M8UNwOspzAUT0Sj/in
 
-This is automated email and please do not reply to this email!
+The CCC state of a bonded device is kept across connections, but the
+notification IO an application hands over with AcquireNotify is tied
+to the ATT bearer and closed on disconnect. A bonded client does not
+have to write its CCCs again (Core spec, Vol 3, Part G, 3.3.3.3), and
+writing an unchanged value does not reach ccc_write_cb(), so the
+application is never asked for a new IO and its notifications to that
+client stop. macOS behaves like this when it reconnects to a HID over
+GATT peripheral implemented with GattManager1: input reports stop
+until the pairing is removed.
 
-Dear submitter,
+When a bonded device connects, replay its stored CCC values for
+characteristics that use AcquireNotify, and stop counting the closed
+IO, so the application acquires one for the new bearer.
 
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1253783/
-
----Test result---
-
-Test Summary:
-CheckPatch                    FAIL      6.93 seconds
-VerifyFixes                   PASS      0.05 seconds
-VerifySignedoff               PASS      0.06 seconds
-GitLint                       PASS      1.15 seconds
-SubjectPrefix                 PASS      0.34 seconds
-BuildKernel                   PASS      20.31 seconds
-CheckAllWarning               PASS      23.24 seconds
-CheckSparse                   WARNING   24.68 seconds
-BuildKernel32                 PASS      20.47 seconds
-CheckKernelLLVM               PASS      22.07 seconds
-TestRunnerSetup               PASS      485.18 seconds
-TestRunner_l2cap-tester       PASS      14.85 seconds
-TestRunner_iso-tester         PASS      11.79 seconds
-TestRunner_bnep-tester        PASS      3.12 seconds
-TestRunner_mgmt-tester        FAIL      84.61 seconds
-TestRunner_rfcomm-tester      PASS      4.39 seconds
-TestRunner_sco-tester         PASS      5.41 seconds
-TestRunner_ioctl-tester       PASS      4.48 seconds
-TestRunner_mesh-tester        PASS      4.41 seconds
-TestRunner_smp-tester         PASS      4.28 seconds
-TestRunner_userchan-tester    PASS      3.17 seconds
-TestRunner_6lowpan-tester     PASS      4.34 seconds
-IncrementalBuild              PASS      87.88 seconds
-
-Details
-##############################
-Test: CheckPatch - FAIL
-Desc: Run checkpatch.pl script
-Output:
-[RFC,v3,1/7] Bluetooth: hci_sync: Disable PA before removing an advertising set
-WARNING: Prefer a maximum 75 chars per line (possible unwrapped commit description?)
-#154: 
-[1] https://patchwork.kernel.org/project/bluetooth/patch/20261127085525.264299-8-rolandschober1968@gmail.com/
-
-WARNING: Non-standard signature: Assisted-by:
-#157: 
+Fixes: 88dfe179a568 ("gatt: Implement AcquireNotify for server")
 Assisted-by: Claude:claude-opus-5-5
-
-ERROR: Unrecognized email address: 'Claude:claude-opus-5-5'
-#157: 
-Assisted-by: Claude:claude-opus-5-5
-
-total: 1 errors, 2 warnings, 0 checks, 125 lines checked
-
-NOTE: For some of the reported defects, checkpatch may be able to
-      mechanically convert to the typical style using --fix or --fix-inplace.
-
-/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15126059.patch has style problems, please review.
-
-NOTE: Ignored message types: UNKNOWN_COMMIT_ID
-
-NOTE: If any of the errors are false positives, please report
-      them to the maintainer, see CHECKPATCH in MAINTAINERS.
-
-
-[RFC,v3,2/7] Bluetooth: hci_sync: Repeat a pause with an unknown result
-WARNING: Non-standard signature: Assisted-by:
-#140: 
-Assisted-by: Claude:claude-opus-5-6
-
-ERROR: Unrecognized email address: 'Claude:claude-opus-5-6'
-#140: 
-Assisted-by: Claude:claude-opus-5-6
-
-total: 1 errors, 1 warnings, 0 checks, 37 lines checked
-
-NOTE: For some of the reported defects, checkpatch may be able to
-      mechanically convert to the typical style using --fix or --fix-inplace.
-
-/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15126060.patch has style problems, please review.
-
-NOTE: Ignored message types: UNKNOWN_COMMIT_ID
-
-NOTE: If any of the errors are false positives, please report
-      them to the maintainer, see CHECKPATCH in MAINTAINERS.
-
-
-[RFC,v3,3/7] Bluetooth: hci: Add Periodic Advertising with Responses definitions
-WARNING: Non-standard signature: Assisted-by:
-#133: 
-Assisted-by: Claude:claude-opus-5-5
-
-ERROR: Unrecognized email address: 'Claude:claude-opus-5-5'
-#133: 
-Assisted-by: Claude:claude-opus-5-5
-
-total: 1 errors, 1 warnings, 85 lines checked
-
-NOTE: For some of the reported defects, checkpatch may be able to
-      mechanically convert to the typical style using --fix or --fix-inplace.
-
-/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15126061.patch has style problems, please review.
-
-NOTE: Ignored message types: UNKNOWN_COMMIT_ID
-
-NOTE: If any of the errors are false positives, please report
-      them to the maintainer, see CHECKPATCH in MAINTAINERS.
-
-
-[RFC,v3,4/7] Bluetooth: PA: Add periodic advertising sockets
-WARNING: Non-standard signature: Assisted-by:
-#206: 
-Assisted-by: Claude:claude-opus-5-5
-
-ERROR: Unrecognized email address: 'Claude:claude-opus-5-5'
-#206: 
-Assisted-by: Claude:claude-opus-5-5
-
-WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
-#310: 
-new file mode 100644
-
-total: 1 errors, 2 warnings, 0 checks, 1131 lines checked
-
-NOTE: For some of the reported defects, checkpatch may be able to
-      mechanically convert to the typical style using --fix or --fix-inplace.
-
-/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15126062.patch has style problems, please review.
-
-NOTE: Ignored message types: UNKNOWN_COMMIT_ID
-
-NOTE: If any of the errors are false positives, please report
-      them to the maintainer, see CHECKPATCH in MAINTAINERS.
-
-
-[RFC,v3,5/7] Bluetooth: Keep other advertising off the train of a PA socket
-WARNING: Non-standard signature: Assisted-by:
-#171: 
-Assisted-by: Claude:claude-opus-5-5
-
-ERROR: Unrecognized email address: 'Claude:claude-opus-5-5'
-#171: 
-Assisted-by: Claude:claude-opus-5-5
-
-total: 1 errors, 1 warnings, 0 checks, 239 lines checked
-
-NOTE: For some of the reported defects, checkpatch may be able to
-      mechanically convert to the typical style using --fix or --fix-inplace.
-
-/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15126064.patch has style problems, please review.
-
-NOTE: Ignored message types: UNKNOWN_COMMIT_ID
-
-NOTE: If any of the errors are false positives, please report
-      them to the maintainer, see CHECKPATCH in MAINTAINERS.
-
-
-[RFC,v3,6/7] Bluetooth: PA: Set the periodic advertising data with sendmsg()
-WARNING: Non-standard signature: Assisted-by:
-#139: 
-Assisted-by: Claude:claude-opus-5-5
-
-ERROR: Unrecognized email address: 'Claude:claude-opus-5-5'
-#139: 
-Assisted-by: Claude:claude-opus-5-5
-
-total: 1 errors, 1 warnings, 0 checks, 146 lines checked
-
-NOTE: For some of the reported defects, checkpatch may be able to
-      mechanically convert to the typical style using --fix or --fix-inplace.
-
-/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15126063.patch has style problems, please review.
-
-NOTE: Ignored message types: UNKNOWN_COMMIT_ID
-
-NOTE: If any of the errors are false positives, please report
-      them to the maintainer, see CHECKPATCH in MAINTAINERS.
-
-
-[RFC,v3,7/7] Bluetooth: PA: Add Periodic Advertising with Responses
-WARNING: Non-standard signature: Assisted-by:
-#162: 
-Assisted-by: Claude:claude-opus-5-5
-
-ERROR: Unrecognized email address: 'Claude:claude-opus-5-5'
-#162: 
-Assisted-by: Claude:claude-opus-5-5
-
-total: 1 errors, 1 warnings, 0 checks, 476 lines checked
-
-NOTE: For some of the reported defects, checkpatch may be able to
-      mechanically convert to the typical style using --fix or --fix-inplace.
-
-/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15126065.patch has style problems, please review.
-
-NOTE: Ignored message types: UNKNOWN_COMMIT_ID
-
-NOTE: If any of the errors are false positives, please report
-      them to the maintainer, see CHECKPATCH in MAINTAINERS.
-
-
-##############################
-Test: CheckSparse - WARNING
-Desc: Run sparse tool with linux kernel
-Output:
-net/bluetooth/hci_event.c: note: in included file (through include/net/bluetooth/hci_core.h):
-##############################
-Test: TestRunner_mgmt-tester - FAIL
-Desc: Run mgmt-tester with test-runner
-Output:
-Total: 531, Passed: 529 (99.6%), Failed: 2, Not Run: 0
-
-Failed Test Cases
-Read Exp Feature - Success                           Failed       0.014 seconds
-Read Exp Feature - Success (Index None)              Failed       0.015 seconds
-
-
-https://github.com/bluez/bluetooth-next/pull/1447
-
 ---
-Regards,
-Linux Bluetooth
+v2: resent, as v1 was closed by the CI without review. Rebased, no
+    functional change, and added a functional test (patch 2).
+v1: https://lore.kernel.org/linux-bluetooth/672c588b-b106-4b9f-894f-a245240da660@tawheed.cc/
 
+Tested on master with test_hog_restart, as extended in patch 2: both
+variants fail without this patch and pass with it. The other HoG tests
+and the unit tests pass as well.
 
---===============8912670058422084059==--
+v1 was also tested on 5.85 with an application that implements HID over
+GATT (keyboard and mouse) through GattManager1 and AcquireNotify, and
+macOS 27: after a link loss the Mac reconnects and input reports arrive
+again within about a second, without writing its CCCs. That test was not
+repeated on master.
+
+Not covered: CCC values of application characteristics are not stored,
+so after bluetoothd restarts on the peripheral the client still has to
+rediscover the services.
+
+ src/gatt-database.c | 69 ++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 68 insertions(+), 1 deletion(-)
+
+diff --git a/src/gatt-database.c b/src/gatt-database.c
+index d829be45b..4dc3566fa 100644
+--- a/src/gatt-database.c
++++ b/src/gatt-database.c
+@@ -4247,6 +4247,57 @@ struct gatt_db *btd_gatt_database_get_db(struct btd_gatt_database *database)
+ 	return database->db;
+ }
+ 
++struct ccc_restore_data {
++	struct btd_gatt_database *database;
++	struct bt_att *att;
++};
++
++static void restore_external_ccc(void *data, void *user_data)
++{
++	struct ccc_state *ccc = data;
++	struct ccc_restore_data *restore = user_data;
++	struct ccc_cb_data *ccc_cb;
++	struct external_chrc *chrc;
++	struct gatt_db_attribute *attrib;
++	struct pending_op *op;
++	DBusMessageIter iter;
++
++	if (!ccc->value)
++		return;
++
++	ccc_cb = queue_find(restore->database->ccc_callbacks,
++				ccc_cb_match_handle, UINT_TO_PTR(ccc->handle));
++	if (!ccc_cb || ccc_cb->callback != ccc_write_cb)
++		return;
++
++	/*
++	 * Notifications through StartNotify go to every device with the CCC
++	 * set and keep working, but the IO from AcquireNotify belonged to the
++	 * previous ATT bearer and was closed with it.
++	 */
++	chrc = ccc_cb->user_data;
++	if (!g_dbus_proxy_get_property(chrc->proxy, "NotifyAcquired", &iter))
++		return;
++
++	/* The closed IO was still counted, ccc_write_cb() counts the new one */
++	if (chrc->ntfy_cnt)
++		__sync_sub_and_fetch(&chrc->ntfy_cnt, 1);
++
++	attrib = gatt_db_get_attribute(restore->database->db, ccc->handle);
++	if (!attrib)
++		return;
++
++	op = pending_ccc_new(restore->att, attrib, ccc->value,
++					bt_att_get_link_type(restore->att));
++	if (!op)
++		return;
++
++	DBG("Restoring CCC 0x%04x value 0x%04x", ccc->handle, ccc->value);
++
++	if (ccc_cb->callback(op, ccc_cb->user_data))
++		pending_op_free(op);
++}
++
+ void btd_gatt_database_server_connected(struct btd_gatt_database *database,
+ 						struct bt_gatt_server *server)
+ {
+@@ -4261,7 +4312,23 @@ void btd_gatt_database_server_connected(struct btd_gatt_database *database,
+ 	bt_gatt_server_set_authorize(server, server_authorize, database);
+ 
+ 	state = find_device_state(database, &bdaddr, bdaddr_type);
+-	if (!state || !state->pending)
++	if (!state)
++		return;
++
++	/*
++	 * A bonded client expects its CCC configuration to persist across
++	 * connections (Core spec, Vol 3, Part G, 3.3.3.3) and does not write
++	 * the same value again, so let applications acquire the notification
++	 * IO for this new bearer.
++	 */
++	if (state->ccc_states) {
++		struct ccc_restore_data restore = { database, att };
++
++		queue_foreach(state->ccc_states, restore_external_ccc,
++								&restore);
++	}
++
++	if (!state->pending)
+ 		return;
+ 
+ 	send_notification_to_device(state, state->pending);
