@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798200951;
-	b=ljuG7u4gkH3YKPgYlIO6G48NbDz7wYWtg4XU4JKkJyI2qqUEsYH0q5k/EBq1Tx/k0i6t
-	 O5RDogPSBQsyltBd2rl9UJhCmhC4yLwqxqn5L1UtzJrX06IzPrrik1X6TVnvOjAAr2RFL
-	 U3PxpIkAsbJVBAdidwxBxCKiMrmp26a3RXN0J7LVLAvT3M+UGSEqdRId/xwvhJOHo8U/V
-	 htgU2wLyRn17pqa0uRjdiPi/hVID8LxqZ3RAL/QIhdyvX/C35hh4CAJWTVNXD89Pzr1F2
-	 ns/TMfwobXHodcdCgtlT1Wlhy9HbMso8nGTV/CGZQEYnCxpwMuqJIlsO6KnlsV2JQog==
+	t=1798200952;
+	b=gFvf4CqNV4IdewgLtckMI1t8xFAwKhjqEZrWYKnS4Ehu8SmgSGGvxphSO2QBlFRJQgDD
+	 JLnAxnY/gQjiNoJjAxicinPONudnibLn/BJvZOE9TtDSLx4pYFqmrIdVNFW0OzESABi9v
+	 1i1XJMYCvyCegfDsjzY8ECdXKTqzEOz6mIAshaP43CJIbmnIfLZV+5ltAPJv6b4aQ8yoL
+	 rHQX8ip3hT4TcU24yL1rMjEFIiYg748tOGg28x2X9q6jpZX1cmMycX95k9A/+PWfVRmNL
+	 Fkne7a96Nfs6rSaWh9UCuTCgfZEweLCsBSAO13LCyjwJb8v1srw72z344OAuy8L5olA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798200951;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798200952;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=SV820it+LVfutrkxnyQjD0F1nxuSVsY+1KNC3Fjvdkw=;
-	b=T/bw63JNtruMbhN3q9/VFerlN9mJL6BNZLrdOIHqeV3p1REENq+26TRyt9MbVgbCldtz
-	 dBc3ODki29o6NEhW61rLtTQsiDmHLa8wR8TEtP5LpNSdSneWvnC2sWFlGJkqVOQ3nMe/2
-	 nfiubCyPx9A5uVxbGZ+W3zyRtApX1WKy46JTJk/Xo2NmJ2wlbrPJyeL/KRYLP/T8oSc1Q
-	 hT8hgJ6d40dG/P4r8n9rOmz7ENDDB8r5UHqib8wX4sFFesVV60xpzj3x6w30Q5JasM25N
-	 R4XFnvvXhIwEgf+2TMTOO4OKHXMIJ2XRKM47SoZwhCcj6cT/521+yhNFA69eCr1CTTw==
+	bh=10TV1W+7us2qVTCD3x4iKqYaDbRNet9LU8tKPD7Srgc=;
+	b=FbkoGSRwFbexrSnuCj0xN/OmGHA6t/szdfJV+KAvXU1Kkd4DZKO69lnp6q42Ozg2xdVU
+	 0lMV1moS3I1+XFzy66Fa428Zsm7sbYnuBbsKhIvCSjH3PM6EjNhRSVlCgZExa4fEh4H5D
+	 qlyYIcLnrtdYreYDTS6XH8d3eAd8zbNhi1xMWVNWTWd+q1OVRaW2G8yu1O9VOulvWC23L
+	 MameXrDgXrY5bXniXZSRrYW7shoWlHaXp/fpddg4OLIdhigloYctvK8nH5ZRqISyrkSmw
+	 c0K/DNVj3lzQmeBwe0s0O3CCveRLGPztPyrg5Mh2nK6sdoodtJeIGNQh4bcmgBqNRuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O0Nz34GP;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FrLFT3ik;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8331D606A321
-	for <linux-bluetooth@vger.kernel.org>; Fri, 25 Dec 2026 12:15:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8331D606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE812606A32A
+	for <linux-bluetooth@vger.kernel.org>; Fri, 25 Dec 2026 12:15:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE812606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O0Nz34GP
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4f1382ac248so308878f8f.0
-        for <linux-bluetooth@vger.kernel.org>; Fri, 25 Dec 2026 04:15:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FrLFT3ik
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ef19ad391bso367485f8f.3
+        for <linux-bluetooth@vger.kernel.org>; Fri, 25 Dec 2026 04:15:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798200948; x=1798805748; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798200950; x=1798805750; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SV820it+LVfutrkxnyQjD0F1nxuSVsY+1KNC3Fjvdkw=;
-        b=O0Nz34GPOa5dDOmaynWJNLp6v55YGPP11WabxShI/WPbHdYuRM17g3B7Q6njk8twp9
-         BvoLYx130uTCQSAQy/pu8MWR3GDNBnE+MeVdajOdFhGarDkNpq9DCTV+EcXefrnk0MLX
-         0MrmvBeg5mFsffPrDs5QlvywkkjIXV8+ItEalkdtN+Cybb7FLU5Kk9rk3mAIDQKCIAPA
-         ThOIqJxMYVNLlvO1BguIQF8NwDB2srZAZ82Ym+3uec+pt70bdK2taJPpS1cO5EarCryo
-         WeRgAjgLOe/RlnKdlP2ItPdK9XXdT36l5h9fm3Nvf+pvOWyvnY5TiAbyY0TDDBI7GKeI
-         coVg==
+        bh=10TV1W+7us2qVTCD3x4iKqYaDbRNet9LU8tKPD7Srgc=;
+        b=FrLFT3ikXE+vEIMct/ynLXAPVq6sJ+gN4h++WveTRDR2hna/YqVRoVNhtcbg4DCGt7
+         7YYssW/M2H3SaMB8OxDnjMlRUCdg2148mJ9t1qfdzw2bLXbmPoK8DqBGlztMNU0M9MqZ
+         J8m0F8PkDwR3+mKN6s5kR1fAvYA9KsdKUMXnGqW2PZmkDtfTn+GcjtFyLSXJ2tpAJh2B
+         xjhUMNGjbYLBTWheWJJnflQfaqwaUp7HY5RexQ5kyV2IEeeJpUk/b3jy5sBj5sQahdhZ
+         folkxfDNRsPZ7351va9VrYz7oQfXGqgZrMJ3e3VNR8PzQRU4D5fQoi4Y5o513oX9sT7q
+         WRBw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798200948; x=1798805748;
+        d=1e100.net; s=20260707; t=1798200950; x=1798805750;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SV820it+LVfutrkxnyQjD0F1nxuSVsY+1KNC3Fjvdkw=;
-        b=LwWxHqBn+Xk4Va+CMT9/C2nwhEj4ws6Gzz+ksAAYWAozevfbRLqRvwvsIqOYJcbEas
-         8znGexe+pjIAxQCpYJG8cBubsmRod/nR8oAlmK2eJi3G3eQuz16xPLMnalG4R/35tAhx
-         f2WZpta8FpGqrQvb4Tdq3Famdt/Bzgb3DjH6cGGT+7Jxcvf9qPLXUZ7FFHHhIGAH5kSO
-         IrZIqLnXiQca0sUh3uBtmxi9x5tLXzUM+KJ5A5TJV7XqbTh9RsIzdXnexXoEJci95dbf
-         qLTkJvQN0oWcnRmSiPcSfpFwQlK0nQrVXbmWtt6T0+Aj4a9cXuigFIZM/YKn4ldhyxaA
-         10fA==
-X-Gm-Message-State: AB4q+uE5VnbVEgn6DdvbwpER/ilXLsi+0+S5lkhS4WQjyjqrwP9klqMk
-	ZRTvplwNEAmw4N0wnQc/BA8bNYeGXUKO1HvE2B7nlMb7EIquAY7npRsfcFRjCZxb
-X-Gm-Gg: AZFdTZfMpyVqw6O8Rw4iH8GwKSL0EDVkn2mWnZjmsp3J+FQ9u3eqzIUEvtZvaEqIK1Z
-	XxOuCD264nD3XA/im1AaPeCmbRPMOgpgwiwCIeFPIu3+qK76/yFHvH3iO1Gr1x+26IuojAZaENq
-	9VXSM4cE0+4AQWs7lpSLNNts/XTnYLpFtHABpbk4qJVbU6AUftmwgIvQp8ZJgs8yT8QJojhIT0o
-	ib+E2BFRJXs/Bwk3lHQeqIBPU9orMnC7XHDKWhBq3xjsV79fGmI1/z7og4ihqctd7H0u28bYSHk
-	DThYbGxGgY9QQGTziQnSIU9bIxwjdQYdey74sXJVNcZzGjWWaCj2h5RkNMbCUkbX/y8Iq6dRoYi
-	N+R2JO5tDy4LkVrZVhD4doL3zrYHr7hT/GUEwt/fFHyTlTjbt2xhJ64uFWGNYxUD6rEFg6algeh
-	rULHoI+jzPGoEgE0VFTc83WNUq0+ulIgKzB3ZrDrGqU2eQLJgg5FE7GGwSPMaA4+tMrmnSVNI26
-	VK6DenaWRANqoT6dRFIQ4U3j9iJj7xdmT1mY3GtpQt8ueIO4lVKjkhC5liB+ieRC/KVrlq7i6D8
-	M9dpvNbkvUkMfOsf/c2HDNbaW58JF3xRRQGjs5QwiP63D/St3YooXlL3QDVAP8377Pdt/lYpBqo
+        bh=10TV1W+7us2qVTCD3x4iKqYaDbRNet9LU8tKPD7Srgc=;
+        b=ehAQk6RyL52WnN6/29AwRHLfJRmAUc5RNgpLvaMFyI6pF3LqtPHBpRlp9H48aCoQbO
+         MOWgDLoFBgNqDySUCDJ2x6dfQiIYXJiZv1lVgkvSZR9vL8W0oyliznufiDuQB3ZICXdz
+         HJnm+wn3PfpcOq4AbK2RvhT4mKpra4guvdaNp6QBQ8epjDkKSQ7aWtWNG2NXwBeaUcpG
+         owfSCuAhArYRtx4pp5pvONQD6puFZoaaDUEW3lX6WIn5ytOMTHx4eFP4JYumWBdbFCAC
+         hSLxzuQZV4paWGIs1I0EvC9NC6ouapE+7zhLILey2KcHx7TzklyjkQqXGUCHtQsRqV8S
+         M+gw==
+X-Gm-Message-State: AB4q+uGoM/UlVf6yCoam5sS+1yjl4BpM6DS7DLGs2+iv0u9rNnS/mQ9E
+	0UufKUtOp+GV8sGNFfjo4rDypNK2X8OfhGSyzNo4y7x59xaYCn22Txy21zVDt/kg
+X-Gm-Gg: AZFdTZdI+FBUyxxwQWoQMUytcuazIwcZMebjcCpSD91w9Msc4h3ng5ghRYWimRIaN7j
+	vEpLwN1RRNxLLaAvVB6Jyk0XsvPKKby5bTOa211NOEKIJvoYugv1JDxGynP6z/Av+FxAJC5TDXs
+	OqvpXkfP7wURCEtN3vIg1REHw3pEaPzaYwm3wz6XCSqswYu9CtWWeoNeQhVHs8Fauglaj5oBLFU
+	jT6oN3Hb2E5Y/o0FQl2EaFLTZhxGBmV4MaugoQ83EC1rMeM9sS0Sy7jXneWMoAwSZXGTguuNi3H
+	1eVADAokZOpi6bAq2AzP+Mr7H71hHwOE2/A8NsiHN6iv8M080wAK7pxM4MaDIGiuzMvb9K031Hx
+	TnKZu0SMPF1XKoePpTqgziblKtr8ksz5lEy8qsta2//PKGOK0jr1eqO4ksN78QVmVlI7Fd2/kZD
+	RTrnY6kETepucW0VS7sn8IESxeoJxNn5pe9VGQQx4MY+9F8W6wj4Km3wFgaDCHoNuTk13o1tsPT
+	7uCE0bg8s3Fqi9LUkzIgDVKJzJ65Ydb5RBC2TVfc4wHVFO6eZmQjPkgA2QF1sxGZEEwv1/jX0G+
+	eG7fqhb2sqdC9459C1ZLpQYZySJAbbzwBXEiTiCyxUGuM1NlCxwofGGdqbUO539BPdX0Kw+X/es
 	=
-X-Received: by 2002:a05:6000:2381:b0:4ed:d73d:6557 with SMTP id ffacd0b85a97d-4effe8b94c2mr20360198f8f.6.1798200948437;
-        Fri, 25 Dec 2026 04:15:48 -0800 (PST)
+X-Received: by 2002:a05:6000:4559:b0:4f1:4a84:2964 with SMTP id ffacd0b85a97d-4f14a8431d2mr8710208f8f.2.1798200949991;
+        Fri, 25 Dec 2026 04:15:49 -0800 (PST)
 Received: from localhost.localdomain ([2001:9e8:b3a3:5600:2d9e:cf0d:4543:2d54])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm38907580f8f.58.2026.12.25.04.15.48
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm38907580f8f.58.2026.12.25.04.15.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 04:15:48 -0800 (PST)
+        Fri, 25 Dec 2026 04:15:49 -0800 (PST)
 From: Roland Schober <rolandschober1968@gmail.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: Roland Schober <rolandschober1968@gmail.com>
-Subject: [RFC PATCH v3 5/7] Bluetooth: Keep other advertising off the train of a PA socket
-Date: Fri, 25 Dec 2026 13:15:31 +0100
-Message-ID: <20261225121533.2049115-6-rolandschober1968@gmail.com>
+Subject: [RFC PATCH v3 7/7] Bluetooth: PA: Add Periodic Advertising with Responses
+Date: Fri, 25 Dec 2026 13:15:33 +0100
+Message-ID: <20261225121533.2049115-8-rolandschober1968@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261225121533.2049115-1-rolandschober1968@gmail.com>
 References: <20261225121533.2049115-1-rolandschober1968@gmail.com>
@@ -98,341 +98,579 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A PA socket starts its train only on a controller which advertises
-nothing else, and uses advertising instance 1 for it. Keep it that way
-while the train exists, which HCI_LE_PA_TRAIN tells:
+With a number of subevents in BT_PA_PARAMS, the train of a PA socket is
+Periodic Advertising with Responses (PAwR): the controller has to
+support the PAwR advertiser feature, and the train is started with
+LE Set Periodic Advertising Parameters [v2]. The controller checks the
+parameters of the subevents; only their number is checked before.
 
- - Set Advertising on, Add Advertising, Add Extended Advertising
-   Parameters and Add Extended Advertising Data are refused with Busy.
-   The first two would advertise next to the train, and Add Advertising
-   for instance 1 would turn the instance of the train into its own.
-   Add Extended Advertising Data drops the instance it is called for
-   when it fails, so it is refused before it looks at the instance.
- - Remove Advertising is refused with Busy. For instance 1 or for all
-   instances it would remove the set of the train, and the socket would
-   not get to know of it.
- - hci_bind_bis() fails with -EBUSY, so an ISO broadcast socket cannot
-   set up a BIG. A BIG takes the first advertising instance no other
-   BIG has, which is instance 1.
- - Mesh Send is refused with Busy. A transmission adds an instance of
-   its own next to the train.
+Such a train exchanges messages with its controller over the socket:
 
-The checks are made under hdev->lock, as the checks of the socket are,
-so of two requests the one which comes first stays.
+  recvmsg()   one event of the controller, as its parameters with a
+              type in the place of the advertising handle:
+              BT_PA_SUBEVENT_DATA_REQ   the controller asks for the data
+                                        of a range of subevents
+              BT_PA_RESPONSE_REPORT     the responses received in the
+                                        response slots of a subevent
+  sendmsg()   the data of subevents, as the parameters of LE Set
+              Periodic Advertising Subevent Data without the handle
 
-The stack restarts advertising on its own after a disconnection, after
-a scan, for Set Connectable and for a new resolvable private address,
-for Set Advertising or for the advertising instances, and it updates
-the advertising data of instance 0 where its flags change. With a train
-the only instance is the one of the train, which is left alone: it
-would be set up again, or instance 0 enabled next to it, or the data of
-instance 0 written to the set of the train on a controller with one
-set.
+recvmsg() fails with -ENOTCONN until the train has started, since its
+parameters may change until then. A train without subevents has no
+events: recvmsg() fails with -EOPNOTSUPP there, and an event of the
+controller for it is dropped. sendmsg() reads the number of subevents
+once, after the train has started.
 
-These paths are not checked one by one. They all end where an
-advertising set is set up, gets its advertising data or its scan
-response data, or is enabled, and pa_train_keeps() is asked there. Once
-the train has its set, no other instance gets that far, and the set of
-the train is neither set up again while the train runs nor enabled
-while the advertising is paused. Before that, what was queued ahead of
-the start of the train runs as without a train, and the start fails
-with -EBUSY if it has left advertising behind.
+The two LE events are enabled if the controller supports the PAwR
+advertiser feature. No other user of the stack creates a train with
+subevents, so they are only sent for the train of a PA socket. A
+message which does not fit the receive buffer of the socket is dropped.
 
-The advertising set of the train is disabled while advertising is
-paused and enabled again afterwards, as any other set is. Its periodic
-advertising goes on meanwhile. If the set cannot be enabled again, the
-train ends, as the set of another instance is removed then, also if its
-socket is closed and its set could not be removed before. Only its own
-set ends it: the set of an instance which was removed while the
-advertising was resumed does not end a train which started meanwhile.
-If the command which enables a set again is cancelled or times out, the
-controller may run it all the same. The set counts as enabled then, so
-that it is disabled before it is removed, also for an instance of MGMT.
+The data of subevents is checked before it is queued: 1 to 15
+subevents which one command takes, each of them a subevent of the train
+with its response slots within those of the train, and nothing behind
+the last one. What was asked for is not tracked: the controller refuses
+data for a subevent it has not requested.
+
+The command is queued with hci_cmd_sync_queue(), as the periodic
+advertising data of a train without subevents is, one message of a
+socket at a time. The controller wants the data within its lead time, a
+few tens of milliseconds before the subevent. Behind a command which
+waits for an event, such as LE Create Connection, the data can be late:
+the controller refuses it then and the subevent is sent without data, or
+takes it for a newer request for the same subevent.
 
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Roland Schober <rolandschober1968@gmail.com>
 ---
- include/net/bluetooth/bluetooth.h | 20 +++++++++++
- net/bluetooth/hci_conn.c          |  7 ++++
- net/bluetooth/hci_sync.c          | 26 +++++++++++++--
- net/bluetooth/mgmt.c              | 30 +++++++++++++++--
- net/bluetooth/pa.c                | 55 +++++++++++++++++++++++++++++++
- 5 files changed, 133 insertions(+), 5 deletions(-)
+ include/net/bluetooth/hci_core.h |  10 ++
+ include/net/bluetooth/hci_sync.h |   5 +-
+ include/net/bluetooth/pa.h       |  17 +++
+ net/bluetooth/hci_event.c        |  59 ++++++++++
+ net/bluetooth/hci_sync.c         |  63 +++++++++--
+ net/bluetooth/pa.c               | 183 +++++++++++++++++++++++++++----
+ 6 files changed, 308 insertions(+), 29 deletions(-)
 
-diff --git a/include/net/bluetooth/bluetooth.h b/include/net/bluetooth/bluetooth.h
-index fa8acfb9b04b..3b49c7254f9f 100644
---- a/include/net/bluetooth/bluetooth.h
-+++ b/include/net/bluetooth/bluetooth.h
-@@ -779,12 +779,21 @@ static inline bool iso_inited(void)
+diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
+index 4ec623bbbdad..7e4f61e19edb 100644
+--- a/include/net/bluetooth/hci_core.h
++++ b/include/net/bluetooth/hci_core.h
+@@ -982,6 +982,16 @@ static inline int iso_recv(struct hci_dev *hdev, u16 handle,
  }
  #endif
  
-+/* What is done with an advertising set, for pa_train_keeps() */
-+enum pa_adv_op {
-+	PA_ADV_DATA,
-+	PA_ADV_SETUP,
-+	PA_ADV_ENABLE,
-+};
++#if IS_ENABLED(CONFIG_BT_LE)
++void pa_recv(struct hci_dev *hdev, u8 handle, u8 type, const void *data,
++	     u16 len);
++#else
++static inline void pa_recv(struct hci_dev *hdev, u8 handle, u8 type,
++			   const void *data, u16 len)
++{
++}
++#endif
 +
- #if IS_ENABLED(CONFIG_BT_LE)
- int pa_init(void);
- int pa_exit(void);
- bool pa_inited(void);
- void pa_train_end_sync(struct hci_dev *hdev, u8 reason);
-+bool pa_train_end_set(struct hci_dev *hdev, u8 instance);
- void pa_train_drop(struct hci_dev *hdev);
-+bool pa_train_keeps(struct hci_dev *hdev, u8 instance, enum pa_adv_op op);
- #else
- static inline int pa_init(void)
- {
-@@ -805,9 +814,20 @@ static inline void pa_train_end_sync(struct hci_dev *hdev, u8 reason)
- {
+ /* ----- Inquiry cache ----- */
+ #define INQUIRY_CACHE_AGE_MAX   (HZ*30)   /* 30 seconds */
+ #define INQUIRY_ENTRY_AGE_MAX   (HZ*60)   /* 60 seconds */
+diff --git a/include/net/bluetooth/hci_sync.h b/include/net/bluetooth/hci_sync.h
+index 59dd9089650b..5f6f259f58f3 100644
+--- a/include/net/bluetooth/hci_sync.h
++++ b/include/net/bluetooth/hci_sync.h
+@@ -120,7 +120,10 @@ int hci_start_per_adv_sync(struct hci_dev *hdev, u8 instance, u8 sid,
+ int hci_disable_per_advertising_sync(struct hci_dev *hdev, u8 instance);
+ int hci_set_per_adv_data_sync(struct hci_dev *hdev, u8 instance);
+ int hci_start_pa_train_sync(struct hci_dev *hdev, u8 instance,
+-			    u16 min_interval, u16 max_interval);
++			    struct hci_cp_le_set_per_adv_params_v2 *cp);
++int hci_set_per_adv_subevent_data_sync(struct hci_dev *hdev, u8 instance,
++				       u8 num_subevents, const void *subevents,
++				       u8 len);
+ 
+ int hci_remove_advertising_sync(struct hci_dev *hdev, struct sock *sk,
+ 				u8 instance, bool force);
+diff --git a/include/net/bluetooth/pa.h b/include/net/bluetooth/pa.h
+index 86b693d26404..b7d0ac2739b6 100644
+--- a/include/net/bluetooth/pa.h
++++ b/include/net/bluetooth/pa.h
+@@ -39,4 +39,21 @@ struct bt_pa_params {
+ 	__u8	reserved;
+ };
+ 
++/* A train with subevents exchanges messages with its controller. Without
++ * subevents, recvmsg() fails with -EOPNOTSUPP.
++ *
++ * recvmsg() returns one event of the controller, as its parameters with a
++ * type in the place of the advertising handle:
++ */
++#define BT_PA_SUBEVENT_DATA_REQ	0x01	/* subevent_start, subevent_data_count */
++#define BT_PA_RESPONSE_REPORT	0x02	/* subevent, tx_status, num_responses,
++					 * and the responses
++					 */
++
++/* sendmsg() takes the answer to BT_PA_SUBEVENT_DATA_REQ, as the parameters of
++ * LE Set Periodic Advertising Subevent Data without the advertising handle:
++ * num_subevents, and for each of them subevent, response_slot_start,
++ * response_slot_count, data_len and the data.
++ */
++
+ #endif /* __PA_H */
+diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
+index 31cbb4031b91..d5985d5cc2f8 100644
+--- a/net/bluetooth/hci_event.c
++++ b/net/bluetooth/hci_event.c
+@@ -29,6 +29,7 @@
+ #include <net/bluetooth/bluetooth.h>
+ #include <net/bluetooth/hci_core.h>
+ #include <net/bluetooth/mgmt.h>
++#include <net/bluetooth/pa.h>
+ 
+ #include "hci_debugfs.h"
+ #include "hci_codec.h"
+@@ -8213,6 +8214,55 @@ static void hci_le_big_info_adv_report_evt(struct hci_dev *hdev, void *data,
+ 	hci_dev_unlock(hdev);
  }
  
-+static inline bool pa_train_end_set(struct hci_dev *hdev, u8 instance)
++/* The two events of Periodic Advertising with Responses go to the PA socket
++ * which has the train, without their advertising handle.
++ */
++static void hci_le_per_adv_subevent_data_req_evt(struct hci_dev *hdev,
++						 void *data,
++						 struct sk_buff *skb)
 +{
-+	return false;
++	struct hci_evt_le_per_adv_subevent_data_req *ev = data;
++
++	bt_dev_dbg(hdev, "handle 0x%2.2x start %u count %u", ev->handle,
++		   ev->subevent_start, ev->subevent_data_count);
++
++	pa_recv(hdev, ev->handle, BT_PA_SUBEVENT_DATA_REQ, &ev->subevent_start,
++		sizeof(*ev) - sizeof(ev->handle));
 +}
 +
- static inline void pa_train_drop(struct hci_dev *hdev)
- {
- }
-+
-+static inline bool pa_train_keeps(struct hci_dev *hdev, u8 instance,
-+				  enum pa_adv_op op)
++static void hci_le_per_adv_response_report_evt(struct hci_dev *hdev,
++					       void *data, struct sk_buff *skb)
 +{
-+	return false;
-+}
- #endif
- 
- int mgmt_init(void);
-diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
-index 1556cc3a2cf9..7836a424c321 100644
---- a/net/bluetooth/hci_conn.c
-+++ b/net/bluetooth/hci_conn.c
-@@ -2365,6 +2365,13 @@ struct hci_conn *hci_bind_bis(struct hci_dev *hdev, bdaddr_t *dst, __u8 sid,
- 	__u8 eir[HCI_MAX_PER_AD_LENGTH];
- 	struct hci_link *link;
- 
-+	/* The train of a PA socket has the advertising of its controller to
-+	 * itself. The socket checks the other way round, also under
-+	 * hdev->lock, so of the two the one which comes first stays.
++	struct hci_evt_le_per_adv_response_report *ev = data;
++	struct hci_le_per_adv_response *rsp;
++	unsigned int len = skb->len;
++	u8 i;
++
++	bt_dev_dbg(hdev, "handle 0x%2.2x subevent %u num %u", ev->handle,
++		   ev->subevent, ev->num_responses);
++
++	/* The responses go to user space as they are: check that they are
++	 * all there.
 +	 */
-+	if (hci_dev_test_flag(hdev, HCI_LE_PA_TRAIN))
-+		return ERR_PTR(-EBUSY);
++	for (i = 0; i < ev->num_responses; i++) {
++		rsp = hci_le_ev_skb_pull(hdev, skb,
++					 HCI_EVT_LE_PER_ADV_RESPONSE_REPORT,
++					 sizeof(*rsp));
++		if (!rsp)
++			return;
 +
- 	/* Look for any BIS that is open for rebinding */
- 	conn = hci_conn_hash_lookup_big_state(hdev, qos->bcast.big, BT_OPEN,
- 					      HCI_ROLE_MASTER);
++		if (!hci_le_ev_skb_pull(hdev, skb,
++					HCI_EVT_LE_PER_ADV_RESPONSE_REPORT,
++					rsp->data_len))
++			return;
++	}
++
++	len -= skb->len;
++
++	pa_recv(hdev, ev->handle, BT_PA_RESPONSE_REPORT, &ev->subevent,
++		sizeof(*ev) - sizeof(ev->handle) + len);
++}
++
+ static void hci_le_read_all_remote_features_evt(struct hci_dev *hdev,
+ 						void *data, struct sk_buff *skb)
+ {
+@@ -8522,6 +8572,15 @@ static const struct hci_le_ev {
+ 		     hci_le_big_info_adv_report_evt,
+ 		     sizeof(struct hci_evt_le_big_info_adv_report),
+ 		     HCI_MAX_LE_SUBEVT_PLEN),
++	/* [0x27 = HCI_EVT_LE_PER_ADV_SUBEVENT_DATA_REQ] */
++	HCI_LE_EV(HCI_EVT_LE_PER_ADV_SUBEVENT_DATA_REQ,
++		  hci_le_per_adv_subevent_data_req_evt,
++		  sizeof(struct hci_evt_le_per_adv_subevent_data_req)),
++	/* [0x28 = HCI_EVT_LE_PER_ADV_RESPONSE_REPORT] */
++	HCI_LE_EV_VL(HCI_EVT_LE_PER_ADV_RESPONSE_REPORT,
++		     hci_le_per_adv_response_report_evt,
++		     sizeof(struct hci_evt_le_per_adv_response_report),
++		     HCI_MAX_LE_SUBEVT_PLEN),
+ 	/* [0x2b = HCI_EVT_LE_ALL_REMOTE_FEATURES_COMPLETE] */
+ 	HCI_LE_EV_VL(HCI_EVT_LE_ALL_REMOTE_FEATURES_COMPLETE,
+ 		     hci_le_read_all_remote_features_evt,
 diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index 2fdb04f360c7..efdf91c4eb9c 100644
+index b04b8d968625..a8398d0df9f6 100644
 --- a/net/bluetooth/hci_sync.c
 +++ b/net/bluetooth/hci_sync.c
-@@ -1395,6 +1395,10 @@ static int hci_set_ext_adv_data_sync(struct hci_dev *hdev, u8 instance)
- 	struct adv_info *adv = NULL;
- 	int err;
- 
-+	/* Left as it is for the train of a PA socket */
-+	if (pa_train_keeps(hdev, instance, PA_ADV_DATA))
-+		return 0;
-+
- 	if (instance) {
- 		hci_dev_lock(hdev);
- 
-@@ -1499,6 +1503,10 @@ int hci_setup_ext_adv_instance_sync(struct hci_dev *hdev, u8 instance)
- 	struct adv_info *adv;
- 	bool secondary_adv;
- 
-+	/* Left as it is for the train of a PA socket */
-+	if (pa_train_keeps(hdev, instance, PA_ADV_SETUP))
-+		return 0;
-+
- 	/* Updating parameters of an active instance will return a
- 	 * Command Disallowed error, so disable it before taking a snapshot.
- 	 */
-@@ -1661,6 +1669,10 @@ static int hci_set_ext_scan_rsp_data_sync(struct hci_dev *hdev, u8 instance)
- 	struct adv_info *adv = NULL;
- 	int err;
- 
-+	/* Left as it is for the train of a PA socket */
-+	if (pa_train_keeps(hdev, instance, PA_ADV_DATA))
-+		return 0;
-+
- 	if (instance) {
- 		hci_dev_lock(hdev);
- 
-@@ -1754,6 +1766,10 @@ int hci_enable_ext_advertising_sync(struct hci_dev *hdev, u8 instance)
- 	u8 handle = instance;
- 	u32 duration = 0;
- 
-+	/* Left as it is for the train of a PA socket */
-+	if (pa_train_keeps(hdev, instance, PA_ADV_ENABLE))
-+		return 0;
-+
- 	if (instance > 0) {
- 		struct adv_info *adv;
- 
-@@ -3182,9 +3198,13 @@ static int hci_resume_advertising_sync(struct hci_dev *hdev)
- 			if (!err)
- 				continue;
- 
--			/* If the instance cannot be resumed remove it */
--			hci_remove_ext_adv_instance_sync(hdev, ids[i],
--							 NULL);
-+			/* If the instance cannot be resumed remove it, or
-+			 * end the train of a PA socket if it is its set.
-+			 */
-+			hci_adv_enable_failed(hdev, ids[i], err, false);
-+			if (!pa_train_end_set(hdev, ids[i]))
-+				hci_remove_ext_adv_instance_sync(hdev, ids[i],
-+								 NULL);
- 		}
- 
- 		/* If current advertising instance is set to instance 0x00
-diff --git a/net/bluetooth/mgmt.c b/net/bluetooth/mgmt.c
-index 41e05992a951..fad2bfa76517 100644
---- a/net/bluetooth/mgmt.c
-+++ b/net/bluetooth/mgmt.c
-@@ -2703,6 +2703,13 @@ static int mesh_send(struct sock *sk, struct hci_dev *hdev, void *data, u16 len)
- 		goto done;
- 	}
- 
-+	/* A transmission would add an instance next to the train */
-+	if (hci_dev_test_flag(hdev, HCI_LE_PA_TRAIN)) {
-+		err = mgmt_cmd_status(sk, hdev->id, MGMT_OP_MESH_SEND,
-+				      MGMT_STATUS_BUSY);
-+		goto done;
-+	}
-+
- 	memset(&rp, 0, sizeof(rp));
- 	rp.max_handles = MESH_HANDLES_MAX;
- 
-@@ -6985,6 +6992,13 @@ static int set_advertising(struct sock *sk, struct hci_dev *hdev, void *data,
- 
- 	val = !!cp->val;
- 
-+	/* Nothing else advertises next to the train of a PA socket */
-+	if (val && hci_dev_test_flag(hdev, HCI_LE_PA_TRAIN)) {
-+		err = mgmt_cmd_status(sk, hdev->id, MGMT_OP_SET_ADVERTISING,
-+				      MGMT_STATUS_BUSY);
-+		goto unlock;
-+	}
-+
- 	/* The following conditions are ones which mean that we should
- 	 * not do any HCI communication but directly send a mgmt
- 	 * response to user space (after toggling the flag if
-@@ -9282,9 +9296,14 @@ static bool requested_adv_flags_are_valid(struct hci_dev *hdev, u32 adv_flags)
- 	return true;
+@@ -2190,14 +2190,15 @@ static void hci_adv_enable_failed(struct hci_dev *hdev, u8 instance, int err,
+ 	hci_dev_unlock(hdev);
  }
  
-+/* The train of a PA socket has the advertising of its controller to
-+ * itself: it uses the first instance, and Remove Advertising would end it
-+ * without its socket knowing.
-+ */
- static bool adv_busy(struct hci_dev *hdev)
+-/* Start the train of a PA socket on @instance, which has been added.
++/* Start the train of a PA socket on @instance, which has been added: with
++ * LE Set Periodic Advertising Parameters [v2] if it has subevents.
+  *
+  * Periodic advertising is enabled first and starts with the advertising set.
+  * Enabled after it, the first advertising packet may not point to the train
+  * yet, and a scanner which filters duplicates does not look at a later one.
+  */
+ int hci_start_pa_train_sync(struct hci_dev *hdev, u8 instance,
+-			    u16 min_interval, u16 max_interval)
++			    struct hci_cp_le_set_per_adv_params_v2 *cp)
  {
--	return pending_find(MGMT_OP_SET_LE, hdev);
-+	return pending_find(MGMT_OP_SET_LE, hdev) ||
-+	       hci_dev_test_flag(hdev, HCI_LE_PA_TRAIN);
- }
+ 	int err;
  
- /* Global advertising, enabled with MGMT_OP_SET_ADVERTISING, uses instance 0
-@@ -9763,6 +9782,13 @@ static int add_ext_adv_data(struct sock *sk, struct hci_dev *hdev, void *data,
+@@ -2205,12 +2206,19 @@ int hci_start_pa_train_sync(struct hci_dev *hdev, u8 instance,
+ 	if (err)
+ 		return err;
  
- 	hci_dev_lock(hdev);
+-	err = hci_set_per_adv_params_sync(hdev, instance, min_interval,
+-					  max_interval);
+-	if (err)
+-		return err;
++	if (cp->num_subevents) {
++		cp->handle = hci_adv_instance_handle(hdev, instance);
  
-+	/* The instance of the train of a PA socket is not dropped below */
-+	if (hci_dev_test_flag(hdev, HCI_LE_PA_TRAIN)) {
-+		err = mgmt_cmd_status(sk, hdev->id, MGMT_OP_ADD_EXT_ADV_DATA,
-+				      MGMT_STATUS_BUSY);
-+		goto unlock;
+-	err = hci_set_per_adv_data_sync(hdev, instance);
++		err = __hci_cmd_sync_status(hdev,
++					    HCI_OP_LE_SET_PER_ADV_PARAMS_V2,
++					    sizeof(*cp), cp, HCI_CMD_TIMEOUT);
++	} else {
++		err = hci_set_per_adv_params_sync(hdev, instance,
++						  le16_to_cpu(cp->min_interval),
++						  le16_to_cpu(cp->max_interval));
++		if (!err)
++			err = hci_set_per_adv_data_sync(hdev, instance);
 +	}
-+
- 	adv_instance = hci_find_adv_instance(hdev, cp->instance);
+ 	if (err)
+ 		return err;
  
- 	if (!adv_instance) {
-@@ -9932,7 +9958,7 @@ static int remove_advertising(struct sock *sk, struct hci_dev *hdev,
- 		goto unlock;
- 	}
- 
--	if (pending_find(MGMT_OP_SET_LE, hdev)) {
-+	if (adv_busy(hdev)) {
- 		err = mgmt_cmd_status(sk, hdev->id, MGMT_OP_REMOVE_ADVERTISING,
- 				      MGMT_STATUS_BUSY);
- 		goto unlock;
-diff --git a/net/bluetooth/pa.c b/net/bluetooth/pa.c
-index 7051932b8dde..03ae7f1200bc 100644
---- a/net/bluetooth/pa.c
-+++ b/net/bluetooth/pa.c
-@@ -235,6 +235,29 @@ void pa_train_end_sync(struct hci_dev *hdev, u8 reason)
- 	pa_train_end(hdev, reason, true);
+@@ -2227,6 +2235,41 @@ int hci_start_pa_train_sync(struct hci_dev *hdev, u8 instance,
+ 	return err;
  }
  
-+/* The advertising set of @instance could not be enabled again after a pause,
-+ * with hci_req_sync_lock() held. If it is the set of the train, the train
-+ * ends, also one which has no socket anymore, as its set could not be
-+ * removed; the set of a train whose start has not run yet is not.
++/* The answer to LE Periodic Advertising Subevent Data Request: the data of
++ * num_subevents subevents of the train of an instance, as entries of struct
++ * hci_le_per_adv_subevent_data, len octets in all.
 + */
-+bool pa_train_end_set(struct hci_dev *hdev, u8 instance)
++int hci_set_per_adv_subevent_data_sync(struct hci_dev *hdev, u8 instance,
++				       u8 num_subevents, const void *subevents,
++				       u8 len)
 +{
-+	struct sock *sk;
-+	bool has_set;
++	DEFINE_RAW_FLEX(struct hci_cp_le_set_per_adv_subevent_data, cp,
++			subevents, HCI_MAX_PER_ADV_SUBEVENT_DATA_LEN);
++	struct adv_info *adv;
++
++	if (len > HCI_MAX_PER_ADV_SUBEVENT_DATA_LEN)
++		return -EINVAL;
 +
 +	hci_dev_lock(hdev);
-+	sk = pa_train_sk(hdev);
-+	has_set = instance == PA_INSTANCE &&
-+		  hci_dev_test_flag(hdev, HCI_LE_PA_TRAIN) &&
-+		  (!sk || pa_pi(sk)->has_set);
++
++	adv = hci_find_adv_instance(hdev, instance);
++	if (adv)
++		cp->handle = adv->handle;
++
 +	hci_dev_unlock(hdev);
 +
-+	if (has_set)
-+		pa_train_end(hdev, HCI_ERROR_LOCAL_HOST_TERM, true);
++	/* The train has ended since the data was queued */
++	if (!adv)
++		return 0;
 +
-+	return has_set;
++	cp->num_subevents = num_subevents;
++	memcpy(cp->subevents, subevents, len);
++
++	return __hci_cmd_sync_status(hdev, HCI_OP_LE_SET_PER_ADV_SUBEVENT_DATA,
++				     struct_size(cp, subevents, len), cp,
++				     HCI_CMD_TIMEOUT);
 +}
 +
- /* The controller is closed, without power off before: the set is gone with
-  * the reset of the controller when it is opened again.
-  */
-@@ -243,6 +266,38 @@ void pa_train_drop(struct hci_dev *hdev)
- 	pa_train_end(hdev, HCI_ERROR_LOCAL_HOST_TERM, false);
+ static int hci_start_adv_sync(struct hci_dev *hdev, u8 instance)
+ {
+ 	int err;
+@@ -5163,6 +5206,12 @@ static int hci_le_set_event_mask_sync(struct hci_dev *hdev)
+ 	if (ll_ext_feature_capable(hdev))
+ 		events[5] |= BIT(2);
+ 
++	/* Sent for the train of a PA socket which has subevents */
++	if (pawr_adv_capable(hdev)) {
++		events[4] |= 0x40;	/* LE PA Subevent Data Request */
++		events[4] |= 0x80;	/* LE PA Response Report */
++	}
++
+ 	if (le_cs_capable(hdev)) {
+ 		/* Channel Sounding events */
+ 		events[5] |= 0x08;	/* LE CS Read Remote Supported Cap Complete event */
+diff --git a/net/bluetooth/pa.c b/net/bluetooth/pa.c
+index e6d5f15bd3b7..891afbc89bf4 100644
+--- a/net/bluetooth/pa.c
++++ b/net/bluetooth/pa.c
+@@ -342,6 +342,7 @@ static int pa_start_sync(struct hci_dev *hdev, void *data)
+ {
+ 	struct sock *sk = data;
+ 	struct pa_pinfo *pi = pa_pi(sk);
++	struct hci_cp_le_set_per_adv_params_v2 cp = {};
+ 	struct bt_pa_params params;
+ 	struct adv_info *adv;
+ 	int err;
+@@ -392,9 +393,15 @@ static int pa_start_sync(struct hci_dev *hdev, void *data)
+ 
+ 	hci_dev_unlock(hdev);
+ 
+-	err = hci_start_pa_train_sync(hdev, PA_INSTANCE, params.min_interval,
+-				      params.max_interval);
+-	return pa_cmd_err(err);
++	cp.min_interval = cpu_to_le16(params.min_interval);
++	cp.max_interval = cpu_to_le16(params.max_interval);
++	cp.num_subevents = params.num_subevents;
++	cp.subevent_interval = params.subevent_interval;
++	cp.response_slot_delay = params.response_slot_delay;
++	cp.response_slot_spacing = params.response_slot_spacing;
++	cp.num_response_slots = params.num_response_slots;
++
++	return pa_cmd_err(hci_start_pa_train_sync(hdev, PA_INSTANCE, &cp));
  }
  
-+/* Whether the advertising set of @instance is left as it is, with
-+ * hci_req_sync_lock() held. Once the train has its set, whichever path
-+ * asks: no other instance is set up, gets data or is enabled, and the set
-+ * of the train is neither set up again while the train runs nor enabled
-+ * while the advertising is paused.
-+ */
-+bool pa_train_keeps(struct hci_dev *hdev, u8 instance, enum pa_adv_op op)
+ static void pa_start_complete(struct hci_dev *hdev, void *data, int err)
+@@ -430,6 +437,42 @@ static void pa_start_complete(struct hci_dev *hdev, void *data, int err)
+ 	sock_put(sk);
+ }
+ 
++/* An event of the train on the advertising set handle, for its socket */
++void pa_recv(struct hci_dev *hdev, u8 handle, u8 type, const void *data,
++	     u16 len)
 +{
-+	struct adv_info *adv = NULL;
-+	bool keeps = false;
++	struct adv_info *adv;
++	struct sk_buff *skb;
++	struct sock *sk;
 +
 +	hci_dev_lock(hdev);
 +
-+	if (hci_dev_test_flag(hdev, HCI_LE_PA_TRAIN))
-+		adv = hci_find_adv_instance(hdev, PA_INSTANCE);
-+
-+	if (!adv)
++	/* Only a train with subevents has events: recvmsg() of another one
++	 * would never return the message.
++	 */
++	sk = pa_train_sk(hdev);
++	if (!sk || !pa_pi(sk)->has_set || !pa_pi(sk)->params.num_subevents)
 +		goto unlock;
 +
-+	if (instance != PA_INSTANCE)
-+		keeps = true;
-+	else if (op == PA_ADV_SETUP)
-+		keeps = adv->periodic_enabled;
-+	else if (op == PA_ADV_ENABLE)
-+		keeps = hdev->advertising_paused;
++	adv = hci_find_adv_instance(hdev, PA_INSTANCE);
++	if (!adv || adv->handle != handle)
++		goto unlock;
++
++	skb = bt_skb_alloc(sizeof(type) + len, GFP_KERNEL);
++	if (!skb)
++		goto unlock;
++
++	skb_put_u8(skb, type);
++	skb_put_data(skb, data, len);
++
++	/* Dropped if the socket does not read its messages */
++	if (sock_queue_rcv_skb(sk, skb))
++		kfree_skb(skb);
 +
 +unlock:
 +	hci_dev_unlock(hdev);
-+
-+	return keeps;
 +}
 +
- /* A BIS of a BIG which the controller sends, in any state: a BIG takes its
-  * advertising set when it is set up, not when it is bound.
-  */
+ static int pa_start(struct sock *sk, struct hci_dev *hdev)
+ {
+ 	struct pa_pinfo *pi = pa_pi(sk);
+@@ -442,7 +485,8 @@ static int pa_start(struct sock *sk, struct hci_dev *hdev)
+ 		goto unlock;
+ 	}
+ 
+-	if (!ext_adv_capable(hdev) || !per_adv_capable(hdev)) {
++	if (!ext_adv_capable(hdev) || !per_adv_capable(hdev) ||
++	    (pi->params.num_subevents && !pawr_adv_capable(hdev))) {
+ 		err = -EOPNOTSUPP;
+ 		goto unlock;
+ 	}
+@@ -651,12 +695,6 @@ static int pa_sock_setsockopt(struct socket *sock, int level, int optname,
+ 			break;
+ 		}
+ 
+-		/* Periodic Advertising with Responses is not supported */
+-		if (params.num_subevents) {
+-			err = -EOPNOTSUPP;
+-			break;
+-		}
+-
+ 		pa_pi(sk)->params = params;
+ 		break;
+ 
+@@ -739,7 +777,63 @@ static int pa_data_sync(struct hci_dev *hdev, void *data)
+ 	return hci_set_per_adv_data_sync(hdev, PA_INSTANCE);
+ }
+ 
+-/* A message is the periodic advertising data of the train from now on.
++static int pa_subevent_data_sync(struct hci_dev *hdev, void *data)
++{
++	struct sk_buff *skb = data;
++	bool runs;
++
++	hci_dev_lock(hdev);
++	runs = pa_train_runs(skb);
++	hci_dev_unlock(hdev);
++
++	if (!runs)
++		return 0;
++
++	return hci_set_per_adv_subevent_data_sync(hdev, PA_INSTANCE,
++						  skb->data[0], skb->data + 1,
++						  skb->len - 1);
++}
++
++/* The data of subevents, as LE Set Periodic Advertising Subevent Data takes
++ * it after its handle: their number, 1 to 15, and for each of them a struct
++ * hci_le_per_adv_subevent_data. The controller is the one to know which
++ * subevents it has asked for.
++ */
++static bool pa_subevent_data_valid(const struct bt_pa_params *params,
++				   const u8 *data, size_t len)
++{
++	const struct hci_le_per_adv_subevent_data *sub;
++	u8 num;
++
++	if (!len)
++		return false;
++
++	num = *data++;
++	len--;
++
++	if (!num || num > 0x0f)
++		return false;
++
++	while (num--) {
++		sub = (const void *)data;
++
++		if (len < sizeof(*sub) || len - sizeof(*sub) < sub->data_len)
++			return false;
++
++		if (sub->subevent >= params->num_subevents ||
++		    sub->response_slot_start + sub->response_slot_count >
++		    params->num_response_slots)
++			return false;
++
++		data += sizeof(*sub) + sub->data_len;
++		len -= sizeof(*sub) + sub->data_len;
++	}
++
++	return !len;
++}
++
++/* A message is the periodic advertising data of the train from now on, or
++ * the data of subevents if the train has subevents.
+  *
+  * One message of a socket at a time is queued for the controller: the next
+  * one waits until the command of this one was sent, or fails with -EAGAIN
+@@ -753,23 +847,35 @@ static int pa_sock_sendmsg(struct socket *sock, struct msghdr *msg,
+ {
+ 	struct sock *sk = sock->sk;
+ 	struct pa_pinfo *pi = pa_pi(sk);
++	hci_cmd_sync_work_func_t func;
+ 	struct hci_dev *hdev;
+ 	struct sk_buff *skb;
++	u8 num_subevents = 0;
++	size_t max;
+ 	int err;
+ 
+ 	if (msg->msg_flags & MSG_OOB)
+ 		return -EOPNOTSUPP;
+ 
+-	if (len > HCI_MAX_PER_AD_LENGTH)
+-		return -EMSGSIZE;
+-
+ 	lock_sock(sk);
+ 
+-	/* The start of the train sets its data, so not before that */
+-	if (sk->sk_state != BT_CONNECTED)
++	/* The start of the train sets its data, so not before that. The
++	 * parameters are not changed anymore then.
++	 */
++	if (sk->sk_state != BT_CONNECTED) {
+ 		err = -ENOTCONN;
+-	else
+-		err = bt_sock_wait_ready(sk, msg->msg_flags);
++	} else {
++		num_subevents = pi->params.num_subevents;
++		if (num_subevents)
++			max = 1 + HCI_MAX_PER_ADV_SUBEVENT_DATA_LEN;
++		else
++			max = HCI_MAX_PER_AD_LENGTH;
++
++		if (len > max)
++			err = -EMSGSIZE;
++		else
++			err = bt_sock_wait_ready(sk, msg->msg_flags);
++	}
+ 
+ 	if (!err)
+ 		set_bit(BT_SK_SUSPEND, &bt_sk(sk)->flags);
+@@ -788,12 +894,22 @@ static int pa_sock_sendmsg(struct socket *sock, struct msghdr *msg,
+ 		return PTR_ERR(skb);
+ 	}
+ 
++	if (num_subevents) {
++		if (!pa_subevent_data_valid(&pi->params, skb->data, skb->len)) {
++			pa_send_destroy(hdev, skb, -EINVAL);
++			return -EINVAL;
++		}
++
++		func = pa_subevent_data_sync;
++	} else {
++		func = pa_data_sync;
++	}
++
+ 	hci_dev_lock(hdev);
+ 
+ 	/* The train may have ended meanwhile */
+ 	if (pi->train)
+-		err = hci_cmd_sync_queue(hdev, pa_data_sync, skb,
+-					 pa_send_destroy);
++		err = hci_cmd_sync_queue(hdev, func, skb, pa_send_destroy);
+ 	else
+ 		err = -ENOTCONN;
+ 
+@@ -807,6 +923,31 @@ static int pa_sock_sendmsg(struct socket *sock, struct msghdr *msg,
+ 	return len;
+ }
+ 
++/* Only the controller of a train with subevents sends events to the socket.
++ * The parameters do not change anymore once the train has started, and what
++ * the socket has received stays readable after the end of the train.
++ */
++static int pa_sock_recvmsg(struct socket *sock, struct msghdr *msg,
++			   size_t len, int flags)
++{
++	struct sock *sk = sock->sk;
++	int err = 0;
++
++	lock_sock(sk);
++
++	if (sk->sk_state != BT_CONNECTED && sk->sk_state != BT_CLOSED)
++		err = -ENOTCONN;
++	else if (!pa_pi(sk)->params.num_subevents)
++		err = -EOPNOTSUPP;
++
++	release_sock(sk);
++
++	if (err)
++		return err;
++
++	return bt_sock_recvmsg(sock, msg, len, flags);
++}
++
+ static int pa_sock_release(struct socket *sock)
+ {
+ 	struct sock *sk = sock->sk;
+@@ -891,7 +1032,7 @@ static const struct proto_ops pa_sock_ops = {
+ 	.accept		= sock_no_accept,
+ 	.getname	= sock_no_getname,
+ 	.sendmsg	= pa_sock_sendmsg,
+-	.recvmsg	= sock_no_recvmsg,
++	.recvmsg	= pa_sock_recvmsg,
+ 	.poll		= bt_sock_poll,
+ 	.ioctl		= bt_sock_ioctl,
+ 	.mmap		= sock_no_mmap,
 -- 
 2.47.3
 
