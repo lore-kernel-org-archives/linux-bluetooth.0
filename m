@@ -1,53 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.73.215
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798293008;
-	b=Efie+lAijm9RBHU/69vcCApxgzbIyArgGR5OWBLx/1N2sT8jWeh7GCC3sLmPatZTTpET
-	 9BKedDRzABDTzXpU70AZ2XQvM4N/PmfX6faQxUO8Gzd1TaxB35kQDZoCliCcz0a2ckrHz
-	 RwxCJt91kzUgCTdhbKqZnfOESIhZNaPF+iJugQHUJTeYIVhQMyAqyMM5MoLRMYZHTj8E9
-	 7gcMGCkYXqZ/xicS7evdMTNqLs6LbinVLzM/BMNERllguaEAZQZ/ceAUs5o4GzilIiq3a
-	 AB4hSRxcV88+BMXcMKj/aRziVuHRT2j0aq6F1lXIMF1Tres4ZsS6+Mo/isOczWgaG1g==
+	t=1798295623;
+	b=S+uNq2FgZ+j8KlAcyON8Y9g1+YNk6drm9FSnxMZRxaYC3GUFQBatjvP+EHaAsz0a/K1J
+	 Lzq/hfeJh92pa3ElY9oGG2SBvGt/16oRwPn1qjOCQwBSzhc9r1LENqI6ALC3MdPAGAaDs
+	 AmoveN6gIdPWC6aOgR4IvljK8chvA743ndejFabiqP9UVGbeDaVkPbkyEdPqLdUhGLnXu
+	 YDiDaU1IjXZM7D1mq6LzTX31x24ujvJGIvcOr7Ol2bFyUGheWLLLhMUntwo/bPRpJp3Co
+	 qMHa0BzmbkfBXqVpKmWOVgJYtifTnO8jGSdYkWBUdRi6fJV+PfapwXrlbTLN5iOslMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798293008;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:Content-Type:
-	 Content-Transfer-Encoding:From:Mime-Version:Subject:Message-Id:Date:
-	 To:X-Mailer:X-Proofpoint-GUID:X-Authority-Info-Out:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-JNJ;
-	bh=mnMO//bdR6RxkBvUtoIPdSpYnl3pw9sZsAk/1AwFDik=;
-	b=4X2z+s1ceK6OXQtp44KRAdlswzKMwWjZsTMtj+rX+OVO9RyMtB27+lp5QY/TvjYdpLjl
-	 YbhYbugk9wN7C8NdXKmWE84TpgeanIPL82A8XCX2b4A+sy6AutzKx6gAT9aKTr7SnZadA
-	 qWgNQaNpNozgS5hJf8D8usmJh+8B2+DWmx04uETFK9NASbEbai7R4+xv7FvXHPCUCcs6T
-	 TemYKg7PR4i+pBYTLk3Km+PLfoGlOVEDPhqWVOB8PDlr/vZTkp4LrcmxywZz4B2ZTDAjH
-	 iAlYwHbFo8L8T7ot0wc+AHuKb6WDwpQz1JiNAVcpi8zriFmNAAhE1R7S8FXr7JQC+kA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798295623;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=l59VxloLSj7KZQ7bPwumKXVFP2orNL+VyB+59bS07w4=;
+	b=A2q+NzQilt4AEASld9WiaX2I1VvqCuVo0pWOifGwEaT05j2Ni/BvQbbci9rQp2R/j+6O
+	 4eE9PGYA+KOobMw93OS39na+cBSs68OyD4jsFvGeEuCb+zA+qk1IZsj+UiCeKyH/Z++9W
+	 EKa/UAXxBxtY0XMADTaNOI7KcuoatC1kRJOnEHrB+QUU6a2JQ/MeQcMguFDpiTjpF0AEw
+	 c1OHe2uw10Glf59gpgh1qeisFU3jGrhYdBhvUgSRMSN7lC4cf7nnPkdXu86NEnv11nfh0
+	 CQHiTC5eZPHPF3cmlZgRjA1Zcn9052k2X3S5s7GoT/+UyU7wL5ET5MFla3ljOeCqMGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tawheed.cc;
-	spf=pass smtp.mailfrom=tawheed.cc;
-	dkim=pass header.d=tawheed.cc header.i=@tawheed.cc header.a=rsa-sha256 header.s=sig1 header.b="QNVPH/12";
-	arc=none smtp.remote-ip=57.103.73.215
-Received: from outbound.ms.icloud.com (ms-2001i-snip4-4.eps.apple.com [57.103.73.215])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uHuDf0ws;
+	arc=none smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA79606A31A
-	for <linux-bluetooth@vger.kernel.org>; Sat, 26 Dec 2026 13:50:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEA79606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tawheed.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tawheed.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4407606A32D
+	for <linux-bluetooth@vger.kernel.org>; Sat, 26 Dec 2026 14:33:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4407606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tawheed.cc header.i=@tawheed.cc header.a=rsa-sha256 header.s=sig1 header.b=QNVPH/12
-Received: from outbound.ms.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-3a-60-percent-6 (Postfix) with ESMTPS id 65179180015E
-	for <linux-bluetooth@vger.kernel.org>; Sat, 26 Dec 2026 13:50:05 +0000 (UTC)
-X-ICL-RepId: 01a2b29d-a3fb-7c01-adc6-38be814a4908
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tawheed.cc; s=sig1; t=1798293007; x=1829829007; bh=mnMO//bdR6RxkBvUtoIPdSpYnl3pw9sZsAk/1AwFDik=; h=Content-Type:From:Mime-Version:Subject:Message-Id:Date:To:x-icloud-hme; b=QNVPH/12ay9OPOplUZfQl9fA5LdIAGXcKSed/qUGnF2M8s2W675a/h1UxXmZhShprQPGFLXuEYBIdM2c6ddmXVjYHP4Fc+si5P9fmu7JfmzWhJRvo9iXTRC+YaXoQJnDMwLBSzklcbCFEiw+sQ4+kr0sunjs593jB2aXvrNkawwlMPF2x7rk4ya80vecjwSPfnyqSDOhPBcMCsDWCgfl5EgoANVnayaqRkJng5lwoX8XqqrC8RzMWC7og3NLJNsUEfXuS7rEpXnUgxT8cUfh6Ks4KQM2SHYbuuPW5BSFMmipTHODv8GjZpajVDHmwFHArbSXyyp4PahGmEkxk2YXkw==
-mail-alias-created-date: 1711150425226
-Received: from smtpclient.apple (unknown [17.156.208.39])
-	by p00-icloudmta-asmtp-us-west-3a-60-percent-6 (Postfix) with ESMTPSA id 981E018000E6
-	for <linux-bluetooth@vger.kernel.org>; Sat, 26 Dec 2026 13:50:04 +0000 (UTC)
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: Tawheed Makhdoomi <_@tawheed.cc>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uHuDf0ws
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-56036ab118dso53841771cf.0
+        for <linux-bluetooth@vger.kernel.org>; Sat, 26 Dec 2026 06:33:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798295622; x=1798900422; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=l59VxloLSj7KZQ7bPwumKXVFP2orNL+VyB+59bS07w4=;
+        b=uHuDf0wsLhv6Q+UWrstkOkE6IXEf4LF0HYOSNQbH8gUlfe6eJ+J//HGcn2dXI/Ti9X
+         d8tDh84FT2FXydUPERS+bdMp5GJCtZpK18VvUy2DSiEpxgEtKNuri4IVSNGOW+ardTWk
+         MTGbocuTEYFOJr+9n/N1qcN28whGvFgRRt5GeS8NhRrA6I7fDmusUy08BNeyzPdanFVs
+         MyMnRVIEzA7igHYd43H7+oWsYr29Z4TvVZsC6eTZ4kyDq0WW2W0Rs+MTNBZkK3FYpPWk
+         P6kA3rO5TnDWgXFAukBSxiXccY3t0GQ05baK3J+iMjt2KozABqun8xsyB4rDEczWDVJl
+         NN/w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798295622; x=1798900422;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=l59VxloLSj7KZQ7bPwumKXVFP2orNL+VyB+59bS07w4=;
+        b=Zhm+N3C2tffeixqdAQGzmaDZAdVVGjcona2rf1zluuWbrGD8BsVmotep5LT1/zRoEX
+         CAD4O9/JJy+ojxBdwkU18YXZ7a7XqOthF+aCNxLlijA20skyTLd6OKH7/emZVM2Ck8ke
+         hthKT+oAT/x/creImNV+7O63DFB/W96NGoqt1pN/4NdXYUWJfxHhMcZJVbPkV2KYjLd+
+         NbnKI4n0HOz/fk5IGW1pVOzGP8uzcd6TBajsmiOhHcoDtZ76gSz/PlbpBv+llUV5qCxV
+         Z55xF+ARlvFhMYpGdOSPOSi2goT4YJoPfrzUSJCGRYLBoqo/lgfK6bSoPgpYgD32Qbds
+         yHEw==
+X-Gm-Message-State: AB4q+uE9DyXYjVC2eeyIpf3RP2T9uP7Xnrc/0657ZICcy/46yiiSZUlu
+	qKMu0VpXGFUrBAWPen0a9KpW5DSldqAW7kIszrI5q2ydXgJRch+ek+EphKxZIQ==
+X-Gm-Gg: AZFdTZf6ncpMfQGamwc99/QD6244tgsGapLnO8oC1KflXRZRRpV9oSDinfqdjhM8g1Q
+	HocQBJHYfDW1pn+6+lUzOAWMRJTzgFWYcs3y6q1uoTLbmpgSqCnXprusC5P3PJgHrKRsljkpUqS
+	3k0pMYEWLTKup2WWDslVKVa8VvEpbIfkDSm3yes+QK81Xr3S7pUP8aUttiRxCNEHEX5MXYzSzz0
+	zA4Bw1jQu4qrV+tTaOki2waxEpN8YktuDrsyfZqM9tuhjoB8bbuWjI3SfIe0omCm1mUitx6AMK2
+	UT/8wYHqyuMD8iCksnQCT3IgS/7dyLTx2frqYt8SndDhFL+wOFh6xVzfG8MdY6fxjfFv/iF4h9V
+	l+eY/eLAwRrVhg2dHPqZ6idOqXBQ8KbUj88wbzvtw52XZSFQcKxcNELvPeAQetPun4TfwsF9PQH
+	cEjwyGD+cm5t2tiwwb8yvlaWAf9a/J3VUDUXZgOJoAvC8EDRPp6YIHIzXHcgEBAPqY5GWLgZFC2
+	zfu0OlfLPDbLaF35w6iOZGQGNfBSoMWuMl+pSlQs/Ft7vgKMTOjqJ9BlxK3fagM7bABHWJUwk7M
+	OopDTko=
+X-Received: by 2002:ac8:5d8c:0:b0:537:548b:77ed with SMTP id d75a77b69052e-5608cadd84bmr254116131cf.30.1798295621624;
+        Sat, 26 Dec 2026 06:33:41 -0800 (PST)
+Received: from [172.17.0.2] ([20.109.70.86])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-560a48b5af2sm83459711cf.28.2026.12.26.06.33.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 06:33:41 -0800 (PST)
+Message-ID: <6b2fd045.71588ba4.167c8c.e5b5@mx.google.com>
+Date: Sat, 26 Dec 2026 06:33:41 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============8851229439593077504=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -56,94 +88,52 @@ List-Subscribe: <mailto:linux-bluetooth+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Subject: [PATCH BlueZ v2 2/2] test: functional: check the CCC restore in the HoG restart test
-Message-Id: <98C5A6DC-D5FD-42A4-B002-804EC3778946@tawheed.cc>
-Date: Sat, 26 Dec 2026 08:49:32 -0500
-To: linux-bluetooth@vger.kernel.org
-X-Mailer: iPhone Mail (24B156)
-X-Proofpoint-GUID: hUaHSl8-8vo7s9VqYzmHKLGpkNYseaRi
-X-Authority-Info-Out: v=2.4 cv=Yrua1IYX c=1 sm=1 tr=0 ts=6b2fc60d
- cx=c_apl:c_pps:t_out a=kRaGL2Q7qLiahLf3O6OaIA==:117
- a=kRaGL2Q7qLiahLf3O6OaIA==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
- a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=AZoGnDOZhPiq548KR6q9:22 a=S9oidJ0X30WSrBQ5NySO:22 a=FA-zehY4sJW5-suU6EIA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: hUaHSl8-8vo7s9VqYzmHKLGpkNYseaRi
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDA1NSBTYWx0ZWRfX5JNUL7X2rrCS
- WFe492gUd2CN/LnEfqUcG2HSB0Ks22Rg6Zq/N3P5uTZ6CfuS6jFh29rhbzJvWNcWQJ9fm6dZuqK
- 8ofxrTLsEvJ2bA/z2IHkOQidOpbzPsmhSq50OvuP8LamMmRDlyCX9BWm8WUea/8KSlqaXJ/Y8kt
- OIKfb9SVL5Ky7BTUKjMq8Zrt8HzswH1CWJPx8PcwH7HXPNBrHvLV5RxIkFOzl/hnAFGXcHRVJhd
- Z5LOvaYVI9hoRtPK/5kAP/qCWu9Qxa77iu8I+9VwfiNiraOyNBf05ZBBs6mceIPl9qp7ot6fviA
- OehMIIa7rKD4jN14px2QI63mC+PXa+hR1y4qF3xc16DY9MDhkOzKuc6fUpvacg=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDA1NSBTYWx0ZWRfX/RBXfJTrzg2B
- qoZ6Y4wxwV5XPENBhWhI12+YA0Magb43WtQh7P3WocMmvbZubWXdMNtaWgyZSAtVmOk2b4Hx+Qp
- 3S/SBz0ejJ/pvMSEZ6N6dwHF+2fcaxI=
-X-JNJ: AAAAAAABri/WJ4SuwaAYin2VpfMhma2Ox+7rIczCG8OIF8L3rLQ3vwu2cifg+DJSUhaVv/
- eu8w8WfOQ/DKbDQWkTP11cuqnBxxMagt6dRpub9q3moO9Nx/9YarlaSXGsrUKvhWGN/Htx
- GB1UxXEf++TNhJx3Cs3xgC06jfS42WKJD5jgJptCXap4nKAd0d3GYEcmN9PwyirDelkY9s
- ewfhT1B4Aj/j3dKnBW+Q6XOdgeGHVGVI3MutDK6DXf+lE+v1An+hJCQWbeXFotc5TIBhtI
- RV06H1vu+l5DW0kO7huBVHj6rou2Jy8wcwmpujpS23opQf1eLQnpZUedHNj7A5IaHQZkBj
- YOM0groQgJUM/eZsIEFEELGKI8E90r25MK2MRdxqoIpz1gVCUKOI59/J5NK/nUQltrr0Ga
- G4sO07JNICIorWdl7Uf+rb6k9z7k7q4/c01QCzP7yCtxJWTGhh60eXmJKMtPzwXKmyQb/d
- 2Uh5jsjPN1UNuV7M3uUKg1ySYVWZr1A8OuGA+SlJy7+vRaV0T2oeYM7Ia0cgY9jSLCGgsl
- lPu9G5ts303w1J8hQyFZvbKxcgwR9R0MUweBQSO6uigXlCk8+d+XLVG08kaloPWhhu6TLu
- MHiTR3SMvLhav8aDdc8OunKzPlts4SSSiKWJSM1lEW3R0JpNn4T6msuUyiYDNAR5v5VbsO
- vk71mnhopTW7oKvol8vkxowqmVcq0rxXRDsdlg3Y+MM3rBU800qi3UcnmAHaw+32f22BjE
- LEikKrH/jgs8uIhpYs4n620NvF4IC/hCt734zKwQF2wom420P5N6SKiT5N3XyeLq5uJD9p
- hmZv6UtKrI1xOKEY6DaHMcKyO0Dn4xmKC8pAr3pkJFWJJ3ReiLq4iJrlWhy/cLak2VQjE9
- 7iTT28IPspLUMduivk7DaHtrm7cvvIKbrgWOqbR9MCSCBZmt9jlVi6+LSK9eAefrKGwVLg
- LcVJJgvWuHXV7qxyyj6jDHImEGVbUS++5iVwyi+BpPAKWgKa6/64+xrrFTslWF8sDR+g8E
- U+ZKP+7WcrB6ckb/bRkKQq8A8rau/mTKHg9ffNUvMeGGcWwP3vQLq20bH1mnFn3KdAz8Bz
- djNNxyC1Kh0n911L6hS11hxOOoxzfhzSYSFXsAOA2/FjpBkj/6T6gayCa2sl6y+L7TNOXx
- Dc36QEcnl8DlJBOhbZazxQEXo1ZmQ8WgbfaWSSijh7P5+1gXQ2hTHJVDPx8dSZVJUlVLZU
- rLL60Te3pJsJlcvSBTRs4MvTJfJfSypwVgbgnf0rDh64VFy/nysCNA5dIce504q0WYS9wu
- epaRl6Bb2l0fRlwmZ7cxUQKk7s+Q==
+MIME-Version: 1.0
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, danish@medios.digiscrypt.com
+Subject: RE: unit/test-bass: Add truncated Metadata test
+In-Reply-To: <CAC-O7y4JF9TVnJhXcAewZGmO6b+BQfFD+WegOXw5pVSaBfBVDg@mail.gmail.com>
+References: <CAC-O7y4JF9TVnJhXcAewZGmO6b+BQfFD+WegOXw5pVSaBfBVDg@mail.gmail.com>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-=EF=BB=BFThe HID device is registered with bluetoothctl, which falls back to=
+--===============8851229439593077504==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
 
-notifying with the Value property once its AcquireNotify socket is
-closed, so test_hog_restart passes even if no new socket is acquired
-after the reconnection.
+VGhpcyBpcyBhdXRvbWF0ZWQgZW1haWwgYW5kIHBsZWFzZSBkbyBub3QgcmVwbHkgdG8gdGhpcyBl
+bWFpbCEKCkRlYXIgc3VibWl0dGVyLAoKVGhhbmsgeW91IGZvciBzdWJtaXR0aW5nIHRoZSBwYXRj
+aGVzIHRvIHRoZSBsaW51eCBibHVldG9vdGggbWFpbGluZyBsaXN0LgpUaGlzIGlzIGEgQ0kgdGVz
+dCByZXN1bHRzIHdpdGggeW91ciBwYXRjaCBzZXJpZXM6ClBXIExpbms6aHR0cHM6Ly9wYXRjaHdv
+cmsua2VybmVsLm9yZy9zZXJpZXMvMTI1NDEwNi8KCi0tLVRlc3QgcmVzdWx0LS0tCgpUZXN0IFN1
+bW1hcnk6CkNoZWNrUGF0Y2ggICAgICAgICAgICAgICAgICAgIFBBU1MgICAgICAwLjU3IHNlY29u
+ZHMKR2l0TGludCAgICAgICAgICAgICAgICAgICAgICAgUEFTUyAgICAgIDAuMzQgc2Vjb25kcwpC
+dWlsZEVsbCAgICAgICAgICAgICAgICAgICAgICBQQVNTICAgICAgMTguNDUgc2Vjb25kcwpCbHVl
+ek1ha2UgICAgICAgICAgICAgICAgICAgICBQQVNTICAgICAgMjc4LjQ2IHNlY29uZHMKTWFrZUNo
+ZWNrICAgICAgICAgICAgICAgICAgICAgRkFJTCAgICAgIDE0LjA0IHNlY29uZHMKTWFrZURpc3Rj
+aGVjayAgICAgICAgICAgICAgICAgUEFTUyAgICAgIDE0MS4yOCBzZWNvbmRzCkNoZWNrVmFsZ3Jp
+bmQgICAgICAgICAgICAgICAgIEZBSUwgICAgICAzMzkuOTAgc2Vjb25kcwpDaGVja1NtYXRjaCAg
+ICAgICAgICAgICAgICAgICBQQVNTICAgICAgMjU2LjIxIHNlY29uZHMKYmx1ZXptYWtlZXh0ZWxs
+ICAgICAgICAgICAgICAgUEFTUyAgICAgIDkzLjg0IHNlY29uZHMKVGVzdEZ1bmN0aW9uYWwgICAg
+ICAgICAgICAgICAgUEFTUyAgICAgIDE2NjEuMjYgc2Vjb25kcwpJbmNyZW1lbnRhbEJ1aWxkICAg
+ICAgICAgICAgICBQQVNTICAgICAgMjczLjIzIHNlY29uZHMKU2NhbkJ1aWxkICAgICAgICAgICAg
+ICAgICAgICAgUEFTUyAgICAgIDk5MS44NiBzZWNvbmRzCgpEZXRhaWxzCiMjIyMjIyMjIyMjIyMj
+IyMjIyMjIyMjIyMjIyMjIwpUZXN0OiBNYWtlQ2hlY2sgLSBGQUlMCkRlc2M6IFJ1biBCbHVleiBN
+YWtlIENoZWNrCk91dHB1dDoKCm1ha2VbM106ICoqKiBbTWFrZWZpbGU6MTA0NTg6IHRlc3Qtc3Vp
+dGUubG9nXSBFcnJvciAxCm1ha2VbMl06ICoqKiBbTWFrZWZpbGU6MTA1OTM6IGNoZWNrLVRFU1RT
+XSBFcnJvciAyCm1ha2VbMV06ICoqKiBbTWFrZWZpbGU6MTExMDM6IGNoZWNrLWFtXSBFcnJvciAy
+Cm1ha2U6ICoqKiBbTWFrZWZpbGU6MTExMDU6IGNoZWNrXSBFcnJvciAyCiMjIyMjIyMjIyMjIyMj
+IyMjIyMjIyMjIyMjIyMjIwpUZXN0OiBDaGVja1ZhbGdyaW5kIC0gRkFJTApEZXNjOiBSdW4gQmx1
+ZXogTWFrZSBDaGVjayB3aXRoIFZhbGdyaW5kCk91dHB1dDoKCnRvb2xzL21nbXQtdGVzdGVyLmM6
+IEluIGZ1bmN0aW9uIOKAmG1haW7igJk6CnRvb2xzL21nbXQtdGVzdGVyLmM6MTQ2MjA6NTogbm90
+ZTogdmFyaWFibGUgdHJhY2tpbmcgc2l6ZSBsaW1pdCBleGNlZWRlZCB3aXRoIOKAmC1mdmFyLXRy
+YWNraW5nLWFzc2lnbm1lbnRz4oCZLCByZXRyeWluZyB3aXRob3V0CjE0NjIwIHwgaW50IG1haW4o
+aW50IGFyZ2MsIGNoYXIgKmFyZ3ZbXSkKICAgICAgfCAgICAgXn5+fgptYWtlWzNdOiB3YXJuaW5n
+OiAtajQgZm9yY2VkIGluIHN1Ym1ha2U6IHJlc2V0dGluZyBqb2JzZXJ2ZXIgbW9kZS4KbWFrZVsz
+XTogKioqIFtNYWtlZmlsZToxMDQ1ODogdGVzdC1zdWl0ZS5sb2ddIEVycm9yIDEKbWFrZVsyXTog
+KioqIFtNYWtlZmlsZToxMDU5MzogY2hlY2stVEVTVFNdIEVycm9yIDIKbWFrZVsxXTogKioqIFtN
+YWtlZmlsZToxMTEwMzogY2hlY2stYW1dIEVycm9yIDIKbWFrZTogKioqIFtNYWtlZmlsZToxMTEw
+NTogY2hlY2tdIEVycm9yIDIKCgpodHRwczovL2dpdGh1Yi5jb20vYmx1ZXovYmx1ZXovcHVsbC8z
+MTAzCgotLS0KUmVnYXJkcywKTGludXggQmx1ZXRvb3RoCgo=
 
-Expect the HID device to be asked for a new socket, which fails without
-"gatt-database: Restore app CCCs on reconnect".
-
-Assisted-by: Claude:claude-opus-5-6
----
-doc/functional-hog.rst      | 7 ++++---
-test/functional/test_hog.py | 4 ++++
-2 files changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/doc/functional-hog.rst b/doc/functional-hog.rst
-index 1ec82c188..123a29386 100644
---- a/doc/functional-hog.rst
-+++ b/doc/functional-hog.rst
-@@ -329,7 +329,8 @@ test_hog_restart[keyboard|mouse]
-   2. ``Device <host1 bdaddr> Connected: no``, then host0 connects to
-      the HID device again on its own, as it is bonded and still
-      advertising, and ``ServicesResolved: yes``.
--    3. ``Notify started``. The HID device does not report the
--       notifications being enabled again, as it keeps them enabled for
--       its bonded host.
-+    3. ``Notify started``. The HID device keeps the notifications
-+       enabled for its bonded host, and reports ``Notify sock
-+       acquired`` again once it is connected, as the previous socket
-+       was closed with the connection.
-   4. Each report is notified to host0, in order.
-diff --git a/test/functional/test_hog.py b/test/functional/test_hog.py
-index 2817d891a..b129202e9 100644
---- a/test/functional/test_hog.py
-+++ b/test/functional/test_hog.py
-@@ -442,6 +442,10 @@ def test_hog_restart(hosts, hid, restart_bluetoothd):
-    expect(ctl, f"Device {host1.bdaddr.upper()} Connected: no")
-    expect(ctl, f"Device {host1.bdaddr.upper()} ServicesResolved: yes")
-
-+    # The socket acquired for the previous connection was closed with it,
-+    # so the HID device is asked for a new one
-+    expect(device, rf"Attribute {LOCAL_REPORT} Notify sock acquired")
-+
-    # The HID device keeps the notifications enabled for its bonded host,
-    # so they only have to be started on bluetoothctl to be printed
-    ctl.send("gatt.select-attribute 2a4d\n")
-
+--===============8851229439593077504==--
