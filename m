@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798284430;
-	b=uCWGW+WfoAYL4HDSiT5k6CviKpNBeRdU18C5HoMrNl35Z0fTB2o2ozbse+K4Quy2GkAF
-	 Pjo71l6PmpQO1AZypLw1bQwafzals1gZrhOKR9/JEH1jy//lgvmMrHOMTYZrIIfBXF7A1
-	 KYKkTFwGouOe6wsY5l9IoSku2RwcFKpSfG35OZ25YyaQljpqGeU7ivL/K4JroRUM4Et0+
-	 mjBsQNzIgDm7tAzyc2XzBTrLilJ2H+CYwe0QL+rGzWmTf9UOmKfkcWQ60oy0BaNKYigNK
-	 o9S+NkipiTxj4mRImy3UajVjpquPSL4r2q5aMBRKMJdYKOIoBsmkC5syctL66NB1Vtg==
+	t=1798284441;
+	b=x8PUr9Vc02+IkHaUFVtTUim+GC+oXdg+letMH00/2rS+4IbuPsajoOSRm9vVBlJKdBxE
+	 9g8elq/GeRBin/K8P8hxA1ZiEQp6v1WlAWEF/EZCb0XTAMH7lk0921itmfLtUH+8VDNxI
+	 dZ4VwoOx3NeQGFCSYBJ0BqgcAzky79laABUKDb3XSdWncnuRzgaI11c+TScg7xcwVoEER
+	 87vs8lOFROxkR+P7/ZcuaKMJ6lJk45wnzWnzL5LX/4YYXmtqw/UrTFBJ7PW4Uo+rjea8P
+	 b9orcU6Eszxc0LAE8cuNxhWKBpqSXoH6nSP+YSpu/pr/rg9MWxL6nPTOqXQYp5GpX1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798284430;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798284441;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=qBWOomklq9SUwfFonknyyqXbRAe8Y6MkHoXuQHLoPDM=;
-	b=TC5bjJAdMa3ZAyCzf/mvxPbITMCHgDKg2wc8d+O2s0Cwpm4wMBPwLJtxbg2CjWwojDGL
-	 R0naUJTj7s2YWgc2gV/w2X8E8PmFlf1pwirff/aKaqgApdNFFIw+4JMMyZxcaW3b0LC4s
-	 OdrhZyrsF60L/AtC0KOymbo0fRAxBPnDhbOdEZ1Sd9vorFmx2Kn3CNG1vveaxXh7WIfzR
-	 wJ0rkd5cSkyKahJozz5dxw5AxrqhNVlV1QU9pfHPMT7HJSjzN8iaGnSJuCqdcmN36cyuh
-	 Onckabo6bH5sDYF98XZnNQAqE6TutECNWhEAKk24YOoSTZtUDngX+Ocw/JLFLTSgmow==
+	bh=mMVgoN5kHKF2cRsYx+r+/hJ7IV5H/4ehMJU2qEn5psQ=;
+	b=rk86UN+M5UxwzSVv8FJfVU16w5SAZ3gvWIDcUlSl/7yDZVrQsuE68wcm96CiYgmm2mjz
+	 lD7zYUbt/tuLH2rXCeLzq8ELpX8gq8LiZpI42QNYMtSBKyByK2lDtuKeRichFMGJBKlBr
+	 cUT0yfUqL+zeJZtTGtiJZOggoBzYxePEWvrnxu2xF3XAgetwm9j+cuROiw3F0qxBFK29T
+	 uVv6Ft5M6jj04ApzRDjlc/U7NdKrLbYvI2O54IrMaCpjFvRH3szF890pkDbcjvJia9bga
+	 XhrOjikcBD3Xe1XAyUHcnr65OsG+toaPP5tD5JUNZeLgeD0FfFkY2SZaJfjs6hj3n0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=a7snv.com;
 	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=KlbEPSkh;
-	arc=none smtp.remote-ip=109.224.244.21
-Received: from mail-24421.protonmail.ch (mail-24421.protonmail.ch [109.224.244.21])
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=b15x0mgZ;
+	arc=none smtp.remote-ip=79.135.106.116
+Received: from mail-106116.protonmail.ch (mail-106116.protonmail.ch [79.135.106.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7936A606A320;
-	Sat, 26 Dec 2026 11:27:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7936A606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAEBE606A31F
+	for <linux-bluetooth@vger.kernel.org>; Sat, 26 Dec 2026 11:27:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAEBE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=KlbEPSkh
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=b15x0mgZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1798284426; x=1798543626;
-	bh=qBWOomklq9SUwfFonknyyqXbRAe8Y6MkHoXuQHLoPDM=;
+	s=protonmail; t=1798284438; x=1798543638;
+	bh=mMVgoN5kHKF2cRsYx+r+/hJ7IV5H/4ehMJU2qEn5psQ=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=KlbEPSkhc2JC98Xj3VIv0/uZU6gcDBNg+oJPXYhmTyG9gy2fNRHLRS5ccP40ZdkTh
-	 UMncbaXueV3ZY6fOSyEfVZ5RxZX49vddetLYJkzAspeed6O7Qt4t0aE5CXW5yJLSBV
-	 czJnbXMx+AvEFwrBXUhB0oqtFHs9g+P/wvKthvbW50NgQHD745rTNG0WHLXJpxzoDR
-	 BlCcvAshde4JdyRUC4XGT2A7tWGejA1cLvmfi7u4YlYb9vKilqYIQcY1Qf7JQ9CbEX
-	 gVZXQpCPzG3bN7t3JKOYg+mtACAael37sy8M9W1w9G5Rre2+lKEg4z7csvYjo9sQDc
-	 qpsrFoifRpg6A==
-Date: Sat, 26 Dec 2026 11:27:00 +0000
+	b=b15x0mgZpNr8qg2IFe99bh5gUDGUh0NVASLHsH3Fr0j23hUenyDN9LTUKBWew7l9D
+	 1JxaSosBld8UBpx7SjXajg6flE2I4dVaL99tI1iGBIUbZbDH28TmdiTns+Qn+takxH
+	 OCNNv5S0BJtTVXw6csHrLbrbiv4ucH+q7Owd1zVKWW2U1od+mBTfYAgbx2MGSOMiMl
+	 uuJmxsMjZNdNIH5ZQaA1qWTk3hNVX9bK8930Z3wHyxpTuYDaCAedGkdR4Yz8GIbolI
+	 Fx1aa5qTrGcv/3I0BJlaECT7hkRxPLgNNABtzcAFYhTNlFMIaKPHJeaTnX5RR8OshY
+	 KakZ7/5O7hrVQ==
+Date: Sat, 26 Dec 2026 11:27:10 +0000
 To: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
 From: Yun Wang <arsenova@a7snv.com>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev, Zhao Li <enderaoelyther@gmail.com>, Shuai Zhang <shuai.zhang@oss.qualcomm.com>
-Subject: [PATCH 6.12.y v2 1/5] Bluetooth: hci_qca: Do not write to the serial port after it is closed
-Message-ID: <20261226112640.1319452-2-arsenova@a7snv.com>
+Subject: [PATCH 6.12.y v2 2/5] Bluetooth: hci_qca: Don't use the serdev port after a failed reopen
+Message-ID: <20261226112640.1319452-3-arsenova@a7snv.com>
 In-Reply-To: <20261226112640.1319452-1-arsenova@a7snv.com>
 References: <20261224174346.3616894-1-arsenova@a7snv.com> <2026-12-25-1-daily-reply-r2-0001@kernel.org> <20261226112640.1319452-1-arsenova@a7snv.com>
 Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: 5aa1f1265a2ab5f2dd826fb7f6700b39abcd9b7b
+X-Pm-Message-ID: a52e4b8aafd13f0c309dcf8fa924dd32b9533a44
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -67,88 +67,131 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-From: Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>
+From: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
 
-commit 4e93c65f87825e1e012bce56615320aeb123815d upstream.
+commit 45e28b01e4d06282d03f08888f09722709d4b552 upstream.
 
-hci_uart_close() closes the serdev port if HCI_QUIRK_NON_PERSISTENT_SETUP
-is set (for example, for the WCN399x family). A failed hci_dev_open_sync()
-following a successful qca_setup() calls hdev->close() but not
-hdev->shutdown(), so the port is closed while power->vregs_on is left true.
-qca_serdev_remove() then passes its power->vregs_on test and calls
-qca_power_off(), which writes to the closed port unconditionally.
+If serdev_device_open() fails in qca_port_reopen(), qca_regulator_init()
+or the qca_setup() retry path, the port is left closed but
+HCI_UART_PROTO_READY stays set. The error reaches qca_setup(), whose
+retry loop calls serdev_device_close() again, and hci_uart_close() or
+hci_uart_unregister_device() close it once more later. The HCI core
+also calls hci_uart_flush() from hci_dev_close_sync() before
+hdev->close(), which writes to the closed port.
 
-Seen on a WCN3988 by unbinding the driver after a controller failure. The
-trace below is from a 7.0.0 based kernel, where qca_power_off() was still
-named qca_power_shutdown():
+serdev_device_close() and serdev_device_write_flush() have no "not open"
+check. ttyport_open() clears serport->tty when it fails, so both end up
+passing NULL to the tty layer, and the runtime PM usage count is dropped
+once too often.
 
-  Unable to handle kernel NULL pointer dereference at virtual address
-  0000000000000038
-  Call trace:
-   tty_set_termios+0x50/0x238 (P)
-   ttyport_set_baudrate+0x84/0xc0
-   serdev_device_set_baudrate+0x24/0x40
-   qca_power_shutdown+0x158/0x1fc [hci_uart]
-   qca_serdev_remove+0x54/0x68 [hci_uart]
-   serdev_drv_remove+0x1c/0x2c
-   device_remove+0x4c/0x80
-   device_release_driver_internal+0x1cc/0x224
-   device_driver_detach+0x18/0x24
-   unbind_store+0xb4/0xc0
+Keep HCI_UART_PROTO_READY in sync with the port state in hci_qca: clear
+it when the port is closed, set it only after a successful open, and
+only call serdev_device_close() when it was set. hci_uart_open() already
+treats the flag as "port is open" and reopens the port when it is
+clear, so the next power on recovers. Make hci_uart_flush() skip the
+port flush when the flag is clear, as it already does for the proto
+flush.
 
-Check HCI_UART_PROTO_READY, which hci_uart_close() clears in the same place
-it closes the port, before writing to it. The regulator disable is left
-unconditional so the controller is still powered down.
-
-The dangling serport->tty that turns this into a use-after-free is
-addressed in a separate patch.
-
-Fixes: fa9ad876b8e0 ("Bluetooth: hci_qca: Add support for Qualcomm Bluetoot=
-h chip wcn3990")
-Signed-off-by: Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Signed-off-by: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ Keep qca_power_shutdown() as it is here, where the serial writes and
-  qca_regulator_disable() share one switch case. ]
 Assisted-by: Claude:claude-opus-5-6
 Signed-off-by: Yun Wang <arsenova@a7snv.com>
 ---
- drivers/bluetooth/hci_qca.c | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ drivers/bluetooth/hci_qca.c    | 33 +++++++++++++++++++++++++++------
+ drivers/bluetooth/hci_serdev.c |  6 ++++--
+ 2 files changed, 31 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-index 4a7b4cdc6787..e495fa8cf543 100644
+index e495fa8cf543..eeb0b647fdd6 100644
 --- a/drivers/bluetooth/hci_qca.c
 +++ b/drivers/bluetooth/hci_qca.c
-@@ -2156,8 +2156,8 @@ static void qca_power_shutdown(struct hci_uart *hu)
- =09bool sw_ctrl_state;
- =09struct qca_power *power;
+@@ -1696,6 +1696,27 @@ static bool qca_wakeup(struct hci_dev *hdev)
+ =09return wakeup;
+ }
 =20
--=09/* From this point we go into power off state. But serial port is
--=09 * still open, stop queueing the IBS data and flush all the buffered
-+=09/* From this point we go into power off state. But serial port may
-+=09 * still be open, stop queueing the IBS data and flush all the buffered
- =09 * data in skb's.
++static void qca_port_close(struct hci_uart *hu)
++{
++=09/* HCI_UART_PROTO_READY tracks whether the port is open, so a port
++=09 * left closed by a failed qca_port_open() is not closed again by
++=09 * hci_uart_close() or hci_uart_unregister_device().
++=09 */
++=09if (test_and_clear_bit(HCI_UART_PROTO_READY, &hu->flags))
++=09=09serdev_device_close(hu->serdev);
++}
++
++static int qca_port_open(struct hci_uart *hu)
++{
++=09int ret;
++
++=09ret =3D serdev_device_open(hu->serdev);
++=09if (!ret)
++=09=09set_bit(HCI_UART_PROTO_READY, &hu->flags);
++
++=09return ret;
++}
++
+ static int qca_port_reopen(struct hci_uart *hu)
+ {
+ =09int ret;
+@@ -1705,8 +1726,8 @@ static int qca_port_reopen(struct hci_uart *hu)
+ =09 * Without this, we will have RTS and CTS synchronization
+ =09 * issues.
  =09 */
- =09spin_lock_irqsave(&qca->hci_ibs_lock, flags);
-@@ -2185,8 +2185,14 @@ static void qca_power_shutdown(struct hci_uart *hu)
- =09case QCA_WCN3990:
- =09case QCA_WCN3991:
- =09case QCA_WCN3998:
--=09=09host_set_baudrate(hu, 2400);
--=09=09qca_send_power_pulse(hu, false);
-+=09=09/* Both of these write to the serial port which may have
-+=09=09 * already been closed by hci_uart_close(), which closes
-+=09=09 * the port if HCI_QUIRK_NON_PERSISTENT_SETUP is set.
-+=09=09 */
-+=09=09if (test_bit(HCI_UART_PROTO_READY, &hu->flags)) {
-+=09=09=09host_set_baudrate(hu, 2400);
-+=09=09=09qca_send_power_pulse(hu, false);
-+=09=09}
- =09=09qca_regulator_disable(qcadev);
- =09=09break;
+-=09serdev_device_close(hu->serdev);
+-=09ret =3D serdev_device_open(hu->serdev);
++=09qca_port_close(hu);
++=09ret =3D qca_port_open(hu);
+ =09if (ret) {
+ =09=09bt_dev_err(hu->hdev, "failed to open port");
+ =09=09return ret;
+@@ -1730,12 +1751,12 @@ static int qca_regulator_init(struct hci_uart *hu)
+ =09qcadev =3D serdev_device_get_drvdata(hu->serdev);
 =20
+ =09if (!qcadev->bt_power->vregs_on) {
+-=09=09serdev_device_close(hu->serdev);
++=09=09qca_port_close(hu);
+ =09=09ret =3D qca_regulator_enable(qcadev);
+ =09=09if (ret)
+ =09=09=09return ret;
+=20
+-=09=09ret =3D serdev_device_open(hu->serdev);
++=09=09ret =3D qca_port_open(hu);
+ =09=09if (ret) {
+ =09=09=09bt_dev_err(hu->hdev, "failed to open port");
+ =09=09=09return ret;
+@@ -2002,8 +2023,8 @@ static int qca_setup(struct hci_uart *hu)
+ =09=09if (retries < MAX_INIT_RETRIES) {
+ =09=09=09bt_dev_warn(hdev, "Retry BT power ON:%d", retries);
+ =09=09=09if (hu->serdev) {
+-=09=09=09=09serdev_device_close(hu->serdev);
+-=09=09=09=09ret =3D serdev_device_open(hu->serdev);
++=09=09=09=09qca_port_close(hu);
++=09=09=09=09ret =3D qca_port_open(hu);
+ =09=09=09=09if (ret) {
+ =09=09=09=09=09bt_dev_err(hdev, "failed to open port");
+ =09=09=09=09=09return ret;
+diff --git a/drivers/bluetooth/hci_serdev.c b/drivers/bluetooth/hci_serdev.=
+c
+index 0c1ef51fac1a..c69c86584217 100644
+--- a/drivers/bluetooth/hci_serdev.c
++++ b/drivers/bluetooth/hci_serdev.c
+@@ -101,11 +101,13 @@ static int hci_uart_flush(struct hci_dev *hdev)
+ =09=09kfree_skb(hu->tx_skb); hu->tx_skb =3D NULL;
+ =09}
+=20
++=09if (!test_bit(HCI_UART_PROTO_READY, &hu->flags))
++=09=09return 0;
++
+ =09/* Flush any pending characters in the driver and discipline. */
+ =09serdev_device_write_flush(hu->serdev);
+=20
+-=09if (test_bit(HCI_UART_PROTO_READY, &hu->flags))
+-=09=09hu->proto->flush(hu);
++=09hu->proto->flush(hu);
+=20
+ =09return 0;
+ }
 --=20
 2.98.0
 
