@@ -1,97 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798271670;
-	b=aQPfwBWUHp2jxHB5hRMNnKYqxtTXC+fIYJZymY4hmHjUqHzzvs9KXNii5wtGaeb9lJpp
-	 gy8xuZLy4W6oVEX+3sR3gWY/8E8flfTAxVqgwrTOQNSon3ckk9jbCMOEbSQih47paVLAD
-	 SSADPqE5qYzU4RWyfxnoN7eEVFV93+8DK44Xyl2XhkUdF+YjYe+2ud4LfvYkKidMtQJG0
-	 VJfYPf8Y0TPlnI8aomeBrIbIai36SOZCmIbTrFHsVRT7tt5iKZfNjvvOzkv6qUc1Z1/jx
-	 XD0HE6J/EhoLzygL6LJ+QjumNgJPvkd1x6+7j536Z7Z8DzzUo/Bsmolr5rMaPMQG8Ag==
+	t=1798271743;
+	b=h98tnGaPaENgW8xXTMtBqI+w2b4cKJRbF+clhwuueWdYDzRIPvHRBnU8iiD6qyHwpUJ5
+	 /njX3jwg6HlR7yn3BvFJwfIb1O25nyMwttlrEfvp/dwYTx+m2g2rqgY78hrQaKzkE6zBC
+	 lC53vdCYIsKoJNq8NTgrrDFItvi1zwt0PGB0zRRDKEY3t3Y85sGS03WhPrKJcvjwH48PG
+	 XS0FK1Es/g2+FeRJX1J64PJqBiJR96NOjqftbCM/bb9YMi6SsSl4Z6PaK5D9pV6kyH0rY
+	 wquTIAUcHwuY1bHVdOK+HIB+lSxIQUT5ziK29p/0jjTAPfD5d9lh6oku8OqK1pPNxZQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798271670;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798271743;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:MIME-Version:Date:
 	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=4w+FecuaYPtpaitqVdIAPWdg7V30mYp6nU48H2/wydY=;
-	b=zTSVMwmDqdlPbwXIlm9ae7P2rQaCsiT8pOVka9PoCEK1JB4rgTKRc7CjMnCEGI8gsMBt
-	 qa+BlyDqw6xQOmHsIbLynKp7WoIvo944YduK+Q/YhWc03D0T5uoxYhJRWhbZxXiJ9rBFA
-	 YXfijRm6vpCjjU0Ba9EmjbK8/IBw0WWVHRmtt0etl/nU3vK/fXwJoW9R1M96v2+g9cgmz
-	 chK7UDXCzN0YAOwx72ZMgHFAmrJeNo8dnWMUqhrK2amsdE2gZbbb8PIBpU/pmaUxyyFYM
-	 msXmJKap30blr6kCTfnkD/to6kcUxdadutdFA9Su3J6CaPGudVfKY78TbFgq2ZbfJcg==
+	bh=0t7u4+0BcZsNPhd/FfbyAnmGmaub9TGHbPXxSJJqDKY=;
+	b=339fZc3kWaZdtD/tJwCU55lpKz842nLK+oklK7BUVJdhyipP+VaRo8MXIssqeX/sQZy1
+	 38V1UPCl3YCC+FAcYmlfMUYmJ+oGJiLIsWw7KSn4Pbap2Qnzg2Ve7snQ1uebCr/6N38Rc
+	 Kw7TrEmBdCb9hOTM7fytGss4ahEL7Ul5pyPjNZaUAKgUp1Ku8ySb4rl+4TS9YFI+ZntBt
+	 /GHq7P97Y1HGLmF0yk5xmr2t5+7MkPSwhIpgRm8Fa+AKTFIGNuD+K0BNbzchXR8FX9SL8
+	 tIdG9DlyDO20lFTG0TlxQWnM50Blojb1ZI+2R9itpLWoNwcWLqVJCpW1BL8cxPa4nmQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=medios.digiscrypt.com;
 	spf=pass smtp.mailfrom=medios.digiscrypt.com;
-	dkim=pass header.d=medios.digiscrypt.com header.i=@medios.digiscrypt.com header.a=rsa-sha256 header.s=google header.b=ObHWbIyv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
+	dkim=pass header.d=medios.digiscrypt.com header.i=@medios.digiscrypt.com header.a=rsa-sha256 header.s=google header.b=Va0Lnxzy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
+Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E99E4606A31A
-	for <linux-bluetooth@vger.kernel.org>; Sat, 26 Dec 2026 07:54:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E99E4606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB6CE606A31A
+	for <linux-bluetooth@vger.kernel.org>; Sat, 26 Dec 2026 07:55:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB6CE606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=medios.digiscrypt.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=medios.digiscrypt.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=medios.digiscrypt.com header.i=@medios.digiscrypt.com header.a=rsa-sha256 header.s=google header.b=ObHWbIyv
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-681dc3c31ddso3668286d50.0
-        for <linux-bluetooth@vger.kernel.org>; Fri, 25 Dec 2026 23:54:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798271669; cv=none;
+	dkim=pass (2048-bit key) header.d=medios.digiscrypt.com header.i=@medios.digiscrypt.com header.a=rsa-sha256 header.s=google header.b=Va0Lnxzy
+Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-681e5bf3614so3461537d50.2
+        for <linux-bluetooth@vger.kernel.org>; Fri, 25 Dec 2026 23:55:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798271742; cv=none;
         d=google.com; s=arc-20260327;
-        b=H5nX5w3jYF9a+lxtR1/6vgj4oGl8VEYB9lIK7HtsdJWHWThiqEPXPHvruqvONzt1hO
-         1C341rV73BvatH5ut7RQM+4A37gv2/Ga8SuWjSYZH7fSRIAZWbo5jl+rDZEDOmF/v//w
-         7vzJI5iHXC4TcsP/JuffXX+RygMMFQ7JxYitj00a7qtHWS1HclF5s2N9lY2etXNxYJe0
-         pYEV9C+i6RxRmXic8H1le/aPUozhUNaGJWXcgPBIwzuhnitmo3GadraH1OJdz+0TDOyG
-         EZ4zRph/op4qW79iC8kFTzixUtPa8dpxKdFdX0LJ6gN64D9p4/+tLR0YBDKM1vBX8/tX
-         zBmQ==
+        b=nf6+PDBxKr9ecMIElHiFuS8MFT8jpXOuM5cmkrzPbsQNk3dfWK7qmyCzWvufx1P3h0
+         kGTKGTE8PaVzqroDapErdFkVSbWHZobaCNEXW6oD29Bro3td+PWzIzEb5L3rIkeTHzVj
+         y+zzkshyFfQwdtI3CS3j9ieQBytKkorb6jSSERUvYk5IoLO1wXWQ7GCpFzLZL3Q9wwTK
+         VhP37AfxGMJ1pVPzq9U6HhkRmUr9kcN0i7xD7ODsHeezp6r8QDUXk/wD2FefRXWOeDMV
+         WFYfFqPn9anSB29ytNLE8hz/0od+RzGs8gGg8l77LiJaUzRX8aQkECGP5+1Mc9DO+02E
+         1Uow==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=4w+FecuaYPtpaitqVdIAPWdg7V30mYp6nU48H2/wydY=;
+        bh=0t7u4+0BcZsNPhd/FfbyAnmGmaub9TGHbPXxSJJqDKY=;
         fh=4lGQI6056MBa4/oovMyIYaKLn+Wz/24RGvUivMmQP8E=;
-        b=O3Qz5ivW4KPlkyHsGiZgu43YFr+nAUBgyGsY9sPiLXHKv8enAC9z93NfDrJhEkQDGy
-         YRkcliG0xK8pQcH+IJwgAfhm5X4zbnTgTsJoJJXz0lhJpbuhYkPGfPK3Qg8A/OonAg0w
-         jGVUTs4fTP79mWElLtkO6J3VqPWIGUmFC6iZ0gF4XvMsSKkEPuqA8yTi9VCWq6famzlU
-         pQrkddN2C13vX9ncIaP1FryP3G8N6niVJNBkV+woQGkfgT+NiAJYGmtivKafTzwp+hPx
-         pwVxnNcsYjEilU6oX/P8BxFtpT6R0+j2M6atpupMT1d9NEA+jfEUI3dGMpbm1J6PHPNM
-         DTlw==;
+        b=bwK3Q5oXJ1ygGczP9uZZnzzEjH3khVx5qCzxuT+tCaaQ/eV+WuLqnd6FtDS2yEBh25
+         eQ37jeO6NlZR2+WMoHoszmwAShqzCwS+UC9Yi9N1+tkcXO9lb2uQDDC0sHfCaCjihCHV
+         MFDLF68YEIeLD19huvNoXuodxTKoK6Otjhj8LBd0jhcYpfPoIG61+strg/1U9TloW3gd
+         rvTFxDolqkhFhmzILau9KhKpO4ZQR85C+zwD9o/U2QMWpRMMJBG7Pi8f05hMeQVTi+nP
+         +rmq9T5PUyzjPDWakLDFn6yO69AVJCoDzjbJrbNH3u5RNGFTG2RjCSAO8dMHSC9Cla5+
+         zaYQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=medios.digiscrypt.com; s=google; t=1798271669; x=1798876469; darn=vger.kernel.org;
+        d=medios.digiscrypt.com; s=google; t=1798271742; x=1798876542; darn=vger.kernel.org;
         h=content-type:to:subject:message-id:date:mime-version:from:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=4w+FecuaYPtpaitqVdIAPWdg7V30mYp6nU48H2/wydY=;
-        b=ObHWbIyvFEHlydHskPeY29Idb6ze8DQ897MCi/wGdGRtyY0GIp8Hp+nf6reJcOTKMp
-         hbmn7bs+6KIq82VZvHeZ1p352+AWZd0id51nxgn+GmR3ZFtam2NSBcQucqd96NPITwPU
-         t6veXnxZQYv3PTLXU3VxFKcx46CDFI6chDtWXdYSczCBV+1Bj4eFyyKYPtkCCAWAQ/5i
-         89V2kxCa4v3fIubcj4Y3z1hSw2pIAsPBYGnHo5vkl6AYvBlPrEdr17famjCAbZyRrrDX
-         Mf+J7Bfq0ETS/k7X7o2yFron6Tk6hkzX3pWqxLREzt9mkHgF8V5CsrW/k/CK6c2ULYJa
-         bqpg==
+        bh=0t7u4+0BcZsNPhd/FfbyAnmGmaub9TGHbPXxSJJqDKY=;
+        b=Va0LnxzyDUrSzYdOjaW1oaynyhSY9G6mwsEVorSB+RvmNcRhnWEaNUkqkVj2QsHBrr
+         gihe/a87yPB6PQYRBvTRjmzzCz9exEaPbqGAhOQ74uEcC/zhZneBp7S7kMjhDbjRydiI
+         vfs2/MijPlQ2IWcdYJmdAqwUgRM7ph39fLGqrUH+8vk9tAslr+FquPh07U0RpbEOPrar
+         MhJqGPjPCZaWrZB1/SdyArHsri0t79ssoyoEIqmNwN1zP8cuuecxH3dBz4f4b4VxEEch
+         fKlN+wcKlu1wEeeI+cd2psKWeVTaYgizZJ5b+He/zvPT2K4xrJMaEnNmUtHEaP3dTp6V
+         WBOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798271669; x=1798876469;
+        d=1e100.net; s=20260707; t=1798271742; x=1798876542;
         h=content-type:to:subject:message-id:date:mime-version:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4w+FecuaYPtpaitqVdIAPWdg7V30mYp6nU48H2/wydY=;
-        b=zRXtZDIcVFXhyLsN7MKjjgJxzcI3ECFcs7BYfMtcOpiiWLY+aMJQu2FR0So6akkJ39
-         J0VzqO3HuonSVuUxP7jxeajrkqsKVhzjxkdY/70BnHUrve9DqxWnue6rVZn6Tg6S0J6T
-         2SOTN8HcnSPRJ/pvI05kgwHsU6ck9dI8vR83SZ4BezQ2FvGVs2Jjowjhy5vuD2HXfYbN
-         R9Xl0XWufxRoRgjVMA7j0hzqIDS/389cfPnz8AvaI7Vb3sUmCqC7xfQlxnrWW9Uw/GIZ
-         z56Z2XIBNGfj9HJg3MMDJKyrNcB0ESEXOrtYdHrWkkmZuzggbKZ6Y5Ys+Uw1FH9z1vlm
-         f2hw==
-X-Gm-Message-State: AB4q+uGpNh6q4w7sj8J3oCfm9e9DAup9g15HAJZq+0OOZX0tIln2Nb0V
-	ZUgmR8sWtTR3EVgsy51U/VEdivzGFATQqbmv2yY8AA+aJYu27vN0+df6jU9FqSRfMGleKRwUmyn
-	yW2r9JlUIXT0USy2INWDBi+xvJQ3qnBiPSTfAy82bE+wPh2LbGgtDMg==
-X-Gm-Gg: AZFdTZe4/jvhJbkUHuuIJkZTS3uqG4DBSwZKj5k01AFHAdJ0WQ3uny1d/ks7oSoeuqO
-	KcdFuSbQCi7wAo88e0V76kS0/YyU2Unsw4+N0thNT8PVSkov4AFMW7dTupuduAjL1q9IUX/jxb6
-	EVlIzlTuuzYeX2XNesV8cNVQfD8kxXT7xrhkYztuYW5rTC2JYxrBaUGyLwJzwjfkKrjfyrZSlqp
-	ylW1GINwPm2mEnDr9bAJRIIzRsD5TahMILqeDDA9TzloAslJFQauhTOaHA/6aNbUjp3XEeUH+BA
-	pZhwi0+3yhwchTGTxKDzN6oPhDufz0vFQLQD0Jj5usgLLonq8m7pB9/tH3BqBot/Rfx4pGn3DZo
-	azF/j3vscQnY5DBVpDLP7CyYppsh0YF6u3VByioX+Of4NdNLRlFRHc+E=
-X-Received: by 2002:a05:690e:1a5a:b0:680:ca4f:9ef9 with SMTP id
- 956f58d0204a3-68208cbb336mr3663664d50.49.1798271668972; Fri, 25 Dec 2026
- 23:54:28 -0800 (PST)
+        bh=0t7u4+0BcZsNPhd/FfbyAnmGmaub9TGHbPXxSJJqDKY=;
+        b=D4mX4PIfSx0Yr+dhsNq6FFBnsHLjhF/OSmYfHceXD9Dmrfr2aXaSaF9zm8UlVIDzJw
+         icNsbsrAxZHoH/ebhztIo7ufzJ8Ve68tlCzgJkjlGfw9T5iRIG9A62ZlPi2sNG52iWfi
+         XpVsZsNjSacwANUjaFalXEsIwLECekYhLq/HEEYSd/NeE7NBZMOQAov8/IZTpHPnDSO1
+         VRt+qwc06581WDLRsKiFP6b2kTeFyar4cwAepRZC05lVgt9/4ISGlCQBQLHWyQL0R6wq
+         E4ta+7O678EztXpCaBZB75RT3hKzi+X/mbkUVYOMN435fhius97RVIg3IDProxk7UgDG
+         pVJQ==
+X-Gm-Message-State: AB4q+uGgqoyZpBDtdoAJc5mzQbh7Kg+waISMCYiMoBus54LwkhmWSUnR
+	HapDl6OLrrzhxQAF9JczSqp5qzLLfrCwB8EaZodrCJrf8B3dVGgMb+9smTXcAvLQf3hFwnCjNX2
+	IoJKBJUoFKdqnWpcLJhW7o76TU+BgsvN4fPODNA5hcRYYZz88JXbjBw==
+X-Gm-Gg: AZFdTZe3XliqJ8IWP0s1P7gyBrsT0URua+X3bh6vqMTWcwaf0R1OpahUJzKmLa736B8
+	sIWGGtoam1KDghUu6UsSendgdLeS+a9NLou1xd7S6v88euYTzJO47zTd5zXODxXN2ry4gMsOGcK
+	QYpWfRDKly5rT38aRxtoTt1042Kb7Ai3+9J1ejsuGlwJZeCmR42sIY78ZCCGf1x//oCDyh2xs3g
+	PxuFp9ohxt9TwCHNKbaDNsYLBGHB58Fctzh1s6j0/ra6FyDWCcoS86puNu2tSuW5cJM/+Qwkbnl
+	4voK8TgR7hMesCiP7xXG6ffDBaPQqhdm3/jo6+thx9sPmzhR71zDklAhob5Ejp05sKzrETeMbbu
+	y/+s6jEk/Wx+lSm665LBWtmfdvexNA39zXxsuiVbZHHqkeOKkC7FJvNA=
+X-Received: by 2002:a05:690e:1514:b0:681:f2d0:67b9 with SMTP id
+ 956f58d0204a3-6820eb91902mr3136655d50.95.1798271741867; Fri, 25 Dec 2026
+ 23:55:41 -0800 (PST)
 Received: from 796743478778 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 25 Dec 2026 23:54:27 -0800
+ HTTPREST; Fri, 25 Dec 2026 23:55:40 -0800
 From: danish bhat <danish@medios.digiscrypt.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
@@ -102,37 +102,175 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 23:54:27 -0800
-X-Gm-Features: Aa3M54qwTtJ8ElhpsVoL3NbhsmgB1Nx8E5QfVNf9G_5HywLRgAgWudv0jW2Kj20
-Message-ID: <CAC-O7y60nGUrZYxtbcMsou21K-XCegAW5s7C0Wt7GZVL2_p1uw@mail.gmail.com>
-Subject: [PATCH] shared/bass: Fix leak on truncated Metadata
+Date: Fri, 25 Dec 2026 23:55:40 -0800
+X-Gm-Features: Aa3M54rfBdAUqsAUbP1CS7ElshfJMoSSBPr4BE202mPdWINoW1Cvrt0NhTRV4I4
+Message-ID: <CAC-O7y4JF9TVnJhXcAewZGmO6b+BQfFD+WegOXw5pVSaBfBVDg@mail.gmail.com>
+Subject: [PATCH] unit/test-bass: Add truncated Metadata test
 To: linux-bluetooth@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-If a Broadcast Receive State carries truncated Metadata,
-bass_build_bcast_src() frees the Metadata of the previous subgroups but
-not the buffer just allocated for the current one, so the peer can leak
-up to 255 bytes with each such value. Free it as well.
-
-Fixes: a56c7fd16230 ("shared/bass: Add initial code for handling BASS")
+Add a client test which reads a Broadcast Receive State with truncated
+Metadata. Without the fix in shared/bass, LeakSanitizer reports the leak
+in a build configured with --enable-asan --enable-lsan.
 
 ---
- src/shared/bass.c | 2 ++
- 1 file changed, 2 insertions(+)
+ unit/test-bass.c | 110 +++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 110 insertions(+)
 
-diff --git a/src/shared/bass.c b/src/shared/bass.c
-index aad1edad4..47962651b 100644
---- a/src/shared/bass.c
-+++ b/src/shared/bass.c
-@@ -398,6 +398,8 @@ static int bass_build_bcast_src(struct
-bt_bcast_src *bcast_src,
- 			for (int j = 0; j < i; j++)
- 				free(subgroup_data[j].meta);
+diff --git a/unit/test-bass.c b/unit/test-bass.c
+index 302501249..bd397821d 100644
+--- a/unit/test-bass.c
++++ b/unit/test-bass.c
+@@ -36,6 +36,7 @@ struct test_data {
+ 	struct gatt_db *db;
+ 	struct bt_bass *bass;
+ 	struct bt_gatt_server *server;
++	struct bt_gatt_client *client;
+ 	struct queue *ccc_states;
+ 	size_t iovcnt;
+ 	struct iovec *iov;
+@@ -487,6 +488,53 @@ struct ccc_state {
 
-+			free(subgroup_data[i].meta);
+ #define iov_data(args...) ((const struct iovec[]) { args })
+
++/* ATT: Read By Type Request (0x08) len 6
++ *   Handle range: 0x0001-0xffff
++ *   Attribute type: Server Supported Features (0x2b3a)
++ * ATT: Error Response (0x01) len 4
++ *   Error: Attribute Not Found (0x0a)
++ * ATT: Read By Group Type Request (0x10) len 6
++ *   Primary (0x2800) and Secondary (0x2801) Service discovery
++ * ATT: Read By Type Request (0x08) len 6
++ *   Include (0x2802) and Characteristic (0x2803) discovery
++ * ATT: Read Request (0x0a) len 2
++ *   Handle: 0x0003 Type: Broadcast Receive State (0x2bc8)
++ * ATT: Read Response (0x0b) len 19
++ *   Source_ID: 1
++ *   Source_Address_Type: Public
++ *   Source_Address: c0:07:e8:8b:69:f2
++ *   Source_Adv_SID: 0x00
++ *   Broadcast_ID: 0x001234
++ *   PA_Sync_State: Not synchronized
++ *   BIG_Encryption: Not encrypted
++ *   Num_Subgroups: 1
++ *     BIS_Sync_State: 0x00000001
++ *     Metadata_Length: 4 (no Metadata follows)
++ */
++#define BASS_CL_TRUNCATED_METADATA \
++	EXCHANGE_MTU, \
++	IOV_DATA(0x08, 0x01, 0x00, 0xff, 0xff, 0x3a, 0x2b), \
++	IOV_DATA(0x01, 0x08, 0x01, 0x00, 0x0a), \
++	IOV_DATA(0x10, 0x01, 0x00, 0xff, 0xff, 0x00, 0x28), \
++	IOV_DATA(0x11, 0x06, 0x01, 0x00, 0x09, 0x00, 0x4f, 0x18), \
++	IOV_DATA(0x10, 0x0a, 0x00, 0xff, 0xff, 0x00, 0x28), \
++	IOV_DATA(0x01, 0x10, 0x0a, 0x00, 0x0a), \
++	IOV_DATA(0x10, 0x01, 0x00, 0xff, 0xff, 0x01, 0x28), \
++	IOV_DATA(0x01, 0x10, 0x01, 0x00, 0x0a), \
++	IOV_DATA(0x08, 0x01, 0x00, 0x09, 0x00, 0x02, 0x28), \
++	IOV_DATA(0x01, 0x08, 0x01, 0x00, 0x0a), \
++	DISC_BASS_CHAR, \
++	IOV_DATA(0x0a, 0x03, 0x00), \
++	IOV_DATA(0x0b, 0x01, 0x00, 0xf2, 0x69, 0x8b, 0xe8, 0x07, 0xc0, \
++			0x00, 0x34, 0x12, 0x00, 0x00, 0x00, 0x01, 0x01, \
++			0x00, 0x00, 0x00, 0x04), \
++	IOV_DATA(0x12, 0x04, 0x00, 0x01, 0x00), \
++	IOV_DATA(0x13), \
++	IOV_DATA(0x0a, 0x06, 0x00), \
++	IOV_DATA(0x0b), \
++	IOV_DATA(0x12, 0x07, 0x00, 0x01, 0x00), \
++	IOV_DATA(0x13)
 +
- 			free(subgroup_data);
- 			return -1;
- 		}
+ #define define_test(name, function, _cfg, args...)		\
+ 	do {							\
+ 		const struct iovec iov[] = { args };		\
+@@ -515,6 +563,7 @@ static void test_teardown(const void *user_data)
+ 	struct test_data *data = (void *)user_data;
+
+ 	bt_bass_unref(data->bass);
++	bt_gatt_client_unref(data->client);
+ 	bt_gatt_server_unref(data->server);
+ 	util_iov_free(data->iov, data->iovcnt);
+
+@@ -684,6 +733,57 @@ static void test_server(const void *user_data)
+ 	bt_att_unref(att);
+ }
+
++static void client_ready_cb(bool success, uint8_t att_ecode, void *user_data)
++{
++	struct test_data *data = user_data;
++
++	g_assert(success);
++
++	data->bass = bt_bass_new(data->db, bt_gatt_client_get_db(data->client),
++								BDADDR_ANY);
++	g_assert(data->bass);
++
++	bt_bass_set_debug(data->bass, print_debug, "bt_bass:", NULL);
++
++	g_assert(bt_bass_attach(data->bass, data->client));
++}
++
++static void test_client(const void *user_data)
++{
++	struct test_data *data = (void *)user_data;
++	struct gatt_db *db;
++	struct bt_att *att;
++	struct io *io;
++
++	io = tester_setup_io(data->iov, data->iovcnt);
++	g_assert(io);
++
++	tester_io_set_complete_func(test_complete_cb);
++
++	att = bt_att_new(io_get_fd(io), false);
++	g_assert(att);
++
++	bt_att_set_debug(att, BT_ATT_DEBUG, print_debug, "bt_att:", NULL);
++
++	data->db = gatt_db_new();
++	g_assert(data->db);
++
++	db = gatt_db_new();
++	g_assert(db);
++
++	data->client = bt_gatt_client_new(db, att, 64, 0);
++	g_assert(data->client);
++
++	bt_gatt_client_set_debug(data->client, print_debug, "bt_gatt_client:",
++						NULL);
++
++	bt_gatt_client_ready_register(data->client, client_ready_cb, data,
++						NULL);
++
++	bt_att_unref(att);
++	gatt_db_unref(db);
++}
++
+ static void test_sggit(void)
+ {
+ 	/* BASS/SR/SGGIT/SER/BV-01-C [Service GGIT - Broadcast Scan]
+@@ -814,12 +914,22 @@ static void test_spe(void)
+ 				INVALID_SRC_ID);
+ }
+
++static void test_cl(void)
++{
++	/* Broadcast Receive State with truncated subgroup Metadata is
++	 * rejected without leaking memory.
++	 */
++	define_test("BASS/CL/Truncated Metadata", test_client, NULL,
++				BASS_CL_TRUNCATED_METADATA);
++}
++
+ int main(int argc, char *argv[])
+ {
+ 	tester_init(&argc, &argv);
+
+ 	test_sggit();
+ 	test_spe();
++	test_cl();
+
+ 	return tester_run();
+ }
 -- 
 2.56.1
