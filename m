@@ -1,60 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798284995;
-	b=zV4WlxqJJF134f21fTyBBhFAu9/QuFF3KkcGp2ZNKrbjVmDBmW02Mn1kORx5/hemVg8K
-	 iSJmVnTkdYHWJbt8WevE4WnrbkVqXfm1eFX9CjvFh3YodTYMqq8yHOMk3iryWj9Z6rT4t
-	 tKMcUbepHLYM2Zese5mXDytbMyF3R5AuQeywBjr8Uh/Q6E9tEodmKtSV19PtwXXLkYG7w
-	 a1GezNiG8hPtYNU3H2LO4JfxtXF+YRrJk0O6MkLUsZ91WKe7u/82lVjqwVjJMkRIcQ2C9
-	 Y070Eum1eJW1m8yVjGXcgOJjRuLvtrRCVlac/STURqRlssxskooVl1AoKvVwXO25fjg==
+	t=1798285926;
+	b=a2SX+83Grbx+uQt4QgscOU/LzQu9HzAmfiumfiJVYLtyWp2YSdHJCIiX4F05ZXER+kgP
+	 8I1v9Vku1//2e0fb38ApAJlCLdAGnnSQ9s1txLkIHwBVNoy8lUbFUgYS5dyPt9ea35MJQ
+	 yI11XHzTapCmH3c9gZBvFMr/iS/OFL9fSXhCFOLR3QWmKw5L/xHWerG3qIeFRtrzDh8wo
+	 NqNR8QCcShiI8hLZnKMPey9IAn2meUAJPoC3nqRrb+15uajIgRYVkcTPS8dli90Ix8FNH
+	 4rROVE/4PPWzGrnIR6wh7YBQFcMRJEP5kT89hlNqcGMHPj1JIaVaXV02iSMCHlUq51A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798284995;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=/o9/shrzjmn87HgpBf9qNOPFErUmjykbLbpMLgRJ4z4=;
-	b=Vvdc1ezLuRs4JTXZHvwLJN5GmYB/hrQ6ufva2tu1bTYJj/yiSoKX1+cCfdV9QJdkMdT+
-	 X8+i0YSGXiVAtvFQu4O0e3rNkvP4ySAxE3IhRBpfdXJVXbj2Y6VDc1lfBSV7qRPK2BVxj
-	 +TCs6/aDDrUC9j4ynQiEPpY+mY1HJ06FvvQQzr6qz3uLloKCV7DPEX0W8YP1FwJamCLDn
-	 aHa98Mmy2S+EiUQhIgQH5zLEIQX1c34y/rf0MWLTNYjmhOBzDoN1gc9ZdLUxNf6b6wNxZ
-	 OtTDZmRI7UmEsHiLPozFYBopN5JheRADYucALG+r2DtJoIR0KtD0T1sHa6Ts40nqv4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798285926;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=ID4gZ5Kv/uvQoj1qPhHrMxN4+CLfNRmwcduYny6Drxk=;
+	b=tqFP8ZMP43n+MCGDJo+CNdQ2g+iNQH/5BeKHthPyVb7r+kqDxCvpyuwkU0wFnrOQi6vJ
+	 1PT2diF5gnVRyhdX7eidaIdeAjxIqBDe2IFhu7dznx0SlKcxrxJ6HPCzuyayn1/CoNd2B
+	 rmUAIXVlLbMnkZE242EUrXIF2PGEccgQcjLmyG0tArV5f+ULBDzByOMw4OJXd+tth1kWZ
+	 ilIcdjs80RrYWoHab1I4n/24sPX6dYPd0unOmMdo70ExHfzLAAAMRp94Vve7rMyE1Oib0
+	 LCoKBjlfSpZu5+01NbsfWEcwqjFeWuzf75sToy+DuU518tLvKYnLcZzexE2q7y9R9aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=H0nmkvk7;
-	arc=none smtp.remote-ip=185.70.43.17
-Received: from mail-4317.protonmail.ch (mail-4317.protonmail.ch [185.70.43.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eznVKYAm;
+	arc=none smtp.remote-ip=209.85.219.44
+Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84CC0606A31A
-	for <linux-bluetooth@vger.kernel.org>; Sat, 26 Dec 2026 11:36:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84CC0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13936606A31A
+	for <linux-bluetooth@vger.kernel.org>; Sat, 26 Dec 2026 11:52:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13936606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=H0nmkvk7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1798284992; x=1798544192;
-	bh=/o9/shrzjmn87HgpBf9qNOPFErUmjykbLbpMLgRJ4z4=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=H0nmkvk79oFA4rEP3f3rZPSvFrYgyzPcTaVnlCVEzB4rXwYvW/mpw2Jobq6rX6CMp
-	 1UDWBIP5jux67ByjDSBAlpDfRVMAHW0yw9ZFA2AntAWW1Nml/0H09dpkFouh0HGqhP
-	 eFzyBZhPv+b5FCc+xTHsQzebOubz0tmKdOL2KRQ9i4S1kJIL27g0S7yDE/QrrtTe65
-	 kztukHH+xsBlQ5AfjifQZyV3yfaeSwGd+tQiOy/uC6QWhDlvIXglPYWXkRV+EIfCIL
-	 bBEa7ZJi0Y8/HgDtLGiPGAsZ+aAOlEYBSA5PM+dQsdZzQK6OrVERmpnKiYI+ac+0W9
-	 ZQiTxATCqtV6Q==
-Date: Sat, 26 Dec 2026 11:36:28 +0000
-To: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
-From: Yun Wang <arsenova@a7snv.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev, Shuai Zhang <shuai.zhang@oss.qualcomm.com>
-Subject: [PATCH 6.1.y v2 3/3] Bluetooth: hci_serdev: Unregister HCI before freeing the TX buffer
-Message-ID: <20261226113552.1325999-4-arsenova@a7snv.com>
-In-Reply-To: <20261226113552.1325999-1-arsenova@a7snv.com>
-References: <20261224174346.3616894-1-arsenova@a7snv.com> <2026-12-25-1-daily-reply-r2-0001@kernel.org> <20261226113552.1325999-1-arsenova@a7snv.com>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: 41fa4ae4bc66228d75449bfbd5b314d861975fb0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eznVKYAm
+Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-9248f394562so44537486d6.1
+        for <linux-bluetooth@vger.kernel.org>; Sat, 26 Dec 2026 03:52:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798285925; x=1798890725; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ID4gZ5Kv/uvQoj1qPhHrMxN4+CLfNRmwcduYny6Drxk=;
+        b=eznVKYAmGsHr40Rf7Hk2oi/ZAHpLg5k7USdQnOwY0kYuaGaJ4XUiZKQUTFnEn+gOzl
+         XV5ZpAVko4fVQ+lJDvNdhxVYmvba9qdzu/2MzUaE1yM51YsJt2Lkat7gUrvFeXxqc6w+
+         kion2GGaIUyery2b7R8nnl2A3VxThnVrI+itEkJX47Yh7jG1W4604I4Uvpl4Qd82ZN7j
+         DDEjrOU+EnT7hmkqxdDk8QkXn87tMvp+qJvYwUrU0rTEgc0PfcUpfB7SQkOiaWiFt5ng
+         uniXhC06Mgm1GnbpyHcXVM3JWOcISKBqj61J6VlPibb54dqAYaxCl/EGowIv080GPVfT
+         ++sA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798285925; x=1798890725;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ID4gZ5Kv/uvQoj1qPhHrMxN4+CLfNRmwcduYny6Drxk=;
+        b=GH84Tmiw6rwfKq4vnYTkFTCwddiJPRntrw+tj6/QnyJtUoOUmc3l6+8F11799TSRr5
+         YyEAQ0ziqWxYcg6riuXTxTEQ+1fJ27GMHJnW4M5Y5/SY9OSlrYt661vyAnFrxxNGHYka
+         RdZEpDL3gValSZW3pdIYnoDoXHBx5m4gZF8KfkKFvVzikXgUmc3/SxtrZGQhWRXE2Biw
+         u5d3oF5BC0aouTzIgfLUlb9auvHTNZzqAXDUIcag9wxklBS+ASzp6z6a3egjN+M0Gfcw
+         2kBA7+py+jgFjgbMG+M44kHHl6iPO40qtSvJuGVok9M8xgqwFX8t4RG2HeOv/hd0ynkt
+         Umfg==
+X-Gm-Message-State: AB4q+uHOK4hsjnvTeWWc4vRII/t/gnpgFjKMYnDzMDBsGdyw9n0WvTfu
+	5UH72U/R5oIpaKtQmN1UClKRq84hDndj8kzs4TJp1GfVZapE9H2pLLwWiqplbg==
+X-Gm-Gg: AZFdTZdZbkc6vzAlA37Z2qPBIgE7SV/lbW4g4FrUy8yFUtkP8i2PWcxr0j+8FO6UWqZ
+	R4+mTIEbnJbZbswTJb21kkcLod859x0EIPEU4T3jO3xS1kbyLtjpYt6nuYzFFFMlDwrigMbXcQ4
+	8laMALqqcrcfe+7aur7dX07IbFQHxQeM782BHuzAIaOKFV/yYjXrCO++cSCww1qvIvKEg7G2ik0
+	rvqmVbfp5OvT5qB7U/UkbYOFDG2HpYzZImVfx4rD0Bna8Yr0ZVwMMpXGA/ijJzjZGIQzYRa93Vd
+	23AaPzWzayHKGZ+wHf5c92kd8zxs/84sx9GPTTq9dOdwA87E9OfTxQoRaez0fD10T5vc1RIaGlp
+	LQvQX6tIkPcHRIcAAa0fRQOhpx0rVQelNmSu03pZYv70xgTH0v1DlFNLdmgIiR3imo7p3h0s8yO
+	xgiWuICpirHFq6F7bhaUfK+CI4mhAILSPPLr04RqAhX1/bAO2PaH5Mi6CsrjtshlVvKPlAlSC0Y
+	wqkBKnfBGms0EX5eID9Vxyzn1KOiJfgLW0pCdBifzTPcUn3aK7Pcasn6MtjLGlgZfMsOFnZZwXa
+	TGF7KacEmeKRXvHORyc5oKPIuQr99rMrDFBy9P0Cth6l5cbR6w==
+X-Received: by 2002:a05:6214:5284:b0:924:3054:ed3e with SMTP id 6a1803df08f44-9249fba1c6fmr275330646d6.1.1798285924956;
+        Sat, 26 Dec 2026 03:52:04 -0800 (PST)
+Received: from [172.17.0.2] (ec2-3-41-210-69.compute-1.amazonaws.com. [3.41.210.69])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246eb40b69sm180773216d6.0.2026.12.26.03.52.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 03:52:04 -0800 (PST)
+Message-ID: <6b2faa64.2a8138a3.328424.a5be@mx.google.com>
+Date: Sat, 26 Dec 2026 03:52:04 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============3277641234194004445=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -64,98 +89,92 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, rolandschober1968@gmail.com
+Subject: RE: [v2] Bluetooth: hci_sync: Fix missing random address of set 0x00
+In-Reply-To: <20261226090907.2693458-1-rolandschober1968@gmail.com>
+References: <20261226090907.2693458-1-rolandschober1968@gmail.com>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-From: Michael McAllister <me@michaelmcallister.org>
+--===============3277641234194004445==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit 0b70f26a31f3ffd2e4fa3f29f23a0da86dcb1bf5 upstream.
+This is automated email and please do not reply to this email!
 
-Unregister frees hu->tx_skb before hci_unregister_dev() waits for an
-in-flight HCI close or reset. That path can still flush the same frame,
-causing a use-after-free or double free.
+Dear submitter,
 
-Unregister HCI first, before clearing protocol readiness and cancelling
-write_work. Skip the HCI flush and close callbacks during unregister;
-the transport teardown frees the frame and closes the protocol and port
-once setup and HCI close have finished.
+Thank you for submitting the patches to the linux bluetooth mailing list.
+This is a CI test results with your patch series:
+PW Link:https://patchwork.kernel.org/series/1254142/
 
-Flush controller TX after stopping UART work, before protocol and port
-close, so previously accepted bytes are discarded rather than drained.
+---Test result---
 
-Fixes: 21139b3ac62a ("Bluetooth: hci_serdev: Fix use-after-free in hci_uart=
-_unregister_device()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Michael McAllister <me@michaelmcallister.org>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ ee43bade37c4 and 62fd917f6d2d are not in this tree, they need
-  disable_work(). Put the HCI_UNREGISTER check into hci_uart_flush() and
-  hci_uart_close() as they are here. ]
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Yun Wang <arsenova@a7snv.com>
+Test Summary:
+CheckPatch                    FAIL      0.90 seconds
+VerifyFixes                   PASS      0.11 seconds
+VerifySignedoff               PASS      0.11 seconds
+GitLint                       PASS      0.29 seconds
+SubjectPrefix                 PASS      0.11 seconds
+BuildKernel                   PASS      20.55 seconds
+CheckAllWarning               PASS      23.44 seconds
+CheckSparse                   WARNING   24.72 seconds
+BuildKernel32                 PASS      20.60 seconds
+CheckKernelLLVM               PASS      22.32 seconds
+TestRunnerSetup               PASS      488.00 seconds
+TestRunner_l2cap-tester       PASS      14.43 seconds
+TestRunner_iso-tester         PASS      11.81 seconds
+TestRunner_bnep-tester        PASS      3.20 seconds
+TestRunner_mgmt-tester        PASS      84.58 seconds
+TestRunner_rfcomm-tester      PASS      4.47 seconds
+TestRunner_sco-tester         PASS      5.45 seconds
+TestRunner_ioctl-tester       PASS      4.52 seconds
+TestRunner_mesh-tester        PASS      4.48 seconds
+TestRunner_smp-tester         PASS      4.34 seconds
+TestRunner_userchan-tester    PASS      3.23 seconds
+TestRunner_6lowpan-tester     PASS      4.39 seconds
+IncrementalBuild              PASS      20.07 seconds
+
+Details
+##############################
+Test: CheckPatch - FAIL
+Desc: Run checkpatch.pl script
+Output:
+[v2] Bluetooth: hci_sync: Fix missing random address of set 0x00
+WARNING: Non-standard signature: Assisted-by:
+#145: 
+Assisted-by: Claude:claude-fable-5-2
+
+ERROR: Unrecognized email address: 'Claude:claude-fable-5-2'
+#145: 
+Assisted-by: Claude:claude-fable-5-2
+
+total: 1 errors, 1 warnings, 0 checks, 138 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15127014.patch has style problems, please review.
+
+NOTE: Ignored message types: UNKNOWN_COMMIT_ID
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+
+
+##############################
+Test: CheckSparse - WARNING
+Desc: Run sparse tool with linux kernel
+Output:
+net/bluetooth/hci_event.c: note: in included file (through include/net/bluetooth/hci_core.h):
+
+
+https://github.com/bluez/bluetooth-next/pull/1451
+
 ---
- drivers/bluetooth/hci_serdev.c | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/bluetooth/hci_serdev.c b/drivers/bluetooth/hci_serdev.=
-c
-index 57836a3e4ad1..8a2656409ddb 100644
---- a/drivers/bluetooth/hci_serdev.c
-+++ b/drivers/bluetooth/hci_serdev.c
-@@ -97,6 +97,9 @@ static int hci_uart_flush(struct hci_dev *hdev)
-=20
- =09BT_DBG("hdev %p serdev %p", hdev, hu->serdev);
-=20
-+=09if (hci_dev_test_flag(hdev, HCI_UNREGISTER))
-+=09=09return 0;
-+
- =09if (hu->tx_skb) {
- =09=09kfree_skb(hu->tx_skb); hu->tx_skb =3D NULL;
- =09}
-@@ -144,6 +147,9 @@ static int hci_uart_close(struct hci_dev *hdev)
-=20
- =09BT_DBG("hdev %p", hdev);
-=20
-+=09if (hci_dev_test_flag(hdev, HCI_UNREGISTER))
-+=09=09return 0;
-+
- =09if (!test_bit(HCI_UART_PROTO_READY, &hu->flags))
- =09=09return 0;
-=20
-@@ -402,6 +408,10 @@ void hci_uart_unregister_device(struct hci_uart *hu)
- =09/* Wait for init_ready to finish to prevent registration races */
- =09cancel_work_sync(&hu->init_ready);
-=20
-+=09/* Drain HCI setup before clearing protocol readiness. */
-+=09if (test_bit(HCI_UART_REGISTERED, &hu->flags))
-+=09=09hci_unregister_dev(hdev);
-+
- =09proto_ready =3D test_bit(HCI_UART_PROTO_READY, &hu->flags);
- =09if (proto_ready) {
- =09=09/* Clear HCI_UART_PROTO_READY under the write lock so a
-@@ -423,16 +433,16 @@ void hci_uart_unregister_device(struct hci_uart *hu)
- =09cancel_work_sync(&hu->write_work);
-=20
- =09/* Free any partially transmitted frame left over by write_work now
--=09 * that the transmit path is fully quiesced. hci_uart_close() would
--=09 * skip hci_uart_flush() because HCI_UART_PROTO_READY is cleared.
-+=09 * that the transmit path is fully quiesced. The HCI close and flush
-+=09 * callbacks leave transport teardown to us during unregister.
- =09 */
- =09if (hu->tx_skb) {
- =09=09kfree_skb(hu->tx_skb);
- =09=09hu->tx_skb =3D NULL;
- =09}
-=20
--=09if (test_bit(HCI_UART_REGISTERED, &hu->flags))
--=09=09hci_unregister_dev(hdev);
-+=09if (proto_ready)
-+=09=09serdev_device_write_flush(hu->serdev);
-=20
- =09/* Close the protocol before freeing hdev (intrinsically purges queues)=
-.
- =09 * Some protocol close handlers (e.g. qca_close) may still access the
---=20
-2.98.0
+Regards,
+Linux Bluetooth
 
 
+--===============3277641234194004445==--
