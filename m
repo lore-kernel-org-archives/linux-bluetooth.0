@@ -1,92 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798256586;
-	b=r0pA399h9lQwcSCw1WmYJzWJIE6ZBMDmE4YJV0Wr41qIpuelSmKmTFNBVOmrlwnHEfs7
-	 VWuZIkAHqFJXWpfQ6an1iPXKDxH1holsuGGgAz6UtmOp552KNW8G++u176Xoy3tf4EuDi
-	 YReHuJvzvBldly+4mehT36AsasBU1+1qMym347uos8orZ/8T3vsy21CloaggERNa2QXvC
-	 Mqw/cz7H1Cqs6cW5Upjp4/ByyZ9YZAwyKpEZ6SgTAR6NRqh3jV3elt9yl6KqErkzrFsGm
-	 FT4T5aO6S46klKaQKOzPXS6QeJWlQ7ejVR28sqborNF7BBI7A8L/MlCjArmohTRFe+g==
+	t=1798262915;
+	b=RkIRZFkMsQaDUQlGHANPmuITcP0kePtCMgrzFzjiw5VUl6V6tQpLfMQleIYKMirgkWH0
+	 vkuuuRaIf2laM4L2UZUsVLqFYEJNux+i76Umyp5QLPa0GHRAbJZQBbsgp8EbHOLwcvf0M
+	 Bxl2PAAPFLkOHGYAHdIE9OzcmJxq3f+7zPJRDmgFyZ7iXgmJswndr6y3y0T8nUUnt2n6b
+	 rUrubveuLw7+xVyw9D+86yZl60EMRZjdnH/3eu423GkFGkKxm8sR5JIX54vBzAVacvned
+	 jD1FzpbKsrtGH/l8umiT0O9dCYyZIWmH2Z4+EzHrlimW44RfaX1ZmbpzgHPVDROsYWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798256586;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=lRcfFBxr6Z5rgwC3NIY1/4OWqJY+xwfg+ihaWSYDrf8=;
-	b=fZ5jTU7p5oPqjyl6U17LioeIPXbyqZDJH3IpRL4EE0R2+qcYfYuWvROSLXAV+P9DMGI5
-	 lCltb1Bv2WdqK/uE3pJbdzrcIA2wLHxOh2Kx5BroeJFxa+g+R5AOCecI8yIgbF1pLPdYa
-	 C3HYkRTUn31kMVSu7Jz6qYVkJBlGj1B4klpg7gJyLlmh/6iW9oMk6KvaKxd+n0ShAb9w7
-	 fSsI0o/klch5u0xtSa0qSiAX3HFJUaCqkRuozkjUb1ABRrX1BQU0LFXujfGXLQSuZdtPE
-	 uA5gmQCFifRyGvcx0rZ1NobzKgetWHjK8W0QyY3K4JsrIyurKeH8GiIqH3o0l/AMttA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798262915;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=nEK6MO1CcZoQBaf9dTW6dNGT/7W69THQ/76ajEq2ofo=;
+	b=T7YEFi8fkWv1BKLxys5By/+eaOYHq+/3M6iLJMGgKb5bOhDM5E9MC6eiQCzadNuAD4Jc
+	 +tYSk1mnsJ/CsA/foWnBiOqw1jYr7bQJybPM0gJ26NNqtuTvj54RbTcVHJtBb37tROjSy
+	 r/SgpFLmda8HyT9xXn2WftEyeO1wzVRUbeLSnxPYotERB6m1aKIzCRnJG/4gv6dQ3dvzw
+	 Cqu99Lne0YgN3xL5BIM9A5jgu5WfbfH7K0vAIrgVATEuxCIRHnJXT8W9uSH9G+sG1yBXc
+	 d8zZCQI1OVzcHaj9rOrzziJZwGiNoXfadalD9JCcfKMjMOCTQKhDDEe/Yj5F7Xxe1KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dickson.st;
-	spf=pass smtp.mailfrom=dickson.st;
-	dkim=pass header.d=dickson-st.20260707.gappssmtp.com header.i=@dickson-st.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=GM2HECec;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5979A606A336
-	for <linux-bluetooth@vger.kernel.org>; Sat, 26 Dec 2026 03:43:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5979A606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dickson.st
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dickson.st
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dickson-st.20260707.gappssmtp.com header.i=@dickson-st.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=GM2HECec
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-15ea896ddc8so4552358c88.0
-        for <linux-bluetooth@vger.kernel.org>; Fri, 25 Dec 2026 19:43:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dickson-st.20260707.gappssmtp.com; s=20260707; t=1798256585; x=1798861385; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lRcfFBxr6Z5rgwC3NIY1/4OWqJY+xwfg+ihaWSYDrf8=;
-        b=GM2HECec0H0GgpZKQPEOHRVhICc6D4ueUM8cXnSb5+Ek+bPTBDHJL0T93zRekpgh8m
-         l967Vajdk5BIlJYxPkLR9hXFp9bmnQL8O2KVt1G9HKqwgNkgbg8iZ5bYJWbHCX1elHLO
-         zq/RLhT9EBifdsB4ctTlHDHthuErakkGcSx+PehVxVI9IYRVGIXVb//Tx2WNRGgNszjD
-         dsbEySRxVtQVZICH107LTCBUmysKTHm6BoRiZZn405Qb9engN5a4fLnP002DYaFAKFmY
-         xUjZLNK4hGtDHFjkrWhh2pfbCAXBGRNuajPus8+EWMrB5zSpGdWegFcjW7lJNox7Pbsw
-         OWCw==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAC93606A31A
+	for <linux-bluetooth@vger.kernel.org>; Sat, 26 Dec 2026 05:28:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAC93606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-58688320465so4652971b6e.1
+        for <linux-bluetooth@vger.kernel.org>; Fri, 25 Dec 2026 21:28:34 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798256585; x=1798861385;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lRcfFBxr6Z5rgwC3NIY1/4OWqJY+xwfg+ihaWSYDrf8=;
-        b=USXKMSaAdfzZA/wRMUmlC2smXByGXeI/GEhiUuRZKhRFNkMj+t8nQ8RVsH0hcxfyKl
-         i/5PE3F3EQJtrKi/gf86Uf61Wjd14ilCEJH55iHVJowlDHLbo0d6zCke50hgCZXL/NER
-         5zWi1sp9oYrFQ2pA8iIg1acvAZWgBAV7FWByBp6sFSlOf9Ak/73h8BPEr6xxO04Xwb5l
-         Y9bm/ZGzf414nHl9YzuJRoM73M+pOQaBhbO8cz3+1x/dSAncd1qQKHixIs6ov+uYNaOR
-         eBpOPBg+BmX8iFgzZvuOZaiWloCRZVhGR/DQ+VVy3ZFpLCXQbF1+a4eAy/ma5I5oT4ro
-         sfAw==
-X-Gm-Message-State: AB4q+uGsABR++3vX/VN/rUj01Fq6nzud3wASxkyndzAPQPOSzfjvm+dM
-	xN3AliAU3jUtk2eTvOfA3wc1jio4WNR350ct5RE2lHTn0FRwi6iQH66fIeJ1/5W3BTemK07ozOt
-	VXKZN4H8=
-X-Gm-Gg: AZFdTZc80jWE6whqSMXQNNRN9nqLfUAaJIP3y5lS+dWoWpz24xgOYQ1GOq4lrDymRGU
-	vRMHyFM/Zwfx3CrXDY7L5wYahrXdJDP1gzPZ9HMJ2HJrcxgOoINGK2HW4w7uNDYzpI/DzaLNBnN
-	smTgNJWFvybCULpeRZGsMfzirlOx33zYpTxw9rxvdbz2ZOnpKXoRcoinIte/vButkhrDQzW6hIb
-	7gdQBHyun0C4npR9+o5MnxpYuy5yEgFW3opMwA+rnJ+cKIoqZm//BdA640/S01XIbqkigdd0FXD
-	G1oxi5HmE54jwpTfPZJAtdWRzBaceuS5wli/FdYd/vs5zF0WgfpVxVCBncxSsXkKRY4JfRm/RAY
-	fLUGOSO48IhSbs9HpUJgdRFNrPBmygXnBA4Wi0tqxMZRSJFS4gbDXOHW/aOLYnSEAh1Ak0G63l6
-	74uRlzSvw5Ng+ZkHVZFld064ro3gefEzMM4+Zd/TTtO3Jyth0+DG/CztEsY30tgR2Y49WG+ecJl
-	BMycxekzRnJNQIMCFgM1+c7lwmAUzZLFdkigcoVaNGlPiC0ycHzGCPB8EZVniIjFdK45p+YcIv+
-	5N/YuUco7xU96Ntg8gJr/TVxi4mNLFQceIQ1MFWwRMpHeo1KwGM=
-X-Received: by 2002:a05:7300:d507:b0:38a:7bfd:91 with SMTP id 5a478bee46e88-38b182a904amr19624005eec.13.1798256585289;
-        Fri, 25 Dec 2026 19:43:05 -0800 (PST)
-Received: from t560.lan ([2403:5813:85c0::5a4])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2cc2384esm13519776eec.9.2026.12.25.19.43.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 19:43:04 -0800 (PST)
-From: Jason Lewis <jason@dickson.st>
-To: linux-bluetooth@vger.kernel.org
-Cc: luiz.dentz@gmail.com
-Subject: [PATCH BlueZ 2/2] unit/test-ad: Add tests for bt_ad_pattern_match
-Date: Sat, 26 Dec 2026 14:42:34 +1100
-Message-ID: <20261226034234.509114-2-jason@dickson.st>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261226034234.509114-1-jason@dickson.st>
-References: <20261226034234.509114-1-jason@dickson.st>
+        d=1e100.net; s=20260707; t=1798262914; x=1798867714;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nEK6MO1CcZoQBaf9dTW6dNGT/7W69THQ/76ajEq2ofo=;
+        b=uLEg+Ru2NtD2qXsshXn34lFXcZS4RpJlTUM4TPkMisURmBLoSmdiny5AsiXGoCddsH
+         ecnp2LWvjU3FKvPedy628Ha3CpjBFZX+nrFtLqyFqQUAjphAma+46oXB4a0t1uXf0nW+
+         icDgEcQMc+/PwddrCivlrPUckCnnQbaQogRC6VF5Og0cMai/T1bnX2t4FadXDeAA6p64
+         hs0ynp6xiwnMmBL9ZMHmOtnmrOpTQeG1Nrc4ogsmlmt1WN0K19zu/A9UPF4iMD2ferlh
+         og+ZGlGxvy0imzLLhkozA04VgO9iIE2HOKDzLNVy1eTNnaWQC/8WmTf6zzdcHRbiChHy
+         SWAg==
+X-Forwarded-Encrypted: i=1; AL+hErFWH8V7r2dIm+Up/tF0QexilOLHPZYgmp18r/WYgJnpvqU6kRg5e4/xqZW1LO+fv54miJev+kUSx4ceQuDWVRg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJUdZ9n1fdWbdkoPtm/qANZQECq+zbwu9GzJy8An/NtoLO5t+Z
+	i/77QkuOUeAN1ROgs4zyhmAQzFbdzcuoe8P0MGt4b+EeylJ+6tVGbY40xDOwxWBWQdSrh729zeL
+	4k2ce16yGWARcu5+1ZFvPogVkwU+TthCXpAaxJwzpxYjhDr+SEij+snWYdCM=
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -96,244 +58,320 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:19a9:b0:573:b33c:1e6a with SMTP id
+ 5614622812f47-5899d7b201dmr11617671b6e.12.1798262913944; Fri, 25 Dec 2026
+ 21:28:33 -0800 (PST)
+Date: Fri, 25 Dec 2026 21:28:33 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2f5081.cb0b2b3a.6cf20.005f.GAE@google.com>
+Subject: [syzbot] [bluetooth?] possible deadlock in l2cap_sock_release
+From: syzbot <syzbot+9e95d1dea5e9b90e04ab@syzkaller.appspotmail.com>
+To: elver@google.com, linux-bluetooth@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, luiz.dentz@gmail.com, luiz.von.dentz@intel.com, 
+	marcel@holtmann.org, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Check patterns for each kind of AD type against the advertising data of
-bathroom scales and a BTHome sensor, along with offsets, repeated and
-empty fields, and malformed data.
+Hello,
 
-Assisted-by: Claude:claude-opus-5-6
+syzbot found the following issue on:
+
+HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=17a5b753580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=39b9a3d735fff91e
+dashboard link: https://syzkaller.appspot.com/bug?extid=9e95d1dea5e9b90e04ab
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=1065b753580000
+
+The issue was bisected by AI to:
+
+commit b66774b48dd98f07254951f74ea6f513efe7ff8b
+Author: Marco Elver <elver@google.com>
+Date:   Fri Jun 5 14:23:35 2026 +0000
+
+    Bluetooth: L2CAP: Fix UAF in channel timeout by holding conn ref
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=692ec402-ee2c-40a7-a8e3-d9bbd4a6734c
+
+AI-generated root cause summary:
+Lockdep reports a theoretical circular locking dependency between the L2CAP
+parent socket lock (`sk_lock-AF_BLUETOOTH-BTPROTO_L2CAP/2`) and the HCI
+workqueue completion map (`(wq_completion)hci5#2`). In `l2cap_sock_release()` ->
+`l2cap_sock_cleanup_listen()`, calling `l2cap_chan_put()` while holding the
+parent socket lock can drop the final reference chain (`l2cap_chan` ->
+`l2cap_conn` -> `hci_conn` -> `hci_dev`) and synchronously invoke
+`hci_release_dev()` -> `destroy_workqueue(hdev->workqueue)`.
+`destroy_workqueue()` calls `drain_workqueue()` -> `__flush_workqueue()` ->
+`touch_wq_lockdep_map()`, which unconditionally records a lock acquisition on
+the workqueue completion map, closing the cycle with the established
+`hdev->workqueue` -> `hdev->cmd_work` -> `hdev->lock` -> `conn->lock` ->
+`chan->lock` -> `sk_lock` order. Because `hci_unregister_dev()` holds a
+reference to `hdev` until after it has permanently disabled and flushed
+`hdev->cmd_work` (and other device works) and closed the device,
+`hci_release_dev()` cannot actually wait on `hdev->cmd_work` at runtime, making
+this a lockdep false positive caused by destroying `hdev->workqueue` during
+final `hdev` teardown while an upper-layer lock is held.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=9e95d1dea5e9b90e04ab
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+9e95d1dea5e9b90e04ab@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: b66774b48dd9 ("Bluetooth: L2CAP: Fix UAF in channel timeout by holding conn ref")
+
+======================================================
+WARNING: possible circular locking dependency detected
+syzkaller #0 Not tainted
+------------------------------------------------------
+syz-executor305/6033 is trying to acquire lock:
+ffff88807db11948 ((wq_completion)hci0#2){+.+.}-{0:0}, at: touch_wq_lockdep_map+0x9c/0x1c0 kernel/workqueue.c:4300
+
+but task is already holding lock:
+ffff888032ea1260 (sk_lock-AF_BLUETOOTH-BTPROTO_L2CAP/2){+.+.}-{0:0}, at: l2cap_sock_release+0x61/0x280 net/bluetooth/l2cap_sock.c:1614
+
+which lock already depends on the new lock.
+
+
+the existing dependency chain (in reverse order) is:
+
+-> #5 (sk_lock-AF_BLUETOOTH-BTPROTO_L2CAP/2){+.+.}-{0:0}:
+       lock_acquire kernel/locking/lockdep.c:5941 [inline]
+       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5898
+       lock_sock_nested+0x41/0xf0 net/core/sock.c:3927
+       l2cap_sock_teardown_cb+0xa4/0x550 net/bluetooth/l2cap_sock.c:1826
+       __l2cap_chan_close+0x4d4/0xae0 net/bluetooth/l2cap_core.c:949
+       l2cap_chan_close_unlocked+0x28/0x140 net/bluetooth/l2cap_core.c:996
+       l2cap_sock_shutdown+0x2fb/0x1040 net/bluetooth/l2cap_sock.c:1579
+       l2cap_sock_release+0x8d/0x280 net/bluetooth/l2cap_sock.c:1620
+       __sock_release+0xb3/0x260 net/socket.c:733
+       sock_close+0x1c/0x30 net/socket.c:1527
+       __fput+0x3fb/0xb50 fs/file_table.c:512
+       fput_close_sync+0x118/0x250 fs/file_table.c:618
+       filp_close_sync+0x75/0xa0 fs/open.c:1632
+       __do_sys_close fs/open.c:1655 [inline]
+       __se_sys_close fs/open.c:1642 [inline]
+       __x64_sys_close+0x81/0x110 fs/open.c:1642
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #4 (&chan->lock#2/2){+.+.}-{4:4}:
+       lock_acquire kernel/locking/lockdep.c:5941 [inline]
+       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5898
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
+       l2cap_chan_lock include/net/bluetooth/l2cap.h:866 [inline]
+       l2cap_connect_cfm+0x4b3/0xf60 net/bluetooth/l2cap_core.c:8249
+       hci_connect_cfm include/net/bluetooth/hci_core.h:2319 [inline]
+       le_conn_complete_evt+0x1f68/0x2660 net/bluetooth/hci_event.c:6601
+       hci_le_conn_complete_evt+0x23c/0x3a0 net/bluetooth/hci_event.c:6660
+       hci_le_meta_evt+0x34a/0x5f0 net/bluetooth/hci_event.c:8585
+       hci_event_func net/bluetooth/hci_event.c:8863 [inline]
+       hci_event_packet+0x51c/0xcd0 net/bluetooth/hci_event.c:8917
+       hci_rx_work+0x6ea/0x10c0 net/bluetooth/hci_core.c:4327
+       process_one_work+0xaeb/0x1b20 kernel/workqueue.c:3522
+       process_scheduled_works kernel/workqueue.c:3606 [inline]
+       worker_thread+0x5ef/0xe50 kernel/workqueue.c:3687
+       kthread+0x373/0x450 kernel/kthread.c:436
+       ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #3 (_T->lock#5){+.+.}-{4:4}:
+       lock_acquire kernel/locking/lockdep.c:5941 [inline]
+       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5898
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
+       l2cap_chan_connect+0x86d/0x2430 net/bluetooth/l2cap_core.c:8036
+       l2cap_sock_connect+0x37a/0x770 net/bluetooth/l2cap_sock.c:266
+       connect_socket net/socket.c:2141 [inline]
+       connect_socket net/socket.c:2131 [inline]
+       __sys_connect_file+0x14d/0x1b0 net/socket.c:2166
+       __sys_connect+0x141/0x170 net/socket.c:2183
+       __do_sys_connect net/socket.c:2189 [inline]
+       __se_sys_connect net/socket.c:2186 [inline]
+       __x64_sys_connect+0x72/0xb0 net/socket.c:2186
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #2 (&hdev->lock){+.+.}-{4:4}:
+       lock_acquire kernel/locking/lockdep.c:5941 [inline]
+       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5898
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
+       hci_send_cmd_sync net/bluetooth/hci_core.c:4366 [inline]
+       hci_cmd_work+0x1be/0x990 net/bluetooth/hci_core.c:4415
+       process_one_work+0xaeb/0x1b20 kernel/workqueue.c:3522
+       process_scheduled_works kernel/workqueue.c:3606 [inline]
+       worker_thread+0x5ef/0xe50 kernel/workqueue.c:3687
+       kthread+0x373/0x450 kernel/kthread.c:436
+       ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #1 ((work_completion)(&hdev->cmd_work)){+.+.}-{0:0}:
+       lock_acquire kernel/locking/lockdep.c:5941 [inline]
+       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5898
+       process_one_work+0xa56/0x1b20 kernel/workqueue.c:3498
+       process_scheduled_works kernel/workqueue.c:3606 [inline]
+       worker_thread+0x5ef/0xe50 kernel/workqueue.c:3687
+       kthread+0x373/0x450 kernel/kthread.c:436
+       ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #0 ((wq_completion)hci0#2){+.+.}-{0:0}:
+       check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
+       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+       validate_chain kernel/locking/lockdep.c:3952 [inline]
+       __lock_acquire+0x1518/0x1f30 kernel/locking/lockdep.c:5284
+       lock_acquire kernel/locking/lockdep.c:5941 [inline]
+       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5898
+       touch_wq_lockdep_map+0xad/0x1c0 kernel/workqueue.c:4300
+       __flush_workqueue+0x131/0x1200 kernel/workqueue.c:4342
+       drain_workqueue+0x133/0x240 kernel/workqueue.c:4533
+       destroy_workqueue+0xc1/0xa00 kernel/workqueue.c:6457
+       hci_release_dev+0x116/0x630 net/bluetooth/hci_core.c:2912
+       bt_host_release+0x6b/0xb0 net/bluetooth/hci_sysfs.c:100
+       device_release+0xd2/0x270 drivers/base/core.c:2658
+       kobject_cleanup lib/kobject.c:689 [inline]
+       kobject_release lib/kobject.c:720 [inline]
+       kref_put include/linux/kref.h:65 [inline]
+       kobject_put+0x1f7/0x640 lib/kobject.c:737
+       put_device+0x1f/0x30 drivers/base/core.c:3908
+       device_release+0xd2/0x270 drivers/base/core.c:2658
+       kobject_cleanup lib/kobject.c:689 [inline]
+       kobject_release lib/kobject.c:720 [inline]
+       kref_put include/linux/kref.h:65 [inline]
+       kobject_put+0x1f7/0x640 lib/kobject.c:737
+       put_device+0x1f/0x30 drivers/base/core.c:3908
+       hci_conn_put include/net/bluetooth/hci_core.h:1763 [inline]
+       l2cap_conn_free net/bluetooth/l2cap_core.c:2058 [inline]
+       kref_put include/linux/kref.h:65 [inline]
+       l2cap_conn_put net/bluetooth/l2cap_core.c:2071 [inline]
+       l2cap_chan_destroy net/bluetooth/l2cap_core.c:510 [inline]
+       kref_put include/linux/kref.h:65 [inline]
+       l2cap_chan_put+0x352/0x3f0 net/bluetooth/l2cap_core.c:537
+       l2cap_sock_cleanup_listen+0x176/0x4d0 net/bluetooth/l2cap_sock.c:1688
+       l2cap_sock_release+0x69/0x280 net/bluetooth/l2cap_sock.c:1615
+       __sock_release+0xb3/0x260 net/socket.c:733
+       sock_close+0x1c/0x30 net/socket.c:1527
+       __fput+0x3fb/0xb50 fs/file_table.c:512
+       fput_close_sync+0x118/0x250 fs/file_table.c:618
+       filp_close_sync+0x75/0xa0 fs/open.c:1632
+       __range_close+0x4a6/0x8b0 fs/file.c:919
+       __do_sys_close_range fs/file.c:1003 [inline]
+       __se_sys_close_range fs/file.c:954 [inline]
+       __x64_sys_close_range+0x1f8/0x430 fs/file.c:954
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+other info that might help us debug this:
+
+Chain exists of:
+  (wq_completion)hci0#2 --> &chan->lock#2/2 --> sk_lock-AF_BLUETOOTH-BTPROTO_L2CAP/2
+
+ Possible unsafe locking scenario:
+
+       CPU0                    CPU1
+       ----                    ----
+  lock(sk_lock-AF_BLUETOOTH-BTPROTO_L2CAP/2);
+                               lock(&chan->lock#2/2);
+                               lock(sk_lock-AF_BLUETOOTH-BTPROTO_L2CAP/2);
+  lock((wq_completion)hci0#2);
+
+ *** DEADLOCK ***
+
+locks held by syz-executor305/6033: 2, on CPU#1:
+ #0: ffff8880736852c0 (&sb->s_type->i_mutex_key#12){+.+.}-{4:4}, at: inode_lock include/linux/fs.h:1031 [inline]
+ #0: ffff8880736852c0 (&sb->s_type->i_mutex_key#12){+.+.}-{4:4}, at: __sock_release+0x86/0x260 net/socket.c:732
+ #1: ffff888032ea1260 (sk_lock-AF_BLUETOOTH-BTPROTO_L2CAP/2){+.+.}-{0:0}, at: l2cap_sock_release+0x61/0x280 net/bluetooth/l2cap_sock.c:1614
+
+stack backtrace:
+CPU: 1 UID: 0 PID: 6033 Comm: syz-executor305 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+Call Trace:
+ <TASK>
+ __dump_stack lib/dump_stack.c:94 [inline]
+ dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
+ print_circular_bug.cold+0x178/0x1be kernel/locking/lockdep.c:2087
+ check_noncircular+0x146/0x160 kernel/locking/lockdep.c:2219
+ check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
+ check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+ validate_chain kernel/locking/lockdep.c:3952 [inline]
+ __lock_acquire+0x1518/0x1f30 kernel/locking/lockdep.c:5284
+ lock_acquire kernel/locking/lockdep.c:5941 [inline]
+ lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5898
+ touch_wq_lockdep_map+0xad/0x1c0 kernel/workqueue.c:4300
+ __flush_workqueue+0x131/0x1200 kernel/workqueue.c:4342
+ drain_workqueue+0x133/0x240 kernel/workqueue.c:4533
+ destroy_workqueue+0xc1/0xa00 kernel/workqueue.c:6457
+ hci_release_dev+0x116/0x630 net/bluetooth/hci_core.c:2912
+ bt_host_release+0x6b/0xb0 net/bluetooth/hci_sysfs.c:100
+ device_release+0xd2/0x270 drivers/base/core.c:2658
+ kobject_cleanup lib/kobject.c:689 [inline]
+ kobject_release lib/kobject.c:720 [inline]
+ kref_put include/linux/kref.h:65 [inline]
+ kobject_put+0x1f7/0x640 lib/kobject.c:737
+ put_device+0x1f/0x30 drivers/base/core.c:3908
+ device_release+0xd2/0x270 drivers/base/core.c:2658
+ kobject_cleanup lib/kobject.c:689 [inline]
+ kobject_release lib/kobject.c:720 [inline]
+ kref_put include/linux/kref.h:65 [inline]
+ kobject_put+0x1f7/0x640 lib/kobject.c:737
+ put_device+0x1f/0x30 drivers/base/core.c:3908
+ hci_conn_put include/net/bluetooth/hci_core.h:1763 [inline]
+ l2cap_conn_free net/bluetooth/l2cap_core.c:2058 [inline]
+ kref_put include/linux/kref.h:65 [inline]
+ l2cap_conn_put net/bluetooth/l2cap_core.c:2071 [inline]
+ l2cap_chan_destroy net/bluetooth/l2cap_core.c:510 [inline]
+ kref_put include/linux/kref.h:65 [inline]
+ l2cap_chan_put+0x352/0x3f0 net/bluetooth/l2cap_core.c:537
+ l2cap_sock_cleanup_listen+0x176/0x4d0 net/bluetooth/l2cap_sock.c:1688
+ l2cap_sock_release+0x69/0x280 net/bluetooth/l2cap_sock.c:1615
+ __sock_release+0xb3/0x260 net/socket.c:733
+ sock_close+0x1c/0x30 net/socket.c:1527
+ __fput+0x3fb/0xb50 fs/file_table.c:512
+ fput_close_sync+0x118/0x250 fs/file_table.c:618
+ filp_close_sync+0x75/0xa0 fs/open.c:1632
+ __range_close+0x4a6/0x8b0 fs/file.c:919
+ __do_sys_close_range fs/file.c:1003 [inline]
+ __se_sys_close_range fs/file.c:954 [inline]
+ __x64_sys_close_range+0x1f8/0x430 fs/file.c:954
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7faf65cfced9
+Code: c0 79 93 eb d5 48 8d 7c 1d 00 eb 99 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 d0 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007faf65cc6168 EFLAGS: 00000246 ORIG_RAX: 00000000000001b4
+RAX: ffffffffffffffda RBX: 00007ffe09cd4b40 RCX: 00007faf65cfced9
+RDX: 0000000000000000 RSI: 0000000000000007 RDI: 0000000000000007
+RBP: 0000000000000021 R08: 00007faf65cc7000 R09: 0000000000000068
+R10: 00093e62c624c23e R11: 0000000000000246 R12: 00007faf65cc6180
+R13: 0000000000000072 R14: 00007ffe09cd47b0 R15: 00007ffe09cd4898
+ </TASK>
+
+
 ---
- .gitignore     |   1 +
- Makefile.am    |   6 ++
- unit/test-ad.c | 189 +++++++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 196 insertions(+)
- create mode 100644 unit/test-ad.c
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-diff --git a/.gitignore b/.gitignore
-index c97fb1f23..21fcfdb32 100644
---- a/.gitignore
-+++ b/.gitignore
-@@ -96,6 +96,7 @@ tools/isotest
- tools/iso-tester
- test/bluezutils.pyc
- unit/test-tester
-+unit/test-ad
- unit/test-mainloop
- unit/test-ringbuf
- unit/test-queue
-diff --git a/Makefile.am b/Makefile.am
-index e7950b69d..fe435bba2 100644
---- a/Makefile.am
-+++ b/Makefile.am
-@@ -608,6 +608,12 @@ unit_test_eir_SOURCES = unit/test-eir.c src/eir.c src/uuid-helper.c
- unit_test_eir_LDADD = src/libshared-glib.la lib/libbluetooth-internal.la \
- 								$(GLIB_LIBS)
- 
-+unit_tests += unit/test-ad
-+
-+unit_test_ad_SOURCES = unit/test-ad.c
-+unit_test_ad_LDADD = src/libshared-glib.la lib/libbluetooth-internal.la \
-+								$(GLIB_LIBS)
-+
- unit_tests += unit/test-uuid
- 
- unit_test_uuid_SOURCES = unit/test-uuid.c
-diff --git a/unit/test-ad.c b/unit/test-ad.c
-new file mode 100644
-index 000000000..8edffa373
---- /dev/null
-+++ b/unit/test-ad.c
-@@ -0,0 +1,189 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ *
-+ *  BlueZ - Bluetooth protocol stack for Linux
-+ *
-+ *  Copyright (C) 2026  Jason Lewis <jason@dickson.st>
-+ *
-+ *
-+ */
-+
-+#ifdef HAVE_CONFIG_H
-+#include <config.h>
-+#endif
-+
-+#include <stdbool.h>
-+#include <stdint.h>
-+#include <stdlib.h>
-+
-+#include <glib.h>
-+
-+#include "src/shared/ad.h"
-+#include "src/shared/queue.h"
-+#include "src/shared/tester.h"
-+
-+struct test_data {
-+	const uint8_t *ad;
-+	size_t ad_len;
-+	struct bt_ad_pattern pattern;
-+	bool match;
-+};
-+
-+/* QN-Scale bathroom scales: complete name, flags, complete UUID16 list */
-+static const uint8_t scale_ad[] = {
-+	0x09, 0x09, 'Q', 'N', '-', 'S', 'c', 'a', 'l', 'e',
-+	0x02, 0x01, 0x06,
-+	0x03, 0x03, 0xe0, 0xff,
-+};
-+
-+/* Short name, incomplete UUID lists of every size */
-+static const uint8_t uuids_ad[] = {
-+	0x03, 0x08, 'Q', 'N',
-+	0x05, 0x02, 0x0f, 0x18, 0x0a, 0x18,
-+	0x05, 0x04, 0x78, 0x56, 0x34, 0x12,
-+	0x11, 0x06, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07,
-+	0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f,
-+};
-+
-+/* BTHome v2 service data, UUID32 and UUID128 service data */
-+static const uint8_t service_ad[] = {
-+	0x06, 0x16, 0xd2, 0xfc, 0x40, 0x01, 0x64,
-+	0x06, 0x20, 0x78, 0x56, 0x34, 0x12, 0xaa,
-+	0x12, 0x21, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07,
-+	0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 0xbb,
-+};
-+
-+/* Two fields of the same type */
-+static const uint8_t manufacturer_ad[] = {
-+	0x05, 0xff, 0x4c, 0x00, 0x12, 0x02,
-+	0x04, 0xff, 0xa8, 0x01, 0x55,
-+};
-+
-+/* Length of the last field exceeds the data */
-+static const uint8_t truncated_ad[] = {
-+	0x02, 0x01, 0x06,
-+	0x05, 0x09, 'Q', 'N',
-+};
-+
-+/* Zero length terminates the data early, whatever follows it */
-+static const uint8_t terminated_ad[] = {
-+	0x02, 0x01, 0x06,
-+	0x00,
-+	0x09, 0x03, 'Q', 'N',
-+	0x03, 0x09, 'Q', 'N',
-+};
-+
-+/* Field without data, followed by a name */
-+static const uint8_t empty_field_ad[] = {
-+	0x01, 0x0a,
-+	0x03, 0x09, 'Q', 'N',
-+};
-+
-+#define PATTERN(_type, _offset, _bytes...) \
-+	{ \
-+		.type = _type, \
-+		.offset = _offset, \
-+		.len = sizeof((uint8_t []) { _bytes }), \
-+		.data = { _bytes }, \
-+	}
-+
-+#define define_test(name, _ad, _match, _type, _offset, _bytes...) \
-+	do { \
-+		static const struct test_data data = { \
-+			.ad = _ad, \
-+			.ad_len = sizeof(_ad), \
-+			.pattern = PATTERN(_type, _offset, _bytes), \
-+			.match = _match, \
-+		}; \
-+		tester_add(name, &data, NULL, test_pattern, NULL); \
-+	} while (0)
-+
-+static void test_pattern(const void *user_data)
-+{
-+	const struct test_data *test = user_data;
-+	const struct bt_ad_pattern *p = &test->pattern;
-+	struct bt_ad_pattern *other, *pattern, *match;
-+	struct queue *patterns;
-+
-+	/* Patterns are ORed: put one that never matches first */
-+	other = bt_ad_pattern_new(BT_AD_URI, 0, p->len, p->data);
-+	g_assert(other);
-+
-+	pattern = bt_ad_pattern_new(p->type, p->offset, p->len, p->data);
-+	g_assert(pattern);
-+
-+	patterns = queue_new();
-+	queue_push_tail(patterns, other);
-+	queue_push_tail(patterns, pattern);
-+
-+	match = bt_ad_pattern_match(test->ad, test->ad_len, patterns);
-+	g_assert(match == (test->match ? pattern : NULL));
-+
-+	queue_destroy(patterns, free);
-+
-+	tester_test_passed();
-+}
-+
-+int main(int argc, char *argv[])
-+{
-+	tester_init(&argc, &argv);
-+
-+	define_test("/ad/pattern/flags", scale_ad, true,
-+			BT_AD_FLAGS, 0, 0x06);
-+	define_test("/ad/pattern/flags-mismatch", scale_ad, false,
-+			BT_AD_FLAGS, 0, 0x04);
-+	define_test("/ad/pattern/type-absent", scale_ad, false,
-+			BT_AD_TX_POWER, 0, 0x06);
-+
-+	define_test("/ad/pattern/name-complete", scale_ad, true,
-+			BT_AD_NAME_COMPLETE, 0,
-+			'Q', 'N', '-', 'S', 'c', 'a', 'l', 'e');
-+	define_test("/ad/pattern/name-offset", scale_ad, true,
-+			BT_AD_NAME_COMPLETE, 3, 'S', 'c', 'a', 'l', 'e');
-+	define_test("/ad/pattern/name-too-long", scale_ad, false,
-+			BT_AD_NAME_COMPLETE, 3, 'S', 'c', 'a', 'l', 'e', 's');
-+	define_test("/ad/pattern/name-next-field", scale_ad, false,
-+			BT_AD_NAME_COMPLETE, 3, 'S', 'c', 'a', 'l', 'e', 0x02);
-+	define_test("/ad/pattern/name-wrong-type", scale_ad, false,
-+			BT_AD_NAME_SHORT, 0, 'Q', 'N');
-+	define_test("/ad/pattern/name-short", uuids_ad, true,
-+			BT_AD_NAME_SHORT, 0, 'Q', 'N');
-+
-+	define_test("/ad/pattern/uuid16-all", scale_ad, true,
-+			BT_AD_UUID16_ALL, 0, 0xe0, 0xff);
-+	define_test("/ad/pattern/uuid16-wrong-type", scale_ad, false,
-+			BT_AD_UUID16_SOME, 0, 0xe0, 0xff);
-+	define_test("/ad/pattern/uuid16-second", uuids_ad, true,
-+			BT_AD_UUID16_SOME, 2, 0x0a, 0x18);
-+	define_test("/ad/pattern/uuid32", uuids_ad, true,
-+			BT_AD_UUID32_SOME, 0, 0x78, 0x56, 0x34, 0x12);
-+	define_test("/ad/pattern/uuid128", uuids_ad, true,
-+			BT_AD_UUID128_SOME, 0,
-+			0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07,
-+			0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f);
-+
-+	define_test("/ad/pattern/service-data16-uuid", service_ad, true,
-+			BT_AD_SERVICE_DATA16, 0, 0xd2, 0xfc);
-+	define_test("/ad/pattern/service-data16-payload", service_ad, true,
-+			BT_AD_SERVICE_DATA16, 2, 0x40, 0x01);
-+	define_test("/ad/pattern/service-data16-no-uuid", service_ad, false,
-+			BT_AD_SERVICE_DATA16, 0, 0x40, 0x01);
-+	define_test("/ad/pattern/service-data32", service_ad, true,
-+			BT_AD_SERVICE_DATA32, 0, 0x78, 0x56, 0x34, 0x12, 0xaa);
-+	define_test("/ad/pattern/service-data128", service_ad, true,
-+			BT_AD_SERVICE_DATA128, 14, 0x0e, 0x0f, 0xbb);
-+
-+	define_test("/ad/pattern/manufacturer-data", manufacturer_ad, true,
-+			BT_AD_MANUFACTURER_DATA, 0, 0x4c, 0x00, 0x12);
-+	define_test("/ad/pattern/manufacturer-data-second", manufacturer_ad,
-+			true, BT_AD_MANUFACTURER_DATA, 0, 0xa8, 0x01, 0x55);
-+
-+	define_test("/ad/pattern/truncated", truncated_ad, false,
-+			BT_AD_NAME_COMPLETE, 0, 'Q', 'N');
-+	define_test("/ad/pattern/terminated", terminated_ad, false,
-+			BT_AD_NAME_COMPLETE, 0, 'Q', 'N');
-+	define_test("/ad/pattern/empty-field", empty_field_ad, true,
-+			BT_AD_NAME_COMPLETE, 0, 'Q', 'N');
-+
-+	return tester_run();
-+}
--- 
-2.47.3
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
