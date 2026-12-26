@@ -1,98 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798271743;
-	b=h98tnGaPaENgW8xXTMtBqI+w2b4cKJRbF+clhwuueWdYDzRIPvHRBnU8iiD6qyHwpUJ5
-	 /njX3jwg6HlR7yn3BvFJwfIb1O25nyMwttlrEfvp/dwYTx+m2g2rqgY78hrQaKzkE6zBC
-	 lC53vdCYIsKoJNq8NTgrrDFItvi1zwt0PGB0zRRDKEY3t3Y85sGS03WhPrKJcvjwH48PG
-	 XS0FK1Es/g2+FeRJX1J64PJqBiJR96NOjqftbCM/bb9YMi6SsSl4Z6PaK5D9pV6kyH0rY
-	 wquTIAUcHwuY1bHVdOK+HIB+lSxIQUT5ziK29p/0jjTAPfD5d9lh6oku8OqK1pPNxZQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798271743;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798275786;
+	b=fY4WGQikn8Ma75+aAbBDCxVuJWxOH8tqGV/lvD/cNC8Jch36vBx569G+0jz4R+jhRIiQ
+	 +yxcZL0kyMIPqDveq7WAuZ5uCrklISTsCpRDWPB66h39MHk6YD5ljP/A7G78HZqMyAycx
+	 R6bAM/1tc5AndEMVq0mSrAf/td/SJy9PY4xDHSy45S75wwkHxcJkw/68tqdzUeRon1qmI
+	 HtL2P41pdeo7byhfLQYlB5r/cqP/cTBP8hnHExwmmNn10BeocSwOYD28cKs/DZWZZoo2l
+	 Xgkm9++jKoSA3uIsDp6HQUjRmAD1NKEx4yfQfn76QgtyAqcgQRIkBejlT1aLR1FGdtQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798275786;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:MIME-Version:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=0t7u4+0BcZsNPhd/FfbyAnmGmaub9TGHbPXxSJJqDKY=;
-	b=339fZc3kWaZdtD/tJwCU55lpKz842nLK+oklK7BUVJdhyipP+VaRo8MXIssqeX/sQZy1
-	 38V1UPCl3YCC+FAcYmlfMUYmJ+oGJiLIsWw7KSn4Pbap2Qnzg2Ve7snQ1uebCr/6N38Rc
-	 Kw7TrEmBdCb9hOTM7fytGss4ahEL7Ul5pyPjNZaUAKgUp1Ku8ySb4rl+4TS9YFI+ZntBt
-	 /GHq7P97Y1HGLmF0yk5xmr2t5+7MkPSwhIpgRm8Fa+AKTFIGNuD+K0BNbzchXR8FX9SL8
-	 tIdG9DlyDO20lFTG0TlxQWnM50Blojb1ZI+2R9itpLWoNwcWLqVJCpW1BL8cxPa4nmQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=medios.digiscrypt.com;
-	spf=pass smtp.mailfrom=medios.digiscrypt.com;
-	dkim=pass header.d=medios.digiscrypt.com header.i=@medios.digiscrypt.com header.a=rsa-sha256 header.s=google header.b=Va0Lnxzy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
-Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=P7aMqHaGrMU5QawIdt8GEcDp2drp6BM4L3Z/+LWjNsU=;
+	b=lh4d83pR1fB0c3pxIb8IDbWlUudFxeUWwMpkckcY5pgEkCvLeZO7DFz47th1NlmkmOGR
+	 lBHvk596KTlo5y97xC3yt5nHec4wJoeiXbuhmDFVmibYd0wRMSpFCVJwRDhp/k2IUmJ7P
+	 lMv/D0PjVyhFCpM9WCRuK24rGXgfbkHzW456AAkQ1D+wivBs3M8TTN916Tmm5HHoqkEAn
+	 Q6GQYwYeShHYaUYHx353/obNeP+4Et1yGxjFZOMSYF8ztqiTqoTIRj0lB8/RMxJUv99QO
+	 /Irmv5rlNkF+5Rwc2wLiwSjRSs+VzRPO+50RzwLlz4DkLf91AjQxoMkqVlgMsF5I2yw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aqRAxNfn;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB6CE606A31A
-	for <linux-bluetooth@vger.kernel.org>; Sat, 26 Dec 2026 07:55:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB6CE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=medios.digiscrypt.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=medios.digiscrypt.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0327606A31A
+	for <linux-bluetooth@vger.kernel.org>; Sat, 26 Dec 2026 09:03:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0327606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=medios.digiscrypt.com header.i=@medios.digiscrypt.com header.a=rsa-sha256 header.s=google header.b=Va0Lnxzy
-Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-681e5bf3614so3461537d50.2
-        for <linux-bluetooth@vger.kernel.org>; Fri, 25 Dec 2026 23:55:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798271742; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nf6+PDBxKr9ecMIElHiFuS8MFT8jpXOuM5cmkrzPbsQNk3dfWK7qmyCzWvufx1P3h0
-         kGTKGTE8PaVzqroDapErdFkVSbWHZobaCNEXW6oD29Bro3td+PWzIzEb5L3rIkeTHzVj
-         y+zzkshyFfQwdtI3CS3j9ieQBytKkorb6jSSERUvYk5IoLO1wXWQ7GCpFzLZL3Q9wwTK
-         VhP37AfxGMJ1pVPzq9U6HhkRmUr9kcN0i7xD7ODsHeezp6r8QDUXk/wD2FefRXWOeDMV
-         WFYfFqPn9anSB29ytNLE8hz/0od+RzGs8gGg8l77LiJaUzRX8aQkECGP5+1Mc9DO+02E
-         1Uow==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=0t7u4+0BcZsNPhd/FfbyAnmGmaub9TGHbPXxSJJqDKY=;
-        fh=4lGQI6056MBa4/oovMyIYaKLn+Wz/24RGvUivMmQP8E=;
-        b=bwK3Q5oXJ1ygGczP9uZZnzzEjH3khVx5qCzxuT+tCaaQ/eV+WuLqnd6FtDS2yEBh25
-         eQ37jeO6NlZR2+WMoHoszmwAShqzCwS+UC9Yi9N1+tkcXO9lb2uQDDC0sHfCaCjihCHV
-         MFDLF68YEIeLD19huvNoXuodxTKoK6Otjhj8LBd0jhcYpfPoIG61+strg/1U9TloW3gd
-         rvTFxDolqkhFhmzILau9KhKpO4ZQR85C+zwD9o/U2QMWpRMMJBG7Pi8f05hMeQVTi+nP
-         +rmq9T5PUyzjPDWakLDFn6yO69AVJCoDzjbJrbNH3u5RNGFTG2RjCSAO8dMHSC9Cla5+
-         zaYQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aqRAxNfn
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so36557725e9.1
+        for <linux-bluetooth@vger.kernel.org>; Sat, 26 Dec 2026 01:03:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=medios.digiscrypt.com; s=google; t=1798271742; x=1798876542; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:mime-version:from:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=0t7u4+0BcZsNPhd/FfbyAnmGmaub9TGHbPXxSJJqDKY=;
-        b=Va0LnxzyDUrSzYdOjaW1oaynyhSY9G6mwsEVorSB+RvmNcRhnWEaNUkqkVj2QsHBrr
-         gihe/a87yPB6PQYRBvTRjmzzCz9exEaPbqGAhOQ74uEcC/zhZneBp7S7kMjhDbjRydiI
-         vfs2/MijPlQ2IWcdYJmdAqwUgRM7ph39fLGqrUH+8vk9tAslr+FquPh07U0RpbEOPrar
-         MhJqGPjPCZaWrZB1/SdyArHsri0t79ssoyoEIqmNwN1zP8cuuecxH3dBz4f4b4VxEEch
-         fKlN+wcKlu1wEeeI+cd2psKWeVTaYgizZJ5b+He/zvPT2K4xrJMaEnNmUtHEaP3dTp6V
-         WBOg==
+        d=gmail.com; s=20260707; t=1798275784; x=1798880584; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=P7aMqHaGrMU5QawIdt8GEcDp2drp6BM4L3Z/+LWjNsU=;
+        b=aqRAxNfndwgv9Cw3RrJYEDz+GEapdNHXYJs2lL9EZpZ3/G7VKxxf6sZCTb/GOuHQCC
+         OPxqNWo5kOym9jEeufAYIGyhKjRgbj9RTjDE7jzLLJVT2nQcPXYXYKB+NhmUEMGqjH/a
+         QtoBUjDMuHIGADv44x/tx7xPTxf3gpaBqIW0J1hAs3wBLsWjzXfh8N6195uZj9uuqdY9
+         pacTLawVjihN7Xda7NQFQLz1rpfd7GIkHCRlq6Dwn1wWkOmY5T/vxk6kZaHJ7bt1hKJc
+         7M/O9hbD2t/a5II/Lnnrb31uKZgxWnx5EMX61n3i2vE9wbvno2uBTzXtQwafl8l4rZqh
+         obpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798271742; x=1798876542;
-        h=content-type:to:subject:message-id:date:mime-version:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1798275784; x=1798880584;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0t7u4+0BcZsNPhd/FfbyAnmGmaub9TGHbPXxSJJqDKY=;
-        b=D4mX4PIfSx0Yr+dhsNq6FFBnsHLjhF/OSmYfHceXD9Dmrfr2aXaSaF9zm8UlVIDzJw
-         icNsbsrAxZHoH/ebhztIo7ufzJ8Ve68tlCzgJkjlGfw9T5iRIG9A62ZlPi2sNG52iWfi
-         XpVsZsNjSacwANUjaFalXEsIwLECekYhLq/HEEYSd/NeE7NBZMOQAov8/IZTpHPnDSO1
-         VRt+qwc06581WDLRsKiFP6b2kTeFyar4cwAepRZC05lVgt9/4ISGlCQBQLHWyQL0R6wq
-         E4ta+7O678EztXpCaBZB75RT3hKzi+X/mbkUVYOMN435fhius97RVIg3IDProxk7UgDG
-         pVJQ==
-X-Gm-Message-State: AB4q+uGgqoyZpBDtdoAJc5mzQbh7Kg+waISMCYiMoBus54LwkhmWSUnR
-	HapDl6OLrrzhxQAF9JczSqp5qzLLfrCwB8EaZodrCJrf8B3dVGgMb+9smTXcAvLQf3hFwnCjNX2
-	IoJKBJUoFKdqnWpcLJhW7o76TU+BgsvN4fPODNA5hcRYYZz88JXbjBw==
-X-Gm-Gg: AZFdTZe3XliqJ8IWP0s1P7gyBrsT0URua+X3bh6vqMTWcwaf0R1OpahUJzKmLa736B8
-	sIWGGtoam1KDghUu6UsSendgdLeS+a9NLou1xd7S6v88euYTzJO47zTd5zXODxXN2ry4gMsOGcK
-	QYpWfRDKly5rT38aRxtoTt1042Kb7Ai3+9J1ejsuGlwJZeCmR42sIY78ZCCGf1x//oCDyh2xs3g
-	PxuFp9ohxt9TwCHNKbaDNsYLBGHB58Fctzh1s6j0/ra6FyDWCcoS86puNu2tSuW5cJM/+Qwkbnl
-	4voK8TgR7hMesCiP7xXG6ffDBaPQqhdm3/jo6+thx9sPmzhR71zDklAhob5Ejp05sKzrETeMbbu
-	y/+s6jEk/Wx+lSm665LBWtmfdvexNA39zXxsuiVbZHHqkeOKkC7FJvNA=
-X-Received: by 2002:a05:690e:1514:b0:681:f2d0:67b9 with SMTP id
- 956f58d0204a3-6820eb91902mr3136655d50.95.1798271741867; Fri, 25 Dec 2026
- 23:55:41 -0800 (PST)
-Received: from 796743478778 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 25 Dec 2026 23:55:40 -0800
-From: danish bhat <danish@medios.digiscrypt.com>
+        bh=P7aMqHaGrMU5QawIdt8GEcDp2drp6BM4L3Z/+LWjNsU=;
+        b=JiSQboAe1qfgo0KjDRljPNvEPQ/S5EZ13pMQ9FeTtG1++U5BJf6kUYeShOTFphxkJ5
+         EnaAhTT/qf/mmLmXt2w3ztkyWeD1Js7Y8zRaUMDMNbA82M9SKvIy62hUugH25b4K4vJc
+         qIOdwp9RO0WCzGNko8cU1HbQYUkHjEFcskDcXphXgbJTrPMvDfdPWKfj9VX4SYhlRsc8
+         noTuSXwevOo4KkGXe1bYmAcwdToGl2wa5BqbyRfw1tkn9t+9L8hJnXZLtkNTgPF9RnBQ
+         OFKFQXTAyySOcK2U57TTnkq9TRm/ga37ahxMtYSz4Mfm+9PaJ20kAMJ4OLRb7ysQrEAU
+         Arxw==
+X-Gm-Message-State: AB4q+uGRdIyt+T2dSvPTp+Ye0n13fb6soEVhuw2YnR4Gix2BllLhq7Ca
+	nulfqHptpiOm3TQahyoWV1SOoWDgmG44+vV/NQToTGNb+G/SPOzlpLPmvTJMldbC
+X-Gm-Gg: AZFdTZc/UJ+yGDpv0vPQX7lHliolQNpyQRaSuRxOljy3SbMWS5cMESlIBmla5+LORwi
+	4exgcR5E4qWsz90lBVJkIGRUZQ7f7Ad5jiAXWwMFNBkMQoAe/FNnVMYHqJ3n7ttlE+xHXgAp2V/
+	EJOP8DtwpXqUOUx1sl90bXOWYmzY6S3fK5GVHEwy+kIsZnC2icmMUH9EhrYW2wG7l+xPPnXS5WF
+	7SfjW3h+RINpHyRgGon7PS5el1W+KY/BQTxXdclXioC1Rp0I2XFW9mfaP27gkctxjnwokp5YsQm
+	NbhFJAWaso9ti1XvLh1oclG4U57GFceBZ5LIz5yS3g6XLMdyIelPalF38pVwexU/HhTsR9WD4di
+	83RmvdmrGJUXnWkNSXTVTEUkI4V8Au16SrPUACZ9wXYirXByEn1eOIVvKSUDKf0OAGUsYYHniAD
+	oXa2xJ7BTnBdn3yJLRjUm1wgnDWHWPoQd5bk58ypcsf3EE9Q9wyPvCiO3efZFsovmiuxe2ojuvt
+	JUSOm7VwIMe7nx3bXgmC/Lpy0f5KYJtXZKIWKt8yas7DuKZ1WFgjOScFYu3mdGvprz/Gole3ICm
+	n8MC3exruMCUYLUtrcfrr5/FQ51Kae397NrtoOKymej+VYMKvIc=
+X-Received: by 2002:a05:600c:e546:b0:4bd:8494:a60a with SMTP id 5b1f17b1804b1-4bdcf8b1a80mr159452325e9.23.1798275783675;
+        Sat, 26 Dec 2026 01:03:03 -0800 (PST)
+Received: from cachyos ([185.35.177.71])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1426d1134sm21589204f8f.35.2026.12.26.01.03.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 01:03:02 -0800 (PST)
+From: Yoan Dimitrov <yoan.dimitrov@gmail.com>
+To: Amir Abudubai <amirabudubai@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org,
+	marcel@holtmann.org,
+	luiz.dentz@gmail.com
+Subject: Re: [PATCH v3] Bluetooth: l2cap: Create temporary hcon for inbound LE connections
+Date: Sat, 26 Dec 2026 11:02:55 +0200
+Message-ID: <20261226090255.30379-1-yoan.dimitrov@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20260806225237.51411-1-amirabudubai@gmail.com>
+References: <20260806225237.51411-1-amirabudubai@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -102,175 +98,63 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 23:55:40 -0800
-X-Gm-Features: Aa3M54rfBdAUqsAUbP1CS7ElshfJMoSSBPr4BE202mPdWINoW1Cvrt0NhTRV4I4
-Message-ID: <CAC-O7y4JF9TVnJhXcAewZGmO6b+BQfFD+WegOXw5pVSaBfBVDg@mail.gmail.com>
-Subject: [PATCH] unit/test-bass: Add truncated Metadata test
-To: linux-bluetooth@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Add a client test which reads a Broadcast Receive State with truncated
-Metadata. Without the fix in shared/bass, LeakSanitizer reports the leak
-in a build configured with --enable-asan --enable-lsan.
+Hi Amir, Luiz,
 
----
- unit/test-bass.c | 110 +++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 110 insertions(+)
+On Thu, 6 Aug 2026 17:51:35 -0500, Amir Abudubai wrote:
+> I limited it to only inbound LE connections. I think it can
+> happen to any connection creation event in theory, so I started
+> there. However when I tried testing it, no other connections
+> came close.
 
-diff --git a/unit/test-bass.c b/unit/test-bass.c
-index 302501249..bd397821d 100644
---- a/unit/test-bass.c
-+++ b/unit/test-bass.c
-@@ -36,6 +36,7 @@ struct test_data {
- 	struct gatt_db *db;
- 	struct bt_bass *bass;
- 	struct bt_gatt_server *server;
-+	struct bt_gatt_client *client;
- 	struct queue *ccc_states;
- 	size_t iovcnt;
- 	struct iovec *iov;
-@@ -487,6 +488,53 @@ struct ccc_state {
+I am hitting this race with the host as central, on every reconnect
+of a BLE mouse:
 
- #define iov_data(args...) ((const struct iovec[]) { args })
+  Adapter:  Realtek RTL8852BU, USB 13d3:3571, firmware 0x127cfd78
+  Mouse:    Keychron M3 mini 4K (LE peripheral)
+  Kernel:   7.3.9 and 7.4.0 (CachyOS), BlueZ 5.88
 
-+/* ATT: Read By Type Request (0x08) len 6
-+ *   Handle range: 0x0001-0xffff
-+ *   Attribute type: Server Supported Features (0x2b3a)
-+ * ATT: Error Response (0x01) len 4
-+ *   Error: Attribute Not Found (0x0a)
-+ * ATT: Read By Group Type Request (0x10) len 6
-+ *   Primary (0x2800) and Secondary (0x2801) Service discovery
-+ * ATT: Read By Type Request (0x08) len 6
-+ *   Include (0x2802) and Characteristic (0x2803) discovery
-+ * ATT: Read Request (0x0a) len 2
-+ *   Handle: 0x0003 Type: Broadcast Receive State (0x2bc8)
-+ * ATT: Read Response (0x0b) len 19
-+ *   Source_ID: 1
-+ *   Source_Address_Type: Public
-+ *   Source_Address: c0:07:e8:8b:69:f2
-+ *   Source_Adv_SID: 0x00
-+ *   Broadcast_ID: 0x001234
-+ *   PA_Sync_State: Not synchronized
-+ *   BIG_Encryption: Not encrypted
-+ *   Num_Subgroups: 1
-+ *     BIS_Sync_State: 0x00000001
-+ *     Metadata_Length: 4 (no Metadata follows)
-+ */
-+#define BASS_CL_TRUNCATED_METADATA \
-+	EXCHANGE_MTU, \
-+	IOV_DATA(0x08, 0x01, 0x00, 0xff, 0xff, 0x3a, 0x2b), \
-+	IOV_DATA(0x01, 0x08, 0x01, 0x00, 0x0a), \
-+	IOV_DATA(0x10, 0x01, 0x00, 0xff, 0xff, 0x00, 0x28), \
-+	IOV_DATA(0x11, 0x06, 0x01, 0x00, 0x09, 0x00, 0x4f, 0x18), \
-+	IOV_DATA(0x10, 0x0a, 0x00, 0xff, 0xff, 0x00, 0x28), \
-+	IOV_DATA(0x01, 0x10, 0x0a, 0x00, 0x0a), \
-+	IOV_DATA(0x10, 0x01, 0x00, 0xff, 0xff, 0x01, 0x28), \
-+	IOV_DATA(0x01, 0x10, 0x01, 0x00, 0x0a), \
-+	IOV_DATA(0x08, 0x01, 0x00, 0x09, 0x00, 0x02, 0x28), \
-+	IOV_DATA(0x01, 0x08, 0x01, 0x00, 0x0a), \
-+	DISC_BASS_CHAR, \
-+	IOV_DATA(0x0a, 0x03, 0x00), \
-+	IOV_DATA(0x0b, 0x01, 0x00, 0xf2, 0x69, 0x8b, 0xe8, 0x07, 0xc0, \
-+			0x00, 0x34, 0x12, 0x00, 0x00, 0x00, 0x01, 0x01, \
-+			0x00, 0x00, 0x00, 0x04), \
-+	IOV_DATA(0x12, 0x04, 0x00, 0x01, 0x00), \
-+	IOV_DATA(0x13), \
-+	IOV_DATA(0x0a, 0x06, 0x00), \
-+	IOV_DATA(0x0b), \
-+	IOV_DATA(0x12, 0x07, 0x00, 0x01, 0x00), \
-+	IOV_DATA(0x13)
-+
- #define define_test(name, function, _cfg, args...)		\
- 	do {							\
- 		const struct iovec iov[] = { args };		\
-@@ -515,6 +563,7 @@ static void test_teardown(const void *user_data)
- 	struct test_data *data = (void *)user_data;
+The mouse drops the link about every 30 seconds and reconnects. Over
+two days of logs there were 317 connections. All 317 were preceded by
+"ACL packet for unknown connection handle 16", and 313 of the 315
+intervals between connections within a boot were about 30 seconds.
+BlueZ reports the disconnect reason as Remote.
 
- 	bt_bass_unref(data->bass);
-+	bt_gatt_client_unref(data->client);
- 	bt_gatt_server_unref(data->server);
- 	util_iov_free(data->iov, data->iovcnt);
+The 30 seconds matches the ATT transaction timeout, so I suspect the
+dropped packet is the mouse's MTU request. I have not confirmed that
+with btmon.
 
-@@ -684,6 +733,57 @@ static void test_server(const void *user_data)
- 	bt_att_unref(att);
- }
+From reading v3, I don't think it would help here, for two reasons:
 
-+static void client_ready_cb(bool success, uint8_t att_ecode, void *user_data)
-+{
-+	struct test_data *data = user_data;
-+
-+	g_assert(success);
-+
-+	data->bass = bt_bass_new(data->db, bt_gatt_client_get_db(data->client),
-+								BDADDR_ANY);
-+	g_assert(data->bass);
-+
-+	bt_bass_set_debug(data->bass, print_debug, "bt_bass:", NULL);
-+
-+	g_assert(bt_bass_attach(data->bass, data->client));
-+}
-+
-+static void test_client(const void *user_data)
-+{
-+	struct test_data *data = (void *)user_data;
-+	struct gatt_db *db;
-+	struct bt_att *att;
-+	struct io *io;
-+
-+	io = tester_setup_io(data->iov, data->iovcnt);
-+	g_assert(io);
-+
-+	tester_io_set_complete_func(test_complete_cb);
-+
-+	att = bt_att_new(io_get_fd(io), false);
-+	g_assert(att);
-+
-+	bt_att_set_debug(att, BT_ATT_DEBUG, print_debug, "bt_att:", NULL);
-+
-+	data->db = gatt_db_new();
-+	g_assert(data->db);
-+
-+	db = gatt_db_new();
-+	g_assert(db);
-+
-+	data->client = bt_gatt_client_new(db, att, 64, 0);
-+	g_assert(data->client);
-+
-+	bt_gatt_client_set_debug(data->client, print_debug, "bt_gatt_client:",
-+						NULL);
-+
-+	bt_gatt_client_ready_register(data->client, client_ready_cb, data,
-+						NULL);
-+
-+	bt_att_unref(att);
-+	gatt_db_unref(db);
-+}
-+
- static void test_sggit(void)
- {
- 	/* BASS/SR/SGGIT/SER/BV-01-C [Service GGIT - Broadcast Scan]
-@@ -814,12 +914,22 @@ static void test_spe(void)
- 				INVALID_SRC_ID);
- }
+- It only creates the temporary hcon when HCI_LE_ADV is set, and only
+  adopts it for HCI_ROLE_SLAVE. My host is not advertising and is the
+  central.
 
-+static void test_cl(void)
-+{
-+	/* Broadcast Receive State with truncated subgroup Metadata is
-+	 * rejected without leaking memory.
-+	 */
-+	define_test("BASS/CL/Truncated Metadata", test_client, NULL,
-+				BASS_CL_TRUNCATED_METADATA);
-+}
-+
- int main(int argc, char *argv[])
- {
- 	tester_init(&argc, &argv);
+- HCI_EARLY_ACL_TIMEOUT is 4 ms. In the one connection I have measured,
+  the handle became known 12 ms after the ACL packet arrived.
 
- 	test_sggit();
- 	test_spe();
-+	test_cl();
+I have not tested v2 or v3. What I did test is an out-of-tree btusb
+patch by Caio Barbieri, which I adapted to build on 7.4. It holds ACL
+data for an unknown handle for up to 50 ms:
 
- 	return tester_run();
- }
--- 
-2.56.1
+  https://github.com/caiolombello/btusb-early-acl-fix
+
+With it, the first connection logged:
+
+  Bluetooth: hci0: Delivered early ACL for handle 16 after 12 ms
+
+and the mouse then stayed connected for at least 10 minutes, where it
+previously dropped every 30 seconds. That project's README reports
+gaps of 4 to 12 ms on another RTL8852BU with a Keychron M6.
+
+Is there a plan for a v4? If so, could it cover the central role and
+use a longer timeout? I can test patches on this hardware and provide
+btmon traces.
+
+I used an AI assistant (Claude) to diagnose this, adapt the patch and
+draft this email.
+
+Thanks,
+Yoan
