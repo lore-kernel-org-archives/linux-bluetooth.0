@@ -1,85 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798306326;
-	b=EyVYp0wGq76F+P6Fxd56HM/4Q46hJpEvh+VWHq+ZbVdBGHmlAqHG3HoY4BCTir2QHpPu
-	 TqGuDBS+n5eVAXlXfBKghTFTn2kOUtnM4CCkBOv9QEQB4pMAWne3msm9mVqDV2Q1RIUdW
-	 7W9h8XRZayEjUp/qYGT9qPrm7XuP5Fhv3boxHOT9ruPSHWEvOhMCRPEeFS7TdBvoj3AdS
-	 UZdG1zQDJgIJjVUsd+FoYQ9NW0zGdwz7iP7vudeoLLgBZ4DgzZPkN6BK9M8K+hnULldUw
-	 ZP5hUfC/do2eJFir+xsb6oAOtUFWXOHfZe7UARV2kwp5obzwuvMry/R9innFQmgPvDg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798306326;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=8sH6MWEixlvBZqB7wBvrYnR5dzbjG17Lm5Sgmdchk0Y=;
-	b=pjwetsLujX0nnibWccV+bwVhG7V+NeH3gMJre8tBJa3vFDYvEY0hHKxcZv/fNmdZaXM1
-	 mtrNSwUwrMYXFe1Rva6XBOCNwx29S1m84yCTk0dZ93Hbu85BszF4FAVoaT9gqXqaHtow9
-	 Kn1m8D1gfxdJBReCSI8qzX0yh9HqYcVJ70ewgwRjxF1E6Wm60xPr2f9GiSTvG3+ACpq8C
-	 iJnb9RiiB8JqVrMHmn7W07Y35J9cuUuXAS/8eEHoKrTeVAWiqiCywFDsnFwNphg3MftGw
-	 GHCbjbUgON32vcrh9hyear7QPMsiEsMNMHwp0QaMXwQO6sRjnOALr15qH8f+Z7p+IJQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lmtolNtg;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798308485;
+	b=2dUWyxP1wAGAqwKAwTRkZQt1t1vkdlTtp2LipfISEX4EgTnVZO5CrSoOtZl/YFnhouMA
+	 9rbAXBGqU3NiSoK7tiXnB21FZ5kC4bqMqbR3DiSVU0Ov/VSVkndFN4mYc9XtRHRmIEIOF
+	 U9cWyJEfryvnYn+q4sLC9Cd1HtqmGQ1ubQSztTpgNjcQKeR4cYBqhO+C28+GS86jc9KXo
+	 shXNxEhDFyJEWeS9kVATGA+zEiWTsiOaFl992w3n6Fpj61EvdBsg/csr5BqRjYzM6ShY4
+	 xGkRGlNbylOZdGvEzHDmOHQz465YHFCypfl7xqJHxgjF6Aj06GozSYxKYEqpH68tW/A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798308485;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=3R9g19oIiFm7ZATtCP4XrGfyDf5zSAmroaIA2Hcc+X8=;
+	b=gDcXNkcj9mbFKvLkgKKTSvocW/SzU4wWL65TScAAbx4PDHGOUUS8mx6QZHVQTkGNGZPM
+	 1I3wE0KC2I268yrIRE05d4hBUomrAMT0k1AWV6tS6FNplBbuG0AH4z+D0S8WYAgOQiOn6
+	 nWnfyoLfxrBk7e3HilKvi2Ob6pAsSCGQXCE/BzXyO+/mjC9FumU0sYvU++TW7r3oyFcLI
+	 oLA4GK9ZGQ5rRAUrA5/9+2br1RspdYkIXv3nT3cuoYfnRNzeEkvwabe/pR5hUXx+9HCND
+	 zdXKjrzkBu7ZRmZN/TgUZg1mrbgTLP2d9W3v5JjON3ZMFeKW7vYSptbOgpXaQot2y8w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CiYnzQFj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE8B8606A31A;
+	Sat, 26 Dec 2026 18:08:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CiYnzQFj
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798308485;
+	b=Cm93P9PfD6k0PmDmZYVetBdy4x0WXV9gjJrReOsQkpReP9z0q4M7SB/5iOTTKRV/C2Xq
+	 ZeQx9ddiuMz5mXexJS53W1C0XTL/01acLgD0eNKtLFYKjxAtvt3TkLupPjL+eFvHU3U8B
+	 W723F8RM9FJaiHxjNN3H1xEMLjfRrEVA6u4+zgJOyKI6SSngOf9S3/U3H/S6kgwLBDaa7
+	 Nib36u7dbDTgLS0XyvJQDTSq4elIYC4bKrUSICrnxpFAxa/lOFlotU8uF745wqh2A+L2W
+	 djBX7dEQc3PNoYpmSCyAqssrzJDRU8Nh4dV6P9k+aM9Jvvcg8Q87owqWhapng5uN4Hw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798308485;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=3R9g19oIiFm7ZATtCP4XrGfyDf5zSAmroaIA2Hcc+X8=;
+	b=cOPYR7ON00/TCN9l0KMOWmp8PRujLi748VKYMeJ3RxGflkVWF4+9RltmtmoKd+KQafUO
+	 xN2pU8DMbuXCoWjQLt1JcsfHnoaL0bC7EFUc00bIwXp+d4WApnnsI4oY8d0czGVQ2zPGD
+	 aMepTwDIUoL4I8CSgfyhi7NPp/CnDu8TGpabMr1ggXl2SStYf4w2B9dCZjDV7N10F0udX
+	 Yk4gYy11f5oh99B9a08j1SAAe0e0UB3pRCGA3dX/uia4OGvOX1F/RUgchIsGnhqshHxFo
+	 Ktk0PvMoMJuao++Q7JQAIZa5KeLrng/dZmz1Rr9i25wxarg9Prr3NcJJnfokf7KqGIQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55776606A31A
-	for <linux-bluetooth@vger.kernel.org>; Sat, 26 Dec 2026 17:32:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55776606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lmtolNtg
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-952643d2dffso570020085a.3
-        for <linux-bluetooth@vger.kernel.org>; Sat, 26 Dec 2026 09:32:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798306325; x=1798911125; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=8sH6MWEixlvBZqB7wBvrYnR5dzbjG17Lm5Sgmdchk0Y=;
-        b=lmtolNtgmGsOkuu8fZrhw+2e7DpIqwV1L28ql4wmRfFpnfEVPdu1gFJpEPj2JHHpiI
-         cWOsIEAnaR4f+3dPMu9vkyiZ1ODu6hT7xweFYC7mUE9vAWs304i4QpMn/WVV5w5JQq76
-         d0pLvwxiaciF4ukFdK5yr70cM3GG5Se2o8x7y5D/KaFbcCce8cVWiRXutkISqzi1+h+T
-         X9xKBx1BKKeAxrSyF1AbBMESqckUd4LRfzrRiYL41iSW6N+3A36c4o8gFqbVD1O/hcE5
-         VM22Nl86oKJsOJroBgS5I3Yyt+YrJVPhZaU5GKx5qMb25Ma8mIvPRKH27HEDTCi4YkSJ
-         ZKaQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798306325; x=1798911125;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=8sH6MWEixlvBZqB7wBvrYnR5dzbjG17Lm5Sgmdchk0Y=;
-        b=x9+MZzMWaQ5Oyw+fBgGg1frVu8ORHQrdbcBYhjXga/7KLXUL53+PMlkX0IuvY1T7jR
-         AlyO7SZL/02lyZUBBUQhzkBw/TgaND8UIpIKhjBWtJHbHsIoLx2066nYNhX9K1Rw/Afz
-         ZoHloKpHuGLLp8DQRmxST/JxDBUELg3zmAmxV8jnRVxvS15e55n2iSs9UFEUdWbYv+5G
-         EZwGt7o+VbczIVibx5FU1Eyrm1y05RJGO76TdrJ5IPUEQeAUPfX4wc8cxnvWsHpojQD1
-         S968G/2PjGso1vALQlml6zk6rgB+VPCjkcljJWcPRMQqe948O2gBbR0pSPFr19Si7mg8
-         Ax/Q==
-X-Gm-Message-State: AB4q+uG+pk4ktQ5nOZQGTc9O7Lj2IC9uvvEs03/Zn4WW5uB67XrrMngn
-	apjjruFuz4z6zNFfZh2RvyPuXuQ/Tn/JBUiHGk2R7tVBLZ4D33Y3FzAyle2Fvg==
-X-Gm-Gg: AZFdTZefbzdLo5DiuTkIjymu99MBuZu2CZ8dpa4IHKz6y6LP7jhNtE9340ztSoFfDax
-	ekZjebtmO0PXgr2TjftUCzd3Kgf1BrN8E64kybem+ZHWK5AOJsuaQKtSIhDbLilZNPSckivK+0+
-	p69m6ciyJq4pQUY7FI4g+25xLaUNlpvS9BqQokhfRjeho+S3ndqWiyCAyDppu24KrWnDI+sCPo9
-	uU8/4aGz/+12BhefNdTgJPWIULkmdClCUz3OoFV+DIbwcEllLu7vAm+TA6IQqU1jRcAraSOdKcW
-	zZ1x1cNFzWsHTyZcYd1YQ5QfEpJf/JZPzkqVp4PXo1PtjfVIU3Z0dTx47YuwAIlMrfi9fzq4AUd
-	zKM7OA3NYtqoYyRDRrhD+RBYZEkzohVYBHPxRN/7UXoNSbPDfeXFxATRhw46guhR3UhkqtWymIT
-	zpSDL4vw7E4B5zdBb5xqHmuoQgektLxgarAD+b3XN2lcndiflOeAtFXDNBq1wtsSlnol68/fIGn
-	3EJ+JNYT2TCKSqkQ83ACjFj2APuTNJK2clM1IpzOMq73SeWw2Fm8rv0Ao8n/WSejHmw+/Td9Er/
-	LdmzXqCVJ3WvJ1oQISfBtxUnlXoIIvzUvMddDpWEVIVNt3I4Yw==
-X-Received: by 2002:a05:620a:3915:b0:946:44bf:9181 with SMTP id af79cd13be357-9562b554937mr3049140185a.21.1798306325141;
-        Sat, 26 Dec 2026 09:32:05 -0800 (PST)
-Received: from [172.17.0.2] (ec2-3-41-210-71.compute-1.amazonaws.com. [3.41.210.71])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df42d568sm1753360385a.23.2026.12.26.09.32.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 09:32:04 -0800 (PST)
-Message-ID: <6b2ffa14.4f144600.25d723.40f5@mx.google.com>
-Date: Sat, 26 Dec 2026 09:32:04 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============9172407812403959863=="
+	by smtp.kernel.org (Postfix) with ESMTPS id 0DD581F000DD;
+	Sat, 26 Dec 2026 18:08:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798308485;
+	bh=3R9g19oIiFm7ZATtCP4XrGfyDf5zSAmroaIA2Hcc+X8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=CiYnzQFjYkEWvmtBuJUZRVxRGqj2TR7sSY9mx7GtDhYLXBnnf1DYaPm+F2SHB1PYE
+	 qkju2ozsIpeZT8a+oekNA12vE2Y/vMW6663yTQHPodJQ0+8ATp26VCz6zdFhIE0O6r
+	 XGc70Lv4TG3m29TmOKGPJIIyzOWi98RDrJ0144E+El35/ZbhHMzUKMD+UNOWuUCndc
+	 aTFS+tcELRz4oQ/7+TBcwJ/8zKfvrcXNDnEi3yeh0dWwgXFpjfApVomqlEp9avZwgD
+	 j1csxsUnyGIHBhH6jK3xK7J78UdntZkNs1tr/YYqsnzNSZ5dkupOunGq+D0HAX/3hy
+	 QcyycIlCMhb9g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9232F57DAB;
+	Sat, 26 Dec 2026 18:08:04 +0000 (UTC)
+From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
+Date: Sun, 27 Dec 2026 02:08:03 +0800
+Subject: [PATCH] Bluetooth: btqcomsmd: Allocate hci_dev before opening
+ RPMsg channels
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,92 +83,141 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, rolandschober1968@gmail.com
-Subject: RE: [v3] Bluetooth: hci_sync: Fix missing random address of set 0x00
-In-Reply-To: <20261226115635.2872663-1-rolandschober1968@gmail.com>
-References: <20261226115635.2872663-1-rolandschober1968@gmail.com>
-Reply-To: linux-bluetooth@vger.kernel.org
-
---===============9172407812403959863==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-lumia-08-btqcomsmd-probe-v1-1-4ed92b9cefad@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAIICMGsC/yXMUQ6CMBCE4auQfXYTWAWMVzE+0DLqGkuhC8aEc
+ HerPn6ZzL+SISmMTsVKCS81jUNGtSvI37vhBtY+m6SUphJp+bkE7bg8spsnH4OFnscUHTiPNXB
+ o6n0rlO9jwlXfv/T58rct7gE/f3u0bR8DzwlhfAAAAA==
+X-Change-ID: 20261227-lumia-08-btqcomsmd-probe-2275ee465372
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
+ Marcel Holtmann <marcel@holtmann.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, stable@vger.kernel.org, 
+ Bin Kong <0x200kb@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798308483; l=3564;
+ i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
+ bh=Ce6BMVpL01+yGOmba1dryRlbVHHmAoFKOBUAe+7HcBU=;
+ b=pB0dWPZiHxjzTEIasu9F666c6RtgyZuXm0lMGe8HyboDVIrswgLasEdhEK3NiTb5NaakcFIlx
+ nCaEqiIY9QzCU2dHqm9WR34VrsKBsOu+qaPjIdfYl/u8qLHa2UatYIB
+X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
+ pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
+X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
+ auth_id=1779
+X-Original-From: Bin Kong <0x200kb@gmail.com>
+Reply-To: 0x200kb@gmail.com
 Content-Transfer-Encoding: 7bit
 
-This is automated email and please do not reply to this email!
+From: Bin Kong <0x200kb@gmail.com>
 
-Dear submitter,
+btqcomsmd_probe() opens the APPS_RIVA_BT_ACL and APPS_RIVA_BT_CMD RPMsg
+channels with btq as callback private data before calling hci_alloc_dev()
+and assigning btq->hdev. Because qcom_wcnss_open_channel() immediately
+exposes the endpoints to incoming traffic from WCNSS/RIVA, an early
+packet delivered during boot or remoteproc recovery invokes
+btqcomsmd_recv() while btq->hdev is still NULL.
 
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1254228/
+Allocate and initialize hci_dev and assign btq->hdev before opening the
+ACL and CMD channels. This also simplifies the probe error path while
+preserving the endpoint-before-hci_free_dev teardown order established
+by commit f5a427b16e45 ("Bluetooth: btqcomsmd: destroy RPMsg endpoints
+before freeing hci_dev").
 
----Test result---
+Tested on Nokia Lumia 1020 (MSM8960 / WCN3660 RIVA).
 
-Test Summary:
-CheckPatch                    FAIL      0.91 seconds
-VerifyFixes                   PASS      0.11 seconds
-VerifySignedoff               PASS      0.11 seconds
-GitLint                       PASS      0.28 seconds
-SubjectPrefix                 PASS      0.11 seconds
-BuildKernel                   PASS      20.99 seconds
-CheckAllWarning               PASS      23.70 seconds
-CheckSparse                   WARNING   25.03 seconds
-BuildKernel32                 PASS      20.66 seconds
-CheckKernelLLVM               PASS      22.41 seconds
-TestRunnerSetup               PASS      478.71 seconds
-TestRunner_l2cap-tester       PASS      14.35 seconds
-TestRunner_iso-tester         PASS      11.78 seconds
-TestRunner_bnep-tester        PASS      3.19 seconds
-TestRunner_mgmt-tester        PASS      84.72 seconds
-TestRunner_rfcomm-tester      PASS      4.46 seconds
-TestRunner_sco-tester         PASS      5.45 seconds
-TestRunner_ioctl-tester       PASS      4.50 seconds
-TestRunner_mesh-tester        PASS      4.45 seconds
-TestRunner_smp-tester         PASS      4.35 seconds
-TestRunner_userchan-tester    PASS      3.21 seconds
-TestRunner_6lowpan-tester     PASS      4.40 seconds
-IncrementalBuild              PASS      18.96 seconds
+Fixes: 1511cc750c3d ("Bluetooth: Introduce Qualcomm WCNSS SMD based HCI driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Kong <0x200kb@gmail.com>
+---
+Base: linux-next (next-20261221)
 
-Details
-##############################
-Test: CheckPatch - FAIL
-Desc: Run checkpatch.pl script
-Output:
-[v3] Bluetooth: hci_sync: Fix missing random address of set 0x00
-WARNING: Non-standard signature: Assisted-by:
-#145: 
-Assisted-by: Claude:claude-fable-5-2
+Tool disclosure: an AI coding assistant assisted with investigating
+early RIVA RPMsg RX races during recovery and drafting this patch; the
+fix was verified on real MSM8960 / WCN3660 hardware (Nokia Lumia 1020
+RM-875) running Linux 6.12 and rebased onto linux-next (next-20261221).
+---
+ drivers/bluetooth/btqcomsmd.c | 41 +++++++++++++++++++----------------------
+ 1 file changed, 19 insertions(+), 22 deletions(-)
 
-ERROR: Unrecognized email address: 'Claude:claude-fable-5-2'
-#145: 
-Assisted-by: Claude:claude-fable-5-2
-
-total: 1 errors, 1 warnings, 0 checks, 160 lines checked
-
-NOTE: For some of the reported defects, checkpatch may be able to
-      mechanically convert to the typical style using --fix or --fix-inplace.
-
-/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15127240.patch has style problems, please review.
-
-NOTE: Ignored message types: UNKNOWN_COMMIT_ID
-
-NOTE: If any of the errors are false positives, please report
-      them to the maintainer, see CHECKPATCH in MAINTAINERS.
-
-
-##############################
-Test: CheckSparse - WARNING
-Desc: Run sparse tool with linux kernel
-Output:
-net/bluetooth/hci_event.c: note: in included file (through include/net/bluetooth/hci_core.h):
-
-
-https://github.com/bluez/bluetooth-next/pull/1452
+diff --git a/drivers/bluetooth/btqcomsmd.c b/drivers/bluetooth/btqcomsmd.c
+index 5a0cd7f88..613de9740 100644
+--- a/drivers/bluetooth/btqcomsmd.c
++++ b/drivers/bluetooth/btqcomsmd.c
+@@ -150,23 +150,9 @@ static int btqcomsmd_probe(struct platform_device *pdev)
+ 
+ 	wcnss = dev_get_drvdata(pdev->dev.parent);
+ 
+-	btq->acl_channel = qcom_wcnss_open_channel(wcnss, "APPS_RIVA_BT_ACL",
+-						   btqcomsmd_acl_callback, btq);
+-	if (IS_ERR(btq->acl_channel))
+-		return PTR_ERR(btq->acl_channel);
+-
+-	btq->cmd_channel = qcom_wcnss_open_channel(wcnss, "APPS_RIVA_BT_CMD",
+-						   btqcomsmd_cmd_callback, btq);
+-	if (IS_ERR(btq->cmd_channel)) {
+-		ret = PTR_ERR(btq->cmd_channel);
+-		goto destroy_acl_channel;
+-	}
+-
+ 	hdev = hci_alloc_dev();
+-	if (!hdev) {
+-		ret = -ENOMEM;
+-		goto destroy_cmd_channel;
+-	}
++	if (!hdev)
++		return -ENOMEM;
+ 
+ 	hci_set_drvdata(hdev, btq);
+ 	btq->hdev = hdev;
+@@ -179,23 +165,34 @@ static int btqcomsmd_probe(struct platform_device *pdev)
+ 	hdev->setup = btqcomsmd_setup;
+ 	hdev->set_bdaddr = btqcomsmd_set_bdaddr;
+ 
++	btq->acl_channel = qcom_wcnss_open_channel(wcnss, "APPS_RIVA_BT_ACL",
++						   btqcomsmd_acl_callback, btq);
++	if (IS_ERR(btq->acl_channel)) {
++		ret = PTR_ERR(btq->acl_channel);
++		goto hci_free_dev;
++	}
++
++	btq->cmd_channel = qcom_wcnss_open_channel(wcnss, "APPS_RIVA_BT_CMD",
++						   btqcomsmd_cmd_callback, btq);
++	if (IS_ERR(btq->cmd_channel)) {
++		ret = PTR_ERR(btq->cmd_channel);
++		goto destroy_acl_channel;
++	}
++
+ 	ret = hci_register_dev(hdev);
+ 	if (ret < 0)
+-		goto hci_free_dev;
++		goto destroy_cmd_channel;
+ 
+ 	platform_set_drvdata(pdev, btq);
+ 
+ 	return 0;
+ 
+-hci_free_dev:
+-	rpmsg_destroy_ept(btq->cmd_channel);
+-	rpmsg_destroy_ept(btq->acl_channel);
+-	hci_free_dev(hdev);
+-	return ret;
+ destroy_cmd_channel:
+ 	rpmsg_destroy_ept(btq->cmd_channel);
+ destroy_acl_channel:
+ 	rpmsg_destroy_ept(btq->acl_channel);
++hci_free_dev:
++	hci_free_dev(hdev);
+ 
+ 	return ret;
+ }
 
 ---
-Regards,
-Linux Bluetooth
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261227-lumia-08-btqcomsmd-probe-2275ee465372
+
+Best regards,
+--  
+Bin Kong <0x200kb@gmail.com>
 
 
---===============9172407812403959863==--
