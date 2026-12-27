@@ -1,85 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798382661;
-	b=5ZQ+3GO1Ke9oaIjJh9abTxkD+vPr6pO5WzcGjaCCClHeHpuc+/nFOx59SWo8r9Jm2ewv
-	 ta7AdwmIeXR0xMs97Wf1O9lzAgjf+gQbATkYevbzH7UEZvJ75pW35tImFGWs5DRnIebPn
-	 8qhVu9O/ZiZfsmanXDwpTN3c4Re9G1jxyo0O/u3txJ3nizpBYXuVexeG9XRVNuVd7WgQX
-	 oN3ZHxhW4hxzWreohbrHsHtPA8g8V06kbC55nF5LWLLDy9ysWfW/dY6zSeQC0B5dyQdiz
-	 Gj0MHvPAZTJiUXoJhHFuuqqVe3C8X0FaIwUPxBlXFeCo1x8pfQ4N7dstb3AKB47OzJw==
+	t=1798387739;
+	b=pwTq68XdxwG+iQEkMQxDBYYLD1pafsx5cqTmkmUnttVUslBwhw372eHXFdeifKVz+kqD
+	 Znl8HL0MmaRXgl9O0lZTBLm0guuON3FcrFUKDQo2hOmS6F4bt79Pgdt9b9XSiHHJf9HIP
+	 JRuesFZ4/bMVm5PIOUlqPYWetR0WPWGKdOEO+Ag+Gun89xyf+jgQz6LawbpEaPGsiwcxd
+	 +xmbxewWEa/GC0eaA1nc2lyIYVzSHmVsF8XEAkQtsHmGd96oyjCydiiGrFpxYips6ZIUr
+	 otP4g+w9Gxy6bEJmj7PLXkYVa/3X1FW9NGR56cQp6ModPLwLGtaFhkSwoHfRG9XZ8tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798382661;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=8QIHyVCaizabwinkvxQ9NDnAmvAjAWgNUpgzUizphTM=;
-	b=sK0b5temUAjuUpnNA9lsjW8bZNRcbNnFNY6+p9Tg20xcY11q0f52sUoiJVnrrobiNuuw
-	 E3fD17tTsI2te2L//k1QSrpPspIo5Yn0RBBQ4BKynsK2Eba4biogXcXMbTymwCARQ07Bc
-	 KtqsyOm+4RrzTL9nLfC0bJdx6w1DpaodddggjwMHS3g+WSP+f8fmpIKxtir1BRpdyAfuz
-	 sbatJZWRTZ6fuPxRSckOMSSbJT4GzKuuC3vxpyu2rSru6JmKiTEGWV0OUctAI0/H9mhrq
-	 8cuPqVhWmT2MJb9b+4EfXhfI9fByQc6iXOG/9fCrKukiz78m6Luljbi0GyRYY6B5s1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798387739;
+	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
+	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
+	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
+	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
+	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
+	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-Bugzilla-URL:Auto-Submitted:MIME-Version;
+	bh=cFLF1FI9LbErRCfxsfSCPX4LO0YUIER7oQF8gE+8s68=;
+	b=GvzZq/JwGUv7DxZQhmEm4aF6/YOZ8mTfS73AYCZz6zq/ZV9gz8WMzzpEJLwzaqRLvJjO
+	 31JKoUn68LWQmhdkkru3Y992xQxM3NQwqWGl7hLmavhccHegrS9lDzkwUz7zFO2jnLFiX
+	 /ZrLW78vaOrM4KgU1V36jUIruQ8gXbW5i9kwxjWWFaoqwZYgMmNNEl2OIsvoD5QUoRlD0
+	 rifHhBFhbb1KfLPjbc5u03wNV6/NY9wEqE+X+8amkjqf9s8D4599Xcb+OQLH4ElkzcNtN
+	 NCZn2pUQLHdaLHWfAGDmwhVtO/5ljvSRmmiSFwlwPYAZHGDeGFiqrH1dtLcGi/nPdGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rgRmwC+9;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WeWxGoue;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E89606A31A
-	for <linux-bluetooth@vger.kernel.org>; Sun, 27 Dec 2026 14:44:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94E89606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC7BF606A31A
+	for <linux-bluetooth@vger.kernel.org>; Sun, 27 Dec 2026 16:08:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rgRmwC+9
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce1a6b24b52so2442839a12.3
-        for <linux-bluetooth@vger.kernel.org>; Sun, 27 Dec 2026 06:44:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798382660; x=1798987460; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=8QIHyVCaizabwinkvxQ9NDnAmvAjAWgNUpgzUizphTM=;
-        b=rgRmwC+9UNOG+B5Tv/BxL2SC7/ZMI1XyTaV1S88/gRzY+wtGMILHSWxqNW4oDZrDSv
-         i0/cU3vZRHP0BFSNGpb8EV2P5Y9aQD7w1eCigaRO1EpB0bDb4zy00Zhn1wjQkcNd8kIH
-         VIvmpjEyuy0/wUG/oKcvCeKJMwAhwBvni3ApB1Eb0w0CGaEDKj1Y1B9skwdR3Gcf4ytS
-         PhMYvwmjV+Q86f7tXeLqFDnrBOJ6xjL7JTEArBu+aG8aXQZD7Kr7Og6DzElsbDzJaPV0
-         GpDv7maYcjoaZqt4bbQOuPr9LowamZPGS3tRFIIOXEd+Pa/nry5qjRC5koZzZ/BpwGN6
-         Scxw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798382660; x=1798987460;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=8QIHyVCaizabwinkvxQ9NDnAmvAjAWgNUpgzUizphTM=;
-        b=13DAfJtsRlhrNTU2nEVbjjP3tJIxMByOYITlIaH6e1H6k20JNrV/3mj6XjJAsQXwNF
-         hT2aZrA9YqfvWQKKWS3VNrmvCNWK2Dhi70ls7RYJTp2jVXV8kZ6pkb9inqB7GkQqnkYV
-         Elmf+8OHp9Zx1tBspccHPZWtPSZvLy2WxV4oeeNLEcDbJzcOhty9lMJxzemjuR/nDHRI
-         v2LDnXlYe47yhS0/J6Mb6UWpASTWZBjAN1gZkhB0ZRFBn12Nhy7L+BrRHvJ5dK/FEj55
-         zByx0GIwBTd7F6pQj0EmwfARh+VbU13dbeHFOR+8T2ic1zPxdCxMe8wesvj0v2gqHVic
-         Pdpw==
-X-Gm-Message-State: AB4q+uEdSjBvkpP06eb2ur9qMSy6JUHeBFkeaQ6zv2CV3B4MA267N8em
-	emP9SvJ56z6ZWdbchFm+f0uoK+Ejc3OYNtl9404og/oL95H9tgJ2Z8XyACtzZQ==
-X-Gm-Gg: AZFdTZcsbLIXvDH9PsYZqtcLasnr3TNFoqL94cp990EuVBf/CIjKAr47kdRcLF3U93b
-	ODZc/EqygCqcA9MJfee2ps6eLEz+YO1L7PtYSKixVyLAKMb+2JeolI+ip08AObQ1FNiD5VjAFKy
-	FHDmZtrHMXHSspJ/dkRLXfOzOmipdgXgSvYxOFH3c6meUp3fu+EJkOHqzBGrdTXXXV3njLSXP5Z
-	kn/RRcfoFe+m8XWW5na/RXzsQHa3MdMJYf8jvbcnvw41Fua3h2z81VFI+Z6Kns6Qo5kbqo58W/D
-	D4y3nst2DT+kzUHinYjAXy6Rud0/C0ALV9l4mTWsyWoEubWIyvil/nnq2dRZva8r6M6gG/basIP
-	wXIpg+wLnPQZ0WUPFPMWFhuhWl6CVIBOEdy7UvYJt6JjgLpXm1Rq1U2Fbr2Ol4Npt7JThiSigZz
-	fzUKTFLULC4SbTz+nmyS0+zcYRSOKKXL7z7clofKPVoC0EkQz4jPicbmmh8uYRAo/0eRgan+SIz
-	lchAfLj3bKJgKg3Ifo9dv0b9b1x6+qF+ecHibTN/ZPNTw6yO9vYEGz01e+xUcxJb+OqhrP+ca55
-	ayySxEHVh8ZNiXxDz9IvXlZfaKbScLbE9V2307ws0hHfGxtdC2+yHRLHvx05ww==
-X-Received: by 2002:a05:6a21:3b8d:b0:3fa:5900:6e46 with SMTP id adf61e73a8af0-430dd41a98dmr15869584637.42.1798382659879;
-        Sun, 27 Dec 2026 06:44:19 -0800 (PST)
-Received: from [172.17.0.2] (ec2-3-42-157-110.us-west-2.compute.amazonaws.com. [3.42.157.110])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce44d36f221sm9862822a12.15.2026.12.27.06.44.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 06:44:19 -0800 (PST)
-Message-ID: <6b312443.29f0364d.3961fb.468e@mx.google.com>
-Date: Sun, 27 Dec 2026 06:44:19 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============7614608808324066071=="
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WeWxGoue
+Received: by smtp.kernel.org (Postfix) with ESMTPS id 5A0441F000D9
+	for <linux-bluetooth@vger.kernel.org>; Sun, 27 Dec 2026 16:08:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798387739;
+	bh=cFLF1FI9LbErRCfxsfSCPX4LO0YUIER7oQF8gE+8s68=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=WeWxGoueN/WzHlbWGHf49YCgh4Wg+kaDKoyRP1RdG+yv5zj66rxYZ01GfdESUpw5q
+	 TbnlC83NnFQcGhh5HCsLIlqdTLqVHZ21lNU/ncrZAXSpCTC4OuwaJvdrwAYYJ69GXX
+	 J1K4KnEPubU2MtKU9wE/SH5j0mzdMj2kHo+5pMdoKuC4sVkuKoV/W9LZyGuuvkH/bl
+	 VHS4vclcvNxn+jrn9rIa1lLDJkOq8PugRuTBbwfqHJeQZrw15oeHd1w6WSKIp2f1cH
+	 PtpmeiM13W1NqWy7C8ESbDlNG4biExqtWwMadpTleMafCwusVoPGtivE8uZOuJwI8d
+	 hYyVPBroJy0RQ==
+Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
+	id 56464240069E; Sun, 27 Dec 2026 16:08:59 +0000 (UTC)
+From: bugzilla-daemon@kernel.org
+To: linux-bluetooth@vger.kernel.org
+Subject: [Bug 200009] PS3 gamepad clone (Gasia Co.,Ltd PS(R) Gamepad) not
+ pairing
+Date: Sun, 27 Dec 2026 16:08:54 +0000
+X-Bugzilla-Reason: AssignedTo
+X-Bugzilla-Type: changed
+X-Bugzilla-Watch-Reason: None
+X-Bugzilla-Product: Drivers
+X-Bugzilla-Component: Bluetooth
+X-Bugzilla-Version: 2.5
+X-Bugzilla-Keywords: 
+X-Bugzilla-Severity: normal
+X-Bugzilla-Who: jussi.rasku@gmail.com
+X-Bugzilla-Status: NEW
+X-Bugzilla-Resolution: 
+X-Bugzilla-Priority: P1
+X-Bugzilla-Assigned-To: linux-bluetooth@vger.kernel.org
+X-Bugzilla-Flags: 
+X-Bugzilla-Changed-Fields: cc
+Message-ID: <bug-200009-62941-zZCCUVJDqg@https.bugzilla.kernel.org/>
+In-Reply-To: <bug-200009-62941@https.bugzilla.kernel.org/>
+References: <bug-200009-62941@https.bugzilla.kernel.org/>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Bugzilla-URL: https://bugzilla.kernel.org/
+Auto-Submitted: auto-generated
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,39 +83,80 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, cochcoder@proton.me
-Subject: RE: Prepare ASHA connection parameters before audio
-In-Reply-To: <1c96a8105f895e7282a4002ce470b04dae4fc330.1797037665.git.cochcoder@proton.me>
-References: <1c96a8105f895e7282a4002ce470b04dae4fc330.1797037665.git.cochcoder@proton.me>
-Reply-To: linux-bluetooth@vger.kernel.org
 
---===============7614608808324066071==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+https://bugzilla.kernel.org/show_bug.cgi?id=3D200009
 
-This is an automated email and please do not reply to this email.
+Jussi Rasku (jussi.rasku@gmail.com) changed:
 
-Dear Submitter,
+           What    |Removed                     |Added
+----------------------------------------------------------------------------
+                 CC|                            |jussi.rasku@gmail.com
 
-This series was picked up by the CI more than 2 weeks ago and the pull
-request created for it is still open, which means the series was never
-applied to the tree.
+--- Comment #11 from Jussi Rasku (jussi.rasku@gmail.com) ---
+I can confirm the analysis of Marcelo on another clone gamepad, identified =
+on
+my system as: "SZMY-POWER CO.,LTD. PLAYSTATION(R)3 Controller" (054c:0268).=
+ I'm
+running Debian 13, kernel 6.12.122, BlueZ 5.82, UserspaceHID=3Dfalse, CSR a=
+dapter
+0a12:0001 (probably a clone too TBH).
 
-   Series:       Prepare ASHA connection parameters before audio
-   Pull Request: https://github.com/bluez/bluez/pull/3036
-   Created:      2026-12-12 08:24:25+00:00
+The problem was that with some tinkering the pad connects and hid-sony crea=
+tes
+the input device, but no input reports arrive. Different messages on differ=
+ent
+channels led to dead ends and to one breakthrough:
 
-The pull request has been closed and no further action is taken on this
-series.
+    - Control channel, 53 f4 42 03 00 00 (set operational): pad answers with
+handshake 00 (success), but no input.
 
-If the change should still be considered, it must be resent to the Linux
-Bluetooth mailing list (linux-bluetooth@vger.kernel.org) so that it is
-picked up again.
+    - Control channel, 52 01 ... (LED report, as hid-sony sends it): handsh=
+ake
+00, no input.
 
----
-Regards,
-Linux Bluetooth
+    - Interrupt channel, a2 01 ... (LED report): input reports starts comin=
+g at
+once.
 
---===============7614608808324066071==--
+I.e., after that message (interrupt channel, a2 01, sent after the usual f4
+one), all buttons, sticks and analog triggers work through the unmodified
+hid-sony driver.
+
+This matters for the RetroPie patch linked in comment 10. It falls back to
+hid_hw_output_report() only if hid_hw_raw_request() returns an error. This
+clone acknowledges the raw request, so from reading the patch I would not
+expect the fallback to trigger.
+
+The existing SHANWAN_GAMEPAD quirk already sends the report on the interrupt
+channel, but it matches on two exact device names. Over Bluetooth this clone
+uses the name "PLAYSTATION(R)3 Controller", the same as my genuine pads, so=
+ a
+name match cannot tell them apart. Marcelo also points out in comment 8 that
+the change made the lights blink on an original DualShock, so using it for
+every pad may not be a good idea.
+
+There was also a second problem on the BlueZ side: the clone reports Blueto=
+oth
+class 0x540 (keyboard) where my genuine pads report 0x508. Once that class =
+is
+stored and bluetoothd restarts, BlueZ requires authentication and asks for a
+PIN, so the pad no longer connects.
+
+I used an userspace workaround for both, with the exact bytes and details:
+https://github.com/yorak/szmy-ps3-bluetooth-linux
+
+Finally, an AI acknowledgement: this was thanks to the tenacity of Claude C=
+ode
+and Opus, which did most of the debugging with me. I had to do some digging=
+ and
+prodding, but Opus did the tinkering. I've used up the hours I had for this
+kind of tinkering, but I'm leaving this info here in the hope that it is us=
+eful
+to someone, or, to be more realistic, to someone's agents.
+
+BR,
+Jussi
+
+--=20
+You are receiving this mail because:
+You are the assignee for the bug.=
