@@ -1,85 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798373576;
-	b=M5bGlP2YU0BEn2eJU+55/X/p6iOF/8fWp4yHCbAy2NwGQo+UmCLvfg2d21UAHWcSkDNY
-	 kF7MJrxGv/CRL0gVVmm7pLdLVkE/TRre+LWZz8kmwrabb2kVpucP6pquJZm2BD1Kg8dPj
-	 3v4aEqVtp26CV3hq8jZb9T8LtauDKwqKrd7dBRcdG1P78hO6KaXVgUq41htmS1edW50XA
-	 T6MWHZqTGrV1R4O+vgXZaTMH2Mlz6Glutabbee96Xja0KFdsh9GLe1irbRrj76rJj225q
-	 NFOQ3rSiDC4RKOQ1JjA+3wqGR5kdOoNCa1EU2bdPXzm824UUYMrGPJ91XYTQokiSJaA==
+	t=1798375778;
+	b=fzXUYUL4BOuXVZD8XKulEurT5VIu8rwqm4To+YJMnCMTwgvEDuSSejR2k6/cSMe19zN9
+	 qjr9MTBNAToqqn92tj6JLIocnwzWQTgJ1Z1bLvD9w2Xdx53/v2yGnGBSmbb/AwSgNoKQs
+	 Z2aQWaXz5w2uZBVmfkYzsMDXJpukN8Dg6OotU8VIV9WwTjUq3EGoExh2fK29dTGRpSROe
+	 BI449K2VX8d67nCczzt+jtAKvAZeK15av/4ECXT1UhPjN2/Zjd6A60sVOGZqBPcWhJowt
+	 bqWwZVZAAMQklt3YD1QKlfEirFjbiQh3SZgMYdWwVL9lGb8uK8oJfGhvEpgiZAwXZTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798373576;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=lql+N6XabzV/S4eYBbSQpEjMr7FZTS4Yjnzoq8jQNFs=;
-	b=vRvcIdw4wkSIlNIYyPu+iOMQ721GrUyMNzIbVnksjuLRq+z9f3NNc08/n7HxqkknLiiY
-	 Zw2laBkGwPji27egi5rcvu84J6RAt5wMTJPMHD79o3fTV5hWwoKOTDiVoNOCq/ovPpuvJ
-	 cLYFOBmATQM49sLXRJTHiNvCt7iaOv7OIGiVwC5nNrTN5TwQj/1RgEK7T1TBXoPuTA9ul
-	 3yq9Zvk+hpkavOfg7yzo76oA1PU1t7mlHoytAxTteLlSxbTNqe30IBVBZYw88QblEEnDF
-	 d/sHAoKK4Hcy8CMrSKsam5GyjuroUExw9bVs5n7/owVFq7DM7txdD2aZSa3UVaiElyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798375778;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=TVWnR0dX+T8ox/rr5ugoRL/sppVYk4Nktl8r1vg+eBA=;
+	b=Ov8gD6Ja3doqxUTWovGOAHgYALvoaojJYvZXQYhl3M8iY8CxAFEMkjs3Eesq9/Z3y9C6
+	 l5Ovsc7w16UCOyZOoKxDd4gdOgzeG72nm1q+JiwZWsxNQb3A0tCBtItBRBIIyC5gNzRiw
+	 F1NoAfIR4rckIwCNcDuLNw+p0y5rceLNMqeFEFFgklioEOnnL/j5gOZJbnCqJ0ctGfPp2
+	 NSD6Fu2/KASLFQ34fYybVA8skdusC1gInL53CV9iDG0VkDLPa4esKiKUAFuiFMN5dFqpT
+	 i6d3Ok20LLqnG+YRyNksz1UUKvtgWDcx40jtAYJYm0i9CFUdGp3GLNUJOK4lqRvz4kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cc+aQ048;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=alistair23.me;
+	spf=pass smtp.mailfrom=alistair23.me;
+	dkim=pass header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm1 header.b=TM6Q+nIY;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Q1TQePu2;
+	arc=none smtp.remote-ip=103.168.172.147
+Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D3A4606A31A
-	for <linux-bluetooth@vger.kernel.org>; Sun, 27 Dec 2026 12:12:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D3A4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A36C606A322
+	for <linux-bluetooth@vger.kernel.org>; Sun, 27 Dec 2026 12:49:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A36C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alistair23.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alistair23.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cc+aQ048
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386bd881d39so6959428eec.1
-        for <linux-bluetooth@vger.kernel.org>; Sun, 27 Dec 2026 04:12:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798373575; x=1798978375; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=lql+N6XabzV/S4eYBbSQpEjMr7FZTS4Yjnzoq8jQNFs=;
-        b=cc+aQ048h5WByDAV7D2rwO2Yeq7zQ1j5NHoyHjJXCFykGjlLbSqCoQ5g35l6SkgHBM
-         q3FoJehNBCBMpckqOOUa3ljXTWklb0X6jfiyQCEYEExaRwU+bJibYzC5VHqfg62b5s9p
-         hyYt0WW7DG6gOo5azmcaWJ5l6shE7Szm1hdJV76qg0ssNTMEFU5ibDrUQSkFxvHC2ndH
-         Ce1tGYVKgXys4DjI1E95ecLXfU/3zW057avqYZ/qtovO5RHmmVBL1fFFHq3C11YkjoGa
-         vnXMwIrJWZ+t2y9v/8JhNidXAT9b95aoL7t//rdC7RfZIVeCp9Rq1bjAXAIzSic817S+
-         zNFA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798373575; x=1798978375;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=lql+N6XabzV/S4eYBbSQpEjMr7FZTS4Yjnzoq8jQNFs=;
-        b=Ce46LpKu0fG5sBqmQ6EoU8FZqGF1RijX25CmXGR7vt5laGUj/XUGBxwxlKQmZOF1n9
-         97DeB1HWYhJfJcXbL7sXN2eRkPGQnv4jhIWrV0UP5RfEY+CwoJIEg1Q3OIl1HOTM4vYj
-         yPIR43hjxw1OAD+4Lzwso1fBH0QuT1fj5/Yp5VfK/nFeqRJcdxI6VAbWhukvV3DEImUF
-         /Wemm6j0vu/4sK7sp0k75fqmovP57avhw9yOJevLpdU824p9si/tZ5XzGiwZ2PDjg859
-         LaE1psxqdTMhqBoXvJ0FRNFbUX2S94bd+OYuwSLDvoAIKxVj7T0FQ5yZevVEEe5fV+SZ
-         fW+w==
-X-Gm-Message-State: AB4q+uFzvcitr5UJXmfA3si9wQ3k+8k5zRF69QGiWb5zcTJzVuh/LOTr
-	8+Vul/lw38zaUZdIWzr7sy32H4ZLztSXrJtUPRiACJGqslXZaBtA7IMt2NU8AA==
-X-Gm-Gg: AZFdTZeJoHJ0wVlNLsYplH9DY9/ElNXyqPOci4WRg65+uxrWXQw7lM1bDPRp/auChmx
-	Q0PSNVgLqar4GFmoNnDkJm1vpQNQMxAYsFg3EsmJFLt88nslWG+Cw1fe2IcbAkrlCAnzvOEMsyg
-	ausc+Q4XwHu2vqCn0PUD26oZqJDh1tRn9x/3btk0/x+oXqdqLaRRqb2G2QfwerhmaxRvEWAnTgf
-	hNJBlL7tCveDowyLtJL5TZwiAtZS03kZMibQxeG29x/MdToLwLhQwH64uWK/WRcU/TFAfzaOviT
-	cX5wq6l92HCzfnAm1l9u9NegvnemnbciT6r1JbEnPpf6ycentB9l6/vK7T5Kz4TlLl0NiQS9BDl
-	Fk27nW55Y75FcuSnlfAdi7F6pk3lzQspqsTEO4F9oKvNmSlBGOoEkgaQ+r4ucynchp4YwYC7i7C
-	wNuRiclTUC5QeqOzu5Hh6VFKPJF8GQCx78oM9ipUaLNMr16YjEoe60A2var6EbQeccB0GYfE7S4
-	yNzFtWiPKFQYDw56drKPbzDTEF0Kycx9d/MOA2Zsr8/Dow0V5ZMBuJnaZcqevBjZj5YKB1gEIOz
-	imscvcjWTFjkU+eU2KhRoqMM7+iA
-X-Received: by 2002:a05:7301:3c0c:b0:381:c532:3d88 with SMTP id 5a478bee46e88-38b278d355cmr23027456eec.23.1798373574856;
-        Sun, 27 Dec 2026 04:12:54 -0800 (PST)
-Received: from [172.17.0.2] ([20.163.82.253])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c886csm79316793c88.10.2026.12.27.04.12.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 04:12:54 -0800 (PST)
-Message-ID: <6b3100c6.4f5aa1e8.19a52b.b675@mx.google.com>
-Date: Sun, 27 Dec 2026 04:12:54 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============8820515343718599053=="
+	dkim=pass (2048-bit key, unprotected) header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm1 header.b=TM6Q+nIY;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Q1TQePu2
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.phl.internal (Postfix) with ESMTP id 37D1EEC0277
+	for <linux-bluetooth@vger.kernel.org>; Sun, 27 Dec 2026 07:49:37 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-06.internal (MEProxy); Sun, 27 Dec 2026 07:49:37 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alistair23.me;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=fm1;
+	 t=1798375777; x=1798462177; bh=TVWnR0dX+T8ox/rr5ugoRL/sppVYk4Nk
+	tl8r1vg+eBA=; b=TM6Q+nIYUZNha7ZeSD6TPtoLVDtcup07dNacH9vwGp+ISwJV
+	ekoHEgOlsnr6UqSRIZPISSDeilbnKT1Ow+imqaNErgPgYmHg6lXO4kne5SStDOMB
+	+UaOkWix07zpEx5L+N16tVUgd2gfyrRfHS3FgkeGGLtnBhskaFOgdTEqy+jD09sh
+	TWhpet6a1PuQwDkNUF7WAAyNG/25K6rJsO9bBsda/HhVqtVki4wD0G17TM2cs1Ui
+	rmjxn6YE5AVXoIWa/aEsuL9PZDD6b6GBZN+SRKEsFrh6s3RM73rF7+hiWOn7Cr0w
+	Uh+LNpPNlQO2JBug76cBQ2DehQ+Xc+HBQTZwzA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798375777; x=
+	1798462177; bh=TVWnR0dX+T8ox/rr5ugoRL/sppVYk4Nktl8r1vg+eBA=; b=Q
+	1TQePu2wYiy68+NVVntHNvW2jF/U+mAall8erHO4dLjEHCNe4JQffxwAjz7ISXeW
+	yEZO2aN+Yr+dVIwI8svvgLoBfYlPdr4Hk2SXKz9yXH/R0yoWS+y3lwugj68d9dmJ
+	5b/1RgHWdothlG7WyPRkJOJGAZHSvudcROoJF/h43muCMsMzRVy/miRwdEDtLtjU
+	rZqWGEXFTkr5ddBGnm+P2arP4LJKOitXEkaeGiSF9S89B/eUV+I0dx6lHd3a8xnf
+	xRY0+X2WFBxC4D2j0PVFd2HGiItp4wHDGfqYDdwh+/c877Zudca+piJ1SExHqZ0o
+	QvLKfKCSkV1yeYV+LgU9A==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=alistair23.me a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798375777; d=alistair23.me;
+	mf=PGFsaXN0YWlyQGFsaXN0YWlyMjMubWU+;
+	rt=PGxpbnV4LWJsdWV0b290aEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:aXy4dOmaalPJlEYRYhYYCx9yhiB+MjFJxKKL1dsOtOvj7Uf
+	k8rirXZbWzvn8QCcaY1br0CmzAgWuCosoQ6bzppUzrqVwRoEjrCDMscShCbJ7lzN
+	n5VpTly8gXt0Z5L6b76ofXgDWJUI3EEkpWCiMR9tA7UleTm32wcU9PFdXv/TrRJI
+	xGEPQBJfrzHy5ITfwACffx260a6MKDyL9H5woCp5TnZfOdUvcvzmDB/3UB5TKCqw
+	pFijq565XqaYYLHaK8daCVRE4g8HIOsWLaHgORa2k/QT/MbFXyhZki6dATHWxgs5
+	uQAdadp8cb3SbOrjRg/e9OIbS9x7+uPHdxF9bdQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:2gHfiJoqY5SQAdvNgI54v4eF2egkKqur540PBzYdY4k=:9Ltjo5CY7OOQH9rHkJtbmSw+9zN1JyOyi5jn25p13xY=;
+X-ME-Sender: <xms:YAkxa3NyPeXNyVua_3HPfpULCmIAJ4dWfq6yeIkDnJziVxfh2_oZaQ>
+    <xme:YAkxa6He_zZuBhLFV-DkBqqHqJ3oAE3eSOOD6LlosZ9jSZUSUhWWXULMcoNfkoveA
+    oMTOaq-_bZCpqjYmrYhbBawMKv5pBHwW_0mhCw9agKt28LuCC9VJdZa>
+X-ME-Received: <xmr:YAkxa1x--_ChxY4kDmf5oD-am3gXAal0v3l1wv90LoxIberXf7v3_Gv08DJLm0sP-w>
+X-ME-Proxy-Cause: dmFkZTGIWdR6y75oF5vzo1ZGTk58vOH1D6LW5R4qj7hCFkX8oEwDMCc6x67C1n05D19ngF
+    hqxlYMs1AKMUKnzIks0a85eezgBGu9yFLkinm+X/+b0akB4wIlwSerxufLzaB2rUQ9a0DD
+    LORtQAJztvxEk7NGwBQWVXgngRc87siP4TPXgUc4IrzQEzKltPZTiEuYc16X0e0ixATaVV
+    P6EE2YV/S9xg8SZHVa9+9GKox50oW6pIhqRcoDsUrd8mARaKQ+DrMDlghrfVwh28UN2Ksj
+    IeaFUYUfDFEeVUMg+T2raFpl8qtz8T0TVeXn/ZylCCnWczn/hqZOcX1PSo1w2ZUfpi1sBj
+    0neq6WhcqAUmiKdF1PhmFyVMzars6Lk9hmR9dhsmT/1dPmPhN/w2+Ns1IiEErDbC7+8NSG
+    cVlBmIsMTl0fP265dkAh7yCABn8j8nhwWVLiE8bJ68L+AEY/eKgIn28GS2pAR1T9dLM5sU
+    dMV+uUxhevBoXjV/+BMgfIztBGkKGZyjfY1rhCqOYxLksMXK+9MSDugg53CFEXTp9SuSnN
+    W2xCKTaqIiOgXyTHoFhVCUMMGdxOpV/9iaT8x9DdZHbSLTUAeY35Dmt37Q7fNBRow9YZvP
+    O0+BgQ2X3qZRGNV3BxOMAVhVFywmVyCx8MyoRkqYdtDXAHCV3hdnqsm5xXzQ
+X-ME-Proxy: <xmx:YAkxa7rz1SXLYGtYp9G2uLRpNI8END8g0dreab07GEHQuECaSjLy3Q>
+    <xmx:YAkxa7kDes0bmOwj8jkGDh5nLawJ6MDCQtWYCLam1YBBDQeaStsVcA>
+    <xmx:YAkxa1VrRV4H6H6ij-fBSt3meMwW8NOZWU66uUJA3g9bFNcTrfdonw>
+    <xmx:YAkxa_obQ8OjKWpJFtsQ9bKftLKaMtm_v1gsdjQ6ma3hn8Tgl8AHkg>
+    <xmx:YQkxaxWuburbE0s-7ttZur1QiQdVzjf8c8L7n8_c-Hezxz2NGjstXXAH>
+Feedback-ID: ifd214418:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 27 Dec 2026 07:49:33 -0500 (EST)
+Message-ID: <513f178f-589b-4fe6-91b9-b0865d864a13@alistair23.me>
+Date: Sun, 27 Dec 2026 22:49:30 +1000
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,265 +119,74 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, rolandschober1968@gmail.com
-Subject: RE: Bluetooth: PA: Periodic advertising sockets
-In-Reply-To: <20261227102623.3485585-2-rolandschober1968@gmail.com>
-References: <20261227102623.3485585-2-rolandschober1968@gmail.com>
-Reply-To: linux-bluetooth@vger.kernel.org
-
---===============8820515343718599053==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] dt-bindings: net: bluetooth: realtek: Add RTL8822ES
+To: msingh2127@gmail.com, Marcel Holtmann <marcel@holtmann.org>,
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Vasily Khoruzhick <anarsoul@gmail.com>, Max Chou <max.chou@realtek.com>,
+ Hilda Wu <hildawu@realtek.com>, linux-bluetooth@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261222-rtl8822es-bt-v1-0-106cae069e73@gmail.com>
+ <20261222-rtl8822es-bt-v1-1-106cae069e73@gmail.com>
+Content-Language: en-AU
+From: Alistair Francis <alistair@alistair23.me>
+In-Reply-To: <20261222-rtl8822es-bt-v1-1-106cae069e73@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-This is automated email and please do not reply to this email!
+On 22/12/26 19:29, Mayank Raut via B4 Relay wrote:
+> From: Mayank Raut <msingh2127@gmail.com>
+> 
+> The RTL8822ES has an SDIO Wi-Fi function and a Bluetooth function on a
+> UART, like the RTL8822CS. Its Bluetooth part uses the same H5 transport
+> and setup sequence, and the driver identifies the chip variant at run
+> time. Document it with realtek,rtl8822cs-bt as the fallback, as for the
+> RTL8852BS.
+> 
+> Signed-off-by: Mayank Raut <msingh2127@gmail.com>
+
+Reviewed-by: Alistair Francis <alistair@alistair23.me>
+
+Alistair
+
+> ---
+>   .../devicetree/bindings/net/bluetooth/realtek,bluetooth.yaml     | 9 ++++++---
+>   1 file changed, 6 insertions(+), 3 deletions(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/net/bluetooth/realtek,bluetooth.yaml b/Documentation/devicetree/bindings/net/bluetooth/realtek,bluetooth.yaml
+> index ffdf13b0561d..9a871c37f5ec 100644
+> --- a/Documentation/devicetree/bindings/net/bluetooth/realtek,bluetooth.yaml
+> +++ b/Documentation/devicetree/bindings/net/bluetooth/realtek,bluetooth.yaml
+> @@ -4,14 +4,15 @@
+>   $id: http://devicetree.org/schemas/net/bluetooth/realtek,bluetooth.yaml#
+>   $schema: http://devicetree.org/meta-schemas/core.yaml#
+>   
+> -title: RTL8723BS/RTL8723CS/RTL8821CS/RTL8822CS/RTL8852BS Bluetooth
+> +title: RTL8723BS/RTL8723CS/RTL8821CS/RTL8822CS/RTL8822ES/RTL8852BS Bluetooth
+>   
+>   maintainers:
+>     - Vasily Khoruzhick <anarsoul@gmail.com>
+>     - Alistair Francis <alistair@alistair23.me>
+>   
+>   description:
+> -  RTL8723BS/RTL8723CS/RTL8821CS/RTL8822CS/RTL8852BS is a WiFi + BT chip.
+> +  RTL8723BS/RTL8723CS/RTL8821CS/RTL8822CS/RTL8822ES/RTL8852BS is a WiFi + BT
+> +  chip.
+>     WiFi part is connected over SDIO, while BT is connected over serial. It
+>     speaks H5 protocol with few extra commands to upload firmware and change
+>     module speed.
+> @@ -29,7 +30,9 @@ properties:
+>                 - realtek,rtl8821cs-bt
+>             - const: realtek,rtl8723bs-bt
+>         - items:
+> -          - const: realtek,rtl8852bs-bt
+> +          - enum:
+> +              - realtek,rtl8822es-bt
+> +              - realtek,rtl8852bs-bt
+>             - const: realtek,rtl8822cs-bt
+>   
+>     device-wake-gpios:
+> 
 
-Dear submitter,
-
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1254672/
-
----Test result---
-
-Test Summary:
-CheckPatch                    FAIL      10.11 seconds
-VerifyFixes                   PASS      0.09 seconds
-VerifySignedoff               PASS      0.09 seconds
-GitLint                       PASS      1.67 seconds
-SubjectPrefix                 PASS      0.52 seconds
-BuildKernel                   PASS      31.85 seconds
-CheckAllWarning               PASS      36.27 seconds
-CheckSparse                   WARNING   38.33 seconds
-BuildKernel32                 PASS      31.99 seconds
-CheckKernelLLVM               PASS      34.95 seconds
-TestRunnerSetup               PASS      733.23 seconds
-TestRunner_l2cap-tester       PASS      15.79 seconds
-TestRunner_iso-tester         PASS      15.31 seconds
-TestRunner_bnep-tester        PASS      3.01 seconds
-TestRunner_mgmt-tester        FAIL      88.90 seconds
-TestRunner_rfcomm-tester      FAIL      4.49 seconds
-TestRunner_sco-tester         PASS      5.57 seconds
-TestRunner_ioctl-tester       PASS      4.59 seconds
-TestRunner_mesh-tester        PASS      4.36 seconds
-TestRunner_smp-tester         PASS      4.21 seconds
-TestRunner_userchan-tester    PASS      3.16 seconds
-TestRunner_6lowpan-tester     PASS      4.36 seconds
-IncrementalBuild              PASS      131.34 seconds
-
-Details
-##############################
-Test: CheckPatch - FAIL
-Desc: Run checkpatch.pl script
-Output:
-[RFC,v4,1/6] Bluetooth: hci_sync: Disable PA before removing an advertising set
-WARNING: Prefer a maximum 75 chars per line (possible unwrapped commit description?)
-#170: 
-[1] https://patchwork.kernel.org/project/bluetooth/patch/20261127085525.264299-8-rolandschober1968@gmail.com/
-
-WARNING: Non-standard signature: Assisted-by:
-#173: 
-Assisted-by: Claude:claude-opus-5-5
-
-ERROR: Unrecognized email address: 'Claude:claude-opus-5-5'
-#173: 
-Assisted-by: Claude:claude-opus-5-5
-
-total: 1 errors, 2 warnings, 0 checks, 175 lines checked
-
-NOTE: For some of the reported defects, checkpatch may be able to
-      mechanically convert to the typical style using --fix or --fix-inplace.
-
-/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15128720.patch has style problems, please review.
-
-NOTE: Ignored message types: UNKNOWN_COMMIT_ID
-
-NOTE: If any of the errors are false positives, please report
-      them to the maintainer, see CHECKPATCH in MAINTAINERS.
-
-
-[RFC,v4,2/6] Bluetooth: hci: Add Periodic Advertising with Responses definitions
-WARNING: Non-standard signature: Assisted-by:
-#133: 
-Assisted-by: Claude:claude-opus-5-5
-
-ERROR: Unrecognized email address: 'Claude:claude-opus-5-5'
-#133: 
-Assisted-by: Claude:claude-opus-5-5
-
-total: 1 errors, 1 warnings, 85 lines checked
-
-NOTE: For some of the reported defects, checkpatch may be able to
-      mechanically convert to the typical style using --fix or --fix-inplace.
-
-/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15128721.patch has style problems, please review.
-
-NOTE: Ignored message types: UNKNOWN_COMMIT_ID
-
-NOTE: If any of the errors are false positives, please report
-      them to the maintainer, see CHECKPATCH in MAINTAINERS.
-
-
-[RFC,v4,3/6] Bluetooth: PA: Add periodic advertising sockets
-WARNING: Non-standard signature: Assisted-by:
-#231: 
-Assisted-by: Claude:claude-opus-5-5
-
-ERROR: Unrecognized email address: 'Claude:claude-opus-5-5'
-#231: 
-Assisted-by: Claude:claude-opus-5-5
-
-WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
-#349: 
-new file mode 100644
-
-total: 1 errors, 2 warnings, 0 checks, 1218 lines checked
-
-NOTE: For some of the reported defects, checkpatch may be able to
-      mechanically convert to the typical style using --fix or --fix-inplace.
-
-/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15128723.patch has style problems, please review.
-
-NOTE: Ignored message types: UNKNOWN_COMMIT_ID
-
-NOTE: If any of the errors are false positives, please report
-      them to the maintainer, see CHECKPATCH in MAINTAINERS.
-
-
-[RFC,v4,4/6] Bluetooth: Keep other advertising off the train of a PA socket
-WARNING: Non-standard signature: Assisted-by:
-#190: 
-Assisted-by: Claude:claude-opus-5-5
-
-ERROR: Unrecognized email address: 'Claude:claude-opus-5-5'
-#190: 
-Assisted-by: Claude:claude-opus-5-5
-
-total: 1 errors, 1 warnings, 0 checks, 324 lines checked
-
-NOTE: For some of the reported defects, checkpatch may be able to
-      mechanically convert to the typical style using --fix or --fix-inplace.
-
-/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15128722.patch has style problems, please review.
-
-NOTE: Ignored message types: UNKNOWN_COMMIT_ID
-
-NOTE: If any of the errors are false positives, please report
-      them to the maintainer, see CHECKPATCH in MAINTAINERS.
-
-
-[RFC,v4,5/6] Bluetooth: PA: Set the periodic advertising data with sendmsg()
-WARNING: Non-standard signature: Assisted-by:
-#139: 
-Assisted-by: Claude:claude-opus-5-5
-
-ERROR: Unrecognized email address: 'Claude:claude-opus-5-5'
-#139: 
-Assisted-by: Claude:claude-opus-5-5
-
-total: 1 errors, 1 warnings, 0 checks, 146 lines checked
-
-NOTE: For some of the reported defects, checkpatch may be able to
-      mechanically convert to the typical style using --fix or --fix-inplace.
-
-/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15128724.patch has style problems, please review.
-
-NOTE: Ignored message types: UNKNOWN_COMMIT_ID
-
-NOTE: If any of the errors are false positives, please report
-      them to the maintainer, see CHECKPATCH in MAINTAINERS.
-
-
-[RFC,v4,6/6] Bluetooth: PA: Add Periodic Advertising with Responses
-WARNING: Non-standard signature: Assisted-by:
-#162: 
-Assisted-by: Claude:claude-opus-5-5
-
-ERROR: Unrecognized email address: 'Claude:claude-opus-5-5'
-#162: 
-Assisted-by: Claude:claude-opus-5-5
-
-total: 1 errors, 1 warnings, 0 checks, 476 lines checked
-
-NOTE: For some of the reported defects, checkpatch may be able to
-      mechanically convert to the typical style using --fix or --fix-inplace.
-
-/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15128725.patch has style problems, please review.
-
-NOTE: Ignored message types: UNKNOWN_COMMIT_ID
-
-NOTE: If any of the errors are false positives, please report
-      them to the maintainer, see CHECKPATCH in MAINTAINERS.
-
-
-##############################
-Test: CheckSparse - WARNING
-Desc: Run sparse tool with linux kernel
-Output:
-net/bluetooth/hci_event.c: note: in included file (through include/net/bluetooth/hci_core.h):net/bluetooth/hci_event.c: note: in included file (through include/net/bluetooth/hci_core.h):
-##############################
-Test: TestRunner_mgmt-tester - FAIL
-Desc: Run mgmt-tester with test-runner
-Output:
-Total: 531, Passed: 529 (99.6%), Failed: 2, Not Run: 0
-
-Failed Test Cases
-Read Exp Feature - Success                           Failed       0.029 seconds
-Read Exp Feature - Success (Index None)              Failed       0.024 seconds
-##############################
-Test: TestRunner_rfcomm-tester - FAIL
-Desc: Run rfcomm-tester with test-runner
-Output:
-WARNING: possible circular locking dependency detected
-7.3.0-g18975d3913b5 #1 Not tainted
-------------------------------------------------------
-krfcommd/35 is trying to acquire lock:
-ffff88800275d940 ((wq_completion)hci0#2){+.+.}-{0:0}, at: touch_wq_lockdep_map+0x79/0x1a0
-
-but task is already holding lock:
-ffffffff89b02f98 (rfcomm_mutex){+.+.}-{4:4}, at: rfcomm_run+0x344/0x4c70
-
-which lock already depends on the new lock.
-
-
-the existing dependency chain (in reverse order) is:
-
--> #4 (rfcomm_mutex){+.+.}-{4:4}:
-       __mutex_lock+0x19a/0x2480
-       rfcomm_security_cfm+0x4d/0x390
-       hci_encrypt_cfm+0x136/0x680
-       hci_auth_complete_evt+0xbd5/0x10e0
-       hci_event_packet+0x82a/0xc30
-       hci_rx_work+0x827/0xdd0
-       process_one_work+0x8c3/0x1600
-       worker_thread+0x619/0x1010
-       kthread+0x3a6/0x530
-       ret_from_fork+0x490/0x940
-       ret_from_fork_asm+0x19/0x30
-
--> #3 (hci_cb_list_lock){+.+.}-{4:4}:
-       __mutex_lock+0x19a/0x2480
-       hci_remote_ext_features_evt+0x5c1/0xc80
-       hci_event_packet+0x82a/0xc30
-       hci_rx_work+0x827/0xdd0
-       process_one_work+0x8c3/0x1600
-       worker_thread+0x619/0x1010
-       kthread+0x3a6/0x530
-       ret_from_fork+0x490/0x940
-       ret_from_fork_asm+0x19/0x30
-
--> #2 (&hdev->lock){+.+.}-{4:4}:
-       __mutex_lock+0x19a/0x2480
-...
-Total: 13, Passed: 13 (100.0%), Failed: 0, Not Run: 0
-
-
-https://github.com/bluez/bluetooth-next/pull/1455
-
----
-Regards,
-Linux Bluetooth
-
-
---===============8820515343718599053==--
