@@ -1,94 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798359570;
-	b=pcdfrl7sMIb8gZFdBMpjJM+CIQYlHWZ+mCMythO791MGNczpNOyVLKC7Wi73uYCnYvC6
-	 e+WNZ4Jt117uyOvKMqPBXRP0rVne3jLRPjX6tpYX5lDZOAZ/fUKtBA+F0+ic7NrtrR9rx
-	 dQ45HuZfHnBkzpKldB7CDudCpYSSPwc9XefJ7fJMgDqMpIeG9v9Zs94tjdJqZknxXFKJs
-	 8FEs0G/7iOMi0koh/ouzXNOep/OVUFTTdHzm8N4KEklPRMVILHc/WSK5TiEmhznDT8uh/
-	 nzy2YpQ1D5XfZ+gs3rZfFdYRlXy2OxkJjqcoyFbd2uS1M1k58m/RaRhVAGXBdwMTtkA==
+	t=1798367198;
+	b=y6WOpVigdxoR+ExIc1bUL9EZZYNyuCtAi+KsgW8r4KJmdH/dKazIJbafacHRHSXT0Xip
+	 O4guM5pDXHuRXCGJC4+OpWFAjNAMAct56svzsetHGpLFwD/XG2jahL3fXL6YqVdVoNJDk
+	 Ia1956UDeNHULzxrT9jm3+7qKF+Q+WRlybQkoBvslGsLR+DYRs/kFTa3vYCTkwbqaQNvh
+	 8Fe7Ugi+Kt5aGJQ4Z/LGdvTMVIRnsvHvOV2n2A5w44Rs+45jQUs52cVGpUxldTLu3zg4F
+	 XFzi+w8k3FNPWZnx5h1YIBZrJCtodxxT+6ITfw9eNz/+Anqr/JYr2dxHHCAs9mQwXtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798359570;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798367198;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=nl9AMhaKl4oj0xAcXSajdbzJ8gx3SneCGNbUMZxpns8=;
-	b=P3JtZ7htblF/H7CYxU/p3aiwXkaAD3o5d7sU/YHiJMMjZCerBVqlgnTL9DpjppI8i/Bb
-	 OmwR8k5WDs+fhdCgS+uwaFzZEQbSng5z4OnVPaKtgXsLpV+kJNU4rAzD20oCrU+dZZtHq
-	 T+jXjyHZgNXCVFiWXY+SjsxJ4nvZMbruPpxfXmg2BCogupQ4VPTmp8gLbjpdBRQhMnovW
-	 bpdtqeUq7Eg3/kuGL+LFjw0fIshxTw9UXa2BZK8mOeQ320B6QF8jJuD/FqJvHMOowKlK6
-	 GE5iQUWT/jaEsVdMMXKatKhYyGKKnZ05YeUqJ2aohJgWv4X9vSL19duR9NHhBN/cD9w==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=uJdL2CmjSLTzZTSMby2UbpYvf5bCP0JyCgVgD2Q0k8I=;
+	b=LwG30j3snJU6x6/Fyhn8x60LuwvBYomvpUoSbBxud2Fj7dOUsh8z+n6o2R4iw49teqH3
+	 wy0pKMLpVEe70EbTsNGIL1zNFAEBozorQM8+9BmYUeNyKCRnutbc3cu8TqM5f9X6iZ1tB
+	 ka5eLahOdJqWm3k6wBjTPe59uEoDfADhkTS1/y1tG/yRjqBNKfHVM7nSVBlxHsflRmb8A
+	 4v3k7AfUmSGuu04WY0TN7BqPClzsd9OGGO+4yneIAOfZ0MlXV1RMlRtxm7csunMc7LhnS
+	 rGQq3AmYleOg7RL2ujX051qxQwaIYPVokenB3pZ3U5shIUEjWl1fPjMC7ODKHVifumQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W063q+St;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wl6p+N+C;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 552F0606A31A
-	for <linux-bluetooth@vger.kernel.org>; Sun, 27 Dec 2026 08:19:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 552F0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 491EA606A31A
+	for <linux-bluetooth@vger.kernel.org>; Sun, 27 Dec 2026 10:26:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 491EA606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W063q+St
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bdc862b885so40838695e9.2
-        for <linux-bluetooth@vger.kernel.org>; Sun, 27 Dec 2026 00:19:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wl6p+N+C
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4efc6fa7d7eso250337f8f.0
+        for <linux-bluetooth@vger.kernel.org>; Sun, 27 Dec 2026 02:26:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798359568; x=1798964368; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nl9AMhaKl4oj0xAcXSajdbzJ8gx3SneCGNbUMZxpns8=;
-        b=W063q+StGYkYkH+Lw9+cL/gfjzC7xZsyZh7LoVaXom6iTUUfs36YsrDzgE9XlUFbES
-         E96ZOXWYJd1z70S4LzxS8Q9HiCGJj/4uTcEPR8jM3XYEOEHS1XLo52twCME+wXUxvrmE
-         5LjnUScr2lTCjxpPqMjLEQq4C0hFs9nC3xyPsWmB5n9OQEoKpIU2ny6ybCD69qdL5/hT
-         fUf2cMuZPUOwpCtAKGdfFMoR6BeDOUgaJkV6Qc2rIJROfrI3vfXii9gvosCUi2UI+5F4
-         Yra3hT0tlaKu8wymBjyit3Z0r4+4JxjIHeWLXT5yaVguTAnM/eD/1jI8QuP77ng60AG3
-         MChQ==
+        d=gmail.com; s=20260707; t=1798367196; x=1798971996; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uJdL2CmjSLTzZTSMby2UbpYvf5bCP0JyCgVgD2Q0k8I=;
+        b=wl6p+N+CE3n10s6X99IJNEwqjcSgNr85BrThY4XP+HM18fXwAZSgdXOpzkMtxuw5jG
+         2sLcycLtaK0wSIsxz3kociN9OBZdLWS78qSyJ+eleMIUvUcjBBCCC1a2LJjb/GOuAh06
+         B4i5DWL24Mv0An752sG/r3UbIViToggfbh0aH//TQJzg4SfvTP7VocWMoPvjsM6GGpSs
+         yhjPaxtv71Hh2L+tMGXEGNHz2/H6hwFyaKnDOkD/StukwpqK7jRqL6iNVlgIZrN3or4B
+         6wXoKTzOW75cNlVL2c7vHOkz0GGXgBn8mnSJsD1563bXfUffkPUlUA/aayhWF8xaKUth
+         CzQg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798359568; x=1798964368;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nl9AMhaKl4oj0xAcXSajdbzJ8gx3SneCGNbUMZxpns8=;
-        b=f5wX0QotcjwlbWUjN46cDsmS3LOUpH3qU5ecgw/crVvs53jVtxn33VueTfRx7y1cFy
-         cz+5y4f1K5pUtJEccqf5Y8aSr4lp0wfYUHKGW/plAv6QY2JPlqEKuQJDLaH04MkDqu6E
-         lFRRyeRJEzps/VQsSNQPsC5egX2powaA/pG11FzFdsipns6GzJdT3nd2+xMlxsO39phC
-         6cr0BfeYf3ltlS3zELPWLpMkTCxDvoMTh0+l3GTd5Dhta1KEhirm73egsnOIXUei3d3F
-         k4L6M+UkjzGn+uLCFTNrYRjBkplJ/9vLAF1bBEOl7xhZQACteZqOTAD2uxyHXbs7pvUa
-         EgbA==
-X-Gm-Message-State: AB4q+uEyg4c/Zz0J+xWmv0F0Ja+T35xIUr0BZh/+hpqxpdlg5oalEGQV
-	A2hs2m2BfL3NGe1MsBaGBfcBu8ug53oPqYAjCSJdhqyrbWuVERZ0mpZE
-X-Gm-Gg: AZFdTZcIMMtaYG5+ZJD3n3VYTDRPOMoIVyI03Bmg8LNPLJ2DUVdpC9w8lIQbGAd7V2F
-	Z5Ks8V+Oxl7qzM447nQfPsdmDo1wKtaGBePTszlmQY6ukpacZ3Fhmopb5EKlyRJfhoJWQdm0w4U
-	imvKSQMCPTJ1178sfTaDPOciLNawngWMbIAS5r2dHyOhztwq4BigQCVXlY0oxmaZYlg+1nxo+b5
-	j/VThyeTvUVJiVBJGI9NS1HBEiDt8NemNyzbZA8cPmUT3/D7xIR4bR2pY9GFmQA0ch+apum122R
-	r07GvspdaFrBcmXl1MoBxe5hmNBZoQ0+g230gmIqKaS7BALIT0TdbRSCcgn7sH3A2OkLwKZK9cS
-	qIIQYRHPLgZc3WY22erE1OJ+qyQmvA/17CHk0I4Q0hnvZ3Zlda+7Dq04VhUDZwLDaMlqKaSKh7W
-	Pjcn2hIWG8Lkrp9PSRPmIHJc9ns9AUbP8KO4Sr3JjK0PQfDFKAkRbHIB3dZdPJxUFSs2tF1l2u3
-	xkgbthkVV/fnCQEpPPf/rblKagkTF+GZNPM5r8Gfs3VprHW3ehgsrRlo+t6/HpFwdF5Kl3y4vMh
-	HTUJ/7G/f+rGgR0iuQv38GyWl8TD3G2AQKxGQcYD1lGN5faxUqA=
-X-Received: by 2002:a05:600c:a00e:b0:4bd:ba56:1019 with SMTP id 5b1f17b1804b1-4bdcf8b47a3mr288701795e9.19.1798359568373;
-        Sun, 27 Dec 2026 00:19:28 -0800 (PST)
-Received: from cachyos ([185.35.177.71])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e93f2sm626005455e9.5.2026.12.27.00.19.26
+        d=1e100.net; s=20260707; t=1798367196; x=1798971996;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uJdL2CmjSLTzZTSMby2UbpYvf5bCP0JyCgVgD2Q0k8I=;
+        b=BLpOGXJR+JmFoTOBCFSS3u49Iscd0FKqvSsEw8aSdBEnGJ06M5P7vtSgmByQpkW3br
+         zZon0J4wk2CvvcrjXxiwUgT9q+oWYmynZQPl0G1PqV25vS4cbeKae7l0D0YRooksD9qc
+         aAVqHyrtywoj85PlwIoYD+KJ7eQT3mIntRi8umMZrGvKgd8+xXDBrK4WK5StCX/jdU37
+         Ae93XCzPo/tQJsi6HogjW8N1e54eJL8qT93lweTa6Og+FLO/lAO6B5cBqdP5qKj6CWYf
+         GjbXceKYdQVXv3FgpvcHAFdaWZdQ170SmVc6yZOcwxn6vDy8zlFVR3PwtDcmM0KM/RL5
+         e6mQ==
+X-Gm-Message-State: AB4q+uHq2jKjnojDdlxRJe2NoFVEVwhAMHo+mtq+zH4YUsm3E9mDxN2c
+	6E+iWDivuZY2oWVKRP45/g85W+eUrjI/vBSqTwmAT64ierMHkT+TJuVVrNZY8EWo
+X-Gm-Gg: AZFdTZd9hP80b4QMI0ASZx178IpbglD779nWbSuzIVBwisMrynSh162GiUvmvskrVxH
+	f43SldUzyCwtapBd3h+wSX61MjGzxdtbgk6dnMBlGYRPkkdRfyQYtGAjJ1utbg0m1R0VySmcwDe
+	fmhJ19jjeQcvliN4OHDCcV/s8coGZKVV4jbLpQCrs3HQAsd/NBou07DBldxP7ZNCpmFxEj7V5Nh
+	/4eMGLmwgGDZzA+4r3MdNmZeIVD9QUjS8BGmaDdMRK7cWUgy9ebSoPft1oUcZHAshX+EzhGxfMf
+	yyy8IJnaK3zhRiauemqi61pWcXqvBFSUWSVyUjJa1n9dY6GxuilYz5thorbppFWrVSmvM6h5ANM
+	63ToQAN9H1eh2Pg/BZGmsM8mhS4tTu6SIlyUQrxV8xQfZM/90r+Le2at0ouv4pAHKnGXJH7Mj35
+	yCDkSWtDDK8D5hB2FixIz9xCCgCVgYWdTtvuqLJfnZHxT0VIPOKeupcIf02oF8zT2HNcbIRbmXM
+	1obwpuDFtr3HdnuApVY/nGsFUeaXGcFm33nODsU/GbhtO2lW4UZ5k2f4IxMUTQ0+EGksw0fVliK
+	nzBzxsiD3/IsHRNE62zIw/2DK1IT/s75BxfVIGdjWaWmZ4A9j2m8WMsaJF3hovIrhMLO3Joitvk
+	=
+X-Received: by 2002:a5d:5e91:0:b0:4f1:44bf:fa90 with SMTP id ffacd0b85a97d-4f144bffc83mr21340042f8f.3.1798367196270;
+        Sun, 27 Dec 2026 02:26:36 -0800 (PST)
+Received: from localhost.localdomain ([2001:9e8:b387:6e00:9abb:9b4e:2a14:9e95])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8187493sm35638844f8f.33.2026.12.27.02.26.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 00:19:26 -0800 (PST)
-From: Yoan Dimitrov <yoan.dimitrov@gmail.com>
-To: Amir Abudubai <amirabudubai@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org,
-	marcel@holtmann.org,
-	luiz.dentz@gmail.com
-Subject: Re: [PATCH v3] Bluetooth: l2cap: Create temporary hcon for inbound LE connections
-Date: Sun, 27 Dec 2026 10:19:21 +0200
-Message-ID: <20261227081921.118797-1-yoan.dimitrov@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <CAEzAHR9u-gqVPAm9F7YDQBT0UBO=X06=596-5-AwyDGJHxNLsw@mail.gmail.com>
-References: <CAEzAHR9u-gqVPAm9F7YDQBT0UBO=X06=596-5-AwyDGJHxNLsw@mail.gmail.com>
+        Sun, 27 Dec 2026 02:26:35 -0800 (PST)
+From: Roland Schober <rolandschober1968@gmail.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: Roland Schober <rolandschober1968@gmail.com>
+Subject: [RFC PATCH v4 0/6] Bluetooth: PA: Periodic advertising sockets
+Date: Sun, 27 Dec 2026 11:26:17 +0100
+Message-ID: <20261227102623.3485585-1-rolandschober1968@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -98,55 +92,108 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Amir,
+Hi Luiz,
 
-On Sat, 26 Dec 2026 21:07:48 -0600, Amir Abudubai wrote:
-> I have a WIP you can try. Expanding V3 to central had problems with
-> the existing conn objects, so this time I changed the pending queue to
-> hold ACL.
+this is v4 of the socket for periodic advertising [1], with the
+findings of Sashiko on v3. BTPROTO_PA, advertiser side only, plain
+periodic advertising and Periodic Advertising with Responses (PAwR).
+A socket is one train:
 
-Thanks, v4 fixes the problem on my hardware.
+  bind()        controller and advertising SID
+  setsockopt()  BT_PA_PARAMS, BT_PA_ADV_DATA
+  connect()     to BDADDR_ANY: start the train
+  sendmsg()     periodic advertising data, or with PAwR subevent data
+  recvmsg()     with PAwR: subevent data requests, response reports
+  close()       end the train
 
-I did not use your 7.3 kernel package. I applied
-bluetooth-early-acl-v4.patch (repo commit 6ffa321) to the v7.4
-Bluetooth sources, where it applied with offsets only, and loaded the
-rebuilt modules on a CachyOS 7.4.0 kernel. For comparison I built the
-same sources without the patch. The btusb workaround I mentioned
-earlier was not loaded in either run.
+One train per controller, and nothing else advertises while it runs.
+Suspend, power off, Set Low Energy off and the close of the controller
+end it with an error on the socket.
 
-Same setup as before: RTL8852BU (13d3:3571, fw 0x127cfd78) as central,
-Keychron M3 mini 4K as peripheral.
+Changes since v3:
+ - Patch 2 of v3, the repeat of a pause with an unknown result, is
+   dropped: the answer to the first command could be taken for the
+   answer to the repeated one.
+ - connect() fails with -EBUSY while the controller is suspended and
+   while Set Advertising or Set Low Energy is pending.
+ - The start of a train disables advertising set 0x00 where a
+   connection has left it enabled.
+ - With one advertising set, where the train shares set 0x00: Set
+   Advertising off and a disconnection leave the set to the train,
+   and a set whose enable after a pause is cancelled or times out
+   counts as enabled only if it is the set of the train.
+ - Set Low Energy off ends the train also with the host feature bit
+   clear, and keeps the advertising sets while the controller refuses
+   to end the train.
+ - A socket gets its controller together with its train: after a
+   failed connect() it could be taken for the owner of another train.
+ - Patch 1: an instance which shares set 0x00 with a BIG is removed,
+   directed advertising leaves the set to the BIG, and power off no
+   longer fails after a close and open with an instance left.
 
-Without v4, 4 connections in about 2 minutes:
-  - "ACL packet for unknown connection handle 16" twice on each one
-  - the first three were each closed by the mouse after 30.0 s (0x13).
-    I stopped the run before the fourth reached 30 s.
+Known limits:
+ - If the disable of a pause is cancelled or times out, but the
+   controller has run it, the sets stay disabled, as before this
+   series.
+ - Set Advertising off which runs during a pause is undone at the
+   resume, as before this series: connect() fails with -EBUSY until
+   it is sent again.
+ - connect() fails with -EBUSY while advertising is paused.
+ - A train which the controller refuses to end stays, without its
+   socket, until the next suspend or power off.
+ - If another thread reads the error of a failed start, connect()
+   waits for its timeout, as on the other Bluetooth sockets.
+ - With privacy, the set of a train keeps its address past the
+   timeout, as an advertising instance does.
+ - Power off clears the advertising sets before it terminates a BIG,
+   as before this series; the controller of Zephyr refuses that.
+ - The SoftDevice Controller of Nordic refuses LE Set Address
+   Resolution Enable during periodic advertising, which Core 6.3
+   permits (Vol 4, Part E, 7.8.44): Start Discovery fails with Busy
+   while a train runs, unless address resolution is off.
 
-With v4, 4 connections (1 initial, 3 forced reconnects):
-  - no unknown handle messages
-  - none dropped. They stayed up for 133, 46, 46 and at least 40 s,
-    until I ended them.
-  - no kernel warnings, but this kernel does not have lockdep enabled
+Set Advertising with a static address fails on set 0x00 without this
+series as well; the fix is a patch of its own [2].
 
-btmon shows the same two packets arriving before LE Enhanced Connection
-Complete on all 8 connections:
+Tested with pa-tester, which I will send for BlueZ once the socket is
+applied (until then two Read Exp Feature cases of mgmt-tester fail, as
+the list has one more UUID), with the other testers, and on an nRF52840
+with one and two advertising sets against an ESP32-C6.
 
-  SMP Security Request         9.5 to 11.2 ms before
-  ATT Read By Type Request     1.5 to 3.1 ms before
-
-This corrects my earlier guess: the lost ATT packet is a Read By Type
-Request, not an MTU request. Without v4 the host never answers it, and
-the mouse disconnects 30 s later. With v4 the host answers with an ATT
-Error Response and the link stays up.
-
-I have not tested suspend/resume, BR/EDR devices or long uptimes with
-v4. I can share the relevant btmon excerpts if they are useful.
-
-As before, I used an AI assistant (Claude) to run the tests, analyse
-the traces and draft this email.
+[1] https://lore.kernel.org/linux-bluetooth/20261225121533.2049115-1-rolandschober1968@gmail.com/
+[2] https://lore.kernel.org/linux-bluetooth/20261226115635.2872663-1-rolandschober1968@gmail.com/
 
 Thanks,
-Yoan
+Roland
+
+Roland Schober (6):
+  Bluetooth: hci_sync: Disable PA before removing an advertising set
+  Bluetooth: hci: Add Periodic Advertising with Responses definitions
+  Bluetooth: PA: Add periodic advertising sockets
+  Bluetooth: Keep other advertising off the train of a PA socket
+  Bluetooth: PA: Set the periodic advertising data with sendmsg()
+  Bluetooth: PA: Add Periodic Advertising with Responses
+
+ include/net/bluetooth/bluetooth.h |   58 +-
+ include/net/bluetooth/hci.h       |   60 ++
+ include/net/bluetooth/hci_core.h  |   15 +
+ include/net/bluetooth/hci_sync.h  |    7 +
+ include/net/bluetooth/pa.h        |   59 ++
+ net/bluetooth/Makefile            |    2 +-
+ net/bluetooth/af_bluetooth.c      |    4 +
+ net/bluetooth/hci_conn.c          |    7 +
+ net/bluetooth/hci_event.c         |   73 +-
+ net/bluetooth/hci_sync.c          |  246 ++++++-
+ net/bluetooth/mgmt.c              |  163 ++++-
+ net/bluetooth/pa.c                | 1127 +++++++++++++++++++++++++++++
+ 12 files changed, 1801 insertions(+), 20 deletions(-)
+ create mode 100644 include/net/bluetooth/pa.h
+ create mode 100644 net/bluetooth/pa.c
+
+
+base-commit: 0c7c851510a20a7151e0df64861ed380f17e07dc
+-- 
+2.47.3
+
