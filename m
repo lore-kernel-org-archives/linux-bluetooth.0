@@ -1,101 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798400849;
-	b=ieCF3NNBwkvc1UkGW8Kj/tEuiWp5BVK2i3yXOdyFSE7uSWzsRg1QVP5Gg1J9uOyeSYfu
-	 MBc5n7XJWo++A/deKFyAjnlUhQxrUeGX4VTsNWFl7SOolhU219FePzKAvDqAv6ehLcHYz
-	 rBc2xRVaNXj8WtapO4YTltYBKpcaY1EEODHCKK1feL5f+u2s/VGO/A267PuMb0TJmgFOE
-	 P8GRU49eeruZmjKrdPd71JnOVu6Faq//SqH2ZwEbY0jLsuK5l43/EtrPdnWeCDZnfQkWH
-	 q3cevPNtZqXAKv2LPvM7PcUZIIrzgfkI69xKoSnudvdnqZznJH1miqU4VQ72Iv62UBQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798400849;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.201
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798407229;
+	b=iZqu7wHR2W5meQovK1CFB6N7K0h8GmjIzbXkdhVL9UWf2Ro04x3oi/bRtfned8unkX8o
+	 6bGhSmOxWtil5/efspKEy3Fy8aE96dFEE77K26NikpZN+UmbAUjgIR1NgtUch+7O52DCK
+	 OcMfkJR9VDmlQV5zWxQRjObbgfcjlz/kjZzh7AAYqodzgmMWqLr5dAOaxit0Gv4ZOaggj
+	 dRJq/xqUP3ZSY0pPNFuXPQqpRT35CdKyXvYoMPkc0sZefxkvYES5gDEy8w4etj5vqsaT4
+	 KB5cSXRJk7QLlfiCCDpJHnBeHQ9fnMGggNlDDz1upAJIDk7MJya73G3OWIFVaic3RwQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798407229;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
+	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=kKFAIefbepew6WqyKBTKzrdLteg36iJYDqD9BFlu+K0=;
-	b=XAjvI85JGenPRZ8K53bFY8CT0iEdlvKtKYi8uJd/jZXlQOhZvzQbqKfu1Fme4Cxpf0Y6
-	 3B3gLMja7ig17ZbW3wlc3QaoXXO2qhqgRQACAu+QlVadxI9kyiQD2biYMZxOC9Y+biFze
-	 pVxd92X8nURt6JztrAysRtaqCvPkIpzr7rR9mPXxpKDmF/17RGnRX2ETUiezL8gtvoMS+
-	 /qQvCrSle5jIWKZ6O67WVsZx9vgdIDaVnnEOk3a5HL0lcMio4kqbSWTeWLY/iIOvrOVCR
-	 fQu1tY09eFrSZWb2MKWccF4UM9DTW0u8ME9fOruZiIXaGOXm8DUXG6FfwWFL/lPU3iA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TkJBepzD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
-Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
+	bh=Z3dpJalYLX84SoFUxVUuvVo6Be4IYaPdXPsK37UAu6g=;
+	b=C3+UfmDrxjKCDJho32xqdNMlizupZXuuhjJhPaSSXFDI79b7OzJFyFvue6i5xZkjj5tj
+	 wmMHlR3MejfDuUl8SL0XwwBM9r6C1w7DJ1A2ltrTGd31W6KxDdgLCFGwYT6YEtiiKXpju
+	 cWg9sRfeTTdAPp+6vVo5sJGEKmC7ukzKRPKHB6nhq2m4exhxzFI3zluQhQFWq1bpTAVgS
+	 XkJs/VE6yC16JQIFdssoJaTu7/vUSFt0xDQiFWpL2PxkzUgYSYK6VwvT0vYo3ViIoQV9l
+	 Dq8B2PSOq3ZmCjZbn7qThUoZ9Uy2e3To0q7QKfyaEKfktaDWZ93TfNnzXhuWvh4ml8g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.201
+Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAA82606A31A
-	for <linux-bluetooth@vger.kernel.org>; Sun, 27 Dec 2026 19:47:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAA82606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TkJBepzD
-Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-6825c5a39edso348507d50.3
-        for <linux-bluetooth@vger.kernel.org>; Sun, 27 Dec 2026 11:47:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798400848; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Mv70Ho0bQuW6hjeFL9osR35AKZNzvkaIbyUG6spHb2Qcrta+L3MmrClNGA71NX+NVw
-         Cl1SigVwEoJm54sj2RU8Sk5j9SHR/e6Z7BcM9GpbI3smF1DMy5253bOt0TAQd0T1fpis
-         RMCcS9828WBZN4mMTx8wJTFeMefg7eAuWxtvdvoSG037aeAky+Lv8jLSEvmVdCKPK2fD
-         zkQM2B3U6dM2mHj2MC8M7DFHooGXK0VomxrLv6sVZFWJL4r0CMX4yW9GNoXwMJO8uTpR
-         sxI9/uFit3D1treC5HxsJ3klYCvYAcvzZ5PhegrR6lgd8Sz5gjWjk7ZvYyOltxtdvcwB
-         CP1g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=kKFAIefbepew6WqyKBTKzrdLteg36iJYDqD9BFlu+K0=;
-        fh=fJTvNhOwO3AM3tYUbNMUqA+BVc/up3gAa8zqoR5nDD4=;
-        b=CGzgePbBhwUtjJwlJ039gx9DbQQW/3Ed1clhNeZk8ZqqLuv2kNg9Sa6aJgdmndprRj
-         UUC9+0JvOK0A+32zqFxZq8PwBJahsUUY/diexwd2bsDScByl70i+Pzygmv1kX69eEb+v
-         ZQ+atV5z/ubT9bQl9INXrJOaRlj/PXNa7HnSfBoq5jniFZLmFuLXm3kXfL4M0pASWCri
-         5RhjFaJlB3qE09SXKDy5xoKh0OqB0fdVD6FDAztq78lXxEEJpHRj1nnOKINxd4PhCCut
-         nKpdodVN9snGniTyx6bWvHXVqddl8CvboOiiPG63+paAvJhlfl8xyM7UbbFSKQr2ghI1
-         mvdw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798400848; x=1799005648; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kKFAIefbepew6WqyKBTKzrdLteg36iJYDqD9BFlu+K0=;
-        b=TkJBepzDanfqzKmuUXbb24l9DlfxB5uBc/Hj9isRtLyW4Wr3BUbwfy7OfQT1ZSFFBK
-         GlBGQk62OR2/eleym/oyxN16nSTXNJlgx8tEUUsE26d7/P2+6G+LmOV5+Sf2r/FHMcjT
-         65YvzJc1NtcZLulsiISHpe+flwROEmxdmd8IgtvxU270tMeJIYCLRe5gJbKswPOF1U0I
-         NGPUyadCKPlCl5eRt4nxYz+buBkWcSHhf927MRoYfKaaXCEtq4vfCNs2VTgD02Y0X489
-         wfVhELj5kxcEciXxDe+yrlSg+K5YRgofSLRL8qw07VHCaHwDYQGq/olf19q5dt++qXdG
-         xRbA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5938E606A32A
+	for <linux-bluetooth@vger.kernel.org>; Sun, 27 Dec 2026 21:33:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5938E606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-4f61e12e8e0so325440b6e.0
+        for <linux-bluetooth@vger.kernel.org>; Sun, 27 Dec 2026 13:33:49 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798400848; x=1799005648;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kKFAIefbepew6WqyKBTKzrdLteg36iJYDqD9BFlu+K0=;
-        b=XZ7Zg0PAvHR80MZt/nZb9sDWS3ZUtQY09BIBci2LdYwWG7A8KTHEPWrDoHSP28E6Os
-         /8LYlB1RwWwPAfnk32A+zpotFghDoN5br2kZHouEBvgzFz3icH8e1WNRsr82/aWg5Jz2
-         w8L9nKMVduEBwUEVuzB3fU/9Tgydf3OZ5IA130pWli+ZRvKZDfhq8Ngmcpnkh0PGKiI1
-         V8SxvirPUmsh7wQ2QvISn1ORUHj7A1k9O3YooG65m9Sxk9uKVXvkvGvywM9PVLILLxhZ
-         Mrm0u7JU6cQxDofdNTOUyeNWf+HkqqupI7Uz6h6KL4I/7VZIW0qW34ZpPLc/1tkRtA7Z
-         QI4w==
-X-Gm-Message-State: AB4q+uFUD5brE9Ebow1aCUUxzUYH2PdcMZK4wmLgwpn5vWqtxPTUxSVI
-	d78aGA6fNsLHGxHan1oJApVZxcAHymQB9UEgnWf80C3hPDKg3ZJGCH0QorWExs50UApUE3LlXvm
-	Lly84S0dR594jf4pps0i1Wd9MrWxDQErTy21QQ1w=
-X-Gm-Gg: AZFdTZdwXZpf8wFHVmUSeeASFYghD6wBuGsw92CGZJLhDVOBJxxGnaoAgFtHATOKX7b
-	utY4Sj1pUj3uu+8JOI7j355ouzBhVEAYQ1gAVdXzQPYtXQoh/LlWiAgucACjTg633b/KgBvtsJi
-	pnT+cv97tlj6h1FOyAeRXUR4XoawOatO964AEAfNLMCAfpps8AFtbty4TaIz9VWCI07s8e/9st+
-	3qiFJi1ioUZV5lYKC/7NloOmACl5xaGpDahfoVo2LPbZrHCxChS1dgIxB9+/z2XLgeHaNihbb53
-	v+QszsRCkpm+QYCXB4R6Wo6rk85Q8W81AOvHgwJbqSoEi6wdyTJUIdnF0CeHrVp3fwtQ3/0JK93
-	9pGNPz1zH1V2n5FRfqQ2BcZKQhrdj74A1s7/yZ5jwWaoYdxuwnHJlwJ38ta1WHfO2bIdrySJJmf
-	rBFd9FsCcu1wDSA2bWm0jwfu7rX1d8bUK64KM2OBBItMkjxDCCSBId3nVUepRaNl63BjtyDt1n6
-	Yf4cun805qx1Faa8I6ngiBkzCUnQw==
-X-Received: by 2002:a05:690e:14c7:b0:682:c83:54d8 with SMTP id
- 956f58d0204a3-6820ebb0e81mr6828456d50.98.1798400847591; Sun, 27 Dec 2026
- 11:47:27 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798407228; x=1799012028;
+        h=content-transfer-encoding:content-type:to:from:subject:message-id
+         :date:mime-version:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Z3dpJalYLX84SoFUxVUuvVo6Be4IYaPdXPsK37UAu6g=;
+        b=NKcDlALdSRyenQhz/0IQkmz/zHVsXbBTsujTbCiS8fsbUf+CNOpUif+19XLHBXEbFh
+         OOhBccI/CDffQwIY9y7c8knY2kgf4ZHmwrSWsxDZ6tjecoFPVVpOMh5dSQZo3GicozvO
+         ODU+ifsrwx5LRSfWs1iatyIXk5Ea89ZwEEP7VBTxPrlhC6l9RXZOuHRAvFzFWn4gBSFe
+         XtC5lqfjKXoy3Ed7QByMQeI43oXWMM1Ra8valgMQUL0tUyrqM8yrBzMRvekKFvPVqOD0
+         BHSuyNOGepD4zsMDkTZq3Nr7X5etk4Cce4KHYnFkfpO7Ia+jd48exiF9Mgo/dqr+CO1Q
+         RGKQ==
+X-Gm-Message-State: AB4q+uHE5A9aUQTacDywwMS67Ciwd7S8xZbWAQZe9Zg7P+MDEZ8HJCuW
+	QTlanXp7B0uw7pzfZJMXoifhbLDlZ3Pdgh8cF+7x3k4yNsoNW971OgpTDZhuzot8Z2wNpGJedhY
+	mh8jaK18996bdI55/D23WlsDaeyF5LJ8JwetNmWeOPBqK/IEYv7Dey5to1+gGnQ==
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -105,268 +57,289 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261226090907.2693458-1-rolandschober1968@gmail.com>
-In-Reply-To: <20261226090907.2693458-1-rolandschober1968@gmail.com>
-From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Date: Sun, 27 Dec 2026 14:47:16 -0500
-X-Gm-Features: Aa3M54qbCd2B_tXMxmK4sp5EG8Zo46iTLariimltVwjw1ruLahXZnof1sKowNzw
-Message-ID: <CABBYNZLocor2W-hBHrJEZn7Bx2MK3wBSemm7NEa1X6GZuEox8Q@mail.gmail.com>
-Subject: Re: [PATCH v2] Bluetooth: hci_sync: Fix missing random address of set 0x00
-To: Roland Schober <rolandschober1968@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org
+X-Received: by 2002:a05:6808:2f18:b0:564:1e9c:1a64 with SMTP id
+ 5614622812f47-5899d4b8533mr15864025b6e.16.1798407228357; Sun, 27 Dec 2026
+ 13:33:48 -0800 (PST)
+Date: Sun, 27 Dec 2026 13:33:48 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b31843c.c835f8c0.2fdb71.0024.GAE@google.com>
+Subject: [syzbot] [bluetooth?] possible deadlock in rfcomm_security_cfm (2)
+From: syzbot <syzbot+2e5ea27e2f2c17b24e51@syzkaller.appspotmail.com>
+To: linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	luiz.dentz@gmail.com, luiz.von.dentz@intel.com, marcel@holtmann.org, 
+	mikhail.v.gavrilov@gmail.com, nicoyip.dev@gmail.com, suunj1331@gmail.com, 
+	syzkaller-bugs@googlegroups.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Roland,
+Hello,
 
-On Sat, Dec 26, 2026 at 4:09=E2=80=AFAM Roland Schober
-<rolandschober1968@gmail.com> wrote:
->
-> Advertising instance 0x00 has no adv_info, so the random address of its
-> advertising set is compared with hdev->random_addr, and LE Set Advertisin=
-g
-> Set Random Address is skipped when the two are equal. hdev->random_addr
-> is the address last set with LE Set Random Address, though, which scannin=
-g
-> and initiating use and which is set at power on when the static address i=
-s
-> the own address. It tells nothing about the set: when the wanted address
-> is already there, the set never gets it.
->
-> The controller then refuses to enable the set, as it has to for a set
-> with a random own address and no random address (Core, Vol 4, Part E,
-> 7.8.56):
->
->   < HCI Command: LE Set Extended Advertising Enable (0x08|0x0039)
->   > HCI Event: Command Complete (0x0e)
->         Status: Invalid HCI Command Parameters (0x12)
->
->   Bluetooth: hci0: Opcode 0x2039 failed: -22
->
-> Set Advertising answers success without the advertising setting in that
-> case. It happens at the first connectable Set Advertising after power on
-> with a static address. Directed advertising has the same comparison,
-> after it removed set 0x00 and updated the random address.
->
-> Track the address of set 0x00 in a field of its own, which is cleared
-> when the set is removed, and compare with that one. Send LE Set Random
-> Address for instance 0x00 only when the address differs, and use the new
-> field for the responder address of a connection through set 0x00.
->
-> Fixes: a73c046a2869 ("Bluetooth: Implement Set ADV set random address")
-> Assisted-by: Claude:claude-fable-5-2
-> Signed-off-by: Roland Schober <rolandschober1968@gmail.com>
-> ---
-> Changes in v2, for the two findings of the Sashiko review on v1:
-> - hci_cc_reset() clears hdev->adv_random_addr: a reset removes the
->   advertising sets, also while the controller stays up (DUT mode).
-> - The comparisons in hci_sync.c take hdev->lock, which the command
->   complete handlers hold when they record the addresses. The clear in
->   hci_dev_close_sync() is under the lock as well.
->
-> v1: https://lore.kernel.org/linux-bluetooth/20261225212835.2335803-1-rola=
-ndschober1968@gmail.com/
->
->  include/net/bluetooth/hci_core.h |  1 +
->  net/bluetooth/hci_event.c        | 25 +++++++++++++++-----
->  net/bluetooth/hci_sync.c         | 40 ++++++++++++++++++++++++++------
->  3 files changed, 53 insertions(+), 13 deletions(-)
->
-> diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci=
-_core.h
-> index c3acafaaeb7f..6fa74dd37690 100644
-> --- a/include/net/bluetooth/hci_core.h
-> +++ b/include/net/bluetooth/hci_core.h
-> @@ -365,6 +365,7 @@ struct hci_dev {
->         bdaddr_t        setup_addr;
->         bdaddr_t        public_addr;
->         bdaddr_t        random_addr;
-> +       bdaddr_t        adv_random_addr;
->         bdaddr_t        static_addr;
->         __u8            adv_addr_type;
->         __u8            dev_name[HCI_MAX_NAME_LENGTH];
-> diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-> index 31cbb4031b91..d8e889a75a04 100644
-> --- a/net/bluetooth/hci_event.c
-> +++ b/net/bluetooth/hci_event.c
-> @@ -300,6 +300,8 @@ static u8 hci_cc_reset(struct hci_dev *hdev, void *da=
-ta, struct sk_buff *skb)
->         hci_dev_lock(hdev);
->         hci_bdaddr_list_clear(&hdev->le_accept_list);
->         hci_bdaddr_list_clear(&hdev->le_resolv_list);
-> +       /* The reset removed the advertising sets */
-> +       bacpy(&hdev->adv_random_addr, BDADDR_ANY);
->         hci_dev_unlock(hdev);
->
->         return rp->status;
-> @@ -1489,15 +1491,20 @@ static u8 hci_cc_le_set_adv_set_random_addr(struc=
-t hci_dev *hdev, void *data,
->                 return rp->status;
->
->         cp =3D hci_sent_cmd_data(hdev, HCI_OP_LE_SET_ADV_SET_RAND_ADDR);
-> -       /* Update only in case the adv instance since handle 0x00 shall b=
-e using
-> -        * HCI_OP_LE_SET_RANDOM_ADDR since that allows both extended and
-> -        * non-extended adverting.
-> -        */
-> -       if (!cp || !cp->handle)
-> +       if (!cp)
->                 return rp->status;
->
->         hci_dev_lock(hdev);
->
-> +       /* Set 0x00 has no adv_info of its own: an instance which uses it=
- is
-> +        * recorded by hci_set_adv_set_random_addr_sync().
-> +        */
-> +       if (!cp->handle) {
-> +               bacpy(&hdev->adv_random_addr, &cp->bdaddr);
-> +               hci_dev_unlock(hdev);
-> +               return rp->status;
-> +       }
-> +
->         adv =3D hci_find_adv_instance(hdev, cp->handle);
->         if (adv) {
->                 bacpy(&adv->random_addr, &cp->bdaddr);
-> @@ -1532,6 +1539,10 @@ static u8 hci_cc_le_remove_adv_set(struct hci_dev =
-*hdev, void *data,
->
->         hci_dev_lock(hdev);
->
-> +       /* A removed set loses its random address */
-> +       if (!*instance)
-> +               bacpy(&hdev->adv_random_addr, BDADDR_ANY);
-> +
->         err =3D hci_remove_adv_instance(hdev, *instance);
->         if (!err)
->                 mgmt_advertising_removed(hci_skb_sk(hdev->sent_cmd), hdev=
-,
-> @@ -1559,6 +1570,8 @@ static u8 hci_cc_le_clear_adv_sets(struct hci_dev *=
-hdev, void *data,
->
->         hci_dev_lock(hdev);
->
-> +       bacpy(&hdev->adv_random_addr, BDADDR_ANY);
-> +
->         list_for_each_entry_safe(adv, n, &hdev->adv_instances, list) {
->                 u8 instance =3D adv->instance;
->
-> @@ -6784,7 +6797,7 @@ static void hci_le_ext_adv_term_evt(struct hci_dev =
-*hdev, void *data,
->                 if (adv)
->                         bacpy(&conn->resp_addr, &adv->random_addr);
->                 else if (!ev->handle)
-> -                       bacpy(&conn->resp_addr, &hdev->random_addr);
-> +                       bacpy(&conn->resp_addr, &hdev->adv_random_addr);
->         }
->
->  unlock:
-> diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-> index 1213df28abd8..04ce739b3218 100644
-> --- a/net/bluetooth/hci_sync.c
-> +++ b/net/bluetooth/hci_sync.c
-> @@ -1279,6 +1279,21 @@ static int hci_disable_ext_adv_instance_sync(struc=
-t hci_dev *hdev, u8 instance)
->                                      size, data, HCI_CMD_TIMEOUT);
->  }
->
-> +/* The command complete handlers record the random addresses in hdev wit=
-h
-> + * hdev->lock held.
-> + */
-> +static bool hci_random_addr_recorded(struct hci_dev *hdev, bdaddr_t *rec=
-orded,
-> +                                    bdaddr_t *random_addr)
-> +{
-> +       bool equal;
-> +
-> +       hci_dev_lock(hdev);
-> +       equal =3D !bacmp(recorded, random_addr);
-> +       hci_dev_unlock(hdev);
-> +
-> +       return equal;
-> +}
+syzbot found the following issue on:
 
-Perhaps using READ_ONCE would be better if it is a single variable we
-need to compare, also perhaps this is a false positive because the
-likes of hci_set_random_addr_sync can only be called from the
-cmd_sync, so there should be any concurrent thread attempting to
-modify the address.
+HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel..=
+.
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=3D13ed9773580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=3D39b9a3d735fff91=
+e
+dashboard link: https://syzkaller.appspot.com/bug?extid=3D2e5ea27e2f2c17b24=
+e51
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Deb=
+ian) 2.44
 
->  static int hci_set_adv_set_random_addr_sync(struct hci_dev *hdev, u8 ins=
-tance,
->                                             bdaddr_t *random_addr)
->  {
-> @@ -1289,13 +1304,16 @@ static int hci_set_adv_set_random_addr_sync(struc=
-t hci_dev *hdev, u8 instance,
->
->         if (!instance) {
->                 /* Instance 0x00 doesn't have an adv_info, instead it use=
-s
-> -                * hdev->random_addr to track its address so whenever it =
-needs
-> -                * to be updated this also set the random address since
-> +                * hdev->adv_random_addr to track the address of its set.=
- Keep
-> +                * the random address of the controller the same, since
->                  * hdev->random_addr is shared with scan state machine.
->                  */
-> -               err =3D hci_set_random_addr_sync(hdev, random_addr);
-> -               if (err)
-> -                       return err;
-> +               if (!hci_random_addr_recorded(hdev, &hdev->random_addr,
-> +                                             random_addr)) {
-> +                       err =3D hci_set_random_addr_sync(hdev, random_add=
-r);
-> +                       if (err)
-> +                               return err;
-> +               }
->         } else {
->                 hci_dev_lock(hdev);
->                 adv =3D hci_find_adv_instance(hdev, instance);
-> @@ -1641,7 +1659,13 @@ int hci_setup_ext_adv_instance_sync(struct hci_dev=
- *hdev, u8 instance)
->                         }
->                         hci_dev_unlock(hdev);
->                 } else {
-> -                       if (!bacmp(&random_addr, &hdev->random_addr))
-> +                       /* hdev->random_addr doesn't tell: the address ma=
-y have
-> +                        * been set with LE Set Random Address only, whic=
-h
-> +                        * leaves the set without one.
-> +                        */
-> +                       if (hci_random_addr_recorded(hdev,
-> +                                                    &hdev->adv_random_ad=
-dr,
-> +                                                    &random_addr))
->                                 return 0;
->                 }
->
-> @@ -6396,6 +6420,7 @@ int hci_dev_close_sync(struct hci_dev *hdev)
->         memset(hdev->dev_class, 0, sizeof(hdev->dev_class));
->         bacpy(&hdev->random_addr, BDADDR_ANY);
->         hci_dev_lock(hdev);
-> +       bacpy(&hdev->adv_random_addr, BDADDR_ANY);
->         hci_codec_list_clear(&hdev->local_codecs);
->         hci_dev_unlock(hdev);
->
-> @@ -7474,7 +7499,8 @@ static int hci_le_ext_directed_advertising_sync(str=
-uct hci_dev *hdev,
->         /* Check if random address need to be updated */
->         if (own_addr_type =3D=3D ADDR_LE_DEV_RANDOM &&
->             bacmp(&random_addr, BDADDR_ANY) &&
-> -           bacmp(&random_addr, &hdev->random_addr)) {
-> +           !hci_random_addr_recorded(hdev, &hdev->adv_random_addr,
-> +                                     &random_addr)) {
->                 err =3D hci_set_adv_set_random_addr_sync(hdev, 0x00,
->                                                        &random_addr);
->                 if (err)
-> --
-> 2.47.3
->
->
+Unfortunately, I don't have any reproducer for this issue yet.
+
+Downloadable assets:
+disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98f=
+ce4d0b21b/non_bootable_disk-a79543c1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/89dbbe127aa3/vmlinux-=
+a79543c1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/6146c68b2d1a/bzI=
+mage-a79543c1.xz
+
+The issue was bisected by AI to:
+
+commit 759c185d0bbdb131357408f50b8735e04ed3caff
+Author: Chengfeng Ye <nicoyip.dev@gmail.com>
+Date:   Sat Aug 22 16:43:41 2026 +0000
+
+    Bluetooth: RFCOMM: serialize security confirmation handling
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=3D52dc347a-ca62-4e3=
+7-b959-a4f6997789a5
+
+AI-generated root cause summary:
+Lockdep detects a circular locking dependency `rfcomm_mutex -> &hdev->lock =
+->
+hci_cb_list_lock -> rfcomm_mutex`. The established order `hdev->lock ->
+hci_cb_list_lock -> rfcomm_mutex` is created by `hci_rx_work()` handling
+`hci_remote_features_evt()`/`hci_encrypt_change_evt()` under `hdev->lock`,
+calling `hci_connect_cfm()`/`hci_encrypt_cfm()` under `hci_cb_list_lock`, a=
+nd
+invoking `rfcomm_security_cfm()` which acquires `rfcomm_mutex`. The reverse=
+ edge
+`rfcomm_mutex -> &hdev->lock` is recorded when `rfcomm_process_sessions()` =
+holds
+`rfcomm_mutex` across `rfcomm_session_del()` -> `sock_release()`, dropping =
+the
+last L2CAP/HCI connection and host device references so that `bt_host_relea=
+se()`
+calls `hci_release_dev()`, which acquires `hci_dev_lock(hdev)` during final
+teardown right before `kfree(hdev)`. Because `hci_release_dev()` runs only =
+after
+`hci_unregister_dev()` has removed and closed the device, disabled all its
+works, dropped its refcount to zero, and destroyed its workqueues, no legit=
+imate
+concurrent holder of that `hdev->lock` can exist=E2=80=94making the reporte=
+d cycle a
+lockdep false positive caused by locking `hdev->lock` unnecessarily during =
+final
+destruction and holding `rfcomm_mutex` across `sock_release()`.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=3D2e5ea27e2=
+f2c17b24e51
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit=
+:
+Reported-by: syzbot+2e5ea27e2f2c17b24e51@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 759c185d0bbd ("Bluetooth: RFCOMM: serialize security confirmation ha=
+ndling")
+
+hci0: status 0x00
+conn ffff888056dd5800 status 0x00 encrypt 0
+conn ffff888054a6c000 status 0x00 encrypt 0x00
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D
+WARNING: possible circular locking dependency detected
+syzkaller #0 Tainted: G             L     =20
+------------------------------------------------------
+kworker/u34:3/5795 is trying to acquire lock:
+ffffffff923f9c40 (rfcomm_mutex){+.+.}-{4:4}, at: rfcomm_security_cfm+0x3f/0=
+x4b0 net/bluetooth/rfcomm/core.c:2304
+
+but task is already holding lock:
+ffffffff923cb880 (hci_cb_list_lock){+.+.}-{4:4}, at: hci_encrypt_cfm includ=
+e/net/bluetooth/hci_core.h:2402 [inline]
+ffffffff923cb880 (hci_cb_list_lock){+.+.}-{4:4}, at: hci_conn_enc_key_size_=
+set+0x2f2/0x12a0 net/bluetooth/hci_event.c:792
+
+which lock already depends on the new lock.
 
 
---=20
-Luiz Augusto von Dentz
+the existing dependency chain (in reverse order) is:
+
+-> #2 (hci_cb_list_lock){+.+.}-{4:4}:
+       lock_acquire kernel/locking/lockdep.c:5941 [inline]
+       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5898
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
+       hci_connect_cfm include/net/bluetooth/hci_core.h:2316 [inline]
+       hci_remote_features_evt+0x623/0xc20 net/bluetooth/hci_event.c:4147
+       hci_event_func net/bluetooth/hci_event.c:8866 [inline]
+       hci_event_packet+0x8e9/0xcd0 net/bluetooth/hci_event.c:8917
+       hci_rx_work+0x6ea/0x10c0 net/bluetooth/hci_core.c:4327
+       process_one_work+0xaeb/0x1b20 kernel/workqueue.c:3522
+       process_scheduled_works kernel/workqueue.c:3606 [inline]
+       worker_thread+0x5ef/0xe50 kernel/workqueue.c:3687
+       kthread+0x373/0x450 kernel/kthread.c:436
+       ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #1 (&hdev->lock){+.+.}-{4:4}:
+       lock_acquire kernel/locking/lockdep.c:5941 [inline]
+       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5898
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
+       hci_release_dev+0x160/0x630 net/bluetooth/hci_core.c:2915
+       bt_host_release+0x6b/0xb0 net/bluetooth/hci_sysfs.c:100
+       device_release+0xd2/0x270 drivers/base/core.c:2658
+       kobject_cleanup lib/kobject.c:689 [inline]
+       kobject_release lib/kobject.c:720 [inline]
+       kref_put include/linux/kref.h:65 [inline]
+       kobject_put+0x1f7/0x640 lib/kobject.c:737
+       put_device+0x1f/0x30 drivers/base/core.c:3908
+       device_release+0xd2/0x270 drivers/base/core.c:2658
+       kobject_cleanup lib/kobject.c:689 [inline]
+       kobject_release lib/kobject.c:720 [inline]
+       kref_put include/linux/kref.h:65 [inline]
+       kobject_put+0x1f7/0x640 lib/kobject.c:737
+       put_device+0x1f/0x30 drivers/base/core.c:3908
+       hci_conn_put include/net/bluetooth/hci_core.h:1763 [inline]
+       l2cap_conn_free net/bluetooth/l2cap_core.c:2058 [inline]
+       kref_put include/linux/kref.h:65 [inline]
+       l2cap_conn_put net/bluetooth/l2cap_core.c:2071 [inline]
+       l2cap_chan_destroy net/bluetooth/l2cap_core.c:510 [inline]
+       kref_put include/linux/kref.h:65 [inline]
+       l2cap_chan_put+0x352/0x3f0 net/bluetooth/l2cap_core.c:537
+       l2cap_sock_release+0x1dd/0x280 net/bluetooth/l2cap_sock.c:1630
+       __sock_release net/socket.c:733 [inline]
+       sock_release+0x91/0x1c0 net/socket.c:761
+       rfcomm_session_del.isra.0+0x16b/0x250 net/bluetooth/rfcomm/core.c:78=
+2
+       rfcomm_process_rx net/bluetooth/rfcomm/core.c:2111 [inline]
+       rfcomm_process_sessions net/bluetooth/rfcomm/core.c:2196 [inline]
+       rfcomm_run+0x6f6/0x5560 net/bluetooth/rfcomm/core.c:2286
+       kthread+0x373/0x450 kernel/kthread.c:436
+       ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #0 (rfcomm_mutex){+.+.}-{4:4}:
+       check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
+       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+       validate_chain kernel/locking/lockdep.c:3952 [inline]
+       __lock_acquire+0x1518/0x1f30 kernel/locking/lockdep.c:5284
+       lock_acquire kernel/locking/lockdep.c:5941 [inline]
+       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5898
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
+       rfcomm_security_cfm+0x3f/0x4b0 net/bluetooth/rfcomm/core.c:2304
+       hci_encrypt_cfm include/net/bluetooth/hci_core.h:2405 [inline]
+       hci_conn_enc_key_size_set+0x365/0x12a0 net/bluetooth/hci_event.c:792
+       hci_cc_read_enc_key_size+0x112/0x1f0 net/bluetooth/hci_event.c:825
+       hci_cc_func net/bluetooth/hci_event.c:4859 [inline]
+       hci_cmd_complete_evt+0x342/0xc00 net/bluetooth/hci_event.c:4890
+       hci_event_func net/bluetooth/hci_event.c:8863 [inline]
+       hci_event_packet+0x51c/0xcd0 net/bluetooth/hci_event.c:8917
+       hci_rx_work+0x6ea/0x10c0 net/bluetooth/hci_core.c:4327
+       process_one_work+0xaeb/0x1b20 kernel/workqueue.c:3522
+       process_scheduled_works kernel/workqueue.c:3606 [inline]
+       worker_thread+0x5ef/0xe50 kernel/workqueue.c:3687
+       kthread+0x373/0x450 kernel/kthread.c:436
+       ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+other info that might help us debug this:
+
+Chain exists of:
+  rfcomm_mutex --> &hdev->lock --> hci_cb_list_lock
+
+ Possible unsafe locking scenario:
+
+       CPU0                    CPU1
+       ----                    ----
+  lock(hci_cb_list_lock);
+                               lock(&hdev->lock);
+                               lock(hci_cb_list_lock);
+  lock(rfcomm_mutex);
+
+ *** DEADLOCK ***
+
+locks held by kworker/u34:3/5795: 4, on CPU#1:
+ #0: ffff8880359e3148 ((wq_completion)hci0#2){+.+.}-{0:0}, at: process_one_=
+work+0x1345/0x1b20 kernel/workqueue.c:3497
+ #1: ffffc9000396fd08 ((work_completion)(&hdev->rx_work)){+.+.}-{0:0}, at: =
+process_one_work+0xa50/0x1b20 kernel/workqueue.c:3498
+ #2: ffff888034fd80b8 (&hdev->lock){+.+.}-{4:4}, at: hci_cc_read_enc_key_si=
+ze+0xb7/0x1f0 net/bluetooth/hci_event.c:817
+ #3: ffffffff923cb880 (hci_cb_list_lock){+.+.}-{4:4}, at: hci_encrypt_cfm i=
+nclude/net/bluetooth/hci_core.h:2402 [inline]
+ #3: ffffffff923cb880 (hci_cb_list_lock){+.+.}-{4:4}, at: hci_conn_enc_key_=
+size_set+0x2f2/0x12a0 net/bluetooth/hci_event.c:792
+
+stack backtrace:
+CPU: 1 UID: 0 PID: 5795 Comm: kworker/u34:3 Tainted: G             L       =
+syzkaller #0 PREEMPT(full)=20
+Tainted: [L]=3DSOFTLOCKUP
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16=
+.3-2 04/01/2014
+Workqueue: hci0 hci_rx_work
+Call Trace:
+ <TASK>
+ __dump_stack lib/dump_stack.c:94 [inline]
+ dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
+ print_circular_bug.cold+0x178/0x1be kernel/locking/lockdep.c:2087
+ check_noncircular+0x146/0x160 kernel/locking/lockdep.c:2219
+ check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
+ check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+ validate_chain kernel/locking/lockdep.c:3952 [inline]
+ __lock_acquire+0x1518/0x1f30 kernel/locking/lockdep.c:5284
+ lock_acquire kernel/locking/lockdep.c:5941 [inline]
+ lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5898
+ __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+ __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
+ rfcomm_security_cfm+0x3f/0x4b0 net/bluetooth/rfcomm/core.c:2304
+ hci_encrypt_cfm include/net/bluetooth/hci_core.h:2405 [inline]
+ hci_conn_enc_key_size_set+0x365/0x12a0 net/bluetooth/hci_event.c:792
+ hci_cc_read_enc_key_size+0x112/0x1f0 net/bluetooth/hci_event.c:825
+ hci_cc_func net/bluetooth/hci_event.c:4859 [inline]
+ hci_cmd_complete_evt+0x342/0xc00 net/bluetooth/hci_event.c:4890
+ hci_event_func net/bluetooth/hci_event.c:8863 [inline]
+ hci_event_packet+0x51c/0xcd0 net/bluetooth/hci_event.c:8917
+ hci_rx_work+0x6ea/0x10c0 net/bluetooth/hci_core.c:4327
+ process_one_work+0xaeb/0x1b20 kernel/workqueue.c:3522
+ process_scheduled_works kernel/workqueue.c:3606 [inline]
+ worker_thread+0x5ef/0xe50 kernel/workqueue.c:3687
+ kthread+0x373/0x450 kernel/kthread.c:436
+ ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+ </TASK>
+opcode 0x1408 status 0x00
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisec=
+tion
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
