@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798418276;
-	b=hUzqQ3vj2IVv2TwLrZrtXx0dPlYwLI/EzC8RThm6u5KkNvZRVWEAGjtgqd6EMk/bE9OW
-	 OVPtwKNDit28v0/876fQB//dX5ZL/kNVYRbAPXew/54iyzVkvG4zLz2kuJTms0Ukq6edw
-	 CIOHh5PkREXOnvb9IJb+atU6uC5jnKCXfgYiL9uNUC8JgG8BWXsaEz9/qCNonVWo61JmG
-	 F2vbdWCafKF+PLWTjxwcO8kV6lpYhTwfFQG5MAs0FwsjxIiGr+CnQ86X1ny74LAOoqh8m
-	 LZE1+L83lzk3AzXEwyew4PxcCjxS3CJ6x9S/3IAXnoF30YkjBQSjoujdLTasdRSExpA==
+	b=P6/I9nZuMEN3XnSp0IzYXj9idn54ZVd4XF/m5x/JiYIUllQsi3D2uCfOuymaSm+/Ldx+
+	 qvSYwkQ7jZBA/J05paDSi+8MOqRrb+N5sSUjbdBuNkJCiGi2sX8wLVY5f7v4HwNNRR2Ok
+	 M4c958xHb08Zp4PDifxpJHYq90hg3AU9DoHS4hKjIb3WQa7YTthZLya4cpiZd9lzKKVnk
+	 k57FsnBq8vYKjHck9i+RGSNV6BMKneYnMniSQIjoFHY4bgBlChFfYdGWnk7KSKbZ37RjH
+	 9y2SGE7Ms32MMvyAZ0n9IHvuak9qM8ajMeUb70hZrLS62ZA4ZgxPjogI+3zvcTe0xSw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798418276;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GRKNrg3P9mWZUtCJQzenyYnwca3jYVXtOfV/vxmzoTw=;
-	b=P+QRj0bFYT+CaGB1SOrzhF4lZc36riylK3JUI323+Tds0/IaHRCvSrOGY7vPp0QHwM5r
-	 a9A+FiXuiE6S+hRun6pdnHwv3i6enRs21rbr1ARDAl4xiQfqMxpTNuCZQueBICu+eUhP6
-	 K7JNW6Ow6mUYIwKpnQliZIPYWW7cAmlRgdb/gppC3wS7+rf9fiRTFVRzzHTrDUsfZJf4R
-	 0LorGjPb+NqgzGc0Cl6d1wGtgcXyeG1uZujh0X4/MBtmzpcPVSX4jFDAjqcsnjW0LuEaO
-	 Ttcds84JfWeobHbJkIySzTcf3UW8P3UT1qEbNauRYjTZmO42zFjjrBuV/pX+oVRmxxA==
+	bh=p/ZYTCFjvgBkvJ1fWdokLCY53DQkzQM9QM/biULkRNk=;
+	b=FIeuPx1o2ePe+LjrONjvKzjddasZIhPO+Ke+F565psnrptnLFVDDo9BHIuDaD6aKSjf/
+	 prvs69PkMlEk6kQuh7scazYvkrWAqmDaHhwTek+Sg+wkAUtIveePJ/8CJbG1c5uigms4h
+	 Vn35DCwGsVz68Yr8rkcRR2k1FN5ipXV30jswRxu1cPKXH04ZEf68Yr+5eA5XDQv1O3C+v
+	 fDQi1KaRMm7oxrxjiwwCdfyFvyV7WHMZ53aLB5xFK3hesPMqo/wtt+JsQ9xR8KaadkSys
+	 E8hCOgGlKi/Ssp3gqjsDo5QiuIZjHhOVWskvUPueFCtsfNHJj0I7PFCEKbQ5/aafiHw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTgJot0P;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MJEPGnPd;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B90E606A33B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C42A606A33C;
 	Mon, 28 Dec 2026 00:37:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTgJot0P
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MJEPGnPd
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798418276;
-	b=dUVvUIIg92b1aAoN5wHhnrvP7f1YQTAO8RDKQzY5zQZKnpMuGQ6oloqz+6j7tUSs8WVz
-	 NwZ3DMQKrJA4Dn9b08E+ovd88K5D+GdH7asTse+ickpVfrbAwdnkI1woGumK17wsK9pmY
-	 qsBCo+MGk1ASaPZ5IbrsOsV/aHAyr97EnD+KHOCTQV+S5HQQG8aklApwW3nUmR7UGMrGJ
-	 rvWKJbM7YhM0zM0yB0xKidKM4wKzj1je2lmyZvfELIejnZivv4ZSd2m1ejjsG6I4zsnTi
-	 i7W8Yaoy28L1R4Exk7nc5Bb2xh4AXRLffksq96GJsOXjamyKOBbA0rarH2e9YNjTGwQ==
+	b=eCSHxQv8G535yi+e5gvVC99Bo6P/pG64gz5npgRV3vmDSusZhkl3hgahhBJdsgzrsC87
+	 QIcD/CUMg1i8KI1grKkc6Fx+lOjPN4UJt0iL2k/+8dBJbRhsTMwAULFCrTRtUquNhMGEa
+	 z/NCflmBex/3eI+EfC7gzJZ2dRrveKZbyBiyG6SZeTiQCzS7hXpHSpY4IG9Vhz2VVqEZ8
+	 JtcakotdJIjYPw0wAhWm3n2/kpB3wS4XVJfRwYT/JHbcIeXXgivS/N7PtXe2egRpXd2Gg
+	 lb7h76uERQB9JrR5jQH+MioMzziRXkmN77MrMVN/mSfjncBQtC1tNDfOAAjvBWs0zkg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798418276;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GRKNrg3P9mWZUtCJQzenyYnwca3jYVXtOfV/vxmzoTw=;
-	b=Hdo3T1f6srhRJUxNLH54xWq7vhVr/5f0lFfK/LE31q8of80ablj6P8in/ARFvbm05rOB
-	 jEsCSFcsmPjdjiG8q/d/fjhjR1ORlEulIT9LOdOnFALL3jYZPhbZgAbuwKSZaukD4jmcX
-	 Sbb17j1R6/1Iw1ZGC6w7+YZqFd1A8ykZUpE2aym5Z/uaBjmKj1hkAZI9niRI0dSQ7OD0m
-	 wnzArJNGSEJWpryLxxdOInUfvcWbmxj/QAsz6AnUv8mROyyKdQL5KqUDcvmf3lUBNtTQ3
-	 BnPPu4+lNWpLGIQ7rddMNRfUzDTvN/5tyudjJoxLM2+9+KRQIb1tY5xunqtxIzrXaHw==
+	bh=p/ZYTCFjvgBkvJ1fWdokLCY53DQkzQM9QM/biULkRNk=;
+	b=d+Swpxg+EH55Fdjjy9vIVv1xZkRjCErWym2y63QwFMPDfMAgocD1JZLzHz8WgLlXnU8b
+	 rCzBeTNJJTg+frHj93/3T54ESNv/eJerOPMdnpu95w50UYXqUZqwGBoI7M0uovgtH3Zl0
+	 3lSzHyGUC42+mjw5mdbzVPM+hlp0ZodmHwXsz1aCLUIX4QmrMtQdlyHgwjHlvDl5oqLLE
+	 kF24OVCTZZPoeeuXwXn7AxnziHOY6luynhlr2UkqGhW3QsV1m4+eP5M/yeuUDiRL9sWh6
+	 eQsNT6yHJ2FbchbbCS8d4RvKculUdXgKO6bqY4zV9EcYnWY+YVw4a6RMgrFOgI++uvg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id ABC331F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id 68B901F000DC;
 	Mon, 28 Dec 2026 00:37:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798418276;
-	bh=GRKNrg3P9mWZUtCJQzenyYnwca3jYVXtOfV/vxmzoTw=;
+	bh=p/ZYTCFjvgBkvJ1fWdokLCY53DQkzQM9QM/biULkRNk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZTgJot0PMnnRcaYG+fc5TM6opRgk7SvAGB+d8rSwI/AyJ36AaWj/ifa1JJMM23D54
-	 9ayR6QaL68OkvvxOEHdTVmri5BqBaEHzestnQXiCLV9aTkpwg1S8VeYOR69IM8vCk9
-	 GGxj/OLaLINm7PyhpU6xU+0BXcyVhhMzRo0dzZq20RnDgd2P/n049//RX3ZXZYpmcU
-	 eNBHm3Mo7+ODqbSYlkeTnG9By+jmdx/yEtcRTEDNIWr9/3lajOCr2EWsp8P+bRK3Iy
-	 jzIhVeLtHFvV43qjaVcoyuV3fTZCq4f99mSWmkUnvUUTFA2gi68N6/T+M9AXKTw2AL
-	 Xkj2ouF1GglcA==
+	b=MJEPGnPdzLHoKs3F7l1Lnptvt3AflEdJbCGdNe71QrP/pkIfC++ct45Va1UFx3QcF
+	 TXNyvj68TFx/pskkZvevC1a1edyRsDWGiQSR/s1c/OsmyYibOavtA2LmYtycGIq7FC
+	 oFCSFRkBbtGJBFTrqDsulXWAxiTCQTf5zsBSEYSVtJbUnhPsmqvqEOgiPdqzdmswC4
+	 Y/82pKrItmrUWfeumXhf7Jkg6EH8caQ3qUqGLK2VFDtQkkvDSfGVOHARdxVfhgwx7i
+	 h0HgvQAb8vhVwKOO8q+JVgItBngZTOIN9QnnXZR3OLgha9Fs/EGLYDrueetsFTR1p7
+	 ACFH9G5dv3wxg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 39DE55822D;
-	Mon, 28 Dec 2026 00:37:55 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id EEAAA58229;
+	Mon, 28 Dec 2026 00:37:54 +0000 (UTC)
 From: Matt Cabrices via B4 Relay <devnull+mattcabrices.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 19:37:58 -0500
-Subject: [PATCH bluetooth-next 3/3] Bluetooth: L2CAP: Fix length of frames
- whose length field is split
+Date: Sun, 27 Dec 2026 19:37:57 -0500
+Subject: [PATCH bluetooth-next 2/3] Bluetooth: L2CAP: Fix reassembly of
+ frames close to 64 KiB
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-bluetooth-l2cap-reassembly-v1-3-d57f96131c07@gmail.com>
+Message-Id: <20261227-bluetooth-l2cap-reassembly-v1-2-d57f96131c07@gmail.com>
 References: <20261227-bluetooth-l2cap-reassembly-v1-0-d57f96131c07@gmail.com>
 In-Reply-To: <20261227-bluetooth-l2cap-reassembly-v1-0-d57f96131c07@gmail.com>
 To: Marcel Holtmann <marcel@holtmann.org>, 
@@ -92,11 +92,11 @@ To: Marcel Holtmann <marcel@holtmann.org>,
 Cc: linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Haipeng Lin <jimmie.lin@gmail.com>, Matt Cabrices <mattcabrices@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798418275; l=1661;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798418275; l=1952;
  i=mattcabrices@gmail.com; s=20261227; h=from:subject:message-id;
- bh=Je2awZX/cL3svrJ3JSDT0yXhquTjf1vYEC8BeEuMbnY=;
- b=BB7Qb/Sm/4fFr0JocKS9Jb0dgRhShe/YiPDR55RSVscmNV6IieBO59hu0vdM6gbwvqFsrmf3c
- kzk17D0ERMED5syCsZfhTIVoOf4bBAS9Hjlo2IpchZp29ExkRO3h6ZX
+ bh=b1LGVfOWP09sqVTLw0eiOrQsrAaGVlcBn18OBTSiGro=;
+ b=ip3mH4lG9Dqk2kJDAZ8b9FDaTgOq7nlhrfmYYZRg6Ddrw+Std2RoCMiRASDaE5gqenQXtnDRI
+ 2jaf7tDJtcoDLd+frqI3j44WzFNNms7QUJzePbto7B09dWJanV+5l8v
 X-Developer-Key: i=mattcabrices@gmail.com; a=ed25519;
  pk=O3EYwFJ6RGuQV3rCuhEBLpdFyMKFDsZy/HLXUaj1LU8=
 X-Endpoint-Received: by B4 Relay for mattcabrices@gmail.com/20261227 with
@@ -107,20 +107,18 @@ Content-Transfer-Encoding: 7bit
 
 From: Matt Cabrices <mattcabrices@gmail.com>
 
-If the first fragment of a frame has only one of the two bytes of the
-length field, l2cap_recv_len() reads the rest from the next one. If the
-frame does not fit into the buffer, it allocates a larger one and copies
-the length field, but the size that it asks for leaves these two bytes
-out. So conn->rx_len is two bytes too short, the last fragment is "too
-long", and the frame is lost.
+l2cap_recv_frag() takes the size of the whole frame as u16, but that is the
+length field plus the header of 4 bytes. If the length field is 65532 or
+more, the size wraps to 0 to 3. The buffer for the frame is then allocated
+with that size, conn->rx_len does not match it, and the frame is lost. The
+next fragment may even be taken for the rest of the length field.
 
-Ask for the whole frame, with the complete header.
+Take the size as unsigned int. conn->rx_len is a u32 already.
 
 Tested in QEMU and on an MT6835 tablet, with a virtual controller and
-frames of 3000 and 65531 to 65535 bytes on the signaling channel, which
-have to be answered with a command reject. Without
-this patch the answer is missing if the length field is split, and only
-then.
+frames of 65531 to 65535 bytes on the signaling channel, which have to be
+answered with a command reject. Without this patch, the answer is missing
+from 65532 bytes on.
 
 Found by Gemini 4 Neon (Google) in a review. Patch, test and changelog
 written with Claude (Anthropic).
@@ -129,23 +127,31 @@ Fixes: 4d7ea8ee90e4 ("Bluetooth: L2CAP: Fix handling fragmented length")
 Cc: Haipeng Lin <jimmie.lin@gmail.com>
 Signed-off-by: Matt Cabrices <mattcabrices@gmail.com>
 ---
- net/bluetooth/l2cap_core.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ net/bluetooth/l2cap_core.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index 70c82717c..d1773393a 100644
+index 5c806375f..70c82717c 100644
 --- a/net/bluetooth/l2cap_core.c
 +++ b/net/bluetooth/l2cap_core.c
-@@ -8607,8 +8607,7 @@ static int l2cap_recv_len(struct l2cap_conn *conn, struct sk_buff *skb)
- 	conn->rx_skb = NULL;
+@@ -8556,7 +8556,7 @@ static void l2cap_security_cfm(struct hci_conn *hcon, u8 status, u8 encrypt)
  
- 	/* Reallocates rx_skb using the exact expected length */
--	len = l2cap_recv_frag(conn, rx_skb,
--			      len + (L2CAP_HDR_SIZE - L2CAP_LEN_SIZE));
-+	len = l2cap_recv_frag(conn, rx_skb, len + L2CAP_HDR_SIZE);
- 	kfree_skb(rx_skb);
+ /* Append fragment into frame respecting the maximum len of rx_skb */
+ static int l2cap_recv_frag(struct l2cap_conn *conn, struct sk_buff *skb,
+-			   u16 len)
++			   unsigned int len)
+ {
+ 	if (!conn->rx_skb) {
+ 		/* Allocate skb for the complete frame (with header) */
+@@ -8571,7 +8571,7 @@ static int l2cap_recv_frag(struct l2cap_conn *conn, struct sk_buff *skb,
+ 	}
  
- 	return len;
+ 	/* Copy as much as the rx_skb can hold */
+-	len = min_t(u16, len, skb->len);
++	len = min(len, skb->len);
+ 	skb_copy_from_linear_data(skb, skb_put(conn->rx_skb, len), len);
+ 	skb_pull(skb, len);
+ 	conn->rx_len -= len;
 
 -- 
 2.98.0
