@@ -1,85 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798424686;
-	b=WwaojB/QpxQ+HUZd6LCEpmTpLS3F/YJlN/EIx68mdg6uqGOiE1DyS2+Rry5rImipJu99
-	 07F8DdGy5K5oo2ouRY8cqz2Mq98PoreC9okfVW2EEWVoxNL/HrMsLMvKgrcviJVky52bU
-	 cAYbHjVbTIyywIDVz+/p6V/72M1WSvuZrFzA3Malwh3HIMVyr3lKZuW4aP2Wub8QXuOPg
-	 7JoKlV1vwcpan5MPloEJnmbD/SenFt3d2O9ChT61Xyxih2cHobQkVyG8UuEumO56mdS1e
-	 CZrB4sIjquVY6QIN9O5CX2qUO7c9smOKZdTEBL7wlUKKBJ92lp6hAwFy7u0qyvlJMvw==
+	t=1798424697;
+	b=FQETHI4dMw2mmf/lT5H/ybvYQf5ECiCEp6yTtgdwC0ovyPPqgh/Fk4+MQCMz+Fojy5SR
+	 mqllNgu0ReuBHqnp0FfzlYud0gzFSATbXTyZ1FiPkN3d/2P/uoY83rHGK1I8e9E4gW1Ha
+	 dKNENK1pcpOtIer9DFcx+a6oRAranKbiv/b7pBWfl/zIiuxSdZUjVIxhKunj1KOKc8koM
+	 dWHlmVSbwu83eXztrnsXGobuS7Z3IP9NKU2zRXXt69nyhkSdYMCr/jej7fFYz7OdoDTgm
+	 vEKUZ+rpBwfDfF28COyCxDO7F2h/e3doGtzarL40+7L159X8Qkb7G+ndrJsn8ALvnwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798424686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798424697;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=FG1QZ9wWa7FDMVDzdSI3IHOiU3TuNfulssStkeLIs3w=;
-	b=Af+osHfYni5GcSp7JgTkM+/xfF8PIHnIsNHooEWl60VKR1PH0MPszfw3gwDPCFQ0jAAU
-	 SrdMWXrOJqso4paslyxCxtdylZUsyK0QFO3tPZGGLjVXY2XIWOJRWPDZEjSirukE/J6EG
-	 OQ/kfJ8VuT2ew9Y1qVES1GvwAPGJmgLN2+auoFp1hCM/KDqm2BksnyBaUVtd2KtYyjssb
-	 wY/uri7I5eJrNTNg50rWPC+ypk5wBOhs55y4Ct9bJ6k6reAv56N0cCGZNpM12N9vT1q6Z
-	 YuaW/H65G4td96RKgNZbJa12hRenGWxI23MsI26QIzJn1RoVKNrXG/aS/kbw2+Lqsvw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=T2Itzmsho729WWqVjC/2ICFW/zqelmJrJOKeI/q0elo=;
+	b=Qn7mEuIFuV/HPa5vNABn70CFvPJhCNu8dAM5uesH7UmTIq0U/+oiLgesgW3S7I8MpkB1
+	 dAMJ125WT9u5z9BFRizMne0lHpPMZdtDAZL/WZSPdWced/4KQ1iREsYDGPkdD7mpILS61
+	 VKTq8DnSrtkOjKKD9LaSzzrZkeP+CUOpIZUaFYHyChYCODsiyfzmID3qC0H5YOoTMXXwn
+	 szpJbutIzgogQv5qEGoK0AcpvpYkibmN8k6zzALX+ZnEV3caIW0dBm6K2lGxmFtSU8Tgb
+	 Bb/18duU6juN62Ny83qxajjWrWkT93sbTAv/RR5qdAciaalGrgpY9XUJS4lo+st2SZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IEgY+e6P;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="i/ai0jlQ";
+	arc=none smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DAB5606A31F
-	for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 02:24:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DAB5606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 368CB606A685
+	for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 02:24:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 368CB606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IEgY+e6P
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38d03109f4cso1313182eec.0
-        for <linux-bluetooth@vger.kernel.org>; Sun, 27 Dec 2026 18:24:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i/ai0jlQ
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-55eafee7931so70290051cf.3
+        for <linux-bluetooth@vger.kernel.org>; Sun, 27 Dec 2026 18:24:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798424685; x=1799029485; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=FG1QZ9wWa7FDMVDzdSI3IHOiU3TuNfulssStkeLIs3w=;
-        b=IEgY+e6Pi9xKYfbsVyfd2bFJLwZrJbEXu7lnxyMHNdo4/uFJl1JxtPZ5plrj8o1mDv
-         xKPuhIJGKF/bGHGjaR0NIg6/uIsNWwmAVyHXs696Y7zrOv3SaFS9+IFmZf2DBYgrMRjp
-         W7P7jUWpVuK8BMWYZlkhEOC3Kn688oBaJ0TmJBFgczlxlGdQ8p77+jWkRTvFQtSHPEgt
-         M5esacNNvWPZhKK5Pgf5PahDzK+rk/XShjYPnd6aSPd4Ou7ZCqkg+Dl2w6P3R1ZhhTfl
-         HjygvyFKK+h8RwxPMGqbb54d2+uNBnP/2DDfaXLgrpvgvPuk3SyuHeFTtfztJJ/1VLtM
-         9nug==
+        d=gmail.com; s=20260707; t=1798424696; x=1799029496; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=T2Itzmsho729WWqVjC/2ICFW/zqelmJrJOKeI/q0elo=;
+        b=i/ai0jlQOmOYdXPbE5SXRH7ylNapMd//W9MY+x5PI+OviGGo796DjWUG7HmSGyU4IR
+         c5n29L0N3HX9SNlCYNMbfupTuYOso4BMY9PV0jcgfnnk1j45nRxEZoVIi8aeiHxGTAHU
+         X5txc1Kx0nhoImqbV9SDnWJxtOaiA2uJI4KXWT8b+qrYaChAhogPCtZN35+WCPIg+JwO
+         5jkYLEy28K3Yy1Wiuhir6pB4stHjlHPPmSFUPhOetC59WSI2M1PcJkEptazUXUL/5Y0m
+         090MFtyLQFYv4FQ+k6nVM3feOCPTxIauqKeSPC5OHQ+Vn+SRJBoYHfmb6ERFt++qQfkz
+         h8SQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798424685; x=1799029485;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=FG1QZ9wWa7FDMVDzdSI3IHOiU3TuNfulssStkeLIs3w=;
-        b=bL/2aLhiPPNvUd4dM879qjkkMxsep/wsUqw1iOJ+nelR/QRDk9FmgAqrzEey+aVMCJ
-         VWpjse9Y865a9hoNLreLWZ2Pvf930QWEz3o2wGFrfF6nQMrUCSsMHBXXyK8QUe4OlVWn
-         EBRYklzTXNiv3hzsW+ahwNrOzE0btfgYdByx/FXnPOTixrEIpz35sG/U+nWLmY5QGIC1
-         rKvME/wycd8s0beLTGT0qR2UkGFCz6XMRuTZy81JusMjhaL1WyMOcwvx2QIQZMHaJ9Ah
-         4CLLwaluvt25OJ+kREbfBoOmlkoxp5XF2+9Dv74/59a+IMOp1ITyEgjpChdh5KBRCO+D
-         +HLQ==
-X-Gm-Message-State: AB4q+uHGLkxggfPuzkUOsrrQpLmkzJbZ+lwWhGGK2xe3Bwoq4j3gLMUL
-	X7VmJbUNWC33TFl7Egdb35EJBhCaaObUUVAMm+XbPI/ew3SCRqsAYiC4itVO0w==
-X-Gm-Gg: AZFdTZcp6nmcjDgTLXyAcSd9xH30GzW8P2BtWExC7JL2daHW1AcqX5RwtN4XNHaff7d
-	BI+6CLiH/25GWLhaXCIT0tP8CyxLeLMtU1amTKxR8mZZRJA8kfLFvGlB8W6eYGxcyiB9j50O3t5
-	k408AT61JSjjT5FU65RL/JT/4WGlGhXr5fFD8opCgXEFZxh2jPFiqxn3xKaXyIyYIN0ZIzjxY/L
-	ksHeke7ajO6GLXAwA4/bqEfeJzhb6pagFYZZO69Am59ktzop1k0TOsK5vnzX5RPklBLIyeTdlPe
-	Lzi4EUAEejd4WDyhhoLhtZcMQaMaO+dCTOQududcO8XSuKgPRYTvY4PQBkITGKXBuUqZWMWmYyq
-	uSj7wivQW72gG64FyDwzoqAv1dduwvS1C1RtTUoXysuCxUm99TpI+xQmgKBJruX2t9v16tFmqF5
-	DDLso0VIc7vxkBgtfSJ+6soXIjeWEJxaLGSK8sKE0cuRSDym0b5R+rzvyM+QvbsSBIizCsq6O7B
-	FH3q72DaHHc+cu03UbRVdkbRJkWZtgOSKUmWt4sxtMLFS+z/PePsBvbMU3qOK5AYfjrAuwPVKVU
-	gUa0KPor6Q==
-X-Received: by 2002:a05:7300:80d6:b0:386:8d2:929b with SMTP id 5a478bee46e88-38b1fc8a879mr25498367eec.23.1798424685169;
-        Sun, 27 Dec 2026 18:24:45 -0800 (PST)
-Received: from [172.17.0.2] ([52.153.130.149])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c078a3dsm25558027eec.26.2026.12.27.18.24.44
+        d=1e100.net; s=20260707; t=1798424696; x=1799029496;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=T2Itzmsho729WWqVjC/2ICFW/zqelmJrJOKeI/q0elo=;
+        b=gtj4A9XKQcSw6axxbJPaJ3/iFI5qYxyfUPKSfjS8mf4nU3x1YrnDn9nFAUpDl8oN0w
+         Uh+6FZ8ZerJPKh9UyFkgecBl3qpxapMj/6O/V9hEQVKLLdyv0i8XrVsBMCuX1Kr0I88O
+         zAgvBK7J+0XoxmVN29bLt29v3WHq6OgZ14ltJFYNtpUX7GZyyG9CqfXer1wp9I/tgsR2
+         Tgqnrb92jlp+m8uobgc6yMEVqCTas/n+ANqeAlKJ+SjMnPaWZfQJgVxULtW0iTmieDBV
+         xhGnySIt3QSnxRuSbpBXWES/rFt0yyCNwbxnUqIOxLc6Ue9RXILg3KovENQin3udYtCs
+         WroA==
+X-Gm-Message-State: AB4q+uGV/hf2PACt4C83N3I6NIT3Ex0WjxYjNlcMU0NOk09RBMt2WlcS
+	655v3J7hIfktajUd0W3oV4WsI4l/vO6VLw/QHbABga2cITs0v2rZXbKSLZfJVnwr
+X-Gm-Gg: AZFdTZdypKXMTBIo8YkDcBykLoaYcgvn1D538dIDB3KhloNkaNi58HBefJ1aNJj5cnV
+	eFIi+OdObx38KOGGEx4fNJiycFuV7TZiCM25gNACRHeSYrewmO79wiqmSkYGePwcLXIQo9uYWZY
+	YfSbqzycOZ9du3klTxMGQMd4B/tunM+d1Jlmoht/o87otWTMaTT9p2XZhodlkaD+U1Qqqf6tQhg
+	VFFyeiVMSYuZ/nQAdM9ADFb/EprdQq5XBHU+40qWp9Yr6I8+eSwSZ744qOG9jv0zBkUvYoOwPeJ
+	i5ZMRdhtc3gUcP2303NfqgGp9bMD/wUqLzrhudykRUz1zA7d9wNybLg/4e8+soKfbp+CeqWAF51
+	ULsr9udx3ou6wqLm1V81ns5ofZMw4lIrFRFTyDI7xgsZz3uqUOEsrp66XnhzCyjnY5ebMbN7FV+
+	7iDv0k1L/cKIQzmpM41sfWD6iUglnotAm0Sa9jzdTsNjIV2zjUJUAmjlEHXxdiQce2NJMAzibiK
+	MnGsFr+Hw2jT+e9BBKi4InUTqlegS7EnPrwP8xwwZfxNDKUsSopd8CuPJtCEyBHo6KGu/T29G+h
+	QHOduh/vLh4qcS95fo9ZVY4e6mMtBkpSP1rcRZEkBzL7kmllSJjOWXTxQj/X6U4xHejo
+X-Received: by 2002:ac8:5989:0:b0:560:50dc:669 with SMTP id d75a77b69052e-5608f4d7d86mr337649351cf.37.1798424696193;
+        Sun, 27 Dec 2026 18:24:56 -0800 (PST)
+Received: from MSI ([66.24.173.218])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56088dd424fsm158019581cf.3.2026.12.27.18.24.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 18:24:44 -0800 (PST)
-Message-ID: <6b31c86c.9d88073c.1bb341.fc03@mx.google.com>
-Date: Sun, 27 Dec 2026 18:24:44 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============3753147381825270354=="
+        Sun, 27 Dec 2026 18:24:55 -0800 (PST)
+From: Michael Tokos <tokosm4@gmail.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Michael Tokos <tokosm4@gmail.com>
+Subject: [PATCH] Bluetooth: hci_event: Prevent premature disconnect during legacy pairing
+Date: Sun, 27 Dec 2026 21:24:07 -0500
+Message-ID: <20261228022407.321896-1-tokosm4@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,61 +93,58 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, mattcabrices@gmail.com
-Subject: RE: Bluetooth: L2CAP: Fix the reassembly of received frames
-In-Reply-To: <20261227-bluetooth-l2cap-reassembly-v1-1-d57f96131c07@gmail.com>
-References: <20261227-bluetooth-l2cap-reassembly-v1-1-d57f96131c07@gmail.com>
-Reply-To: linux-bluetooth@vger.kernel.org
+Content-Transfer-Encoding: 8bit
 
---===============3753147381825270354==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+A Link Key Notification may arrive before Connection Complete during
+BR/EDR pairing. Calling `hci_conn_drop()` while the connection is still
+pending can schedule immediate disconnect work.
 
-This is automated email and please do not reply to this email!
+This issue was observed when pairing a Zebra TC7-series (Android)
+device with a Linux peripheral using a legacy pin. Attempts to
+reproduce the failure using other Android devices were unsuccessful
+during testing.
 
-Dear submitter,
+Commit 3d7a9d1c7ee251a04095d43eec5a3f4ff3f710a8 ("Bluetooth: Don't
+trigger disconnect timeout for security mode 3 pairing") addresses
+a similar issue by setting the disconnect timeout only when the
+connection has reached the `BT_CONNECTED` state. In the case
+of an ongoing pairing attempt, the successful/failed Connection
+Complete event ensures appropriate timeout handling.
 
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1254964/
+Apply the same approach to the Link Key Notification event handler
+to avoid triggering premature disconnect work while the connection
+is still pending.
 
----Test result---
-
-Test Summary:
-CheckPatch                    PASS      1.93 seconds
-VerifyFixes                   PASS      0.09 seconds
-VerifySignedoff               PASS      0.10 seconds
-GitLint                       FAIL      0.81 seconds
-SubjectPrefix                 PASS      0.27 seconds
-BuildKernel                   PASS      30.28 seconds
-CheckAllWarning               PASS      34.30 seconds
-CheckSparse                   PASS      38.17 seconds
-BuildKernel32                 PASS      30.55 seconds
-CheckKernelLLVM               PASS      32.50 seconds
-TestRunnerSetup               PASS      740.23 seconds
-TestRunner_l2cap-tester       PASS      15.26 seconds
-IncrementalBuild              PASS      33.93 seconds
-
-Details
-##############################
-Test: GitLint - FAIL
-Desc: Run gitlint
-Output:
-[bluetooth-next,1/3] Bluetooth: L2CAP: Fix use-after-free when data arrives during disconnect
-
-1: T1 Title exceeds max length (93>80): "[bluetooth-next,1/3] Bluetooth: L2CAP: Fix use-after-free when data arrives during disconnect"
-[bluetooth-next,3/3] Bluetooth: L2CAP: Fix length of frames whose length field is split
-
-1: T1 Title exceeds max length (87>80): "[bluetooth-next,3/3] Bluetooth: L2CAP: Fix length of frames whose length field is split"
-
-
-https://github.com/bluez/bluetooth-next/pull/1458
-
+Signed-off-by: Michael Tokos <tokosm4@gmail.com>
 ---
-Regards,
-Linux Bluetooth
+Tested on Linux 6.12 and latest master, both before and after
+applying the patch.
 
+With this change, the Zebra device successfully pairs with the
+Linux peripheral.
 
---===============3753147381825270354==--
+ net/bluetooth/hci_event.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
+index 31cbb4031b91..d68767a8baf3 100644
+--- a/net/bluetooth/hci_event.c
++++ b/net/bluetooth/hci_event.c
+@@ -5360,9 +5360,11 @@ static void hci_link_key_notify_evt(struct hci_dev *hdev, void *data,
+ 		goto unlock;
+ 	}
+ 
+-	hci_conn_hold(conn);
+-	conn->disc_timeout = HCI_DISCONN_TIMEOUT;
+-	hci_conn_drop(conn);
++	if (conn->state == BT_CONNECTED) {
++		hci_conn_hold(conn);
++		conn->disc_timeout = HCI_DISCONN_TIMEOUT;
++		hci_conn_drop(conn);
++	}
+ 
+ 	set_bit(HCI_CONN_NEW_LINK_KEY, conn->flags);
+ 	conn_set_key(conn, ev->key_type, conn->pin_length);
+-- 
+2.53.0
+
