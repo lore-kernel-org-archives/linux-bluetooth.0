@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475236;
-	b=nwhFwQ3dsTIKNESrOgws2dgcm6vP1I5oKH/cnkszaGtlDhZdDIFbVMC+elVIOkADqNTb
-	 Gns6zC3Yc3bs7isI+PYRXNbp0le72jLuPc6iRHQoaCniYUvtaUAvVlVJhZnTlE/dscLsm
-	 up6EEt/bn+UKRJCtcI1PiqDH7T3MCQq5qdUtihJNv7bkIVpLa5hQpkvX6iUBDfbkDofLa
-	 vV7jecafQ5RgTh8HHTRxR2yGM3h0xxxNSqCj7tCIXFWjfYR4AQ6SvPo1cWPDaaAt+Gvoy
-	 pfr82u+FqRwPziMSpQwBgjf5KVHZShLXcc+YjXYEErp/hnhZVYZ9XBI5yBMMh0RNmhw==
+	t=1798475265;
+	b=h0UznVECRTI1XmrsHrU9qRDBOP8NZDVkWO1GrITxzWIoCu9c29G17+BN5nxSFjs3uYxy
+	 dx2OBP1l9fsaWDJFXFr/FThFzAtstZqV4L7AV/VNyFleKsWBS/P8hStYRW2kAuRFJ9Y7N
+	 taC0BY13pKWeLOlQK8ZFl+19N2/PEDI4sK+fWO/uV2MHBBN8rz/Rgf8s/n80Q+cT1TLB1
+	 bBgdpKY+aFtBpwyEgh3m3sn4aeLR4arq5xdz+tcpJXCDSNPoyhrzP4Zp4F+gfTbHT+gWm
+	 pmheEiaXZw9Xox+hZxkkRWkhH8OYjb5Q6Pd7q0Q61aGD4xeC2RWaILYmQRSuSn/ZGjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798475265;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=ov9E1PXTzG0VyReTSqquuNQ0PfzgQjY1nvTCgSuX3dk=;
-	b=u6qDeY43x9pSwbFLf4nmCQX9xcTKInH70MqtpRX4qvsInUGBghJXEnvQnKEszQ5MOMNW
-	 V9+9FxUebvJgcbhhx3Qm5AS8Ukv7TEmXhQb2VcqA0ZBh8lI0E0aY5/PB7gzOj6sKyIHja
-	 9SSGsj+t+QM1RPCM2IkSpM8YOIF6CswXAPkv2jG2+etO8NMFJ91TXKesvAMpMhg+9hsAz
-	 /Rte8dWEa40Et4M7PEUXfA3H7PlXHr3tdAJVIDIuXNWamUlMFqW5EVGZyFOxo3ijawfix
-	 57q5e873dY+hnoVQEjm5eA9lBQYRadq0+YD+GmAPmOisB9+uystbR75fNcCf80dEN7g==
+	bh=DQHcHP5Q6/rfB3BKHDIF5WM8c8InOKUV58TWpp0rSOo=;
+	b=LTdBu+YNdazlnfJVe7B2XK7/JebBC6S/ZrJCcCAbjo9wCjoOgRsU6A7sYToiHAiaMPoE
+	 YseVB1mDK6v15S3KG6Lsrn/VIlQcyCKBAaI+P6bTKtru+Gy4H70iNZa3OPr8u0aZyx4YL
+	 nrq6HeS0PU4W3joz2x3dzEoztJmMlMGVwpfoMDsGoAEwgzhCUwQz9ntHtLMSMQ4w8oFcE
+	 sM+s4y8IqBzJA5B7kFYjMYckqK0FobyTRUSoL8GCr7mbn8lUHXBbqK0rodVea9lvPkYnS
+	 hA1XfUXdpindGyAULVAtMKeEEb/7y1sXB0lW93a+gESroFdrh+sszJ39PtIaXew0yFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VITl7dmq;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XueZpGpx;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21EE0606A31F;
-	Mon, 28 Dec 2026 16:27:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21EE0606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A049606A31F;
+	Mon, 28 Dec 2026 16:27:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A049606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VITl7dmq
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XueZpGpx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ov
-	9E1PXTzG0VyReTSqquuNQ0PfzgQjY1nvTCgSuX3dk=; b=VITl7dmqALRplPHXyj
-	9XkVgbykMvCI4vAH/I3UYTEc4k60rZQB6o7IzhlL+/414AvfNbSiEweZh38N9ZQY
-	pFIF/Ug0r+tf+CN8AxVg3oFT/h8t6lwviZJFk7yeZJuAQWrrE+ov3IV6T3KI2UYY
-	NdOrNBNVwb118tO5fODzAZ0DY=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=DQ
+	HcHP5Q6/rfB3BKHDIF5WM8c8InOKUV58TWpp0rSOo=; b=XueZpGpxi595rhnfdk
+	nKvVK3tVVq62hhAEOmFVUDdZliLfKZib2Swf+nLWiBHLifnZpjNlknf4MhzRFBpW
+	tDTH6HPEmpgiOqchiL4BKNMdqN1UUqiBL2AEUEpxDoigHEWJMSE2r9tMEfdpVcLE
+	jsXM3rfpD22riS0Om60vgSg8g=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3p17RjTJrhPueRg--.46268S2;
-	Tue, 29 Dec 2026 00:26:58 +0800 (CST)
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wDnb17wjTJrgg+fRg--.28227S2;
+	Tue, 29 Dec 2026 00:27:29 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: brgl@kernel.org
 Cc: marcel@holtmann.org,
@@ -53,9 +53,9 @@ Cc: marcel@holtmann.org,
 	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/3] wifi: ath11k: don't free HAL SRNG memory when crash recovery
-Date: Tue, 29 Dec 2026 00:26:57 +0800
-Message-ID: <20261228162657.6682-1-riverzhou2000@163.com>
+Subject: [PATCH v2 2/3] wifi: ath11k: use kvmalloc() for the TX completion status
+Date: Tue, 29 Dec 2026 00:27:28 +0800
+Message-ID: <20261228162728.6696-1-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <river-v2-10-wireless-cover-20261228@163.com>
 References: <river-v2-10-wireless-cover-20261228@163.com>
@@ -69,54 +69,61 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3p17RjTJrhPueRg--.46268S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7WrWxAw17AFW5Jr4kuF1xXwb_yoW8GF4DpF
-	Z7uay2kFy8G3Z7JrWftr4xAa4Yqa1ftF9xGr4Yy3s5Cr1FyFn5tFyYqF90vrZ8KFWDJFy3
-	XF4YyF13CFyDJaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07joJP_UUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BL+A2syjdIAuwAA3+
+X-CM-TRANSID:_____wDnb17wjTJrgg+fRg--.28227S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uFy8WF15WrW8Cr1rJry7ZFb_yoW8XF48pF
+	Wjgw4qvayrZF4xXFsxJFs3CF1Yqa1fta97urZxKay29r1UtFs3t3Z8tFy7XFn8C3yUJF1U
+	ZF4Syrn8u3Wjqr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UWc_-UUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xEHC2syjfF3YgAA3G
 
 Signed-off-by: River Zhou <riverzhou2000@163.com>
 
 ---
- drivers/net/wireless/ath/ath11k/core.c | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ drivers/net/wireless/ath/ath11k/dp.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath11k/core.c b/drivers/net/wireless/ath/ath11k/core.c
-index 766ae2730..b859b26f3 100644
---- a/drivers/net/wireless/ath/ath11k/core.c
-+++ b/drivers/net/wireless/ath/ath11k/core.c
-@@ -2349,16 +2349,24 @@ static int ath11k_core_reconfigure_on_crash(struct ath11k_base *ab)
- 	clear_bit(ATH11K_FLAG_CRASH_FLUSH, &ab->dev_flags);
+diff --git a/drivers/net/wireless/ath/ath11k/dp.c b/drivers/net/wireless/ath/ath11k/dp.c
+index be65d73b9..45602ec2d 100644
+--- a/drivers/net/wireless/ath/ath11k/dp.c
++++ b/drivers/net/wireless/ath/ath11k/dp.c
+@@ -1040,7 +1040,7 @@ void ath11k_dp_free(struct ath11k_base *ab)
+ 			     ath11k_dp_tx_pending_cleanup, ab);
+ 		idr_destroy(&dp->tx_ring[i].txbuf_idr);
+ 		spin_unlock_bh(&dp->tx_ring[i].tx_idr_lock);
+-		kfree(dp->tx_ring[i].tx_status);
++		kvfree(dp->tx_ring[i].tx_status);
+ 		dp->tx_ring[i].tx_status = NULL;
+ 	}
  
- 	ret = ath11k_core_qmi_firmware_ready(ab);
--	if (ret)
--		goto err_hal_srng_deinit;
-+	if (ret) {
-+		/* The firmware has been stopped and the data path is gone,
-+		 * but mac80211 may still call into the driver (e.g. drv_start
-+		 * from the wiphy resume). Treat the device as crashed so that
-+		 * WMI, CE and DP TX bail out until a later recovery succeeds.
-+		 *
-+		 * Do not free the HAL SRNG memory here: it is allocated at
-+		 * probe and freed at remove, and rings that were already set
-+		 * up again (e.g. by ath11k_ce_init_pipes()) still point into
-+		 * it.
-+		 */
-+		set_bit(ATH11K_FLAG_CRASH_FLUSH, &ab->dev_flags);
-+		return ret;
-+	}
+@@ -1093,10 +1093,10 @@ int ath11k_dp_alloc(struct ath11k_base *ab)
  
- 	clear_bit(ATH11K_FLAG_RECOVERY, &ab->dev_flags);
+ 		dp->tx_ring[i].tx_status_head = 0;
+ 		dp->tx_ring[i].tx_status_tail = DP_TX_COMP_RING_SIZE - 1;
+-		dp->tx_ring[i].tx_status = kmalloc(size, GFP_KERNEL);
++		dp->tx_ring[i].tx_status = kvmalloc(size, GFP_KERNEL);
+ 		if (!dp->tx_ring[i].tx_status) {
+ 			ret = -ENOMEM;
+-			goto fail_cmn_srng_cleanup;
++			goto fail_tx_status;
+ 		}
+ 	}
+ 
+@@ -1107,7 +1107,14 @@ int ath11k_dp_alloc(struct ath11k_base *ab)
  
  	return 0;
--
--err_hal_srng_deinit:
--	ath11k_hal_srng_deinit(ab);
--	return ret;
- }
  
- void ath11k_core_halt(struct ath11k *ar)
+-fail_cmn_srng_cleanup:
++fail_tx_status:
++	while (i >= 0) {
++		idr_destroy(&dp->tx_ring[i].txbuf_idr);
++		kvfree(dp->tx_ring[i].tx_status);
++		dp->tx_ring[i].tx_status = NULL;
++		i--;
++	}
++
+ 	ath11k_dp_srng_common_cleanup(ab);
+ 
+ fail_link_desc_cleanup:
 -- 
 2.43.0
 
