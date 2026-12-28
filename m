@@ -1,95 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798452880;
-	b=OID5e7btjB4KldhQH9d42iH9oHGIQ5FFc4X/U5YR4nuNs1CRKX1c9mDQVqVQ3mXr3TOe
-	 X4/9GnvhGgU1oUhoQpFfLuyDeUhk4A996yoXd8GpLtgFxQ3l4p6lJ1mYZ4IGnOi26MyfE
-	 QUEpw6qDaUCwMx8nzE62GzCbcZ5/tpSVpHvGeTjCNMwhdKn+pdpkTfNib1ifzRMFnkvH/
-	 5hx0p3Lczsd01g34TjP4WV1vZL+d3qaIpNEb8nlo3Be8U0jJJzHbZPiSUnjFTV0F3XZC9
-	 lCOyJFYR1AtdT+l8IWSPfiv8iRImx+pRVodhmDxTN3XnsM2xndwVjmW5kbYkE163bBw==
+	t=1798456842;
+	b=ZY5KNMJhuSz/rQSLzDg3xKWJfZ4zioe4TEpFKRzymQtfatgqNkFYazOM2YoDxaKbJ/W5
+	 Qc6X7eLXhpmJARhr1ZC2uDpns2puA/rgoFKQnE5hQ5CtYvDJkImhNDi6r48GIfvQM9DGz
+	 CamwISdisS2Bv0vZH4/Pgw1cYjZRubvKs0R5QEgEtWM7jAr0Llo685NJ2WwqcYnqM4xgN
+	 ZLKL++T993mKsgYaXLKcAABBVQykC5iUTaNEyQyxQgTg+4uM/y7ZRNcfy0/7DdCHZAxN3
+	 3QhoOyB4U0DCtHSG+7tQ8J6BwAjwVRM5gRFJCREgk/eaSgYQghWCAzmoIaHxeVK9T+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798452880;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798456842;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=L//nJtO+tugzhknH2OSPhoS6x93iiUs1AqlOh9P+jkw=;
-	b=wV5FHB51qcJawDRErnDpZoAbWfDUfzaeuwT/BV4snretlTvvGA2sgZldCO4f/Ds/Alj0
-	 oEGHIshmQRePfkdsZmDGt9U2rc2yISE9yZJfEfue1Z8RIqXva2p3JqqhZ5/Js5Myk6v9u
-	 ASgIWsjyWP9ZftKgnopD8UyBaTyisy8DJSuhhWi4FEMz9eZP6n4KQ6f/2aYJwtBo/QWnY
-	 KHXtkjlbu64OH7uIiwesm2D4yJC4NTVni8s32ExVgi9F03/I5MrwwfSG/Dnq6zPhlgrgZ
-	 2RyTF92/wiWL6cWCx328JMDSOBVylCUzwbnUzyMGPd7NS/C3T4eM/lGnZXmp/v5SZwA==
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Iu25Z//mZq5SJqoFq+p1VQj4OOXpsRy7evI1xGknuLI=;
+	b=tnHM18/Yn/sB1dnZ/yOBvHfAqm9k4o22vrtIiYNULPiCjrp+N7V6CyCX4Hj2shpoo7gB
+	 zmxMMLc1jcZBo0VS/LZTXRZKA++0OFkPT4VVhc9oBjtlmyyOwK/cbW02vl1QcOnPmT7jx
+	 abGhmF9eoUYqFr6Alk075xf0V5ZdH8oHY9UG8uxQhv6h1YzXRe2ZRvpDD3wLK8BJenclN
+	 BxqqzTHws7Zlu8mkXvst+KHMOUZ0vFnTW3EVSoT0O1LEvTTH4xSglHbMXF30g4U4bflhd
+	 egAK+8hPyYayVgr7ARGv6Qnwf0QWia/Pgql1MOMV+77XqUGtpMhHLTMG3II0TjbP/VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h8GKGSNt;
-	arc=none smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K9aqjrY8;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8678606A68E
-	for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 10:14:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8678606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D55F8606A31F
+	for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 11:20:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D55F8606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h8GKGSNt
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c59da68672dso813193166b.3
-        for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 02:14:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K9aqjrY8
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e32ddf6faaso3292860b3a.1
+        for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 03:20:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798452878; x=1799057678; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=L//nJtO+tugzhknH2OSPhoS6x93iiUs1AqlOh9P+jkw=;
-        b=h8GKGSNtONKTy2irg6nIt5cYKAjSkp6JOtPCf/r67WrECHG8fBVEcEWhfNXHylCC0D
-         WKIIpPP1YDu8CnqCQgbxW4lNjdQSpbyaQqD2U+f9VnuR9/fFQr5mWyCUYxY25duGw3po
-         jNn2xa7+TxMu8GV/ONds5ukuZGDbo+n6kWvjsyoH3gWw9Qbr27/RjFYL/NM4jE62MLKf
-         8EaZVJlYC3KMD5cwu/jDQGD2tyc1Dlt2l5S78YpgYZ68TEw68TxHLEBpN5TLDX0H2hqz
-         XXHZrgR89p/SKuOHGi8LGj7LIKAhaNZN3lcmEu5az1AEgkzVw6u1BT19ElpAvQ/Xo3xu
-         KVQQ==
+        d=gmail.com; s=20260707; t=1798456841; x=1799061641; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Iu25Z//mZq5SJqoFq+p1VQj4OOXpsRy7evI1xGknuLI=;
+        b=K9aqjrY8U8N62Xc5hrimTj6A+HFFFubTUN38rjg6bR6I1D5Jb9Ys+A2t71BWmV0OLG
+         2W6BEzW/nE++PDkkHmn/kGkGB6nsR0Ie+C1c4hfwMB9eZEkaZVHUkpNiPiEwMVLr1H+T
+         KMhYbWVHXqZ5EeLMUqATy3sULPbk1zq5ljMdcpnqHedCNDGphpZ2kO4VrdcYIeTpE+WM
+         DF/hTahvFXko6+WI1GKrQUJx8LJGyS16Vzs+zD7CNpJbdYNlL8SuOx43oG7cOJRNLpgG
+         ozEb9GMleaRvPtB/Mq4mGc7COUDahBEp9Idbo1E9tYXRcn9qhtMSS9NezWz0fBRs+tmC
+         7n7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798452878; x=1799057678;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=L//nJtO+tugzhknH2OSPhoS6x93iiUs1AqlOh9P+jkw=;
-        b=g30W/VMQTtMayEG0k68zGTWJo5sii1Q2qtZGAApFhwmir8Jcesxw2h7h250i2t/nAD
-         9mH/Cxc9+qifPGdKokyQgGeJUi7MKf1bAgg0qvH7krfzilk+f1oeSb5Tn0/vnMZDBe/a
-         OIDYNR72Siz7+34uw9oEYqf/BEoeZdoTJHZtXjPp9CnBgiC+KHzLPSVRCXLlkzzCn+Za
-         yjUkku8z1hmdgmb7j/XS/C42sjbW69gN3egVOdCnbcV1VyiRueZ9cdthoQFSlcdLMltI
-         ep9BLajNejfEIMPZUlLvvB/miCnYQhTGiUUua8WfpsWlgH7dTJvOUxSZc8XQEPy6H/B8
-         Ntrg==
-X-Gm-Message-State: AB4q+uFmOnsGNHIfgSdU7gIa0ZmWR7qU8GAPD4AU5MsSbupuW+XfBm6/
-	QnFJa4Y6oL0tLXnlKEEq3AEdqgvdUzg5mwSRhqNnIcdEopkS5ndVnqalcJeWn7BJ
-X-Gm-Gg: AZFdTZfzNN0Hja2p/jZHqUbXCGOfxaSbG9w7PKQbRnnaZ8JcMOtyH4g44YmV9Tky0Jk
-	q3zBlwPATvavf1APdDE0CU2xwls2jCupTkfyNqASM41EfEhUjpjM4UxMY3Dgb2Dp8L4H4q4Ue7d
-	8MCuGQaRB9DK5gHgxfgIpxAH0j2viPHBY+3uHXpgZKMurAoDebOU/ifkchDUOGEfuNt6UWWpmD7
-	RplWcU5veLVKTBCSK8nFhTU4DrF6Om+vIfIkCB80yZtDWNZeGBGnbRtHhs/flLJKjKD2MmZTHJN
-	HIsSQc5Cy6GWAXCQVUUz59OMSaxw02ufnNnmThqlWKU0S6EY2frJwIhtZk7l4O8i8x00Bt+EP4r
-	6SkGdwrtElRvIQqsDOPA7lvw4VpcwjZ9gHoeBsWQj07V2FZ3kEfNmrOhFTnPJBTae1eum7Iql/B
-	KrE6F0+APlecZerPZkLVtTs5BsICF9QsZeyle1rcM4O2j0BCcXH18LLqbTDZ7Dq1Nls+PrhDUJL
-	EUrl8iFs0z2BROMwDI4bsOb396pC6iLqLpclwEtyy6pyZWsmUL1FG6h2tvkhDFtlA3wm05Ft+ht
-	D+x7OyM5K2+q/IcHBtlCI49vYDGhUkY/rGGSja8bloNeulpgcCzMCO4AkuS3ijg/6vwkgopUAr+
-	mGCuTzwwCAjg=
-X-Received: by 2002:a17:907:d405:b0:c55:90dd:4ab9 with SMTP id a640c23a62f3a-c59ea5fc976mr1095208666b.5.1798452877850;
-        Mon, 28 Dec 2026 02:14:37 -0800 (PST)
-Received: from andromeda (h-155-4-132-88.NA.cust.bahnhof.se. [155.4.132.88])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6374fdsm752844266b.62.2026.12.28.02.14.37
+        d=1e100.net; s=20260707; t=1798456841; x=1799061641;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Iu25Z//mZq5SJqoFq+p1VQj4OOXpsRy7evI1xGknuLI=;
+        b=XIH39NOU2Fsiry2/knZineUj2f9bwE2jSsWxwdGmtYeQDpxDaTgREa9d7EETnjJ/So
+         +hxhGZw452ZriVgoCwJy5Wl34i39JG1nagzZ1j7b9EzEu2KBXAY6hMSXMIXEq+d9P0L4
+         61OGUneMsV8XbmdhhMGIO4LC0EqgXpFIreneV70PHiXO3TmA1tWQCkMDAaex+qzIQn+Z
+         63Wbc4sohABtcwdJKmLowULSTFvSYSL0V8Oa2K1NuTTl12iustnC7hEn+pYZcnsLoSXc
+         rNwXfV/TeUBoOT4bD6sZ9R7sGqzUHFuUOriUCzNvS3TT05ewh21ZC1zfsVXJgMlQidiw
+         w/Nw==
+X-Gm-Message-State: AB4q+uGJwJ/zgwYpNKaUXopfeQTDYR2ZsdfVfg3terlNceqvobip582r
+	iTNJEFjcwjU/x2PpzyZ6iMwHo21XskvfToNse7ZaKLahEpfq53qDoH6Ui2Tofg==
+X-Gm-Gg: AZFdTZe25xqKDmuNoYDO1sunPNRgLb1iB2xYDBATMocMIfA/agM2a0cZbmfa+HV9sev
+	SJfc4efgP9Ewx+d3dbGvI/qvzVCO2JZ1SYq9W8/LJMqWn9Adcqw4IegejzzQ3l9QkQ/eIxIF71A
+	LoZfxOJN14vLaMcFXDjWb06rTUItbKNTTm4SA7pwkKCsD30+EL6ff4klFd8Liz0+61080mPF+x2
+	myFT5a+s4EViXzlmqHIS9XkIfNPCVprDU0AbJFrx+DjkvT9hG9Oy4WuO9fDxevfTWBE9I9PkRUJ
+	9Pei0MNPWYt+DfUWYyu87gAi+Jo4Tw1c++c0kl+UnqCPYKP3edZXYBFQPZr5HW4tIyWrh+TV6GS
+	AC6bq0eWbOgHdCOLJhdGvGc2Ywi+Zr6Cge9REsMCmkkHfiD6fdeXGpKzgXaEVn674OEdsgWFMbw
+	a7r8ILkeStXdA3mIyHfuJzvSIxhybSenqQYK1oatVKZkmGDb3UIRJpuszXJm18sKiTpiZO8d4Ys
+	4OdGCz6Ws1hZJIidBuOCLgqYE9YXgwIvuEa1Uk15tzL1VlXmxH9qA89f5cExTikNVxuy7MJ+bun
+	rSO4/SC7SIhKqw5xTkL8xrnxs8iJcyCxYxXk55To5u8scSo=
+X-Received: by 2002:a05:6a00:2d89:b0:8df:49d8:9c9 with SMTP id d2e1a72fcca58-8f26fc37df0mr11800961b3a.31.1798456841038;
+        Mon, 28 Dec 2026 03:20:41 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2460987basm19725596b3a.3.2026.12.28.03.20.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 02:14:37 -0800 (PST)
-From: =?UTF-8?q?August=20H=C3=B6gbom?= <august.hogbom@gmail.com>
-To: linux-bluetooth@vger.kernel.org
-Cc: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	=?UTF-8?q?August=20H=C3=B6gbom?= <august.hogbom@gmail.com>
-Subject: [PATCH 2/2] device: Store GATT database on disconnect
-Date: Mon, 28 Dec 2026 11:14:26 +0100
-Message-ID: <20261228101426.343515-2-august.hogbom@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261228101426.343515-1-august.hogbom@gmail.com>
-References: <20261228101426.343515-1-august.hogbom@gmail.com>
+        Mon, 28 Dec 2026 03:20:40 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] Bluetooth: 6lowpan: Flush delete_netdev work on module exit
+Date: Mon, 28 Dec 2026 18:20:34 +0700
+Message-Id: <20261228112034.4114365-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -99,43 +93,97 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GATT cache is written when service discovery completes, before HoG
-has read and cached the Report Map in the GATT database. Save it again
-when the ATT link is disconnected, so values cached by profiles while
-connected are persisted to the cache file.
+Both chan_ready_cb() (on add_peer_chan() error) and chan_close_cb()
+(via peer_del()) drop the module reference with module_put(THIS_MODULE)
+and remove the device from bt_6lowpan_devices while scheduling
+delete_netdev on system_wq.
 
-This is needed for devices that only serve their Report Map during
-pairing: the first cache write happens too early, and without the value
-on disk a bluetoothd restart leaves HoG unable to create the uHID device
-on reconnect.
+Because bt_6lowpan_exit() only disconnects devices still on
+bt_6lowpan_devices and never flushes pending delete_netdev works, a
+racing module unload can unmap the module while delete_netdev() is still
+pending or executing, causing a use-after-free.
 
-Link: https://github.com/bluez/bluez/issues/2939
-Assisted-by: OpenCode:deepseek-flash
-Signed-off-by: August Högbom <august.hogbom@gmail.com>
+Allocate a dedicated bt_6lowpan_wq workqueue in bt_6lowpan_init(),
+queue delete_netdev works onto it, and call
+destroy_workqueue(bt_6lowpan_wq) in bt_6lowpan_exit() before
+unregistering the netdevice notifier (and on init error unwind).
+
+Fixes: 18722c247023 ("Bluetooth: Enable 6LoWPAN support for BT LE devices")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 ---
- src/device.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ net/bluetooth/6lowpan.c | 22 +++++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
 
-diff --git a/src/device.c b/src/device.c
-index 062c99011..63624de31 100644
---- a/src/device.c
-+++ b/src/device.c
-@@ -6420,6 +6420,12 @@ static void att_disconnected_cb(int err, void *user_data)
+diff --git a/net/bluetooth/6lowpan.c b/net/bluetooth/6lowpan.c
+index ed6dd85e1b4a..317c1d6126c7 100644
+--- a/net/bluetooth/6lowpan.c
++++ b/net/bluetooth/6lowpan.c
+@@ -44,6 +44,7 @@ struct skb_cb {
+  * The list contains struct lowpan_dev elements.
+  */
+ static LIST_HEAD(bt_6lowpan_devices);
++static struct workqueue_struct *bt_6lowpan_wq;
+ static DEFINE_SPINLOCK(devices_lock);
  
- 	DBG("%s (%d)", strerror(err), err);
+ static bool enable_6lowpan;
+@@ -792,7 +793,7 @@ static inline void chan_ready_cb(struct l2cap_chan *chan)
+ 				dev->closing = true;
+ 				list_del_rcu(&dev->list);
+ 				spin_unlock(&devices_lock);
+-				schedule_work(&dev->delete_netdev);
++				queue_work(bt_6lowpan_wq, &dev->delete_netdev);
+ 			} else {
+ 				spin_unlock(&devices_lock);
+ 			}
+@@ -876,7 +877,7 @@ static void chan_close_cb(struct l2cap_chan *chan)
  
-+	/*
-+	 * Persist the GATT database now that profiles have had a chance to
-+	 * cache static values while connected (e.g. the HoG Report Map).
-+	 */
-+	store_gatt_db(device);
+ 		ifdown(dev->netdev);
+ 
+-		schedule_work(&entry->delete_netdev);
++		queue_work(bt_6lowpan_wq, &entry->delete_netdev);
+ 	} else {
+ 		spin_unlock(&devices_lock);
+ 	}
+@@ -1343,6 +1344,12 @@ static struct notifier_block bt_6lowpan_dev_notifier = {
+ 
+ static int __init bt_6lowpan_init(void)
+ {
++	int err;
 +
- 	g_slist_foreach(device->services, disconnect_gatt_service, NULL);
++	bt_6lowpan_wq = alloc_workqueue("bt_6lowpan", 0, 0);
++	if (!bt_6lowpan_wq)
++		return -ENOMEM;
++
+ 	lowpan_enable_debugfs = debugfs_create_file_unsafe("6lowpan_enable",
+ 							   0644, bt_debugfs,
+ 							   NULL,
+@@ -1351,7 +1358,15 @@ static int __init bt_6lowpan_init(void)
+ 						     bt_debugfs, NULL,
+ 						     &lowpan_control_fops);
  
- 	btd_gatt_client_disconnected(device->client_dbus);
+-	return register_netdevice_notifier(&bt_6lowpan_dev_notifier);
++	err = register_netdevice_notifier(&bt_6lowpan_dev_notifier);
++	if (err) {
++		debugfs_remove(lowpan_enable_debugfs);
++		debugfs_remove(lowpan_control_debugfs);
++		destroy_workqueue(bt_6lowpan_wq);
++		return err;
++	}
++
++	return 0;
+ }
+ 
+ static void __exit bt_6lowpan_exit(void)
+@@ -1366,6 +1381,7 @@ static void __exit bt_6lowpan_exit(void)
+ 	}
+ 
+ 	disconnect_devices();
++	destroy_workqueue(bt_6lowpan_wq);
+ 
+ 	unregister_netdevice_notifier(&bt_6lowpan_dev_notifier);
+ }
 -- 
-2.56.1
+2.25.1
 
