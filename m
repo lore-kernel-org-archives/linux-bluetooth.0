@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798456842;
-	b=ZY5KNMJhuSz/rQSLzDg3xKWJfZ4zioe4TEpFKRzymQtfatgqNkFYazOM2YoDxaKbJ/W5
-	 Qc6X7eLXhpmJARhr1ZC2uDpns2puA/rgoFKQnE5hQ5CtYvDJkImhNDi6r48GIfvQM9DGz
-	 CamwISdisS2Bv0vZH4/Pgw1cYjZRubvKs0R5QEgEtWM7jAr0Llo685NJ2WwqcYnqM4xgN
-	 ZLKL++T993mKsgYaXLKcAABBVQykC5iUTaNEyQyxQgTg+4uM/y7ZRNcfy0/7DdCHZAxN3
-	 3QhoOyB4U0DCtHSG+7tQ8J6BwAjwVRM5gRFJCREgk/eaSgYQghWCAzmoIaHxeVK9T+g==
+	t=1798460619;
+	b=2sOM/CKp64PxUTUcuo1nyJ64T486PNuk6hV20L02v89A9L4Ac/cUJKdeuatJ5HhGQ3pb
+	 k8aXoGQhhdGbrMuj9rMhgzIe/xhCtOkrxKqK0g60WPOPdWqgBVKhJgknOL8b223hRooTH
+	 4Fl+jdih9hs6xWVXHVxujSZCEySXOa1phULGOdA2D+Y45b5S35Ea6FM3rHuPQAqPk5R92
+	 ayu2F9hbI4pqx8qc8t/GuPL+lfKkN/UmSqGn7YmwuNp6JHqhIvcsh9HyqrUa86OT5gw3g
+	 urzXxMC22X7twcwB+XeraySdsDey5EMq0Ldd+ZkmxWAcxz3kb/Ji5GfjchgSvNIAnnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798456842;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798460619;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Iu25Z//mZq5SJqoFq+p1VQj4OOXpsRy7evI1xGknuLI=;
-	b=tnHM18/Yn/sB1dnZ/yOBvHfAqm9k4o22vrtIiYNULPiCjrp+N7V6CyCX4Hj2shpoo7gB
-	 zmxMMLc1jcZBo0VS/LZTXRZKA++0OFkPT4VVhc9oBjtlmyyOwK/cbW02vl1QcOnPmT7jx
-	 abGhmF9eoUYqFr6Alk075xf0V5ZdH8oHY9UG8uxQhv6h1YzXRe2ZRvpDD3wLK8BJenclN
-	 BxqqzTHws7Zlu8mkXvst+KHMOUZ0vFnTW3EVSoT0O1LEvTTH4xSglHbMXF30g4U4bflhd
-	 egAK+8hPyYayVgr7ARGv6Qnwf0QWia/Pgql1MOMV+77XqUGtpMhHLTMG3II0TjbP/VQ==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ymTSIFZsLRrExwNq7eHQ6zGnyae6+wZaHSNhX0lizFk=;
+	b=VtUHfmQ2QQaeVUx3wDVgkUT6I5/8nJHvVhPg1Wp2+4XADg0LXXcuCBRz6+TfpInU10R9
+	 v/CtQpyfNqNQpGdd6904thBM2UlP3Tp1mulUSLIaIOE5hBE4Xe2abQvtyUi7//mCY4SrZ
+	 ztfmJ+FFqq3/WzXTJQHjvcBPTMwfqYe8qm0clR0X3IsT/xuxYS/lWJ1BDIXt3NAjt+mdQ
+	 GP3YvPDQu2XGMcZhkgG3T8ZHCwCj1i6x44jQdaaGotTe2rjV/WODzLWhKitnJGZlYjwPd
+	 6U80EXPyUW4L/NDGWxyLvll41w8GPF5/71SbmLQyqwrRrmTloDYj2cxGFtC6M/mdyxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K9aqjrY8;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nrnGZcC5;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D55F8606A31F
-	for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 11:20:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D55F8606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0739606A683
+	for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 12:23:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0739606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K9aqjrY8
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e32ddf6faaso3292860b3a.1
-        for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 03:20:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nrnGZcC5
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb995ade6cso2851115e9.2
+        for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 04:23:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798456841; x=1799061641; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798460617; x=1799065417; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Iu25Z//mZq5SJqoFq+p1VQj4OOXpsRy7evI1xGknuLI=;
-        b=K9aqjrY8U8N62Xc5hrimTj6A+HFFFubTUN38rjg6bR6I1D5Jb9Ys+A2t71BWmV0OLG
-         2W6BEzW/nE++PDkkHmn/kGkGB6nsR0Ie+C1c4hfwMB9eZEkaZVHUkpNiPiEwMVLr1H+T
-         KMhYbWVHXqZ5EeLMUqATy3sULPbk1zq5ljMdcpnqHedCNDGphpZ2kO4VrdcYIeTpE+WM
-         DF/hTahvFXko6+WI1GKrQUJx8LJGyS16Vzs+zD7CNpJbdYNlL8SuOx43oG7cOJRNLpgG
-         ozEb9GMleaRvPtB/Mq4mGc7COUDahBEp9Idbo1E9tYXRcn9qhtMSS9NezWz0fBRs+tmC
-         7n7A==
+        bh=ymTSIFZsLRrExwNq7eHQ6zGnyae6+wZaHSNhX0lizFk=;
+        b=nrnGZcC5y79l3wbGt23TkWT4NcqgYr0wHxQijgMLIZP1uS9RfH637DfVgR7b2eXjFz
+         yRP8rlqt11+JoD6odFLhW/kAegcZ55ea31v6rznrq6ospFpsbHf3Y5XsgQpwO6nKKYH6
+         E0lbaXLVN6KnBT6B+d+NtUiHCrnyFB3OjDSqizqZud2WH6deieviqVLjooUA+03uxVn8
+         Eojo5IyevhuEyupvhuNwPB3o3OcFlGvTlWtyO1DAh2/3n4DQSa+p0NPsbczguW9SAmWi
+         V6k8Gq1QrGN5zmiI7FFP2iASKeAG99k7yyVqRzo37VwlBGLa/DdESTxrfonTh5MKVDUB
+         uDJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798456841; x=1799061641;
+        d=1e100.net; s=20260707; t=1798460617; x=1799065417;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Iu25Z//mZq5SJqoFq+p1VQj4OOXpsRy7evI1xGknuLI=;
-        b=XIH39NOU2Fsiry2/knZineUj2f9bwE2jSsWxwdGmtYeQDpxDaTgREa9d7EETnjJ/So
-         +hxhGZw452ZriVgoCwJy5Wl34i39JG1nagzZ1j7b9EzEu2KBXAY6hMSXMIXEq+d9P0L4
-         61OGUneMsV8XbmdhhMGIO4LC0EqgXpFIreneV70PHiXO3TmA1tWQCkMDAaex+qzIQn+Z
-         63Wbc4sohABtcwdJKmLowULSTFvSYSL0V8Oa2K1NuTTl12iustnC7hEn+pYZcnsLoSXc
-         rNwXfV/TeUBoOT4bD6sZ9R7sGqzUHFuUOriUCzNvS3TT05ewh21ZC1zfsVXJgMlQidiw
-         w/Nw==
-X-Gm-Message-State: AB4q+uGJwJ/zgwYpNKaUXopfeQTDYR2ZsdfVfg3terlNceqvobip582r
-	iTNJEFjcwjU/x2PpzyZ6iMwHo21XskvfToNse7ZaKLahEpfq53qDoH6Ui2Tofg==
-X-Gm-Gg: AZFdTZe25xqKDmuNoYDO1sunPNRgLb1iB2xYDBATMocMIfA/agM2a0cZbmfa+HV9sev
-	SJfc4efgP9Ewx+d3dbGvI/qvzVCO2JZ1SYq9W8/LJMqWn9Adcqw4IegejzzQ3l9QkQ/eIxIF71A
-	LoZfxOJN14vLaMcFXDjWb06rTUItbKNTTm4SA7pwkKCsD30+EL6ff4klFd8Liz0+61080mPF+x2
-	myFT5a+s4EViXzlmqHIS9XkIfNPCVprDU0AbJFrx+DjkvT9hG9Oy4WuO9fDxevfTWBE9I9PkRUJ
-	9Pei0MNPWYt+DfUWYyu87gAi+Jo4Tw1c++c0kl+UnqCPYKP3edZXYBFQPZr5HW4tIyWrh+TV6GS
-	AC6bq0eWbOgHdCOLJhdGvGc2Ywi+Zr6Cge9REsMCmkkHfiD6fdeXGpKzgXaEVn674OEdsgWFMbw
-	a7r8ILkeStXdA3mIyHfuJzvSIxhybSenqQYK1oatVKZkmGDb3UIRJpuszXJm18sKiTpiZO8d4Ys
-	4OdGCz6Ws1hZJIidBuOCLgqYE9YXgwIvuEa1Uk15tzL1VlXmxH9qA89f5cExTikNVxuy7MJ+bun
-	rSO4/SC7SIhKqw5xTkL8xrnxs8iJcyCxYxXk55To5u8scSo=
-X-Received: by 2002:a05:6a00:2d89:b0:8df:49d8:9c9 with SMTP id d2e1a72fcca58-8f26fc37df0mr11800961b3a.31.1798456841038;
-        Mon, 28 Dec 2026 03:20:41 -0800 (PST)
-Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2460987basm19725596b3a.3.2026.12.28.03.20.39
+        bh=ymTSIFZsLRrExwNq7eHQ6zGnyae6+wZaHSNhX0lizFk=;
+        b=W9e7vXnEBMCy/8HemtkTDJEzh9v8mCH61tkFeVkcxM8gG6jPKIA4u/gpkA8WykG5zb
+         zYQv08DqlWtA+PIba0webUdHBt+8dgaDFWkMtwuqZPAVQfcVsgOW59pA9btBuKyNC6CK
+         2+7wZssmtIVY8Zogz+3+O4ADafiz2+dT1B1tzBS8c1kJmiUt8dh9FMxFg+vYs06Ov0Q7
+         kKP1FjzQym+Q7QVXJKJhVYVl7JfMVO9L+etRDNfpEDh56tt9o9uwlZFojpIiiOmt9teu
+         sOvJ8+81yVDYz06NKfHTOaoY0Ql04188i3+8TY1zALOAZzi1XXv3KiaWZq6VdVWE0Yzh
+         plmw==
+X-Gm-Message-State: AB4q+uGnpKihr1mUKm5ZPNR2jl6YLtLhS6M6ll5U43XMZrg3o4Vfqreh
+	DvDuobLMwZQ2rGm7o5cJbUm0M5zceH8menxztgW0fn7lxe77FIqt1uyiA3RS9A==
+X-Gm-Gg: AZFdTZcC8WnJZkwkss2hH36oFgraqUWwLlieSzSnWaYM1u/AmGQPl9F+Md4f0x3S9Fq
+	/5i5riPlOiV/G+hUFtFuun1h+LvjkkT3rDOo4nFdSrfW5yGKy6Iw9QJIDk+3OLbk2rUadvf8tYV
+	Ge4B9UcWcBgF59ry7AxARcPcR3ka4syr71vx9f7hNQbmkrKhVnoM2ctSP+u9nrvH3SnTRezziWa
+	Xdxehn/xL5Fh9mnftz1xdrLdRwuuTk3hx1nH4hIeHo94cRZOgVQIubKK83GOwYwEHQSgKXHTagH
+	umK2hoHOYsqrFo4DjxmijE+eNPTD6dgMz3SXs9OzTpFYQjcXOAMnfzhr2ebyPAAjbUAMr9ufeH0
+	xBYS+bYbgJnmdsHMAy6b9lsrhNhhrrNYOp61VC9WHcwVXJ58qENTDhLe9enmatoKdTaBJgQMqyz
+	vQgno6+DehRvQ9gy/maZdoKtunK9Sm8qVQhazmoeyKr6JJEbj+nZXpR64K9g+SZv+ggga+DnUrP
+	WXGHhR2DW6d4nuVHQj9tUoMSVVEZMZzpu3kusyXUEvc735AZr+dK74BYAIJVx9kNJaUnX3keEPJ
+	h2yhHkZVdEEKjIVehV93Fxso7VhFwEmuybKijQJqsa64GYLA0QBsQQ3KQBKp8I9YR2G9h1kyMyi
+	yrcZNi+IUj4QeUvkVs94=
+X-Received: by 2002:a05:6000:1447:b0:4f1:5f1d:5611 with SMTP id ffacd0b85a97d-4f16cd7a3c6mr3242130f8f.3.1798460616986;
+        Mon, 28 Dec 2026 04:23:36 -0800 (PST)
+Received: from localhost.localdomain ([2001:9e8:b399:800:cc48:2076:d2df:7277])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13c5eb94asm32612754f8f.43.2026.12.28.04.23.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 03:20:40 -0800 (PST)
-From: Cong Nguyen <congnt264@gmail.com>
-To: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] Bluetooth: 6lowpan: Flush delete_netdev work on module exit
-Date: Mon, 28 Dec 2026 18:20:34 +0700
-Message-Id: <20261228112034.4114365-1-congnt264@gmail.com>
-X-Mailer: git-send-email 2.25.1
+        Mon, 28 Dec 2026 04:23:36 -0800 (PST)
+From: Roland Schober <rolandschober1968@gmail.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: Roland Schober <rolandschober1968@gmail.com>
+Subject: [RFC PATCH v5 0/6] Bluetooth: PA: Periodic advertising sockets
+Date: Mon, 28 Dec 2026 13:23:16 +0100
+Message-ID: <20261228122322.541639-1-rolandschober1968@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -95,95 +94,125 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Both chan_ready_cb() (on add_peer_chan() error) and chan_close_cb()
-(via peer_del()) drop the module reference with module_put(THIS_MODULE)
-and remove the device from bt_6lowpan_devices while scheduling
-delete_netdev on system_wq.
+Hi Luiz,
 
-Because bt_6lowpan_exit() only disconnects devices still on
-bt_6lowpan_devices and never flushes pending delete_netdev works, a
-racing module unload can unmap the module while delete_netdev() is still
-pending or executing, causing a use-after-free.
+this is v5 of the socket for periodic advertising [1], with the
+findings of Sashiko on v4. BTPROTO_PA, advertiser side only, plain
+periodic advertising and Periodic Advertising with Responses (PAwR).
+A socket is one train:
 
-Allocate a dedicated bt_6lowpan_wq workqueue in bt_6lowpan_init(),
-queue delete_netdev works onto it, and call
-destroy_workqueue(bt_6lowpan_wq) in bt_6lowpan_exit() before
-unregistering the netdevice notifier (and on init error unwind).
+  bind()        controller and advertising SID
+  setsockopt()  BT_PA_PARAMS, BT_PA_ADV_DATA
+  connect()     to BDADDR_ANY: start the train
+  sendmsg()     periodic advertising data, or with PAwR subevent data
+  recvmsg()     with PAwR: subevent data requests, response reports
+  close()       end the train
 
-Fixes: 18722c247023 ("Bluetooth: Enable 6LoWPAN support for BT LE devices")
-Signed-off-by: Cong Nguyen <congnt264@gmail.com>
----
- net/bluetooth/6lowpan.c | 22 +++++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+One train per controller, and nothing else advertises while it runs.
+Suspend, power off, Set Low Energy off and a reset or the close of the
+controller end it with an error on the socket.
 
-diff --git a/net/bluetooth/6lowpan.c b/net/bluetooth/6lowpan.c
-index ed6dd85e1b4a..317c1d6126c7 100644
---- a/net/bluetooth/6lowpan.c
-+++ b/net/bluetooth/6lowpan.c
-@@ -44,6 +44,7 @@ struct skb_cb {
-  * The list contains struct lowpan_dev elements.
-  */
- static LIST_HEAD(bt_6lowpan_devices);
-+static struct workqueue_struct *bt_6lowpan_wq;
- static DEFINE_SPINLOCK(devices_lock);
- 
- static bool enable_6lowpan;
-@@ -792,7 +793,7 @@ static inline void chan_ready_cb(struct l2cap_chan *chan)
- 				dev->closing = true;
- 				list_del_rcu(&dev->list);
- 				spin_unlock(&devices_lock);
--				schedule_work(&dev->delete_netdev);
-+				queue_work(bt_6lowpan_wq, &dev->delete_netdev);
- 			} else {
- 				spin_unlock(&devices_lock);
- 			}
-@@ -876,7 +877,7 @@ static void chan_close_cb(struct l2cap_chan *chan)
- 
- 		ifdown(dev->netdev);
- 
--		schedule_work(&entry->delete_netdev);
-+		queue_work(bt_6lowpan_wq, &entry->delete_netdev);
- 	} else {
- 		spin_unlock(&devices_lock);
- 	}
-@@ -1343,6 +1344,12 @@ static struct notifier_block bt_6lowpan_dev_notifier = {
- 
- static int __init bt_6lowpan_init(void)
- {
-+	int err;
-+
-+	bt_6lowpan_wq = alloc_workqueue("bt_6lowpan", 0, 0);
-+	if (!bt_6lowpan_wq)
-+		return -ENOMEM;
-+
- 	lowpan_enable_debugfs = debugfs_create_file_unsafe("6lowpan_enable",
- 							   0644, bt_debugfs,
- 							   NULL,
-@@ -1351,7 +1358,15 @@ static int __init bt_6lowpan_init(void)
- 						     bt_debugfs, NULL,
- 						     &lowpan_control_fops);
- 
--	return register_netdevice_notifier(&bt_6lowpan_dev_notifier);
-+	err = register_netdevice_notifier(&bt_6lowpan_dev_notifier);
-+	if (err) {
-+		debugfs_remove(lowpan_enable_debugfs);
-+		debugfs_remove(lowpan_control_debugfs);
-+		destroy_workqueue(bt_6lowpan_wq);
-+		return err;
-+	}
-+
-+	return 0;
- }
- 
- static void __exit bt_6lowpan_exit(void)
-@@ -1366,6 +1381,7 @@ static void __exit bt_6lowpan_exit(void)
- 	}
- 
- 	disconnect_devices();
-+	destroy_workqueue(bt_6lowpan_wq);
- 
- 	unregister_netdevice_notifier(&bt_6lowpan_dev_notifier);
- }
+Changes since v4:
+ - Dropped patch 1, which disabled periodic advertising before each
+   removal of a set: Remove Advertising ended the train of a running
+   BIG with it. The power off with a BIG fails again, as before this
+   series; its fix will be a patch of its own.
+ - Each reset of the controller ends a train, also from a raw HCI
+   socket and at the end of the device under test mode.
+ - The start of a train disables all advertising sets first: the
+   controller may have one enabled which the stack does not know of.
+   Where Set Advertising off has left set 0x00 enabled, connect()
+   succeeds now; it could fail with -EBUSY.
+ - connect() looks for directed advertising by its connection attempt:
+   Set Low Energy off clears HCI_LE_ADV while the attempt goes on, and
+   its timeout would disable the set of the train.
+ - connect() returns when another thread has read the error of the
+   failed start, and recvmsg() which does not wait returns -ENOTCONN
+   once the train has ended, not -EAGAIN.
+ - Subevent data requests and response reports are queued only for a
+   connected socket.
+ - With privacy, the set of a train is enabled again after the scan of
+   a discovery on LE and BR/EDR which ends by its timeout, if the
+   inquiry follows the scan. The set of a train which has no socket
+   anymore is not enabled again.
+ - A set whose enable command gets no answer counts as advertising, so
+   that a discovery pauses it.
+ - socket() needs CAP_NET_ADMIN, as connect() does.
+ - A signal ends the wait of connect() with -EINTR, also without a
+   timeout of the socket: a restarted connect() failed with -EBADFD
+   although the train started.
+ - Subevent data which the controller refuses is not logged as an
+   error anymore.
+ - The experimental feature is a patch of its own at the end, so that
+   no socket can be created before the checks of patch 3.
+
+Known limits, the first three as before this series:
+ - If the disable of a pause is cancelled or times out, but the
+   controller has run it, the sets stay disabled.
+ - Set Advertising off which runs during a pause is undone at the
+   resume: connect() fails with -EBUSY until it is sent again.
+ - Advertising can stay paused, and connect() fails with -EBUSY then:
+   after a discovery with privacy which ends by its timeout (the set of
+   a running train stays disabled, unless an inquiry follows the scan),
+   and after a reset or the close of the controller during such a pause.
+ - After a power off between suspend and resume the controller still
+   counts as suspended: connect() fails with -EBUSY until the next
+   resume.
+ - A train which the controller refuses to end stays, without its
+   socket, until the next suspend, power off, reset, Set Low Energy
+   off or close of the controller; its set stays disabled after a
+   pause.
+ - If the controller terminates the advertising set of a train by
+   itself, for which the Core gives no reason, the socket is not told.
+ - With privacy on a controller without LL privacy, the set of a train
+   keeps its address past the timeout, as an advertising instance does.
+ - The SoftDevice Controller of Nordic refuses LE Set Address
+   Resolution Enable during periodic advertising, which Core 6.3
+   permits (Vol 4, Part E, 7.8.44): Start Discovery fails with Busy
+   while a train runs, unless address resolution is off.
+
+Set Advertising with a static address fails on set 0x00 without this
+series as well; the fix is a patch of its own [2]. So is the fix for Set
+Advertising which does not come back after a power off or a reset [3].
+
+Tested with pa-tester, which I will send for BlueZ once the socket is
+applied (until then two Read Exp Feature cases of mgmt-tester fail, as
+the list has one more UUID), with the other testers, and on an nRF52840
+with one and two advertising sets against an ESP32-C6.
+
+[1] https://lore.kernel.org/linux-bluetooth/20261227102623.3485585-1-rolandschober1968@gmail.com/
+[2] https://lore.kernel.org/linux-bluetooth/20261228081652.294075-1-rolandschober1968@gmail.com/
+[3] https://lore.kernel.org/linux-bluetooth/20261228075744.257774-1-rolandschober1968@gmail.com/
+
+Thanks,
+Roland
+
+Roland Schober (6):
+  Bluetooth: hci: Add Periodic Advertising with Responses definitions
+  Bluetooth: PA: Add periodic advertising sockets
+  Bluetooth: Keep other advertising off the train of a PA socket
+  Bluetooth: PA: Set the periodic advertising data with sendmsg()
+  Bluetooth: PA: Add Periodic Advertising with Responses
+  Bluetooth: MGMT: Add the PA socket experimental feature
+
+ include/net/bluetooth/bluetooth.h |   63 +-
+ include/net/bluetooth/hci.h       |   59 ++
+ include/net/bluetooth/hci_core.h  |   14 +
+ include/net/bluetooth/hci_sync.h  |    6 +
+ include/net/bluetooth/pa.h        |   61 ++
+ net/bluetooth/Makefile            |    2 +-
+ net/bluetooth/af_bluetooth.c      |    4 +
+ net/bluetooth/hci_conn.c          |    7 +
+ net/bluetooth/hci_event.c         |   76 +-
+ net/bluetooth/hci_sync.c          |  191 ++++-
+ net/bluetooth/mgmt.c              |  163 +++-
+ net/bluetooth/pa.c                | 1227 +++++++++++++++++++++++++++++
+ 12 files changed, 1858 insertions(+), 15 deletions(-)
+ create mode 100644 include/net/bluetooth/pa.h
+ create mode 100644 net/bluetooth/pa.c
+
+
+base-commit: 0c7c851510a20a7151e0df64861ed380f17e07dc
 -- 
-2.25.1
+2.47.3
 
