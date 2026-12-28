@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475265;
-	b=h0UznVECRTI1XmrsHrU9qRDBOP8NZDVkWO1GrITxzWIoCu9c29G17+BN5nxSFjs3uYxy
-	 dx2OBP1l9fsaWDJFXFr/FThFzAtstZqV4L7AV/VNyFleKsWBS/P8hStYRW2kAuRFJ9Y7N
-	 taC0BY13pKWeLOlQK8ZFl+19N2/PEDI4sK+fWO/uV2MHBBN8rz/Rgf8s/n80Q+cT1TLB1
-	 bBgdpKY+aFtBpwyEgh3m3sn4aeLR4arq5xdz+tcpJXCDSNPoyhrzP4Zp4F+gfTbHT+gWm
-	 pmheEiaXZw9Xox+hZxkkRWkhH8OYjb5Q6Pd7q0Q61aGD4xeC2RWaILYmQRSuSn/ZGjA==
+	t=1798475298;
+	b=5A+Kuh4HjRlcy8BAuoiJOiWnIrFYuSkQqUvm5hkm3K1+tH7X62qVT6ee79lLlP1Vn9oz
+	 Int57KySP0oBR9xKD4oAU9cPUfap2Mwho9PC1zA7copKNVK7kruBIEJSqoqvQMBnvo9HX
+	 BSjNAIm9vYv0Fiprh99IEoULwOjXgi1ED68gbU2Pw4uwMP/KHX66/4XgYmjU6t88BXovm
+	 HGc9z/ELgIDHsKakDVG7tuERCPForiGeo1/4qYgof2kP4a+EuHVayxxZf1gakpe1c2TJB
+	 UOC3xRKfsEWZ7X7A1GBwm4LIAMo2M6TOx751iZ9kozWKKHLcS8n3TL7/qBjmFcyTh0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475265;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798475298;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=DQHcHP5Q6/rfB3BKHDIF5WM8c8InOKUV58TWpp0rSOo=;
-	b=LTdBu+YNdazlnfJVe7B2XK7/JebBC6S/ZrJCcCAbjo9wCjoOgRsU6A7sYToiHAiaMPoE
-	 YseVB1mDK6v15S3KG6Lsrn/VIlQcyCKBAaI+P6bTKtru+Gy4H70iNZa3OPr8u0aZyx4YL
-	 nrq6HeS0PU4W3joz2x3dzEoztJmMlMGVwpfoMDsGoAEwgzhCUwQz9ntHtLMSMQ4w8oFcE
-	 sM+s4y8IqBzJA5B7kFYjMYckqK0FobyTRUSoL8GCr7mbn8lUHXBbqK0rodVea9lvPkYnS
-	 hA1XfUXdpindGyAULVAtMKeEEb/7y1sXB0lW93a+gESroFdrh+sszJ39PtIaXew0yFA==
+	bh=okaEK4PpeK6NFJeodNbqtJLbDxxy4yXR274tu3ym/l0=;
+	b=dp9Kh13ZFJ4Nig5uwQ6Y4gRgnt85uPieVqAUVdPCUty3iKF1hKJjJiCKcz67R8dvVCSF
+	 sDqNp2JjaMt5eM5qAMc93A64y7Q6TNKfeXRut8+ERrBt142v5kxX+QAaFFVN1hIFg2cy1
+	 173Oc+4lANg4y4BwowJJ+ozSvKziVB7bFj6CCaywwqbTPKUCVVMfm9ubYljEKTcZSeEyU
+	 +CaBXuz8t06EH19CjOTS0I9Pfg2Xz1FqQ3Hhf7WsU0ShNVDyClAR2z7z49ho5AG970a0o
+	 Yc9Ow+HamrBefaDVj5NeTujtAcXzlK0/4PvCho+zswFsHUcGph7epjkO+etFQM7gj1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XueZpGpx;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nX5fWNRQ;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A049606A31F;
-	Mon, 28 Dec 2026 16:27:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A049606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F633606A31F;
+	Mon, 28 Dec 2026 16:28:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F633606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XueZpGpx
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nX5fWNRQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=DQ
-	HcHP5Q6/rfB3BKHDIF5WM8c8InOKUV58TWpp0rSOo=; b=XueZpGpxi595rhnfdk
-	nKvVK3tVVq62hhAEOmFVUDdZliLfKZib2Swf+nLWiBHLifnZpjNlknf4MhzRFBpW
-	tDTH6HPEmpgiOqchiL4BKNMdqN1UUqiBL2AEUEpxDoigHEWJMSE2r9tMEfdpVcLE
-	jsXM3rfpD22riS0Om60vgSg8g=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ok
+	aEK4PpeK6NFJeodNbqtJLbDxxy4yXR274tu3ym/l0=; b=nX5fWNRQzX7XqAzVWg
+	9Am688ls6LI9r5aZ5qJq2wEkDwrcidhZUbEbSdMvZwpb2WOWQu3d6NAeacKwIEhp
+	C311Mm72TUytwIvwtC/izXod8QHXRatUN92hSjBWbQ2TRsq9R1GQj61EkPAmrz5h
+	8qjHb8vVEWUzDKh1mpbteXHd8=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wDnb17wjTJrgg+fRg--.28227S2;
-	Tue, 29 Dec 2026 00:27:29 +0800 (CST)
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3N98PjjJrWS8KRA--.21068S2;
+	Tue, 29 Dec 2026 00:28:00 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: brgl@kernel.org
 Cc: marcel@holtmann.org,
@@ -53,9 +53,9 @@ Cc: marcel@holtmann.org,
 	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 2/3] wifi: ath11k: use kvmalloc() for the TX completion status
-Date: Tue, 29 Dec 2026 00:27:28 +0800
-Message-ID: <20261228162728.6696-1-riverzhou2000@163.com>
+Subject: [PATCH v2 3/3] Bluetooth: hci_qca: apply two pending upstream candidates
+Date: Tue, 29 Dec 2026 00:27:59 +0800
+Message-ID: <20261228162759.6710-1-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <river-v2-10-wireless-cover-20261228@163.com>
 References: <river-v2-10-wireless-cover-20261228@163.com>
@@ -69,61 +69,69 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnb17wjTJrgg+fRg--.28227S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7uFy8WF15WrW8Cr1rJry7ZFb_yoW8XF48pF
-	Wjgw4qvayrZF4xXFsxJFs3CF1Yqa1fta97urZxKay29r1UtFs3t3Z8tFy7XFn8C3yUJF1U
-	ZF4Syrn8u3Wjqr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UWc_-UUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xEHC2syjfF3YgAA3G
+X-CM-TRANSID:_____wD3N98PjjJrWS8KRA--.21068S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7CF1kuw4fZrykZFyfJr4DXFb_yoW8ur4xpF
+	Z5Was3CF18XrWxJanIya18XFWrC3Z2q3yDCrWDW3s3Ar4YqryYkr95AFyFqFW7KFWUtrW2
+	vF1kXryrCa1UKr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07joJP_UUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BAPE2syjhAG6QAA3I
 
+- Reset the in-band sleep state on power off: stop IBS work/timers and put
+  tx/rx IBS state back to asleep when the controller loses power.
+- Break endless crash and recovery loop: flush hci tx, rx_work and cancel
+  error_reset before retrying BT power on.
 Signed-off-by: River Zhou <riverzhou2000@163.com>
 
 ---
- drivers/net/wireless/ath/ath11k/dp.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ drivers/bluetooth/hci_qca.c | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/drivers/net/wireless/ath/ath11k/dp.c b/drivers/net/wireless/ath/ath11k/dp.c
-index be65d73b9..45602ec2d 100644
---- a/drivers/net/wireless/ath/ath11k/dp.c
-+++ b/drivers/net/wireless/ath/ath11k/dp.c
-@@ -1040,7 +1040,7 @@ void ath11k_dp_free(struct ath11k_base *ab)
- 			     ath11k_dp_tx_pending_cleanup, ab);
- 		idr_destroy(&dp->tx_ring[i].txbuf_idr);
- 		spin_unlock_bh(&dp->tx_ring[i].tx_idr_lock);
--		kfree(dp->tx_ring[i].tx_status);
-+		kvfree(dp->tx_ring[i].tx_status);
- 		dp->tx_ring[i].tx_status = NULL;
- 	}
- 
-@@ -1093,10 +1093,10 @@ int ath11k_dp_alloc(struct ath11k_base *ab)
- 
- 		dp->tx_ring[i].tx_status_head = 0;
- 		dp->tx_ring[i].tx_status_tail = DP_TX_COMP_RING_SIZE - 1;
--		dp->tx_ring[i].tx_status = kmalloc(size, GFP_KERNEL);
-+		dp->tx_ring[i].tx_status = kvmalloc(size, GFP_KERNEL);
- 		if (!dp->tx_ring[i].tx_status) {
- 			ret = -ENOMEM;
--			goto fail_cmn_srng_cleanup;
-+			goto fail_tx_status;
- 		}
- 	}
- 
-@@ -1107,7 +1107,14 @@ int ath11k_dp_alloc(struct ath11k_base *ab)
- 
- 	return 0;
- 
--fail_cmn_srng_cleanup:
-+fail_tx_status:
-+	while (i >= 0) {
-+		idr_destroy(&dp->tx_ring[i].txbuf_idr);
-+		kvfree(dp->tx_ring[i].tx_status);
-+		dp->tx_ring[i].tx_status = NULL;
-+		i--;
-+	}
+diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
+index fda05b040..9225c95d8 100644
+--- a/drivers/bluetooth/hci_qca.c
++++ b/drivers/bluetooth/hci_qca.c
+@@ -2087,12 +2087,18 @@ static int qca_setup(struct hci_uart *hu)
+ 		if (retries < MAX_INIT_RETRIES) {
+ 			bt_dev_warn(hdev, "Retry BT power ON:%d", retries);
+ 			if (hu->serdev) {
++				if (hdev->flush)
++					hdev->flush(hdev);
+ 				qca_port_close(hu);
+ 				ret = qca_port_open(hu);
+ 				if (ret) {
+ 					bt_dev_err(hdev, "failed to open port");
+ 					return ret;
+ 				}
++				flush_work(&hdev->rx_work);
++				if (cancel_work(&hdev->error_reset))
++					bt_dev_warn(hdev, "Cancel hardware error 0x%2.2x recovery on retry",
++						    hdev->hw_error_code);
+ 			}
+ 			retries++;
+ 			goto retry;
+@@ -2261,7 +2267,22 @@ static void qca_power_off(struct hci_uart *hu)
+ 	 */
+ 	spin_lock_irqsave(&qca->hci_ibs_lock, flags);
+ 	set_bit(QCA_IBS_DISABLED, &qca->flags);
++	spin_unlock_irqrestore(&qca->hci_ibs_lock, flags);
 +
- 	ath11k_dp_srng_common_cleanup(ab);
++	/*
++	 * The controller loses the IBS state with its power and comes back
++	 * with both sides asleep, as qca_open() assumes.  Stop the IBS work
++	 * and timers, drop what they queued and start over from there.
++	 */
++	cancel_work_sync(&qca->ws_awake_device);
++	cancel_work_sync(&qca->ws_awake_rx);
++	timer_delete_sync(&qca->wake_retrans_timer);
++	timer_delete_sync(&qca->tx_idle_timer);
++
++	spin_lock_irqsave(&qca->hci_ibs_lock, flags);
+ 	qca_flush(hu);
++	qca->tx_ibs_state = HCI_IBS_TX_ASLEEP;
++	qca->rx_ibs_state = HCI_IBS_RX_ASLEEP;
+ 	spin_unlock_irqrestore(&qca->hci_ibs_lock, flags);
  
- fail_link_desc_cleanup:
+ 	/* Non-serdev device usually is powered by external power
 -- 
 2.43.0
 
