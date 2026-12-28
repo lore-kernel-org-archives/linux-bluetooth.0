@@ -1,89 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798424697;
-	b=FQETHI4dMw2mmf/lT5H/ybvYQf5ECiCEp6yTtgdwC0ovyPPqgh/Fk4+MQCMz+Fojy5SR
-	 mqllNgu0ReuBHqnp0FfzlYud0gzFSATbXTyZ1FiPkN3d/2P/uoY83rHGK1I8e9E4gW1Ha
-	 dKNENK1pcpOtIer9DFcx+a6oRAranKbiv/b7pBWfl/zIiuxSdZUjVIxhKunj1KOKc8koM
-	 dWHlmVSbwu83eXztrnsXGobuS7Z3IP9NKU2zRXXt69nyhkSdYMCr/jej7fFYz7OdoDTgm
-	 vEKUZ+rpBwfDfF28COyCxDO7F2h/e3doGtzarL40+7L159X8Qkb7G+ndrJsn8ALvnwg==
+	t=1798435711;
+	b=Lo6JYQyAKQ8MBfbMnqbPjrGPRVnume3NiabqEvgqSvKV3aLw4WoJs7O+lyZ5XU/k14CA
+	 pzSYnB34H8/JGtRxcnAFP+PzdeN6UPbMBJl2rS/b4zZ5/thZ2s5BmwZZmZYsX/Et9YfVi
+	 5qlMAF3V0fcSnrFQzRkoEA4YJgrHYBZcph2KxRRAD8rxbpxalsjwMmx2pIYHWPTnx0had
+	 iI8VG1fPfFCfbX9p1uACZBwfxaU8Fb2EacNrohKEEavFMSpa2EVbBVL59YeQFog0gA5iJ
+	 27SRHpfZ/MTP5s+hlJ2yssR4akCrjfzJKtNTffclBHU06c8NHcRgIC9Zn3/13HRv9dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798424697;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=T2Itzmsho729WWqVjC/2ICFW/zqelmJrJOKeI/q0elo=;
-	b=Qn7mEuIFuV/HPa5vNABn70CFvPJhCNu8dAM5uesH7UmTIq0U/+oiLgesgW3S7I8MpkB1
-	 dAMJ125WT9u5z9BFRizMne0lHpPMZdtDAZL/WZSPdWced/4KQ1iREsYDGPkdD7mpILS61
-	 VKTq8DnSrtkOjKKD9LaSzzrZkeP+CUOpIZUaFYHyChYCODsiyfzmID3qC0H5YOoTMXXwn
-	 szpJbutIzgogQv5qEGoK0AcpvpYkibmN8k6zzALX+ZnEV3caIW0dBm6K2lGxmFtSU8Tgb
-	 Bb/18duU6juN62Ny83qxajjWrWkT93sbTAv/RR5qdAciaalGrgpY9XUJS4lo+st2SZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798435711;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=3p2TZauFndMMlN7qiHFudkD46MQzLammJc08KgJWdDo=;
+	b=WM/xYuS2mulnOy/a07rc5jG1XsA6EuARkJQ1UXg4VPq9R/YfyX0s8jUCWT8WWLphQdqL
+	 W2IbaME10QkC7kEiOrh58yTuTUenk8eJsIeQcD+MIaxhLQMWkWUWPCsh8sV+dirJkekEz
+	 fs/mwZgO46JElbIlulzdAyL8ZI1H38sVYkyzX0o5MTy2fezhEn8D388eO/Aj2Op9raXQr
+	 3RggdszWssyN7KdCi8mnn7k5F4Z6XLwQHWkUwUbsf46aTUdCw7U6HZRPfINZGMCvkjha3
+	 29O5Wvf45SeK7tBQW6BIDTjxEW4NBrAw0vpNBLfgQmAdV1EXkTUsgCRlQDhMYZgFSgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="i/ai0jlQ";
-	arc=none smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="kxM/+ElN";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MxdhV749;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 368CB606A685
-	for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 02:24:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 368CB606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B207A606A682
+	for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 05:28:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B207A606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i/ai0jlQ
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-55eafee7931so70290051cf.3
-        for <linux-bluetooth@vger.kernel.org>; Sun, 27 Dec 2026 18:24:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kxM/+ElN;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MxdhV749
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS3pO2n3069298
+	for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 05:28:29 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=3p2TZauFndMMlN7qiHFudk
+	D46MQzLammJc08KgJWdDo=; b=kxM/+ElN8cfoOGd9rl8TN9/n2XRJaj2S4Sz2ZO
+	RsnOqplrFNxAM/SVvPfpsfynEiq8/6Rtvi6vXP3kXjun/fEiFqGKaNuIbztmif/i
+	qhkFY0z3xJGQDLtvyyZxHiUqld0Iz47pE1HHIOVULUgvMxTmtvGFS39zFaI/BAFo
+	OwC6dj2Hbl5AyfRaszIqS96erxUKt+Y8nCDSArgY6BQJT/eYN3PLqpzD1KRxgZrx
+	sjFDKFtsKn0TlhVU/2DiETw800yezKaLlUd7mYl0ixnTRCKHl+OI/M0usTj75HBX
+	8/20MQKMn3kLqNEF83orUd8aiqWZkctDuLf7SFEwPFktht4w==
+Received: from mail-oa1-f70.google.com (mail-oa1-f70.google.com [209.85.160.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt4k6c3ec-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 05:28:29 +0000 (GMT)
+Received: by mail-oa1-f70.google.com with SMTP id 586e51a60fabf-45f00527132so1023427fac.0
+        for <linux-bluetooth@vger.kernel.org>; Sun, 27 Dec 2026 21:28:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798424696; x=1799029496; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=T2Itzmsho729WWqVjC/2ICFW/zqelmJrJOKeI/q0elo=;
-        b=i/ai0jlQOmOYdXPbE5SXRH7ylNapMd//W9MY+x5PI+OviGGo796DjWUG7HmSGyU4IR
-         c5n29L0N3HX9SNlCYNMbfupTuYOso4BMY9PV0jcgfnnk1j45nRxEZoVIi8aeiHxGTAHU
-         X5txc1Kx0nhoImqbV9SDnWJxtOaiA2uJI4KXWT8b+qrYaChAhogPCtZN35+WCPIg+JwO
-         5jkYLEy28K3Yy1Wiuhir6pB4stHjlHPPmSFUPhOetC59WSI2M1PcJkEptazUXUL/5Y0m
-         090MFtyLQFYv4FQ+k6nVM3feOCPTxIauqKeSPC5OHQ+Vn+SRJBoYHfmb6ERFt++qQfkz
-         h8SQ==
+        d=oss.qualcomm.com; s=google; t=1798435709; x=1799040509; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=3p2TZauFndMMlN7qiHFudkD46MQzLammJc08KgJWdDo=;
+        b=MxdhV7497zZQN+bTGxAj8AEiSRuMc75134lQsxf8SPeTqvLVjXqWGzCUCyWmsgnBnJ
+         KsPph+QXGSl+jp5yc5xddaJI7qW9toDt1/LN39K4sb+3HoFasTuEN3LoK3mpkd2lhXHF
+         yX4ucDpdhkYQCfaBf+pbX+U2RLozuz4FiKG5aCCxUXL0rV1owrjhY/AQB1ULyPE8W7QU
+         AeK/eOiz/N7xhy7g5MKb3WOiP3+kMFH8bH8LRFbPR4H1Wfj/zBQGDX+dtdsBi9J66UW0
+         wxAxKjED2alDwPsUmO+SceZRq8Zbg1qR8l/1mEpC2knHYhAJECRzM6R2RDZa12CZ4Pmf
+         YGlQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798424696; x=1799029496;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=T2Itzmsho729WWqVjC/2ICFW/zqelmJrJOKeI/q0elo=;
-        b=gtj4A9XKQcSw6axxbJPaJ3/iFI5qYxyfUPKSfjS8mf4nU3x1YrnDn9nFAUpDl8oN0w
-         Uh+6FZ8ZerJPKh9UyFkgecBl3qpxapMj/6O/V9hEQVKLLdyv0i8XrVsBMCuX1Kr0I88O
-         zAgvBK7J+0XoxmVN29bLt29v3WHq6OgZ14ltJFYNtpUX7GZyyG9CqfXer1wp9I/tgsR2
-         Tgqnrb92jlp+m8uobgc6yMEVqCTas/n+ANqeAlKJ+SjMnPaWZfQJgVxULtW0iTmieDBV
-         xhGnySIt3QSnxRuSbpBXWES/rFt0yyCNwbxnUqIOxLc6Ue9RXILg3KovENQin3udYtCs
-         WroA==
-X-Gm-Message-State: AB4q+uGV/hf2PACt4C83N3I6NIT3Ex0WjxYjNlcMU0NOk09RBMt2WlcS
-	655v3J7hIfktajUd0W3oV4WsI4l/vO6VLw/QHbABga2cITs0v2rZXbKSLZfJVnwr
-X-Gm-Gg: AZFdTZdypKXMTBIo8YkDcBykLoaYcgvn1D538dIDB3KhloNkaNi58HBefJ1aNJj5cnV
-	eFIi+OdObx38KOGGEx4fNJiycFuV7TZiCM25gNACRHeSYrewmO79wiqmSkYGePwcLXIQo9uYWZY
-	YfSbqzycOZ9du3klTxMGQMd4B/tunM+d1Jlmoht/o87otWTMaTT9p2XZhodlkaD+U1Qqqf6tQhg
-	VFFyeiVMSYuZ/nQAdM9ADFb/EprdQq5XBHU+40qWp9Yr6I8+eSwSZ744qOG9jv0zBkUvYoOwPeJ
-	i5ZMRdhtc3gUcP2303NfqgGp9bMD/wUqLzrhudykRUz1zA7d9wNybLg/4e8+soKfbp+CeqWAF51
-	ULsr9udx3ou6wqLm1V81ns5ofZMw4lIrFRFTyDI7xgsZz3uqUOEsrp66XnhzCyjnY5ebMbN7FV+
-	7iDv0k1L/cKIQzmpM41sfWD6iUglnotAm0Sa9jzdTsNjIV2zjUJUAmjlEHXxdiQce2NJMAzibiK
-	MnGsFr+Hw2jT+e9BBKi4InUTqlegS7EnPrwP8xwwZfxNDKUsSopd8CuPJtCEyBHo6KGu/T29G+h
-	QHOduh/vLh4qcS95fo9ZVY4e6mMtBkpSP1rcRZEkBzL7kmllSJjOWXTxQj/X6U4xHejo
-X-Received: by 2002:ac8:5989:0:b0:560:50dc:669 with SMTP id d75a77b69052e-5608f4d7d86mr337649351cf.37.1798424696193;
-        Sun, 27 Dec 2026 18:24:56 -0800 (PST)
-Received: from MSI ([66.24.173.218])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56088dd424fsm158019581cf.3.2026.12.27.18.24.55
+        d=1e100.net; s=20260707; t=1798435709; x=1799040509;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3p2TZauFndMMlN7qiHFudkD46MQzLammJc08KgJWdDo=;
+        b=HRTBpL4n6hGbJ0W7jOJ9V3UBm3dyqxbRnBPNwyal0S4KkvfVsk8woMXJ89HZOHPpTo
+         t+2AxyK/6IAF7yrDXKHIVahlxyk1c9ual5o8tQHRgvqNiWfCLhw3nYYlU4UC0QAgd+uY
+         Z06G1+86NqFiAGIJNUEc8dCGOelVMqCPor6v6PrDI6j5VuCFwnby+HSkBJY5LCJlEhym
+         R21kbjyITNZhYhTLVFJis2UTRHTWr5Ppgy3uYq9sranT2e1S6qcue5vM/AwxyaLkkYne
+         XLdIk/s7a2zx7pwok3Sxc+yqqoMTmSaKUWK8lkOeTjHWFlD8B2LDT95I+uw04PabtrMP
+         ErhQ==
+X-Forwarded-Encrypted: i=1; AL+hErE2OuzrlE/k322yWdBGGrkkQYXBJUAqhyhHOTCZddJgT8lL2RlZxtjj6ClmA5dkLPzE4gDAoAV7fia+dwzCN2U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFhHIhhNpc4bZtjz+QV4Bpbw9R8rYCG6+cTkgCEM890KrquzerX
+	t4QeHPP0J2EPVg0QEPnTzxqcEGjBaBbhI7fq2hIgoRfwJLbiUd7Ko1qVDgNIgRlUpp0ePyDinDo
+	Z9z02Ij+NCtOEiBE3zkdvSOQRKHPh2EArzShnyNFXD+LLCQroTGN61lraQP3Idn8j2Y30MOw=
+X-Gm-Gg: AZFdTZecn+smNJ7/wBV3SPUM2XsUguuBZMPRi+O3qveWGpJwps1mdDDQ3aXlsxpxRJK
+	jom9a4m2mEm0+YEPGpd3Il5FnqH3+a0EezIlnGHMNxC8YqFWbU8QbKHhSIOh002ehqXk0vejT32
+	3j0EyeQ3pbz7YYqPhEZZECUi4ClKlDJaDH7HPW0ENT0L+dzO1sKGn69hg7MYz37Mf78vKr0w4M+
+	Lp+Jd0wsSiAZs1DGDleZ9aFwQBgh2Ax9M5/R3cH4UXrp2RCBKzJCylIYKRV8B6YMEmlXqbllVVw
+	DUw0iGmIMhb8mPP01C+owgMdKp5d1gkiqub7oiFKwQ8VI7nUI2fWZBhLM0gMPwq3hSf1D9fGQzB
+	cXPy+PcMO143Jcv0JvakofMrsqqy8ZEj+v41IDR6dQPvTqYXae21yIQgZn4vwcVrGg9ejOPgV0J
+	q9RmvFvKRo9HSBHikBzMdI620mOkQ4gTE=
+X-Received: by 2002:a05:6820:3383:20b0:738:33a1:8a01 with SMTP id 006d021491bc7-73ac3381e51mr16098906eaf.1.1798435708767;
+        Sun, 27 Dec 2026 21:28:28 -0800 (PST)
+X-Received: by 2002:a05:6820:3383:20b0:738:33a1:8a01 with SMTP id 006d021491bc7-73ac3381e51mr16098893eaf.1.1798435708307;
+        Sun, 27 Dec 2026 21:28:28 -0800 (PST)
+Received: from hu-zijuhu-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6735cd86sm20971747eaf.3.2026.12.27.21.28.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 18:24:55 -0800 (PST)
-From: Michael Tokos <tokosm4@gmail.com>
-To: linux-bluetooth@vger.kernel.org
-Cc: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Michael Tokos <tokosm4@gmail.com>
-Subject: [PATCH] Bluetooth: hci_event: Prevent premature disconnect during legacy pairing
-Date: Sun, 27 Dec 2026 21:24:07 -0500
-Message-ID: <20261228022407.321896-1-tokosm4@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        Sun, 27 Dec 2026 21:28:27 -0800 (PST)
+From: Zijun Hu <zijun.hu@oss.qualcomm.com>
+Subject: [PATCH 0/2] Bluetooth: btusb_qcom: Use driver-local devcoredump
+Date: Sun, 27 Dec 2026 21:28:18 -0800
+Message-Id: <20261227-btusb_memdump-v1-0-52cb5329ed32@oss.qualcomm.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -93,58 +114,65 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAHLzMWsC/yXMQQqDMBBA0avIrBswoyj2KlKKMROdQlQypgji3
+ Y26fIv/dxAKTALvbIdAfxaepwT9yqAfu2kgxTYZMMdKI9bKrFHM15O30S+qLLTDyjVNbUtIzRL
+ I8Xb/2s9jieZH/XpN4DhOfrGmTXEAAAA=
+X-Change-ID: 20261227-btusb_memdump-431f26f997d4
+To: Marcel Holtmann <marcel@holtmann.org>,
+        Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Zijun Hu <zijun_hu@icloud.com>,
+        Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+        linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Zijun Hu <zijun.hu@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Proofpoint-ORIG-GUID: MbyEKXB1U96005tMo2PVln9DJJpJvh9N
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyMCBTYWx0ZWRfX5vBRHSfEvt7/
+ EF1ivO7AYTsxTEBlPE5ycqvHIFa04ZuJaLpmCcK4FzhoLZmyR448Wwp06EEDedAN27ptS+l/0mY
+ 5gcwEcf7HrLw8FdoEMThJmNY5rIdVQ0=
+X-Proofpoint-GUID: MbyEKXB1U96005tMo2PVln9DJJpJvh9N
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyMCBTYWx0ZWRfX7KG5mFNoV6q8
+ mdMpw4m45tLAzByZ+6Z+7+MwXP5akEAMb8pRKglL5Y6VWxdK5iUhXChEEPCvnBZ0SK+kNi4kWQZ
+ K1F/t7JjpN6496s4uDzMLbFBBfXVfyiNM/gq5l7mzH42TlMDwsWm4jVE3DoTD1qNdvLxKARi7j6
+ YS6LQZeY7mnCJz1TZ9BRHrOMXYjzIKmoEqqFtBg+DOTeooM4THpEx6OZ83JKIuY9xYazL0CApkE
+ bLFxs4sXhO0AgKqdnmh61yG6BjjbKZ0bqsZFzgEfIHtj3P5Jq/MKF1q0BsHUYNt2s5Lc9uEq38f
+ FUAVgWvK41ISzQTcmVayWHeaK029jo0veTWPY5CgrT4JZftSH4lKJnKacFo8gVOdWwhJnX/rUce
+ QapohQ6ZuOLB6giiPG7Xfx94dEbKVks+fEwKDjwfRBHaOgvheWZbdFiKNtzCJLCX96udCatkc0P
+ lvfYNYpIABcNepUPa4g==
+X-Authority-Analysis: v=2.4 cv=Nu9E4MdJ c=1 sm=1 tr=0 ts=6b31f37d cx=c_pps
+ a=nSjmGuzVYOmhOUYzIAhsAg==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=kw5KG7rRAv2t7fhY3FcA:9 a=QEXdDO2ut3YA:10
+ a=1zu1i0D7hVQfj8NKfPKu:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-28_02,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 suspectscore=0 spamscore=0 adultscore=0 phishscore=0
+ impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612280020
 
-A Link Key Notification may arrive before Connection Complete during
-BR/EDR pairing. Calling `hci_conn_drop()` while the connection is still
-pending can schedule immediate disconnect work.
+For memdump, btusb_qcom handles it in process context after it enters
+the stack. This series implements a simple synchronous driver-local
+devcoredump qhci_devcd_*() to fix issues and clean up memdump handling.
 
-This issue was observed when pairing a Zebra TC7-series (Android)
-device with a Linux peripheral using a legacy pin. Attempts to
-reproduce the failure using other Android devices were unsuccessful
-during testing.
-
-Commit 3d7a9d1c7ee251a04095d43eec5a3f4ff3f710a8 ("Bluetooth: Don't
-trigger disconnect timeout for security mode 3 pairing") addresses
-a similar issue by setting the disconnect timeout only when the
-connection has reached the `BT_CONNECTED` state. In the case
-of an ongoing pairing attempt, the successful/failed Connection
-Complete event ensures appropriate timeout handling.
-
-Apply the same approach to the Link Key Notification event handler
-to avoid triggering premature disconnect work while the connection
-is still pending.
-
-Signed-off-by: Michael Tokos <tokosm4@gmail.com>
+Signed-off-by: Zijun Hu <zijun.hu@oss.qualcomm.com>
 ---
-Tested on Linux 6.12 and latest master, both before and after
-applying the patch.
+Zijun Hu (2):
+      Bluetooth: btusb_qcom: Implement and apply driver-local devcoredump
+      Bluetooth: btusb_qcom: Simplify memdump after driver-local devcoredump
 
-With this change, the Zebra device successfully pairs with the
-Linux peripheral.
+ drivers/bluetooth/btusb_qcom.c | 665 +++++++++++++++++++++++------------------
+ 1 file changed, 378 insertions(+), 287 deletions(-)
+---
+base-commit: 0c7c851510a20a7151e0df64861ed380f17e07dc
+change-id: 20261227-btusb_memdump-431f26f997d4
 
- net/bluetooth/hci_event.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index 31cbb4031b91..d68767a8baf3 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -5360,9 +5360,11 @@ static void hci_link_key_notify_evt(struct hci_dev *hdev, void *data,
- 		goto unlock;
- 	}
- 
--	hci_conn_hold(conn);
--	conn->disc_timeout = HCI_DISCONN_TIMEOUT;
--	hci_conn_drop(conn);
-+	if (conn->state == BT_CONNECTED) {
-+		hci_conn_hold(conn);
-+		conn->disc_timeout = HCI_DISCONN_TIMEOUT;
-+		hci_conn_drop(conn);
-+	}
- 
- 	set_bit(HCI_CONN_NEW_LINK_KEY, conn->flags);
- 	conn_set_key(conn, ev->key_type, conn->pin_length);
--- 
-2.53.0
+Best regards,
+--  
+Zijun Hu <zijun.hu@oss.qualcomm.com>
 
