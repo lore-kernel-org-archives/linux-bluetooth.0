@@ -1,89 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798494361;
-	b=eKngG26Gin2UBXcem7eGQuj6wqtYmHC4SLlC53urJkuhXi4qik5ZCZ3niUPnfxpxu3UI
-	 OU3qUuG5yfhz9UYwHqrEUVDIANOkPmefu0FNzAPXc+wNZwLk9+CGzJIq+POOaKRvX3pFA
-	 mRzKo13utAgXrmy9UIHJi2r1z7EpuuGDCEPmG/sOgeN1uw0VCE+UfMJUFdhwvgqeka581
-	 MiF5hlawuZSs6pNIudjc0r3as80rs5JOQY8QxWl4a8gy5d9ijKtdZp8wNGdHkkMi9h73S
-	 YPSunPzYbRMR4V3vGpOF+CTWggx0Sjf/b4K2sEMsTECrub06u5aNV+AOs6mJqTRHeCQ==
+	t=1798495095;
+	b=A0IvATbJ9NRHj7cG+U3oYTvXE/8Yad410+Ol6NMxU2kbm5LHia24BlK6JEE/Kj73l904
+	 +D4XI3bHkaSKCAd6qeNw/EdENaDdIQbK0nvgPXZ2+zoo3RboIbFStwbd2uPA/RQCOfPco
+	 SwC8EG6dXVVc64A30degWVn420jLlbtlKbatKVohne1oHtYEmPkOUyzsBt0KKoDr/n36S
+	 LUH9WDc37gTnaf1WvGIyAHOvB83JC8arfz3HG9PdrF7lH0RH80dfi5LYwwwb0gQa9HF5Q
+	 6JZumsHp41Wa0BP2nVJ7yUQLxXcoWhlDXLjUGGuFnKcwI6HoclN15ZfK705925get6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798494361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798495095;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=A75pFRlWjR1fR3rezbYGCzc2sTjtrcAaLBhFlXGfAYQ=;
-	b=mhZnd9oJhPt1PhJZy/qpLCc1+cWcbJ/ACKzLXdizi8WMxlqqqd7OQ9tsqDYfRyUWxuEk
-	 jl1InkWTYfhiPMDWNBZ9jytVKfIlxNeAjJn6xpRmcN64zST155adzBw99Q02DO21+Uthz
-	 uqQ6lj7+Xi950PVlZkSN8cmEauvGGx5U4uqRZLuWHjpTZrl0QOLQWUFS9Y9qswsRYhTyW
-	 NkUo2GktMYKe7LS0c5fiV2/dAq7lstVnWY38dcrEsyjt9dsCJfalz98Kq+BiP79OLZuaN
-	 j1l65wF8JKbEObhxjv+YwD8LBoeys3D9zkfbRLddasPSfpbc3ULpnZrh2A2jV5dJYtA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=Wk5pZGOCQAdKc9ZmIWcd+XrNefdgzNH2xTtkKnJNz0s=;
+	b=ZW1TgJ3hHSJ31zpd9SD2e3xLEMVY/BSoR4LuO0sEl/2MgZGnzyEdx4XiO/60Hs0ALS+o
+	 2hSLaY8cFuobGw2h+B7F/hMrk7bOxJPpSGAfc5bKB4Qbn6rLrOnMTFfWEzTRbjSa0de7O
+	 /Ahz+2XKncfES4nWf/R7UNi98P6Qsj3Ix2MlU6XocizCerCa8WCXZgOFvzXWI3dS+Tx+H
+	 A5SiovaKwyZ6ExZAeyY5sbP1gzZrt7bdL+CSLzRjDk1JLjXcvmChdFvfPAsaXBQbxXdzb
+	 5wTh/Qwv41Vfzehw2jAEXv4YLs0E433G1KAlm0Zg2QNM0K2pjA3Zq115NSVLnJspSOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EXmTqJ5M;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bHanX120;
+	arc=none smtp.remote-ip=209.85.161.48
+Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED46D606A31F
-	for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 21:46:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED46D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5888606A31F
+	for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 21:58:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5888606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EXmTqJ5M
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4f157907a7dso1517151f8f.2
-        for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 13:46:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bHanX120
+Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-70059e4dab6so2879834eaf.3
+        for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 13:58:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798494359; x=1799099159; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=A75pFRlWjR1fR3rezbYGCzc2sTjtrcAaLBhFlXGfAYQ=;
-        b=EXmTqJ5Mpcg4EwFMIi76bTelfYRZweMBIoPoR+fNtfqS6GYGBEUVcZoKCBawLstj4J
-         jHfy2hOmWsz/VTGkgfus7MmJPfyrz0xayVyYzPlPj5qulutTQEIj6m4n3gZc9QTnwOM6
-         yEmwxvL4/p1cQuUbf28ZDCOSnRWl/vm4aJZWnzA+P0if8/qJ446PO0VxiKu6cmWTiUGE
-         oMfuPXQg4+YwzLVKnBeintq/DaSm7QBxzgLjs/2kofGiE5oz956GUd9QUEUADuI9UHMX
-         ovp0DoYt87bhNeeNM8csFEn7ptcteU0XOkFnMk4LVWg+wcNeDf2dCAq0a0UpGte595oc
-         p9Lg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798494359; x=1799099159;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=gmail.com; s=20260707; t=1798495094; x=1799099894; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=A75pFRlWjR1fR3rezbYGCzc2sTjtrcAaLBhFlXGfAYQ=;
-        b=JzceS5jh8oCmTSPkVre6+5bxkEVVMYohAkDlYgV8aUk4T6L59Z29HXlC2s/e4V4KVF
-         ws08wUFAu6/gVU1pGZz3EWTNFtP2IEFoFXx7GBjwZUJMFXjNfafNUEkF5bwzjAQeBvwf
-         Kq3jMWQMNjal8IS93zEUU60RiwkBs9yfqPuv/voHFAZaONBL4lKMJuQbR0Q4Y0pE3rl5
-         WE+ipDK2ZCv0dsbOzH7c8PLD87KSbN8Uy0Sdb6MxqyhtEQLXgTp5KYNXwZc0BuZ3wo7B
-         HVKSxmFy4Z2zXNOL7jpNTMZb6CPAGK/Xjtue99kwbX+mQmjr5/qwLhhK9mwXZw+lJ1uI
-         29CQ==
-X-Gm-Message-State: AB4q+uG8AeSmecPfdyVmyunR3dxSbW7cPFb8tjA1ZKwWUSo0b7Yietoj
-	3GAhAfKFQ2Plqihx+y+DF9IM9Y59gMWkXsWGgGwEIwpH3ADohZK5WBI5mSLOOcYa
-X-Gm-Gg: AZFdTZdW+1Wjuv292SFJr/2MSZ8m2FjJQmPTXzd1VwAwNMZFL2+2jLiek51nWDJMzFw
-	stcDYlH7/fMJOF57m3JalBX5qeKBCogZvWa3dp0HA2ve/5vDywR1E1dQ2U6PqfFKJyCuNoOXODN
-	mabA7F44FA1g5YXIlyGUhC0wBZ1CPwJvDXYjly3/1I8eF0yt5d+nS/OUbzAO+gcw/O7OjzBXEvB
-	tWl8jUaWG49MaGggWkfD0tQGdkJNEKseKjJ0JAtH0KU4XSGGagutWZdnFrqjOHya4PluQjDe7TU
-	ckFLpzeb9pxBfQf1zWoZ5LQnt2JNq3VtMcM8P8SJ7m1bCcqbSaNDba/c4CEmPEgrCnjMK/KllHa
-	yVyprpgfl/KsRqXqTmUoOkw06j/yrRkwqM2gUV3b5e1HPaGQ1gWLLetnxUlLVT+ydrRCOYbAXLp
-	BoUQe9FVbFEvoXoHz8tAVailixQMrwm+xb9KZep2lvjcY4YgZI5Regz3/M2eZMnTje0kqUBiTpW
-	m4/QeY9ON/aWLZ8qEIvVXn1vP3N9YGejJjm2d5rtLHjECALAd/+tfJEyzK9J9D5678lSUijRwXm
-	QHelUxnN8isnrKW2VkSR7v9A6F9FqX5c4cb2xv+twfGavwVlgNBL9SQpVbePP3pLWm6j5/tSKzy
-	S1u6oRu5t7in3VefCLYTJ5hhHG5nVzg8IJhgecrG8AFKQaogT5L5lUMkgrteq3N94Ct8Yfb8bkR
-	HIbN+JIPLp04ixGw==
-X-Received: by 2002:a05:6000:4805:b0:4f1:348f:358b with SMTP id ffacd0b85a97d-4f1348f380dmr32835530f8f.29.1798494359204;
-        Mon, 28 Dec 2026 13:45:59 -0800 (PST)
-Received: from idlab266 (2a02-1812-171b-8500-e454-1d2a-c7c0-9fc7.ip6.access.telenet.be. [2a02:1812:171b:8500:e454:1d2a:c7c0:9fc7])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1420635cfsm35238498f8f.29.2026.12.28.13.45.58
-        for <linux-bluetooth@vger.kernel.org>
+        bh=Wk5pZGOCQAdKc9ZmIWcd+XrNefdgzNH2xTtkKnJNz0s=;
+        b=bHanX120F0ppYXG/4vJSsM0++dsJ9g9k5IXdMcNVJ4c5APpoL0F/txBV/OBnG2bM3h
+         uxfco8XLs3kJt/HGntqsadPhZKaHxxeA81nujYShbB1t0CHuvIfWDIoVEod4bcVTh6zA
+         uJUUpDVbVmBmUcZUI9ozA0cH3CENwHbmB76l4zBYMITzJwD0w+rI2rj1zLMTdsqvCznm
+         wKctVCOSwET6che3ZsPYFOCARuomktmU7NaMywvOjK6YmYw1aqxgLFwFSEz8TfTxcdO5
+         WpbqBHVkFEK7pEg9lkvm/4izEbKomX6oi/wFXa/CH8FZMmELJb3uE22YIehj1n/6N8n8
+         /FYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798495094; x=1799099894;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Wk5pZGOCQAdKc9ZmIWcd+XrNefdgzNH2xTtkKnJNz0s=;
+        b=VXDkJFuUAnzbLY+LHTJvHS0lQk6TrpyIcinbihpLBMQo8mbGztqMhEZ8WRRcWMTpuV
+         d1jQArI+Io2WZjuT5GSyhtuaxT3fsCq8nwZtfnNk/4Q5B59c0HYZJY6fPy5tLOSqDUbv
+         0VfmBuAb41uE5ngwGdpYRF8dB0ocPQxy9sBqoSiU7NRLl2Jm1bo0JkE6gQVT7fL84S+8
+         cobuyv68o+RFkVtM2jFolgaCqAaRhCvtgUQgS9V5sFZBQFWAimSCICHjiRrqYpKdZF7a
+         65A0nxA9wb7fGbX0tdSUFtSIQhCWgUalF+m0y+wMEnsK1MTepSkst97Rjqdz6cbTSzWN
+         BQwA==
+X-Gm-Message-State: AB4q+uET8DZKOSaH4+S8L6Q8n0xQuaP7YaszEeskIGihvBjEwUjOQCMh
+	O14yCZiSmitTUXSpSDAGe5ZwEss/M9iF85+D8P87In3IYofYSu1Zp1WI/fjFSDRY
+X-Gm-Gg: AZFdTZeh2D+YRZSKIoaNhpn3/rOjr6CuaGppLy/kIy2SKXYnaHgPwSanYmHO4nZ1a0h
+	KXCdQq39lRU+MuiG/M2kZ7L2w2neSfRru84e9WG5wgGsOEKXPMLgx4qVPU4KDOhJYAnBM1mQHEQ
+	yGnjPiOTfdYsCHlv1uQSEySj3FONbvIaqt9UREwiMtWG7paQSkqpg2u7jI8Geh+OJrajH5ymcRf
+	ljW3cjPmpSqt/Of+ekJ1Ygs3jGEsCn9azIHWsTyGIrJFR/CNw4as5pLjfz9F930+3SYHLMlGmE3
+	NgQgW8YGKNuy/dmdsGo1JEhgqYLbx3nECOdYh5PwuGH13KWVKBHHEj0WsHJTnHBVJyRRShDeVNV
+	bF+k90Ju9C/vQ63ChYkFjksN14fo0bdQVnHXR4rhyN3SzwaLAwhfb5d9CGrPhD0GGCL47r2kgMF
+	noW4eQhB9CWTMCKnyG7tormeFuxKPr21FUbAfWDqFCwXbfJjdlN1uXcLxHQNXlk/jff1G1/qtYz
+	bgTd5BssR2jCWDb5ylk7dRGDX1E1rDh589sEP+yBf7lRA+e5TDNn1ff0p3F2T69G12CXLPlkB+v
+	C3XRiY5/CsQ=
+X-Received: by 2002:a05:6820:c7c8:b0:727:90ac:bf2e with SMTP id 006d021491bc7-73ac8921f93mr12505835eaf.81.1798495093664;
+        Mon, 28 Dec 2026 13:58:13 -0800 (PST)
+Received: from [172.17.0.2] ([130.131.199.167])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e683e5a62sm21448608eaf.7.2026.12.28.13.58.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:45:58 -0800 (PST)
-From: Merlijn Sebrechts <merlijn.sebrechts@gmail.com>
-To: linux-bluetooth@vger.kernel.org
-Subject: [PATCH BlueZ] policy: Fix A2DP staying down when HFP reconnects
-Date: Mon, 28 Dec 2026 22:45:39 +0100
-Message-ID: <20261228214539.59617-1-merlijn.sebrechts@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        Mon, 28 Dec 2026 13:58:13 -0800 (PST)
+Message-ID: <6b32db75.d72c1201.2d3c6c.4d52@mx.google.com>
+Date: Mon, 28 Dec 2026 13:58:13 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============2058889282320597002=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -93,61 +89,49 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, august.hogbom@gmail.com
+Subject: RE: [1/2] settings: Persist HoG Report Map in GATT cache
+In-Reply-To: <20261228101426.343515-1-august.hogbom@gmail.com>
+References: <20261228101426.343515-1-august.hogbom@gmail.com>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-When the media endpoints move to another client, e.g. at login from the
-GDM greeter to the user session, HFP reconnects while the sink is still
-connected, waiting for the idle AVDTP session to time out. Connecting
-the sink then does nothing, and it is not tried again after the timeout,
-so the headset is left with HFP only.
+--===============2058889282320597002==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Set the sink timer in that case to connect the sink after the timeout.
+This is automated email and please do not reply to this email!
 
-Fixes: 477ecca12752 ("policy: Add logic to connect a Sink")
-Assisted-by: Claude:claude-opus-5-6
+Dear submitter,
+
+Thank you for submitting the patches to the linux bluetooth mailing list.
+This is a CI test results with your patch series:
+PW Link:https://patchwork.kernel.org/series/1255218/
+
+---Test result---
+
+Test Summary:
+CheckPatch                    PASS      0.89 seconds
+GitLint                       PASS      0.55 seconds
+BuildEll                      PASS      16.17 seconds
+BluezMake                     PASS      246.93 seconds
+MakeCheck                     PASS      13.43 seconds
+MakeDistcheck                 PASS      128.31 seconds
+CheckValgrind                 PASS      312.33 seconds
+CheckSmatch                   PASS      228.68 seconds
+bluezmakeextell               PASS      79.63 seconds
+TestFunctional                PASS      1612.39 seconds
+IncrementalBuild              PASS      271.24 seconds
+ScanBuild                     PASS      861.21 seconds
+
+
+
+https://github.com/bluez/bluez/pull/3109
+
 ---
-To reproduce, connect a headset that supports A2DP and HFP and run
-"systemctl --user restart wireplumber". The same happens when the headset
-connects at the GDM greeter and the user then logs in.
+Regards,
+Linux Bluetooth
 
-Tested with a Bose QuietComfort Ultra, PipeWire 1.6.2 and WirePlumber
-0.5.13. A2DP came back after a WirePlumber restart in:
-- master (fc302ab): 0 of 3 tries, with this patch 3 of 3
-- 5.85 (Ubuntu): 0 of 3 tries, with this patch 3 of 3
 
-GDM login, tried once each on 5.85: HFP only without the patch, A2DP
-back with it. make check passes. There is no automated test for this.
-
- plugins/policy.c | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
-
-diff --git a/plugins/policy.c b/plugins/policy.c
-index c0004e743..c5324171c 100644
---- a/plugins/policy.c
-+++ b/plugins/policy.c
-@@ -466,9 +466,19 @@ static void hs_cb(struct btd_service *service, btd_service_state_t old_state,
- 		/* Check if service initiate the connection then proceed
- 		 * immediately otherwise set timer
- 		 */
--		if (btd_service_is_initiator(service))
--			policy_connect(data, sink);
--		else if (btd_service_get_state(sink) !=
-+		if (btd_service_is_initiator(service)) {
-+			/*
-+			 * If the last stream has just been released, e.g.
-+			 * since the endpoints are moving to another client,
-+			 * the sink remains connected until the AVDTP session
-+			 * times out. Check again once that has happened.
-+			 */
-+			if (btd_service_get_state(sink) ==
-+						BTD_SERVICE_STATE_CONNECTED)
-+				policy_set_sink_timer(data);
-+			else
-+				policy_connect(data, sink);
-+		} else if (btd_service_get_state(sink) !=
- 						BTD_SERVICE_STATE_CONNECTED)
- 			policy_set_sink_timer(data);
- 		break;
--- 
-2.53.0
-
+--===============2058889282320597002==--
