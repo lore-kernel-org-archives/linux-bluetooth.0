@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798450171;
-	b=x48dMAMqHaqPAWEALjZAtQrY8jbA3ALHvlCErPIcIIjCj7TVdX9xMB//TeaC8/GxK9mj
-	 0nGwXKNIsmXHh3vQ/qEOwSHK+AxiVMHYyp3mJmBRejZokCnzjTTzCmYtB9NXML6mgUY8x
-	 Z0bBg7TvPZoH6R+cyiOVMbq3Nt2sU97KGBYdsbyL8qmm1HDw3x/ipWVf3d/fkxsAlzorZ
-	 6NLcvw/m25fcI9NfO7HWTmNEB0UnfDIPRB9AnpQ5j5cIy122HlInzcdoGpq/Qp1MwsGGi
-	 x7AzqI1xhOkPB4eCwFvxjehHeUN+xv2MPxbNsuXEbnrOX7b4D/voPRgataMeEuCvtPg==
+	t=1798450453;
+	b=AbohEqKU6KO3oijxVRi7XrY745Li7o89IjYIFeLoPISdy205QvaGV5lbGe3NWfhLQmvq
+	 Jva7qTsVX6dHgl6gi09y903HOjBlisvxVLLxK74SQqzcbul/MmazkpcAPjwJaKhcTexW0
+	 yfFnzN4X4f9cSCsAoW+jq4jWQYoRTGZqSILOI4qokL3oAQDNt2REjm//g63yScbgVl+wT
+	 VHYLok/cEvKPnwPP/6XbkcDDe9viUyRYSk6XhTD8/F0sPEtlqbM8mOQdpcdPYsCEi6Zth
+	 mFQO8YxO+nJXJYQcWmrbl3dofbDfY58WwcY205SbIOkFKYz3OeNGZdgJ6rfGrtYHoPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798450171;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798450453;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
 	 Reply-To;
-	bh=dXqij8gBzAdMbhc796qcIypYu1x19fQJNzYzbzn+ZgI=;
-	b=UiE6nsogfhiNAFDCXSOthlBi6gZgSL/zGRdV0q5QxaBnVHv7E9EkuLydbhDA/7djEc5Q
-	 6Lwv5AY0u/yq75Xlw7ApFuqytDx/oPqe99T5Z5P8weifiwcjUkBkA3Z/HF3ySgqwmJcy7
-	 gKFCca9O1Gc7x+Nvu8hUABKRrCvPN4WB+J/o0JddbIpZA6p44bWA+Anu7/LTFjlO+uJ91
-	 KSXAD6QJ1CNcLjcMnJXSezPLO4PT6CShAdmb5XTpoB6yLoiBPBmYZqAXNzuRHRJLXaCls
-	 Cx74XnU56vuqjOGVRrmxsXPgpN9CAJ6wUOAAIFEfUrn2kb9y54kcZvPMRGHDlChX/Kw==
+	bh=8EDhIiVykjljUh32TRKpz1CvyvDXoQ2ej8By/kuW7eY=;
+	b=yqzGii5meXqMHE+GQLuRfBkMlmLJhlGKSQd1q15JuJEHjvAHVGPpmx4XXOVAi/09pC0E
+	 8GhEFZYD+yqldMsa4ZjEr2gbBpxHAXQb0SQg2ji+msE6aNwjruYzbYdJGzjR9CZ8BteVw
+	 9tlIE/uMcG9pZnJ13IRSNOBFAcwJ8DG+6RGO9l8N2j8Xl5vWG5H3HXMZ4BPrFraX93HJP
+	 yRLEpewckp472xGsjJErq1Ldc2om4/n/WGn9FSiSCkrGVFY69w5R1KGV/6B/TGci1IVSp
+	 eMrD9jHHhoshBBAgWs+QExydXsA70aCXQPQI5g9Uuw4CsQo8CkCp9HQCtwQ6pVK6KVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=me76qHJd;
-	arc=none smtp.remote-ip=209.85.160.175
-Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KTTQzR7A;
+	arc=none smtp.remote-ip=209.85.210.52
+Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB54E606A31F
-	for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 09:29:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB54E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C5D2606A31F
+	for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 09:34:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C5D2606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=me76qHJd
-Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-560203069c7so57196341cf.1
-        for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 01:29:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KTTQzR7A
+Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-866bd3192b2so1643103a34.0
+        for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 01:34:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798450170; x=1799054970; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798450452; x=1799055252; darn=vger.kernel.org;
         h=reply-to:references:in-reply-to:subject:to:from:mime-version
          :content-type:date:message-id:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=dXqij8gBzAdMbhc796qcIypYu1x19fQJNzYzbzn+ZgI=;
-        b=me76qHJde/JYtaz9R83+1fjbdnmodL0Rc43nUMs/24lN2F0FJhZX1Hu/uttzy/WXEB
-         popNwDWmXBWgFw6bcQHh/HrI6fFNAlQ4z2k2DSlj2i4s7rd96XpAIQy1e0laWYzGZr2Z
-         A9H8Kr9FjwTXdIbz+7QjaJHOCNr0i6h/lafNzHO1mW6ILKx2mRWkD2OlWqJ5gtyCDxag
-         ZR7hUonxDpYhzBCEGdUtNb/81HUwn68RwT2S2Whlym90l42V8qAPVgXx0WuNAdHWvpxP
-         ph5OMV27MdrqowwMBGjWS+5L2L6MQWNqM7amflZkqr6CkAlQBXUvbdxll76sfz5fw6IF
-         rfIQ==
+        bh=8EDhIiVykjljUh32TRKpz1CvyvDXoQ2ej8By/kuW7eY=;
+        b=KTTQzR7A/DeoHOXKpiKVDcGKEUIykovAen3ygQ/T+HzSClHvK06SG4iX/53G20MdZ3
+         3cBZiDIyu8gnPrtqeFp2aEXoVFbhoFEh9aL5riQW4+wKqwi1NiwC50VIYH2e6h+P6g+0
+         zpiSsH0DsRf6JagicHpMhuAV11o2RbALP/KU2BdtamIDirVyZqSjwVWYi5x1qDn5fnO6
+         gx0YpD5FJJXFKCpfELtwoYHDV3YJS2rT2NWR1wiyXOo6ZoEXc4XTADM3uKZayl5TVtlJ
+         O9Z/dfGr50Poxl9vnR2QfIgIl4rHVjjMakFXM9Jz+Ti6UWqTIwnB5Ber3AeqO81naSc3
+         Zeow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798450170; x=1799054970;
+        d=1e100.net; s=20260707; t=1798450452; x=1799055252;
         h=reply-to:references:in-reply-to:subject:to:from:mime-version
          :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=dXqij8gBzAdMbhc796qcIypYu1x19fQJNzYzbzn+ZgI=;
-        b=MeRuqNX3EGDHJcjEb7in2hpJJnEm9/s8N4WKTVoFU2n2wUuOWGc5AFuwLvpVY84xim
-         QI5PfkQf+c0HprL3+H7oEd8NZXLS5KEHV4vcgmtqtpyzeTXnnGgzaPw9+ExwcXVndLCC
-         uav2JipZvCV1CQwk6EoRQBV0W4xCaEUM7bHOEZsMP58tOtG6Jhe9xXz0kpvNhbOQg68Z
-         /mM8K9jhk30p8E5XJjWcO5N8KBddL+wWUc/ErI9TG3aK5Ow1GdzO/JfuncY1McljILYX
-         KxNVG4VG/jcehZ8nBiMF14oFQyC2wfVDI5/BMVhdTAWPOFDpjPRxU2BIxbnvdN+ZlU+k
-         Z04g==
-X-Gm-Message-State: AB4q+uFgtpUwYWOIp7Ajrmp4jikZzSAHNdtCP0PHabVoB7HW8GZWLYhI
-	klzWlzm2crowvIlyBgmbsoQeUI5IT0UvDZxBbtYEujNNhdmZk884XL66fkub7A==
-X-Gm-Gg: AZFdTZd3KtQfKY+RibRstvWPyDEcgdtugNxL+Z0OxxPQkFA9HVzaBr+dL9wSvd2AK+i
-	FcWAsIKzLpo0BCDUA2d7XZwKlEgUve4xURcpua/2i3GkAd65x8LTCJjwd8oz2qKNXlQ9dCVcUBJ
-	vuGpG30Xes3zBFvYl3Z4yby2zleWG7uAE2va9YoRoi5NshP5edDGQh1plQBILu8ajcZPkRmqpwa
-	yHUKWPVeHISanQtoOas03kZBekSBW0LaQxLuFkesECS8kTgC5e9o6oxtlf6OZon9PzOmHDzzSs3
-	PKv/5pMBSdM+sBnpj+fFu9CIDRxwuQyNqynrSBTfF7GNiUkCCEpfytHbFQmp0DlBZENTDufrm2c
-	d+JkPY+UoBev3sWZmURmXQp6e3KfbSayLhS4vFTAsk5i/jq0nlx14Kd2mOJ2C3nep4sYz1wtCwl
-	L7v6KflPobNdKpBS0ToZiotT14X5e+VIvBpENIRNdyL8ip5aLtxXLhmWH6+vRqy66ZNt0sLT0uy
-	qEUhhNqsINxGRvL1K9L8m657mW+l9YLI+rLlZ74YDH7tXTsDXfs0QeGk8fmVAu0Udj1rI8oeKDC
-	4hEmQINqcBTMoXN7L2zeaW/AIDxZo5B2mi2B0DG5Ivw8ppX6gpm6JVk=
-X-Received: by 2002:a05:622a:9010:b0:560:4f82:c59a with SMTP id d75a77b69052e-5608f4a624bmr251039021cf.74.1798450169758;
-        Mon, 28 Dec 2026 01:29:29 -0800 (PST)
-Received: from [172.17.0.2] (ec2-52-200-10-122.compute-1.amazonaws.com. [52.200.10.122])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a68193fsm223416141cf.24.2026.12.28.01.29.29
+        bh=8EDhIiVykjljUh32TRKpz1CvyvDXoQ2ej8By/kuW7eY=;
+        b=FTWR3I87AY6WoY4DBtUBfQ8FA5VpwnSKFLFLjEdfNTvhFe8c2NMhsoTNeKrfTFOEcj
+         4n/2v5pANr70X7VOUxah2OJYYjKYl4L+8ckFfdZh6sqe+jet8ao6xAJ8GKh4a/tijyU4
+         4akHLCPoj1zgTC19CPE48p5gHLuB/ZT5e3C7VjlQe3C9BwRrYSzuc15c5OzOKsGedOSd
+         72VEy4nTchQDN9zQEIpvag0aFP6em4ZPcD7fwre7Ayy3qdBPOAHxAzfbdQv8492F2RWH
+         agYnpI00YHnQ0cdLuTLHbAwgmDVvM9RVw+WLa4LQC+0SnYW3UbmpxPitHpJJuQYaaD/G
+         k8Vw==
+X-Gm-Message-State: AB4q+uFH7GQXKy2i4y11xU5vmfKdz7bLXFqyDPNVlrqmpkoJlR6tOqy/
+	v7MKZcI71BiV+Juq+9Y7YcwnA5S739yIi0qhLbUIhl2J8HBzv5CSQlePSVymRc3V
+X-Gm-Gg: AZFdTZd5Yo0sHF1NZc3ZuFFUl5PV6uUM5xzef2s10O+owNp379Gcu3NvrPE4mFjhNi7
+	RfbkffFyyaw0Qcrl6WQC+QL8VGdapDgdyPROlRqJOmsw9KyX7fkJ3CkWa2hxr1NAIUDVzjR36fC
+	PBkukkTFjQE4NJEUhDiZW6kzaMqRbADd0QpH09l8t8eYV7yy8TuuRYczKGrYsf76uPmB4spKLoe
+	nccqZwS2+3w7Hjzc8qe8xhtl3d4hi4ud416U2nQFS8pN7irtemydqFFLA2G7/d980cHlSy8zYJC
+	c8Y1ALTgOshZEnK4ic+yKosa+txxSvt6LobPa/wtqBU3LyL7VBbm8rUD0qRJSa+IhixrLO/3wQq
+	IbuqEu5ALympsno34Kg7ixNCg2exYjK0hKrX5Q7+dePpINVHO8kbz9OrXJJ07BlYqwWjXrBlcph
+	skAu6KdR5pywHYxIlG+/2MOVcOZ3BDaTfKdGIG0pUBEQHcaBDJzh1KgB4Blu3GZLvlpSk/vEMmV
+	LtMtk39tqZvCyaTQ8CwKF34MZ+7qe2wGEDsUOZP8QMJl4CPqBdXq5ipQfmQM2d9jggrgGOCAI9u
+	w1JQG+juSNs=
+X-Received: by 2002:a05:6808:538d:b0:587:322c:e3ea with SMTP id 5614622812f47-5899d7b2028mr14355162b6e.13.1798450452126;
+        Mon, 28 Dec 2026 01:34:12 -0800 (PST)
+Received: from [172.17.0.2] ([172.134.242.194])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-585669ea5d0sm19921349b6e.11.2026.12.28.01.34.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 01:29:29 -0800 (PST)
-Message-ID: <6b322bf9.a1ee243c.288c5c.8231@mx.google.com>
-Date: Mon, 28 Dec 2026 01:29:29 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============2960933296893633188=="
+        Mon, 28 Dec 2026 01:34:11 -0800 (PST)
+Message-ID: <6b322d13.af36d5cf.2ff892.ac40@mx.google.com>
+Date: Mon, 28 Dec 2026 01:34:11 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============2972288724306897176=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -90,13 +90,13 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, canerotellie@gmail.com
-Subject: RE: Bluetooth: ISO: zero trailing byte in iso_sock_getname
-In-Reply-To: <20261228082217.47488-1-canerotellie@gmail.com>
-References: <20261228082217.47488-1-canerotellie@gmail.com>
+To: linux-bluetooth@vger.kernel.org, rolandschober1968@gmail.com
+Subject: RE: [v4] Bluetooth: hci_sync: Fix missing random address of set 0x00
+In-Reply-To: <20261228081652.294075-1-rolandschober1968@gmail.com>
+References: <20261228081652.294075-1-rolandschober1968@gmail.com>
 Reply-To: linux-bluetooth@vger.kernel.org
 
---===============2960933296893633188==
+--===============2972288724306897176==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -107,32 +107,74 @@ Dear submitter,
 
 Thank you for submitting the patches to the linux bluetooth mailing list.
 This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1255141/
+PW Link:https://patchwork.kernel.org/series/1255138/
 
 ---Test result---
 
 Test Summary:
-CheckPatch                    PASS      0.60 seconds
-VerifyFixes                   PASS      0.12 seconds
+CheckPatch                    FAIL      1.01 seconds
+VerifyFixes                   PASS      0.10 seconds
 VerifySignedoff               PASS      0.11 seconds
-GitLint                       PASS      0.29 seconds
-SubjectPrefix                 PASS      0.11 seconds
-BuildKernel                   PASS      20.77 seconds
-CheckAllWarning               PASS      23.62 seconds
-CheckSparse                   PASS      25.46 seconds
-BuildKernel32                 PASS      20.84 seconds
-CheckKernelLLVM               PASS      22.46 seconds
-TestRunnerSetup               PASS      485.23 seconds
-TestRunner_iso-tester         PASS      16.55 seconds
-IncrementalBuild              PASS      19.80 seconds
+GitLint                       PASS      0.28 seconds
+SubjectPrefix                 PASS      0.10 seconds
+BuildKernel                   PASS      23.36 seconds
+CheckAllWarning               PASS      26.37 seconds
+CheckSparse                   WARNING   28.82 seconds
+BuildKernel32                 PASS      23.79 seconds
+CheckKernelLLVM               PASS      26.19 seconds
+TestRunnerSetup               PASS      578.43 seconds
+TestRunner_l2cap-tester       PASS      16.10 seconds
+TestRunner_iso-tester         PASS      11.83 seconds
+TestRunner_bnep-tester        PASS      2.93 seconds
+TestRunner_mgmt-tester        PASS      85.23 seconds
+TestRunner_rfcomm-tester      PASS      4.17 seconds
+TestRunner_sco-tester         PASS      5.19 seconds
+TestRunner_ioctl-tester       PASS      4.33 seconds
+TestRunner_mesh-tester        PASS      4.18 seconds
+TestRunner_smp-tester         PASS      4.05 seconds
+TestRunner_userchan-tester    PASS      2.97 seconds
+TestRunner_6lowpan-tester     PASS      4.13 seconds
+IncrementalBuild              PASS      23.12 seconds
+
+Details
+##############################
+Test: CheckPatch - FAIL
+Desc: Run checkpatch.pl script
+Output:
+[v4] Bluetooth: hci_sync: Fix missing random address of set 0x00
+WARNING: Non-standard signature: Assisted-by:
+#144: 
+Assisted-by: Claude:claude-fable-5-2
+
+ERROR: Unrecognized email address: 'Claude:claude-fable-5-2'
+#144: 
+Assisted-by: Claude:claude-fable-5-2
+
+total: 1 errors, 1 warnings, 0 checks, 135 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15129751.patch has style problems, please review.
+
+NOTE: Ignored message types: UNKNOWN_COMMIT_ID
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
 
 
+##############################
+Test: CheckSparse - WARNING
+Desc: Run sparse tool with linux kernel
+Output:
+net/bluetooth/hci_event.c: note: in included file (through include/net/bluetooth/hci_core.h):
 
-https://github.com/bluez/bluetooth-next/pull/1463
+
+https://github.com/bluez/bluetooth-next/pull/1462
 
 ---
 Regards,
 Linux Bluetooth
 
 
---===============2960933296893633188==--
+--===============2972288724306897176==--
