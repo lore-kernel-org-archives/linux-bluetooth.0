@@ -1,92 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798452879;
-	b=Ab6tPbnRPkBf8IHrqFACNquAx+F6V9Z83qgyofQ+8xlr3+9GkUmhoy3/agHMpDf+00wY
-	 erUJ53RZs+lqvZJ2TlqJDtOrKgnp4KsPWFfMbu9OEhK8oO6gc4fc4SKJflfqm9tYzIyHJ
-	 dgxuafw05Z6a3O13+C95wluUNrHb2ETpPbtGWBDmxaKdLQcQjUO8cyGy/PGrLPUXLFDyx
-	 hUgapTEgCGmRdB5yJbNCoibUZCebfwhjETX8Er3SiBDna53WTwknP35UG74Dw+G6QyQdv
-	 7cP7+uZ773XYA7IS254pAK8r9/mXcgtDxpdjHm+rs2GbAcXIWWOndgqAjSW5tkma+pQ==
+	t=1798452880;
+	b=OID5e7btjB4KldhQH9d42iH9oHGIQ5FFc4X/U5YR4nuNs1CRKX1c9mDQVqVQ3mXr3TOe
+	 X4/9GnvhGgU1oUhoQpFfLuyDeUhk4A996yoXd8GpLtgFxQ3l4p6lJ1mYZ4IGnOi26MyfE
+	 QUEpw6qDaUCwMx8nzE62GzCbcZ5/tpSVpHvGeTjCNMwhdKn+pdpkTfNib1ifzRMFnkvH/
+	 5hx0p3Lczsd01g34TjP4WV1vZL+d3qaIpNEb8nlo3Be8U0jJJzHbZPiSUnjFTV0F3XZC9
+	 lCOyJFYR1AtdT+l8IWSPfiv8iRImx+pRVodhmDxTN3XnsM2xndwVjmW5kbYkE163bBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798452879;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798452880;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NyFDP84F9Jjyvi9Y0CiX+8t4MckjIbQ79bkTiJ4lTsM=;
-	b=FyVc8Quudkta9ALNNJZBHqfPefF9TUcKmLBCCcyYtwN2aK/vPfmFCrtb78GKOYFeJHaD
-	 cNB9GQXZLSvf7WbxxMnUlrPktTzCoSzrcR5kJLlURTwsQgQetlz0RuXkTK/adJIvqiQV0
-	 nyOZCFUC0jN5DKTu1RfNow0qinkbpLXEBTVcmIbYYf5G/e87sgBxEd/vyMPP6kFDdEONs
-	 nGjtyZM5OlHTAzlXvelGRIJotsxHUi6nux2j42cC6twjJ2k3WtkvyUemWD690BKuZ1HGz
-	 Sl39zuLIJcMfLc/tnbLdG1RUoLW5/TxutBRXtRkU5KeUHVktZ/schLMb9q7ABCTDB3g==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=L//nJtO+tugzhknH2OSPhoS6x93iiUs1AqlOh9P+jkw=;
+	b=wV5FHB51qcJawDRErnDpZoAbWfDUfzaeuwT/BV4snretlTvvGA2sgZldCO4f/Ds/Alj0
+	 oEGHIshmQRePfkdsZmDGt9U2rc2yISE9yZJfEfue1Z8RIqXva2p3JqqhZ5/Js5Myk6v9u
+	 ASgIWsjyWP9ZftKgnopD8UyBaTyisy8DJSuhhWi4FEMz9eZP6n4KQ6f/2aYJwtBo/QWnY
+	 KHXtkjlbu64OH7uIiwesm2D4yJC4NTVni8s32ExVgi9F03/I5MrwwfSG/Dnq6zPhlgrgZ
+	 2RyTF92/wiWL6cWCx328JMDSOBVylCUzwbnUzyMGPd7NS/C3T4eM/lGnZXmp/v5SZwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KnNuF6Gg;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h8GKGSNt;
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46F0F606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8678606A68E
 	for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 10:14:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46F0F606A68B
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8678606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KnNuF6Gg
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c598e30a5a8so729091166b.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h8GKGSNt
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c59da68672dso813193166b.3
         for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 02:14:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798452878; x=1799057678; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NyFDP84F9Jjyvi9Y0CiX+8t4MckjIbQ79bkTiJ4lTsM=;
-        b=KnNuF6Gg1pjT1p8v3UPTHqaOd2i8a/aKstkpiIKke5HUQms2st1hn68V4SP10AVrxe
-         wpNldO7GVs5DRi5ZgamlPCPv0CfNpLCSPithQrxaD9NMgF1tlVvuITibkw8U2GvWuzi2
-         JBhsSI4LZs4F7JPcjlFlpBtGaGkhJNPT4HsY62lKoDK8N5x/HPjA1mMqIm1xGKjmOt3v
-         AZb6PUgdXyat8TpCHiQVdW6J66f3Bvhv86pOQ6Ffunk0RFvGflW0gWk54sSMx9FIlxnH
-         ZJ+NlkF1OYuiiWuJm0MSfd6wXiqKb/oyp+V8o76KtG6rHnud7fACcXMRZ6SOFobwAqvz
-         /KAA==
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=L//nJtO+tugzhknH2OSPhoS6x93iiUs1AqlOh9P+jkw=;
+        b=h8GKGSNtONKTy2irg6nIt5cYKAjSkp6JOtPCf/r67WrECHG8fBVEcEWhfNXHylCC0D
+         WKIIpPP1YDu8CnqCQgbxW4lNjdQSpbyaQqD2U+f9VnuR9/fFQr5mWyCUYxY25duGw3po
+         jNn2xa7+TxMu8GV/ONds5ukuZGDbo+n6kWvjsyoH3gWw9Qbr27/RjFYL/NM4jE62MLKf
+         8EaZVJlYC3KMD5cwu/jDQGD2tyc1Dlt2l5S78YpgYZ68TEw68TxHLEBpN5TLDX0H2hqz
+         XXHZrgR89p/SKuOHGi8LGj7LIKAhaNZN3lcmEu5az1AEgkzVw6u1BT19ElpAvQ/Xo3xu
+         KVQQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798452878; x=1799057678;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NyFDP84F9Jjyvi9Y0CiX+8t4MckjIbQ79bkTiJ4lTsM=;
-        b=kneYERLsVC8XXTSK4S2W/N2GZpd7XGIzHJcjD0eqQhsi+Kh7+MMjmhvDg2UHEn/R94
-         dbyc8lDC/Ay8n5HBj+XVCRi/hYkOVzTf9JwJOCe20Xti3I6pnQUOYHllk+NQXUPNCRUD
-         RVZwGwGtzGPFp3ak5QDoo1gyIVnpy2psNy+dPBN0jCkF0Z/+zWzUqX1JHE6UV9OcmBlY
-         DSqPiieWNkmnJr/18HdSA8j+QylMRa6tvoNFpYz6SLBQtX0C6oerZGztzsLn9/C7j5df
-         EiCsfJXCObgI5AFumMXZLDtAfAGH1wzmkax4h3MpEFUyr8KQUEhb5Hr1NsiL0jqIPob/
-         ycqQ==
-X-Gm-Message-State: AB4q+uFgkLrpdHnAvLZIwtMy4nwLT3xtlC4Rq5bOsWr/f+bVGlsxaFN0
-	VQbZ6gfnkd3+V+EqgiDA312toXJ8QwEOUddRGq8lP9ehHjErRrQmlyLIMhKMd3sb
-X-Gm-Gg: AZFdTZeMoJB6UDK4NlDr4BITwmLj0F0tpEVs1hns1R8udkFVwZCXMkOc3PPh+3om/ju
-	AP9vs6JX38ucpqUQg1eSFPIPgVNQcSdXYwFmHTXrq4NtTmQfyosWH28oV2+4efTbI/rhuhPwD7W
-	eQWN9hpz+bGV2chuVrMYdDYGioi8Tyo+KPzqbng4BFa6bsbo2VKNzFljpavKAGbxrGhkzFqvftD
-	bootnzeD26terIoFNZ4eKxskRVU9GjFPt2GI9z7ja5X1cHllQbwZ5prjY3ju4OGqpx2uZSM4Fq7
-	wrucPMGrcofecQIgAUjV1ke43UNT/q7NU33jc32FHX7+znbcOs40vsnrId3RzDBl+UMzz5TyrXU
-	WH0lKewh1E8t67BuH9EasFEN6T6DJDZ1ejPZCWKHKs1bHPxrwOQFA/7FzNeNcT15NUOiPxFujIi
-	KrsVydHXN+b44QOfl02ncJ43RBI5ZFX65TTQadZJKweJY/MulmFFCs/J057SEy5DJhRh3XVFngh
-	Ua00dALLx8DN/7OEIS2PzrQSQPxj0S0hhOgzUOHQivUc2+Q2vhbPVT4GzpMEgbrecAwgq0kvh+s
-	yks+rpGR4w7LBzqCT2Dzq8DGnTThJsCUPAgN1/yErDGXqSUd2y0RqyfO3uMGnlgkZXgg4EDlZn/
-	U94jHVTXwndw=
-X-Received: by 2002:a17:907:8692:b0:c55:fb80:dbbc with SMTP id a640c23a62f3a-c59ea5e33cemr1197746866b.3.1798452877202;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=L//nJtO+tugzhknH2OSPhoS6x93iiUs1AqlOh9P+jkw=;
+        b=g30W/VMQTtMayEG0k68zGTWJo5sii1Q2qtZGAApFhwmir8Jcesxw2h7h250i2t/nAD
+         9mH/Cxc9+qifPGdKokyQgGeJUi7MKf1bAgg0qvH7krfzilk+f1oeSb5Tn0/vnMZDBe/a
+         OIDYNR72Siz7+34uw9oEYqf/BEoeZdoTJHZtXjPp9CnBgiC+KHzLPSVRCXLlkzzCn+Za
+         yjUkku8z1hmdgmb7j/XS/C42sjbW69gN3egVOdCnbcV1VyiRueZ9cdthoQFSlcdLMltI
+         ep9BLajNejfEIMPZUlLvvB/miCnYQhTGiUUua8WfpsWlgH7dTJvOUxSZc8XQEPy6H/B8
+         Ntrg==
+X-Gm-Message-State: AB4q+uFmOnsGNHIfgSdU7gIa0ZmWR7qU8GAPD4AU5MsSbupuW+XfBm6/
+	QnFJa4Y6oL0tLXnlKEEq3AEdqgvdUzg5mwSRhqNnIcdEopkS5ndVnqalcJeWn7BJ
+X-Gm-Gg: AZFdTZfzNN0Hja2p/jZHqUbXCGOfxaSbG9w7PKQbRnnaZ8JcMOtyH4g44YmV9Tky0Jk
+	q3zBlwPATvavf1APdDE0CU2xwls2jCupTkfyNqASM41EfEhUjpjM4UxMY3Dgb2Dp8L4H4q4Ue7d
+	8MCuGQaRB9DK5gHgxfgIpxAH0j2viPHBY+3uHXpgZKMurAoDebOU/ifkchDUOGEfuNt6UWWpmD7
+	RplWcU5veLVKTBCSK8nFhTU4DrF6Om+vIfIkCB80yZtDWNZeGBGnbRtHhs/flLJKjKD2MmZTHJN
+	HIsSQc5Cy6GWAXCQVUUz59OMSaxw02ufnNnmThqlWKU0S6EY2frJwIhtZk7l4O8i8x00Bt+EP4r
+	6SkGdwrtElRvIQqsDOPA7lvw4VpcwjZ9gHoeBsWQj07V2FZ3kEfNmrOhFTnPJBTae1eum7Iql/B
+	KrE6F0+APlecZerPZkLVtTs5BsICF9QsZeyle1rcM4O2j0BCcXH18LLqbTDZ7Dq1Nls+PrhDUJL
+	EUrl8iFs0z2BROMwDI4bsOb396pC6iLqLpclwEtyy6pyZWsmUL1FG6h2tvkhDFtlA3wm05Ft+ht
+	D+x7OyM5K2+q/IcHBtlCI49vYDGhUkY/rGGSja8bloNeulpgcCzMCO4AkuS3ijg/6vwkgopUAr+
+	mGCuTzwwCAjg=
+X-Received: by 2002:a17:907:d405:b0:c55:90dd:4ab9 with SMTP id a640c23a62f3a-c59ea5fc976mr1095208666b.5.1798452877850;
         Mon, 28 Dec 2026 02:14:37 -0800 (PST)
 Received: from andromeda (h-155-4-132-88.NA.cust.bahnhof.se. [155.4.132.88])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6374fdsm752844266b.62.2026.12.28.02.14.36
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6374fdsm752844266b.62.2026.12.28.02.14.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 02:14:36 -0800 (PST)
+        Mon, 28 Dec 2026 02:14:37 -0800 (PST)
 From: =?UTF-8?q?August=20H=C3=B6gbom?= <august.hogbom@gmail.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: Marcel Holtmann <marcel@holtmann.org>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	=?UTF-8?q?August=20H=C3=B6gbom?= <august.hogbom@gmail.com>
-Subject: [PATCH 1/2] settings: Persist HoG Report Map in GATT cache
-Date: Mon, 28 Dec 2026 11:14:25 +0100
-Message-ID: <20261228101426.343515-1-august.hogbom@gmail.com>
+Subject: [PATCH 2/2] device: Store GATT database on disconnect
+Date: Mon, 28 Dec 2026 11:14:26 +0100
+Message-ID: <20261228101426.343515-2-august.hogbom@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261228101426.343515-1-august.hogbom@gmail.com>
+References: <20261228101426.343515-1-august.hogbom@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -99,245 +102,40 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some HID over GATT devices, such as the Acer Nitro NGR300, refuse to
-serve the Report Map characteristic (0x2a4b) again on a bonded reconnect
-after bluetoothd has restarted. The read fails with Insufficient
-Encryption and the HoG profile cannot create the uHID device, so the
-controller connects but provides no input.
+The GATT cache is written when service discovery completes, before HoG
+has read and cached the Report Map in the GATT database. Save it again
+when the ATT link is disconnected, so values cached by profiles while
+connected are persisted to the cache file.
 
-HoG already caches the Report Map in the in-memory GATT database once
-the uHID device has been created, but the cache file only stores the
-attribute layout and the Database Hash. Store the cached Report Map in
-a separate [ReportMap] group, keyed by value handle, and restore it into
-the GATT database when the cache is loaded. The group is cleared and
-rebuilt on every store so stale handles cannot be restored after the
-attribute layout changes.
+This is needed for devices that only serve their Report Map during
+pairing: the first cache write happens too early, and without the value
+on disk a bluetoothd restart leaves HoG unable to create the uHID device
+on reconnect.
 
 Link: https://github.com/bluez/bluez/issues/2939
 Assisted-by: OpenCode:deepseek-flash
 Signed-off-by: August Högbom <august.hogbom@gmail.com>
 ---
- doc/settings-storage.txt |  11 +++-
- src/settings.c           | 119 ++++++++++++++++++++++++++++++++++++++-
- 2 files changed, 127 insertions(+), 3 deletions(-)
+ src/device.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/doc/settings-storage.txt b/doc/settings-storage.txt
-index 8bd677e24..5d3fc9dca 100644
---- a/doc/settings-storage.txt
-+++ b/doc/settings-storage.txt
-@@ -184,7 +184,7 @@ Cache directory file format
- ============================
+diff --git a/src/device.c b/src/device.c
+index 062c99011..63624de31 100644
+--- a/src/device.c
++++ b/src/device.c
+@@ -6420,6 +6420,12 @@ static void att_disconnected_cb(int err, void *user_data)
  
- Each file, named by remote device address, may includes multiple groups
--(General, ServiceRecords, Attributes, Endpoints, NameResolving).
-+(General, ServiceRecords, Attributes, ReportMap, Endpoints, NameResolving).
- 
- In ServiceRecords, SDP records are stored using their handle as key
- (hexadecimal format).
-@@ -231,6 +231,15 @@ how to interpret rest of value:
-     value:uuid
-     uuid
- 
-+In [ReportMap] group the value of the HID Report Map characteristic (0x2a4b)
-+is stored using its value handle as key (hexadecimal format). Some HID over
-+GATT devices refuse to serve the Report Map again on a bonded reconnect, so
-+the cached value is restored together with the GATT database.
-+
-+Sample [ReportMap] section:
-+  [ReportMap]
-+  0026=05010905a101...
-+
- Sample Attributes section:
-   [Attributes]
-   0001=2800:0005:1801
-diff --git a/src/settings.c b/src/settings.c
-index 3f92573af..e2b8b622d 100644
---- a/src/settings.c
-+++ b/src/settings.c
-@@ -13,6 +13,7 @@
- 
- #include <stdbool.h>
- #include <errno.h>
-+#include <string.h>
- 
- #include <glib.h>
- 
-@@ -30,6 +31,10 @@
- #define GATT_INCLUDE_UUID_STR "2802"
- #define GATT_CHARAC_UUID_STR "2803"
- 
-+#define GATT_CHARAC_REPORT_MAP_UUID 0x2A4B
-+
-+#define REPORT_MAP_GROUP "ReportMap"
-+
- static ssize_t str2val(const char *str, uint8_t *val, size_t len)
- {
- 	const char *pos = str;
-@@ -44,6 +49,21 @@ static ssize_t str2val(const char *str, uint8_t *val, size_t len)
- 	return i;
- }
- 
-+static char *val2str(const uint8_t *val, size_t len)
-+{
-+	char *str;
-+	size_t i;
-+
-+	str = g_malloc(len * 2 + 1);
-+
-+	for (i = 0; i < len; i++)
-+		sprintf(str + (i * 2), "%02hhx", val[i]);
-+
-+	str[len * 2] = '\0';
-+
-+	return str;
-+}
-+
- static void load_desc_value(struct gatt_db_attribute *attrib, int err,
- 							void *user_data)
- {
-@@ -306,6 +326,55 @@ static int gatt_db_load(struct gatt_db *db, GKeyFile *key_file, char **keys)
- 	return 0;
- }
- 
-+static void restore_report_maps(struct gatt_db *db, GKeyFile *key_file)
-+{
-+	char **keys, **key;
-+
-+	keys = g_key_file_get_keys(key_file, REPORT_MAP_GROUP, NULL, NULL);
-+	if (!keys)
-+		return;
-+
-+	for (key = keys; *key; key++) {
-+		char *hex;
-+		uint16_t handle;
-+		size_t hex_len, len;
-+		uint8_t *buf;
-+		struct gatt_db_attribute *attr;
-+
-+		if (sscanf(*key, "%04hx", &handle) != 1)
-+			continue;
-+
-+		hex = g_key_file_get_string(key_file, REPORT_MAP_GROUP, *key,
-+									NULL);
-+		if (!hex)
-+			continue;
-+
-+		hex_len = strlen(hex);
-+		len = hex_len / 2;
-+
-+		if (!len || (hex_len % 2)) {
-+			g_free(hex);
-+			continue;
-+		}
-+
-+		buf = g_malloc(len);
-+		if (str2val(hex, buf, len) != (ssize_t) len) {
-+			g_free(buf);
-+			g_free(hex);
-+			continue;
-+		}
-+		g_free(hex);
-+
-+		attr = gatt_db_get_attribute(db, handle);
-+		if (attr)
-+			gatt_db_attribute_write(attr, 0, buf, len, 0, NULL,
-+								NULL, NULL);
-+		g_free(buf);
-+	}
-+
-+	g_strfreev(keys);
-+}
-+
- int btd_settings_gatt_db_load(struct gatt_db *db, const char *filename)
- {
- 	char **keys;
-@@ -328,6 +397,8 @@ int btd_settings_gatt_db_load(struct gatt_db *db, const char *filename)
- 	}
- 
- 	err = gatt_db_load(db, key_file, keys);
-+	if (!err)
-+		restore_report_maps(db, key_file);
- 
- 	g_strfreev(keys);
- 	g_key_file_free(key_file);
-@@ -353,6 +424,24 @@ static void db_hash_read_value_cb(struct gatt_db_attribute *attrib,
- 	*hash = value;
- }
- 
-+struct attr_value {
-+	const uint8_t *value;
-+	size_t length;
-+};
-+
-+static void attr_read_value_cb(struct gatt_db_attribute *attrib, int err,
-+				const uint8_t *value, size_t length,
-+				void *user_data)
-+{
-+	struct attr_value *out = user_data;
-+
-+	if (err || !value || !length)
-+		return;
-+
-+	out->value = value;
-+	out->length = length;
-+}
-+
- static void store_desc(struct gatt_db_attribute *attr, void *user_data)
- {
- 	struct gatt_saver *saver = user_data;
-@@ -381,10 +470,10 @@ static void store_chrc(struct gatt_db_attribute *attr, void *user_data)
- {
- 	struct gatt_saver *saver = user_data;
- 	GKeyFile *key_file = saver->key_file;
--	char handle[6], value[100], uuid_str[MAX_LEN_UUID_STR];
-+	char handle[6], vhandle[6], value[100], uuid_str[MAX_LEN_UUID_STR];
- 	uint16_t handle_num, value_handle;
- 	uint8_t properties;
--	bt_uuid_t uuid, hash_uuid;
-+	bt_uuid_t uuid, hash_uuid, report_map_uuid;
- 
- 	if (!gatt_db_attribute_get_char_data(attr, &handle_num, &value_handle,
- 						&properties, &saver->ext_props,
-@@ -396,6 +485,31 @@ static void store_chrc(struct gatt_db_attribute *attr, void *user_data)
- 	sprintf(handle, "%04hx", handle_num);
- 	bt_uuid_to_string(&uuid, uuid_str, sizeof(uuid_str));
+ 	DBG("%s (%d)", strerror(err), err);
  
 +	/*
-+	 * Persist the Report Map if it has been cached in the GATT database.
-+	 * Some controllers only serve it while pairing and reject reads on
-+	 * subsequent reconnects, which prevents HoG from creating the uHID
-+	 * device.
++	 * Persist the GATT database now that profiles have had a chance to
++	 * cache static values while connected (e.g. the HoG Report Map).
 +	 */
-+	bt_uuid16_create(&report_map_uuid, GATT_CHARAC_REPORT_MAP_UUID);
-+	if (!bt_uuid_cmp(&uuid, &report_map_uuid)) {
-+		struct gatt_db_attribute *val_attr;
-+		struct attr_value rm = {};
++	store_gatt_db(device);
 +
-+		val_attr = gatt_db_get_attribute(saver->db, value_handle);
-+		if (val_attr)
-+			gatt_db_attribute_read(val_attr, 0, BT_ATT_OP_READ_REQ,
-+						NULL, attr_read_value_cb, &rm);
-+		if (rm.value && rm.length) {
-+			char *hex = val2str(rm.value, rm.length);
-+
-+			sprintf(vhandle, "%04hx", value_handle);
-+			g_key_file_set_string(key_file, REPORT_MAP_GROUP,
-+							vhandle, hex);
-+			g_free(hex);
-+		}
-+	}
-+
- 	/* Store Database Hash  value if available */
- 	bt_uuid16_create(&hash_uuid, GATT_CHARAC_DB_HASH);
- 	if (!bt_uuid_cmp(&uuid, &hash_uuid)) {
-@@ -508,6 +622,7 @@ void btd_settings_gatt_db_store(struct gatt_db *db, const char *filename)
+ 	g_slist_foreach(device->services, disconnect_gatt_service, NULL);
  
- 	/* Remove current attributes since it might have changed */
- 	g_key_file_remove_group(key_file, "Attributes", NULL);
-+	g_key_file_remove_group(key_file, REPORT_MAP_GROUP, NULL);
- 
- 	saver.key_file = key_file;
- 	saver.db = db;
+ 	btd_gatt_client_disconnected(device->client_dbus);
 -- 
 2.56.1
 
