@@ -1,85 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798410231;
-	b=JYftIXedxys4hEDv7zu2AqWvYoGeHH91c4uv3bkYw256YtX1jdeQFQ4J3opST2AqnQ34
-	 a2oDJagUR63ZUhqNz09WhDnoIfoKsGqkXhQeNK1DRIegHj8y6zMTMQgToHNGQ2GX5YDUa
-	 qf4lxq6XjGA+hMGUSur4RI0NOy0aiB5cQw343byQtZkiWyCxgnoP9efbfg+FxsS6sMy1d
-	 ATYavktK3nVv20Tlk5WBiHpaLOy1h2hEjihJ4QbAn1bPaEZ8EaBPGOtwiifY5e4LQdNZh
-	 NswCIqABAnzca1g/aMHNH1435FfEZv1aco0MABXYFpVHe/IDQYxIyok4+Navn6nXWgw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798410231;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=oZhFxRCKWcFZV52ARHhboxiPOAQ+Mwp0smrpXQd2yxY=;
-	b=gruTibQ9zWPDk3XtTi9QWJU2ZmxyXT02Y4s7cMQ5JdkFq8omqFNGxTfpTlnWe3n0JyeO
-	 P4tmbonG8EJ7EO/8dya1iHSiMUv7C5N4tw1Amo+Z9os9BRGh/yzjBlrILV9rQujUT1y7i
-	 BXfc1uqr6cjZAVjxDLj/c/QOIJhbwU/94KKuZ3bxE6cnnvJleRnGuLaniXeQUjVfkE+y6
-	 EWeFerdX2B6POyd9qwHgPDtVhHqSJgX4bUla36/NHBHDDjlDjcWOdV2ZmMosISh3SV+v7
-	 RcM3sc/rnP3h+aty3PEHkyQND01vv3ZNGr4yeR81p70WCDTX+pJBAjfiiTXVGF4TH4w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="pP/cXwgQ";
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798418275;
+	b=M7Ay/Evvkf7rIAuHgvjcspwevLNzoa5I/ZpxrTCitfbJvngvoZ8HtQnKfxQPQFzFRWK1
+	 47NoxMAYjSFHUjEXmGPsKxeuhsWQs8bWPiy+4PykPLXhaJW4erRYUi2OIqMRfQZkoMJas
+	 d5Qz5qHBsvn7ReBul4dcAmhCudhNtf/V9PeIUW7p5EJwi0n6Lwmhwfsuua/r1BFrshvll
+	 TioBEt8tXxIC3luzzLToCGB+GKw/fhmRKKFzoKJJZccR1FqZazF5x8OWs81V5eIw/gKk+
+	 99O0qRBtcofgrWntLni8fOvR4jovm9SMsWENvaSPkZaP0UaiCv/oqCmLfAT1Te4ZH0w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798418275;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Sy36/ZtNfMko0UbjN+pqS0HISRmspmBuKw+bX1BDKDo=;
+	b=A1ycwK4yttPzJmUVsyleGjaxIggt0J/HuvF3lXfr8InFHkB46LIMOW1TwlbcHPngUjrY
+	 KCa2zwfgvwjQTZshVGqUPw2bs6rlpQq6SZsASNZuQuTqVMObDxOcZ3XPgkyeBBAqI/bQo
+	 emmkQjvuQTLl9h79vtoUWUnyzKBW+2G3QDzM0bYMM0uaIsmSAW1K00qT5m1CnHcz1idOA
+	 Hxyn0+y1j2/TQnofaKECcOiqhaMX8fI+X+XPRiv4OL2axs9vrFrFu9s3kvNnQ1j0yoLFx
+	 JKyguNvvVo3Ss8cLYh03dn0APTRZs8tG/kc5stp04ANxY9UZ6ILkoknbYaTb7++5kLg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jgu8IpaO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC467606A31F;
+	Mon, 28 Dec 2026 00:37:55 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jgu8IpaO
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798418275;
+	b=rOKDrmkAfovfEP8WE7ctu9xJSJ3EyI78wfDopOuoEdYn40eRLtbwl0JKypSNwtc5CtGK
+	 LwbSY6EdaKR/TgpHBVPma/u63M9XYs59cg+LsFb/Xvze/NgUq6s3U7/nYwa2ChBESQOJJ
+	 ZlPl6EtcL/xt405TcC8dKjSxBCEljQk13lNVQjOqUPM/fr+HxQbAVFmyyi5fp0eKDwyIr
+	 s+DysTtoU9y09KqjHTn5gx7Xz7twU547+ql1afl0j8XOaTFVpdKYbcwxMj/TdYLUl8+Dj
+	 wJMwkgurJ2BmLCYUQE14tmivL3PO4N88V5s/yXjijMcV7/nHzBu7WKx44Z8cIg+PMSw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798418275;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Sy36/ZtNfMko0UbjN+pqS0HISRmspmBuKw+bX1BDKDo=;
+	b=DlPmt7lXfnsbbVzPnAZulwLWy/3+CvW5XCXeZTtpL/fX/Q+dBfu9WPOUQrKnD5Y7erR5
+	 EZoOsvE5LWfNUtMXyBOs7hzU7oTAFoa9QAAg7Sz+mzNadSVjL9ddKSYzCBFy9qn6F/QPo
+	 5kSHJ0dLVgLtfwWkGyV1VrISD4cWb2iNqdsk3j7dWwjoxDvClDy6cw7LFREpwI88EokLY
+	 DTTkBuFvbg9hrF2HT1z579h/BjCxCUxzBJGJKfmTgYqK7Vh+yi/umV2TEFiGzi0NTPxN+
+	 QWQaf8fM6/FGyz8QaoRN7wkV51VA+QQR9OtQ0z2ctuf57x8heQakvIASP+tECjkp8zQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 322F6606A31F
-	for <linux-bluetooth@vger.kernel.org>; Sun, 27 Dec 2026 22:23:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 322F6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pP/cXwgQ
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38431138772so5801404eec.1
-        for <linux-bluetooth@vger.kernel.org>; Sun, 27 Dec 2026 14:23:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798410230; x=1799015030; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=oZhFxRCKWcFZV52ARHhboxiPOAQ+Mwp0smrpXQd2yxY=;
-        b=pP/cXwgQrxo6OcSFjIT5/YVFAZHWrHRXX1LKGW746o7dtf591f6BcY2hjEmPvw83ex
-         KwziCbd52qayYOF//0H75p+H4NNFsIGhzsI7MxQ/ztkLFCXsTF1zSJm7KPYu5P6rrxXn
-         pwzTwFN4HPm0ix4IFtOjgoBuzDPYFeq86qXdkWxiEn4OfaZF8/toRRXnbYqklzHgVFXM
-         lKzqI+bd9/PkZAjKRTLM0Mh/jSd8mr37GZ9VEkcqKzC/XeGJOsCZEbBSlZaeSVsyCK+i
-         ryPPqzXyvyPV59zehqy7IdXFD1skpAL3ordoFGMsb5du81gJ4tSkmTEQECmfRyZ9i2vd
-         dBEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798410230; x=1799015030;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=oZhFxRCKWcFZV52ARHhboxiPOAQ+Mwp0smrpXQd2yxY=;
-        b=AZE2nv2qT4G9BlYhHFwO9lCqRgR2vj5FFnGBoMBGKI5M2RMNDtR85MrCfq4Mf+8p7M
-         bUsLN/GTOOdzLGWmCezOL7O6oDJABTED2YiA973Og5ZOl6QS3tINftlpg8Nya8tKijCd
-         cgfeoq5F3hNfVj6+QWViBUkXPtWYnbHhlt5yOURWyc/HJ4LyS53AdCYFpNRVqQTxutXy
-         nBgdmqQScXV7B541Y6JaGKjMnEfooyEoolIdN4+Douvy9tMo2SetsH6fz6wEquHvj9bG
-         +r93y2i/tFWNlzdLvbrVXU891FEQvFYuZjp/WKabLm2eo1+89WIRu9zLDSNwW8iLTPxR
-         P4Rg==
-X-Gm-Message-State: AB4q+uHmVMbd7p5PM3xmD389SMiKgrin2MhDTx7kYMIJoHf4waaGN/pJ
-	WPEMHhoIZzF6Vz7p+CBAzJ3EBhwSTNQuUtIqi/SC2VS15FD9AXlYU1jPcXoF2g==
-X-Gm-Gg: AZFdTZeoaxoZWD7TytICFAkrolI/QFsVzH2vjPNhOwEIP+91TiaPO+KdjI28jkIup6K
-	Ag0TWi1YaJf4imachAZ2J6kA/Ulevnrn05I522H1B2yWnyheZXBdvmpSjEGGG2zmPtVflOy4Bxm
-	+4zVV6J76RQm/V/K8YE3GA6VnL+LSuqXALydgPjqeYLtcbEKDb0xiTSidvNKbDVv8+qAt3akAds
-	UBh9cb3AzJTbHes1gFRcrk1iklF+XCOPqy2B8W1jXay29LDFgKRldhs5KV6BUmzOQuD6S+tdYu8
-	6Tj/MlTwplZ+nR2CPp0qXP2xiO+IhJLPk1B+euMb+qNbBbvpRGj0wImrr61mUfjM5gtTxGdTZuc
-	wXBImLbAQOPp7nogZS86ZQ75RSTnpCQgwEIvOOKS5VbeosD9NThpuuoauC6n3kaya0Yaz11UWU1
-	HBwvgbNLywA0pF9MQ68hV2WXjzNTOzNxE/ivyP8mC7ahieXk6JHiahoxFFEFJp/9F7ZOHPQNDry
-	NRkYFvGf18edP9GwSD+BvV5Syy8Z5dGDSOnoO/EQheEwVADwsxt2O5OtKxrDq0YT3l87y4UQqON
-	NwdT5dSX
-X-Received: by 2002:a05:693c:881a:20b0:38d:2f4f:52a6 with SMTP id 5a478bee46e88-38d2f4f56e0mr8167160eec.31.1798410230124;
-        Sun, 27 Dec 2026 14:23:50 -0800 (PST)
-Received: from [172.17.0.2] ([128.24.163.92])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2cc2384esm29605990eec.9.2026.12.27.14.23.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 14:23:49 -0800 (PST)
-Message-ID: <6b318ff5.bb34c22c.139cda.94d1@mx.google.com>
-Date: Sun, 27 Dec 2026 14:23:49 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============5658228952511928105=="
+	by smtp.kernel.org (Postfix) with ESMTPS id 308EC1F000DB;
+	Mon, 28 Dec 2026 00:37:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798418275;
+	bh=Sy36/ZtNfMko0UbjN+pqS0HISRmspmBuKw+bX1BDKDo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=jgu8IpaO/SRhRCIU+yVFXoSgmB8G7+N9yUhj3xQmkzm/dISkElHD6thAza8KG86yf
+	 s6K0xDioKcMlQYAoiv5noaSSv3K8lfwZvIU1fEvHmIyJJiAu19khgU2uvc1pUIL4G0
+	 Q557xgk8XOv+ib5PhgaeRR89dVdQ3rI2htUkt54naslqSk8WuwpzjGLEgx/Uo4I36c
+	 qJuYqlD+Aj20r9M+5FKZlFWZ91tmJ+mBrl1OBZK5/GYnnfBCte/DV0C3KBVVLW/ibt
+	 2Ms97bc4BJf/xm7Y7FsX2idAU93IyR2sjz4AoltkBkohDQRTffslAuf/QC95+MnYUW
+	 B3Rfx3ZVvnRuw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B64CC58216;
+	Mon, 28 Dec 2026 00:37:54 +0000 (UTC)
+From: Matt Cabrices via B4 Relay <devnull+mattcabrices.gmail.com@kernel.org>
+Date: Sun, 27 Dec 2026 19:37:56 -0500
+Subject: [PATCH bluetooth-next 1/3] Bluetooth: L2CAP: Fix use-after-free
+ when data arrives during disconnect
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,101 +83,93 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, dmitry.baryshkov@oss.qualcomm.com
-Subject: RE: arm64: dts: qcom: enable WiFi/BT on SM8350 HDK
-In-Reply-To: <20261227-sm8350-wifi-v3-1-855d557c8922@oss.qualcomm.com>
-References: <20261227-sm8350-wifi-v3-1-855d557c8922@oss.qualcomm.com>
-Reply-To: linux-bluetooth@vger.kernel.org
-
---===============5658228952511928105==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-bluetooth-l2cap-reassembly-v1-1-d57f96131c07@gmail.com>
+References: <20261227-bluetooth-l2cap-reassembly-v1-0-d57f96131c07@gmail.com>
+In-Reply-To: <20261227-bluetooth-l2cap-reassembly-v1-0-d57f96131c07@gmail.com>
+To: Marcel Holtmann <marcel@holtmann.org>, 
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Haipeng Lin <jimmie.lin@gmail.com>, stable@vger.kernel.org, 
+ Matt Cabrices <mattcabrices@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798418275; l=2251;
+ i=mattcabrices@gmail.com; s=20261227; h=from:subject:message-id;
+ bh=a8pw2oUPFEJOF1Jqo/qv3xNg24q3MAhB7bpqgQYluZo=;
+ b=zI44w0WJPqtXftePznP2zfFdNUMhZkhtse0GJGewcmMel9Tseyif89qARCY/kXCCJTDA0YJ59
+ cHW5J4z8cKmBiOjwFOe7NzJNtTDCjSiq1F41JnTFtVVbD8wVF/srt/4
+X-Developer-Key: i=mattcabrices@gmail.com; a=ed25519;
+ pk=O3EYwFJ6RGuQV3rCuhEBLpdFyMKFDsZy/HLXUaj1LU8=
+X-Endpoint-Received: by B4 Relay for mattcabrices@gmail.com/20261227 with
+ auth_id=2005
+X-Original-From: Matt Cabrices <mattcabrices@gmail.com>
+Reply-To: mattcabrices@gmail.com
 Content-Transfer-Encoding: 7bit
 
-This is automated email and please do not reply to this email!
+From: Matt Cabrices <mattcabrices@gmail.com>
 
-Dear submitter,
+l2cap_recv_acldata() takes a reference to the l2cap_conn, drops
+hci_dev_lock() and then waits for conn->lock. l2cap_conn_del() can run in
+between, as hci_abort_conn_sync() calls it from the command work queue,
+without waiting for the receive work. It frees conn->rx_skb and leaves the
+pointer, so l2cap_recv_acldata() uses the freed packet if an incomplete
+frame was pending:
 
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1254879/
+  BUG: KASAN: slab-use-after-free in l2cap_recv_acldata+0xbb8/0xda8
 
----Test result---
+  Allocated:
+   l2cap_recv_frag
+   l2cap_recv_acldata
 
-Test Summary:
-CheckPatch                    FAIL      3.83 seconds
-VerifyFixes                   PASS      0.10 seconds
-VerifySignedoff               PASS      0.09 seconds
-GitLint                       FAIL      1.37 seconds
-SubjectPrefix                 FAIL      0.44 seconds
-BuildKernel                   PASS      29.87 seconds
-CheckAllWarning               PASS      33.42 seconds
-CheckSparse                   PASS      35.36 seconds
-BuildKernel32                 PASS      29.16 seconds
-CheckKernelLLVM               PASS      29.46 seconds
-TestRunnerSetup               PASS      675.71 seconds
-TestRunner_l2cap-tester       PASS      17.30 seconds
-TestRunner_iso-tester         PASS      24.88 seconds
-TestRunner_bnep-tester        PASS      3.08 seconds
-TestRunner_mgmt-tester        PASS      87.25 seconds
-TestRunner_rfcomm-tester      PASS      4.40 seconds
-TestRunner_sco-tester         PASS      5.45 seconds
-TestRunner_ioctl-tester       PASS      4.51 seconds
-TestRunner_mesh-tester        PASS      4.40 seconds
-TestRunner_smp-tester         PASS      4.25 seconds
-TestRunner_userchan-tester    PASS      3.12 seconds
-TestRunner_6lowpan-tester     PASS      4.33 seconds
-IncrementalBuild              PASS      29.37 seconds
+  Freed:
+   l2cap_conn_del
+   l2cap_connect_cfm
 
-Details
-##############################
-Test: CheckPatch - FAIL
-Desc: Run checkpatch.pl script
-Output:
-[v3,5/5] arm64: dts: qcom: sm8350-hdk: describe WiFi/BT chip
-WARNING: Prefer a maximum 75 chars per line (possible unwrapped commit description?)
-#230: 
-ath11k_pci 0000:01:00.0: chip_id 0x0 chip_family 0xb board_id 0x6 soc_id 0x400c0110
+Even without a pending frame, nobody would free a packet that is stored in
+the connection after that.
 
-total: 0 errors, 1 warnings, 162 lines checked
+conn->hchan is NULL once l2cap_conn_del() was called, and it is set before
+anyone else can see the connection. Check it under conn->lock, like
+l2cap_register_user() does, and drop the packet.
 
-NOTE: For some of the reported defects, checkpatch may be able to
-      mechanically convert to the typical style using --fix or --fix-inplace.
+Reproduced in QEMU with a virtual controller that sends incomplete frames
+and never confirms the disconnect. The window is small: KASAN only reported
+it with a delay of 1 ms added before mutex_lock(). With this patch it stays
+silent.
 
-/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15129117.patch has style problems, please review.
+A test module can also force the order without any change to the kernel, by
+holding conn->lock until both sides wait for it. Without this patch, the
+freed packet is then used in 20 of 20 rounds on an MT6835 tablet, and with
+it in none of 20. QEMU shows the same.
 
-NOTE: Ignored message types: UNKNOWN_COMMIT_ID
+Found by Gemini 4 Neon (Google) in a review. Patch, test and changelog
+written with Claude (Anthropic).
 
-NOTE: If any of the errors are false positives, please report
-      them to the maintainer, see CHECKPATCH in MAINTAINERS.
-
-
-##############################
-Test: GitLint - FAIL
-Desc: Run gitlint
-Output:
-[v3,5/5] arm64: dts: qcom: sm8350-hdk: describe WiFi/BT chip
-
-28: B1 Line exceeds max length (83>80): "ath11k_pci 0000:01:00.0: chip_id 0x0 chip_family 0xb board_id 0x6 soc_id 0x400c0110"
-29: B1 Line exceeds max length (144>80): "ath11k_pci 0000:01:00.0: fw_version 0x110c80c8 fw_build_timestamp 2021-05-25 21:43 fw_build_id WLAN.HSP.1.1.c3-00200-QCAHSPSWPL_V1_V2_SILICONZ-1"
-33: B1 Line exceeds max length (124>80): "bus=pci,vendor=17cb,device=1103,subsystem-vendor=17cb,subsystem-device=0108,qmi-chip-id=0,qmi-board-id=6,variant=QC_8350_HDK"
-##############################
-Test: SubjectPrefix - FAIL
-Desc: Check subject contains "Bluetooth" prefix
-Output:
-"Bluetooth: " prefix is not specified in the subject
-"Bluetooth: " prefix is not specified in the subject
-"Bluetooth: " prefix is not specified in the subject
-"Bluetooth: " prefix is not specified in the subject
-"Bluetooth: " prefix is not specified in the subject
-
-
-https://github.com/bluez/bluetooth-next/pull/1457
-
+Fixes: b4f82f9ed43a ("Bluetooth: L2CAP: Fix slab-use-after-free Read in l2cap_send_cmd")
+Cc: stable@vger.kernel.org
+Cc: Haipeng Lin <jimmie.lin@gmail.com>
+Signed-off-by: Matt Cabrices <mattcabrices@gmail.com>
 ---
-Regards,
-Linux Bluetooth
+ net/bluetooth/l2cap_core.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
+index c2e3327e6..5c806375f 100644
+--- a/net/bluetooth/l2cap_core.c
++++ b/net/bluetooth/l2cap_core.c
+@@ -8677,6 +8677,10 @@ int l2cap_recv_acldata(struct hci_dev *hdev, u16 handle,
+ 
+ 	mutex_lock(&conn->lock);
+ 
++	/* conn->hchan is NULL after l2cap_conn_del() was called */
++	if (!conn->hchan)
++		goto drop;
++
+ 	switch (flags) {
+ 	case ACL_START:
+ 	case ACL_START_NO_FLUSH:
+
+-- 
+2.98.0
 
 
---===============5658228952511928105==--
