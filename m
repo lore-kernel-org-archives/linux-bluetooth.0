@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798572018;
-	b=MbW324+z4m9ZiZy3AJLraLAxSjQZpMhmWwB4UYvKzQsvjMHFuHAS+PawRpJMyTg0mX9/
-	 aZBzY9i3g08fZcselyJ0tXQ4TiMWZHEynIoj1QxQESlop80UpVV7ITyWrJi0ASCnkXi/l
-	 gDXXben1TjuMKWMo+KF1J2Nq1c2ggy9tcYlFU1WJ48rbM2YYZJKigPOz3KQTCxiv5YcLZ
-	 KZkuoYB7JIoYJW1rzoXKwDaZQrAJt7w19y0C4IqIImDnHbBC0JXABde7Ga+VC45coRFO3
-	 U7Q5D/3iHEUcTc35O1g8kaV9kVIsiOCBRj6E+c85yfI7Lwdo0UUD8Q+kl92EFvuhtAA==
+	t=1798572608;
+	b=Vmjko4n8mxfnoUDs+M81DiEXT2DPaxFEkuYNmTd8vV90D4LrBktnRDOEp1lL7f5niqKe
+	 rijxY5mIdBDl5cZm+SEs2T6W0vueH1oVbQcDiUvKArht395kgccg7VBqCr94SFYRn7Z3W
+	 inB1irlokWn+GWn4zpPHp3KJ6HDKx/HIzxpsqZcr/NEw88IYEwW7e1ro7krHbIwW41Xqy
+	 qgslvjYnxygdSN+9HZ8YqZ7tl4C++GqKv32lRNqjUNtuEuDnWh7onADI0zyjJe9iBhVcu
+	 BJP9jejzLvPZuRyqW5OtOWT51gOI+KM9t2jCmMAqoBgejj69ouCXqlboSNvwgoyMGLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798572018;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798572608;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=ut0rLjoUdgEesYN5/AiRounkW0gbRBY9KpW9wlKyP0I=;
-	b=wJBJxRGbHeRxUaE2rNVLsL2T0/R4h+iN0rXmHBH2MVoWvmPmrzI7j7v/2Wl2aQYVta4d
-	 OBe2/cIiKPkpaNAoORB+K9D8qimk5Trv4yNeDm8DDjFfSptJhXkiLQYBYsKeiMx+YpTgs
-	 GR/wxDydb0otJiUTAJUU7auerT7Wz9jJ1gg/UWQhqO2RQnZ3/Twab8gsFhCBvEC/Rvuf8
-	 kipaJpRdBOaS97y/+EeMyhERQpybxY28f5luBw/WUEk7Lvnp7pPu3ix0y5p0Bj3gO5OVR
-	 JTHwYMGYHzm4nTmFrgh8OAqftOrgAc8Q2+gSthn8DxWF72PsEsj1vyvjcwIGOnDN1SA==
+	bh=sgQz6Ep4oqGOf9Stnz8GHug7HsNzqjkceQ8tGwpZ0/o=;
+	b=yzDsYUAIQFjijF43HRuzV71/y77tnPHnYuBwfKCCkLBaC/F1YTRdnD7UvmfFTbXUtgc/
+	 OGRGJs0lGqwDJbcuscraHXmWw/LH3Y7gNt6J/fIuc16cLn2Otff6mkiXhTv1G/JNx/Llu
+	 z9skX5yuDqp3BVVYwC5V+KKWZignpqZFufw9fFJ7UJVSgSStkeQ7KmWV0ifpECBozMGBD
+	 quZBl8notjJ2rwTmtiYeFFqfM8F689CgoC0CWi/knuct+pxMmvasUCrvF0p+JM68idYHM
+	 1M7QXRz7vTB5qwnlo68UCrr0KfnlVEhVst6+ws7tSY13nD3tnIgkeOEn9prXcoMs/Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YIPvpIPB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DI7nhaQu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A82606A335
-	for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 19:20:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74F4C606A31F
+	for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 19:30:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YIPvpIPB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AC4A1F000D9;
-	Tue, 29 Dec 2026 19:20:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DI7nhaQu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0925A1F000D9;
+	Tue, 29 Dec 2026 19:30:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798572018;
-	bh=ut0rLjoUdgEesYN5/AiRounkW0gbRBY9KpW9wlKyP0I=;
+	s=k20260515; t=1798572608;
+	bh=sgQz6Ep4oqGOf9Stnz8GHug7HsNzqjkceQ8tGwpZ0/o=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=YIPvpIPB1AkVSZkMzIzyedJZWqDLhf1vCUebjVPsg3oIEN5KTt2cbXcORBkfjwvLc
-	 UPb6QvhPbMiLR+rrPfdnZqBhscPov291UA/rIFKQ9FhnLavAHV90BH9MXV1FNVh4t2
-	 p1WkDaiPDrTMyHotwaCc+6petyXINh3pbpavabfN06+NU05IJWMSw8lOrXd3UAaYh3
-	 oAQhioz2ASVfo8v7tadrye/tiKF7ClsvFyF9v7J2aEYfSOjrEm1Yj3MooUG72OsJZI
-	 nGhc0FhBIGF3yCw8K2y0GzNFE8d6RO0lIRid5DE5dy+8GqHeVZTkDpXBTAGMbM5gHt
-	 qTpcII0szAgJw==
+	b=DI7nhaQuNNrLvhd7yQnsi6//VDTZ0RUHjyKireHaPePuNYCDhLeMhXEosuBpL68WK
+	 X3fhOuvfuZPyLh+dPfAD1v/OnquQ869RQyEQ1Sm/l11/laosT4aUKHyUDAmkuYuY3G
+	 q+IO6CkuJd4li1VFFt9zfva4Yp+9Xl0bZPtj4CoQOr2rE7FpLKRsLEOt12/manMbdW
+	 e2FtciB+8r4DrOwvu+5HYCR+gOp8wtHcEWMJEp7l85l//HBGPUpuB7YmU9AlzXl9rF
+	 /H59y4Evk7pkK/weeEkxqa1AX+EEeaePW7Pe8r3fv2OMEiEhFyZ7MiNKKvYJ6hYtOV
+	 OzRdOf8wVW1Eg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3C20380820F;
-	Tue, 29 Dec 2026 19:20:17 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3DE8380820F;
+	Tue, 29 Dec 2026 19:30:07 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
@@ -54,37 +54,43 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH BlueZ v2 1/2] gatt-database: Restore app CCCs on reconnect
+Subject: Re: [PATCH BlueZ v9 0/5] client/btpclient: Security Level reporting
 From: patchwork-bot+bluetooth@kernel.org
 Message-Id: 
- <179857201653.3016627.1177158125923768912.git-patchwork-notify@kernel.org>
-Date: Tue, 29 Dec 2026 19:20:16 +0000
-References: <b5af70bb-4bed-4d31-b047-f348d99642ca@tawheed.cc>
-In-Reply-To: <b5af70bb-4bed-4d31-b047-f348d99642ca@tawheed.cc>
-To: Tawheed Makhdoomi <_@tawheed.cc>
+ <179857260654.3020470.4902156687926592770.git-patchwork-notify@kernel.org>
+Date: Tue, 29 Dec 2026 19:30:06 +0000
+References: <20261221162142.1373440-1-frederic.danis@collabora.com>
+In-Reply-To: <20261221162142.1373440-1-frederic.danis@collabora.com>
+To: =?utf-8?b?RnLDqWTDqXJpYyBEYW5pcyA8ZnJlZGVyaWMuZGFuaXNAY29sbGFib3JhLmNvbT4=?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
 Cc: linux-bluetooth@vger.kernel.org
 
 Hello:
 
-This patch was applied to bluetooth/bluez.git (master)
+This series was applied to bluetooth/bluez.git (master)
 by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
 
-On Fri, 25 Dec 2026 13:07:54 -0500 you wrote:
-> The CCC state of a bonded device is kept across connections, but the
-> notification IO an application hands over with AcquireNotify is tied
-> to the ATT bearer and closed on disconnect. A bonded client does not
-> have to write its CCCs again (Core spec, Vol 3, Part G, 3.3.3.3), and
-> writing an unchanged value does not reach ccc_write_cb(), so the
-> application is never asked for a new IO and its notifications to that
-> client stop. macOS behaves like this when it reconnects to a HID over
-> GATT peripheral implemented with GattManager1: input reports stop
-> until the pairing is removed.
+On Mon, 21 Dec 2026 17:21:36 +0100 you wrote:
+> Set org.bluez.Device SecurityLevel and EncryptionType properties to
+> optional so application can access them only when they are meaningful.
+> 
+> Send BTP_EV_GAP_SEC_LEVEL_CHANGED event from SecurityLevel property
+> changes once the device's services are resolved, matching the BTP levels
+> expected by auto-pts.
+> This reduces connection time for the BAP tests.
 > 
 > [...]
 
 Here is the summary with links:
-  - [BlueZ,v2,1/2] gatt-database: Restore app CCCs on reconnect
-    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=7344cbdba515
+  - [BlueZ,v9,1/5] device: Provide Security Level props when kernel supports them
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=31ec0a961287
+  - [BlueZ,v9,2/5] org.bluez.Device: Make Security Level props optional
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=4e1adf877a66
+  - [BlueZ,v9,3/5] client/btpclient: Add BTP_EV_GAP_SEC_LEVEL_CHANGED support
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=613ce40a36cc
+  - [BlueZ,v9,4/5] device: Reset Security Level and Encryption Type on disconnect
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=35f6c5e0f2e3
+  - [BlueZ,v9,5/5] client/btpclient: Suppress duplicate BTP security-level events
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=51e6460b50d2
 
 You are awesome, thank you!
 -- 
