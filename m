@@ -1,65 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.11.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798565330;
-	b=T3X2gV8VaiBjT/VfYUR3/lEApb5zBnXsXb2A7I+98YAaqymLhe/IaMoq4KqgsoX9EWpa
-	 lBzI+6Ky+fg3fOA1o6zzsVI9/FTQKpOpag2Oo+0S3MmWFtuj7niOsDzAWiIWEh2OYV4wD
-	 miYFfpxAQd5ls4FwQlaUSmS++RihyDJQx2iwARFTdxH4fhPsyDofj6ZYh6m6Mvzzd3ErV
-	 yhjjrnK+WtgC4bGPk9462djmbwGuo3i0D6zoV60jb7NQvUs9eJ6tSOlCFcIPdUA/dEvON
-	 ktuQgkBVk/FuEBiK/wsEhLqp/YKOyp2MlHOUEBWnui4bFTdj3yg4EHmbyLFXFkqkgHA==
+	t=1798569100;
+	b=0zMzBFow90m6o0nanQa1Ub1MlmG5m3SOal+J1BEgzCvTbiqZ4gui5f8Blv+DFHFkkoMw
+	 huIUx1RTUA8OBaeMzg+vA4nbcJfYgdODtpjD8HBHOdIfrKsFZ+utkqCRHSLMTZe1vtQYt
+	 9fVudF4H2146DtrvK8An6wFqt+2u5YzLPARuIncVfypv/QwP2hyFKlwW2MnKNMCS1iK4L
+	 /+fVpcK/eCC70kw+bHu/Mvj4jAEXkVLFY+hM0G+k37hZEmxwCMpJembVy38OjyzliB3gO
+	 lTqiA5+cxxmmeKARdgJ3tVIaJL+ZE+zGlOogXZotMk5Cbwu2QyK0/dczwX4Dzk8t9Ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798565330;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
-	 X-Mailer:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
-	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=+OeeQbwoDQPrUP9nEVNomwxbJne52xvyJGkeNSb7KHg=;
-	b=GftPcp6eXUuw/2bjVFmVY6d3aKxwCGvKSt/tt9F3uEBDR/Y3U3Nc3wuv7ht11Kir/SKo
-	 iYvU4tD6HgmKiQ858UYjnLXB99ZmL8+NQgo00xaCNSMFZtuz67Yja8QyTSo4zmJtDqcDW
-	 Po1OTbBRzfwb/FImic/AibBIBIFuDXjpS+dCzQigkTlM9s2E8Ofgoba/WVYjqF4gB5weQ
-	 MICGSi4Tb8nhTHTlx8/itLkOZORHI8HhkNAwm6Eze8Uj7WTzs42itajcRvuxuFbLYMFOV
-	 AzD9bRwN8+OxLQZw374SMBXi6Mll0jpENouyVGdEdLBx1CEy5QJwWLRLt8urhToSnQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798569100;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=3QfP3i3o/yyFZXUwkBUAxb/vm2b4T70vW33O6NbIL94=;
+	b=Q/CxXKsQLZutNkff49ZJLkUfuFCkjdu5tJE6eIlR5msJqXNbS/35ahDGaqgKHr+KtAsa
+	 v+F6svHw5OC4RViGQpbSkx8FwBNCYlDSTh9s5cugeBV/9H54W7kLo2j3bZpnAhqbHRPQa
+	 Wf6q7ieXpwUZ3s7nnQvT0yUPTyVURcIY1RPoghIcoLpXNOqJobls3Hfn3thAHCdubTyrJ
+	 teu6LXp7xQeFFUkR2dX2DuaodyLb8sJ/Q7DPpvk6ehrUeffY79CEjYsg2GSEWrl3XsIvr
+	 OCDwHjS9l4Hll546aI/4HAkBjKHrj1FZ9uCjbJn1XqeR5pNAzV8cxMDlPAWZ7uEBTKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jarrah.ca;
-	spf=pass smtp.mailfrom=rsend.jarrah.ca;
-	dkim=pass header.d=jarrah.ca header.i=@jarrah.ca header.a=rsa-sha256 header.s=resend header.b=qX5T+dF0;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b="JDl/4SOF";
-	arc=none smtp.remote-ip=54.240.11.152
-Received: from a11-152.smtp-out.amazonses.com (a11-152.smtp-out.amazonses.com [54.240.11.152])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FONp4+dV;
+	arc=none smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64912606A686
-	for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 17:28:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64912606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jarrah.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.jarrah.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 678B2606A682
+	for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 18:31:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 678B2606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=jarrah.ca header.i=@jarrah.ca header.a=rsa-sha256 header.s=resend header.b=qX5T+dF0;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=JDl/4SOF
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=jarrah.ca; t=1798565329;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=JbAZP5KxEPeU23pcQWP5zczhba1K5SMxYv3z495qOmU=;
-	b=qX5T+dF0pLlg5yKqdV+WRvfXis7PCArelUjW7Uts0S4UCj41Kt+fbBK+OY9ePnBz
-	4B5dIrHupvg7PXD548E2NTHcUn6QPckk8WZjo1pHNkzq1RM9g/vlKrfehwI625QGRdo
-	mqWtYkZUR5DXGIGXLKiDG49CBaKIUa35Gau5Le70=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1798565329;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=JbAZP5KxEPeU23pcQWP5zczhba1K5SMxYv3z495qOmU=;
-	b=JDl/4SOFJNS/5gflgoE51x9Lh+N7qoZcIObbYhcdaDjV9krFAQ4+yrpvd1J66MIB
-	Wej8kOk9IQobWS2Jyr0XVspw/xKf0Puy1jCISTSrRxSeaqfW9nMkrLgxzHlkotk9ar5
-	KNM4eOOOvyk6QQs0snYU4+6egy7BoaYAdwq6pLHs=
-In-Reply-To: <20261229172843.3998659-1-bluez@jarrah.ca>
-References: <20261229172843.3998659-1-bluez@jarrah.ca>
-X-Mailer: git-send-email 2.43.0
-From: Jarrah Bloomfield <bluez@jarrah.ca>
-To: linux-bluetooth@vger.kernel.org
-Cc: luiz.dentz@gmail.com, bluez@jarrah.ca
-Subject: [PATCH BlueZ v2 2/2] unit/test-gatt: Add mixed UUID size discovery
- test
-Message-ID: <010001a2c2d8f982-8eafcc8e-4d67-4163-a875-59d8251a4e34-000000@email.amazonses.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 29 Dec 2026 17:28:49 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FONp4+dV
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-953020da262so966963085a.2
+        for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 10:31:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798569099; x=1799173899; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=3QfP3i3o/yyFZXUwkBUAxb/vm2b4T70vW33O6NbIL94=;
+        b=FONp4+dVjBYTKp0r7gm442EAi7DtbaLmkl6vvagqKRJFPshx//DgWiwxFR8B1MAXip
+         v3ecMMykx4r94N7em/plRj/AK1bktcdW8IdjJW+2HaPBjQPK1XiXGWSLvzgTXN73wMVW
+         nqNg9WMj6SbHDcG7xh8n3GMgxxNJmuu/i97gA/ZJX69jY5Uo4p8tJ1eL406oUr6TZ9MG
+         wKWJ8CxdkuZtpx2B+ZMc+dPB2gF5ynyLKOz9P7ej5yxdvAfs2BCbnSJ71aWhhIeUpP//
+         GzmKXAyvPf3aKB0RxttfXqQvTUOSGl4l5snSIFAt6NrsG8h/kh4qEuJP5kDSZU5+iZ7D
+         shYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798569099; x=1799173899;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3QfP3i3o/yyFZXUwkBUAxb/vm2b4T70vW33O6NbIL94=;
+        b=lQ6A1s0Sxk8irFzdkq+GNqDhM0DdzQd9FDmOZ+3+bZMIaja6uHfADcBoQZxbKBNMtX
+         I1a6Oz6uERhfAUxbs9z+jOa8G2fywZ+SlpuZXHZTIuaij/1c06ZKMsBGkQcVcbPROC+b
+         3orPZyoCNJ6MpTALyURJJFRAI2IZmZsF+Ifbl7tNJfqoDIQDzBQR8FJm8sLg7zKm9Uel
+         RcqnSX6o6/MP54fyRfb4Pm4gF9E6G6zajDf6oRimTLsadK4QsLzkls47v+YdgqUPT8mR
+         1w1EAsyP9nU9S8GlEe/XHlImemeVJ+/gwuXGDHqoOauPQBoZKzYwAnSjlF/rGa3rGGyw
+         JRAw==
+X-Gm-Message-State: AB4q+uF9ApVDo9vW052LFzQfKnh/6e0If2znEIqTAadF2nMqzZIxFPmE
+	NVu2pb7xqqK3Ch9k83MU4LOFy35K5bN/zj8oI8OiBvqP/EZcznWm8OZo8j7dgQ==
+X-Gm-Gg: AZFdTZcA2W6WHf6bTNWhYoRgqKXW0k6Hldv1cZyJtHEKMbSr69scgNO2ebR9NFmgG5f
+	4ionbcTazoAbABh8WyJvpigh+yFmsjEoUltm2DJ/BSY/c7AJ2eV7aHyiGMx6fmK2U/TXUh06Mbl
+	cbvFfjYDtobl4QHFelZXZPEujsTCiU+JflC3QM9CsDXcIKNHpdn4WDPbbNjtXX9UPykiupyKe4o
+	9RUPxD74vp3dGM2FW7KTFFNj8CUIwRYuVNEkIjmE4yBbi5TWoVpn/JvkygueZsdEhYgjMyw40+R
+	Cu+PnLL5FoDjzVhR7TEI2+sikSwaN9IOVnKMky9i/19bj85CtM4V5KR5G0lrIeIsxQT0pl02jtz
+	ZGO242to5yhw1Z2Rw4BCfijGiKOHEw8+e/IoBdZQIChh0JlrIcv94b+TmjCYTGt3Az3sjoOOQ2e
+	ExXl2/awk8pMIMSLBjjCN2Ir9GgV7x6sm3O8nsqLJGAgHGpmjal226z0MkCb5uXdMxD27dHamJE
+	0LKeAGPNJC6k+kbB4V4r+5AU66qyqxy+uygzn59FbHJOjKOoX9wrkChOdgkWDt6dvIBT2rdWMfk
+	3xojTahqekszYZ4zte9VeZWgdJyA+LQ=
+X-Received: by 2002:a05:620a:1714:b0:94c:6a9b:2b08 with SMTP id af79cd13be357-9562a7bde45mr4018762085a.13.1798569099401;
+        Tue, 29 Dec 2026 10:31:39 -0800 (PST)
+Received: from [172.17.0.2] ([9.234.220.233])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-9529c19192dsm2313164585a.33.2026.12.29.10.31.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 10:31:39 -0800 (PST)
+Message-ID: <6b33fc8b.e017199c.1f98d2.c3bf@mx.google.com>
+Date: Tue, 29 Dec 2026 10:31:39 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============1303591148443779207=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -69,171 +89,49 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.us-east-1.QlEIz1dpwWdVJProZ9oteN00OC4RP4aREVQL5JIpKhreRJ8aLpWI3Q2r0qCOXrPwnNwrJBdLydH72SKd0bSoxT9BYuiPd1Nho6YZlP1oaq0yp06Uk3q7rhcZRmi2vZb2ZyeMBFd3nW/BaTkl5DaXnpLnsdL9E8ECqiylNK5jy2s=:1.us-east-1.bUdgMqWxfG2SVsrQjgiKGviqCgupN9bd/NLnQooLs3w=:AmazonSES
-X-SES-Outgoing: 2026.12.29-54.240.11.152
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, aluvala.sai.teja@intel.com
+Subject: RE: Bluetooth: btintel: Add FSEQ support to the Intel BT driver
+In-Reply-To: <d2f92934be391de83e3898a45f6a7f1f34870aca.1798546312.git.aluvala.sai.teja@intel.com>
+References: <d2f92934be391de83e3898a45f6a7f1f34870aca.1798546312.git.aluvala.sai.teja@intel.com>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-Add a client test with a service that has a 128-bit UUID between two
-that have 16-bit ones, and check that characteristics are discovered in
-one range for each, so that no response can mix records of different
-length.
+--===============1303591148443779207==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Assisted-by: Claude:claude-opus-5-6
+This is automated email and please do not reply to this email!
+
+Dear submitter,
+
+Thank you for submitting the patches to the linux bluetooth mailing list.
+This is a CI test results with your patch series:
+PW Link:https://patchwork.kernel.org/series/1256319/
+
+---Test result---
+
+Test Summary:
+CheckPatch                    PASS      5.25 seconds
+VerifyFixes                   PASS      0.13 seconds
+VerifySignedoff               PASS      0.13 seconds
+GitLint                       PASS      2.24 seconds
+SubjectPrefix                 PASS      0.87 seconds
+BuildKernel                   PASS      23.63 seconds
+CheckAllWarning               PASS      26.65 seconds
+CheckSparse                   PASS      29.51 seconds
+BuildKernel32                 PASS      23.45 seconds
+CheckKernelLLVM               PASS      24.31 seconds
+TestRunnerSetup               PASS      554.40 seconds
+IncrementalBuild              PASS      36.07 seconds
+
+
+
+https://github.com/bluez/bluetooth-next/pull/1472
+
 ---
- unit/test-gatt.c | 80 =
-++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 80 =
-insertions(+)
+Regards,
+Linux Bluetooth
 
-diff --git a/unit/test-gatt.c b/unit/test-gatt.c
-index de6dfe1..ad61508 100644
---- a/unit/test-gatt.c
-+++ b/unit/test-gatt.c
-@@ -175,6 +175,50 @@ struct context {
- 		raw_pdu(0x04, 0x08, 0x00, 0x08, =
-0x00),			\
- 		raw_pdu(0x05, 0x01, 0x08, 0x00, 0x01, 0x29)
-=20
-+/*
-+ * A service with a 128-bit UUID between two with 16-bit ones: =
-characteristic
-+ * discovery must use one range for each, so that no =
-response can mix records
-+ * of different length.
-+ */
-+#define SERVICE_DATA_MIXED_PDUS						\
-+		CLIENT_INIT_PDUS,					\
-+		raw_pdu(0x10, 0x01, 0x00, 0xff, 0xff, 0x00, 0x28),	\
-+		raw_pdu(0x11, 0x06, 0x01, 0x00, 0x03, 0x00, 0x00, 0x18),\
-+		raw_pdu(0x10, 0x04, 0x00, 0xff, 0xff, 0x00, 0x28),	\
-+		raw_pdu(0x11, 0x14, 0x04, 0x00, 0x06, 0x00, 0x00, 0xc7,	\
-+				0xc4, 0x4e, 0xe3, 0x6c, 0x51, 0xa7,	\
-+				0x33, 0x4b, 0xe8, 0xed, =
-0x5a, 0x0e,	\
-+				0xb8, 0x03),				\
-+		raw_pdu(0x10, 0x07, 0x00, 0xff, =
-0xff, 0x00, 0x28),	\
-+		raw_pdu(0x11, 0x06, 0x07, 0x00, 0x09, 0x00, 0x0d, =
-0x18),\
-+		raw_pdu(0x10, 0x0a, 0x00, 0xff, 0xff, 0x00, 0x28),	\
-+		raw_pdu(0x01, 0x10, 0x0a, 0x00, 0x0a),			\
-+		raw_pdu(0x10, 0x01, 0x00, =
-0xff, 0xff, 0x01, 0x28),	\
-+		raw_pdu(0x01, 0x10, 0x01, 0x00, 0x0a),			\
-+		raw_pdu(0x08, 0x01, 0x00, 0x03, 0x00, 0x02, 0x28),	\
-+		raw_pdu(0x01, 0x08, 0x01, 0x00, 0x0a),			\
-+		raw_pdu(0x08, 0x01, 0x00, =
-0x03, 0x00, 0x03, 0x28),	\
-+		raw_pdu(0x09, 0x07, 0x02, 0x00, 0x02, 0x03, =
-0x00, 0x00,	\
-+				0x2a),					\
-+		raw_pdu(0x08, 0x03, 0x00, 0x03, 0x00, =
-0x03, 0x28),	\
-+		raw_pdu(0x01, 0x08, 0x03, 0x00, 0x0a),			\
-+		raw_pdu(0x08, 0x04, 0x00, 0x06, 0x00, 0x02, 0x28),	\
-+		raw_pdu(0x01, 0x08, 0x04, 0x00, 0x0a),			\
-+		raw_pdu(0x08, 0x04, 0x00, =
-0x06, 0x00, 0x03, 0x28),	\
-+		raw_pdu(0x09, 0x15, 0x05, 0x00, 0x02, 0x06, =
-0x00,	\
-+				0xf3, 0x6b, 0x10, 0x9d, 0x66, 0xf2,	\
-+				0xa9, 0xa1, 0x12, =
-0x41, 0x68, 0x38,	\
-+				0xdb, 0xe5, 0x72, 0x77),		\
-+		raw_pdu(0x08, 0x06, 0x00, 0x06, 0x00, 0x03, 0x28),	\
-+		raw_pdu(0x01, 0x08, 0x06, 0x00, 0x0a),			\
-+		raw_pdu(0x08, 0x07, 0x00, =
-0x09, 0x00, 0x02, 0x28),	\
-+		raw_pdu(0x01, 0x08, 0x07, 0x00, 0x0a),			\
-+		raw_pdu(0x08, 0x07, 0x00, 0x09, 0x00, 0x03, 0x28),	\
-+		raw_pdu(0x09, 0x07, 0x08, 0x00, 0x02, 0x09, 0x00, 0x29,	\
-+				0x2a),					\
-+		raw_pdu(0x08, 0x09, 0x00, 0x09, 0x00, 0x03, 0x28),	\
-+		raw_pdu(0x01, 0x08, 0x09, 0x00, 0x0a)
-+
- #define SERVICE_DATA_2_PDUS				=
-		\
- 		CLIENT_INIT_PDUS,					\
- 		raw_pdu(0x10, 0x01, 0x00, 0xff, 0xff, =
-0x00, 0x28),	\
-@@ -1541,6 +1585,32 @@ static struct gatt_db =
-*make_service_data_1_db(void)
- 		.len =3D strlen(string),					\
- 	}
-=20
-+static struct gatt_db *make_service_data_mixed_db(void)
-+{
-+	const struct att_handle_spec specs[] =3D {
-+		PRIMARY_SERVICE(0x0001, =
-GAP_UUID, 3),
-+		CHARACTERISTIC_STR(GATT_CHARAC_DEVICE_NAME, =
-BT_ATT_PERM_READ,
-+					BT_GATT_CHRC_PROP_READ, "BlueZ"),
-+		PRIMARY_SERVICE(0x0004, "03b80e5a-ede8-4b33-a751-6ce34ec4c700",
-+					3),
-+		{
-+			.valid =3D true,
-+			.type =3D CHARACTERISTIC,
-+			.uuid =3D "7772e5db-3868-4112-a1a9-f2669d106bf3",
-+			.att_permissions =3D BT_ATT_PERM_READ,
-+			.char_properties =3D =
-BT_GATT_CHRC_PROP_READ,
-+			.value =3D (uint8_t *) "",
-+		},
-+		PRIMARY_SERVICE(0x0007, HEART_RATE_UUID, 3),
-+		CHARACTERISTIC_STR(GATT_=
-CHARAC_MANUFACTURER_NAME_STRING,
-+					BT_ATT_PERM_READ,
-+					BT_GATT_CHRC_PROP_READ, ""),
-+		{ }
-+	};
-+
-+	return make_db(specs);
-+}
-+
- static struct gatt_db *make_service_data_2_db(void)
- {
- 	const struct att_handle_spec specs[] =3D {
-@@ -2948,6 +3018,7 @@ int =
-main(int argc, char *argv[])
- {
- 	struct gatt_db *mic_len_64_db;
- 	struct gatt_db *service_db_1, *service_db_2, *service_db_3;
-+	struct gatt_db *service_db_mixed;
- 	struct gatt_db *ts_small_db, =
-*ts_large_db_1, *ts_tail_db;
- 	struct gatt_db *mic_len_db;
- 	struct gatt_db *hash_db;
-@@ -2980,6 +3051,7 @@ int main(int argc, char =
-*argv[])
-=20
- 	service_db_1 =3D make_service_data_1_db();
- 	service_db_2 =3D make_service_data_2_db();
-+	service_db_mixed =3D =
-make_service_data_mixed_db();
- 	service_db_3 =3D make_service_data_3_db();
- 	ts_small_db =3D make_test_spec_small_db();
- 	ts_large_db_1 =3D =
-make_test_spec_large_db_1();
-@@ -3326,6 +3398,14 @@ int main(int argc, char=
- *argv[])
- 			service_db_3, NULL,
- 			SERVICE_DATA_3_PDUS);
-=20
-+	/*
-+	 * Not a qualification test: services whose UUIDs differ in size are
-+	 * discovered one range at a time.
-+	 */
-+	define_test_client("/gatt/clie=
-nt/discover-chrcs/mixed-uuid-size",
-+			test_client, service_db_mixed, NULL=
-,
-+			SERVICE_DATA_MIXED_PDUS);
-+
- 	define_test_server("/TP/GAD/SR/BV-06-C/=
-small", test_server,
- 			ts_small_db, NULL,
- 			raw_pdu(0x03, 0x00, 0x02),
---=20
-2.43.0
 
+--===============1303591148443779207==--
