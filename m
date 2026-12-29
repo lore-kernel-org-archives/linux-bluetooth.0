@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798559406;
-	b=jT757uGGEujNGI5p2Xbhl4m28EWRTSZCJswojfM7+0D663gOHz6/OPZb4ceMnOrfgvfo
-	 0Qw8HjdRnbfI+EidCzuVR9pHpDboI+9Sr6ZaNLTO8fgD2b9AJdUxpE88NcgOaaUak8jiE
-	 uaou0x/8hajmaKyoHo98I2qAFw1CElBHcYN2T3JrmnU63isT3qe6z2A3hQxM71g17PaUU
-	 420pkEgNadQTcDY8K1z8xYVZSJFQGVi7PFT8VjeZeT0Tc1ZZUmIumpWSkx1QWelYQp4Q6
-	 fwDeU17NHkCABkbKb6Mdhj8U9Zcgnawv+/101hxyL4eQzf+p7K/suKDt0atL9vNmLUA==
+	t=1798561209;
+	b=MZsAD267ueSup+Z/S4uywUqmECbdHwyhRmC2p/gBMXw/GmwhmFZ0eWh1dGeUb1NmQuUR
+	 xnN9DDwLNH8BkuhDw7aAKDfdnKabxIMSAkGWk7ZIz7cVmU6d0WwAsuur9AMYK4qRJRO2m
+	 QQVnzldP/dJLj7H/Q1XrdWS03eVIFPP92wP0+HiWq3GQrBWowNmgMYuVgbgja7RgTAX/C
+	 bSEffxcBN7w6XKP/Awml1ce0yqh2Q1mJRmfuigKFY1cLZ+H4fpQ/QWSTNaId6JRbVlyUm
+	 tuNLlRwTAuUBY43PqjnUjtha+SkpfeRwoUZu5y6wAX2wp6sxWEfPwlEAFlURk9S8s/A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798559406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561209;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=baWDvGwwWC1xgrIgUvbj7Ba/lgGC/c6LyAfRlOkC1xw=;
-	b=5gTL9BSitBU4op1A9CtSF9xo6Xojz0A+LCnkx9m4heWGRZq8RDMS3cH2QARS1+KxpE76
-	 /5UrPAjMQfqrWhj5YRrB0kY30MAEVA4Leu7NouJd1IcMexmdaCf72b8+wWVuLFVSxhv5p
-	 1Tm8K36B9hDjlXeYuoaVNuRTGNevhHgjQNHAwC2NeIn3MG6t34kXFfwjoQAj/s9GqNrEn
-	 UdqC4u2mnFi2sHWXlbyddOsI1s1hzG/SecsyeqoVcRBal44Ak0kX8GibUU/susgD1ZHNx
-	 KsQuivYb47nTcFmSB3IVBLrVP8kgTz1Pqnci6ysBhjcXafTOzYgxnhPWqHdgzdfgmWg==
+	bh=fof4jb6RyQ9J8XyJasiuUuaylV041uL13XXUjqPCzTA=;
+	b=Ymc8q35CR5W0zDLM1Hm9VvB57WS6TPxODTvIutR9oQsKDy5Z9vfBbHBLpeidpsKum65A
+	 gvbsieP7/ohTiKidBWZKLHc63B8WXrwLihrIJW2IXOSWpe1Wa2LLNPzuJjhbbUINCTzQQ
+	 JnmnuJkDaVhojTPksd4MjzsjSXkPYaf6qdV0nJcLPeL58Ww9au7qCZn0kaJ7OPKdZzReM
+	 kpVWCSlFtys2q+/ditEfcbqbL6P2m+3Kbwi1Mn1Pq7exw7bmTh85b6E/VsG6hzdajPBHL
+	 vSebpxTRLqjlc+bJKRW63nGNQQrd41x9wd/MOiZRLHVJ43J3PU6i1Cw8xRvEd3WcpmQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C+FyEy6N;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u+HBLuxK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17D69606A682
-	for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 15:50:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17D69606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9873606AE9E
+	for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 16:20:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9873606AE9E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C+FyEy6N
-Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-68254bbabf3so1895132d50.3
-        for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 07:50:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798559405; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u+HBLuxK
+Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-681f48a0295so4461592d50.1
+        for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 08:20:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798561208; cv=none;
         d=google.com; s=arc-20260327;
-        b=ld4lUCGoxi3EYX21o7O8mCLj8JuAj9gInwlXegLIGjKNK2sPF7PeByxbN2+AgCrv+x
-         yfIDm4ZohcPrH29ycoDCLMMiRP4YGHmto2fggXRLl9GPFA7bQDrHmzTlE69s/boC37qg
-         KSHEn15w4QFgRyNaSvSorx1ANHL8hwTWskmS2ZYzugWG8/ItBEdLLPY6z7mKPKrc7PSx
-         9sRnQL4LBzNKduDUjpIQWRq+2PAhebmGuis8eTL91Vpk6Q/zFjbZbP9zfXB8VOR7n7Me
-         TvYTKol0Bp6wD+4kqTRVH1IoWYFMZ7ALkmVrk6D7n7qXrUcE0tMpwh9t2wYT0SSzI7QV
-         R1Cw==
+        b=fiZkJvkt2xZ5vz5ivW578EZ0HVVGh4qo/7zshkTIbaqpmSsw49cGnuKLzysUL88nsU
+         4rHBqcHbq1oRUmq2iw+zBkvEWfu5qJPPL0KrWC3v24/Ap5Whz4fzdxWfKjcpRwSC+RBB
+         Y+8OcXRhQqZQa3oyl6r/pLbEBLW+IHvrlUJNHYUxqHt75/4XEVDY9Gj92dOsH4aoCkG6
+         3PtXDsG8WKwzvduVb3CiN3d/tdMgghP3UORk1o8DXIv4ohr6195/77PO+phhOHSXd2ET
+         cm1bqdwFEdawjkK5MG5xd3u3ObPr0RXb8gTsmnSzVojT/LmuROqzSAr0ave/Wz6jUy5P
+         /SbA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=baWDvGwwWC1xgrIgUvbj7Ba/lgGC/c6LyAfRlOkC1xw=;
-        fh=mATEz9s6q/7Np5lPHR/AMjXE5EP25UQnLuykDjREq38=;
-        b=WcXo+ULf3k6+5fiRNjHAmJHx50MEq/5GA9seCJy5O6VzqM7xOvSeBWE0ro4sKjR1fy
-         INc/ISr0UbMJmThJQcYbRFxtwya/qD4oT7VX981XrxF+fQ2WcJqTX8lGoHt9q4LV4F/M
-         fvjUNomk/xYGwW3x6ZAjkZDF1NHwhy9H6fk10rsusM2OMMbXGZMBBw00dIms04dqHxun
-         5O7nVDVhKsKiC15XzjiDbaV7E+LkNeX2MCogMXjrkykY+g/cdXU5pjnyYiHD5FpJBGF1
-         gfrot2IDeqCnnmH0bJe96OmbxaHskpSDzzBj4DJAcAYhXUcCHx3JNO0CD9d6TYtzmfSW
-         IWMA==;
+        bh=fof4jb6RyQ9J8XyJasiuUuaylV041uL13XXUjqPCzTA=;
+        fh=PCCZln2OQsyL92uypUBH7PMiJ3gXn1WEXzavkX8BI9g=;
+        b=qDdCF9CegXjD51BzgKRxtOD9GrBjWAhJJIolSGif0hZPCtgrVf3eN/SF1Ftb9FwP/5
+         n+Lno8p3/5btXVjKeflfUbZ/loI0LYXNEFEXowLACxFz6BR0yU4VGYlxAAO6n/S1jzzF
+         fbTbYwpk86eX8jUUl+qJYBw5zgxfte+ije0rd6gOybSuZXO3O0z9UkBMp/DMm0KSf4x0
+         K/d2eAHJWUQiL+4YYsBvdi87bKtXV6e3oRI3FdeDrXnAFWjV+b7BJCTh4tagb2gd5xO/
+         0mqM+oxejd2f1pmywOLrvDfpPOZam6gZeuXVV5csEY0HYhUpAzMiHwm5STQNjG3GE7Q2
+         mMEw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798559405; x=1799164205; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798561208; x=1799166008; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=baWDvGwwWC1xgrIgUvbj7Ba/lgGC/c6LyAfRlOkC1xw=;
-        b=C+FyEy6NQ+/RQ15LRzxh+FXD0uXfhpgqqACrMS+Pej2DQ3KvB5zV4LfJweOdO8Qtsg
-         Se7URYAxPxwg/rmiJy/kTrTrtYCX68zSI7XrKy8Hb5yFaD8ZOphlqovy+jrxJvJPSoox
-         6kFhsVo6t4c0EeIAL6/VJoIFoNl9MaKCvkaqEBkrNgsQYYPfUyEb9gqHrqyT5DGzh5zh
-         KBgb0YbDsS+kqLSDxr2gUVUHeqZBj8+YCRSW0Cb+n+IpragSq7oabcEZE80fo/pFSWAR
-         i8MU+oHrMA1+rblKtXD43w/+QtsHFhgBgAZjko4Fj3swf5lcFywDZzmOLYvQp1RKiM4b
-         5Neg==
+        bh=fof4jb6RyQ9J8XyJasiuUuaylV041uL13XXUjqPCzTA=;
+        b=u+HBLuxKKJOlYVET5kTeAWwxe+pU2YJ91Wi3fYr6jbROi0U5IzVWTPeMFRaaNnOln0
+         1lpbHOlvp0aevXIPuD3jsf7gn6dIZGFrI4jsd0CpZ0lUugAmsxzm/oG4cK26DltytGL8
+         X79NpsxzxfrITr4qdYGWvWSSHHBMIKtuL2qqrFewECPUskOZGkQI0SP1HIMqRolyZlAr
+         tZY1MWyvhU+tzLcZgjtrQH40Y3BnEaS6l2ZsC6Z8HDsTYhq1J0l6LHFYuA37KgrMPwQU
+         RS1KeU2hsAvDH77lZ+5EI+bUQ/Fyx8udq3ZsMAnkCrNEVNRMdNKIDh1i8g/iUt8Gi1ac
+         fBbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798559405; x=1799164205;
+        d=1e100.net; s=20260707; t=1798561208; x=1799166008;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=baWDvGwwWC1xgrIgUvbj7Ba/lgGC/c6LyAfRlOkC1xw=;
-        b=JNgNYal7Dgcl7+qkQ95S/2Qp7uu39Oo3NIuUNbypqSQY8eDsnAlJpIroVhQrT8cMGe
-         cHCViNsx7BQ1jYPIdu36YX5p+IQYnYy4UjTUFe5XznYq4ejWB8/o99xO1sqlFwAI19UI
-         r2FijeT+9O0bmgItxKZtSJS2YW3CLEhCc99S0/fAuV2dgrOHhPIHfqPT1jI23S0ijy7g
-         P+6chZHOPm0MIMyzuyVpZg4DzsVL84E2oFDlzZA0keeIUtsrVEx8Zqfv6c9ipFY+lXdB
-         NItcCNmrWlM1+TQkdy8eZBLyvASsrYI1/l8ys2PeKQBrIBtKwWhectLSDTsQYDzGSRCq
-         C9FA==
-X-Gm-Message-State: AB4q+uHQtYcWCI8IvsBcwJxFq4xBVAG/np4I4vtEKIDJcZaHADsEJFJi
-	WhQMXsNy2hhYD1O54ZPYpMJQgTeNxmHBIgkF9WNXml1UitzenRNXn0rBUl1bb0DnQutW6WJ8AY8
-	Um0Px64kU5mPavziFr4s9LnknfAPQHJA=
-X-Gm-Gg: AZFdTZdPfZFevtdL6hSizZ+BWNMMqmWIisK7yihAogNR2FgXu1IDaLgPkTnSulbbINH
-	GM5BMLF0j9UDvZrUwa5wuBJ/meMt0pjx9MaXfJywBpHzUDBKODTOs/D32bT0TMCv6aUdtfWelBA
-	nL8SL3nAzkXab85wHbfqbGdivPGBfois/URgSTLnC8hjk08YYgXPdGhuty1OFJVkRas+TMJWI01
-	vfgbsITZy2L7GsM5j8JyBrIS4xAOk7Ykyr1MvX/HJIbQ++SbaaKX3spnvvb1mxY6nQOHleeXyXA
-	9PIxDuC/0mxE07PehD8KqZLDWTwWogUXp/JM2UaBCDYj7xsTNUA2GHJ3NGxkGYG8kMrya/bucGa
-	5+ciqOFTve8BVxJm6dmVbpo+oxzrdq8EMRbJQ954X4a6xqwqOLmO0sqenobluKx02VgBFrAcz9C
-	tXYMONDsYOT2XFpjJTAa6Zg7Imd1qJKSzrnvI2qtGs5frcdFZBeYQe7ZC+E1ZRXGbiBnBWWFBTC
-	vghuH9Q
-X-Received: by 2002:a05:690e:a44:b0:682:7a6a:fd46 with SMTP id
- 956f58d0204a3-6827a6b1b86mr723655d50.98.1798559404777; Tue, 29 Dec 2026
- 07:50:04 -0800 (PST)
+        bh=fof4jb6RyQ9J8XyJasiuUuaylV041uL13XXUjqPCzTA=;
+        b=KzWFpw3Kw3mWnmqiry7hfb8n6FFQWWiX72J0gO+GmaK04CAPRnK+mgNipeQCmzaGa6
+         ASDd9lMZqE3c8ZkbsoVDCsH064P4UMLtAe+zYrVCVHHs24B7BDucPZbSiM/uEClLsNwA
+         OX+yWP0Q5HKN3sfh+hL+uzVqnxK/c64M3fRG3ucF19WxI0TROX6RcSHc8B9wYjpoMCPJ
+         Bi5qh58JGN/l38JmmAfSMUcoqrYRd6wKTTxy4hSGGgbH1/0Suy1t5cLJGlDh/1SGdNUN
+         Sx3/rYLudm4EpXEhouSvrRPQARz0NC6FFJdovqE3AgkpcWQvUWWFhYFau0Nge/5kUF/c
+         w03Q==
+X-Gm-Message-State: AB4q+uHcg10uPZHOAoizkqwI4gFJF5/JZorfOLkSes7WRwjrsSky0tay
+	s66d/S9N99hwjlbKvzkI5w0FRipzxB2n4Y+WO0H1Hrq2Knaiz9C7HMUO4ESSgeeMRl08+Y4derI
+	iH0G3bikRq2GEBiHH8iRAh7gWq78YPMdZ4Ga5
+X-Gm-Gg: AZFdTZdAA+JrxuuaE1scZPTvFr6OqlSa0eD3B9M/mNxxH6uGKMq9wV2PVfTs/6DWxu1
+	+FDmT6kzJuIOdCz/B5+hHrWeGVj8IWpI24WN0fWKupekePsg2vzAKra0bU/xm5zB5O8n2o8Ut9j
+	oq2mhjBCuI/uD2Lcib/u+nw7o4dB9LvqIaoh9S48pZUIO5CrEsJPEQPhuWX3nwHKjy0BgTBxan8
+	DBWZo5Owoob9ouLHX6pJ0sleFcvEFPJAUEPGpWYpRgcmbh/ua+EG/895u6NfPqsD8LTnEZLXzop
+	SzHilDmprghxl/0SoSswX8e0PFNH6HDq4lSMphPdOEf9dO3Cwwb6DCUYC2F04f9qsrR8rRn8Xse
+	iWY9Um/B2nO5pHshZaBoc+doayceGochmS0bhq1jsIYGA449jLiEFHM6vovfwQj6BptzOAA4qah
+	8XQtsUP0JXolmOU2HYVaK9W5y3nFZ9c2QX5Z69U2KUYRKWNW+2W6CZDN0wGsiRHwQdV45sEp/+5
+	2k9U46WgNM3Byyb76kGfIxUue2Z1Q==
+X-Received: by 2002:a05:690e:400c:b0:681:d666:b1e6 with SMTP id
+ 956f58d0204a3-6820eb27954mr6517498d50.38.1798561207626; Tue, 29 Dec 2026
+ 08:20:07 -0800 (PST)
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -105,389 +105,242 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211062837.22768-1-cochcoder@proton.me> <cover.1797037665.git.cochcoder@proton.me>
- <20261219060757.157042-1-cochcoder@proton.me> <20261219072337.459312-1-cochcoder@proton.me>
-In-Reply-To: <20261219072337.459312-1-cochcoder@proton.me>
+References: <20261229014256.2668139-1-bluez@jarrah.ca> <010001a2bf7842b5-9a9f6a37-e143-426f-819c-ffd9501332bd-000000@email.amazonses.com>
+In-Reply-To: <010001a2bf7842b5-9a9f6a37-e143-426f-819c-ffd9501332bd-000000@email.amazonses.com>
 From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Date: Tue, 29 Dec 2026 10:49:52 -0500
-X-Gm-Features: Aa3M54p8SrBKz7_ceb-qcJkBHmx1-hkEulPsU5oy8Uz0LMVScHxIFIhlYXoP2xs
-Message-ID: <CABBYNZJ-CgZ3OtjqSw5nnkxexsH3Gmn-489NqcoONHefZ6PpQA@mail.gmail.com>
-Subject: Re: [RFC PATCH BlueZ v4] profiles/audio: Request the ASHA interval on
- the active LE link
-To: Kyle Pepper <cochcoder@proton.me>
-Cc: linux-bluetooth@vger.kernel.org, marcel@holtmann.org, artu72@gmail.com
+Date: Tue, 29 Dec 2026 11:19:54 -0500
+X-Gm-Features: Aa3M54p0jt3z0nwK-ZRCagwBprilwfxkZ5OBn2AMqYGdzIjAoZ2oI2tOHjyf6h8
+Message-ID: <CABBYNZ+wp5=1tjO9-EZVbigb5EhRc8a7h1KJT=Wq1ozmQD3a9A@mail.gmail.com>
+Subject: Re: [PATCH BlueZ 1/3] shared/gatt-helpers: Handle mixed-length
+ characteristic records
+To: Jarrah Bloomfield <bluez@jarrah.ca>
+Cc: linux-bluetooth@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Kyle,
+Hi Jarrah,
 
-On Sat, Dec 19, 2026 at 2:24=E2=80=AFAM Kyle Pepper <cochcoder@proton.me> w=
-rote:
+On Mon, Dec 28, 2026 at 8:44=E2=80=AFPM Jarrah Bloomfield <bluez@jarrah.ca>=
+ wrote:
 >
-> Load Connection Parameters stores values for future connections. A
-> one-second supervision timeout requested for streaming can carry over
-> to the next connection and make reconnects less reliable.
+> Some devices answer characteristic discovery with a single Read By Type
+> Response that mixes 7-octet (16-bit UUID) and 21-octet (128-bit UUID)
+> records under one declared length, against Core Spec Vol 3, Part F,
+> 3.4.4.2. The Roland FP-E50 and GO:KEYS BLE-MIDI keyboards do this.
 >
-> On kernels that advertise Update LE Connection Interval, request 20 ms
-> once GATT discovery completes and retry at Acquire if discovery has
-> finished. The controller update uses the existing latency and timeout
-> and leaves the stored reconnect tuple alone.
+> When the payload still divides by the declared length the list is
+> sliced every 7 octets: each 128-bit record is cut into bogus 16-bit
+> ones, the BLE-MIDI I/O characteristic is never found and the next
+> request starts from a handle read out of the middle of a UUID.
 >
-> On older kernels retain the existing Acquire behavior even if GATT
-> discovery is in progress. CoC setup and ASHA START continue without
-> waiting for the interval change.
->
-> Assisted-by: Codex:gpt-6.2-astra
-> Assisted-by: Codex:gpt-6.2-sol
+> A characteristic value attribute always follows its declaration
+> (Vol 3, Part G, 3.3.2), so in a well-formed record the value handle is
+> the declaration handle + 1, and declaration handles increase. Check the
+> list against that. If it fails, walk it record by record and append
+> each record as its own result chunk, which the iterator already handles.
+> If the list cannot be split either, keep the previous behaviour, so
+> devices that work today are not affected.
+
+The value following exactly at +1 handle is not mandatory, though most
+stacks typically do it that way. Since we are dealing with completely
+broken implementations just following each record and capturing the
+handles in a certain order may not be enough.
+
+I think we would need to switch back to discovering only within a
+single service range for this to work. Other stacks may have avoided
+this problem because they rely on Depth-first search instead of
+Breadth-first search which requires fewer round-trips but may mix UUID
+sizes more often. The real problem now is how to test if the device
+handles Read By Type of different sizes, or perhaps we need a hybrid
+strategy to discover characteristics=E2=80=94one that detects the service U=
+UID
+sizes, so it only do Breadth search as long as their UUID don't
+change.
+
+> Link: https://github.com/bluez/bluez/issues/604
+> Assisted-by: Claude:claude-opus-5-5
 > ---
-> Changes since RFC v3
-> https://lore.kernel.org/linux-bluetooth/20261219060757.157042-1-cochcoder=
-@proton.me/
+>  src/shared/gatt-helpers.c | 130 +++++++++++++++++++++++++++++++++++++-
+>  1 file changed, 128 insertions(+), 2 deletions(-)
 >
-> Rebase onto BlueZ master, keeping endpoint and transport cleanup on
-> device removal. Cancel the pending discovery callback before cleanup.
-> Retain the CoC PHY preference for controllers that rely on it.
-> Keep the legacy Acquire request even while discovery is in progress.
->
-> Linux companion for the live interval command
-> https://lore.kernel.org/linux-bluetooth/20261219060120.116861-2-cochcoder=
-@proton.me/
->
-> The management opcode is provisional. The rebased combination still
-> needs hardware validation.
->
->  doc/mgmt-protocol.rst | 28 ++++++++++++++++++++++++
->  lib/bluetooth/mgmt.h  |  9 +++++++-
->  profiles/audio/asha.c | 50 ++++++++++++++++++++++++++++++++++++++-----
->  src/adapter.c         | 31 +++++++++++++++++++++++++++
->  src/adapter.h         |  4 ++++
->  src/device.c          |  7 ++++++
->  src/device.h          |  2 ++
->  7 files changed, 125 insertions(+), 6 deletions(-)
->
-> diff --git a/doc/mgmt-protocol.rst b/doc/mgmt-protocol.rst
-> index c4e1421..5c5a877 100644
-> --- a/doc/mgmt-protocol.rst
-> +++ b/doc/mgmt-protocol.rst
-> @@ -4278,6 +4278,34 @@ Possible errors:
->  :Invalid Index:
->  :Not Supported:
->
-> +Update LE Connection Interval
-> +`````````````````````````````
-> +
-> +:Command Code:         0x005f (provisional)
-> +:Controller Index:     <controller id>
-> +:Command Parameters:   Address (6 Octets)
-> +:...:                  Address_Type (1 Octet)
-> +:...:                  Interval (2 Octets)
-> +:Return Parameters:    Address (6 Octets)
-> +:...:                  Address_Type (1 Octet)
-> +
-> +Request an interval in units of 1.25 ms (range 6 to 3200) for an existin=
-g
-> +LE connection in the central role. Address_Type is 0x01 (LE Public) or
-> +0x02 (LE Random). The controller uses the link's current peripheral late=
-ncy
-> +and supervision timeout. An interval that is already active needs no upd=
-ate.
-> +This command does not store parameters for a future connection.
-> +
-> +Successful Command Complete reports that the request was queued. The lin=
-k
-> +can disappear or reject the update after that. Observe the LE Connection
-> +Update Complete event in an HCI trace to confirm the active interval.
-> +
-> +:Invalid Parameters:
-> +:Invalid Index:
-> +:Not Connected:
-> +:Not Supported:
-> +:No Resources:
-> +:Failed:
-
-Why do we need a different command when Load can update the interval?
-Or is this meant for live connections while Load doesn't? In that case
-perhaps we should allow updates as well. Anyway, new commands should
-always come with their own patch and be accompanied by a mgmt-tester
-test.
-
->  Events
->  ------
->
-> diff --git a/lib/bluetooth/mgmt.h b/lib/bluetooth/mgmt.h
-> index af71be8..f506158 100644
-> --- a/lib/bluetooth/mgmt.h
-> +++ b/lib/bluetooth/mgmt.h
-> @@ -838,6 +838,12 @@ struct mgmt_cp_load_conn_subrate {
->         struct mgmt_conn_subrate params[];
->  } __packed;
->
-> +#define MGMT_OP_UPDATE_LE_CONN_INTERVAL        0x005F
-> +struct mgmt_cp_update_le_conn_interval {
-> +       struct mgmt_addr_info addr;
-> +       uint16_t interval;
-> +} __packed;
-> +
->  #define MGMT_EV_CMD_COMPLETE           0x0001
->  struct mgmt_ev_cmd_complete {
->         uint16_t opcode;
-> @@ -1250,6 +1256,7 @@ static const char *mgmt_op[] =3D {
->         "Mesh Send Cancel",
->         "HCI Cmd Sync",
->         "Load Connection Subrate",
-> +       [MGMT_OP_UPDATE_LE_CONN_INTERVAL] =3D "Update LE Connection Inter=
-val",
->  };
->
->  static const char *mgmt_ev[] =3D {
-> @@ -1339,7 +1346,7 @@ static const char *mgmt_status[] =3D {
->
->  static inline const char *mgmt_opstr(uint16_t op)
->  {
-> -       if (op >=3D NELEM(mgmt_op))
-> +       if (op >=3D NELEM(mgmt_op) || !mgmt_op[op])
->                 return "<unknown opcode>";
->         return mgmt_op[op];
->  }
-> diff --git a/profiles/audio/asha.c b/profiles/audio/asha.c
-> index 73f52cf..9d35e88 100644
-> --- a/profiles/audio/asha.c
-> +++ b/profiles/audio/asha.c
-> @@ -39,6 +39,8 @@
->  #include "src/profile.h"
->  #include "src/service.h"
->  #include "src/shared/util.h"
-> +#include "src/shared/att.h"
-> +#include "src/shared/gatt-client.h"
->
->  #include "profiles/audio/asha.h"
->  #include "profiles/audio/media.h"
-> @@ -63,8 +65,35 @@ struct bt_asha_device {
->         uint16_t imtu, omtu;
->
->         unsigned int resume_id;
-> +       unsigned int gatt_ready_id;
->  };
->
-> +#define ASHA_CONN_INTERVAL 0x0010 /* 20 ms in 1.25 ms units */
-> +
-> +static void asha_request_interval(struct bt_asha_device *dev)
-> +{
-> +       btd_device_request_le_interval(dev->device, ASHA_CONN_INTERVAL);
-> +}
-> +
-> +static void asha_gatt_ready(bool success, uint8_t att_ecode, void *user_=
-data)
-> +{
-> +       struct bt_asha_device *dev =3D user_data;
-> +
-> +       dev->gatt_ready_id =3D 0;
-> +
-> +       if (success)
-> +               asha_request_interval(dev);
-> +}
-> +
-> +static void asha_cancel_gatt_ready(struct bt_asha_device *dev)
-> +{
-> +       if (!dev->gatt_ready_id)
-> +               return;
-> +
-> +       bt_gatt_client_ready_unregister(dev->asha->client, dev->gatt_read=
-y_id);
-> +       dev->gatt_ready_id =3D 0;
-> +}
-> +
->  static void asha_send_interval(struct bt_asha_device *asha_dev)
->  {
->         uint32_t interval;
-> @@ -193,11 +222,11 @@ unsigned int bt_asha_device_start(struct bt_asha_de=
-vice *asha_dev,
->  {
->         int ret;
->
-> -       btd_device_set_conn_param(asha_dev->device,
-> -                       0x0010 /* min interval =3D 1.25ms intervals =3D> =
-20ms */,
-> -                       0x0010 /* max interval =3D 1.25ms intervals =3D> =
-20ms */,
-> -                       0x000A /* 10 events' latency */,
-> -                       0x0064 /* 1s timeout */);
-> +       if (!btd_has_kernel_features(KERNEL_UPDATE_LE_CONN_INTERVAL))
-> +               btd_device_set_conn_param(asha_dev->device, ASHA_CONN_INT=
-ERVAL,
-> +                               ASHA_CONN_INTERVAL, 0x000A, 0x0064);
-> +       else if (bt_gatt_client_is_ready(asha_dev->asha->client))
-> +               asha_request_interval(asha_dev);
->
->         ret =3D asha_connect_socket(asha_dev, cb, user_data);
->
-> @@ -405,6 +434,8 @@ static void asha_source_device_remove(struct btd_serv=
-ice *service)
->                 return;
->         }
->
-> +       asha_cancel_gatt_ready(asha_dev);
-> +
->         /* The endpoint and transport are normally unregistered on discon=
-nect,
->          * but the service can also be removed without a disconnect callb=
-ack
->          * (e.g. when the device is blocked), and their D-Bus objects wou=
-ld
-> @@ -509,6 +540,14 @@ static int asha_source_accept(struct btd_service *se=
-rvice)
->                 return -1;
->         }
->
-> +       /* Cached services can be accepted before discovery finishes. */
-> +       client =3D asha_dev->asha->client;
-> +       if (bt_gatt_client_is_ready(client))
-> +               asha_request_interval(asha_dev);
-> +       else
-> +               asha_dev->gatt_ready_id =3D bt_gatt_client_ready_register=
-(client,
-> +                                       asha_gatt_ready, asha_dev, NULL);
-> +
->         btd_service_connecting_complete(service, 0);
->
->         return 0;
-> @@ -529,6 +568,7 @@ static int asha_source_disconnect(struct btd_service =
-*service)
->                 return -1;
->         }
->
-> +       asha_cancel_gatt_ready(asha_dev);
->         asha_source_endpoint_unregister(asha_dev);
->         bt_asha_reset(asha_dev->asha);
->
-> diff --git a/src/adapter.c b/src/adapter.c
-> index b1ce325..0017b9c 100644
-> --- a/src/adapter.c
-> +++ b/src/adapter.c
-> @@ -4851,6 +4851,34 @@ static void load_conn_params(struct btd_adapter *a=
-dapter, GSList *params)
->                 btd_error(adapter->dev_id, "Load connection parameters fa=
-iled");
+> diff --git a/src/shared/gatt-helpers.c b/src/shared/gatt-helpers.c
+> index 6d307e8..e4bc882 100644
+> --- a/src/shared/gatt-helpers.c
+> +++ b/src/shared/gatt-helpers.c
+> @@ -1278,6 +1278,116 @@ struct bt_gatt_request *bt_gatt_discover_included=
+_services(struct bt_att *att,
+>         return bt_gatt_request_ref(op);
 >  }
 >
-> +static void update_le_interval_complete(uint8_t status, uint16_t length,
-> +                                       const void *param, void *user_dat=
-a)
+> +/*
+> + * A Read By Type Response to characteristic discovery must hold records=
+ of
+> + * one length, 7 octets for a 16-bit UUID or 21 for a 128-bit one (Core =
+Spec,
+> + * Vol 3, Part F, 3.4.4.2). Some devices (e.g. the Roland BLE-MIDI keybo=
+ards
+> + * FP-E50 and GO:KEYS) mix both lengths in one response. When the total =
+still
+> + * divides by the declared length, the list is silently sliced at the wr=
+ong
+> + * offsets and the 128-bit characteristics come out as bogus 16-bit ones=
+.
+> + *
+> + * A characteristic value attribute always immediately follows its
+> + * declaration (Vol 3, Part G, 3.3.2), so in every well-formed record th=
+e
+> + * value handle is the declaration handle + 1 and declaration handles
+> + * increase. chrc_list_uniform() checks a response against that; when it
+> + * fails, chrc_list_split() tries to walk the list record by record and
+> + * appends each record as its own chunk, which the iterator already hand=
+les.
+> + */
+> +static bool chrc_record_ok(const uint8_t *buf, size_t len, size_t off,
+> +                                               size_t rec_len, uint16_t =
+prev)
 > +{
-> +       if (status !=3D MGMT_STATUS_SUCCESS)
-> +               DBG("Update LE connection interval: %s", mgmt_errstr(stat=
-us));
-> +}
+> +       uint16_t handle, value_handle;
 > +
-> +bool btd_adapter_request_le_interval(struct btd_adapter *adapter,
-> +                               const bdaddr_t *peer, uint8_t type,
-> +                               uint16_t interval)
-> +{
-> +       struct mgmt_cp_update_le_conn_interval cp;
-> +
-> +       if (!btd_has_kernel_features(KERNEL_UPDATE_LE_CONN_INTERVAL))
+> +       if (off + rec_len > len)
 > +               return false;
 > +
-> +       bacpy(&cp.addr.bdaddr, peer);
-> +       cp.addr.type =3D type;
-> +       cp.interval =3D htobs(interval);
+> +       handle =3D get_le16(buf + off);
+> +       value_handle =3D get_le16(buf + off + 3);
 > +
-> +       if (!mgmt_send(adapter->mgmt, MGMT_OP_UPDATE_LE_CONN_INTERVAL,
-> +                       adapter->dev_id, sizeof(cp), &cp,
-> +                       update_le_interval_complete, NULL, NULL))
-> +               DBG("Could not queue LE connection interval request");
+> +       return handle > prev && value_handle =3D=3D handle + 1;
+> +}
+> +
+> +static bool chrc_list_uniform(const uint8_t *buf, size_t len,
+> +                                                       size_t data_lengt=
+h)
+> +{
+> +       uint16_t prev =3D 0;
+> +       size_t off;
+> +
+> +       if (!len || len % data_length)
+> +               return false;
+> +
+> +       for (off =3D 0; off < len; off +=3D data_length) {
+> +               if (!chrc_record_ok(buf, len, off, data_length, prev))
+> +                       return false;
+> +
+> +               prev =3D get_le16(buf + off);
+> +       }
 > +
 > +       return true;
 > +}
 > +
->  void btd_adapter_load_conn_param(struct btd_adapter *adapter,
->                                 const bdaddr_t *peer, uint8_t bdaddr_type=
-,
->                                 uint16_t min_interval, uint16_t max_inter=
-val,
-> @@ -11476,6 +11504,9 @@ static void read_commands_complete(uint8_t status=
-, uint16_t length,
->                         DBG("kernel supports controller cap command");
->                         kernel_features |=3D KERNEL_HAS_CONTROLLER_CAP_CM=
-D;
->                         break;
-> +               case MGMT_OP_UPDATE_LE_CONN_INTERVAL:
-> +                       kernel_features |=3D KERNEL_UPDATE_LE_CONN_INTERV=
-AL;
-> +                       break;
->                 default:
->                         break;
->                 }
-> diff --git a/src/adapter.h b/src/adapter.h
-> index 63016c8..440525b 100644
-> --- a/src/adapter.h
-> +++ b/src/adapter.h
-> @@ -294,6 +294,7 @@ enum kernel_features {
->         KERNEL_HAS_RESUME_EVT           =3D 1 << 4,
->         KERNEL_HAS_EXT_ADV_ADD_CMDS     =3D 1 << 5,
->         KERNEL_HAS_CONTROLLER_CAP_CMD   =3D 1 << 6,
-> +       KERNEL_UPDATE_LE_CONN_INTERVAL  =3D 1 << 7,
->  };
->
->  bool btd_has_kernel_features(uint32_t feature);
-> @@ -306,6 +307,9 @@ bool btd_adapter_is_profile_allowed(struct btd_adapte=
-r *adapter,
->                                         const struct btd_profile *profile=
-);
->  void btd_adapter_reapply_allowed_uuids(struct btd_adapter *adapter);
->
-> +bool btd_adapter_request_le_interval(struct btd_adapter *adapter,
-> +                               const bdaddr_t *peer, uint8_t type,
-> +                               uint16_t interval);
->  void btd_adapter_load_conn_param(struct btd_adapter *adapter,
->                                 const bdaddr_t *peer, uint8_t bdaddr_type=
-,
->                                 uint16_t min_interval, uint16_t max_inter=
-val,
-> diff --git a/src/device.c b/src/device.c
-> index 062c990..0b0d94d 100644
-> --- a/src/device.c
-> +++ b/src/device.c
-> @@ -8583,6 +8583,13 @@ void btd_device_foreach_ad(struct btd_device *dev,=
- bt_ad_func_t func,
->         bt_ad_foreach_data(dev->ad, func, data);
->  }
->
-> +bool btd_device_request_le_interval(struct btd_device *device,
-> +                                       uint16_t interval)
+> +static size_t chrc_next_len(const uint8_t *buf, size_t len, size_t off,
+> +                                                               uint16_t =
+prev)
 > +{
-> +       return btd_adapter_request_le_interval(device->adapter, &device->=
-bdaddr,
-> +                                               device->bdaddr_type, inte=
-rval);
+> +       static const size_t lens[] =3D { 7, 21 };
+> +       unsigned int i;
+> +
+> +       for (i =3D 0; i < 2; i++) {
+> +               size_t end =3D off + lens[i];
+> +               uint16_t handle;
+> +
+> +               if (!chrc_record_ok(buf, len, off, lens[i], prev))
+> +                       continue;
+> +
+> +               /* The rest must be empty or start with a valid record to=
+o */
+> +               if (end =3D=3D len)
+> +                       return lens[i];
+> +
+> +               handle =3D get_le16(buf + off);
+> +               if (chrc_record_ok(buf, len, end, 7, handle))
+> +                       return lens[i];
+> +       }
+> +
+> +       return 0;
 > +}
 > +
->  void btd_device_set_conn_param(struct btd_device *device, uint16_t min_i=
-nterval,
->                                         uint16_t max_interval, uint16_t l=
-atency,
->                                         uint16_t timeout)
-> diff --git a/src/device.h b/src/device.h
-> index 7fb06a3..23ca424 100644
-> --- a/src/device.h
-> +++ b/src/device.h
-> @@ -250,6 +250,8 @@ typedef void (*bt_device_ad_func_t)(void *data, void =
-*user_data);
+> +static bool chrc_list_split(uint8_t opcode, const uint8_t *buf, size_t l=
+en,
+> +                               struct bt_gatt_request *op,
+> +                               uint16_t *last_handle)
+> +{
+> +       uint16_t prev =3D 0;
+> +       size_t off =3D 0;
+> +
+> +       /* Check the whole list before appending anything */
+> +       while (off < len) {
+> +               size_t rec_len =3D chrc_next_len(buf, len, off, prev);
+> +
+> +               if (!rec_len)
+> +                       return false;
+> +
+> +               prev =3D get_le16(buf + off);
+> +               off +=3D rec_len;
+> +       }
+> +
+> +       prev =3D 0;
+> +       off =3D 0;
+> +
+> +       while (off < len) {
+> +               size_t rec_len =3D chrc_next_len(buf, len, off, prev);
+> +
+> +               if (!result_append(opcode, buf + off, rec_len,
+> +                                                               rec_len, =
+op))
+> +                       return false;
+> +
+> +               prev =3D get_le16(buf + off);
+> +               off +=3D rec_len;
+> +       }
+> +
+> +       *last_handle =3D prev;
+> +
+> +       return true;
+> +}
+> +
+>  static void discover_chrcs_cb(uint8_t opcode, const void *pdu,
+>                                         uint16_t length, void *user_data)
+>  {
+> @@ -1312,8 +1422,22 @@ static void discover_chrcs_cb(uint8_t opcode, cons=
+t void *pdu,
+>                 goto done;
+>         }
 >
->  void btd_device_foreach_ad(struct btd_device *dev, bt_device_ad_func_t f=
-unc,
->                                                         void *data);
-> +bool btd_device_request_le_interval(struct btd_device *device,
-> +                                       uint16_t interval);
->  void btd_device_set_conn_param(struct btd_device *device, uint16_t min_i=
-nterval,
->                                         uint16_t max_interval, uint16_t l=
-atency,
->                                         uint16_t timeout);
+> -       if ((data_length !=3D 7 && data_length !=3D 21) ||
+> -                                       (iov.iov_len % data_length)) {
+> +       if (data_length !=3D 7 && data_length !=3D 21) {
+> +               success =3D false;
+> +               goto done;
+> +       }
+> +
+> +       /*
+> +        * A list that is not well formed at the declared length may hold
+> +        * records of mixed length; if it splits cleanly, take it that wa=
+y.
+> +        * Otherwise keep the previous behaviour.
+> +        */
+> +       if (!chrc_list_uniform(iov.iov_base, iov.iov_len, data_length) &&
+> +                       chrc_list_split(opcode, iov.iov_base, iov.iov_len=
+, op,
+> +                                                       &last_handle))
+> +               goto next;
+> +
+> +       if (iov.iov_len % data_length) {
+>                 success =3D false;
+>                 goto done;
+>         }
+> @@ -1328,6 +1452,8 @@ static void discover_chrcs_cb(uint8_t opcode, const=
+ void *pdu,
+>                 goto done;
+>         }
 >
-> base-commit: fc302ab6774cbf2ad20bd7a020bb0eff353863de
+> +next:
+> +
+>         /*
+>          * If last handle is lower from previous start handle then it is =
+smth
+>          * wrong. Let's stop search, otherwise we might enter infinite lo=
+op.
 > --
-> 2.56.1
+> 2.43.0
 >
 >
 
