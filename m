@@ -1,79 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798548532;
-	b=gMWAwRsbaXptfT+DYuntqsWV+xHNk7R0Jyv9DMDfHZdaxLo4axQTWEJabIyQsZzu+Emt
-	 DWZN3sjTIbRNS032+E2OdRG6neC9Zc/r4/UMUxAW7WkPVCCEVDzdh7GezA4IHIYLuHL1n
-	 2bVXIf7agTNEUiT09NbljblH2tXN+6zwEbK0Px+qmhOlv/In8AkrPV0tlIZsFaJ3xxJ49
-	 hnxOXeddq4anf8vNDy8dDRBhgWrSpq2yYBr2qiWT+yN0NzrkMWaw46fzTmFxiHo+EydWk
-	 IB39LPUzfgA5KBtg6+QejkWp9q/atOg0P1kLpenH+arEDQrIUoqPbDtfvtYGGVLW7jw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548532;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FANZGN5LQNamjilQAjRg2bamtOh4pxnk//YuLG2IPA4=;
-	b=yfoGlzPbbH9IYNZNIEXGBsC6EkPTEU/3hjfQj8v6ecwv49QHnbBzKgdsRKq7hh+hY4bn
-	 tBePDFTzbdXOe6miXq2p67x/EOruCrHn17AC/fL0mq++pwoUyXbFPWvQHS2lXh53khKpZ
-	 k93BZTImLSQJ6x/4zHDpud1pwXACsCuYKbroywLByM0VOCUwgFiqmdRkfADx7NE2W7SOm
-	 5hbUA6LinJkZ/FcDqz55KFbdmU5BURwI/SjUWsyq/mxEnpSHzYZjZ94AHCKWuCmgL6zjn
-	 GjYMkGB2j9srQwVvwum8SbVUk6yTTw+8SmyOPSF0rD2V2vJr/EVhemUNtQU7OtZHBDg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfcZ+JsJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 286A7606A68C;
-	Tue, 29 Dec 2026 12:48:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfcZ+JsJ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798548532;
-	b=jSR5dLRgYpC6NON+YtVzyrdsG9v+rHAny9e/KMlBLr658KmURMKKRfIIoghBnbkkiXSH
-	 XGZOYL1m9Y66PKSE9bv5U4jebdgOZ/XvoWF+V5n2RMvXjInT2TF67wnqqPXSFyjQlHN3w
-	 5Wx56ZN850k/5++DB3YS+6OB+Gz/cE+3uAkFfoktviMHnXau0zr6wYz6K5H25uYSCEnFi
-	 afNTG44bFEdop49RpfS0eik0X3ekCG3dq38HWLeGydn8EF0dXYAkSJq9rFNBtKszz+vV1
-	 K3H29zbcll5GmvvZbUBPElCWbaLsW+ULqBalf7pBny7zcBUs8eYv9DODHFAKFe7UBeA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798548532;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FANZGN5LQNamjilQAjRg2bamtOh4pxnk//YuLG2IPA4=;
-	b=beqFigI+VME3KJF9MY6rwtCwd/m+KbHr/S1Xy/oOnqU4HGzE7h6Appg+CZl0ymz44DdJ
-	 J7r7rLUo/O52lyQiMHVGTDsgoYhVA1VeXWFinR147/R+Om+pEGmFyuu+MDi/OMxsCIqfb
-	 qFj5FibEO8hCcqF+uDYnUeVbmY1IN0Y9ARSx6BPm35ozC4qvbjqbj6SZryr1Ba73spG2Y
-	 R7Ty9QS5ROHEoW+pLs2wSBAS7Z6MJ7smxO6F/rb8xB+XE/wRxdCI0psYVdpTHnKj1BVHm
-	 KYwaYeldLyJ6h1p9TVLcDbJ1LpbVI9Pne2jIt+yh11fdrwvtASAdWIcaa5ONzwJKXqg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798553100;
+	b=F3fqjmnbFcJi3N1H15gpjcrUI4qO3n+xbm00SecX6YxAzo+LXkr7snBGX5X/Ot+s8Tdg
+	 jpjrByiPxWqYRtdeKEi27WcWfJ8InsFF6oUZqN4xiH/Fhzgr9xBNTT7rRvZr/09MjSWSE
+	 bp1+Uq7KXpiXl/d9LGyQvxKBIpcIRVRvI61qKnKFDEvHDtETvMmNooFTWL/MuAcW8OdyR
+	 wltgmPbyMtKwdIydfOS3Lq+TbAhUx6FgjnzYOZBMacX+wwW1n4BW/YEJcDW1nLJuDJN4T
+	 U0QQlYbk7/h8CVZ1uNCuzxwb8uASra9nvADkd6yr9IY94l4Kww6n4wgCFIfWtQX8lGA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798553100;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=GWWlFzSI2TF9I7JV8pK+i5eWPsF9oeYzgQ+tgGazDYw=;
+	b=uAysKAi08ms06QZISFA8Cf3kqH8SD6Sn6vtMUIWHphctmoJw/NUx4yJdEsr27qCa3JgU
+	 yGNOX9oKQ+ZiR2GyXkzaGIPCoCFbAbMqSYqNcgQZyox+2Glm0OM00fiy17M+/uXJ3Hpd/
+	 bynMcVMk62T7WLmEXBEWJI0gMQc+8ObLXlFqRrbChT+dvELlQC/zx9i9b6W/+zAKpevc0
+	 IcJjKxKe/ci2pDQp6UQpydy0okwXwMW3/kS+v1Dt7PTHqVSQwUBAJwpPyTVGebHtjWbxg
+	 5VA0e1Zq19QESXUGu4k9/eXCRN1XwVmy9VdF0J6v2+chnOQ62oxWF2u6gZKVJPRzQIQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kS76EVSf;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 186BE1F000DA;
-	Tue, 29 Dec 2026 12:48:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798548532;
-	bh=FANZGN5LQNamjilQAjRg2bamtOh4pxnk//YuLG2IPA4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=jfcZ+JsJBHZMQApzaqPdefWmI0j/9mWGTqeUojkrEghXWJxR7NHLzHu2DzgD50q9l
-	 rXXSrvjtBmVj/FHUJKqZ3VueqAxFRCkgLIuyJa3H3LawS+g1iDeqQJcUc/N1tGdCd/
-	 CGgmFh3uKpGI8npkB8gETLgIt3yERfq6/epbmn5K0r6efpppwQlW6JcZ58eemvcWgN
-	 uUS+Ir1h3oeBJZg8X8Dpzak0CHfJlrycJb5y/GPSnGZ5OPCSYfAEnatY5y8grFx3Ml
-	 vsqwTiJ/MepOMiicpFZAuWjY43o1D4N6rjw9DNKLvAWOgH+ww4QlzEVfXB4FybnHi6
-	 scC3YfpyNpUPg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 986F25863F;
-	Tue, 29 Dec 2026 12:48:50 +0000 (UTC)
-From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
-Date: Tue, 29 Dec 2026 14:48:46 +0200
-Subject: [PATCH] Bluetooth: ISO: drain the accept queue of a closed PA sync
- socket
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3001606A682
+	for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 14:04:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3001606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kS76EVSf
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ef78b685b8so4970867f8f.3
+        for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 06:04:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798553098; x=1799157898; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GWWlFzSI2TF9I7JV8pK+i5eWPsF9oeYzgQ+tgGazDYw=;
+        b=kS76EVSfCDQVFzYH61npiHndwkMWdUB7GwFI5v/pN3vg9s5k9i1iKJ/pfyMXmVoAKr
+         /PZCuwNs5RIN3sq34ootwXYvFtvuhKqf7wEHUTigxMRlPKex18QH0s0L91Jb1wwMfXSA
+         Pe6GkREBi1W1RMAPnnv4bnVQ6muWPhP4ZijD+RbeHvoeUlIg8bWOEcd+1ZiZnaheKtB/
+         YT6vWIY1UhhIIAvrUoFCCkgcu/UVlN2uCIXBJHwUSV6zWig8EKSlevTvXQKhnDnzjUX8
+         tU4m51SOYTbxbfy1e+DBJdRjvKfDIWRQolJacd4If/Vy52qwHPxDHYgBAaJ1f7Y8pHMH
+         KFwA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798553098; x=1799157898;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=GWWlFzSI2TF9I7JV8pK+i5eWPsF9oeYzgQ+tgGazDYw=;
+        b=DirWKZstwerRtq9wopHUYhI2Zf0GTG9+mKE5DHWhpsNAjYUHcueg41NC1S+3FMUkVk
+         mkbYRUenRpR/BmRDkyFUUrdtO56nGC3S6LGwvK2KQMa2p4xi0QoKMG2WqD5EjWjnjypr
+         zWuh32qaw/87m+3vm5u7MiYdycZ+kDarCI78Upr3N+6q3vfIlvvgluZapLZaY2k0LB7F
+         XnDGAE41BQH9bIAfHmq5WkjMkgZEeIv+04ZSAjF8Rjrvlp2ftFH7mpSfizsdTk+dqtkU
+         IOswu0fx7PoykMN4qrgvoAyA2PmauNeZZ6tgI+JKjnvsgWSRt/TXRABQHOQuV8EluvaJ
+         H2cw==
+X-Gm-Message-State: AB4q+uHVgqfdteW3eiFY5o1CHG0ugIGAuwpVvDJRHNpGRq/KG68hgSnK
+	qn3gZp2UFD3I0r1OjtqUlnQFJFRpblUXiJcDA7T+xFfGUoqvrXD1mHqT+2U38kV9
+X-Gm-Gg: AZFdTZecezTb6vJdtl53ZrDmTWDa+AP7fY6k/BE2mcIyFgjFaAYMwCL04CPnywoOxOJ
+	4aWS3G5YLUD2D3/YWodXEBG+kPyMIwv2+M/M53GTbMNfUMocTg6O4eIw0c/WALfL25uhGRkCN4V
+	P4xJm5gi1TcHHDXT3IYBg1egdsuykiunJm70vV2/jbo7m46ZPBRKfFKBOIUtjVSdm0FYcvCdJen
+	KZq3F6twE0+9db8dxuLkucxIw8qNFstASvcDEd3lyiCm8dYGYhHERAkBExUk4Bhg9qd5PbmAKav
+	N9xylTTcG4oy2gFvDN5AiJuQfwv7dfuoL9bFWF3GhBsx/HdyqCxD/ulV3+uM/nr6i0xO+5tyRUJ
+	F/7aM5FoIZTTTQ1k1ciNY+JgwbvMPjc0NtQ5eNk7BoLNG5fy3bk3GQe7FOhLRMNZ8EY1boU1KJN
+	7aesAaXEGhlwuZ7ZHFpgmMRAIEsNjhbtlpkia4ZEQwdOqPxWZuUmpshSH8mbOUXjtho5ziobL/Y
+	aHrPjR3/tIPV7DuoDG4auUmU/YdKAaLAHB25wYiaRD5Hp0RqRKnGhmgS1LZc6JlWNVos96hrj8C
+	bmHjWthFMcDUXQdFeb0IFdnZm9w9tgtEwXkNzQV7RQHHsWkH8dniPskSr7an41aR4cZ/3q+iy5+
+	vKcnDD99mdNnEG8ztMIsoVLiCKdF70eoqdiqYjLexXP+3CE13ggMdSduAOfELwTTLU50XXD3aLP
+	rCVdT5roZ/HgRMAQ==
+X-Received: by 2002:a05:6000:24c2:b0:4f1:5806:86b7 with SMTP id ffacd0b85a97d-4f15806874cmr22322679f8f.35.1798553098146;
+        Tue, 29 Dec 2026 06:04:58 -0800 (PST)
+Received: from idlab266 (2a02-1812-171b-8500-ff17-cbd3-4af3-38f7.ip6.access.telenet.be. [2a02:1812:171b:8500:ff17:cbd3:4af3:38f7])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ea99db3sm42412936f8f.45.2026.12.29.06.04.57
+        for <linux-bluetooth@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 06:04:57 -0800 (PST)
+From: Merlijn Sebrechts <merlijn.sebrechts@gmail.com>
+To: linux-bluetooth@vger.kernel.org
+Subject: [PATCH BlueZ v2] policy: Fix A2DP staying down when HFP reconnects
+Date: Tue, 29 Dec 2026 15:04:53 +0100
+Message-ID: <20261229140453.15657-1-merlijn.sebrechts@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -83,85 +93,63 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-p-24-v1-1-f1e0f48feafb@akamai.com>
-X-B4-Tracking: v=1; b=H4sIAC2sM2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyML3QJdIxNdo0QDc0MzQwOTxMRkJaDSgqLUtMwKsDHRsRB+cWlSVmp
- yCUivUm0tAPufzzxoAAAA
-X-Change-ID: 20261228-p-24-2a0716104aac
-To: Marcel Holtmann <marcel@holtmann.org>, 
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
- Iulia Tanasescu <iulia.tanasescu@nxp.com>
-Cc: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>, 
- linux-bluetooth@vger.kernel.org, Arad Cohen <arcohen@akamai.com>, 
- stable@vger.kernel.org, Shahak Morag <smorag@akamai.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798548525; l=1955;
- i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
- bh=dnBWP6xCafdMP7MHcy7xWpzCdtHyjCxor5UExp6aCGY=;
- b=M6QX+bayCkZXMD8gmRDfhr7Br4VHYEabz6uHNfvQ8DwTfeFY6LAj2lFejW6XTufH1/yaJSwrR
- Cqth0ClBkY8AKgAQCQ2NX/iOYiViUdwd753aMoWsLrPOxyydCxkjlfT
-X-Developer-Key: i=smorag@akamai.com; a=ed25519;
- pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
-X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
- auth_id=2027
-X-Original-From: Shahak Morag <smorag@akamai.com>
-Reply-To: smorag@akamai.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Shahak Morag <smorag@akamai.com>
+When the media endpoints move to another client, e.g. at login from the
+GDM greeter to the user session, HFP reconnects while the sink is still
+connected, waiting for the idle AVDTP session to time out. Connecting
+the sink then does nothing, and it is not tried again after the timeout,
+so the headset is left with HFP only.
 
-A PA sync socket is moved to BT_LISTEN before the BIG sync is
-requested, and BIS children are queued on it with only a raw parent
-pointer. If the PA sync is lost, iso_chan_del() sets the socket to
-BT_CLOSED but leaves the accept queue alone. Closing it then takes the
-default branch of __iso_sock_close(), which does not drain the queue,
-so the socket is freed while the children still point at it. When the
-BIG is lost later, iso_chan_del() on a child uses the freed parent.
+Set the sink timer in that case to connect the sink after the timeout.
 
-Drain the accept queue in the default branch of __iso_sock_close()
-too, as is already done for BT_LISTEN.
-
-Found with an AI-assisted code review.
-
-Fixes: fbdc4bc47268 ("Bluetooth: ISO: Use defer setup to separate PA sync and BIG sync")
-Cc: stable@vger.kernel.org
-Co-developed-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Shahak Morag <smorag@akamai.com>
+Fixes: 477ecca127c5 ("policy: Add logic to connect a Sink")
+Assisted-by: Claude:claude-opus-5-6
 ---
-Retested on linux-next 20261221 (x86_64, KASAN, QEMU/KVM): the bug
-reproduces without this patch and does not with it.
-Tested on a KASAN kernel in QEMU with an emulated LE controller on
-/dev/vhci; not tested on real hardware.
----
- net/bluetooth/iso.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+v2: Fix the commit ID in the Fixes tag, no code changes.
 
-diff --git a/net/bluetooth/iso.c b/net/bluetooth/iso.c
-index b77f62c395e9..6b2a7a52596a 100644
---- a/net/bluetooth/iso.c
-+++ b/net/bluetooth/iso.c
-@@ -1124,6 +1124,12 @@ static void __iso_sock_close(struct sock *sk)
+To reproduce, connect a headset that supports A2DP and HFP and run
+"systemctl --user restart wireplumber". The same happens when the headset
+connects at the GDM greeter and the user then logs in.
+
+Tested with a Bose QuietComfort Ultra, PipeWire 1.6.2 and WirePlumber
+0.5.13. A2DP came back after a WirePlumber restart in:
+- master (fc302ab): 0 of 3 tries, with this patch 3 of 3
+- 5.85 (Ubuntu): 0 of 3 tries, with this patch 3 of 3
+
+GDM login, tried once each on 5.85: HFP only without the patch, A2DP
+back with it. make check passes. There is no automated test for this.
+
+ plugins/policy.c | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/plugins/policy.c b/plugins/policy.c
+index c0004e743..c5324171c 100644
+--- a/plugins/policy.c
++++ b/plugins/policy.c
+@@ -466,9 +466,19 @@ static void hs_cb(struct btd_service *service, btd_service_state_t old_state,
+ 		/* Check if service initiate the connection then proceed
+ 		 * immediately otherwise set timer
+ 		 */
+-		if (btd_service_is_initiator(service))
+-			policy_connect(data, sink);
+-		else if (btd_service_get_state(sink) !=
++		if (btd_service_is_initiator(service)) {
++			/*
++			 * If the last stream has just been released, e.g.
++			 * since the endpoints are moving to another client,
++			 * the sink remains connected until the AVDTP session
++			 * times out. Check again once that has happened.
++			 */
++			if (btd_service_get_state(sink) ==
++						BTD_SERVICE_STATE_CONNECTED)
++				policy_set_sink_timer(data);
++			else
++				policy_connect(data, sink);
++		} else if (btd_service_get_state(sink) !=
+ 						BTD_SERVICE_STATE_CONNECTED)
+ 			policy_set_sink_timer(data);
  		break;
- 
- 	default:
-+		/* A PA sync socket in BT_LISTEN may have been moved to
-+		 * BT_CLOSED by iso_chan_del() while BIS children were still
-+		 * queued on it. Those children only keep a raw parent
-+		 * pointer, so drain them before the socket can be freed.
-+		 */
-+		iso_sock_flush_accept_q(sk);
- 		sock_set_flag(sk, SOCK_ZAPPED);
- 		break;
- 	}
-
----
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-change-id: 20261228-p-24-2a0716104aac
-
-Best regards,
---  
-Shahak Morag <smorag@akamai.com>
-
+-- 
+2.53.0
 
