@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798561368;
-	b=dwk0GN6wd+1ggvIc36UlPmhEL8YaM1zv1SuPSEmJp7fD8UPGrBRcSWwoV0nM/Qv3k+rH
-	 xQjjs3L/cw99uvbTVuQnT3r17y20FmZpbu5L57Rnd5F7CAvKvs1NQkefq0VX3gRgy1J00
-	 9eQkvNe+96q0BUj8zTSwlo1D69BTMhYn0HsA+ercZJ90DVgHWgVwcv7lBTfL/lgnsmeJ+
-	 gCsPLfgBOq+oC+Pxfg9tpFopQEl701G3SGmssP28LSk/AsiEqyRG1z6iOePKmP7/0MBMa
-	 yY3cBWgCGluJs60UnqRQO5dF+n4Wn5+v3i7zCmccqutdeRP7qsWE197syJUnneZ11mw==
+	t=1798561370;
+	b=W2S1f6uvdLsokmbISwFYxrgYghbBICNHzG22eEP+bpXTzZFHhCSjnFwjfre3Mj4pKBKZ
+	 SOnv6B8gz/EohK9+Grx1ivtlwsx/IRCjXlGm+ELOlBl87U1AajB/pNcSnT9A6xEcu6cNh
+	 2MJEpzK7FiOoUHvuRsnr+ZOP+eftqUSTgQCsGQYXIaZVVh4R8VCCojaEbu0fymdFGHLnn
+	 c1o9NRO6q5eYpoOC3qeBOyiha4YL+84uqG8FuzqFk+VcLfFA1T9ILneU2xl+HwgoDQfVb
+	 39dozzH6dGsSNEw/2uHyBk+zZYfmCJJeARlvVK0h+nD3t19ksjXwoOQSgp2xwHSQhNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561368;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561370;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=abhCNE9IMUbc2GjqIT0K5FAz6k4Orln+w3uKHUvxjmQ=;
-	b=W+BYhf24K2jaRLKiRSB/EcVrll3miHjEkNNcZp+iC1r8f7MCglb56unFIzJGsT+XJL2S
-	 gv8DONH2/0nZi89wPaorGvGFYf7zt0ei2m5kFSsAZhoHujmCHblo4pHs6wfsAufaB9YOX
-	 SLcnAZjzY7HNqmVgIL+d/WEXv/RuWL+3AB7+5SkI4uqi62pyfkx3T8qqdjVtNZNnDTzLO
-	 IjCVKXID4VgCGHLvoy9MhjnpeccfAyXXXh/BG8nDknLshMINP2klcVzZkFyzrclnmFRvW
-	 xoYp4ZgTxtTqAAbTZjZLe5XQ/uFexoqR4J/vh6gLlr7BMI5iKvOHlrssHHH2eY7ROEA==
+	bh=+/h+dpyYdiVH9PwEf3yjVhbMrISPxEUe5w2xOETB1mk=;
+	b=ekQo8VHgX0DnkDUNftEd5EKASImWm/oqV3YKdPs+lKrfcTxqPiyU70ScVMrZpPRSp6Hu
+	 7wKACdzNTAkjLTgvIAphhi5QEXzZwrMnSOhzxkQ3QNGsX3VuY2EhPCic43usEgR3G8/at
+	 egwNUsw0BrOV1Tq5+hILRpswxsDPwfO3oCfU4vapDeSrQOI6Rkq9C2MaKTSjaAWT51Duu
+	 pXYKV4b9PYG0yCxHgtmZAOFT6XoGGXTd+moHrFHQ5f39jHqEX2TfL6I7uv1KaTVGMjhPf
+	 PD8NaCHQkwCOzmUcsTEI6SudO31fhF8Su2tTGxyR+VtDUErQ99s/9p5aPq8SDLQDGTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fZdL73qQ;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lOSXjiMf;
 	arc=none smtp.remote-ip=198.175.65.18
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3347D606D67B
-	for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 16:22:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3347D606D67B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D3F606D67B
+	for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 16:22:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7D3F606D67B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fZdL73qQ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lOSXjiMf
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798561369; x=1830097369;
+  t=1798561370; x=1830097370;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=abhCNE9IMUbc2GjqIT0K5FAz6k4Orln+w3uKHUvxjmQ=;
-  b=fZdL73qQsnOQuleut1XhfeKzysLYdwSjxavP5fuh4sAKGNeq2gqE5HBP
-   TZER5YfjMOUcRof4iUAnroQDKZrG8r9xpKrsE2IwOyz9Zdv/WS9B8LOk3
-   EBaLeLnZtRxRiaYULtV6ciYpQeNnKLpUBVlSWaGjYPUALyeUH+fw479yK
-   wu3Ltcrkv0z0CYaeKmuDshcaqcCjVCFAjNXFOn3PSuPUNe8wnlHgS+W9W
-   YaMJUM7BF8U/uy9gkrMD91dnc8Li5EFemOrfSYr02H3LuPMJldNrEt2s7
-   O/icNYtcBmIvqhrkNPBoEVG9Hu/h2D6X4z/qHFAJLsN8wW0Eqi4QaooYE
-   g==;
-X-CSE-ConnectionGUID: juRYkRF1TFS8m3VYCL45/w==
-X-CSE-MsgGUID: zmVrTQC2QI+mm22pmKGM6A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7514136"
+  bh=+/h+dpyYdiVH9PwEf3yjVhbMrISPxEUe5w2xOETB1mk=;
+  b=lOSXjiMfjXOuALSIbuXDnqLlkAZTb+2Yab3lhvY5vvi+GbhsPCE3/yJf
+   gSvveBstXGsPvsQmG6NdCUHSTlfwF3/w4NbpZ3fEjqsTeC2G9pqA36Nii
+   O1g7k59tV4d1S2i0HC1utToDragL7S+NymYznFlC96GmuVr4ea1DD9uJX
+   sYVBqu/sYtUy6FogZovGagE1CachSeo9cbHS2GLuYtH0qeovqbGQw4bha
+   r8eC04XCgU69M8vb0+nXz6azN822HSAxe9LM++V3h36lXP6jqDssfY5Za
+   Re0z9DTmahJOz3G4xalBdQT5SAQQyF1FwkoGJgRVkNWiWu7R4XTB3mCBd
+   w==;
+X-CSE-ConnectionGUID: 9KyZBmIGQMiWnVT8DSlQcw==
+X-CSE-MsgGUID: 7nnHnGnmRiG73e0K0TxjBA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7514138"
 X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="7514136"
+   d="scan'208";a="7514138"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 08:22:49 -0800
-X-CSE-ConnectionGUID: jFclaz3SQyyaQ/RiriPzkg==
-X-CSE-MsgGUID: JfhtUWK+ReKKr9syUz96Hg==
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 08:22:50 -0800
+X-CSE-ConnectionGUID: tn22x+CESG61h9oPLAcucw==
+X-CSE-MsgGUID: lkav8wt3QBiv3hek9cugiQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="20257529"
+   d="scan'208";a="20257542"
 Received: from weba0534.iind.intel.com ([10.66.185.45])
-  by orviesa004.jf.intel.com with ESMTP; 29 Dec 2026 08:22:47 -0800
+  by orviesa004.jf.intel.com with ESMTP; 29 Dec 2026 08:22:49 -0800
 From: Sai Teja Aluvala <aluvala.sai.teja@intel.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: kiran.k@intel.com,
 	chethan.tumkur.narayan@intel.com,
 	Sai Teja Aluvala <aluvala.sai.teja@intel.com>
-Subject: [PATCH v3 6/7] Bluetooth: btintel_pcie: Purge stale RX events before firmware retry
-Date: Tue, 29 Dec 2026 17:44:58 +0530
-Message-ID: <626f4d9a599dbd38617114e6828baec56369dad6.1798546312.git.aluvala.sai.teja@intel.com>
+Subject: [PATCH v3 7/7] Bluetooth: btintel: Run FSEQ when setup starts in IML
+Date: Tue, 29 Dec 2026 17:44:59 +0530
+Message-ID: <445e4008f00bdd621464b58d1c253ee1a167d81c.1798546312.git.aluvala.sai.teja@intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1798546312.git.aluvala.sai.teja@intel.com>
 References: <cover.1798546312.git.aluvala.sai.teja@intel.com>
@@ -83,41 +83,135 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If the firmware download fails, setup resets the controller and tries
-again. Events received during the failed attempt may still be queued for
-rx_work, for example a late FSEQ executed event. If they are processed
-after the reset they can complete the next download with a stale result.
+A previous setup attempt may have failed at the FSEQ stage and left the
+controller in IML. FSEQ must still run before the operational firmware
+is prepared, so run it when setup starts in IML and FSEQ is required.
 
-Interrupts are already disabled and synchronized at this point, so
-cancel rx_work, waiting for a running instance to finish, and purge the
-queued events before resetting the controller. Flushing the work instead
-would deliver the stale events rather than drop them.
+The unlocker must be loaded before FSEQ. On the first pass that already
+happens, as the unlocker is loaded right after the IML boots. When
+setup starts in IML, load it before FSEQ unless an earlier attempt
+already did. To know that, keep INTEL_UNLOCKER_LOADED across a retry as
+long as the controller is still in IML; in any other state the
+controller was reset and the flag is cleared as before. Controllers
+that load the unlocker before the IML do so ahead of this point, so
+FSEQ always runs after the unlocker.
 
-The FSEQ executed event handled earlier in this series is what makes
-this matter: a late one would otherwise be taken for the result of the
-next attempt.
+A retry that starts in IML does not boot the IML again, so the DSBR
+command that the first pass sends once the IML is running is not sent
+on the retry.
+
+The unlocker is also loaded after the IML boots on Scorpius Peak and
+newer. If it was already loaded before FSEQ, the controller now runs
+the operational firmware, so skip the load there instead of loading it
+again.
 
 Signed-off-by: Sai Teja Aluvala <aluvala.sai.teja@intel.com>
 ---
- drivers/bluetooth/btintel_pcie.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/bluetooth/btintel.c | 53 ++++++++++++++++++++++++++++++++++---
+ 1 file changed, 50 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/bluetooth/btintel_pcie.c b/drivers/bluetooth/btintel_pcie.c
-index 1721a6b8fac6..4f61d8df4c1d 100644
---- a/drivers/bluetooth/btintel_pcie.c
-+++ b/drivers/bluetooth/btintel_pcie.c
-@@ -5161,6 +5161,11 @@ static int btintel_pcie_setup(struct hci_dev *hdev)
- 		btintel_pcie_dump_debug_registers(hdev);
- 		btintel_pcie_disable_interrupts(data);
- 		btintel_pcie_synchronize_irqs(data);
-+		/* Drop events of the failed attempt, e.g. a late FSEQ executed
-+		 * event, so they cannot complete the next download.
-+		 */
-+		cancel_work_sync(&data->rx_work);
-+		skb_queue_purge(&data->rx_skb_q);
- 		err = btintel_pcie_reset_bt(data);
- 		if (err) {
- 			bt_dev_err(hdev, "Failed to do shr reset: %d", err);
+diff --git a/drivers/bluetooth/btintel.c b/drivers/bluetooth/btintel.c
+index 9714b0da3a3b..da91fd0ee792 100644
+--- a/drivers/bluetooth/btintel.c
++++ b/drivers/bluetooth/btintel.c
+@@ -4257,6 +4257,7 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
+ 	struct btintel_data *data = hci_get_priv(hdev);
+ 	u8 hw_variant = INTEL_HW_VARIANT(ver->cnvi_bt);
+ 	bool top_reset = btintel_test_flag(hdev, INTEL_TOP_RESET);
++	bool unlocker_loaded = btintel_test_flag(hdev, INTEL_UNLOCKER_LOADED);
+ 
+ 	bt_dev_dbg(hdev, "");
+ 
+@@ -4276,6 +4277,13 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
+ 	if (top_reset)
+ 		btintel_set_flag(hdev, INTEL_TOP_RESET);
+ 
++	/* A retry that finds the controller still in IML hasn't lost an
++	 * unlocker loaded by an earlier attempt. Any other state means the
++	 * controller was reset, which drops it.
++	 */
++	if (unlocker_loaded && ver->img_type == BTINTEL_IMG_IML)
++		btintel_set_flag(hdev, INTEL_UNLOCKER_LOADED);
++
+ 	if (top_reset && ver->img_type != BTINTEL_IMG_BOOTLOADER) {
+ 		bt_dev_warn(hdev, "TOP reset needs the bootloader, doing PLDR");
+ 		return -EALREADY;
+@@ -4294,6 +4302,10 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
+ 	 * Skip the unlocker check when the controller is already running
+ 	 * operational firmware (can happen on USB); the unlocker flow is
+ 	 * only meaningful from the bootloader stage.
++	 *
++	 * This flow is as it was before FSEQ support, so it deliberately
++	 * doesn't test INTEL_UNLOCKER_LOADED: a retry that starts in IML
++	 * behaves as it always did.
+ 	 */
+ 	if (ver->img_type != BTINTEL_IMG_OP &&
+ 	    ver->api_lock && ver->unlock_policy == 0) {
+@@ -4311,6 +4323,31 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
+ 		}
+ 	}
+ 
++	/* A previous setup attempt may have failed at the FSEQ stage and left
++	 * the controller in IML. FSEQ must still run before operational
++	 * firmware is prepared, so handle it here for that initial state.
++	 * The unlocker must be loaded before FSEQ. The legacy flow above has
++	 * done that already; otherwise load it first unless an earlier attempt
++	 * already did.
++	 *
++	 * Without FSEQ, or on USB, a retry that starts in IML takes the same
++	 * path as before FSEQ support and no unlocker is loaded here.
++	 */
++	if (hdev->bus == HCI_PCI && ver->img_type == BTINTEL_IMG_IML &&
++	    ver->fseq_download_required == BTINTEL_FSEQ_DOWNLOAD_REQUIRED) {
++		if (hw_variant >= BTINTEL_HWID_SCP &&
++		    ver->api_lock && ver->unlock_policy == 1 &&
++		    !btintel_test_flag(hdev, INTEL_UNLOCKER_LOADED)) {
++			err = btintel_try_load_unlocker(hdev, ver);
++			if (err)
++				return err;
++		}
++
++		err = btintel_download_fseq(hdev, ver);
++		if (err)
++			return err;
++	}
++
+ 	err = btintel_prepare_fw_download_tlv(hdev, ver, &boot_param);
+ 	if (err)
+ 		return err;
+@@ -4334,11 +4371,20 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
+ 		return err;
+ 	}
+ 
+-	/* New unlocker flow (Scorpius Peak onwards):
++	/* Unlocker flow (Scorpius Peak onwards):
+ 	 * Boot ROM -> IML -> unlocker.sfi -> OPFW
++	 *
++	 * If setup started with the controller already in IML, the unlocker
++	 * was loaded before FSEQ, or by an earlier attempt, and the flag says
++	 * so; don't load it again.
++	 *
++	 * Apart from that flag test, this check is as it was before FSEQ
++	 * support: it runs on the version read after the boot above and
++	 * doesn't depend on the image type.
+ 	 */
+ 	if (hw_variant >= BTINTEL_HWID_SCP &&
+-	    ver->api_lock && ver->unlock_policy == 1) {
++	    ver->api_lock && ver->unlock_policy == 1 &&
++	    !btintel_test_flag(hdev, INTEL_UNLOCKER_LOADED)) {
+ 		err = btintel_try_load_unlocker(hdev, ver);
+ 		if (err)
+ 			return err;
+@@ -4347,7 +4393,8 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
+ 	/* IML download is common to all controllers. Whether FSEQ is required is
+ 	 * reported only by the Read Version after IML boot, so check it here,
+ 	 * before downloading operational firmware. FSEQ applies to PCIe only;
+-	 * USB setup is unchanged.
++	 * USB setup is unchanged. It was already handled above if setup started
++	 * in IML, in which case the controller is no longer in IML here.
+ 	 */
+ 	if (hdev->bus == HCI_PCI && ver->img_type == BTINTEL_IMG_IML &&
+ 	    ver->fseq_download_required == BTINTEL_FSEQ_DOWNLOAD_REQUIRED) {
 -- 
 2.53.0
 
