@@ -1,128 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798517203;
-	b=k9Yi7Ci1ScespfSdBALeLcM+Z2jPnnLPkRr7MAcvT4rVtijQ15MTsL6Ujqnngz1ttNvm
-	 QUvHuGc0P9k9VUsY5sjQ9kzpIgWXMXjJikMIs8uiytFlno6cp4pQXALNWMYeCpv4B7AUd
-	 TDcMaklBNpC5jaWqThtJKyQnAjPFHlg05AA+Ru0Pd/NTybf3FcwOZaoE3balmqiwLjrjE
-	 kU8Xfe1aPI5bN43LSMDZTr4TiR6iHrxHA+90mX90+pG+gzzu8oD4WJMV7W89FL8lAI2eE
-	 LPd6aesDKOc1nUJgBb2DqEujsEOODd4SzFnZswR8fV08amNhaa9ATEIDbEufVOP6rwQ==
+	t=1798517370;
+	b=35wNWJ2gx9MPOfB66gCo8wkyPEvT/JrIfKYY5R2ZPPA2bVtJ+gtEX5ev1AFnunkSQk28
+	 2KyZefUEBLgxC0+RxL3BRwhtZoZnNZBXqdqWur6a3dJt7yedSkkLMxVQpIxxw6NLySKxc
+	 eksTQXqVIG/Ytcz0VveFEGCGGRV7YJvEnBghY1s+i+UCCe0OMoyu4uLvgrCVlvfPoI29N
+	 HTgYpSVZlXL2VszTs17L/d4tpysqLsDIvyfAVs5KZ2URFAy8EtNlkjsS02pVEY2pevjs5
+	 x8Khv4DU6D5tsIBa5YX5+YhskUo1tClP7WABIL3ticJLaC8w46UWS+I00fyy4cVmHlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798517203;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=7Q4GHWW5nSNno5AkBTRPjg625880fC9gKqjrxzgU1uU=;
-	b=RBDhcDT2dzWddj79400XIEgZYoaay2Ad0jPA0B4MsFU61ML9dBjOYh7zWh0lRfX5VLl9
-	 oC43fUreIXMa3HUzWDSllfAEqnPzsCt1NG2xIpXMqiibggeIZnC/a/iwDvpgDekVXKNnY
-	 bi0uhsAqvOHMg3AkdZOurrheZiDgPomSHXMqyufqBtB3eyXSOYuGI73APxvcvyLFHV6ey
-	 k9LqZM6yyusjBjdg5XoO0oYcEDDpTX+unloYclC4l+oxUab/Quj+TThFZFQLFNMEmBslF
-	 8f00JDiUaBtU0NGPMaMGPlNjvRlsrvpaPkhmWVJj6fDhGs8wk802VDugD6niXjzVDlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798517370;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=VEHWZ9szbuHR0AQSxBfFF0StgEEPM8tH/NJNHKUeYp8=;
+	b=dqD0GmUucTeQjhbFoE9EtHmwBav2ekrgPbpZzMqtz1AFX6b3cf7oDQraSJzzFMDXQAxe
+	 Xf0qz76XEhigRutTWdu4Eut7+DhPg1/1Kf+rarAfi8M3BAGRBjrVa6EDgtN/Lo0Nqu1hi
+	 kTDw+F6P9UAldRWWFQ8B62PkTLVOJ1hLXW3g1AjoUySN7LOto6UV0ycrUi6jCh2xDzkUw
+	 WEWDwM/Zj+1NSQXR1Nn6D//hvFGHgcj8xvSegvZmoz3Uref2q+flBZNbW63KVhEphTPdL
+	 xXWViYv/mc+qhS+I2WN7MHdD4cWgXmkizDbuKDPnHMZ5LiINnVRepQdidOWiRjsqCRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=QF+W6wxn;
-	arc=none smtp.remote-ip=209.85.214.228
-Received: from mail-pl1-f228.google.com (mail-pl1-f228.google.com [209.85.214.228])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fzV0eFZR;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E38F606A6A0
-	for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 04:06:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E38F606A6A0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12C92606A698
+	for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 04:09:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12C92606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=QF+W6wxn
-Received: by mail-pl1-f228.google.com with SMTP id d9443c01a7336-2f7c08fa3bdso16821255ad.0
-        for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 20:06:42 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798517202; x=1799122002;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7Q4GHWW5nSNno5AkBTRPjg625880fC9gKqjrxzgU1uU=;
-        b=q3XveP3IPZrZP1IFKeoRW4sMznKhwpdNZJACrT6xjcC6A3oCUTIY5WgvNMmDCyZaDl
-         QUrQ3OGJTmHo+wv4EBHvmN+6ixPAv0jIJexCa94xp5kd3UJZtN8Dbe+9Y+QTo2RokGkv
-         nV9eAAdiV/lP0Xtte2nWqlR0UrAGlmv/18kKaKp0osmY/tgPaZl+fT5Y/YH3eLqEmpI0
-         TWCZK6MManSPiRg25cCgROAMRw9QoX3OupR3zIXxOeRALR1BeelFDsJucVtQAWDUJqEu
-         lWPW7eeC7cWqnrkrs2baXFZPREUhQQjRE0OVY35bikSUSxx+4je7c4wt1BegGM86zdhF
-         XvEQ==
-X-Forwarded-Encrypted: i=1; AL+hErGLUUf0HUbITLYVJ6vBU8QT3A2ZoNQkUngQdCB2F8MohRm4XmCCY4aNImcwGkfOdADl7dZXGz1Bj/ngRYkEmo4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF9Nz75VA4ozSJYwMbuFwljV6+FGrf2mX8OVlqzp7vx2fGkRIKS
-	XCnOMXtu7rs4ybyM/XqybzSXjY9dtsAo7dslYCOY5Ts+i77uoNjn/u1aZKiTacIDxUeA/kyrDc1
-	EL2lwWhWCJy1ZT/xmaZZ3TvFT3y/ZNHC8dBNXIrKTNdx1VZSyZ/JAlvOjChMUOGf/X2pAuhvavx
-	Cpim0g1d5G/khACApiuLqv/JOwcmA2zMIXY7LvoSgM0Ff2Kah3jzvYTgDTbSN0K55Kf1+snOWAO
-	Op3iuW37pcthdti7o4Ltu/QKboc
-X-Gm-Gg: AZFdTZcNKzYfxdDvLOP35Ib+CHdSxFJkpuVl6wuc9EWLwNHruNWSzs0fLA8vWWDx8jj
-	hydcgTLyjW7Nl7ltCg5QexkC2OgArBsxwR40G9PFYganvRBd97ZSxu5yFS/wgbxLzD80ggywZej
-	+kKZEsSXV+eymhipy1Qv/rfCjqZeZ5dp8e1iG0lXgabZF8ox6ciMQpuzyky+ZxAbJNr248GQUg2
-	rErR8RAggt5079LWC+Rz6s1pWrRMy7q8qWnyPHxYjzwLKtDqUeGhli1WkpVzvyrLQySepHWwH/G
-	Vo4oSbuWFJ+7t5JgJ9di7/n2JFtqbd0ICKGoqxDyeJR4RbcU31tGzTiBhUW0WcHJ6krPRgI26le
-	zx0sj4MRRL1CcWtKCd5gs1XLKnw34H637QHNb5qRsdvuBtJn7r95/GbBVPERxNtmdA7eZLVrjfA
-	LQVw3I5WuHJX3/tBjCD1McQPdZFTPMuRwQDm5iTckxnxIRGGc1
-X-Received: by 2002:a17:902:d545:b0:2f0:3a37:c12b with SMTP id d9443c01a7336-2f7722fd370mr184016105ad.25.1798517201856;
-        Mon, 28 Dec 2026 20:06:41 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-0.dlp.protect.broadcom.com. [144.49.247.0])
-        by smtp-relay.gmail.com with ESMTPS id d9443c01a7336-2f596f052b8sm10222425ad.5.2026.12.28.20.06.41
-        for <linux-bluetooth@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 28 Dec 2026 20:06:41 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-9264e2269easo89515056d6.0
-        for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 20:06:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fzV0eFZR
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f8418cf993so4983135ad.0
+        for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 20:09:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1798517200; x=1799122000; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7Q4GHWW5nSNno5AkBTRPjg625880fC9gKqjrxzgU1uU=;
-        b=QF+W6wxnmxhEzSUJZqORZVk8XMG4BN+9XSsYpYeHq5gmyc5Vfrc+amHGJWxerFQ8Ap
-         /XWncv3+AyV1tbInkHnBn37go8wtSdxhi4Af4AZg1u8nohkmAz6v7poBv9bTBKFZGAJX
-         YgARKHTrQzgtBRqRH6mfYuqh9t17YpzMz+Oz0=
-X-Forwarded-Encrypted: i=1; AL+hErF5d8zhW48JdX+4z4Qmt6x9MavERwZruAH7SwoHcODJYk+HSplrs4pWTO/RDW/W9ChCSOKUnlZQF9PRkMbMApU=@vger.kernel.org
-X-Received: by 2002:ad4:5f4c:0:b0:924:9f1e:1438 with SMTP id 6a1803df08f44-9249fc97e40mr386778636d6.21.1798517200517;
-        Mon, 28 Dec 2026 20:06:40 -0800 (PST)
-X-Received: by 2002:ad4:5f4c:0:b0:924:9f1e:1438 with SMTP id 6a1803df08f44-9249fc97e40mr386778146d6.21.1798517200081;
-        Mon, 28 Dec 2026 20:06:40 -0800 (PST)
-Received: from fainelli-desktop.igp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246edc5bc8sm246879936d6.6.2026.12.28.20.06.37
+        d=gmail.com; s=20260707; t=1798517366; x=1799122166; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=VEHWZ9szbuHR0AQSxBfFF0StgEEPM8tH/NJNHKUeYp8=;
+        b=fzV0eFZRL86ZzPp3rr/I2b6EDQYtDB8Z4oj0HwNDgZkIdG6nGFFyyle/EezpTfoIsH
+         amZGoptztQmWuWDPQF6HLnMaM56rWl/7JLH+3B00cevYRV4pEvYylh7xthVE404OI8fX
+         2tdTAP6ScRVOP7aCHcshwsNgFqiKuicXAC8X973cqGZUErafCQGGrtgw6DQj8B2PXRkZ
+         0d2Z4FRkQkTUZokSWzE1BbiZoJ6rfeuoKekpeRwNKKYnj+JnMMCx3UB9RTr7QMvYJnvY
+         FVczZpGYkt8JKtAW2rb8cpSOPUMsZ38DuMWJEQUKkYTOE7JTf4+D6QFCzk+xpBwbY0o0
+         DkjA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798517366; x=1799122166;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=VEHWZ9szbuHR0AQSxBfFF0StgEEPM8tH/NJNHKUeYp8=;
+        b=aAd3CDA9WlDwKGK6hOLjD8RNN/tvNvDJr7cUPGfAygTphjHHb/JcL++/g/ireqzElc
+         Iz1BKPyIeSRUhO/eRGI/5DVYCyp8fNp11qQic/BSK/P66RvxYrv2WGhmSzn4v1y+38HU
+         QitbtwPQ4tm9EMlNnRClwI9GX5IQY7UCooraGpn5he+0H4KnqEcrPMPAGM4u5CQ/A6gk
+         59jGGwXuvyk9D/l7OTYtMxhdFs9+L4s7xGuIE6pMazewnrpQmH5tDcy2/H74/mvWR7SR
+         Ry5WyaheZeZ463SfOz5Jj7qGs68cmW6TVQO23vaZcDkng9KGZoOyddWxy9o4qeguXSUP
+         C1/A==
+X-Gm-Message-State: AB4q+uH3nRie1tw0ikhFbXTbof8uAYRKbAUZHh3EnxDt8jVTPizVjoM+
+	ooAJ8suXNnuOGcXsIaI31p5yVlOgWiQnOr1VSqbSU4M4GGFxzBO2y4y/EOl/YQ==
+X-Gm-Gg: AZFdTZfpNYfiJKOuUzxaqrS1A9TtIwAeSacXO4sIErDf8bn4y8E9/01riizhh9u/Or3
+	/+rb4uIPv052pvhlpXMh0qfYToCuOgCvn9HmJepWkbNtGNet16XDBGZ7/KvNB4z7sYdDNtMy4XM
+	YZpCxanTRgXUYan1V/6/WwNNtfyzL4+xfeb5nlrVxHIs6wYh5wVs8USTbQN19g+h61JCHtJaZnz
+	gHmN8xdIoa0fb4o5lWFlFG0Q/kQSArX5sKXON+iGudtL0QbeXH5PJHLPm7May7XQrZKUHbYhlL1
+	LipuimVqJ0I5CBiaUvCNSBM2gyd9pb0NMUAlEh1qWE9CYxyVotfPT9cu7coq2PmiaQfLVWgjF+L
+	H96cnhLtjnjXoHTBS+E6sJV4/uAxNStznhLuv2fT3per8mNG4NqsZxaiQ7MEHCLilL8OcG8SxRd
+	FdzLScLGU+d80Hf31ZAoqj3JtAkFRvCs0IzwyFJvkkobigkeQI23mDJF9uBvfgzpop0vx4LXJ+r
+	/ILiYqjeTloupBPM2bRMkcdQUndMwqGMkeaM5bUjMXEzXoI80xemON0QdiNgk+BpZF7nLIryni7
+	CGKs5YQITqUrcLMBDpDsSA2q8Sbc/4kxloKi2+VdJytCdo64KWNPigdrOMA=
+X-Received: by 2002:a17:903:2285:b0:2f5:96ef:d4d with SMTP id d9443c01a7336-2f7723823dcmr195228695ad.53.1798517366233;
+        Mon, 28 Dec 2026 20:09:26 -0800 (PST)
+Received: from [172.17.0.2] (ec2-3-42-157-92.us-west-2.compute.amazonaws.com. [3.42.157.92])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f69fa6a9f6sm182620845ad.39.2026.12.28.20.09.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 20:06:39 -0800 (PST)
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-To: bcm-kernel-feedback-list@broadcom.com,
-	Will Martindale via B4 Relay <devnull+wmartindale.gmail.com@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: Florian Fainelli <f.fainelli@gmail.com>,
-	devicetree@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	Stefan Wahren <wahrenst@gmx.net>,
-	"Ivan T. Ivanov" <iivanov@suse.de>,
-	Andrea della Porta <andrea.porta@suse.com>,
-	Stanimir Varbanov <svarbanov@suse.de>,
-	Peter Robinson <pbrobinson@gmail.com>,
-	Phil Elwell <phil@raspberrypi.com>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	linux-kernel@vger.kernel.org,
-	Luciano Nery <luciano@lucianonery.dev>,
-	Simon Mikuda <simon.mikuda@streamunlimited.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	linux-bluetooth@vger.kernel.org,
-	Will Martindale <wmartindale@gmail.com>
-Subject: Re: [PATCH v2 2/2] arm64: dts: broadcom: bcm2712: rpi-5: Make Bluetooth address unique
-Date: Mon, 28 Dec 2026 20:06:36 -0800
-Message-ID: <20261229040636.3480591-1-florian.fainelli@broadcom.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261223-rpi5-wifi-bt-address-v2-2-59039f70c480@gmail.com>
-References: <20261223-rpi5-wifi-bt-address-v2-0-59039f70c480@gmail.com> <20261223-rpi5-wifi-bt-address-v2-2-59039f70c480@gmail.com>
+        Mon, 28 Dec 2026 20:09:25 -0800 (PST)
+Message-ID: <6b333275.adb87f45.1a896d.22a5@mx.google.com>
+Date: Mon, 28 Dec 2026 20:09:25 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============3066084136450224425=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -132,31 +89,125 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, merlijn.sebrechts@gmail.com
+Subject: RE: [BlueZ] policy: Fix A2DP staying down when HFP reconnects
+In-Reply-To: <20261228214539.59617-1-merlijn.sebrechts@gmail.com>
+References: <20261228214539.59617-1-merlijn.sebrechts@gmail.com>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-From: Florian Fainelli <f.fainelli@gmail.com>
+--===============3066084136450224425==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-On Wed, 23 Dec 2026 15:49:07 -0800, Will Martindale via B4 Relay <devnull+wmartindale.gmail.com@kernel.org> wrote:
-> From: Will Martindale <wmartindale@gmail.com>
-> 
-> Since commit e0658261d1d2 ("Bluetooth: btbcm: Add default address for
-> BCM4345C0") the kernel no longer uses the controller's default address,
-> which is the same on every board, and without an address from the
-> device tree BlueZ lists no controller on the Raspberry Pi 5.
-> 
-> The bootloader passes the board's own address in local-bd-address, but
-> only fills in a property that is already there, in the node that the
-> unnumbered bluetooth alias points to (it does not follow bluetooth0).
-> The property was in the first posting of this node [1] and was dropped
-> in review.
-> 
-> Link: https://lore.kernel.org/all/20240731062814.215833-8-iivanov@suse.de/ [1]
-> Fixes: e0658261d1d2 ("Bluetooth: btbcm: Add default address for BCM4345C0")
-> Tested-by: Luciano Nery <luciano@lucianonery.dev>
-> Signed-off-by: Will Martindale <wmartindale@gmail.com>
-> ---
+This is automated email and please do not reply to this email!
 
-Applied to https://github.com/Broadcom/stblinux/commits/devicetree-arm64/fixes, thanks!
---
-Florian
+Dear submitter,
+
+Thank you for submitting the patches to the linux bluetooth mailing list.
+This is a CI test results with your patch series:
+PW Link:https://patchwork.kernel.org/series/1255691/
+
+---Test result---
+
+Test Summary:
+CheckPatch                    FAIL      0.23 seconds
+GitLint                       PASS      0.16 seconds
+BuildEll                      PASS      13.26 seconds
+BluezMake                     PASS      205.30 seconds
+CheckSmatch                   PASS      186.62 seconds
+bluezmakeextell               PASS      65.78 seconds
+TestFunctional                FAIL      1489.75 seconds
+IncrementalBuild              PASS      209.86 seconds
+ScanBuild                     PASS      702.83 seconds
+
+Details
+##############################
+Test: CheckPatch - FAIL
+Desc: Run checkpatch.pl script
+Output:
+[BlueZ] policy: Fix A2DP staying down when HFP reconnects
+WARNING:UNKNOWN_COMMIT_ID: Unknown commit id '477ecca12752', maybe rebased or not pulled?
+#125: 
+Fixes: 477ecca12752 ("policy: Add logic to connect a Sink")
+
+/home/runner/work/bluez/bluez/src/patch/15131450.patch total: 0 errors, 1 warnings, 22 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+/home/runner/work/bluez/bluez/src/patch/15131450.patch has style problems, please review.
+
+NOTE: Ignored message types: COMMIT_MESSAGE COMPLEX_MACRO CONST_STRUCT FILE_PATH_CHANGES MISSING_SIGN_OFF PREFER_PACKED SPDX_LICENSE_TAG SPLIT_STRING SSCANF_TO_KSTRTO
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+
+
+##############################
+Test: TestFunctional - FAIL
+Desc: Run test-functional
+Output:
+FAIL functional.test_bap::test_bap_broadcast_restart[1bis-hosts23-vm2]: failed on teardown with "pytest_bluezenv.utils.SanitizerWarning: [btvirt] ==152532==ERROR: AddressSanitizer: heap-use-after-free on address 0x7bcdb39e88d0 at pc 0x55df9d1c2f6e bp 0x7ffd67366e10 sp 0x7ffd67366e00
+    READ of size 4 at 0x7bcdb39e88d0 thread T0
+        #0 0x55df9d1c2f6d in timeout_callback emulator/timeout.c:47
+        #1 0x55df9d1d2015 in timeout_callback src/shared/mainloop.c:271
+        #2 0x55df9d1d3146 in mainloop_run src/shared/mainloop.c:125
+        #3 0x55df9d1d5a6a in mainloop_run_with_signal src/shared/mainloop-notify.c:196
+        #4 0x55df9d1101c9 in main emulator/main.c:417
+        #5 0x7f8db4a72600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+        #6 0x7f8db4a72717 in __libc_start_main_impl ../csu/libc-start.c:360
+        #7 0x55df9d111044 in _start (/home/runner/work/bluez/bluez/src/src/emulator/btvirt+0x156044) (BuildId: e81c2df6b8b1b5d9ad5e181b2f1866057bb860f3)
+
+    0x7bcdb39e88d0 is located 0 bytes inside of 40-byte region [0x7bcdb39e88d0,0x7bcdb39e88f8)
+    freed by thread T0 here:
+        #0 0x7f8db53b03ff in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:51
+        #1 0x55df9d1d1d6a in timeout_destroy src/shared/mainloop.c:252
+
+    previously allocated by thread T0 here:
+        #0 0x7f8db53b160f in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:67
+        #1 0x55df9d1c56c5 in util_malloc src/shared/util.c:46
+
+    SUMMARY: AddressSanitizer: heap-use-after-free emulator/timeout.c:47 in timeout_callback
+    Shadow bytes around the buggy address:
+      0x7bcdb39e8600: fa fa fd fd fd fd fd fa fa fa fd fd fd fd fd fa
+      0x7bcdb39e8680: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fa
+      0x7bcdb39e8700: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd
+      0x7bcdb39e8780: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fa
+      0x7bcdb39e8800: fa fa fd fd fd fd fd fa fa fa fd fd fd fd fd fd
+    =>0x7bcdb39e8880: fa fa fd fd fd fd fd fd fa fa[fd]fd fd fd fd fa
+      0x7bcdb39e8900: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fa
+      0x7bcdb39e8980: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd
+      0x7bcdb39e8a00: fa fa fd fd fd fd fd fa fa fa fd fd fd fd fd fd
+      0x7bcdb39e8a80: fa fa fd fd fd fd fd fa fa fa fd fd fd fd fd fa
+      0x7bcdb39e8b00: fa fa 00 00 00 00 00 00 fa fa 00 00 00 00 01 fa
+    Shadow byte legend (one shadow byte represents 8 application bytes):
+      Addressable:           00
+      Partially addressable: 01 02 03 04 05 06 07 
+      Heap left redzone:       fa
+      Freed heap region:       fd
+      Stack left redzone:      f1
+      Stack mid redzone:       f2
+      Stack right redzone:     f3
+      Stack after return:      f5
+      Stack use after scope:   f8
+      Global redzone:          f9
+      Global init order:       f6
+      Poisoned by user:        f7
+      Container overflow:      fc
+      Array cookie:            ac
+      Intra object redzone:    bb
+      ASan internal:           fe
+    ..."
+FAIL functional.test_bap::test_bass_past_earbuds_transport_acquire[hosts20-vm3]: AssertionError: Failed to acquire: org.bluez.Error.Failed
+
+
+https://github.com/bluez/bluez/pull/3110
+
+---
+Regards,
+Linux Bluetooth
+
+
+--===============3066084136450224425==--
