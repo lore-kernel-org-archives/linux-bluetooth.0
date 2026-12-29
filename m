@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798572010;
-	b=krhKh1VM1t3bV3y0CrC+iGJjgabthufx+t4M3C8Zt6blUIV3GsY/6Q9QAqF678JqN09e
-	 oNFKxH3hkT4uDsHL8Ka2B3EZgBI0TzBsCovY8gHGHrV5zI3YN5DHm9AkFlqHjdzPXi2bt
-	 QA/RZ9uJYoglcFYW63h0gVmQ/V7tTqgO666vNm789cVNgFNwAM/2G9WFaN3QT4q/NVnJ2
-	 inO+x8hJICtQkYKYk3xx0lwI43nyMFxv5fvCma2DX4lL2FhiOs2RsXwJp6ibKaVMcXGl2
-	 FM0Xv/xXKzvd7PBCNKRxXO+4JxIqsXrTiqCOs3R0Ln/gTnbbzUpS93G6Q0b7C/h0pww==
+	t=1798572011;
+	b=heIXhNwnn4Y0BpLIXg4ARIaZqyZQIjx+6g6qf83CRBUS4czAkMC2d9hwdxR+UQ7n46su
+	 RfNTx2/X9Vz0hFAITndXoSUAnsAOfgOt2SkRXqgKa8l1KLbdh8YbZYXCHnjMGq/8ZQqny
+	 ODmy6L/ayYpnWGvPrKZVDp5XyTFPq0UFjuq3QB1XOKhufKnur97tYl5cKTSspcfVEtaKZ
+	 8HMTU77/OnEqosqdA9Y4t0/rF83UFN/A2/UN85oh2QPajxm3k7KR4pp9cXyKq7gcvRwuo
+	 K0/QHDmev2Cz/GmxpE5WltSFKt98dQK7WR44feLZtTW5qTraO1DG665clApit44RSaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798572010;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798572011;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=JaceMMda4JgTdGNn/vxxb+25+HDume1AJuyyFUa4JMU=;
-	b=fFOsOK7K2Zyk0kMGobj4x3vrOQ8cnWZCauVLfaL4IFzKvq4Y1odIHCXyeeovLJHjH1ZD
-	 t/50o5ZK74vHWoWiqDNeEcrA9bFiREL8HNLNvVzYPp98iDVnwr2mfSMqIkiXK420u0bUR
-	 ug8nxeYfJHgv7hSyfz2j0yM6cV+ylMzcNdGLMnlalntAuvmjpp8yERVhGMRS65onMkAj3
-	 X9sIHGjhb9BBDqtXuj1zCU1byfRcHkP1ql6hl9frGv+I1hgUNK83YqGlVXpPegnNfcjl6
-	 k338+lQbpxRp6r5rhGF72B+MMrCQC+TzSv+Ww1uFEgBzzyW2YGXaErEe+5s+cKHPyNA==
+	bh=jpjqRuWA+zYdoOs/NmZZR5a2OkTyLZGa8+QyFd7mtL4=;
+	b=nun+d879fk2wC28tnWE3bnWArkLVriBilF5iN96pH9UtXcv44jYUBSfowfqi17LeaFqw
+	 /2+KRzmH/5uw2fvex0V5jS8jVCibwYJhYOcMUdqH2IkkxbRVoJDqF+PTe1irit7uBQcgT
+	 SKfrvvf1F89/ZinMZGOQCCjOIdRcaV57vTKabLA10RheOV2gXf2o27Jb6dxdJ3riDz6bk
+	 SY+aOf90/mUgFm1Kx+VlPB4VDc+iBnoPg9V6jZsMZwnKygokFyrtv2Ur0eAD6wooXjWnb
+	 a8wonMhnBLTMXuvDIVnnk6ptO0q3Ln9mblKzxl3m1Fa54PiqTteHcYhV6E8I9VF9dyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XZcI5QEB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WO/l2dU/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFDCC606A31F
-	for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 19:20:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFE5C606A31F
+	for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 19:20:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XZcI5QEB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 849EB1F000D9;
-	Tue, 29 Dec 2026 19:20:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WO/l2dU/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A017C1F000D9;
+	Tue, 29 Dec 2026 19:20:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798572009;
-	bh=JaceMMda4JgTdGNn/vxxb+25+HDume1AJuyyFUa4JMU=;
+	s=k20260515; t=1798572010;
+	bh=jpjqRuWA+zYdoOs/NmZZR5a2OkTyLZGa8+QyFd7mtL4=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=XZcI5QEBpeXM04E0oMPsa53uagWVZ5E6hXUAQtdMGx87NMaCZJnoqwwfppPed+5kg
-	 pMNTAhBsyXR4YM/N9jSfCN4hwg70+iltuoemy4Pn91PAaBMSJdPnxfRHXlgHYnkekR
-	 0hafSEAKNP5BYPYFddo1GFZj6hlUrbu963gwLZG3NCMrYMAYCXkIXgNKLhXheUyr/h
-	 AwVbAtZIyCrpUgz3UX5glG+Lo6yZYI+52pkzY+zYo6HddxqG3QYcSGCY/U2uOgu0ze
-	 70OPJGO3Yb45jNmIk8Hz8Qd8St4bEsF0Xoz4gJpWit/uOi1/TixtEJOKq/MY5S7nef
-	 qtoGTcOVQlBDw==
+	b=WO/l2dU/mkPYDVJBsIeMPLzyA4RIBPPuhg/h14bDri/zjLZTvD+hO1lMimcBLguKd
+	 8+ZHJPg1ZVoTuFZUKIRE/WPmM7n4WbJ6NCTOlmRmVAEf5DkKI/2X9hxSWMNMBQjcIl
+	 AI/7F4QtFzHVq6FKUrzFqJBH3od+SkCSG8+wKLf6+YUGawXrkkDgp0ySqOHNb3+Ux/
+	 jP/ohnqxJ8LZmRID0CEM28Zqn5zgeUpfAqRL6nsj53vdHnIPA62Ympj8SIImBrSVlL
+	 owsryWrGUk6ThtODoZ+/QO9tKSxDh5XJdlVgEZwSMztzl7c3V2tBAs3TNuxWjpglp6
+	 aQmpvouOzT82g==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79D2F380820F;
-	Tue, 29 Dec 2026 19:20:09 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 981DF380820F;
+	Tue, 29 Dec 2026 19:20:10 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
@@ -54,35 +54,43 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH BlueZ RESEND] avdtp: Fix rejected Close dropping A2DP
+Subject: Re: [PATCH BlueZ v2 0/5] Fix broadcast discovery after unicast
+ playback
 From: patchwork-bot+bluetooth@kernel.org
 Message-Id: 
- <179857200804.3016627.3966606741406288211.git-patchwork-notify@kernel.org>
-Date: Tue, 29 Dec 2026 19:20:08 +0000
-References: <20261221093443.1228933-1-jakob1379@gmail.com>
-In-Reply-To: <20261221093443.1228933-1-jakob1379@gmail.com>
-To: Jakob Stender Guldberg <jakob1379@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org, luiz.von.dentz@intel.com
+ <179857200953.3016627.8119754631320531577.git-patchwork-notify@kernel.org>
+Date: Tue, 29 Dec 2026 19:20:09 +0000
+References: <20261218172502.2092634-1-luiz.dentz@gmail.com>
+In-Reply-To: <20261218172502.2092634-1-luiz.dentz@gmail.com>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org
 
 Hello:
 
-This patch was applied to bluetooth/bluez.git (master)
+This series was applied to bluetooth/bluez.git (master)
 by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
 
-On Mon, 21 Dec 2026 10:34:43 +0100 you wrote:
-> A Close Reject carries only the Error Code, but avdtp_parse_rej() parsed
-> it with stream_rej_to_err(), which wants an ACP SEID before it. The
-> 1 byte reject failed the size check and session_cb() dropped the whole
-> session.
+On Fri, 18 Dec 2026 12:24:57 -0500 you wrote:
+> From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 > 
-> OnePlus Buds Pro 4 often reject Close with BAD_ACP_SEID, so changing the
-> codec left the headset without A2DP:
+> Switching a bonded unicast peer to broadcast can leave receivers
+> without BIS transports. Probe Broadcast Audio Announcements even
+> after service resolution and reuse the PA sync established during
+> discovery when no other broadcast source needs it.
 > 
 > [...]
 
 Here is the summary with links:
-  - [BlueZ,RESEND] avdtp: Fix rejected Close dropping A2DP
-    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=1733603eba3f
+  - [BlueZ,v2,1/5] doc/functional-bap: Document switching from CIS to BIS
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=3f39c3c42aba
+  - [BlueZ,v2,2/5] device: Probe broadcast announcements after service resolution
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=2bb07c51561b
+  - [BlueZ,v2,3/5] bap: Ignore unicast listeners when checking for pending PA syncs
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=884c28bfcbf6
+  - [BlueZ,v2,4/5] test: functional: add unicast to broadcast transitions
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=c182a1965108
+  - [BlueZ,v2,5/5] doc/test-functional: List the audio sharing tests
+    https://git.kernel.org/pub/scm/bluetooth/bluez.git/?id=96b7d17e307a
 
 You are awesome, thank you!
 -- 
