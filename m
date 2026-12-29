@@ -1,64 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.48.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.48.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798508660;
-	b=PZP182467a37nM+S+4PMYuvKANfN0nAnF95d+20o5LWYmhXJ3XoRAFTJ7TUFocxWCV8k
-	 hgxsrQowOxRfeWyv5s+St7U7R4WvjdIARgNmLcSfaBD8g7nm0Uzb/gBCPRXGmjcqI3FXi
-	 jKbkkxhmyC9nIjOhjnAaGSg0n6fv1enfhkHnWk7SoamlX8Hvj1PrWXLglehBvNirn0W1C
-	 dqX1VJfMkyBEYhbjbscY2Z3F5mVjJv2sYP3fBq+Wn2jYtO32MfRTjEpU3KU4+V+04KOnJ
-	 SeHlnXd797szlau/iDSCex1GEYi6Smr4nSvhOSR+528owGTi8P0oVK6FWFUcBNlB0Yg==
+	t=1798508661;
+	b=CBY/c/x1FYNJh737rciViwzflgnxCnjAowRIwzD/Ok+Q8bxbfNWa4Pdp8/hmgXBw8k5E
+	 kIhESrK5ui6ahHkhJXqIY8IUxZ0yR3VCX4DmRxacS6qCXeSJ6CIYkAe5Dn74AxLrm8PvJ
+	 Zsb3t3GC5s/Mtn6ojXwFpjdnDgA1Uonf07Mxin4CqTCHwTjY3tW5H3aw/G11CqxkGGtpp
+	 INX+RPwzDpBt4HcafmsqOFgGY4BowkPg3lWgmE6gnvznB7whZo5v+1hiBATaR8ONqewXO
+	 wMvR1HOsmq7huR0dISJMz9kegH9cXEglRKNr5jKXSei8yiNex1d6YRSrTwIYitLBuhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798508660;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798508661;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
 	 X-Mailer:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
 	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=9BPimKaOwESrtbTYK/vvcbYkcD+fWYVcMhu2vfSZ3Ps=;
-	b=ZDbCrYTutgAMPL1YTfMeQyIOS/jhmPyWvb0uacwgC+yhzcgBIUNISsDEXpCfCY8KlLsv
-	 Zne8Cfjvo/mDabQWcyqzRVhKvbdhycTC50Tcw+IFXPqH/IKQc6WOIDQkp5R0hW5rg8F1A
-	 TFNeJwqZRv2BtSgpOZ6nfbdc9TSmzbZecNuAdl3HsBOYPaRqz1Z58K6v2S8Y9MCLoXOBY
-	 j5v9hWOzUDnzjURbqUwY+QKazIMe3VpeWts5Gc668jXBDnygod9qPZOuHZWvcsDmmL2hq
-	 DUoE5YwdxjWyOrluLyBDoCr1qCFYnzmJEiHUaflIPL83vL4K6hXwMaqwv71f4cuykuw==
+	bh=L9FWwCKjExBuYUrLGmsCrRCqL/tYdDBQ1rPfRs7SXBE=;
+	b=ytD5E0d2kEYTbFuwUfa/7gmedB9fWNv9rlcFA41ayybojbb4xmBfufEX+afxTadfqnZb
+	 p9BAV+vgayrshUL7t/97lfICR7e9b55mvRCEGwmV6NJ6rFZ64benqjM+TPvggGd4gFjvx
+	 tDaqYi6TSBzV8/XwvmNE4ph8OKvmr76PRhYHk3p/OmqJ8xJoN7bej3PKmJH6TzuIyQw/s
+	 DnXSgNo3UtFM5F0yHi9Y2dmuV7P1IKr+sMW0wmBu0lJthTHi4dlB8q01eI/QBpQ5izM3W
+	 w0eH5MLvAj1YMpkEzmA/Na9XNY3MYy4ecFYxJIaV8VUPl6vAU4meNMW0exRKIAPcQoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=jarrah.ca;
 	spf=pass smtp.mailfrom=rsend.jarrah.ca;
-	dkim=pass header.d=jarrah.ca header.i=@jarrah.ca header.a=rsa-sha256 header.s=resend header.b=WWO5SdUG;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=IrgKN8+x;
-	arc=none smtp.remote-ip=54.240.48.65
-Received: from a48-65.smtp-out.amazonses.com (a48-65.smtp-out.amazonses.com [54.240.48.65])
+	dkim=pass header.d=jarrah.ca header.i=@jarrah.ca header.a=rsa-sha256 header.s=resend header.b=OzcaPU+D;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=G4KDgYQY;
+	arc=none smtp.remote-ip=54.240.48.54
+Received: from a48-54.smtp-out.amazonses.com (a48-54.smtp-out.amazonses.com [54.240.48.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63CCF606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7C6B606A682
 	for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 01:44:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63CCF606A330
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7C6B606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jarrah.ca
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.jarrah.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=jarrah.ca header.i=@jarrah.ca header.a=rsa-sha256 header.s=resend header.b=WWO5SdUG;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=IrgKN8+x
+	dkim=pass (1024-bit key) header.d=jarrah.ca header.i=@jarrah.ca header.a=rsa-sha256 header.s=resend header.b=OzcaPU+D;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=G4KDgYQY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=jarrah.ca; t=1798508659;
+	d=jarrah.ca; t=1798508660;
 	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=hZ5nq33WEUHTskWJreSqLJ3OpUqj5bK7vAhIEu3MK6w=;
-	b=WWO5SdUG5eRHc/Anmc5We29CBJjqfVzF7G24h0USHWVp6rwc+k08skc+lsCAVOgp
-	gOHYqfOFy/8tGtAjEfcxqxv7zotgyMoHpcMS3SZduGYV0aanhHB+4tqYcMMJ7nmDpqN
-	d94ykl4yJIALzEjLjgUvRvsK0+W5GqtJ9V/MAghY=
+	bh=A04GWTiz+1Pb7tdNkwkCdkMlGbLvktvDFw0dzOrLV4E=;
+	b=OzcaPU+DoF0+L7pStjzkBIG4OpcoL5vQwN+F5AwS+EMFj0LgGroMtn8yFTI9pjLe
+	dJkXvC1i6TSPtV0TZcI5aY56WggphPPM6AMKjhiaKQOBaPyGddK9A6uEtmD48gVYHEg
+	e/bEQwm1ABfmTbNdq9za1RgZCx2HX2ZjD0Swhq3M=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1798508659;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1798508660;
 	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=hZ5nq33WEUHTskWJreSqLJ3OpUqj5bK7vAhIEu3MK6w=;
-	b=IrgKN8+xp5TRtyoDuG3tLfeIF/sLQebm44sESTRv5jKfNC7pmncDNhUCeaBVjyNN
-	SAvLljajLuj56/+aqjrwUvbetGsgAWOm1K/5I8AMRBIW0o9wu5COCaw0diPkRFkeu/H
-	cSNUlawv9QKbqhEPnifr/iPLc/zUZ5goCUA4hFeg=
+	bh=A04GWTiz+1Pb7tdNkwkCdkMlGbLvktvDFw0dzOrLV4E=;
+	b=G4KDgYQYvKhOI3Kwl+L+7x227PCzfOsITwKQAAzVS0Wmo/He3m2ejwknDkddtewh
+	8oFzNYvrr/nhPk4Dy+NwkwvAsfEEsCc52QkAFW9ntp9WB9kfgvgwBGLm/Y19rYUO2NY
+	EniID5RI7eNbvAuvY7mK6GKo9zx8/SnoPgMU0bhc=
 In-Reply-To: <20261229014256.2668139-1-bluez@jarrah.ca>
 References: <20261229014256.2668139-1-bluez@jarrah.ca>
 X-Mailer: git-send-email 2.43.0
 From: Jarrah Bloomfield <bluez@jarrah.ca>
 To: linux-bluetooth@vger.kernel.org
 Cc: Jarrah Bloomfield <bluez@jarrah.ca>
-Subject: [PATCH BlueZ 1/3] shared/gatt-helpers: Handle mixed-length
- characteristic records
-Message-ID: <010001a2bf7842b5-9a9f6a37-e143-426f-819c-ffd9501332bd-000000@email.amazonses.com>
-Content-Transfer-Encoding: quoted-printable
+Subject: [PATCH BlueZ 2/3] unit/test-gatt: Add mixed-length characteristic
+ discovery test
+Message-ID: <010001a2bf78444a-35eb6c2f-5335-4bb3-b2a3-8814a1009ec1-000000@email.amazonses.com>
+Content-Transfer-Encoding: 7bit
 Date: Tue, 29 Dec 2026 01:44:19 +0000
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
@@ -71,221 +71,106 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Feedback-ID: :1.us-east-1.QlEIz1dpwWdVJProZ9oteN00OC4RP4aREVQL5JIpKhreRJ8aLpWI3Q2r0qCOXrPwnNwrJBdLydH72SKd0bSoxT9BYuiPd1Nho6YZlP1oaq0yp06Uk3q7rhcZRmi2vZb2ZyeMBFd3nW/BaTkl5DaXnpLnsdL9E8ECqiylNK5jy2s=:1.us-east-1.bUdgMqWxfG2SVsrQjgiKGviqCgupN9bd/NLnQooLs3w=:AmazonSES
-X-SES-Outgoing: 2026.12.29-54.240.48.65
+X-SES-Outgoing: 2026.12.29-54.240.48.54
 
-Some devices answer characteristic discovery with a single Read By Type
-Response that mixes 7-octet (16-bit UUID) and 21-octet (128-bit UUID)
-records under one declared length, against Core Spec Vol 3, Part F,
-3.4.4.2. The Roland FP-E50 and GO:KEYS BLE-MIDI keyboards do this.
+Add a client test whose Read By Type Response carries a 7-octet and a
+21-octet record under a declared length of 7, as some Roland BLE-MIDI
+devices send, and check that both characteristics are returned with the
+right handles and the 128-bit BLE-MIDI I/O UUID, and that discovery
+continues from the right handle.
 
-When the payload still divides by the declared length the list is
-sliced every 7 octets: each 128-bit record is cut into bogus 16-bit
-ones, the BLE-MIDI I/O characteristic is never found and the next
-request starts from a handle read out of the middle of a UUID.
-
-A characteristic value attribute always follows its declaration
-(Vol 3, Part G, 3.3.2), so in a well-formed record the value handle is
-the declaration handle + 1, and declaration handles increase. Check the
-list against that. If it fails, walk it record by record and append
-each record as its own result chunk, which the iterator already handles.
-If the list cannot be split either, keep the previous behaviour, so
-devices that work today are not affected.
-
-Link: https://github.=
-com/bluez/bluez/issues/604
 Assisted-by: Claude:claude-opus-5-5
 ---
- src/shared/gatt-helpers.c | 130 +++++++++++++++++++++++++++++++++++++-
- 1 file changed, 128 insertions(+), 2 deletions(-)
+ unit/test-gatt.c | 69 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 69 insertions(+)
 
-diff --git a/src/shared/gatt-helpers.c b/src/shared/gatt-helpers.c
-index 6d307e8..e4bc882 100644
---- a/src/shared/gatt-helpers.c
-+++ b/src/shared/gatt-helpers.c
-@@ -1278,6 +1278,116 @@ struct =
-bt_gatt_request *bt_gatt_discover_included_services(struct bt_att *att,
- 	return bt_gatt_request_ref(op);
+diff --git a/unit/test-gatt.c b/unit/test-gatt.c
+index de6dfe1..d4621a8 100644
+--- a/unit/test-gatt.c
++++ b/unit/test-gatt.c
+@@ -2203,6 +2203,57 @@ static void test_search_chars(gconstpointer data)
+ 	g_assert(context->req);
  }
-=20
-+/*
-+ * A Read By Type Response to=
- characteristic discovery must hold records of
-+ * one length, 7 octets for=
- a 16-bit UUID or 21 for a 128-bit one (Core Spec,
-+ * Vol 3, Part F, 3.4.4=
-.2). Some devices (e.g. the Roland BLE-MIDI keyboards
-+ * FP-E50 and GO:KEYS) mix both lengths in one response. When the total =
-still
-+ * divides by the declared length, the list is silently sliced at =
-the wrong
-+ * offsets and the 128-bit characteristics come out as bogus =
-16-bit ones.
-+ *
-+ * A characteristic value attribute always immediately =
-follows its
-+ * declaration (Vol 3, Part G, 3.3.2), so in every well-formed=
- record the
-+ * value handle is the declaration handle + 1 and declaration =
-handles
-+ * increase. chrc_list_uniform() checks a response against that; =
-when it
-+ * fails, chrc_list_split() tries to walk the list record by =
-record and
-+ * appends each record as its own chunk, which the iterator =
-already handles.
-+ */
-+static bool chrc_record_ok(const uint8_t *buf, =
-size_t len, size_t off,
-+						size_t rec_len, uint16_t prev)
+ 
++/* 7772e5db-3868-4112-a1a9-f2669d106bf3, the BLE-MIDI I/O characteristic */
++static const uint8_t midi_io_uuid[16] = {
++	0x77, 0x72, 0xe5, 0xdb, 0x38, 0x68, 0x41, 0x12,
++	0xa1, 0xa9, 0xf2, 0x66, 0x9d, 0x10, 0x6b, 0xf3
++};
++
++static void search_chars_mixed_cb(bool success, uint8_t att_ecode,
++						struct bt_gatt_result *result,
++						void *user_data)
 +{
-+	uint16_t handle, value_handle;
++	struct context *context = user_data;
++	struct bt_gatt_iter iter;
++	uint16_t start, end, value;
++	uint8_t props, uuid[16];
 +
-+	if (off + rec_len > len)
-+		return false;
++	g_assert(success);
++	g_assert(bt_gatt_iter_init(&iter, result));
 +
-+	handle =3D get_le16(buf + off);
-+	value_handle =3D get_le16(buf + off + 3);
++	g_assert(bt_gatt_iter_next_characteristic(&iter, &start, &end, &value,
++							&props, uuid));
++	g_assert_cmpint(start, ==, 0x0011);
++	g_assert_cmpint(value, ==, 0x0012);
++	g_assert_cmpint(props, ==, 0x02);
 +
-+	return handle > prev && =
-value_handle =3D=3D handle + 1;
++	g_assert(bt_gatt_iter_next_characteristic(&iter, &start, &end, &value,
++							&props, uuid));
++	g_assert_cmpint(start, ==, 0x0013);
++	g_assert_cmpint(value, ==, 0x0014);
++	g_assert_cmpint(props, ==, 0x1e);
++	g_assert(memcmp(uuid, midi_io_uuid, 16) == 0);
++
++	g_assert(!bt_gatt_iter_next_characteristic(&iter, &start, &end, &value,
++							&props, uuid));
++
++	bt_gatt_request_unref(context->req);
++	context->req = NULL;
++
++	context_quit(context);
 +}
 +
-+static bool chrc_list_uniform(const =
-uint8_t *buf, size_t len,
-+							size_t data_length)
++static void test_search_chars_mixed(gconstpointer data)
 +{
-+	uint16_t prev =3D 0;
-+	size_t off;
++	struct context *context = create_context(512, data);
 +
-+	if (!len || len % data_length)
-+		return false;
-+
-+	for (off =3D 0; off < len; off +=3D data_length) {
-+		if (!chrc_record_ok(buf, len, off, data_length, prev))
-+			return false;
-+
-+		prev =3D get_le16(buf + off);
-+	}
-+
-+	return true;
++	context->req = bt_gatt_discover_characteristics(context->att,
++							0x0010, 0x0020,
++							search_chars_mixed_cb,
++							context, NULL);
++	g_assert(context->req);
 +}
 +
-+static size_t chrc_next_len(const uint8_t *buf, size_t len, size_t off,
-+								uint16_t prev)
-+{
-+	static const size_t lens[] =3D { 7, 21 };
-+	unsigned int i;
-+
-+	for (i =3D 0; i < 2; i++) {
-+		size_t end =3D off + =
-lens[i];
-+		uint16_t handle;
-+
-+		if (!chrc_record_ok(buf, len, off, =
-lens[i], prev))
-+			continue;
-+
-+		/* The rest must be empty or start with =
-a valid record too */
-+		if (end =3D=3D len)
-+			return lens[i];
-+
-+		handle =3D get_le16(buf + off);
-+		if (chrc_record_ok(buf, len, end, 7, =
-handle))
-+			return lens[i];
-+	}
-+
-+	return 0;
-+}
-+
-+static bool chrc_list_split(uint8_t opcode, const uint8_t *buf, size_t len=
-,
-+				struct bt_gatt_request *op,
-+				uint16_t *last_handle)
-+{
-+	uint16_t prev =3D 0;
-+	size_t off =3D 0;
-+
-+	/* Check the whole list =
-before appending anything */
-+	while (off < len) {
-+		size_t rec_len =3D =
-chrc_next_len(buf, len, off, prev);
-+
-+		if (!rec_len)
-+			return false;
-+
-+		prev =3D get_le16(buf + off);
-+		off +=3D rec_len;
-+	}
-+
-+	prev =3D 0;
-+	off =3D 0;
-+
-+	while (off < len) {
-+		size_t rec_len =3D =
-chrc_next_len(buf, len, off, prev);
-+
-+		if (!result_append(opcode, buf + =
-off, rec_len,
-+								rec_len, op))
-+			return false;
-+
-+		prev =3D get_le16(buf + off);
-+		off +=3D rec_len;
-+	}
-+
-+	*last_handle =3D prev;
-+
-+	return true;
-+}
-+
- static void =
-discover_chrcs_cb(uint8_t opcode, const void *pdu,
- 					uint16_t length, =
-void *user_data)
+ static void test_search_descs(gconstpointer data)
  {
-@@ -1312,8 +1422,22 @@ static void =
-discover_chrcs_cb(uint8_t opcode, const void *pdu,
- 		goto done;
- 	}
-=20
--	if ((data_length !=3D 7 && data_length !=3D 21) ||
--					(iov.iov_len % data_length)) {
-+	if (data_length !=3D 7 && =
-data_length !=3D 21) {
-+		success =3D false;
-+		goto done;
-+	}
-+
+ 	struct context *context = create_context(512, data);
+@@ -3211,6 +3262,24 @@ int main(int argc, char *argv[])
+ 			raw_pdu(0x08, 0x14, 0x00, 0x20, 0x00, 0x03, 0x28),
+ 			raw_pdu(0x01, 0x08, 0x12, 0x00, 0x0a));
+ 
 +	/*
-+	 * A list that is not well formed at the declared length may hold
-+	 * records of mixed length; if it splits cleanly, take it that way.
-+	 * Otherwise keep the previous behaviour.
++	 * Not a qualification test: a response that mixes a 7-octet and a
++	 * 21-octet record under a declared length of 7, as some Roland
++	 * BLE-MIDI devices send. 28 octets divide by 7, so it must be split
++	 * by record, not sliced every 7 octets.
 +	 */
-+	if (!=
-chrc_list_uniform(iov.iov_base, iov.iov_len, data_length) &&
-+			chrc_list_split(opcode, iov.iov_base, iov.iov_len, op,
-+							&last_handle))
-+		goto next;
++	define_test_att("/gatt/client/discover-chrcs/mixed-length",
++			test_search_chars_mixed, NULL, NULL,
++			MTU_EXCHANGE_CLIENT_PDUS,
++			raw_pdu(0x08, 0x10, 0x00, 0x20, 0x00, 0x03, 0x28),
++			raw_pdu(0x09, 0x07, 0x11, 0x00, 0x02, 0x12, 0x00, 0x25,
++					0x2a, 0x13, 0x00, 0x1e, 0x14, 0x00,
++					0xf3, 0x6b, 0x10, 0x9d, 0x66, 0xf2,
++					0xa9, 0xa1, 0x12, 0x41, 0x68, 0x38,
++					0xdb, 0xe5, 0x72, 0x77),
++			raw_pdu(0x08, 0x14, 0x00, 0x20, 0x00, 0x03, 0x28),
++			raw_pdu(0x01, 0x08, 0x14, 0x00, 0x0a));
 +
-+	if (iov.iov_len % data_length) {
- 		success =3D false;
- 		goto done;
- 	}
-@@ -1328,6 +1452,8 @@ static void =
-discover_chrcs_cb(uint8_t opcode, const void *pdu,
- 		goto done;
- 	}
-=20
-+next:
-+
- 	/*
- 	 * If last handle is lower from previous start handle then =
-it is smth
- 	 * wrong. Let's stop search, otherwise we might enter infinite=
- loop.
---=20
+ 	define_test_server("/TP/GAD/SR/BV-04-C/small/1", test_server,
+ 			ts_small_db, NULL,
+ 			raw_pdu(0x03, 0x00, 0x02),
+-- 
 2.43.0
 
