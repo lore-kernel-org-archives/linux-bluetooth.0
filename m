@@ -1,59 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798581667;
-	b=E6txaFZM0999I09zwrWyp0JO2Z/1Rrg8oyh7Gi/KXWzifNBlEAMLIeRgjUQHxY0ms7CR
-	 PxbiRFoN9ZHoh8gjx9YP7CPlObLzuzmMEZRAIAL9Cnat8yoJ1a+oJbLF8JNApXCdTHJnm
-	 EiZ6dY/C8vjL1l2Ap1t4j9synpnL8OzZSRnfRELKL7NZzG8P3Fe67RmCwJ5HQjWmxMsRT
-	 wEBLiEXsW5DF03kP8gBIQBIYNW9WFmiBx6rYrYoNvc+ewG9iykwWPHiBIbzO7sw7mSuof
-	 +GS1CdN+209/BB0SK5/TjVZuV6Sj72z6qBuzDsE+CMKGpFJT6e5Uk868B6bGSFEOdQQ==
+	t=1798587704;
+	b=slRMSaPk4SBRhkAXP/0vQZ+9XmgauOR2a/9P32symFJ7w5LgEOONQX0iX+K6OBEVJ8aO
+	 Zk4RijwmF9PM+f8gUrb4epcrbwOHOa7f0/qdPIVDpKy4wih1IYZHBzyw4zezMGRgz3owM
+	 mDbSLYley8xyFF65BXmR2wxlR+5+olDPS74h9PRES0jtp2USDGYY94VHV73mr3GoWlLr7
+	 ty0C0R99kIZw3WSjdbk7HxJWXJ92C/ut4rpZK8SREKFJiMKtDfdFNyFqzJfeyjSwfISBr
+	 bQn5DECp50wGWqjy4kxilbc72kwnGR6XwQc+M/GHutKtDR3/Jez3Qv82aK2JlkvgJIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798581667;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=v0auxhXmavTshGzaWfd2IUgSlNolPCgZkc1kD38homQ=;
-	b=TYNPfIKv2lCjLxQEDRwEVQArMYGvmHFVb5E4Gyoz9qxjErtmh/wDop5uvEMBIb+NykSP
-	 GJ+qIlWxcU55DtaFC6ZsFpFGPHl6xn/dSnqXZJOht+QlbQ8bU7jsTAhlL4fFvr1iX1Wk1
-	 y3pYGI99eGmVjfNaapG4JmCRYnxKmrTm/axtSlDUMyN8VD96Rdd304ua/4GvNEF3YmzuR
-	 e98OFxFuTPkskFGj02UczJK98m3tQVSJi9WkRgE/8dFNiE+zArXpjKx2xaiRhCTN3zi1J
-	 OtTO8FVURxpH2LtekgaegslnFJEw7u6+KD9gC64fMot1qQXjbOd3gyn4xNeDh4CTq5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798587704;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=ziaGXTZwRCUrF749djeuKWo8N4s3/1wvGalmuwMR0OI=;
+	b=TTp7sCl43zv8SV4/2FjdLtj9UcK7SpxZhohtRgSn7phipWybZQbYN14N+VQI8n9F19+V
+	 myyCpTsDBuC7WQ+ZHXa7it4/OTNeTtY8PKb+NLMtmKMapl3MG2EYZjrIDwIL1FyQnJOkv
+	 p52NBPCotKyJKDgtcbd4wHIPcBn+M/BAe/ppAjET0k8fEBGTKNvu5Q6oaFMEuSAIIYaIQ
+	 sUUsr1rQukXuljSVcLp359on2XvOfrurqPMszb+k4InktDx8tEnMXSdjf/Y31wEV8eC00
+	 itn+OgC5VOCvhdYL+UPq0GkBOmTW58oT7fVb0AzgI+IJEDQEaPAM3H+akGIscgg8/Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luG+cZLI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y63imIeK;
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C2FA606A31F;
-	Tue, 29 Dec 2026 22:01:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B4F8606A31F
+	for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 23:41:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B4F8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luG+cZLI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BBB51F000D9;
-	Tue, 29 Dec 2026 22:01:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798581667;
-	bh=v0auxhXmavTshGzaWfd2IUgSlNolPCgZkc1kD38homQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=luG+cZLID19hmZ9HQgsZqWB3LRJnUKy7u3uaz5GdN5/XbOgyhjOkBsQe1IdUSyuUh
-	 lHWlVv3pnA8P4j+41JuvJVN2c4DxokdlziMDBGvgUoaCxw3lP9QTfmZeky9GgXM70D
-	 k7MiXGcadh798oPb7eiaDeojr4t3pAjXJpZHjJD7HDH5nJQoxhzWrl088sgfETkWzY
-	 K2QfuZt4zZ+IGgL5CpFle3RPF1VnYVJDumNvo297e7CVIFPlLvH8IwAvrI1SZUz8Yd
-	 yXzgfqvQsIbzg7NRdjQfv1ZN0x7kZl6WqLL1ARrtKzBmqi+S4eIno8l0BYWHxfIBtz
-	 vqZPSRFLmrPGg==
-Subject:
- Re: [PATCH] Bluetooth: SMP: reject out-of-order Pairing Confirm in SC mode
-From: netdev-bot+sashiko@kernel.org
-To: dowens@arescorporation.com
-Cc: marcel@holtmann.org, luiz.dentz@gmail.com, linux-bluetooth@vger.kernel.org,
- netdev@vger.kernel.org, stable@vger.kernel.org, linux-kernel@vger.kernel.org,
- kuba@kernel.org
-Date: Tue, 29 Dec 2026 22:01:06 +0000
-Message-ID: <179858166615.2435140.4738879935870175859@kernel.org>
-In-Reply-To: <PH1P110MB1363ED7015408FF732B405E6DA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
-References: <PH1P110MB1363ED7015408FF732B405E6DA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y63imIeK
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ccca948203aso2255935a12.3
+        for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 15:41:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798587703; x=1799192503; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ziaGXTZwRCUrF749djeuKWo8N4s3/1wvGalmuwMR0OI=;
+        b=y63imIeKt2f0arDod/QIH42IJT1crIz9IOlwm54P7CQKDWduY5JhltTIZL+yUJFbuo
+         aTvwxEqxa4mTvdsvrA+1ktH8YTogfsH2pk9tTqINMq1ns5c7lOKdOXSG0MGjy11OM2WO
+         rTeS/lkh/fQozN+RM1iA1rgOpZWlppYcjx6YE0S/wbOrWt0kUr36ovHkzlGRtM2Bw5CM
+         eTW1MqD5hjLX0PDbVc6kcEDd4coLkQAmiG36RIoSymKS8GoG3fWjwJdsV+gI5RItc49y
+         4ykFwC2tQMumuM1S+Q/+o2FXvbQdZar2H9s+RFgbvXyKlyi9GLgjZIKCoaIwAYrOqir+
+         lF3Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798587703; x=1799192503;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ziaGXTZwRCUrF749djeuKWo8N4s3/1wvGalmuwMR0OI=;
+        b=tqYSokGUk/kGWJshHD0B68cuVQFxv+N6iJMMnvNy1ZZ/g5gkQwsI0iD2reSlj6Ia1K
+         M1Ztb4uZwATIy+gGfL+akGNFnDy+eLcJuIbt8fU/zN7P9nonNYB67GC1hNLb2wgNTYl6
+         1ynn4MsXcfuJbv1H7U7Mt1QyaQ5X7SLWTRU5qxhjTwGIY6J1dNW7wX4rm4RQAo+ZSWCJ
+         CaN8iFX4ckQqwOil3SFO0zr81dECvxWOZXvBgL+06NjRKfkioh8d6i2ymsjGOz/Z/c8S
+         8Q/B3MsPaEZ3i4dvcXXq5NwRcfHcptTyqnyYM27v4J0SWvQIrJseEtz0NHmp2dMhJvJt
+         7IeA==
+X-Gm-Message-State: AB4q+uF2fzYCpWgog59ey31v185SJkgzHspIGlmnb/HK7XBnUxN3PQUl
+	QDWSphMh1t6nSSfQiqbh3c3mvHHViQfgdVP62B0jXiNlHgCr0o8xpC5AaWA9bw==
+X-Gm-Gg: AZFdTZerZ2A7oA7XfPCliXRnwHVuYAHjdqvacFHUSVYAJogBllLR/dkJz25S3LoVoRZ
+	3+I1d8VcU60s7P9GvhUUOfEZiveeQkN1ccXGVyu2LER8S3a+AMruGAfHkW8XN01SQX6DnFyBu2k
+	e8OQ3Y3qakzyumUbebwPmjcbh4KpavGGDsl1o5r8ZBXcifbh1f17gUHcYLBMk59ly68BifaTUaC
+	js3CQK3SzwGGUySYEINtCSjAe8p7ABSdZ6Zp1v9D0ypK4occodjm6jf+LUv02nxfqGxHzEAj8ij
+	pQRjTkZbr8pBsN1EUj0oL32WqSziPcfgVjfLkY87rgkaHvc57/ZrsFgM9mHG7FmYisWzVKMX03I
+	87xuq768S4jB2hX00EbRhUJ42aHP04iFXAUi7Rfn9Jd2YwlL4CA3YgvN+eDM9QYMt/MQzOSwruD
+	s44d4VPgfkYz0yO4UR9X+RGmi0KSJELoFPntOyWI1OLonFU0aMiPEKv7WxCjp6PwvgaLd9V2AtN
+	7YSeXWdQ2A2jxguj/pGwXQnyxZYJhKvShtmG9ikEe+FYeRtcS5MnMaFlx+SfLJsjyXy9sAXwNw6
+	zFCDgd+Vl+Jb3vcA1ZpkoB2p6IhNqjOth+Typy/VZTOr8v6M430kGBdU1eQocw==
+X-Received: by 2002:a05:6300:218d:b0:424:5f63:c636 with SMTP id adf61e73a8af0-430dd41b233mr21616278637.48.1798587703205;
+        Tue, 29 Dec 2026 15:41:43 -0800 (PST)
+Received: from [172.17.0.2] (ec2-3-42-157-109.us-west-2.compute.amazonaws.com. [3.42.157.109])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d143acbsm22195606a12.11.2026.12.29.15.41.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 15:41:42 -0800 (PST)
+Message-ID: <6b344536.0ed7b611.29bfc1.1981@mx.google.com>
+Date: Tue, 29 Dec 2026 15:41:42 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============5413650978770490896=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -63,273 +89,215 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, rolandschober1968@gmail.com
+Subject: RE: Bluetooth: PA: Periodic advertising sockets
+In-Reply-To: <20261229205753.1380167-2-rolandschober1968@gmail.com>
+References: <20261229205753.1380167-2-rolandschober1968@gmail.com>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
+--===============5413650978770490896==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 4
+This is automated email and please do not reply to this email!
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Dear submitter,
 
-- [High] The security outcome that the commit message claims to prevent
-  is still reachable in the default (non SC-only) configuration.
-- [Medium] Removing fixup_sc_false_positive() in net/bluetooth/smp.c
-  breaks LE pairing with the legacy-only peers it was added for, and the…
-- [Low] The patch claims to fix a remotely triggerable security problem
-  and is marked Cc: stable@vger.kernel.org, but it has no Fixes: tag.
-- [Low] The commit message misstates when the removed fallback succeeds.
-- [Low] tk_request() in net/bluetooth/smp.c still contains the comment
-  "If this function is used for SC -> legacy fallback we can only…
-- [Low] The new comment in smp_cmd_pairing_req() (lines 1841-1845) is
-  inaccurate in two ways.
+Thank you for submitting the patches to the linux bluetooth mailing list.
+This is a CI test results with your patch series:
+PW Link:https://patchwork.kernel.org/series/1256480/
 
---
+---Test result---
 
-Bluetooth: SMP: reject out-of-order Pairing Confirm in SC mode
+Test Summary:
+CheckPatch                    FAIL      7.08 seconds
+VerifyFixes                   PASS      0.05 seconds
+VerifySignedoff               PASS      0.05 seconds
+GitLint                       PASS      1.00 seconds
+SubjectPrefix                 PASS      0.29 seconds
+BuildKernel                   PASS      21.18 seconds
+CheckAllWarning               PASS      24.01 seconds
+CheckSparse                   WARNING   25.81 seconds
+BuildKernel32                 PASS      21.34 seconds
+CheckKernelLLVM               PASS      23.35 seconds
+TestRunnerSetup               PASS      502.75 seconds
+TestRunner_l2cap-tester       PASS      15.05 seconds
+TestRunner_iso-tester         PASS      11.96 seconds
+TestRunner_bnep-tester        PASS      3.15 seconds
+TestRunner_mgmt-tester        FAIL      85.12 seconds
+TestRunner_rfcomm-tester      PASS      4.42 seconds
+TestRunner_sco-tester         PASS      5.42 seconds
+TestRunner_ioctl-tester       PASS      4.51 seconds
+TestRunner_mesh-tester        PASS      4.42 seconds
+TestRunner_smp-tester         PASS      4.43 seconds
+TestRunner_userchan-tester    PASS      3.19 seconds
+TestRunner_6lowpan-tester     PASS      4.39 seconds
+IncrementalBuild              PASS      77.80 seconds
 
-This commit removes fixup_sc_false_positive() and makes
-smp_cmd_pairing_confirm() return SMP_UNSPECIFIED when a Pairing Confirm
-arrives in SC mode before the remote Public Key. SMP_CMD_PAIRING_CONFIRM
-stays armed so that the responder answers with Pairing Failed instead of
-silently dropping the PDU.
+Details
+##############################
+Test: CheckPatch - FAIL
+Desc: Run checkpatch.pl script
+Output:
+[RFC,v8,1/6] Bluetooth: hci: Add Periodic Advertising with Responses definitions
+WARNING: Non-standard signature: Assisted-by:
+#133: 
+Assisted-by: Claude:claude-opus-5-5
 
-> If an out-of-order Pairing Confirm arrives before SMP_FLAG_REMOTE_PK is
-> set, smp_cmd_pairing_confirm() invokes fixup_sc_false_positive(), which
-> clears SMP_FLAG_SC and restarts pairing using legacy TK=0 Just Works
-> when the local device has HCI_IO_NO_INPUT_OUTPUT and the peer did not
-> request MITM protection.
+ERROR: Unrecognized email address: 'Claude:claude-opus-5-5'
+#133: 
+Assisted-by: Claude:claude-opus-5-5
 
-[Severity: Low]
-Is the "and the peer did not request MITM protection" condition accurate?
+total: 1 errors, 1 warnings, 85 lines checked
 
-With a local HCI_IO_NO_INPUT_OUTPUT device, smp_cmd_pairing_req() in
-net/bluetooth/smp.c picks BT_SECURITY_MEDIUM regardless of the peer's MITM
-bit:
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
 
-	if (conn->hcon->io_capability == HCI_IO_NO_INPUT_OUTPUT)
-		sec_level = BT_SECURITY_MEDIUM;
+/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15134578.patch has style problems, please review.
 
-So unless pending_sec_level was already BT_SECURITY_HIGH or above, a MITM
-request is not rejected there.
+NOTE: Ignored message types: UNKNOWN_COMMIT_ID
 
-In tk_request(), a peer that sets SMP_AUTH_MITM goes through
-get_auth_method(), which also ends in JUST_WORKS for a local
-NoInputNoOutput device. It looks like the removed fallback succeeded in
-that case too.
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
 
-The JUST_WORKS branch in tk_request() also calls
-mgmt_user_confirm_request() and sets SMP_FLAG_WAIT_USER, so legacy pairing
-could not continue until userspace accepted it.
 
-Could the commit message drop the MITM condition and mention the user
-confirmation step?
+[RFC,v8,2/6] Bluetooth: PA: Add periodic advertising sockets
+WARNING: Non-standard signature: Assisted-by:
+#200: 
+Assisted-by: Claude:claude-opus-5-5
 
-> This allows an active MITM or rogue initiator
-> to strip ECDH passive-eavesdropping protection while still reporting
-> BT_SECURITY_MEDIUM to userspace.
+ERROR: Unrecognized email address: 'Claude:claude-opus-5-5'
+#200: 
+Assisted-by: Claude:claude-opus-5-5
 
-[Severity: High]
-Is this outcome still reachable after the patch in the default, non SC-only
-configuration?
+WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
+#341: 
+new file mode 100644
 
-If the same initiator sends a Pairing Request with SMP_AUTH_SC cleared,
-smp_cmd_pairing_req() in net/bluetooth/smp.c takes auth from the
-unauthenticated req->auth_req and only rejects the missing bit in SC-only
-mode:
+total: 1 errors, 2 warnings, 0 checks, 1363 lines checked
 
-	if (hci_dev_test_flag(hdev, HCI_SC_ONLY) && !(auth & SMP_AUTH_SC))
-		return SMP_AUTH_REQUIREMENTS;
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
 
-Otherwise the sequence appears to be:
+/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15134581.patch has style problems, please review.
 
-smp_cmd_pairing_req()
-  build_pairing_cmd()
-    authreq &= ~SMP_AUTH_SC;      SMP_FLAG_SC is never set
-  sec_level = BT_SECURITY_MEDIUM  for local NoInputNoOutput
-  tk_request()
-    memset(smp->tk, 0, sizeof(smp->tk));
-    smp->method = JUST_WORKS
+NOTE: Ignored message types: UNKNOWN_COMMIT_ID
 
-That gives zero-TK Just Works at the same reported security level, with no
-out-of-order PDU needed.
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
 
-The removed fallback already refused to run under HCI_SC_ONLY, so that mode
-does not seem to gain downgrade protection from this change either.
 
-The negotiation code predates this patch, and the specification permits
-negotiating legacy pairing, so rejecting all non-SC requests by default is
-not an obvious fix.
+[RFC,v8,3/6] Bluetooth: Keep other advertising off the train of a PA socket
+WARNING: Non-standard signature: Assisted-by:
+#158: 
+Assisted-by: Claude:claude-opus-5-5
 
-Should the claim here, and the matching one in the new comment in
-smp_cmd_pairing_confirm(), be narrowed to the mid-pairing fallback? Or is
-there another reason to treat the out-of-order Confirm route differently?
+ERROR: Unrecognized email address: 'Claude:claude-opus-5-5'
+#158: 
+Assisted-by: Claude:claude-opus-5-5
 
-> Cc: stable@vger.kernel.org
-> Reported-by: Daniel Owens <dowens@arescorporation.com>
-> Signed-off-by: Daniel Owens <dowens@arescorporation.com>
+total: 1 errors, 1 warnings, 0 checks, 359 lines checked
 
-[Severity: Low]
-This isn't a runtime bug, but should there be a Fixes: tag here, given the
-Cc: stable?
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
 
-fixup_sc_false_positive(), its call in smp_cmd_pairing_confirm() and the
-early arming of SMP_CMD_PAIRING_CONFIRM in smp_cmd_pairing_req() all come
-from one commit:
+/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15134579.patch has style problems, please review.
 
-Fixes: 19c5ce9c5ff8 ("Bluetooth: Add workaround for broken OS X legacy SMP pairing")
+NOTE: Ignored message types: UNKNOWN_COMMIT_ID
 
-> diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
-> index 3d914da84d6fa..681c21a330085 100644
-> --- a/net/bluetooth/smp.c
-> +++ b/net/bluetooth/smp.c
-> @@ -1838,10 +1838,10 @@ static u8 smp_cmd_pairing_req(struct l2cap_conn *conn, struct sk_buff *skb)
->  
->  	clear_bit(SMP_FLAG_INITIATOR, &smp->flags);
->  
-> -	/* Strictly speaking we shouldn't allow Pairing Confirm for the
-> -	 * SC case, however some implementations incorrectly copy RFU auth
-> -	 * req bits from our security request, which may create a false
-> -	 * positive SC enablement.
-> +	/* Pairing Confirm is only in order for a legacy pairing, but keep
-> +	 * accepting it for the SC case as well so that a peer sending it
-> +	 * out of order is answered with a Pairing Failed instead of having
-> +	 * the PDU silently dropped by smp_sig_channel().
->  	 */
->  	SMP_ALLOW_CMD(smp, SMP_CMD_PAIRING_CONFIRM);
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
 
-[Severity: Low]
-Is this new comment in smp_cmd_pairing_req() accurate for all SC methods?
 
-Pairing Confirm is also a normal in-order PDU from the initiator in SC
-passkey entry. smp_cmd_public_key() arms SMP_CMD_PAIRING_CONFIRM for both
-DSP_PASSKEY and REQ_PASSKEY.
+[RFC,v8,4/6] Bluetooth: PA: Set the periodic advertising data with sendmsg()
+WARNING: Non-standard signature: Assisted-by:
+#141: 
+Assisted-by: Claude:claude-opus-5-5
 
-An out-of-order Confirm in SC mode also seems to get a Pairing Failed only
-if it arrives before the Public Key. The bit set here stays set across a
-normal Public Key exchange, so with Just Works, numeric comparison or OOB a
-later Confirm reaches the responder like this:
+ERROR: Unrecognized email address: 'Claude:claude-opus-5-5'
+#141: 
+Assisted-by: Claude:claude-opus-5-5
 
-smp_cmd_pairing_confirm()
-  test_bit(SMP_FLAG_REMOTE_PK, &smp->flags) is true
-  sc_check_confirm()
-    return 0;
+total: 1 errors, 1 warnings, 0 checks, 178 lines checked
 
-In that case the PDU is accepted silently and pairing continues.
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
 
-Could the comment be limited to a Confirm received before the Public Key, or
-should the later case be rejected as well?
+/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15134580.patch has style problems, please review.
 
->  
-> @@ -2043,47 +2043,6 @@ static u8 sc_check_confirm(struct smp_chan *smp)
->  	return 0;
->  }
->  
-> -/* Work-around for some implementations that incorrectly copy RFU bits
-> - * from our security request and thereby create the impression that
-> - * we're doing SC when in fact the remote doesn't support it.
-> - */
-> -static int fixup_sc_false_positive(struct smp_chan *smp)
-> -{
+NOTE: Ignored message types: UNKNOWN_COMMIT_ID
 
-[ ... ]
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
 
-> -	if (tk_request(conn, 0, auth, rsp->io_capability, req->io_capability)) {
-> -		bt_dev_err(hdev, "failed to fall back to legacy SMP");
-> -		return SMP_UNSPECIFIED;
-> -	}
-> -
-> -	clear_bit(SMP_FLAG_SC, &smp->flags);
 
-[Severity: Low]
-This isn't a bug, but does removing this call leave dead code behind in
-tk_request() in net/bluetooth/smp.c?
+[RFC,v8,5/6] Bluetooth: PA: Add Periodic Advertising with Responses
+WARNING: Non-standard signature: Assisted-by:
+#175: 
+Assisted-by: Claude:claude-opus-5-5
 
-	/* If this function is used for SC -> legacy fallback we
-	 * can only recover the just-works case.
-	 */
-	if (test_bit(SMP_FLAG_SC, &smp->flags))
-		return -EINVAL;
+ERROR: Unrecognized email address: 'Claude:claude-opus-5-5'
+#175: 
+Assisted-by: Claude:claude-opus-5-5
 
-This was the only caller that ran tk_request() with SMP_FLAG_SC still set.
-The two remaining callers, smp_cmd_pairing_req() and smp_cmd_pairing_rsp(),
-both return from their SMP_FLAG_SC blocks before reaching tk_request().
+total: 1 errors, 1 warnings, 0 checks, 507 lines checked
 
-Could the comment and check be removed along with the helper, or reworded as
-a purely defensive check?
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
 
-> -
-> -	return 0;
-> -}
-> -
+/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15134582.patch has style problems, please review.
 
-[ ... ]
+NOTE: Ignored message types: UNKNOWN_COMMIT_ID
 
-> @@ -2102,17 +2061,22 @@ static u8 smp_cmd_pairing_confirm(struct l2cap_conn *conn, struct sk_buff *skb)
->  	skb_pull(skb, sizeof(smp->pcnf));
->  
->  	if (test_bit(SMP_FLAG_SC, &smp->flags)) {
-> -		int ret;
-> -
->  		/* Public Key exchange must happen before any other steps */
->  		if (test_bit(SMP_FLAG_REMOTE_PK, &smp->flags))
->  			return sc_check_confirm(smp);
->  
-> +		/* A Pairing Confirm before the Public Key means the peer is
-> +		 * not following the SC procedure it asked for. Fail the
-> +		 * pairing rather than clearing SMP_FLAG_SC and restarting as
-> +		 * legacy: nothing about the peer is authenticated yet, and
-> +		 * the only legacy method such a restart could complete is
-> +		 * zero-TK Just Works, so the SC protection being negotiated
-> +		 * would be surrendered on the say-so of an unauthenticated
-> +		 * PDU.
-> +		 */
->  		bt_dev_err(hdev, "Unexpected SMP Pairing Confirm");
->  
-> -		ret = fixup_sc_false_positive(smp);
-> -		if (ret)
-> -			return ret;
-> +		return SMP_UNSPECIFIED;
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
 
-[Severity: Medium]
-Does this unconditional failure in smp_cmd_pairing_confirm() regress LE
-pairing with the legacy-only peers that fixup_sc_false_positive() was added
-for?
 
-Commit 19c5ce9c5ff8 ("Bluetooth: Add workaround for broken OS X legacy SMP
-pairing") records that OS X 10.10.2, and possibly older versions, does not
-support LE Secure Connections but copies all auth_req bits from our Security
-Request into its Pairing Request.
+[RFC,v8,6/6] Bluetooth: MGMT: Add the PA socket experimental feature
+WARNING: Non-standard signature: Assisted-by:
+#128: 
+Assisted-by: Claude:claude-fable-5-2
 
-With such a peer the sequence would be:
+ERROR: Unrecognized email address: 'Claude:claude-fable-5-2'
+#128: 
+Assisted-by: Claude:claude-fable-5-2
 
-smp_conn_security()
-  authreq |= SMP_AUTH_SC;         sent in our Security Request
-smp_cmd_pairing_req()
-  set_bit(SMP_FLAG_SC, ...)       from the echoed bit
-  return 0;                       waits for a Public Key that never comes
-smp_cmd_pairing_confirm()
-  return SMP_UNSPECIFIED;         peer sent a legacy Pairing Confirm
+total: 1 errors, 1 warnings, 0 checks, 103 lines checked
 
-With a local NoInputNoOutput device outside SC-only mode, the old code could
-recover here and complete Just Works pairing. Now the peer gets Pairing
-Failed, and each retry that starts from our Security Request fails the same
-way because smp_conn_security() sets SMP_AUTH_SC whenever SC is enabled.
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
 
-These peers also did not really ask for SC, so is "not following the SC
-procedure it asked for" correct for them?
+/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15134583.patch has style problems, please review.
 
-The commit message does not mention this trade-off, and both in-tree
-comments describing the affected peers are removed. Since the patch is
-marked for stable, could the changelog describe the loss of the workaround
-and why it is acceptable?
+NOTE: Ignored message types: UNKNOWN_COMMIT_ID
 
->  	}
->  
->  	if (test_bit(SMP_FLAG_INITIATOR, &smp->flags)) {
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
 
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/PH1P110MB1363ED7015408FF732B405E6DA25A%40PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
+
+##############################
+Test: CheckSparse - WARNING
+Desc: Run sparse tool with linux kernel
+Output:
+net/bluetooth/hci_event.c: note: in included file (through include/net/bluetooth/hci_core.h):net/bluetooth/hci_event.c: note: in included file (through include/net/bluetooth/hci_core.h):net/bluetooth/hci_event.c: note: in included file (through include/net/bluetooth/hci_core.h):
+##############################
+Test: TestRunner_mgmt-tester - FAIL
+Desc: Run mgmt-tester with test-runner
+Output:
+Total: 531, Passed: 529 (99.6%), Failed: 2, Not Run: 0
+
+Failed Test Cases
+Read Exp Feature - Success                           Failed       0.015 seconds
+Read Exp Feature - Success (Index None)              Failed       0.016 seconds
+
+
+https://github.com/bluez/bluetooth-next/pull/1473
+
+---
+Regards,
+Linux Bluetooth
+
+
+--===============5413650978770490896==--
