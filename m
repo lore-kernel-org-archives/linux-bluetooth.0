@@ -1,77 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798561370;
-	b=W2S1f6uvdLsokmbISwFYxrgYghbBICNHzG22eEP+bpXTzZFHhCSjnFwjfre3Mj4pKBKZ
-	 SOnv6B8gz/EohK9+Grx1ivtlwsx/IRCjXlGm+ELOlBl87U1AajB/pNcSnT9A6xEcu6cNh
-	 2MJEpzK7FiOoUHvuRsnr+ZOP+eftqUSTgQCsGQYXIaZVVh4R8VCCojaEbu0fymdFGHLnn
-	 c1o9NRO6q5eYpoOC3qeBOyiha4YL+84uqG8FuzqFk+VcLfFA1T9ILneU2xl+HwgoDQfVb
-	 39dozzH6dGsSNEw/2uHyBk+zZYfmCJJeARlvVK0h+nD3t19ksjXwoOQSgp2xwHSQhNg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561370;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+/h+dpyYdiVH9PwEf3yjVhbMrISPxEUe5w2xOETB1mk=;
-	b=ekQo8VHgX0DnkDUNftEd5EKASImWm/oqV3YKdPs+lKrfcTxqPiyU70ScVMrZpPRSp6Hu
-	 7wKACdzNTAkjLTgvIAphhi5QEXzZwrMnSOhzxkQ3QNGsX3VuY2EhPCic43usEgR3G8/at
-	 egwNUsw0BrOV1Tq5+hILRpswxsDPwfO3oCfU4vapDeSrQOI6Rkq9C2MaKTSjaAWT51Duu
-	 pXYKV4b9PYG0yCxHgtmZAOFT6XoGGXTd+moHrFHQ5f39jHqEX2TfL6I7uv1KaTVGMjhPf
-	 PD8NaCHQkwCOzmUcsTEI6SudO31fhF8Su2tTGxyR+VtDUErQ99s/9p5aPq8SDLQDGTQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lOSXjiMf;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798563337;
+	b=C0HQGxVzPwnpz4IZs1fTMPW5b9hKz3UFK8BdiG1jEtRrKtYeroY/uEP5BnJzl5kz2p0U
+	 3mqkSQ2uhefDuM1YGFlNrmRBieRTepy/RhNcVhBYV7uXL2cTZVBAer1sxDH9a4xLcUvGl
+	 NDwd5FcLWTh/tOmSOX5rL2NLJrRfpVYbbhiDUHaI4lMZHsY59kOR/ELra6L4UDi6qdyZ+
+	 n+gzHRjDrNYL/mWoIzdTZYlpOvVrN+rnsV8wWtnEVZKSw7Fzp46hIbeg5VKuOsldPsvQg
+	 gjRUKGKkHV2gM/Gz3T5mmbcVFgF+X5j8gTMjBBYA3H8QZsC7boQ/dWtt10YEojUjqDg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798563337;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=n1rV7MX3hHAixngHrXhS4p6bSPc5JwXpfviLa6McZ2I=;
+	b=4w9eiRb1P4OI+xWh/yI1GXH2XBLAT/pPH4Cc/cIPNIt1pGHgCKLq6MgVJ/lGNlOPpJm6
+	 TlZVyBBe09Vvi8DusLqPK61Gv3boxeV4E7RV4y+vBerDCorckGO0oSDUTAPTv0TQIG+xW
+	 dQotmoC3wQ9Vx5ythufcJxyqTvf3wfP27NH6N3haLGElSSL70wvKvZqD23GMCzFh66hd1
+	 UlAdsREtEDoXhy28TnrZO+qRfEAY5f8v4B3YY8lQIB/Pg9X8xb+HWlW/wMVzsUQb9aVKR
+	 babxQpBumJ3NexqfJ4JTvVz0/0Sklr5RwydC1lqJBFrU5AbU+KEwyLYfCeUc+MrAi8w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yBxLJbQx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.173
+Received: from mail-oi1-f173.google.com (mail-oi1-f173.google.com [209.85.167.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D3F606D67B
-	for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 16:22:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7D3F606D67B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AADD9606A31F
+	for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 16:55:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AADD9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lOSXjiMf
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yBxLJbQx
+Received: by mail-oi1-f173.google.com with SMTP id 5614622812f47-585faccec3dso3731232b6e.1
+        for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 08:55:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798563335; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LI8Lm/DmuEtKHrXE2UGG+iFmY2b2YHIv6/GC2zcfa87rDVmvIsbJ9hO+VRwzR8ebbu
+         IfLxqwiQAl/CYryS+aT2Shh/hr6ksgjLAYvUv4ngkj0D6xliC4uLXm3qHnhgDVb9PKOK
+         B1Bg+54asNLzEN8kPxyiKX+cA7cjknck7owOPcTtnc7bFdpYCLu9YV0WCDuujhEjnXhY
+         MCStdRJSXnB0KWMGtHrbX9BIcVOCNuwRtTD84ByRdRJCf/plzMIRfUySnS5bhbBS2rMG
+         xGlpYMlM8ma3ZtTqX8l3VZq/zEeiRloYYrEjqtHZ03F62wzqgTPzMzdS1cfx9GKrzL99
+         hzNw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=n1rV7MX3hHAixngHrXhS4p6bSPc5JwXpfviLa6McZ2I=;
+        fh=kQDR12DWg75y/Cm67NCm9xe+xFLLelWKofw/qtDUqkE=;
+        b=jEirIBoH5qgd5HmUKmfRYZM7VtgLkk5EWSA2s20BUtIcQjwySBrIDzL0QGCHnFeHs1
+         VWupFNBkiq2DKl3txycSYlQT9ZNAwpu8eLsgrU75TjhW0bYzjDujpY9IOTfJdTR0+med
+         Ud1dWD0MEasK1H5ZiYUZdthE8J2kwJGYYTRRs+kGfgm5EAberarMIiAXIFAtgjitwcH2
+         RI4cMBrLDiP93ea5n/QXVvcEZdf3RJvCFwyO/LlLdEvCmS50i9dtcXsFts2knaYyssgJ
+         YPY9iMRL4ynnj2PXSOu5BAllC9pC9rLiywFnw/BzQB65u9uki61DhaaPsBmYYfGS4mVd
+         r9ow==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798561370; x=1830097370;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=+/h+dpyYdiVH9PwEf3yjVhbMrISPxEUe5w2xOETB1mk=;
-  b=lOSXjiMfjXOuALSIbuXDnqLlkAZTb+2Yab3lhvY5vvi+GbhsPCE3/yJf
-   gSvveBstXGsPvsQmG6NdCUHSTlfwF3/w4NbpZ3fEjqsTeC2G9pqA36Nii
-   O1g7k59tV4d1S2i0HC1utToDragL7S+NymYznFlC96GmuVr4ea1DD9uJX
-   sYVBqu/sYtUy6FogZovGagE1CachSeo9cbHS2GLuYtH0qeovqbGQw4bha
-   r8eC04XCgU69M8vb0+nXz6azN822HSAxe9LM++V3h36lXP6jqDssfY5Za
-   Re0z9DTmahJOz3G4xalBdQT5SAQQyF1FwkoGJgRVkNWiWu7R4XTB3mCBd
-   w==;
-X-CSE-ConnectionGUID: 9KyZBmIGQMiWnVT8DSlQcw==
-X-CSE-MsgGUID: 7nnHnGnmRiG73e0K0TxjBA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7514138"
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="7514138"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 08:22:50 -0800
-X-CSE-ConnectionGUID: tn22x+CESG61h9oPLAcucw==
-X-CSE-MsgGUID: lkav8wt3QBiv3hek9cugiQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="20257542"
-Received: from weba0534.iind.intel.com ([10.66.185.45])
-  by orviesa004.jf.intel.com with ESMTP; 29 Dec 2026 08:22:49 -0800
-From: Sai Teja Aluvala <aluvala.sai.teja@intel.com>
-To: linux-bluetooth@vger.kernel.org
-Cc: kiran.k@intel.com,
-	chethan.tumkur.narayan@intel.com,
-	Sai Teja Aluvala <aluvala.sai.teja@intel.com>
-Subject: [PATCH v3 7/7] Bluetooth: btintel: Run FSEQ when setup starts in IML
-Date: Tue, 29 Dec 2026 17:44:59 +0530
-Message-ID: <445e4008f00bdd621464b58d1c253ee1a167d81c.1798546312.git.aluvala.sai.teja@intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1798546312.git.aluvala.sai.teja@intel.com>
-References: <cover.1798546312.git.aluvala.sai.teja@intel.com>
+        d=gmail.com; s=20260707; t=1798563335; x=1799168135; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=n1rV7MX3hHAixngHrXhS4p6bSPc5JwXpfviLa6McZ2I=;
+        b=yBxLJbQxzwHLH3X8Jj/FUYUYR4ifP/tWVYRw+KVO9Ly5/FC6sIS8xbcTdn+xLuJ88r
+         TNobHrUbl83stc+pj+eKkv9KCuvqokYCeibAP7hSpwOpmH4hyupIT3vTWhvNYnXn6wCw
+         7b7iLab5Gn6f0kMSiDadYtgHG2DG58Y428yS9iIEWMPBfrScCd7wQeCVjD3fdDWA3fAl
+         yUVYW3RpXOxs8SU7ZYYrExoixu2Sau8sqG3d/HXLC72ufS5ZaxM2PGnDOqVQpMij7eq+
+         qeetXlfv39LhVjX5Q3EtldFk60YHu7t+Qq3AOCwLnVPRe/wKMB+71vvOi7TPW2QLxj5v
+         B9OQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798563335; x=1799168135;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=n1rV7MX3hHAixngHrXhS4p6bSPc5JwXpfviLa6McZ2I=;
+        b=KbMJFDbd3RArEhrLBj5sUAS2fLS5JwZzS7dvzWDXCIm3FMyKFIYZZX5HwcFswhfbqp
+         96047u/6nwBhvZLHreJ9mYnlwZuPSUvPlHQD8VobThxlKZw4JpVPM+u5skhH7BbNWNqw
+         SZnhdEGVN2JYn3kqxcBVklyUkUQqyv7z+SvBERoxcYg5hrmg+hyI3XYgi2XA7Lt9mtmQ
+         xbs7T2gi+vt3N9eUbMwQJmkQmsZj+8du3dLHGs7q7hbu67r7fi37hz1OL2dPV1oFIEDh
+         47vFlBAZQkzSm9EzNw8XuD00hwHqhWf/Cg9V3ZDYDHHpco72biYMaXocp7ok2cRnQeEP
+         WsOg==
+X-Gm-Message-State: AB4q+uHNAMrHOO19SzeELDlpmityADhzz3raKf+9dILRXT2K31Lc5HrY
+	JPN1fsxsSYMO8IKYoQ4SVtpouiH//Wn8Dqty5lelSHTwvxOkG6blr9mq+LUfYc8eAamL/X6fupy
+	pwQhkK6+l9a4qsCLRCJuRC7vpwem0c6RHChiGr+7otQ==
+X-Gm-Gg: AZFdTZcN+26R4eLS8FFqV6xxY2UugLipHePEheoUlWfS3M2V0qgoutuvQlUmtD24Py1
+	gKxMO0YKzl7GOIlHz7bMKuVDfye23MAMrkN2TGW1D7AvaAd9WaT8FcWN1GrkwvTK73hew9vgyPK
+	MvwQrmiKH/gh49NMpeSnoWYy94KObd28qpXFE8LuViTPE0rPqKrV9cMexpPHN+IcRmgNEJR5apn
+	C/Kq18DPFxdKRpm59E3fbmBfCQGhiLhDXi5F+1xcoj+tmZaNpcM3NQbpqqjLqLoslK2kZjwbY9e
+	3SrnzmRiX/AwUkf1Fd9BqxnBLO7OH4R1KxY6f1Rh2642AzLQ6BAzOPovyrK5GWNF3Wqql4ZYxmK
+	OaAljJzCyph+hVNLDuFwarY3S6G4/3EKRj3/Xe3I7kZXphXp7yidrugmtfnRxeRHxslFz63vhYU
+	vlo8zWaPueq+j7eAiX81oCXfaKrtVtUd1oAhp+XS/BRoKI
+X-Received: by 2002:a05:6808:c110:b0:580:370b:8e43 with SMTP id
+ 5614622812f47-5899c4c028bmr19421569b6e.17.1798563335577; Tue, 29 Dec 2026
+ 08:55:35 -0800 (PST)
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -81,137 +100,47 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: =?UTF-8?Q?Pawe=C5=82_Pietrucha?= <pietruchpawel@gmail.com>
+Date: Tue, 29 Dec 2026 17:55:24 +0100
+X-Gm-Features: Aa3M54oHmpz7rZSjl5fkFknXoAy6h3_CNxnJLjUpoHFS2qGRF2tJ7nc5v4bSms4
+Message-ID: <CAE+BYUjByVt8rZSc+HeTxPbskne9jB8Z_3G7zqSLXz44Z5zPHQ@mail.gmail.com>
+Subject: Bluetooth: MT7925: ACL link restricted to DM1 after incoming
+ connection, A2DP stutters
+To: linux-bluetooth@vger.kernel.org
+Cc: linux-mediatek@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
 
-A previous setup attempt may have failed at the FSEQ stage and left the
-controller in IML. FSEQ must still run before the operational firmware
-is prepared, so run it when setup starts in IML and FSEQ is required.
+Hi,
 
-The unlocker must be loaded before FSEQ. On the first pass that already
-happens, as the unlocker is loaded right after the IML boots. When
-setup starts in IML, load it before FSEQ unless an earlier attempt
-already did. To know that, keep INTEL_UNLOCKER_LOADED across a retry as
-long as the controller is still in IML; in any other state the
-controller was reset and the flag is cleared as before. Controllers
-that load the unlocker before the IML do so ahead of this point, so
-FSEQ always runs after the unlocker.
+On an MT7925, A2DP audio to a "Soundcore 3" speaker stutters when the
+speaker initiates the connection. If the laptop initiates it, audio is
+fine.
 
-A retry that starts in IML does not boot the IML again, so the DSBR
-command that the first pass sends once the IML is running is not sent
-on the retry.
+In the failing case the controller restricts the link to DM1, without
+any Change Connection Packet Type command from the host:
 
-The unlocker is also loaded after the IML boots on Scorpius Peak and
-newer. If it was already loaded before FSEQ, the controller now runs
-the operational firmware, so skip the load there instead of loading it
-again.
+Incoming connection (stutters, 79 kb/s):
+  > Max Slots Change: 5
+  > Connection Packet Type Changed: 0x330e  (DM1 only)
 
-Signed-off-by: Sai Teja Aluvala <aluvala.sai.teja@intel.com>
----
- drivers/bluetooth/btintel.c | 53 ++++++++++++++++++++++++++++++++++---
- 1 file changed, 50 insertions(+), 3 deletions(-)
+Outgoing connection (clean, 364 kb/s):
+  > Max Slots Change: 5
+  > Connection Packet Type Changed: 0xee1c  (DM1-DH5, 2 Mb/s EDR)
 
-diff --git a/drivers/bluetooth/btintel.c b/drivers/bluetooth/btintel.c
-index 9714b0da3a3b..da91fd0ee792 100644
---- a/drivers/bluetooth/btintel.c
-+++ b/drivers/bluetooth/btintel.c
-@@ -4257,6 +4257,7 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
- 	struct btintel_data *data = hci_get_priv(hdev);
- 	u8 hw_variant = INTEL_HW_VARIANT(ver->cnvi_bt);
- 	bool top_reset = btintel_test_flag(hdev, INTEL_TOP_RESET);
-+	bool unlocker_loaded = btintel_test_flag(hdev, INTEL_UNLOCKER_LOADED);
- 
- 	bt_dev_dbg(hdev, "");
- 
-@@ -4276,6 +4277,13 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
- 	if (top_reset)
- 		btintel_set_flag(hdev, INTEL_TOP_RESET);
- 
-+	/* A retry that finds the controller still in IML hasn't lost an
-+	 * unlocker loaded by an earlier attempt. Any other state means the
-+	 * controller was reset, which drops it.
-+	 */
-+	if (unlocker_loaded && ver->img_type == BTINTEL_IMG_IML)
-+		btintel_set_flag(hdev, INTEL_UNLOCKER_LOADED);
-+
- 	if (top_reset && ver->img_type != BTINTEL_IMG_BOOTLOADER) {
- 		bt_dev_warn(hdev, "TOP reset needs the bootloader, doing PLDR");
- 		return -EALREADY;
-@@ -4294,6 +4302,10 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
- 	 * Skip the unlocker check when the controller is already running
- 	 * operational firmware (can happen on USB); the unlocker flow is
- 	 * only meaningful from the bootloader stage.
-+	 *
-+	 * This flow is as it was before FSEQ support, so it deliberately
-+	 * doesn't test INTEL_UNLOCKER_LOADED: a retry that starts in IML
-+	 * behaves as it always did.
- 	 */
- 	if (ver->img_type != BTINTEL_IMG_OP &&
- 	    ver->api_lock && ver->unlock_policy == 0) {
-@@ -4311,6 +4323,31 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
- 		}
- 	}
- 
-+	/* A previous setup attempt may have failed at the FSEQ stage and left
-+	 * the controller in IML. FSEQ must still run before operational
-+	 * firmware is prepared, so handle it here for that initial state.
-+	 * The unlocker must be loaded before FSEQ. The legacy flow above has
-+	 * done that already; otherwise load it first unless an earlier attempt
-+	 * already did.
-+	 *
-+	 * Without FSEQ, or on USB, a retry that starts in IML takes the same
-+	 * path as before FSEQ support and no unlocker is loaded here.
-+	 */
-+	if (hdev->bus == HCI_PCI && ver->img_type == BTINTEL_IMG_IML &&
-+	    ver->fseq_download_required == BTINTEL_FSEQ_DOWNLOAD_REQUIRED) {
-+		if (hw_variant >= BTINTEL_HWID_SCP &&
-+		    ver->api_lock && ver->unlock_policy == 1 &&
-+		    !btintel_test_flag(hdev, INTEL_UNLOCKER_LOADED)) {
-+			err = btintel_try_load_unlocker(hdev, ver);
-+			if (err)
-+				return err;
-+		}
-+
-+		err = btintel_download_fseq(hdev, ver);
-+		if (err)
-+			return err;
-+	}
-+
- 	err = btintel_prepare_fw_download_tlv(hdev, ver, &boot_param);
- 	if (err)
- 		return err;
-@@ -4334,11 +4371,20 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
- 		return err;
- 	}
- 
--	/* New unlocker flow (Scorpius Peak onwards):
-+	/* Unlocker flow (Scorpius Peak onwards):
- 	 * Boot ROM -> IML -> unlocker.sfi -> OPFW
-+	 *
-+	 * If setup started with the controller already in IML, the unlocker
-+	 * was loaded before FSEQ, or by an earlier attempt, and the flag says
-+	 * so; don't load it again.
-+	 *
-+	 * Apart from that flag test, this check is as it was before FSEQ
-+	 * support: it runs on the version read after the boot above and
-+	 * doesn't depend on the image type.
- 	 */
- 	if (hw_variant >= BTINTEL_HWID_SCP &&
--	    ver->api_lock && ver->unlock_policy == 1) {
-+	    ver->api_lock && ver->unlock_policy == 1 &&
-+	    !btintel_test_flag(hdev, INTEL_UNLOCKER_LOADED)) {
- 		err = btintel_try_load_unlocker(hdev, ver);
- 		if (err)
- 			return err;
-@@ -4347,7 +4393,8 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
- 	/* IML download is common to all controllers. Whether FSEQ is required is
- 	 * reported only by the Read Version after IML boot, so check it here,
- 	 * before downloading operational firmware. FSEQ applies to PCIe only;
--	 * USB setup is unchanged.
-+	 * USB setup is unchanged. It was already handled above if setup started
-+	 * in IML, in which case the controller is no longer in IML here.
- 	 */
- 	if (hdev->bus == HCI_PCI && ver->img_type == BTINTEL_IMG_IML &&
- 	    ver->fseq_download_required == BTINTEL_FSEQ_DOWNLOAD_REQUIRED) {
--- 
-2.53.0
+In both cases this follows the SCO link disconnect, about 4 seconds
+after the ACL connection. The laptop is Central in both.
 
+This fixes the audio on the existing link:
+  hcitool cpt <bdaddr> DM1,DH1,3-DH1,DM3,DH3,3-DH3,DM5,DH5,3-DH5
+
+Controller: MT7925, USB 0e8d:0717, firmware build 20261016233221
+Laptop:     Framework Laptop 13 (AMD)
+Kernel:     7.3.11-300.fc45.x86_64
+BlueZ:      5.88, PipeWire 1.6.12
+
+Does this look like a firmware bug?
+
+Note: AI helps me find the solution.
+
+Thanks,
+Pawel
