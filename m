@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798561363;
-	b=DJuAPXj+2u9Y4uDBKq8vNWyrIIEIIexy2CBqM9+1+RiIhaHKq0VskfgtQl2TTMchgL2f
-	 EFclP7T/E85PeXoKRGCThNLlKK086A+Tp+cXtPlvgHLwxRXsexTtugAzFw9x7dyNHxqjY
-	 miARSUY9mipDl5jjeEwRmg2E14C/DYV7LbqGhZVsu0fhWcTOqaiS7G6SokLPvjPHCr5I4
-	 7e1lE3DWdFnWp6Ccl0YklPeXvgs0xVUi6KDCBejpZ9KjPc7qBoehPAQbUvohXL8yx0vO1
-	 DeAh6NfnmdHILUVc/dwo206Bvn1sNAjZRa3JmTVy01UgzO5kytCAf2eJnAiGsg5CttA==
+	t=1798561365;
+	b=gPIGw0cT8bXf3FOJ4AGXST91yruX6MNLFR+e4wWet1ASfSvlZ2Ft7wTcs7FbbrLWHrz0
+	 JdT/kAZQST+a0/256m4s/pVFgnNvBIISXESKFUDQ3TrOIX4U6yLQeAN1XPV7xkZ8bGLIa
+	 e4JknS3UF7AOKIHwVSlSeroIrKDsTeSbzPwcdH5M4sH7Rk/RQ+dBoZo1lKEeVj5ZQ4VQr
+	 CbK/5QV8IAuy03kiJh9a6kIOG2k8FNfuz4UvSi/trlrHfs+VqCxbjMj7r7m4KeYhF5/eg
+	 LQleMFlxLGhsWCsGF7bZJ39VlBWbEGaJrFXeq0opB7qzuKtc6It322bcLuvVOPIwx2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561363;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561365;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=R3i2NhTB1rpNMPAie3V78RUYPJC5gShYcjSW0PcEGBM=;
-	b=w6bMnIYt2GL6mGwdO3TaSjYqvsk12jEW/SBep+eVkZ4NDiZ/SHUp8WvZ3JJye/30e4iZ
-	 7NsFU/J5CmgYmgucqW82Blcd3lc3ZaAO/FYfghwx8IlDaYr0j4LIOGqi7xwiVx+NMKlmW
-	 akKcmPcgYSbdvuqcbauchPYlWKuj4IUOxjp+lXkaH5sx1xPQEyiu62CTfP+gSLlcHXq2t
-	 YyXZL27INxF/k6BYCn62zjulN9YchY5Q5LA0ywcF4UDukIwNrmG4HeUrIh2wP7JIXxq8M
-	 H+mCaE6tJBsq5TSnNjyWFZlo5+GG1I/vHPvfnGf7bv1uSSlDz6MjE0oLkJ+FK/c5GWQ==
+	bh=iFf+K7DMXxjEovH3ineljplcF6Y/erPjay4V7fJyUIY=;
+	b=wVnZiwUD9XdaRF4QyuCXTmX79I2+5bxzj1l9dFi0zyO1E4i87npAbuns+iSZeBp1PDWT
+	 i1vshSA8IG8u4uxRPIbLN8WjlYojcLMeHKSWs3GxpvM31V5+O/zeedLatVoq1YzEncgTS
+	 vsDK9M8Og/HRudbHW6I7n+kfIRxKAH5KdJXyfsEhjgHEnTh+/6MmuZ3sR1DZXAMJSHV9Q
+	 sOXb5B+Xr1C03jV5TtLb/G4QY6fZgpelQynfoiFg0Z1CoQWTpdnwmJmmqbVSFrSy+X0QX
+	 9ycdl0O9JfLZ54zx9Jp4ExFElSZU0sI+6F1Id6Q/BdRoJ0tvqaQbhMMrTas/7kTdEHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eKt3yDkc;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=heseBmrI;
 	arc=none smtp.remote-ip=198.175.65.18
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54380606A6AE
-	for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 16:22:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54380606A6AE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC162606A6AE
+	for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 16:22:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC162606A6AE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eKt3yDkc
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=heseBmrI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798561364; x=1830097364;
+  t=1798561366; x=1830097366;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=R3i2NhTB1rpNMPAie3V78RUYPJC5gShYcjSW0PcEGBM=;
-  b=eKt3yDkcjV8Ckn4IZ1/9cOPtVGLXPJCAl9pkoa1qmhKy/CdV6N8Ax/u0
-   jFNbLGVBq6E8hC5oY7oJ0fpYHXrsN5Dw6Y18pO5nvhaR4p7q6V0h4zQZ/
-   DHty9FPsRP9WIKqnnKkOztbfHiezjwbCzf5I/SXwWaAyid3m6Y75FIYop
-   os6H4IQbBnpz8jepduNe8IG4i5Tpql+7hdbyrkAdZUB7EVgg16glJDUFt
-   2GaRH0frhD0mVhR3tKdzXMPtgs+lHX5lN7XIPE3spBOWoeEDflW8zQXm+
-   eqMw+3dhRPGWvj3lKZG1JIQka0uE/q6mjMh6fJR8Pk3eomb0UttiB7/sD
-   A==;
-X-CSE-ConnectionGUID: StQJ9+SZREC+wdxQhoOT/g==
-X-CSE-MsgGUID: pcWEPE0tTtKV+YUKsevVAQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7514131"
+  bh=iFf+K7DMXxjEovH3ineljplcF6Y/erPjay4V7fJyUIY=;
+  b=heseBmrIda0S6wp3aHLVrrO+Bdq1r0KhlCdWhL+b5baP6WPhK5CLwVRX
+   fL/EanoEU/nsE2dbu9yPMWA7v5ub/XUjV1jJG3tgGXGwqGmX2VXV1pptP
+   r9eIwl+bZ4201ktlEzoYEZb9KoXNfS/kzdk5XJ613PbLsRys6/El8Gk3x
+   qjiQzaAIV4Yi+6T71Vqz/DgP0aLS7KV/G2lPZcT3c3ZO1xniO8UGw6yJp
+   rKMo1evTPH0GJSE1ewJOIacMoQULuVk6fO2ehwrY9Zq0PepP80PfogohK
+   ZMTPcUNc4IQcqpTKIeHhhp4FhSUJxmGkRGketpcPD9ejLo6Ka1GYl62DQ
+   w==;
+X-CSE-ConnectionGUID: tZh6JxtzTrmRg+oFrGb6Nw==
+X-CSE-MsgGUID: ha0c4u69SbCZtsoOVjn6ag==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7514132"
 X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="7514131"
+   d="scan'208";a="7514132"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 08:22:44 -0800
-X-CSE-ConnectionGUID: 10gF2zhHSnaAunftkBS0OA==
-X-CSE-MsgGUID: +yvyJx4yT/id68g5SffjZw==
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 08:22:45 -0800
+X-CSE-ConnectionGUID: 7H4TK8fbRXq8yWk/XnMjMw==
+X-CSE-MsgGUID: 6JLZg6n5SRiviNgQlqh6dg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="20257468"
+   d="scan'208";a="20257493"
 Received: from weba0534.iind.intel.com ([10.66.185.45])
-  by orviesa004.jf.intel.com with ESMTP; 29 Dec 2026 08:22:42 -0800
+  by orviesa004.jf.intel.com with ESMTP; 29 Dec 2026 08:22:44 -0800
 From: Sai Teja Aluvala <aluvala.sai.teja@intel.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: kiran.k@intel.com,
 	chethan.tumkur.narayan@intel.com,
 	Sai Teja Aluvala <aluvala.sai.teja@intel.com>
-Subject: [PATCH v3 3/7] Bluetooth: btintel: Parse FSEQ TLVs from Read Version
-Date: Tue, 29 Dec 2026 17:44:55 +0530
-Message-ID: <a20374598f19024f8d26c29d185da5ff9d2038a8.1798546312.git.aluvala.sai.teja@intel.com>
+Subject: [PATCH v3 4/7] Bluetooth: btintel_pcie: Handle FSEQ executed event
+Date: Tue, 29 Dec 2026 17:44:56 +0530
+Message-ID: <4ac585a782e214cfdcb8a1a7f0b353cb56eeb860.1798546312.git.aluvala.sai.teja@intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1798546312.git.aluvala.sai.teja@intel.com>
 References: <cover.1798546312.git.aluvala.sai.teja@intel.com>
@@ -83,117 +83,130 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Some controllers need FSEQ to run before the operational firmware is
-loaded. The Read Version response reports whether a download is required
-(TLV 0x3f) and which platform's FSEQ image to use (TLV 0x40).
+After an FSEQ image is downloaded, the controller reports the outcome
+with a vendor specific event (0x07) carrying a result and the FSEQ
+version. Add the INTEL_FSEQ_EXECUTING flag and handle the event in
+btintel_pcie_recv_event(), but only while that flag is set, so a stray
+event outside an FSEQ download is not consumed.
 
-Parse both TLVs and store them in struct intel_version_tlv. Default to
-"not required" so controllers that don't report the TLVs keep the
-existing flow. FSEQ is PCIe only, so the TLVs are ignored on other buses
-whatever their length and USB setup behaves exactly as before.
+The handler validates the event length and the result value, treats a
+malformed event as a failure, stores the result and version in struct
+btintel_data and wakes the waiter.
 
-A download-required value other than 1 means FSEQ is not required.
-
-The platform TLV is optional and defaults to NVL (0) when absent. The
-ID is deliberately not range checked so IDs of future platforms are
-accepted; image selection fails later if no record matches.
-
-Nothing consumes the parsed values yet.
+Nothing sets the flag yet; the download side is added later in
+this series.
 
 Signed-off-by: Sai Teja Aluvala <aluvala.sai.teja@intel.com>
 ---
- drivers/bluetooth/btintel.c | 41 +++++++++++++++++++++++++++++++++++++
- drivers/bluetooth/btintel.h |  4 ++++
- 2 files changed, 45 insertions(+)
+ drivers/bluetooth/btintel.h      |  8 ++++++
+ drivers/bluetooth/btintel_pcie.c | 47 ++++++++++++++++++++++++++++++++
+ 2 files changed, 55 insertions(+)
 
-diff --git a/drivers/bluetooth/btintel.c b/drivers/bluetooth/btintel.c
-index 9ccdeb89c020..f985684810b4 100644
---- a/drivers/bluetooth/btintel.c
-+++ b/drivers/bluetooth/btintel.c
-@@ -74,6 +74,15 @@ struct btintel_bpmo {
- 	u8	chain_b[BTINTEL_BPMO_NUM_MODULATIONS];
- } __packed;
- 
-+enum btintel_fseq_download {
-+	BTINTEL_FSEQ_DOWNLOAD_NOT_REQUIRED = 0x00,
-+	BTINTEL_FSEQ_DOWNLOAD_REQUIRED = 0x01,
-+};
-+
-+enum btintel_fseq_platform {
-+	BTINTEL_FSEQ_PLATFORM_NVL = 0x00,
-+};
-+
- enum {
- 	DSM_SET_WDISABLE2_DELAY = 1,
- 	DSM_SET_RESET_METHOD = 3,
-@@ -686,6 +695,9 @@ int btintel_parse_version_tlv(struct hci_dev *hdev,
- 			      struct intel_version_tlv *version,
- 			      struct sk_buff *skb)
- {
-+	version->fseq_download_required = BTINTEL_FSEQ_DOWNLOAD_NOT_REQUIRED;
-+	version->fseq_platform_id = BTINTEL_FSEQ_PLATFORM_NVL;
-+
- 	/* Consume Command Complete Status field */
- 	if (!skb_pull(skb, 1))
- 		return -EINVAL;
-@@ -796,6 +808,35 @@ int btintel_parse_version_tlv(struct hci_dev *hdev,
- 			memcpy(version->platform_id, tlv->val,
- 			       sizeof(version->platform_id));
- 			break;
-+		case INTEL_TLV_FSEQ_DOWNLOAD_REQUIRED:
-+			/* FSEQ is PCIe only; ignore the TLV on other buses */
-+			if (hdev->bus != HCI_PCI)
-+				break;
-+
-+			if (tlv->len < sizeof(u8))
-+				return -EINVAL;
-+
-+			/* Only 1 means required; treat any other value as not
-+			 * required rather than failing Read Version.
-+			 */
-+			version->fseq_download_required =
-+				tlv->val[0] == BTINTEL_FSEQ_DOWNLOAD_REQUIRED ?
-+				BTINTEL_FSEQ_DOWNLOAD_REQUIRED :
-+				BTINTEL_FSEQ_DOWNLOAD_NOT_REQUIRED;
-+			break;
-+		case INTEL_TLV_FSEQ_PLATFORM_ID:
-+			if (hdev->bus != HCI_PCI)
-+				break;
-+
-+			if (tlv->len < sizeof(u8))
-+				return -EINVAL;
-+
-+			/* Intentionally unchecked so that IDs of future platforms
-+			 * are accepted; FSEQ image selection fails if the pack has
-+			 * no matching record.
-+			 */
-+			version->fseq_platform_id = tlv->val[0];
-+			break;
- 		default:
- 			/* Ignore rest of information */
- 			break;
 diff --git a/drivers/bluetooth/btintel.h b/drivers/bluetooth/btintel.h
-index 750b563d1a7c..f2feec861626 100644
+index f2feec861626..8b437992e3e4 100644
 --- a/drivers/bluetooth/btintel.h
 +++ b/drivers/bluetooth/btintel.h
-@@ -46,6 +46,8 @@ enum {
- 	INTEL_TLV_FIPS_STS = 0x3b,
- 	INTEL_TLV_UNLOCK_POLICY = 0x3c,
- 	INTEL_TLV_PLATFORM_ID = 0x3d,
-+	INTEL_TLV_FSEQ_DOWNLOAD_REQUIRED = 0x3f,
-+	INTEL_TLV_FSEQ_PLATFORM_ID = 0x40,
+@@ -51,6 +51,11 @@ enum {
  	INTEL_TLV_FW_ID = 0x50
  };
  
-@@ -120,6 +122,8 @@ struct intel_version_tlv {
- 	bdaddr_t otp_bd_addr;
- 	u8	unlock_policy;
- 	u8	platform_id[6];
-+	u8	fseq_download_required;
-+	u8	fseq_platform_id;
- 	u8	crc_sts, sec_sts, patch_sts;
++enum btintel_fseq_exec_result {
++	BTINTEL_FSEQ_EXECUTED_SUCCESS = 0x00,
++	BTINTEL_FSEQ_EXECUTED_FAILURE = 0x01,
++};
++
+ struct intel_tlv {
+ 	u8 type;
+ 	u8 len;
+@@ -272,6 +277,7 @@ enum {
+ 	INTEL_WAIT_FOR_D0,
+ 	INTEL_UNLOCKER_LOADED,
+ 	INTEL_TOP_RESET,
++	INTEL_FSEQ_EXECUTING,
+ 
+ 	__INTEL_NUM_FLAGS,
+ };
+@@ -283,6 +289,8 @@ struct btintel_data {
+ 	u8	guid_lock_status;
+ 	u32 boot_addr;	/* PCIe only; 0 if the firmware has no BOOT_ADDR */
+ 	bool	unlocker;
++	u8	fseq_exec_result;
++	u32	fseq_version;
  };
  
+ #define btintel_set_flag(hdev, nr)					\
+diff --git a/drivers/bluetooth/btintel_pcie.c b/drivers/bluetooth/btintel_pcie.c
+index ee92e889458d..1721a6b8fac6 100644
+--- a/drivers/bluetooth/btintel_pcie.c
++++ b/drivers/bluetooth/btintel_pcie.c
+@@ -192,6 +192,14 @@ struct btintel_pcie_fwtrigger_evt {
+ 	__le16	reserved2;
+ } __packed;
+ 
++#define BTINTEL_FSEQ_EXECUTED_EVENT	0x07
++
++struct btintel_pcie_fseq_executed_evt {
++	u8	evt_id;
++	u8	result;
++	__le32	version;
++} __packed;
++
+ static LIST_HEAD(btintel_pcie_recovery_list);
+ static struct workqueue_struct *btintel_pcie_reset_wq;
+ static DEFINE_SPINLOCK(btintel_pcie_recovery_lock);
+@@ -2994,6 +3002,38 @@ static void btintel_pcie_msix_tx_handle(struct btintel_pcie_data *data)
+ 	}
+ }
+ 
++static void btintel_pcie_fseq_executed(struct hci_dev *hdev, struct sk_buff *skb)
++{
++	const struct btintel_pcie_fseq_executed_evt *evt;
++	struct btintel_data *data = hci_get_priv(hdev);
++	struct hci_event_hdr *hdr = (void *)skb->data;
++	u8 result = BTINTEL_FSEQ_EXECUTED_FAILURE;
++	u32 version = 0;
++
++	evt = (void *)(skb->data + HCI_EVENT_HDR_SIZE);
++
++	if (skb->len != HCI_EVENT_HDR_SIZE + sizeof(*evt) ||
++	    hdr->plen != sizeof(*evt)) {
++		bt_dev_err(hdev, "Invalid FSEQ executed event length %u",
++			   skb->len);
++	} else {
++		result = evt->result;
++		version = le32_to_cpu(evt->version);
++		if (result > BTINTEL_FSEQ_EXECUTED_FAILURE) {
++			bt_dev_err(hdev,
++				   "Invalid FSEQ executed result 0x%02x",
++				   result);
++			result = BTINTEL_FSEQ_EXECUTED_FAILURE;
++		}
++	}
++
++	WRITE_ONCE(data->fseq_exec_result, result);
++	WRITE_ONCE(data->fseq_version, version);
++
++	if (btintel_test_and_clear_flag(hdev, INTEL_FSEQ_EXECUTING))
++		btintel_wake_up_flag(hdev, INTEL_FSEQ_EXECUTING);
++}
++
+ static int btintel_pcie_recv_event(struct hci_dev *hdev, struct sk_buff *skb)
+ {
+ 	struct hci_event_hdr *hdr = (void *)skb->data;
+@@ -3006,6 +3046,13 @@ static int btintel_pcie_recv_event(struct hci_dev *hdev, struct sk_buff *skb)
+ 
+ 		if (btintel_test_flag(hdev, INTEL_BOOTLOADER)) {
+ 			switch (skb->data[2]) {
++			case BTINTEL_FSEQ_EXECUTED_EVENT:
++				if (btintel_test_flag(hdev, INTEL_FSEQ_EXECUTING)) {
++					btintel_pcie_fseq_executed(hdev, skb);
++					kfree_skb(skb);
++					return 0;
++				}
++				break;
+ 			case 0x02:
+ 				/* When switching to the operational firmware
+ 				 * the device sends a vendor specific event
 -- 
 2.53.0
 
