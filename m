@@ -1,92 +1,147 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798523476;
-	b=qCF85aTGtmBrNMGT1Ib8NkyEZWoctdOlsFgrf9NhRDiFpgX3CvLR2K0iKBsflQNDcg7+
-	 TkhH0OvJptMNjoSYYRsHugIIoKB4AUiUCdm4zbeahFlpcX5+OiZryNDNlRV4+f8eYEMz0
-	 QdWzjK9Sudu9T9zwP4zzNxEaaRBuZ7Kaau8tZgiK0r2A9YBZBlI7uHbS2pDPaImpMHPOm
-	 yPl+jfkp74CXO73OhB+NG8f+WFPOEh3vFSxziG7QVRoHf4o7EHud6ymLjrUPge3nRDIdv
-	 JqfsCvDD/2S5HYw75cTSmO9B0CGcO4wgWUOk0Elfo/7EDL73faYazxx020wfUD0mheg==
+	t=1798525466;
+	b=Vn6sSNRyEe++kA+tp2gP1F/B2330h0dP7AZrlGbjGHr7goYPTwcwfIxwZVuEfuxtpS6z
+	 WSchc6PuU4bh+dubEhhpAvQ73sXP2iZh6wdmZsIl5xypkqB7TZ5hoR7ynH629BW6m9qd1
+	 5aNb0lIofKi5QilyIMSNRXllKCtTKEIJAKgeGX4CQctAqg8r0c6OM48B7g77vaiKNnOSG
+	 tvRIrTcTUOzs0TyFIga1KSZTxQIpOjEE9xuZt//MmGkHYrqFFDTfBTy0jnZRH/TteLD6z
+	 9WCTSTEHH4NraeY769DM1c620mc+JuJgl6QoHig5QYHOM4+jbUfRzd4Ldjla4vVNR9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798523476;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zgW9h1Jr8/3xkqOvlXwsLcamxLij99/T5Um+M6drHuw=;
-	b=3bjKXboQg4xNV8a8Qjn9LMiEHMlViOqNiGEOC+SDVAXyu7Iq0W6PUUVjKJCLr4OeLc7M
-	 VXFhV0oulhaDLiYh+bTNEowMFOYQz9HRauk8uemGurV0HZIgB65BV76TM9NtzjgfUccDN
-	 2qwXiiICR3g9LsYhlvgsFTycpeFcwYhhkPZ9CR4PGlEP3KLOvmP4rTI/HvNE11kjwQnmw
-	 1C83SqbTO7RS/QD64Or3opFtOMeNzwZYoMp7DZwZ/7VNe1PDVbTH6ipY3syP6WiaiaFnI
-	 YZchJegwKLH+LpO3N0otsfnQlExykP0jthKqtZJ05mA5M6ts2tBvMpnxmvibLNIuw+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798525466;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=E/3SB6Pnz97Hir2Z78t+afad7HhX8WvJDzc2BPya33U=;
+	b=x7SJmS+WJtUzMC0S0xI+bfXO4wuSNpJsOn+LPh+76x0OcYTAGwrVMn2Ntl8KYa0Xm+22
+	 zvBpsraEcezJURl0L/Dbwluvvs+QDZzdfSOmDw+gpmZ/HBIJ0e4lxww2mUeFMle+UUzMu
+	 tfJWIW7xiNqsWDLW/6ZBk1JLAaaJfCK4965O1e7bYr7s5s55+XmDv0e6zZatfXkxozAZv
+	 afzcr6/3fWPdT38Z8FfySPNoU/r8TRlTNrNW401Hjff+iMOEw8Zj8wlM2zY/y4lMMkqNE
+	 xyDcEFTn3FSp+QZHxnzYpVr4hQuG26lBYXwYzI1eAC0QPUwCedO5hqPHQtYgjlCSK+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yvDjORmN;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=sakamocchi.jp;
+	spf=pass smtp.mailfrom=sakamocchi.jp;
+	dkim=pass header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=mElYwwqA;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FNX3j8Tp;
+	arc=none smtp.remote-ip=103.168.172.151
+Received: from fout-a8-smtp.messagingengine.com (fout-a8-smtp.messagingengine.com [103.168.172.151])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFC80606A682
-	for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 05:51:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFC80606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBEAC606A682
+	for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 06:24:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBEAC606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sakamocchi.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sakamocchi.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yvDjORmN
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdc0b9734bso2426415e9.3
-        for <linux-bluetooth@vger.kernel.org>; Mon, 28 Dec 2026 21:51:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798523474; x=1799128274; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zgW9h1Jr8/3xkqOvlXwsLcamxLij99/T5Um+M6drHuw=;
-        b=yvDjORmNwUp/LEbgpPk8oS5DNZMyMHgMBy5YsePEsXgYcm9t04yjnLNkYHR86B66yR
-         p5a/Su8LMouW71093yzT6juOt6qL4aPKg2GO1OKdQYXIqXoOi1y5ndWhN8j3s7AZT+Pw
-         20e1YfhBEuUOnDTR3GpKtV5bhndwYU01/vheHvvRO7D9+nPiz/k5bkit16w6Jjjsgw1E
-         ppXMSLh6JPN8GHOQx4rFo68c/TytmPoL/MZdMrquG4euNjHYfvjlV/T/Z8JP0Cqm4VaE
-         wu2Us3Bi1VpuEXBPMvFDfEBQT6TVWvKX+B1sdJMS9g5l6WTiczjQMvKR89JlSEuJKXd+
-         M/0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798523474; x=1799128274;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zgW9h1Jr8/3xkqOvlXwsLcamxLij99/T5Um+M6drHuw=;
-        b=U8/Wtb5IwicCGdKsqwJU27b2kqYPEGhCWq+OgQTxhaYlMPSgvl5Fgxx4i64ioe1c+U
-         6+XvjFkcOt/MfaK3B2s7NYF3wjW1KqOl+J4U3SQq8ycq50E1B8m6GzdSNE5uS14uhH3I
-         KI70OleRUSbpZBdOZmIZEaPujNttHc7d0myjceqwB4DsFvb5JkCv6/7xQpsILNxGVKNp
-         /KPdVkqMmfHhmVTJKiRgvUxs/sHUja8+dhDONQg95q0p3faEBp0wFPDPyluk0x4DlGcr
-         wlopXFpsuzmcbJCvEM4lDqAOtbDso+N/oLKvpgWr5A/mLMVlsLvHH2MwDX0QkMQ5Ttw4
-         /Ddg==
-X-Gm-Message-State: AB4q+uEDFN1RbhTuGkpy+PJ1I4uSwiZvq88ljy0LRbKhM1rcGyJUspiG
-	+pHSvoOXAf3zD7HOtK335GsGo7pKY9zzFDvk4OOdS3LFzBg34nbgiaip4QpMJw==
-X-Gm-Gg: AZFdTZcoVQuq6VKnSI6AF4uc+EzoXsMiUeA+S9hp/hzttWXEwUS6xqEEeUmP2aWRR5M
-	LeWYnycU7YzkzMrLKulGdM/1ByuRgPhKv3WZk6hvhp4p1KzgAdMEOAjb+aw/d0NXbgmXuPNvOG8
-	NyogSFQePWcOvaZFmn2y1avx6J1dZE+JerIqas9Uje9D5gMUVhYdRFWi4JEGykkBYWU8nobw/nQ
-	4BH5jV2bJefhqD86T6buSEB6TWE+0lepWJmGDK99uegCpKY83Z2DZd6/qAVCayFoJiT9PWq9IXh
-	4BdJjpJb8dMAHrLBPZZjXimMBPpzOe9ya3xZdD0/VDv54YDgEWMRV8mJKPJTUzRfsHUsVGnvd+N
-	RWqqFsc5c3IRbi2w3DNC+qIaOx6EUyIzaFwsXvDffwe76WpDkwA2i1XOGra1HeylKvsFUSIxGxP
-	yRFKBky/KMdVB6zhauf3l1h3yHRw9QHMa6uY1286ukfltChKsaUuRQG0sCjMHs2dgvQuvDZ9Xku
-	H34B0oOq5RDOScFHZFYkXiyKnsfIO9wSUhHX7K1EzHha7XCfsAsrRZDCcvnKQ/4LSsQhv6TNHDn
-	Y3jLyiHBXZPW4lFTL8wrii4JmEHqKgmi2ZK3E+MoF3isOOqwd+Cs/mEuc77KkTkYwALwEbgi9XQ
-	=
-X-Received: by 2002:a05:600d:17:b0:4bd:d20f:7998 with SMTP id 5b1f17b1804b1-4bdd20f7ea5mr277495695e9.1.1798523473922;
-        Mon, 28 Dec 2026 21:51:13 -0800 (PST)
-Received: from localhost.localdomain ([2001:9e8:b3aa:b900:7d93:2466:f67f:f0ad])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4aee05fsm530955335e9.4.2026.12.28.21.51.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 21:51:13 -0800 (PST)
-From: Roland Schober <rolandschober1968@gmail.com>
-To: linux-bluetooth@vger.kernel.org
-Cc: Roland Schober <rolandschober1968@gmail.com>
-Subject: [RFC PATCH v6 6/6] Bluetooth: MGMT: Add the PA socket experimental feature
-Date: Tue, 29 Dec 2026 06:51:00 +0100
-Message-ID: <20261229055100.922426-7-rolandschober1968@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261229055100.922426-1-rolandschober1968@gmail.com>
-References: <20261229055100.922426-1-rolandschober1968@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=mElYwwqA;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FNX3j8Tp
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.phl.internal (Postfix) with ESMTP id DF4BBEC03E3
+	for <linux-bluetooth@vger.kernel.org>; Tue, 29 Dec 2026 01:24:24 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-02.internal (MEProxy); Tue, 29 Dec 2026 01:24:24 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sakamocchi.jp;
+	 h=cc:cc:content-type:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1798525464; x=
+	1798611864; bh=E/3SB6Pnz97Hir2Z78t+afad7HhX8WvJDzc2BPya33U=; b=m
+	ElYwwqAGF9ECmgc/0PwGCAnMIBrjurt+1GVMjBMc6qjS/w8weYxFdeY6KGQ1suQG
+	HouHP+92qnaxMMnxc0aUh2z3s7U5hz1+vhQ3MmdjpRESQH4QzJzcZYIht8uKMIXn
+	CXUNhCCtJATOnFDhjC8+yxGbGWFeG4cQcWyogsvkGqwOr5orbIuHPrTnWKUihJT4
+	MXazTx6XTcmwVLQZBgyRfxGxvFIFxObAJNIP+vMW0iY0trKKCbZK6K609B5qGih1
+	T90WPaGTHqKlWSolqEwR/lgQrFFrh18qpLAZLXYMC9HMtkYERRjKdulMw7WbFOeG
+	w+X86ZRgKXFx7jhdcJwSg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1798525464; x=1798611864; bh=E/3SB6Pnz97Hir2Z78t+afad7HhX8WvJDzc
+	2BPya33U=; b=FNX3j8TpTSWYNwkjuLDJbBeW2lhfPJ/Rz/nnbOBEQlQviiScnrT
+	mvFLqIP7epuA1omtknskR3Ke+saW4y7jy1SRodNSrmFQgm8A/LrRIaZaHFnWUc0s
+	b1svl8vxQrltNBjDlXACXmoD2aPtVZpI64Wds4OfGhDnRQkHRErhuhCvbEU4vxw2
+	ArKhKhLxDbJ/tLhn/Mo+b9K83qKfvqQHfBbo0E/GZ+AK8bCqazNR3SGeMOCvZyNk
+	Ade+myVb3fBseUHjUnPR6HR51Q/50cOTkLCkfJdXO5klyTSB7ITJM1JHLhFW9npl
+	+imat+Ue9rGOXCX0w6khmqFeds3uIpm4fkQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=sakamocchi.jp a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798525464; d=sakamocchi.jp;
+	mf=PG8tdGFrYXNoaUBzYWthbW9jY2hpLmpwPg==;
+	rt=PGxpbnV4LWJsdWV0b290aEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:gjateFF6UoyqNeGFAHKHhb38rD4WwEnRvy3e9pY9WQnnn+M
+	8fPdJzSyeGeOx11ipt0oeswLXJ9cYRvGoHkDBDiFZxjaKui6E9aewJwXOShGvynh
+	BHz8LeCJN/mjFUIig6obtY6IXIyddgP8ZrXKdyiHWu7yL6mIbKRVzrgwqkO7wTr5
+	oOoWA9M3vvpeO27P7ac2kTSlMtmUuKlDf7eeOVz8J/+VRoOq/vLI8j3BeMVy1kYL
+	xp8I09sVax0OSiEmK4mZ7ZnQcml1i++pSMAN/lX/mXIMWNO9G3PjS7LcMGZNRFUU
+	uYUwF8Wmh23r8kBxbESjvFiInd6a8E2YidTyivg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,mail-followup-to,message-id,mime-version,references,
+	subject,to;
+Message-Instance: m=1; h=sha256:etnnBGrLewnwSBTwPE98it1GMNXYlO/UxJbr0X2zsCQ=:Z4bjoxnu6YbB7hDoLx8GW2oLBBgkOTy1b5i2SCxb54c=;
+X-ME-Sender: <xms:FVIza-kRb_XtHTroK5n9MtUuBnicz9ndYZsr2Hv2Nyur711UZ3x4yw>
+    <xme:FVIza2S9mvadRAyR-ZN9xqPImv6-ST6ZJ6OA8pdIsuUXo0AuuL7oTeFhmD-SLTPMR
+    OMwGb1fg5ulpBNoQ5VnEChQnGTb8ROPhYeFVuXen14SRwnvsqR4y-o>
+X-ME-Received: <xmr:FVIzayG_-Crr97ovTfrRAH0_8VgoBxVSwqW16jFUxwuR_BexcekpeEdASsLR8Vo-bAiigWvHYHWjNDl63YkqS7duJk0>
+X-ME-Proxy-Cause: dmFkZTEwT9EJziyviyGVtsMI2MOuJ1W4D705spup97BwQuJWzrv3MszC49XzvLq2jmaaWu
+    uob9RDkayMcpbfxJ8g3v7vkKgc0UAHjyGgxqK8yIkZhXKFFFyTHgwCVaO/sTKnXF6deYOB
+    NZoFZM+fL2GGIX90khsbMDLxlZ0rCjaLRRRPeFadoShtHuMe0yYA6+AiqnsgIsI8U8hvOd
+    darvBrSlpd6rYz7b4uejd3GvCUxocG2K6e+vyjg0n2L4/hhnLleU4NrRGasx5wcwBmc4+k
+    HF066d4pBfiWMKCjdVXpJvcJH/vmSF4uIZu7KwBx2v95NeqOHOyJNYIWja+DFUx8izT6gs
+    hNQoaKWruWtaf1RroXFPk7i4wiFTB2jRUPkTfCOsv8cfJp7kzKmGnYKOqxHu4w+AXHVH17
+    App24zuyPhB8kEuv1jZytiVKCf7K0XWGMqRjQV7+bkQWlWPkbUrE7YozkkyXeGZGgsY3DH
+    ugWfTpoXT9P7ZDO5rFHiGDj79cBTl18Bq2A5y27M/olTGXJZovLpkdcN0+58TeFobpjNhr
+    Nl5TuPQG3aaDlrcyOIjZhgan1S5d4Wc44ECVRi5vk2Ffk2SmOdc1nla0cMc7izuPhhqCrA
+    r7P8wLNmubuSnsXJjryicDUEjhrFAu+cZMiIYTzjAB8gln54MtFJUYYWK1lg
+X-ME-Proxy: <xmx:FVIzawheRa4qc9CSUx636hDNw7AW9taCT2fYC6pGblWDmf1YIo-kNQ>
+    <xmx:FVIzawqyGx2YTHnX1skGt5Xhkmn6pUFCpisWUwCVuDnw3oMrhw66Fg>
+    <xmx:FVIza4TRwClfLN6ZOLf7ZxurTYTsqtvtO1E-kyJkbIOQoy0P2GZfWQ>
+    <xmx:FVIza5Syxwc_69o92jKxWMd7ZfBGnMKW9prCvrtEX5KSCXvKWUeeXA>
+    <xmx:GFIzaz6cDWRhzmb5NAFG5uZG4sOUsrNBaIuqkbNfODfLsWouHbCOg5_r>
+Feedback-ID: ie8e14432:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 29 Dec 2026 01:24:17 -0500 (EST)
+Date: Tue, 29 Dec 2026 15:24:15 +0900
+From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+To: Lin Wang <wanglin@open-hieco.net>
+Cc: Borislav Petkov <bp@alien8.de>, Yazen Ghannam <yazen.ghannam@amd.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Pu Wen <puwen@hygon.cn>, Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Tony Luck <tony.luck@intel.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Mouse Zhang <zhangzihao@hieco.com.cn>, x86@kernel.org,
+	linux-acpi@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+	linux1394@lists.linux.dev, linux-edac@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 05/11] firewire: ohci: Preserve the cycle-timer
+ workaround on Hygon
+Message-ID: <20261229062415.GA92166@sakamocchi.jp>
+Mail-Followup-To: Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+	Lin Wang <wanglin@open-hieco.net>, Borislav Petkov <bp@alien8.de>,
+	Yazen Ghannam <yazen.ghannam@amd.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Pu Wen <puwen@hygon.cn>, Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Tony Luck <tony.luck@intel.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Mouse Zhang <zhangzihao@hieco.com.cn>, x86@kernel.org,
+	linux-acpi@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+	linux1394@lists.linux.dev, linux-edac@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+References: <20261223065800.470334-1-wanglin@open-hieco.net>
+ <20261223065800.470334-6-wanglin@open-hieco.net>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -96,134 +151,76 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223065800.470334-6-wanglin@open-hieco.net>
 
-The periodic advertising sockets are an experimental feature, enabled
-over MGMT as the ISO sockets are:
+Hi,
 
-  8268b0a5-0073-4844-8342-88faa9d82204
+I have a small nitpick in the change.
 
-It comes last in the series: no socket can be created before the
-advertising commands of MGMT and the BIG keep off a train.
+On Wed, Dec 23, 2026 at 02:57:54PM +0800, Lin Wang wrote:
+> Reading the cycle timer on VIA VT630x controllers behind ASMedia
+> ASM1083/1085 bridges can cause unexpected reboots on some AMD
+> Ryzen systems. The Zen flag extends this workaround to Hygon.
+> 
+> Keep the workaround on Hygon when it stops setting the Zen flag.
+> 
+> Signed-off-by: Lin Wang <wanglin@open-hieco.net>
+> ---
+>  drivers/firewire/ohci.c | 13 ++++++++-----
+>  1 file changed, 8 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/firewire/ohci.c b/drivers/firewire/ohci.c
+> index 2b4452b3ac70..c6f1649797ea 100644
+> --- a/drivers/firewire/ohci.c
+> +++ b/drivers/firewire/ohci.c
+> @@ -311,12 +311,12 @@ static bool has_reboot_by_cycle_timer_read_quirk(const struct fw_ohci *ohci)
+>  
+>  #define PCI_DEVICE_ID_ASMEDIA_ASM108X	0x1080
+>  
+> -static bool detect_vt630x_with_asm1083_on_amd_ryzen_machine(const struct pci_dev *pdev)
+> +static bool detect_vt630x_with_asm1083_quirk(const struct pci_dev *pdev)
+>  {
+>  	const struct pci_dev *pcie_to_pci_bridge;
+>  
+> -	// Detect any type of AMD Ryzen machine.
+> -	if (!cpu_feature_enabled(X86_FEATURE_ZEN))
+> +	if (!cpu_feature_enabled(X86_FEATURE_ZEN) &&
+> +	    !cpu_feature_enabled(X86_FEATURE_HYGON))
+>  		return false;
+>  
+>  	// Detect VIA VT6306/6307/6308.
+> @@ -337,7 +337,10 @@ static bool detect_vt630x_with_asm1083_on_amd_ryzen_machine(const struct pci_dev
+>  
+>  #else
+>  #define has_reboot_by_cycle_timer_read_quirk(ohci) false
+> -#define detect_vt630x_with_asm1083_on_amd_ryzen_machine(pdev)	false
+> +static inline bool detect_vt630x_with_asm1083_quirk(const struct pci_dev *pdev)
 
-Assisted-by: Claude:claude-fable-5-2
-Signed-off-by: Roland Schober <rolandschober1968@gmail.com>
----
- net/bluetooth/mgmt.c | 73 ++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 71 insertions(+), 2 deletions(-)
+Within the same translation unit, the inline function specifier is
+generally unnecessary, as the compiler may inline the function at call
+sites as part of its optimization process.
 
-diff --git a/net/bluetooth/mgmt.c b/net/bluetooth/mgmt.c
-index 31142940d542..d3351e5a1821 100644
---- a/net/bluetooth/mgmt.c
-+++ b/net/bluetooth/mgmt.c
-@@ -4880,6 +4880,12 @@ static const u8 iso_socket_uuid[16] = {
- 	0x6a, 0x49, 0xe0, 0x05, 0x88, 0xf1, 0xba, 0x6f,
- };
- 
-+/* 8268b0a5-0073-4844-8342-88faa9d82204 */
-+static const u8 pa_socket_uuid[16] = {
-+	0x04, 0x22, 0xd8, 0xa9, 0xfa, 0x88, 0x42, 0x83,
-+	0x44, 0x48, 0x73, 0x00, 0xa5, 0xb0, 0x68, 0x82,
-+};
-+
- /* 2ce463d7-7a03-4d8d-bf05-5f24e8f36e76 */
- static const u8 mgmt_mesh_uuid[16] = {
- 	0x76, 0x6e, 0xf3, 0xe8, 0x24, 0x5f, 0x05, 0xbf,
-@@ -4897,8 +4903,8 @@ static int read_exp_features_info(struct sock *sk, struct hci_dev *hdev,
- 
- 	bt_dev_dbg(hdev, "sock %p", sk);
- 
--	/* Enough space for 7 features */
--	len = sizeof(*rp) + (sizeof(rp->features[0]) * 7);
-+	/* Enough space for 8 features */
-+	len = sizeof(*rp) + (sizeof(rp->features[0]) * 8);
- 	rp = kzalloc(len, GFP_KERNEL);
- 	if (!rp)
- 		return -ENOMEM;
-@@ -4952,6 +4958,13 @@ static int read_exp_features_info(struct sock *sk, struct hci_dev *hdev,
- 		idx++;
- 	}
- 
-+	if (IS_ENABLED(CONFIG_BT_LE)) {
-+		flags = pa_inited() ? BIT(0) : 0;
-+		memcpy(rp->features[idx].uuid, pa_socket_uuid, 16);
-+		rp->features[idx].flags = cpu_to_le32(flags);
-+		idx++;
-+	}
-+
- 	if (hdev && lmp_le_capable(hdev)) {
- 		if (hci_dev_test_flag(hdev, HCI_MESH_EXPERIMENTAL))
- 			flags = BIT(0);
-@@ -5369,6 +5382,61 @@ static int set_iso_socket_func(struct sock *sk, struct hci_dev *hdev,
- 
- 	return err;
- }
-+
-+static int set_pa_socket_func(struct sock *sk, struct hci_dev *hdev,
-+			      struct mgmt_cp_set_exp_feature *cp, u16 data_len)
-+{
-+	struct mgmt_rp_set_exp_feature rp;
-+	bool val, changed = false;
-+	int err;
-+
-+	/* Command requires to use the non-controller index */
-+	if (hdev)
-+		return mgmt_cmd_status(sk, hdev->id,
-+				       MGMT_OP_SET_EXP_FEATURE,
-+				       MGMT_STATUS_INVALID_INDEX);
-+
-+	/* Parameters are limited to a single octet */
-+	if (data_len != MGMT_SET_EXP_FEATURE_SIZE + 1)
-+		return mgmt_cmd_status(sk, MGMT_INDEX_NONE,
-+				       MGMT_OP_SET_EXP_FEATURE,
-+				       MGMT_STATUS_INVALID_PARAMS);
-+
-+	/* Only boolean on/off is supported */
-+	if (cp->param[0] != 0x00 && cp->param[0] != 0x01)
-+		return mgmt_cmd_status(sk, MGMT_INDEX_NONE,
-+				       MGMT_OP_SET_EXP_FEATURE,
-+				       MGMT_STATUS_INVALID_PARAMS);
-+
-+	val = cp->param[0] ? true : false;
-+	if (val)
-+		err = pa_init();
-+	else
-+		err = pa_exit();
-+
-+	/* -EALREADY: the sockets were enabled or disabled already */
-+	if (err && err != -EALREADY)
-+		return mgmt_cmd_status(sk, MGMT_INDEX_NONE,
-+				       MGMT_OP_SET_EXP_FEATURE,
-+				       mgmt_status(err));
-+
-+	if (!err)
-+		changed = true;
-+
-+	memcpy(rp.uuid, pa_socket_uuid, 16);
-+	rp.flags = cpu_to_le32(val ? BIT(0) : 0);
-+
-+	hci_sock_set_flag(sk, HCI_MGMT_EXP_FEATURE_EVENTS);
-+
-+	err = mgmt_cmd_complete(sk, MGMT_INDEX_NONE,
-+				MGMT_OP_SET_EXP_FEATURE, 0,
-+				&rp, sizeof(rp));
-+
-+	if (changed)
-+		exp_feature_changed(hdev, pa_socket_uuid, val, sk);
-+
-+	return err;
-+}
- #endif
- 
- static const struct mgmt_exp_feature {
-@@ -5386,6 +5454,7 @@ static const struct mgmt_exp_feature {
- 	EXP_FEAT(le_simultaneous_roles_uuid, set_le_simultaneous_roles_func),
- #ifdef CONFIG_BT_LE
- 	EXP_FEAT(iso_socket_uuid, set_iso_socket_func),
-+	EXP_FEAT(pa_socket_uuid, set_pa_socket_func),
- #endif
- 
- 	/* end with a null feature */
--- 
-2.47.3
+> +{
+> +	return false;
+> +}
+>  #endif
+>  
+>  /* In case of multiple matches in ohci_quirks[], only the first one is used. */
+> @@ -3752,7 +3755,7 @@ static int pci_probe(struct pci_dev *dev,
+>  	if (param_quirks)
+>  		ohci->quirks = param_quirks;
+>  
+> -	if (detect_vt630x_with_asm1083_on_amd_ryzen_machine(dev))
+> +	if (detect_vt630x_with_asm1083_quirk(dev))
+>  		ohci->quirks |= QUIRK_REBOOT_BY_CYCLE_TIMER_READ;
+>  
+>  	/*
+> -- 
+> 2.43.0
+> 
 
+Thanks
+
+Takashi Sakamoto
