@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798675139;
-	b=HZiR2vw4UXlT61zbnsseHTk1IM2KL0neMnD9HzA/AVriCMWabhkZNZPCqz8oDi0wX3tc
-	 GCVzzPWes2UjqW1nldEnAIltNGXBhQRv0brTQ+CvVSiQ+d3kXozvFixQFybqyNnC2XWJf
-	 2b+Bas185IhyPmY3JtK+jTDJ1AuoxbIhrYtl7Mv5t3Axi3HHcHDDHXQzXVj8KYKtUB1RD
-	 WVe859BNyr7YJrUo8AcQ1ajmpr2I99PLhdm0eGxGypCSxGw890e+U5Sd4fO1xqUWH8CGV
-	 60W4+MwHxYnVa26VNCQmOhoNc3Iqqq4B8+moGlo4oMUu1Wq2Erj+rIBxj43HkfdsmuA==
+	t=1798675140;
+	b=pxReVpoSH72JFFj41vna3XHOn4kFGWHL9kdRFX+d6nsBJ1zsBi5pyTRDojfGqVkCHCNQ
+	 KeLKQOo0dE4xGr2y0uUn26hG+FI965+jPZOPZF0WY5wrS2JxBq2S2DlDs1u0saEMBoTxe
+	 vXei7fLiog7a3LVdMyUVGcQm5079EyjucdMk0PRd0Bd5oVtGUQKXhkzK9cg9kS2L2tXTJ
+	 kNFyZDb1J8Atp2d2F3s59az+Aie4BuZjmqDrfGH+vmmBmKNQZmLLz2F7nw2njvkFRCNiB
+	 vSUeAh5GYcPQ4u40SzXFnSiwE4foYgmqjC3DOtAWhDbb8Q03q8N3tkjtPkVejXnK7Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798675139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798675140;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ZMXHX4UaAoUdGTBVvBgLxyW/7xtpZjPnivZBqvmScmo=;
-	b=A3s6beEgtEUDtmMulxYv/A0vEyzKFbt+CwSs2Q0UOfTacnZBjdUrga3JIz6WBvAFI7Hq
-	 z2vLEBP389GZbRfu/cCZB8c2RhYOfw/HoD9u8xminfxD24SJEY9N/i2R1hQbIDREe4+XK
-	 acMt0l7iaMwKlydURE7d7vih4uKrLMNM4cW4+0i6wPksate1kyidMUAQYCMSynFDhx7rB
-	 0Oa8nRz6gkzZDDT5F7c79KYgaCe81B9spL3aOv12I3CGKmC06tDst8jHWGAabDki0dvEt
-	 +NDXyuNlBOJYXWR3bx3TbT6/fTrx2tLiZ0sICDxQ1N9+DiaFeVMlDmWFzYJy9tnTbKw==
+	bh=Tz6L1/kmYsHUwGvvn0GHngZDRRu3RdVjPPofa4Npka8=;
+	b=ANe+1JFK11gdbzDH5bZdCVkyZqoyyyPO9hW2WqeXmdzTPo2/Z5fr4GFFrtBNURqU9Ri7
+	 4C/b0Y0QD2pAdowyTxrp4CFzqfgUTxS1oUkx4kJyToJWbzglYHeCSU9ZbSC+uxxn8k/Dv
+	 +4QOa55aFRhcqToiGqblVyDcFWShn23acbJqJJQ6bSUBGfgXiYMl5geLX0vsiNf8Is6Y3
+	 RPqiPu6EGEMvy1YRsPTB82GLiikCRlXWcg5XhRJ3ZWCXv7CzzKGgT1XTTc26+pa5vBEqh
+	 F7s3z/F0ybCSXVGmGUiQIdwX/jMlUYqLpxLdfXk1KvM1TyUVmxDRDWBIFc3YpKIca/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vShme8dr;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aCj7dAMN;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C49F0606A683
-	for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 23:58:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C49F0606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EDF6606A688
+	for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 23:59:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EDF6606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vShme8dr
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-49d05d51553so54160625e9.2
-        for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 15:58:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aCj7dAMN
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdc09f8e68so67115275e9.1
+        for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 15:58:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798675137; x=1799279937; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798675138; x=1799279938; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZMXHX4UaAoUdGTBVvBgLxyW/7xtpZjPnivZBqvmScmo=;
-        b=vShme8drSZwCyB3ms5OxrtA34elfjmacgR6zjzvSo0vAZFjUfrdnw17pPo40Q6rxdC
-         HZ7nT0tgNbZJYwYFVVKlCHSFnX1IJO6kisNX3CDWFqkCX4BcHZfrT0o5SBCnPLMcFk9V
-         eD/IXx3K2HeMtIYvLMBLK97qkgQe7pbeusaeOQMeZh6Ls7gLlVa5aL8wI5rGhBN751ty
-         qxfDeFiAE+7KQ/dlNicK9Ls9YbYGJAG1kAIy8otKCOBfJamzO7LbmLdkmAX6o5uIyuoZ
-         qt2tyzHc7yqxH9pD+E4QXOoePicdb3KI+GWOdDGAJKScCOwiTQl9WJ70H9alxd5AgsE3
-         KJgQ==
+        bh=Tz6L1/kmYsHUwGvvn0GHngZDRRu3RdVjPPofa4Npka8=;
+        b=aCj7dAMN8Hd83skqVu9QWeM+SJsW8VhxwGfodY96YYvkbR+0fbroU2bKw3n40EK1Tx
+         A4pAEMoYT5OJRnurSK50beXhIEfdu1b1LbXjbJoeN7DAflwm9hStghlkEd3bMLbMQkih
+         IsHcMkLVLEOK4JYsjqExhDSfcyEkvnDxCvkKLJ4O0Wro0ku4uGMeqOktxvV00mXQWyZL
+         psziS9NPhUtaL1H6LlvadiN7nevK+KL7a9p10TM0O/XtiVu7WPJyIZOjklhgE33jNMH3
+         ZKCUaT9P5unElZuO0Ti68KJu2Ir2j483E5nsZfCJKumGGW7GCzyc8FAX0G4NThkup6Bq
+         wzIA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798675137; x=1799279937;
+        d=1e100.net; s=20260707; t=1798675138; x=1799279938;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZMXHX4UaAoUdGTBVvBgLxyW/7xtpZjPnivZBqvmScmo=;
-        b=C0PoqhAnLQPBSM+6BTo2Je9uzZN1zYT7ii1qsgDnGg5MZckGk6m8BwWix/uO15/fFg
-         5HFOrxYC9mfwja8S8S/kgdERrVw8z8Cx7TnfsDuPXI+cE2DkcFdNurhv60g7bgJCXCey
-         7VIwcyr4nJCQQE7oApQbfVJGFAJQChaBxIgMtrBwY1r8aMlao29LzkrpeW2HmKd/5Po7
-         XFvxIqPqdZk9Wvd/BIiuNCnHcEJJ6D3KnZzstxQWi5EnD7DSe7+eTznjQf40BlZ9F0IC
-         mENczvEQsJS6D5YK7gfzGyJGt7Rd+wzFy8TsMGsctyWLlqU7Xe1ruh6XBaBALbUH3B4K
-         1HHA==
-X-Gm-Message-State: AB4q+uFFM6SpAy5dOjrUxEZBGlqqxCSffdLBVbcx+5ReFoPMi7w7YYx0
-	Ebn1n7vQnrq1htg8R8epDKL3rpJLAyDU4U6j4UCSUXBW+6d1X06RocEMg3Jv5BhP9ak=
-X-Gm-Gg: AZFdTZfut+CyJ5izZkTP4KR3Oezzd2QvGw42RuWN3y3BKGAljezw2yS+fDxJXGVRzVh
-	grS2FK0X818sT8v4zvpvPActfINeUrAqrI0JIm34H6BLpEffwtRJckwlsbwGHfbexUZzXrt23zU
-	QZoS2/JoIBpw+GsQ72fhUql2uFblb+cdsYJg8iWjzfIxzDPntAI9V4JiDK/s0vnQUh5YBF6BtFU
-	S5ugsTUNKP77tDNqfS4d8wRPkxri13i570tFqSNg6FhJyzCsMT62Z0GyRy9bbmEIwSE/+AMMjt/
-	mn1hh6tAUrHzHwPXJGI3ML/F1SdqjZIIrXUiVlzNY2VDgqNYpu/XHrtgjo/7T96J4y+cBS4+w1H
-	dj0TsO15I8uaiamSVb0BxkCkK3APAk84jaVODjNFUhyhwBFFX2UhzduYAriJl6TJKwXsDcCumZB
-	HbRmJb4OzIiyp4unwnhxso/85A57+rD3Kzc732x0gsrGDc5oXWMNXjUus3/eBN4niwXaP8qIQz4
-	zj/SiAafMDTbKCLJyOUdpbRMNIDyvXZBgZbsus1JDKVEb30Ff4ccZ65exmgVNsuZSEX30oIgjUM
-	JK5eXFQYUTgUWAQIxFZpPUNQXcd6KqQ2um4M2DhUbkAdh4uPJ5uj+Vrk+TxSkhAXh4fXj7an/Rc
-	rH+J4PbSiKX1hveYKcSBEUrgUORhvU/B5MMirVrkB6z9tftz8T563hQ+w+IOyOWIiasaT5tQgkp
-	KQ
-X-Received: by 2002:a05:600c:8716:b0:4bd:bf26:70e1 with SMTP id 5b1f17b1804b1-4bdcf8ddc4fmr431868945e9.28.1798675136968;
-        Wed, 30 Dec 2026 15:58:56 -0800 (PST)
+        bh=Tz6L1/kmYsHUwGvvn0GHngZDRRu3RdVjPPofa4Npka8=;
+        b=AXjh9mj3bkXWuFLC86deC4KIkJeIM/SbaFp19MdkKmljgURUPUgA6QhsiqBhLQT85u
+         pvxHHZtf3zG8FaTdikB6XpMFN9UYv3vAocMf8HypzAT5dl3O8H6Ull/nwYUhJ7zjjYBJ
+         v4tet3bNL8JJPrnPWN7tW2gSg5B6v4oeCLkbFsG52l3a8WLVP4WefC4xUwXGkcA8mdHu
+         NoRUUqbB+a5Ai6jLtfKvYMStgoPVONs1C7VngTZ6gFGRM4tTN3+1eml48ZFXuBin+bks
+         BzV5CfcFKfF4xbwldxgMDbCH3NxymV7zlJZTDTo2WH48SvhErHnoH6YvY29/zw8B7WR6
+         Dhmw==
+X-Gm-Message-State: AB4q+uFZ3ZfmcZuOMWtCT2QANk+jpP631+Q8UENl+EbFrfcOn9V32EFe
+	DP6CQfPQ1s7ZKqMEBxp2/1aH/z0aLFau8cBELPZf9x2Rtbj1gAsJeB9hqOhTG6CLi6Q=
+X-Gm-Gg: AZFdTZcUOQqDnnFVgCAGVzH4JqmI2NE6XomZaExVCXWqNJJcTpLEbSrx1xZAlbT2O0c
+	mc1PVNKq3yNb3mMVtwqZcky5S4EgO/FKwO8nc8D+1dLSd4FhykgRZj8GS3LfirWHUZA0RMm3iXn
+	MgdAkDOzlR8vc2GKwxry0F9qP6DxpMhdFeKtKp4tOVCq7imH6rKmrRxaDOiZR7iABXeN2/QsxiO
+	fwjKG7hMYffMayFw90ySfHoavsiK0mZrJrxieBfKGWYBcOdmUbjNdZsFHRZh+WleHSToNlv2f/C
+	FAGDMJnPz2Zon2ry0K0U+0T6WrQMhyr9uSSEkNe3gaMmC829NbICwhGDgzk8zRCxMm2ZLpUWxHt
+	XNkGQiS0HspvrTa7Efpg6gQR0PEBa5xtiBi0ldFgZCRrxcJnWJFK0qHusi5WlH8K1c7w9ZnGt58
+	g79IKcmp92eMI9ye/Aq6LZ87DBo1dCkgzyj9kZJ7XcsePu1Qp/6bX67HnkKer7M6wv5Mgo0J+kT
+	+Vq2qBDG2yvF0CVKjkj6XEtGw5b60s8tmqv4h2fqoo/r32yPIECm6SsdP7f788gSxk9v/P9w4Ah
+	Drj/FUscscRReIwgIJy4r8ReIu1YnuqpPPpib5WlA5WcGJXs7iilbuNgsfuZE+R3sPGIT7aQfmb
+	3wYk8QuoDifRs+tN9dYnuS4Hl42SznzoV7T4MfwCEbausSUkVXHIAGKJY9KD9I1VyOL480Mz66X
+	w=
+X-Received: by 2002:a05:600c:a06:b0:4bc:8888:bf00 with SMTP id 5b1f17b1804b1-4bdcf8b5dc6mr414100485e9.24.1798675138509;
+        Wed, 30 Dec 2026 15:58:58 -0800 (PST)
 Received: from laptop-noidea.tailb97658.ts.net ([5.253.4.34])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm872603555e9.3.2026.12.30.15.58.55
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm872603555e9.3.2026.12.30.15.58.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 15:58:55 -0800 (PST)
+        Wed, 30 Dec 2026 15:58:57 -0800 (PST)
 From: Juan Gallego Soler <jgallegohijo@gmail.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: Juan Gallego Soler <jgallegohijo@gmail.com>
-Subject: [PATCH BlueZ v2 2/6] shared/gatt-client: Fix canceling long writes
-Date: Thu, 31 Dec 2026 00:56:44 +0100
-Message-ID: <20261230235648.13741-3-jgallegohijo@gmail.com>
+Subject: [PATCH BlueZ v2 3/6] shared/gatt-client: Use Write Long in bt_gatt_client_write_value
+Date: Thu, 31 Dec 2026 00:56:45 +0100
+Message-ID: <20261230235648.13741-4-jgallegohijo@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261230235648.13741-1-jgallegohijo@gmail.com>
 References: <20261221120338.89899-1-jgallegohijo@gmail.com>
@@ -100,90 +100,104 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Canceling a long write that has sent a Prepare Write queues an Execute
-Write to discard the prepared values, but the pending Prepare Write or
-Execute Write response still continues the procedure and calls the
-callback of the canceled request. A caller that reuses its state for a
-new request, as hog does with Set Report, then completes the new
-request with the result of the canceled one. Once the Execute Write
-completes, the queued long writes are not started either.
+A Write Request carries at most ATT_MTU - 3 octets of value, so a longer
+value given to bt_gatt_client_write_value is not written: the request
+is not sent and the write fails. Users such as hog then need to check
+the MTU and switch to bt_gatt_client_write_long_value themselves.
 
-Stop a canceled long write at the next response, start the next queued
-long write once the Execute Write that cancels it completes, and drop
-the reference of a canceled queued long write.
+Write values longer than ATT_MTU - 3 octets with Prepare Write and
+Execute Write in bt_gatt_client_write_value.
 
-Fixes: e4b56a382f6f ("shared/gatt-client: Make long-write cancelable")
 Assisted-by: Claude:claude-opus-5-5
 ---
- src/shared/gatt-client.c | 29 +++++++++++++++++++++++++----
- 1 file changed, 25 insertions(+), 4 deletions(-)
+ src/shared/gatt-client.c | 63 ++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 61 insertions(+), 2 deletions(-)
 
 diff --git a/src/shared/gatt-client.c b/src/shared/gatt-client.c
-index ec9287888..557a99ba0 100644
+index 557a99ba0..2e61d8474 100644
 --- a/src/shared/gatt-client.c
 +++ b/src/shared/gatt-client.c
-@@ -2796,13 +2796,14 @@ static bool match_req_id(const void *a, const void *b)
- 	return req->id == id;
+@@ -3350,6 +3350,56 @@ done:
+ 		op->callback(success, att_ecode, op->user_data);
  }
  
-+static void start_next_long_write(struct bt_gatt_client *client);
++struct write_long_value_op {
++	bt_gatt_client_callback_t callback;
++	void *user_data;
++	bt_gatt_client_destroy_func_t destroy;
++};
 +
- static void cancel_long_write_cb(uint8_t opcode, const void *pdu, uint16_t len,
- 								void *user_data)
++static void write_long_value_cb(bool success, bool reliable_error,
++					uint8_t att_ecode, void *user_data)
++{
++	struct write_long_value_op *op = user_data;
++
++	if (op->callback)
++		op->callback(success, att_ecode, op->user_data);
++}
++
++static void write_long_value_op_free(void *data)
++{
++	struct write_long_value_op *op = data;
++
++	if (op->destroy)
++		op->destroy(op->user_data);
++
++	free(op);
++}
++
++static unsigned int write_long_value(struct bt_gatt_client *client,
++					uint16_t value_handle,
++					const uint8_t *value, uint16_t length,
++					bt_gatt_client_callback_t callback,
++					void *user_data,
++					bt_gatt_client_destroy_func_t destroy)
++{
++	struct write_long_value_op *op;
++	unsigned int id;
++
++	op = new0(struct write_long_value_op, 1);
++	op->callback = callback;
++	op->user_data = user_data;
++	op->destroy = destroy;
++
++	id = bt_gatt_client_write_long_value(client, false, value_handle, 0,
++						value, length,
++						write_long_value_cb, op,
++						write_long_value_op_free);
++	if (!id)
++		free(op);
++
++	return id;
++}
++
+ unsigned int bt_gatt_client_write_value(struct bt_gatt_client *client,
+ 					uint16_t value_handle,
+ 					const uint8_t *value, uint16_t length,
+@@ -3359,12 +3409,21 @@ unsigned int bt_gatt_client_write_value(struct bt_gatt_client *client,
  {
- 	struct bt_gatt_client *client = user_data;
+ 	struct request *req;
+ 	struct write_op *op;
+-	uint8_t *pdu = newa(uint8_t, 2 + length);
+-	struct iovec iov = { pdu, 0 };
++	struct iovec iov = { };
  
--	if (queue_isempty(client->long_write_queue))
--		client->in_long_write = false;
-+	start_next_long_write(client);
- }
- 
- static bool cancel_long_write_req(struct bt_gatt_client *client,
-@@ -2815,8 +2816,14 @@ static bool cancel_long_write_req(struct bt_gatt_client *client,
- 	 * has been sent so far.Let's just remove if from the queue.
- 	 * Otherwise execute write needs to be send.
- 	 */
--	if (!req->att_id)
--		return queue_remove(client->long_write_queue, req);
-+	if (!req->att_id) {
-+		if (!queue_remove(client->long_write_queue, req))
-+			return false;
-+
-+		/* Drop the reference held by the queue */
-+		request_unref(req);
-+		return true;
-+	}
- 
- 	return !!bt_att_send(client->att, BT_ATT_OP_EXEC_WRITE_REQ, &pdu,
- 							sizeof(pdu),
-@@ -3508,6 +3515,13 @@ static void execute_write_cb(uint8_t opcode, const void *pdu, uint16_t length,
- 	bool success = op->success;
- 	uint8_t att_ecode = op->att_ecode;
+ 	if (!client)
+ 		return 0;
  
 +	/*
-+	 * The write has been canceled: the Execute Write sent to cancel it
-+	 * starts the next long write.
++	 * A Write Request carries at most ATT_MTU - 3 octets of value, write
++	 * longer values with Prepare Write and Execute Write.
 +	 */
-+	if (req->removed)
-+		return;
++	if (length > bt_gatt_client_get_mtu(client) - 3)
++		return write_long_value(client, value_handle, value, length,
++						callback, user_data, destroy);
 +
- 	if (opcode == BT_ATT_OP_ERROR_RSP) {
- 		success = false;
- 		att_ecode = process_error(pdu, length);
-@@ -3573,6 +3587,13 @@ static void prepare_write_cb(uint8_t opcode, const void *pdu, uint16_t length,
- 	uint8_t att_ecode = 0;
- 	uint16_t next_index;
++	iov.iov_base = newa(uint8_t, 2 + length);
++
+ 	op = new0(struct write_op, 1);
  
-+	/*
-+	 * The write has been canceled: stop here, the Execute Write sent to
-+	 * cancel it discards the prepared values.
-+	 */
-+	if (req->removed)
-+		return;
-+
- 	if (opcode == BT_ATT_OP_ERROR_RSP) {
- 		success = false;
- 		att_ecode = process_error(pdu, length);
+ 	req = request_create(client);
 -- 
 2.43.0
 
