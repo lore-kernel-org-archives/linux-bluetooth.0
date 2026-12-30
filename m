@@ -1,88 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798632471;
-	b=i5l1gNCutifrEsx1BU4sMf6O3pLD+g10XIc3GbDoahns/IvKSfS4Hg81lSCy1xj1L3uv
-	 l31PilO8/KQ0UHR6BsDIVYsWnNL82yWKXNHV0d5ZQaFxXIhVS+3UTbzpKwhOP7fYddHN2
-	 DZfntfDMr5vambgnts4hMgT0bqNLVCG/IYVZ7fuTu7gz+GYrZqbzkWvqPSDBqXNLpTGql
-	 TZVNw/GKDe/NtnWHGGS7sHzteSYIJUSPnJGjdxyN12v4pSz7EXtG32Q3xbX9iDhvDds4P
-	 4zn7pc/4+0A/ulChWxqX8ePw1Hbwc0o/Ev/hSUd0dhPSopHb4rNcVokNC4CIWlRS+OA==
+	t=1798632472;
+	b=257s+K2O7uBSakyKW3cKyFjeDuFDrhWdN97WguFngThanUzyTUA1Y9tawuCxKCB3uDyt
+	 wZRQFN3yPqQpmtQ9fHVNGghZPQSU+ZioBcnzySq/+vz+/+o0cZj8HNnFjH1qE3gJi1b/q
+	 LTgpJT4SAQhc1D0JF/8QXnnaiSpuP4pl4yujNasu1k2TRPWCykqUeIIOvfcd2grwxAIBQ
+	 RnjrExPKhDXdgKeyUt/ZlYy7B0+8CGCXeL+OmFoPTGBsSnY//SohH/Y9nRZcqHpBfp2rV
+	 E2eiaGjqhY6Ep/G6qsCvKGcj7LdeY2FMuWFefF5v1XdYGIKhPwfXimqiPpztZ94sGgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798632471;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798632472;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=G0L2H32h+lEJr1LNpuvWoFARP1DFp7qlbjnhWWSwkRo=;
-	b=S110nSjWWxpyF+OJ+XuhATSm6+KcwzAcNYgLDvSZ/ozGkQYK9l0P0CaY6OR46cJuTzTa
-	 oLs5y3fejgFDtRjP6RfUQgd4+O3asxeG/pI5BsoxSMsTV9KEH8k1spsVFHJGKAM2h88/i
-	 LSKnB62LP1i2DwQwfr6+oJ5QABxqL8dv4gQVKbPkFwg9LNnqBGcM4qDmf8MKMQJbbFDYE
-	 V8pcCFab7NZipObvjHujiYyvJABsyZOq6K31hSSrHEYG7gkPdrKiG3av5Asad/YuJF2Le
-	 3mpVL9VmWrN4Pnwyp49z1Zr65DS9y3mgcCKPOwmDosFJoyF1XKfrIVFFVxb06ZR1tMA==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yXvWkbUIO3CNUvSUXtl9XFz6bSClRg0SEZoO6eP2Zvs=;
+	b=5IG+okDvqKkYIX0X7TVngiIiASWpJxTzGw+/v7ipWJJZCp4o+4osAVM+8JkW3ZWtAKuu
+	 DR2AHBikEEqQJJkSQseiahZu3i3MsfiCoxbc0vfEzS0EfMqKWljxoX6IKSPj5+OtKAaur
+	 4yIJPlfNFqc683G7G7IKT1yQgeaf9jX/H3rXZ+R9KK75JgpE28Ma9rQNe046uLtQ6dPtf
+	 wOIQlDuLvVoS8w0VsFn0IQAR3NLsnKgHfTSzhH80xkkP3NNq/OpazZmlNtNs9N9M4a0j+
+	 HJn9sj3FBKg08bSjGSWpHpSb7NH7fFIQq4PfIzP5Eq4PxJZMRy79k7enRhCikU07r8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iEzlWyKq;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tmY+ZwSd;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C98606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFDA4606A335
 	for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 12:07:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72C98606A31F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFDA4606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iEzlWyKq
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ef19ad391bso750677f8f.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tmY+ZwSd
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bf45a5ff7aso373085e9.3
         for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 04:07:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798632470; x=1799237270; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G0L2H32h+lEJr1LNpuvWoFARP1DFp7qlbjnhWWSwkRo=;
-        b=iEzlWyKqyaqvqLx6JYlWijMswLupiT0zIB9+2sI1QRFMMxxUBCVLvHUZK71ut1HVJm
-         SmZowYX8FsTelmauaJR0XRkSou1I8NZuS3lmcHUG7zLCso7LQpXLsvwOKjwOabpnU+bl
-         F6TTN1PRO5Ub4TOe1+cFynExRRSjqSGeRnnnWweDczs+PIi+dhwI8lUdoZPI5JVHUq+K
-         w92rQZEOkaX2k9HZV4Zfvddtwqp0t9E7FRA231ZD0vCacALIEWXqswRgcHDD/BOyBTYQ
-         2lwfBfKcmgSlWu7Bv/vO5zA3C1lfOhSM/eBLJ9UoS+zcugdnxq9x5B851Lm1XejZrRx2
-         Ed2w==
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yXvWkbUIO3CNUvSUXtl9XFz6bSClRg0SEZoO6eP2Zvs=;
+        b=tmY+ZwSdQXZXCX1fqhs8AUjtLiDaaSXxB+yZ2hm2WMOnzALC3D/2XgKABNOAxiyFOF
+         kkJLyBvDDyJCFxDV69M6w3oy52RTMakb9PDbL8FkLefhHDHS6JhrDuOG1Io1p0AFniUF
+         jETKYqLcMXbH+X04pUimsK8cdeOe8EtAvpgfPNfqMzGfMtAkfJdQKMwCuP0uu8m2WR5W
+         wbiNzf0j1JVuKgGU1UysaBBn+uCmfMqyE76JE2q5MZeACHKy+QH+ICrqCOVICc12lnY3
+         p9K2YEMZS/9loZ7kQsow/CGh/pyk/xHOklrTMDN/QCBnEICcsw/lCrCSXhBDnurflE/W
+         85hQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798632470; x=1799237270;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=G0L2H32h+lEJr1LNpuvWoFARP1DFp7qlbjnhWWSwkRo=;
-        b=qRHGMIGuiaIrcEcz7Ollndl5CMVsx6l96fOV9+DGfphxRyYPNVU4mGeeNMHedvvMwb
-         UzPRVs0wal2b7KhlnBVouKU26/Y7fX0RCnjj7QMhIrp7fQX/P5UQ3AX0jQm01MJhPIGL
-         D0dfoqE1yyT+/0YIocV7p39n2g4defOhkm86IUOIXSI5M0I2qFGAEFo0L2+KNwm3ZmIH
-         RRghWCIXgBRqh6KwLaAC6PJaAbQNkxA+TYEwe+9b1dgSBXY19qPuoxxYKo/SltndtJo8
-         uC3oOuOYXx3nieFHuPSoXGzo5oz3DTzEY2Xbp0F3/KARmcVjI7jXm2Q/lLoQA23UyJK8
-         nLeA==
-X-Gm-Message-State: AB4q+uEKMes3Dxe8vNxCVlNC3ajE41w+1n+x9mK+LhI3QmuNmB5MZW7R
-	gsCQmX8tPGcKtxFQUQ2e8QVbXqfCK+F4T17z0gobrsneMDY2e0PPXbGCsA4AKw==
-X-Gm-Gg: AZFdTZdH6q+2WAaVg636453DyGbVm/oz51fFB44oMEHTdoFjy5rJhCYvwqiwaHM15Vq
-	Ucp+OOeISkWYB56lqp+5JAf78JwcaGONaoN74QL+SoSDqLTHuychx8EJ3tUFxEnM9fxYs3MoMS2
-	RCMJvexZVARE5Od0q+b1mZoU8/e0tNfsrqTksjOx0kTO199Qeb+UNfAmixpAUHaPDWwgLMwLLQK
-	2ka09NoobzUXqLEVVQnJbktnCe9TwZGPu/oQU4bdlcCdFeONgWzg2QrOosn7gcVnXOAp0Z6Vn7m
-	xE8hwKxgH+FtYpCNtcxdguO0nQh5mYXX5fkmYtoxaNoomtVtF8KvH308vCGmVHebSrsVJwuq8aU
-	2jpjtpJrWi9iF38pVNJzexiv63VcTmSWKXpCJ6MNxFqa+cF7k+HoGt0pBJj/GWWqYjL+yzyPHZp
-	RUQdMTE8RHhKi6aQleIUrcd5geOtj31MigWI8yI5lMVEjQM331Q7+zSxHAoIOJbGHJgvUO8Djop
-	t5EhXPi38RGlqTrcpM/e07WgsRSRpaERjIp+teiFT6ZMhLIXI+EIAyqNvklQq4zjskVaL8d0oV0
-	df5cdDnl7Q5hYJAUXhs97z0rZHezxPqJ2gJndegVy1UzjeUATwQDYKxjzt5OI1REEBTT2GHO9yY
-	=
-X-Received: by 2002:a05:6000:2c0c:b0:4f1:506a:d80d with SMTP id ffacd0b85a97d-4f1506ad9cbmr33712172f8f.1.1798632469479;
-        Wed, 30 Dec 2026 04:07:49 -0800 (PST)
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yXvWkbUIO3CNUvSUXtl9XFz6bSClRg0SEZoO6eP2Zvs=;
+        b=SRF3xywVyWcsYSZaco9bZBwifLs6iPcdQttFscHFzW92A22qadX21/lnWipgjiF2OX
+         861zFSJQGlu7wZE1BH/bKIBxTG6jboX3dLsPWFEOM1mSqUY2mLbOU60dsS0XLsuyc6/X
+         eq4nFRDymV2ax47zE4UFxEuOTkjBun9xOuf4ccmSW8aznnMGm/hV48DR1MO7wE5KYJeV
+         9IvbLfmxGYZevQ4pzcHaiqlt/Ul7WHQPh9gn+/tkOdtflznuH1JHIiHfZiQTG0JaPXQo
+         iGJP28EKnzSGvsHTYjzwpNIn13Ur9LPhIkpJFgDUs9pZ9sdD+IWdVye7u8AnvSluSxj9
+         BhXQ==
+X-Gm-Message-State: AB4q+uHcLWg8VcYIa8S9q4eUDvp+6KJDI6kpN8+rdAAuCexFoslJ3KAy
+	lIt+NUAq/K4E0JOdk5wyZI63Nra+C4d+vOKlKp0n34a21QB0AeZq1bmqNN1rSw==
+X-Gm-Gg: AZFdTZfNNClKL9ZT0upbAgM8Np4gUQ5N3Uu1aWX1DBGIE96aYjmq7m105yBnvNJWeOu
+	vpfQjhunNDfIJ0xzE5a6B1vvp/E+dF8zEhBl4bUNLil/FzqfZRfoRRgHG9dHCAbLzstNdqUjouS
+	nsslraNiVrQctfIWK+D57LcEhpCcj9n5X9uS+R6M5gaT2rCnsKk9v+Aliqjbmt8RcDsxvfiwRQV
+	Z5GCogk8vHphnAdeQLbpLp9arnKzySdIUtNJWRjZzZYAnzMJz9WXTX8GbiwSXKu/i+53nnSIFo5
+	RP40I5LVDES6DYR0BqZz0zd4RxvwNMc7+j4GOEiYUfPa7Fe7xqUDfTC+86vFeXNSUXfsuk7nCAE
+	yh83roCjFWPpOh7AK6aKN5cLVoB8kZmUisy/eNNIWjw8zEbHOJ5a+pFd0/PExnMt4fuhpvmOdaQ
+	LoNXHdjQruCuOU2TSGX3OiWmoGbKH1w652ZKrTarZcqJLkQ7phiuRvlOR74/ANQ8QWYzbGZiy8c
+	MuGUvodmgbclNmxICj1tIX4S4oOHc0ooKCizyErl6/2DQTfbryWPlzgQ3jPsh10MmlsnZqz8zZZ
+	a6slQR7pMFKRcYM29a7UY4ZFlFUObjDaF46/ZadW2UUe20oz9l4a2VBAe/am6KKOlS5HX9MBHH6
+	RHvotDkH8Xu0xClkQTqFx
+X-Received: by 2002:a5d:5d0d:0:b0:4f1:4171:251 with SMTP id ffacd0b85a97d-4f141710428mr36153464f8f.6.1798632470086;
+        Wed, 30 Dec 2026 04:07:50 -0800 (PST)
 Received: from localhost.localdomain ([2001:9e8:b3bc:7f00:2919:6681:3446:5e6e])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effb00e476sm50194183f8f.41.2026.12.30.04.07.48
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effb00e476sm50194183f8f.41.2026.12.30.04.07.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 30 Dec 2026 04:07:49 -0800 (PST)
 From: Roland Schober <rolandschober1968@gmail.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: Roland Schober <rolandschober1968@gmail.com>
-Subject: [RFC PATCH BlueZ 00/10] pa-tester for the periodic advertising sockets
-Date: Wed, 30 Dec 2026 13:07:27 +0100
-Message-ID: <20261230120737.1566024-1-rolandschober1968@gmail.com>
+Subject: [RFC PATCH BlueZ 01/10] monitor: Add PAwR HCI definitions
+Date: Wed, 30 Dec 2026 13:07:28 +0100
+Message-ID: <20261230120737.1566024-2-rolandschober1968@gmail.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261230120737.1566024-1-rolandschober1968@gmail.com>
+References: <20261230120737.1566024-1-rolandschober1968@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -94,57 +98,207 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Luiz,
+Add the commands and events of Periodic Advertising with Responses to
+bt.h, for the emulator. They are those of "monitor: Decode Periodic
+Advertising with Responses", which adds the decoding.
 
-this is the BlueZ side of the periodic advertising sockets (BTPROTO_PA)
-of the kernel [1]: the emulator gets the advertiser commands of Periodic
-Advertising with Responses, and pa-tester has the cases for the socket.
+Assisted-by: Claude:claude-fable-5-2
+---
+ monitor/bt.h | 174 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 174 insertions(+)
 
-It is an RFC, to show how the socket is used: pa-tester needs the
-kernel series, so it cannot pass in the CI before that is applied.
-
- - Patch 1 adds the HCI definitions.
- - Patches 2 to 7 are for the emulator.
- - Patch 8 adds the definitions of the socket.
- - Patch 9 adds pa-tester.
- - Patch 10 lets the two Read Exp Feature cases of mgmt-tester accept
-   the new UUID.
-
-Tested with v9 of the kernel series, under KASAN and KCSAN: all 269
-cases of pa-tester pass, as do the other testers.
-
-[1] https://lore.kernel.org/linux-bluetooth/20261230085422.1462650-1-rolandschober1968@gmail.com/
-
-Thanks,
-Roland
-
-Roland Schober (10):
-  monitor: Add PAwR HCI definitions
-  emulator/btdev: Check the length of PA commands
-  emulator/btdev: Keep the advertising set after a timeout
-  emulator/btdev: Keep advertising sets with PA enabled
-  emulator/btdev: Add PAwR advertiser
-  emulator/btdev: Keep the set of a train non-legacy
-  emulator/btdev: Allow disabling what is disabled
-  lib: Add BTPROTO_PA and PA socket definitions
-  tools: Add pa-tester
-  mgmt-tester: Accept the PA Socket experimental feature
-
- .gitignore                |     1 +
- Makefile.am               |     3 +-
- Makefile.tools            |    11 +
- emulator/btdev.c          |   363 +-
- lib/bluetooth/bluetooth.h |     4 +
- lib/bluetooth/pa.h        |    91 +
- monitor/bt.h              |   174 +
- tools/mgmt-tester.c       |    75 +-
- tools/pa-tester.c         | 13425 ++++++++++++++++++++++++++++++++++++
- 9 files changed, 14127 insertions(+), 20 deletions(-)
- create mode 100644 lib/bluetooth/pa.h
- create mode 100644 tools/pa-tester.c
-
-
-base-commit: 51e6460b50d2d9f83311f35575a42f7e13787cfd
+diff --git a/monitor/bt.h b/monitor/bt.h
+index 0e4746f06..f2fea4615 100644
+--- a/monitor/bt.h
++++ b/monitor/bt.h
+@@ -3032,6 +3032,90 @@ struct bt_hci_rsp_le_read_iso_link_quality {
+ 	uint32_t duplicated_packets;
+ } __packed;
+ 
++#define BT_HCI_CMD_LE_SET_PA_SUBEVENT_DATA	0x2082
++#define BT_HCI_BIT_LE_SET_PA_SUBEVENT_DATA	BT_HCI_CMD_BIT(46, 5)
++struct bt_hci_le_pa_subevent_data {
++	uint8_t  subevent;
++	uint8_t  response_slot_start;
++	uint8_t  response_slot_count;
++	uint8_t  data_len;
++	uint8_t  data[];
++} __packed;
++
++struct bt_hci_cmd_le_set_pa_subevent_data {
++	uint8_t  handle;
++	uint8_t  num_subevents;
++	struct bt_hci_le_pa_subevent_data subevents[];
++} __packed;
++
++struct bt_hci_rsp_le_set_pa_subevent_data {
++	uint8_t  status;
++	uint8_t  handle;
++} __packed;
++
++#define BT_HCI_CMD_LE_SET_PA_RESPONSE_DATA	0x2083
++#define BT_HCI_BIT_LE_SET_PA_RESPONSE_DATA	BT_HCI_CMD_BIT(46, 6)
++struct bt_hci_cmd_le_set_pa_response_data {
++	uint16_t sync_handle;
++	uint16_t request_event;
++	uint8_t  request_subevent;
++	uint8_t  response_subevent;
++	uint8_t  response_slot;
++	uint8_t  data_len;
++	uint8_t  data[];
++} __packed;
++
++struct bt_hci_rsp_le_set_pa_response_data {
++	uint8_t  status;
++	uint16_t sync_handle;
++} __packed;
++
++#define BT_HCI_CMD_LE_SET_PA_SYNC_SUBEVENT	0x2084
++#define BT_HCI_BIT_LE_SET_PA_SYNC_SUBEVENT	BT_HCI_CMD_BIT(46, 7)
++struct bt_hci_cmd_le_set_pa_sync_subevent {
++	uint16_t sync_handle;
++	uint16_t properties;
++	uint8_t  num_subevents;
++	uint8_t  subevents[];
++} __packed;
++
++struct bt_hci_rsp_le_set_pa_sync_subevent {
++	uint8_t  status;
++	uint16_t sync_handle;
++} __packed;
++
++#define BT_HCI_CMD_LE_EXT_CREATE_CONN_V2	0x2085
++#define BT_HCI_BIT_LE_EXT_CREATE_CONN_V2	BT_HCI_CMD_BIT(47, 0)
++struct bt_hci_cmd_le_ext_create_conn_v2 {
++	uint8_t  adv_handle;
++	uint8_t  subevent;
++	uint8_t  filter_policy;
++	uint8_t  own_addr_type;
++	uint8_t  peer_addr_type;
++	uint8_t  peer_addr[6];
++	uint8_t  phys;
++	uint8_t  data[];
++} __packed;
++
++#define BT_HCI_CMD_LE_SET_PA_PARAMS_V2		0x2086
++#define BT_HCI_BIT_LE_SET_PA_PARAMS_V2		BT_HCI_CMD_BIT(47, 1)
++struct bt_hci_cmd_le_set_pa_params_v2 {
++	uint8_t  handle;
++	uint16_t min_interval;
++	uint16_t max_interval;
++	uint16_t properties;
++	uint8_t  num_subevents;
++	uint8_t  subevent_interval;
++	uint8_t  response_slot_delay;
++	uint8_t  response_slot_spacing;
++	uint8_t  num_response_slots;
++} __packed;
++
++struct bt_hci_rsp_le_set_pa_params_v2 {
++	uint8_t  status;
++	uint8_t  handle;
++} __packed;
++
+ #define BT_HCI_CMD_LE_READ_ALL_LOCAL_FEATURES	0x2087
+ #define BT_HCI_BIT_LE_READ_ALL_LOCAL_FEATURES	BT_HCI_CMD_BIT(47, 2)
+ struct bt_hci_rsp_le_read_all_local_features {
+@@ -4373,6 +4457,96 @@ struct bt_hci_evt_le_big_info_adv_report {
+ 	uint8_t  encryption;
+ } __packed;
+ 
++#define BT_HCI_EVT_LE_PA_SYNC_ESTABLISHED_V2	0x24
++struct bt_hci_evt_le_per_sync_established_v2 {
++	uint8_t  status;
++	uint16_t handle;
++	uint8_t  sid;
++	uint8_t  addr_type;
++	uint8_t  addr[6];
++	uint8_t  phy;
++	uint16_t interval;
++	uint8_t  clock_accuracy;
++	uint8_t  num_subevents;
++	uint8_t  subevent_interval;
++	uint8_t  response_slot_delay;
++	uint8_t  response_slot_spacing;
++} __packed;
++
++#define BT_HCI_EVT_LE_PA_REPORT_V2		0x25
++struct bt_hci_le_pa_report_v2 {
++	uint16_t handle;
++	uint8_t  tx_power;
++	int8_t   rssi;
++	uint8_t  cte_type;
++	uint16_t event_counter;
++	uint8_t  subevent;
++	uint8_t  data_status;
++	uint8_t  data_len;
++	uint8_t  data[];
++} __packed;
++
++#define BT_HCI_EVT_LE_PAST_RECEIVED_V2		0x26
++struct bt_hci_evt_le_past_recv_v2 {
++	uint8_t  status;
++	uint16_t handle;
++	uint16_t service_data;
++	uint16_t sync_handle;
++	uint8_t  sid;
++	uint8_t  addr_type;
++	uint8_t  addr[6];
++	uint8_t  phy;
++	uint16_t interval;
++	uint8_t  clock_accuracy;
++	uint8_t  num_subevents;
++	uint8_t  subevent_interval;
++	uint8_t  response_slot_delay;
++	uint8_t  response_slot_spacing;
++} __packed;
++
++#define BT_HCI_EVT_LE_PA_SUBEVENT_DATA_REQUEST	0x27
++struct bt_hci_evt_le_pa_subevent_data_request {
++	uint8_t  handle;
++	uint8_t  subevent_start;
++	uint8_t  subevent_data_count;
++} __packed;
++
++#define BT_HCI_EVT_LE_PA_RESPONSE_REPORT		0x28
++struct bt_hci_le_pa_response {
++	int8_t   tx_power;
++	int8_t   rssi;
++	uint8_t  cte_type;
++	uint8_t  response_slot;
++	uint8_t  data_status;
++	uint8_t  data_len;
++	uint8_t  data[];
++} __packed;
++
++struct bt_hci_evt_le_pa_response_report {
++	uint8_t  handle;
++	uint8_t  subevent;
++	uint8_t  tx_status;
++	uint8_t  num_responses;
++	struct bt_hci_le_pa_response responses[];
++} __packed;
++
++#define BT_HCI_EVT_LE_ENHANCED_CONN_COMPLETE_V2	0x29
++struct bt_hci_evt_le_enhanced_conn_complete_v2 {
++	uint8_t  status;
++	uint16_t handle;
++	uint8_t  role;
++	uint8_t  peer_addr_type;
++	uint8_t  peer_addr[6];
++	uint8_t  local_rpa[6];
++	uint8_t  peer_rpa[6];
++	uint16_t interval;
++	uint16_t latency;
++	uint16_t supv_timeout;
++	uint8_t  clock_accuracy;
++	uint8_t  adv_handle;
++	uint16_t sync_handle;
++} __packed;
++
+ #define BT_HCI_EVT_LE_READ_ALL_REMOTE_FEATURES_COMPLETE	0x2B
+ struct bt_hci_evt_le_read_all_remote_features_complete {
+ 	uint8_t  status;
 -- 
 2.47.3
 
