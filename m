@@ -1,85 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798672795;
-	b=IWczmIIj5wtnveSapivpT15cZjs2GOXllQDS2/I9Aqqyjrak9PISx0HHNZ9HAp0wK18w
-	 mULsaZ31kP/8ulv1Lu/lfkaJtpcB1+EyRxjUWIyVvPoov1hf0PGBMjJrdD/ug5AWPhbFh
-	 wXK0tSuOV6OybrfM0pFD5ntKpg2uiTJ9BOLVGRO0wis0QQ5e4KX9kDWuLTy/c0YiVJ3Qr
-	 rGTp3IWj8FyApgkMHprgJi6DKpq11t5VJE/X0HWQUJE3t4MQQa6vdqPAApUkTf60F1vkR
-	 jCKm/NuEOPbACEPLETjlBUZ0rTBqpNFembY3AgoFybiTzoy+Ob4UIZ9s7S0EIzIKpAg==
+	t=1798675137;
+	b=L9kvegiV7ThEyDglpf/jOO8QPtoQPxG2/11Pje6q7lMoCQWvQXq5JV7twwSmFPKLLrtM
+	 gxOwK9HXq4suef9W1SzrPfH1mlCtnYap3YjpvHCWUDig63yZD91iiNCc2uM35PDOmunGr
+	 0aSUV0jaOzmMcbXej26fl+sxnchma8D9kAHLiPfKt62j5Yc4P+rRN282l+QoyQKN5HdBS
+	 7bbfslKrjt7cTu4xUDkQlcPGZ0Q5iAsNJLrozynSY5uObqGVvIY1iYDvxExWrOWnJ0tDE
+	 P8CqwDOY5Vutbfr8knaiDGO/EKLpt8veU/FDvzA8mbsCsfuV4QDKYjvCWzeUq7s7m/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798672795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798675137;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:From:To:
-	 Date:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:Cc;
-	bh=YUhI0bTYq9sr7XH/4VWNgOu+YZa3c5hF5b6vOILo1yM=;
-	b=uwyXtTbdyQz69W5IQUf8V/LqQuGKvqUaE4Gx2JdQNMW5vr1V7Fqj0ALcqf/sLu0jRtG+
-	 UBpXb6uAEHbMbIZgAJn0wSCMSz1XdN3UOueeW4HOlmhfn950dAgu2jEcno6+BsOhiiUQN
-	 k7rJ/qdA402OVv5GOYIj06VsHnzjTFHmpTX7oDlzyPaxR0DrOuOqAFYJ85fB31vNaZQl3
-	 5k02/yAkkuY0YuxwTuTzm4wX7EtJy/8/CUK18dfhh0TJbkyQRUPftlEr2R2FZ+3JzQwW7
-	 ckQbbQ64TBI37g79sj8eIb8iwIft5IfTk5GwXRTwWOoy8F74QA1RnwwXPMtQhZ+8rZw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5yDH65lrUJH35Zv2mANqrr03pz+Rjcd3FPUD1qVEZII=;
+	b=PCKziQwfUcxZXTz6SaNbW9Vl5Grqjg16rzQx7jxz42sQUaYYhN29T6WTeSh9nLY7C7UN
+	 47RMHVGV2lsq1b/B8xlrQ61ACswrU2A8Ry8+UkYIKh1PMLhtAnzPXguuHzQaYqBxFbEzr
+	 OhUXljfOrZHexHNP0SlRGUhuXtS+11t0wzoPcZAhsTLWsOHei4HDVJl1G8StS24fuuF4B
+	 s1xf+y69TFlDQrXDmBG6nX9itBCSkS/wo5qQK8aqGsX8iclLllMAVhsmlCEvclJ8r1LBd
+	 k2+Tjcl5ltFio7aHGBbzN25qHqiGQVjCeG0a6FppjPFoLiHBgQ0Wiw38Ctz/sJjHyiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FW7hCWkt;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oas9hIby;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43466606A31F
-	for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 23:19:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43466606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95E3F606A31F
+	for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 23:58:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95E3F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FW7hCWkt
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bf4602d727so6139875e9.0
-        for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 15:19:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oas9hIby
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so52643095e9.2
+        for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 15:58:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798672794; x=1799277594; darn=vger.kernel.org;
-        h=cc:subject:content-transfer-encoding:content-type:mime-version:date
-         :to:from:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YUhI0bTYq9sr7XH/4VWNgOu+YZa3c5hF5b6vOILo1yM=;
-        b=FW7hCWktyc/fLhQokcV/W79mPcyU6ChTbmj9Uj6PAlwq1q81Zrg3T9UCOYl0eJ14Yj
-         jW9Et/y3v7oIvr3qVmkO02uxVNvLaIumAAZXNxrWQUFvmikz0Po7LXWC+JVdZHEnk7Fx
-         I/0qxD33s+igtJsVuse+jBd5zuVQQX8wQ3F9W2vLI9TREcwyy5+8ExwZdth44WHwmDIk
-         ivquTZXdYTRcF/jz2Q0/eRuPp99vRgbTsWy9AzqClIWRCxYkpNlMo8+bZ0h2L1QkT3lk
-         CY7bZ1ulybbS1/L+G0WsOdII5HU8WcPXVwtMsuupbCN4sVfAn9fqAhjNpIfXkR3Iz312
-         9xsw==
+        d=gmail.com; s=20260707; t=1798675135; x=1799279935; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5yDH65lrUJH35Zv2mANqrr03pz+Rjcd3FPUD1qVEZII=;
+        b=oas9hIbyJJyGqOWmrVVM9rHzzpgp2E9G5vahBxEeVlNinX3noDLVOFtFGXeehA70CM
+         ntw6wZJfVAt2QzIoxyyGlNL12tD8WKm73qUZo0iOj4/1qlcVMtVujJ4m0bY7bUUzCKdg
+         47fJNOfpfUxy+8zpq4kzUVpMefwLzb7iBs0XfylnAxrKaU2kpxCmPZf/1LnUfEOfQnH8
+         tG15h62a3b61NdTDDmb1AKvpcTbJd1+vEgmSCXPR+H7Tz0Jp2RhdQZgc2Z1me7pxIwLX
+         mUkrDujaIeZmiweKksDwzdJZvb/2Q+cBrnxXXf2WGR7qNlcuNltCrXlp54jhOFnE2b2P
+         c7Vw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798672794; x=1799277594;
-        h=cc:subject:content-transfer-encoding:content-type:mime-version:date
-         :to:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YUhI0bTYq9sr7XH/4VWNgOu+YZa3c5hF5b6vOILo1yM=;
-        b=mXOVfv0SdgCX21LzRGWW8idddzZfRFrtUR3+gmGrRjdR3E2P6YzG3XWVahEDkTwLww
-         bTItSsFWwImpP/chI0x2jm8L1jaLgJydfCh5Zr6OMkhCv1Q0dLxzzjnxExvYzrAlql0+
-         WRYIhU0hCCqdTuDY1SbwgkQbud1+veYqJUnjuuT1yUcoYDU/ZUhTTLv+rnJUm/suZVTI
-         yUsMaHWDEPILXE6LL+0hmk1SABjwpkOimVjLgT0ZCyoduGWXeSK38TKsQH7W5+SI9L60
-         URO29A5fvhiMm14p4tMV4MFcMecRdYbJNKp8lTK1jelx66+OXvyFKP+txUBrLsztW82l
-         jrIA==
-X-Gm-Message-State: AB4q+uF3gKkEIrkhrtut1E0eQFfEQv+kg8hBSSqBmAN955hznIdeGgI+
-	y55++iblvwjIlwFN0osLFLncg+0k3NhoGQ+eqOzn7yNhirT5DgylOi7q
-X-Gm-Gg: AZFdTZeaAqzwlWs1ZxMzWHvpcB6EyL1q5HYTagiXi9T5aQycM3m4btXq21XSHMsa/BH
-	IstbJMg0DUdHY83qXL1YSbx3BgQjeGrsAzcffGqrkOzlOms2yo+pdPTnQMmlPi1tekBpNBTwJfo
-	kTAfyPRllw2B90a7xjXqO4FFH/Enl9FrMvy3AbORHZ0o7FcmMGVkm3eyuQZ2YrN++dX+IjmQ4Ub
-	7U9w52bZ2c2V6I9ubPIh+/f01KztWoM+BskeXcgSgjz7PvBLf425tYPR342tTylQyU12NpAddqe
-	ytlTb53/HjfgTTyPuH0Bv5LWq9WfTgizczE8AJNSfTbD6jXXHLtN1YeNHAFyn7PPLiL/GpdOunY
-	/lEUWdQRKp+GXln3YJqQC2LYj+RJ59I4ZbNCHvd1+pHlvRT0NKy4znf93rpW/9QLSnPMhLkuibh
-	X3irX/J6ixWF3rDWdJkWSrGQ0x6YUBOaqMatcOTI8WVfAAShFxC1gqSZySOiv1dwmQ4ZKxCrh1v
-	bd8YW0lKMcTEuD04YxPs7F+nIA0VHdOZl+6mpBCtNYR0W/MN+Iq1I6IJwXd8USZzzcRkJWNfUVl
-	+MDKnQAhS5qCm8xKl92F2dYXfISVnB3/DKdxJYhm71R1gLDa
-X-Received: by 2002:a05:600c:4688:b0:4bd:b787:3d6c with SMTP id 5b1f17b1804b1-4bdcf8c0d86mr459690775e9.12.1798672793527;
-        Wed, 30 Dec 2026 15:19:53 -0800 (PST)
-Received: from letter ([2a02:2f09:3912:2d00:dec6:f0fc:757:72ea])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm879548985e9.14.2026.12.30.15.19.52
+        d=1e100.net; s=20260707; t=1798675135; x=1799279935;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5yDH65lrUJH35Zv2mANqrr03pz+Rjcd3FPUD1qVEZII=;
+        b=hcY3vz25pZNnbYqVwCagZ1jrLbmcNzaEMLNXG7TFU85BHrgLPnIVbpTIWrX7HfR0uI
+         CBRooGEFLItj1qsk1GL5VK+EpOp2QbDdrJyZ6q44+6VJcRDxtOHBFc7hR0T8JwyDr2UP
+         nPksL2QTLx7EJeG08Ekf4S6EzJIK+ihBDbR9zZMR8NNQUQvtuCGuH7S/dz+F4cLkaFcz
+         IEVzFOm00FKSX1QPU25IuaLDso/WEqdElcXoTGy2Khx/QCHCC5YNMz1TYStO/nqACX6S
+         8jQCGzuNNBKT4PY4cxULSB91e/KDRZ3MYEAqX8hrOv2CghiL3B2iZeTNELFAlwxsZf+l
+         LzSA==
+X-Gm-Message-State: AB4q+uHJrK5tMQ7XS/Szjcn8JWfkxc9Xf+RxV1gSuuiHT19QZh9TAlxP
+	6dC+jOMFckPZEG4C6WlOU4m+b4tfqvxLVR0k9p6/QmV2fiMVXw8+xAaZheK6lpUokeE=
+X-Gm-Gg: AZFdTZdT+j9cRlva2ArfbNpIg8u3QD/y4+sFcQi1lwMtmTrb19zLlXGY23Z/H3xHzuD
+	//k6gNH61vSDj4w06qgIKHeQoUVkt44ki6SwTKl2/+gcqEvARhVbpcn3mr92XIBAMSTeqCrgs4M
+	owLGZ4lv6JdXkW1zUWnzdJLmkLm84OkLifD2b9L0GKEHbgqXjS8EFsMQ1foL4US645hmMg/WkWO
+	6bvvWOEg4Cevmc+VugNt6OtBh3XrNiNmDKVhPlZSMl6RtRgOPxEQRitdrarZSwaqTPV2AFGDsfN
+	2qysj4PYI3WmfL+IveEl5kHtcZqkYQRC72QwvHmwD9CvcMbwhUOUCWcY7DKt+uVIbH3CRKK2rA2
+	Fn2eozaw85uD+kvDvFF+KW4IeHyEqf9xpiIaN0Gn3Wf0CFcUxfeHcI4liOuazmWMf5f9BvZ5o+2
+	/wTjglGajvCyzYKO+Rr9aWcGeGUWLBKfBTaW1TgNNAuvOdiJdBctvs2QXsTILO2T+bRfCRVCT8t
+	NdoFR/3l1SH6sH2ASHBFh2U0xY9QOzIVs4rD0f6EWUe04U5cRdVPXB6GYWBMLnA2JJjCDgCuNri
+	XVKLMHTGVLj3VK3vWUAgejj/FbKlFheqln1QK6q7ylTc/ssSClx1RU7/wBQtxmndNOWvuCVM5rN
+	QQ8a5OYpgmakCYgzjs+pmg1HISLfMkjMELOMD2GbmjYHzG4VqvNQ6lg==
+X-Received: by 2002:a05:600c:3e0b:b0:4bd:d16d:70c0 with SMTP id 5b1f17b1804b1-4bdd16d74d2mr445695035e9.1.1798675134708;
+        Wed, 30 Dec 2026 15:58:54 -0800 (PST)
+Received: from laptop-noidea.tailb97658.ts.net ([5.253.4.34])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm872603555e9.3.2026.12.30.15.58.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 15:19:53 -0800 (PST)
-Message-ID: <6b359199.0aa58186.37a650.f65d@mx.google.com>
-From: Rio <caffeinelobby@gmail.com>
+        Wed, 30 Dec 2026 15:58:54 -0800 (PST)
+From: Juan Gallego Soler <jgallegohijo@gmail.com>
 To: linux-bluetooth@vger.kernel.org
-Date: Thu, 31 Dec 2026 01:19:52 +0200
+Cc: Juan Gallego Soler <jgallegohijo@gmail.com>
+Subject: [PATCH BlueZ v2 0/6] Use Write Long for long values in bt_gatt_client_write_value
+Date: Thu, 31 Dec 2026 00:56:42 +0100
+Message-ID: <20261230235648.13741-1-jgallegohijo@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261221120338.89899-1-jgallegohijo@gmail.com>
+References: <20261221120338.89899-1-jgallegohijo@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,52 +96,48 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
-Subject: [PATCH] Bluetooth: btusb: Don't ask an AR3012's second interface for its version
-Cc: Marcel Holtmann <marcel@holtmann.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, linux-kernel@vger.kernel.org
 
-If the firmware of an AR3012 isn't loaded yet, ath3k takes its first
-interface, loads the firmware and switches the device over. The device
-then answers nothing until it reconnects. The second interface is probed
-next, still with the old descriptor, and btusb_qca_need_patch() asks the
-device for its version. The request times out after 5 seconds:
+A Write Request carries at most ATT_MTU - 3 octets of value, so hog
+fails to write longer Report values since the move to bt_gatt_client.
+The setup of the Apple Pencil (1st generation) includes a 22 octet
+Feature Report at an ATT_MTU of 23.
 
-	Bluetooth: hci0: Failed to access otp area (-110)
+As suggested in the v1 review, bt_gatt_client_write_value now switches
+to Prepare Write and Execute Write when the value does not fit in a
+Write Request, so hog needs no change for it.
 
-With both drivers built in, the boot waits for this before it mounts the
-root.
+The Copilot review of v1 found issues in the existing long write code
+of bt_gatt_client, which hog now relies on: a queued long write never
+starts, and a canceled long write still completes, with the callback of
+the canceled request. Patches 1 and 2 fix them. Patch 4 fixes hog
+reporting success to uHID when a request fails without an ATT error
+code.
 
-btusb claims the other interfaces together with the first one, so only
-the first one has to be asked.
+v2:
+- Move the MTU check to bt_gatt_client_write_value (Luiz)
+- Fix starting queued long writes and canceling long writes in
+  bt_gatt_client (Copilot review)
+- Reply EIO for failed Get/Set Report without an ATT error code
+  (Copilot review)
+- Add test-gatt tests for the above
 
-Tested on a Lenovo B50-70, whose AR3012 is 0cf3:3004: the timeout is
-gone, and Bluetooth works as before.
+v1: https://lore.kernel.org/linux-bluetooth/20261221120338.89899-1-jgallegohijo@gmail.com/
 
-Fixes: 803cdb8ce584 ("Bluetooth: btusb: Apply QCA Rome patches for some ATH3012 models")
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Rio Abaco <caffeinelobby@gmail.com>
----
- drivers/bluetooth/btusb_main.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Juan Gallego Soler (6):
+  shared/gatt-client: Fix starting queued long writes
+  shared/gatt-client: Fix canceling long writes
+  shared/gatt-client: Use Write Long in bt_gatt_client_write_value
+  shared/hog: Don't report success for failed Get/Set Report
+  unit/test-gatt: Add long write robustness tests
+  unit/test-hog: Add long Report value write tests
 
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index 95398e2ca..faa169178 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -4417,10 +4417,13 @@ static int btusb_probe(struct usb_interface *intf,
- 		struct usb_device *udev = interface_to_usbdev(intf);
- 
- 		/* Old firmware would otherwise let ath3k driver load
--		 * patch and sysconfig files
-+		 * patch and sysconfig files. The other interfaces are
-+		 * claimed with the first, and are not asked: ath3k may
-+		 * have just loaded the firmware, and the device then
-+		 * answers nothing until it reconnects.
- 		 */
- 		if (le16_to_cpu(udev->descriptor.bcdDevice) <= 0x0001 &&
--		    !btusb_qca_need_patch(udev))
-+		    (ifnum_base || !btusb_qca_need_patch(udev)))
- 			return -ENODEV;
- 	}
- 
+ src/shared/gatt-client.c | 109 ++++++++++++++++++++++++++--
+ src/shared/hog.c         |  11 ++-
+ unit/test-gatt.c         | 153 +++++++++++++++++++++++++++++++++++++++
+ unit/test-hog.c          |  62 +++++++++++++++-
+ 4 files changed, 321 insertions(+), 14 deletions(-)
+
+-- 
+2.43.0
+
