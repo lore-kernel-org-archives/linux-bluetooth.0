@@ -1,92 +1,43 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.106.246.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620881;
-	b=4QDmRmeVnY0cRq2CKpJhaiQRV+rBLClY5CZQCABrhiTyb5o0GvGDItoUUDJ597d6O5Ja
-	 5HjN7v20Q/KNCiA9Q/HxzLpKkmz8O/y1jDb5jCXD1Eq2QhzboiWPQHVDNKS8K7s+xtZzj
-	 8FJna/2kQns+tyrRbBKzgNZEey8wMWeedFRQKVIKZL6ZI7nwNIx6HqitFZb/ccdC9y/9i
-	 sElEGt1d74ruMz29RsESL8C4vAGWsx8jOFgybw0JoTT4uCkoeCZ3sYAHRfqlvabSMnYEc
-	 UXwKk4AJgPlSNcWWhCeNzN3KICBGh2O53ze/MGSqL9J5AHnVNDYBqD7fssQQYWA/kvA==
+	t=1798623841;
+	b=26BOMC3lsrV6yOJVRqIniQD0QDoMgBGFxYdAhdYfjudJs4wpe1k7iTTGSnyzy2FAAfy9
+	 +dnW3Zyy8HlVK6TkH2vFnrpqKq6nkgFKtd5ZJ2J1U30HNEYxQMTr8l5mSMPZAz8Q/inWL
+	 hFU3X1w75GNCPVNT5zmX06XvOyuGhVxZGAL13G1GQCcNJz8iOQ25oFDir25RvYJnVU7vd
+	 QSbEi/KQeuyZgjaS0gZcHEz7MBdzeGnSkRHrXX/uxdvT1GY6JgLgB4Vgds2n0hl5dy/Fv
+	 NOFTf941I9EImYiFH3x2dv/VeuevMoX7J2LdkeyEVQTvqRk2/z++bmT/vzTk2xPZnMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620881;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=QzQrhyO15GrlQcBjGu6Ff1/s5t/8yS90PgP7HaXB3Mk=;
-	b=DeB4A3tnQgMGWmqEg1eHOfzqbBDN/sF13CPL1IYMLOP1PASNFpnsME6Vzqam4BaRlcQf
-	 Rd+esxW9msec4IMk/zwQ6dTUyXlGRNBN0bgmc773DkjjLIlX0BFq79d8V6oZkspLW3j0q
-	 i4Og8B8Kf3/JN6Vsa1i0jR+C1WfbbySvLxUg6cM/bPB24CuyQ/o9KDVNhsSwceQmurdAA
-	 sSQ1PpP+fyCb3nNJ98diYZHl296Gvbe/UMJmY/g1V27NDSVw9j4zyWvHqnvHiCUkGHeny
-	 l6h7t/noJ22LfwV1DQICSA1Oei+s07BqbezPacGXLJ4BNI/Cf9MZTrS0kW3U4I0e7AQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798623841;
+	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=cQopXlLU0KM5WiINVOFjhMPCAvSHYWuMQheQ9A2rZrs=;
+	b=U7ilzWF51+7ouJCcDjEfHvnY5OqJXUCugBL14V1wxVHGnYUczPcgFuHDz5IYoIN1y/wY
+	 vWMuYOXP6i97UR0yOdGUQb+mri2XqFqiq7oMH6ybSE/Gf3BUURfv7dP75fJf6b2Ky+k57
+	 yc+5VWXzHsLImvK0PNkeQq36SZy5PECLMN44/N7HMM0od6YiCTRdkaqOch77WY7/fTtFF
+	 X34GqMkRpP+1DbliOTP4j5xH2NpmkK+QgFGCQIz1wkwji2VfdTsk0APU5PWLaBbBxHZuG
+	 a/kTpoWdKbO7Elf0Xmo2XBfbq7OQzcjcfsTrz7sAzyc/Bcqw6T4DG65g5XEZBNmS7SA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=grE91V1h;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	arc=none smtp.remote-ip=64.106.246.77
+Received: from mailsc.amlogic.com (unknown [64.106.246.77])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FBF8606A68B
-	for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 08:54:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FBF8606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=grE91V1h
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f076c2b102so606783f8f.1
-        for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 00:54:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798620879; x=1799225679; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QzQrhyO15GrlQcBjGu6Ff1/s5t/8yS90PgP7HaXB3Mk=;
-        b=grE91V1hsX7hGzpAgGo+88tP06JxtNnRiFXVFk0S6OaSlWZo5liNxlatFXD7IgA8F3
-         jAvECmuI/Juq5IqU4Ocp95hT85pB7zl21VDbjeA8gdj6//G/KJAMdnYvodK7NKEjHL+e
-         tbCz4SX2ZWcEgDF1Iy8dXYMfyTNoerr1gPVBZ+vZxk7MvtdjxEg9AjZWXlBJfhqWxhUf
-         XpJGjrh4fX00dAMjk9UP1I1A8hAbYDAMOggqgDL4ojyX1fvesqU2jAkDVCzkPwc5RDeB
-         6lzJn430lyyTPz/9uv+R193uBbqisBBUIbqCzSvkm5fsmnj/+fEQHAsaDCo7v/1YLTcm
-         lXpA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798620879; x=1799225679;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QzQrhyO15GrlQcBjGu6Ff1/s5t/8yS90PgP7HaXB3Mk=;
-        b=QYAAaGfbGUVgB8rTQHWkgiFWtV34bow2hFA2T/DwtRaJTFtCIRj6QUOQy6Jlqze+bE
-         9TQ9FgaiVyfF3rV4NACXGexnEpFtj0nzIlxpfSbHm8sHaZjGTSS/YQshd9NIxhN05mAo
-         1BMK+U76Vlku1COxzg7l17FSGsvH+S2UsN2SYMB06zARlrNr4CExQ/S/8MX62huGvD+9
-         jY4iTfVkNTpyEcy09ApsNZPh6qFgXqYi/Fdgfu588N6lVX/qTMbtSP4/Ed/5w5AYrYYS
-         GcCzGgUEnmeS0eQYaAptzhhhQtis6UsxgmcT9Z6ZkzdfeMPlMOUMsK3v7fvVV+3XJ+cI
-         3WYA==
-X-Gm-Message-State: AB4q+uFPmV7Eymx5GtJ3lJgNCxDjXmyl9LmoylfO+orwx/neJk1mvmXW
-	3XMcI/BbLx/kz4B9ORPINuoPhOsqi2bzZSdztLKQ73Bx8CtMsyTLFQya51hPHQ==
-X-Gm-Gg: AZFdTZeZQy2zKSETP3FVSMJlJaabhGId4EuAZJ2UomRY9uTCCWS/PTMTH3bgzyv/Yuj
-	1m5/SDVDkLPuVENf43wkZUz0WFWD2OM7Ycs54yXfq4OUt4F84FgfpgP9ZZheOt/P/5p1/onJCKf
-	SNXdL7uEqgf30ccQ9vc66Mllqr09MpNIGcNF1GjxqESf3vLTfofHnX84/x+17wlAv/kXLsb5LNr
-	FIBgp5G4Wa3IsfNEQdj5Tb6Om5xoOjEeH720Z3VYb2O7jLjMXE6CJBPAvcwmxiJnOPKbH9EuERm
-	vQprj3EOMX/AIVKmpHHG8IZy7fOwFeq+HtPuEF8kTUiKoEeI1phIBNf3tUPi51hUopypgvHbAC2
-	6g4CLXaKSIBPlI0mk6+mOXl5kW/f9ygR9hqRFWwtF3CHlBk6FR8Q5urlxsnsjgVx8dL7Xn1TKVb
-	H9PfAvERz2mLVyzBlD7lcs+QdJ4a0MIlx4/+CimxKxKxw5zfs/otii0IOh4r7t74AmaduxZy19O
-	1VZ/ymVL8vj6voVlHBKB6K/8INwxjH4w1QjtwfBTv4lxMu3K0YBqMdhYU4S12SjEqkzFP5UpA2r
-	SWDIvaTLojCpB0Kjxtmh4plUPmjEq2hieGhEkm3rfw9+zHHa3zfBkQpnUmtD5AY8UYdEN9pAO+Y
-	=
-X-Received: by 2002:a5d:59c2:0:b0:4ef:d9c8:f7ae with SMTP id ffacd0b85a97d-4effb6216bfmr39509016f8f.0.1798620878539;
-        Wed, 30 Dec 2026 00:54:38 -0800 (PST)
-Received: from localhost.localdomain ([2001:9e8:b3bc:7f00:2919:6681:3446:5e6e])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f01653ea71sm52831309f8f.13.2026.12.30.00.54.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 00:54:38 -0800 (PST)
-From: Roland Schober <rolandschober1968@gmail.com>
-To: linux-bluetooth@vger.kernel.org
-Cc: Roland Schober <rolandschober1968@gmail.com>
-Subject: [RFC PATCH v9 5/6] Bluetooth: PA: Add Periodic Advertising with Responses
-Date: Wed, 30 Dec 2026 09:54:21 +0100
-Message-ID: <20261230085422.1462650-6-rolandschober1968@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261230085422.1462650-1-rolandschober1968@gmail.com>
-References: <20261230085422.1462650-1-rolandschober1968@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FAF8606A698;
+	Wed, 30 Dec 2026 09:44:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FAF8606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+Received: from [127.0.1.1] (10.98.11.201) by mailsc.amlogic.com (10.8.11.35)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 30 Dec
+ 2026 01:43:58 -0800
+From: Ye He <ye.he@amlogic.com>
+Date: Wed, 30 Dec 2026 17:43:53 +0800
+Subject: [PATCH 1/5] Bluetooth: hci_aml: move TCI operation parameters into
+ device data
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -96,626 +47,262 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261230-bt-aml-w165s1-full-v1-1-1d9da20034c4@amlogic.com>
+References: <20261230-bt-aml-w165s1-full-v1-0-1d9da20034c4@amlogic.com>
+In-Reply-To: <20261230-bt-aml-w165s1-full-v1-0-1d9da20034c4@amlogic.com>
+To: Marcel Holtmann <marcel@holtmann.org>, Luiz Augusto von Dentz
+	<luiz.dentz@gmail.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+CC: <linux-bluetooth@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<devicetree@vger.kernel.org>, Ye He <ye.he@amlogic.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798623836; l=7909;
+ i=ye.he@amlogic.com; s=20250225; h=from:subject:message-id;
+ bh=AT+ljPuw+CSdaW5ZtCX2IgBaoD31ltbI3hk4E+yUjzk=;
+ b=gGBBa5PCuOTM+P2gvRuadPzTWaNFWS0ljSrFBkUEq5uZTufo27MTd05iP39SwgDHNWuAAMlsc
+ 5lEqmCcvs+gC7ODmF+HXJ3fM+wdKE15BW1R5yniHgzCS5ayT3awzCBX
+X-Developer-Key: i=ye.he@amlogic.com; a=ed25519;
+ pk=hiK/p0mkXYSkX8Ooa496DfgjnbtdcyXSPFwK2LN49CE=
+X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
+ (10.8.11.35)
 
-With a number of subevents in BT_PA_PARAMS, the train of a PA socket is
-Periodic Advertising with Responses (PAwR): the controller has to
-support the PAwR advertiser feature, and the train is started with
-LE Set Periodic Advertising Parameters [v2]. The controller checks the
-parameters of the subevents; only their number is checked before.
+Different Amlogic Bluetooth chips use different TCI register addresses
+and operation parameters. Move the hardcoded TCI addresses and
+parameters into per-device data (struct aml_tci_data) so that new
+chips can supply their own values.
 
-Such a train exchanges messages with its controller over the socket:
+No functional change intended.
 
-  recvmsg()   one event of the controller, as its parameters with a
-              type in the place of the advertising handle:
-              BT_PA_SUBEVENT_DATA_REQ   the controller asks for the data
-                                        of a range of subevents
-              BT_PA_RESPONSE_REPORT     the responses received in the
-                                        response slots of a subevent
-  sendmsg()   the data of subevents, as the parameters of LE Set
-              Periodic Advertising Subevent Data without the handle
-
-recvmsg() fails with -ENOTCONN until the train has started, since its
-parameters may change until then, and an event which the controller sends
-before that is dropped: it may ask for subevent data as soon as the train
-runs, which is before the socket is connected. After the end of the train
-recvmsg() returns the error of the socket first, unless it was read
-already; a call during which the train ends may fail with -ENOTCONN, and
-the next one returns the error. What the socket has received stays
-readable after that, and then recvmsg() fails with -ENOTCONN again, also
-if it does not wait. A train without subevents has no events: recvmsg()
-fails with -EOPNOTSUPP there, and an event of the controller for it is
-dropped. sendmsg() looks at the number of subevents only after the train
-has started, when it does not change anymore.
-
-The two LE events are enabled if the controller supports the PAwR
-advertiser feature. No other user of the stack creates a train with
-subevents, so they are only sent for the train of a PA socket. A
-message which does not fit the receive buffer of the socket is dropped.
-
-The data of subevents is checked before it is queued: 1 to 15
-subevents which one command takes, each of them a subevent of the train
-with its response slots, if it has any, within those of the train, and
-nothing behind the last one. What was asked for is not tracked: the
-controller refuses data for a subevent it has not requested.
-
-The command is queued with hci_cmd_sync_queue(), as the periodic
-advertising data of a train without subevents is, one message of a
-socket at a time. The controller wants the data within its lead time, a
-few tens of milliseconds before the subevent. Behind a command which
-waits for an event, such as LE Create Connection, the data can be late:
-the controller refuses it then and the subevent is sent without data, or
-takes it for a newer request for the same subevent. The wait can be as
-long as a connection attempt, 20 seconds. sendmsg() blocks or fails with
--EAGAIN until the queued message has been sent, so it cannot be replaced
-by a newer one.
-
-A refusal is what the controller does with late data, so the command is
-sent with __hci_cmd_sync(), which prints no error for it.
-
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Roland Schober <rolandschober1968@gmail.com>
+Signed-off-by: Ye He <ye.he@amlogic.com>
 ---
- include/net/bluetooth/hci_core.h |  10 ++
- include/net/bluetooth/hci_sync.h |   5 +-
- include/net/bluetooth/pa.h       |  17 +++
- net/bluetooth/hci_event.c        |  59 +++++++++
- net/bluetooth/hci_sync.c         |  74 +++++++++--
- net/bluetooth/pa.c               | 202 +++++++++++++++++++++++++++----
- 6 files changed, 337 insertions(+), 30 deletions(-)
+ drivers/bluetooth/hci_aml.c | 102 ++++++++++++++++++++++++++++++--------------
+ 1 file changed, 70 insertions(+), 32 deletions(-)
 
-diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
-index 4f176b0ec522..a7e92e847783 100644
---- a/include/net/bluetooth/hci_core.h
-+++ b/include/net/bluetooth/hci_core.h
-@@ -981,6 +981,16 @@ static inline int iso_recv(struct hci_dev *hdev, u16 handle,
- }
- #endif
+diff --git a/drivers/bluetooth/hci_aml.c b/drivers/bluetooth/hci_aml.c
+index 13c3a5811768e485f595ad17a180ecf4f2b8f54a..235913a14f643dcbcb5bb134e3e6c1057ba61558 100644
+--- a/drivers/bluetooth/hci_aml.c
++++ b/drivers/bluetooth/hci_aml.c
+@@ -36,40 +36,21 @@
+ #define AML_BT_HCI_VENDOR_CMD			0xFC1A
  
-+#if IS_ENABLED(CONFIG_BT_LE)
-+void pa_recv(struct hci_dev *hdev, u8 handle, u8 type, const void *data,
-+	     u16 len);
-+#else
-+static inline void pa_recv(struct hci_dev *hdev, u8 handle, u8 type,
-+			   const void *data, u16 len)
-+{
-+}
-+#endif
-+
- /* ----- Inquiry cache ----- */
- #define INQUIRY_CACHE_AGE_MAX   (HZ*30)   /* 30 seconds */
- #define INQUIRY_ENTRY_AGE_MAX   (HZ*60)   /* 60 seconds */
-diff --git a/include/net/bluetooth/hci_sync.h b/include/net/bluetooth/hci_sync.h
-index 59dd9089650b..5f6f259f58f3 100644
---- a/include/net/bluetooth/hci_sync.h
-+++ b/include/net/bluetooth/hci_sync.h
-@@ -120,7 +120,10 @@ int hci_start_per_adv_sync(struct hci_dev *hdev, u8 instance, u8 sid,
- int hci_disable_per_advertising_sync(struct hci_dev *hdev, u8 instance);
- int hci_set_per_adv_data_sync(struct hci_dev *hdev, u8 instance);
- int hci_start_pa_train_sync(struct hci_dev *hdev, u8 instance,
--			    u16 min_interval, u16 max_interval);
-+			    struct hci_cp_le_set_per_adv_params_v2 *cp);
-+int hci_set_per_adv_subevent_data_sync(struct hci_dev *hdev, u8 instance,
-+				       u8 num_subevents, const void *subevents,
-+				       u8 len);
+ /* TCI operation parameter in controller chip */
+-#define AML_OP_UART_MODE			0x00A30128
+-#define AML_OP_EVT_ENABLE			0x00A70014
+ #define AML_OP_MEM_HARD_TRANS_EN		0x00A7000C
+-#define AML_OP_RF_CFG				0x00F03040
+ #define AML_OP_RAM_POWER_CTR			0x00F03050
+-#define AML_OP_HARDWARE_RST			0x00F03058
+-#define AML_OP_ICCM_RAM_BASE			0x00000000
+-#define AML_OP_DCCM_RAM_BASE			0x00D00000
  
- int hci_remove_advertising_sync(struct hci_dev *hdev, struct sock *sk,
- 				u8 instance, bool force);
-diff --git a/include/net/bluetooth/pa.h b/include/net/bluetooth/pa.h
-index c9e7bc8bcb41..becaf87b3033 100644
---- a/include/net/bluetooth/pa.h
-+++ b/include/net/bluetooth/pa.h
-@@ -59,4 +59,21 @@ struct bt_pa_params {
-  * seconds by default).
-  */
- 
-+/* A train with subevents exchanges messages with its controller. Without
-+ * subevents, recvmsg() fails with -EOPNOTSUPP.
-+ *
-+ * recvmsg() returns one event of the controller, as its parameters with a
-+ * type in the place of the advertising handle:
-+ */
-+#define BT_PA_SUBEVENT_DATA_REQ	0x01	/* subevent_start, subevent_data_count */
-+#define BT_PA_RESPONSE_REPORT	0x02	/* subevent, tx_status, num_responses,
-+					 * and the responses
-+					 */
-+
-+/* sendmsg() takes the answer to BT_PA_SUBEVENT_DATA_REQ, as the parameters of
-+ * LE Set Periodic Advertising Subevent Data without the advertising handle:
-+ * num_subevents, and for each of them subevent, response_slot_start,
-+ * response_slot_count, data_len and the data.
-+ */
-+
- #endif /* __PA_H */
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index 5191e9ffd983..96650ac3be9d 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -29,6 +29,7 @@
- #include <net/bluetooth/bluetooth.h>
- #include <net/bluetooth/hci_core.h>
- #include <net/bluetooth/mgmt.h>
-+#include <net/bluetooth/pa.h>
- 
- #include "hci_debugfs.h"
- #include "hci_codec.h"
-@@ -8232,6 +8233,55 @@ static void hci_le_big_info_adv_report_evt(struct hci_dev *hdev, void *data,
- 	hci_dev_unlock(hdev);
- }
- 
-+/* The two events of Periodic Advertising with Responses go to the PA socket
-+ * which has the train, without their advertising handle.
-+ */
-+static void hci_le_per_adv_subevent_data_req_evt(struct hci_dev *hdev,
-+						 void *data,
-+						 struct sk_buff *skb)
-+{
-+	struct hci_evt_le_per_adv_subevent_data_req *ev = data;
-+
-+	bt_dev_dbg(hdev, "handle 0x%2.2x start %u count %u", ev->handle,
-+		   ev->subevent_start, ev->subevent_data_count);
-+
-+	pa_recv(hdev, ev->handle, BT_PA_SUBEVENT_DATA_REQ, &ev->subevent_start,
-+		sizeof(*ev) - sizeof(ev->handle));
-+}
-+
-+static void hci_le_per_adv_response_report_evt(struct hci_dev *hdev,
-+					       void *data, struct sk_buff *skb)
-+{
-+	struct hci_evt_le_per_adv_response_report *ev = data;
-+	struct hci_le_per_adv_response *rsp;
-+	unsigned int len = skb->len;
-+	u8 i;
-+
-+	bt_dev_dbg(hdev, "handle 0x%2.2x subevent %u num %u", ev->handle,
-+		   ev->subevent, ev->num_responses);
-+
-+	/* The responses go to user space as they are: check that they are
-+	 * all there.
-+	 */
-+	for (i = 0; i < ev->num_responses; i++) {
-+		rsp = hci_le_ev_skb_pull(hdev, skb,
-+					 HCI_EVT_LE_PER_ADV_RESPONSE_REPORT,
-+					 sizeof(*rsp));
-+		if (!rsp)
-+			return;
-+
-+		if (!hci_le_ev_skb_pull(hdev, skb,
-+					HCI_EVT_LE_PER_ADV_RESPONSE_REPORT,
-+					rsp->data_len))
-+			return;
-+	}
-+
-+	len -= skb->len;
-+
-+	pa_recv(hdev, ev->handle, BT_PA_RESPONSE_REPORT, &ev->subevent,
-+		sizeof(*ev) - sizeof(ev->handle) + len);
-+}
-+
- static void hci_le_read_all_remote_features_evt(struct hci_dev *hdev,
- 						void *data, struct sk_buff *skb)
- {
-@@ -8541,6 +8591,15 @@ static const struct hci_le_ev {
- 		     hci_le_big_info_adv_report_evt,
- 		     sizeof(struct hci_evt_le_big_info_adv_report),
- 		     HCI_MAX_LE_SUBEVT_PLEN),
-+	/* [0x27 = HCI_EVT_LE_PER_ADV_SUBEVENT_DATA_REQ] */
-+	HCI_LE_EV(HCI_EVT_LE_PER_ADV_SUBEVENT_DATA_REQ,
-+		  hci_le_per_adv_subevent_data_req_evt,
-+		  sizeof(struct hci_evt_le_per_adv_subevent_data_req)),
-+	/* [0x28 = HCI_EVT_LE_PER_ADV_RESPONSE_REPORT] */
-+	HCI_LE_EV_VL(HCI_EVT_LE_PER_ADV_RESPONSE_REPORT,
-+		     hci_le_per_adv_response_report_evt,
-+		     sizeof(struct hci_evt_le_per_adv_response_report),
-+		     HCI_MAX_LE_SUBEVT_PLEN),
- 	/* [0x2b = HCI_EVT_LE_ALL_REMOTE_FEATURES_COMPLETE] */
- 	HCI_LE_EV_VL(HCI_EVT_LE_ALL_REMOTE_FEATURES_COMPLETE,
- 		     hci_le_read_all_remote_features_evt,
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index ef446f06274f..519bd1197233 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -2186,7 +2186,8 @@ static void hci_adv_enable_failed(struct hci_dev *hdev, u8 instance, int err,
- 	hci_dev_unlock(hdev);
- }
- 
--/* Start the train of a PA socket on @instance, which has been added.
-+/* Start the train of a PA socket on @instance, which has been added: with
-+ * LE Set Periodic Advertising Parameters [v2] if it has subevents.
-  *
-  * Nothing else advertises by the settings, but an advertising set may be
-  * enabled all the same: set 0x00 after Set Advertising was turned off during
-@@ -2200,7 +2201,7 @@ static void hci_adv_enable_failed(struct hci_dev *hdev, u8 instance, int err,
-  * yet, and a scanner which filters duplicates does not look at a later one.
-  */
- int hci_start_pa_train_sync(struct hci_dev *hdev, u8 instance,
--			    u16 min_interval, u16 max_interval)
-+			    struct hci_cp_le_set_per_adv_params_v2 *cp)
- {
- 	int err;
- 
-@@ -2221,12 +2222,19 @@ int hci_start_pa_train_sync(struct hci_dev *hdev, u8 instance,
- 	if (!pa_train_has_sock(hdev))
- 		return -ECANCELED;
- 
--	err = hci_set_per_adv_params_sync(hdev, instance, min_interval,
--					  max_interval);
--	if (err)
--		return err;
-+	if (cp->num_subevents) {
-+		cp->handle = hci_adv_instance_handle(hdev, instance);
- 
--	err = hci_set_per_adv_data_sync(hdev, instance);
-+		err = __hci_cmd_sync_status(hdev,
-+					    HCI_OP_LE_SET_PER_ADV_PARAMS_V2,
-+					    sizeof(*cp), cp, HCI_CMD_TIMEOUT);
-+	} else {
-+		err = hci_set_per_adv_params_sync(hdev, instance,
-+						  le16_to_cpu(cp->min_interval),
-+						  le16_to_cpu(cp->max_interval));
-+		if (!err)
-+			err = hci_set_per_adv_data_sync(hdev, instance);
-+	}
- 	if (err)
- 		return err;
- 
-@@ -2243,6 +2251,52 @@ int hci_start_pa_train_sync(struct hci_dev *hdev, u8 instance,
- 	return err;
- }
- 
-+/* The answer to LE Periodic Advertising Subevent Data Request: the data of
-+ * num_subevents subevents of the train of an instance, as entries of struct
-+ * hci_le_per_adv_subevent_data, len octets in all.
-+ */
-+int hci_set_per_adv_subevent_data_sync(struct hci_dev *hdev, u8 instance,
-+				       u8 num_subevents, const void *subevents,
-+				       u8 len)
-+{
-+	DEFINE_RAW_FLEX(struct hci_cp_le_set_per_adv_subevent_data, cp,
-+			subevents, HCI_MAX_PER_ADV_SUBEVENT_DATA_LEN);
-+	struct adv_info *adv;
-+	struct sk_buff *skb;
-+
-+	if (len > HCI_MAX_PER_ADV_SUBEVENT_DATA_LEN)
-+		return -EINVAL;
-+
-+	hci_dev_lock(hdev);
-+
-+	adv = hci_find_adv_instance(hdev, instance);
-+	if (adv)
-+		cp->handle = adv->handle;
-+
-+	hci_dev_unlock(hdev);
-+
-+	/* The train has ended since the data was queued */
-+	if (!adv)
-+		return 0;
-+
-+	cp->num_subevents = num_subevents;
-+	memcpy(cp->subevents, subevents, len);
-+
-+	/* The controller refuses data which is late or which it has not
-+	 * asked for. That is no failure of the controller, so the command is
-+	 * sent without the error message of __hci_cmd_sync_status().
-+	 */
-+	skb = __hci_cmd_sync(hdev, HCI_OP_LE_SET_PER_ADV_SUBEVENT_DATA,
-+			     struct_size(cp, subevents, len), cp,
-+			     HCI_CMD_TIMEOUT);
-+	if (IS_ERR(skb))
-+		return PTR_ERR(skb);
-+
-+	kfree_skb(skb);
-+
-+	return 0;
-+}
-+
- static int hci_start_adv_sync(struct hci_dev *hdev, u8 instance)
- {
- 	int err;
-@@ -5129,6 +5183,12 @@ static int hci_le_set_event_mask_sync(struct hci_dev *hdev)
- 	if (ll_ext_feature_capable(hdev))
- 		events[5] |= BIT(2);
- 
-+	/* Sent for the train of a PA socket which has subevents */
-+	if (pawr_adv_capable(hdev)) {
-+		events[4] |= 0x40;	/* LE PA Subevent Data Request */
-+		events[4] |= 0x80;	/* LE PA Response Report */
-+	}
-+
- 	if (le_cs_capable(hdev)) {
- 		/* Channel Sounding events */
- 		events[5] |= 0x08;	/* LE CS Read Remote Supported Cap Complete event */
-diff --git a/net/bluetooth/pa.c b/net/bluetooth/pa.c
-index f680b3bd016a..62cb35ece5d1 100644
---- a/net/bluetooth/pa.c
-+++ b/net/bluetooth/pa.c
-@@ -456,6 +456,7 @@ static int pa_start_sync(struct hci_dev *hdev, void *data)
- {
- 	struct sock *sk = data;
- 	struct pa_pinfo *pi = pa_pi(sk);
-+	struct hci_cp_le_set_per_adv_params_v2 cp = {};
- 	struct bt_pa_params params;
- 	struct adv_info *adv;
- 	int err;
-@@ -501,9 +502,15 @@ static int pa_start_sync(struct hci_dev *hdev, void *data)
- 
- 	hci_dev_unlock(hdev);
- 
--	err = hci_start_pa_train_sync(hdev, PA_INSTANCE, params.min_interval,
--				      params.max_interval);
--	return pa_cmd_err(err);
-+	cp.min_interval = cpu_to_le16(params.min_interval);
-+	cp.max_interval = cpu_to_le16(params.max_interval);
-+	cp.num_subevents = params.num_subevents;
-+	cp.subevent_interval = params.subevent_interval;
-+	cp.response_slot_delay = params.response_slot_delay;
-+	cp.response_slot_spacing = params.response_slot_spacing;
-+	cp.num_response_slots = params.num_response_slots;
-+
-+	return pa_cmd_err(hci_start_pa_train_sync(hdev, PA_INSTANCE, &cp));
- }
- 
- static void pa_start_complete(struct hci_dev *hdev, void *data, int err)
-@@ -539,6 +546,46 @@ static void pa_start_complete(struct hci_dev *hdev, void *data, int err)
- 	sock_put(sk);
- }
- 
-+/* An event of the train on the advertising set handle, for its socket */
-+void pa_recv(struct hci_dev *hdev, u8 handle, u8 type, const void *data,
-+	     u16 len)
-+{
-+	struct adv_info *adv;
-+	struct sk_buff *skb;
-+	struct sock *sk;
-+
-+	hci_dev_lock(hdev);
-+
-+	/* Only a train with subevents has events: recvmsg() of another one
-+	 * would never return the message. Neither has a train which is being
-+	 * started: the controller may ask for subevent data before connect()
-+	 * has succeeded, while recvmsg() still fails, and the start may fail
-+	 * after that. The socket is connected with hdev->lock held.
-+	 */
-+	sk = pa_train_sk(hdev);
-+	if (!sk || !pa_pi(sk)->has_set || !pa_pi(sk)->params.num_subevents ||
-+	    sk->sk_state != BT_CONNECTED)
-+		goto unlock;
-+
-+	adv = hci_find_adv_instance(hdev, PA_INSTANCE);
-+	if (!adv || adv->handle != handle)
-+		goto unlock;
-+
-+	skb = bt_skb_alloc(sizeof(type) + len, GFP_KERNEL);
-+	if (!skb)
-+		goto unlock;
-+
-+	skb_put_u8(skb, type);
-+	skb_put_data(skb, data, len);
-+
-+	/* Dropped if the socket does not read its messages */
-+	if (sock_queue_rcv_skb(sk, skb))
-+		kfree_skb(skb);
-+
-+unlock:
-+	hci_dev_unlock(hdev);
-+}
-+
- static int pa_start(struct sock *sk, struct hci_dev *hdev)
- {
- 	struct pa_pinfo *pi = pa_pi(sk);
-@@ -551,7 +598,8 @@ static int pa_start(struct sock *sk, struct hci_dev *hdev)
- 		goto unlock;
- 	}
- 
--	if (!ext_adv_capable(hdev) || !per_adv_capable(hdev)) {
-+	if (!ext_adv_capable(hdev) || !per_adv_capable(hdev) ||
-+	    (pi->params.num_subevents && !pawr_adv_capable(hdev))) {
- 		err = -EOPNOTSUPP;
- 		goto unlock;
- 	}
-@@ -806,12 +854,6 @@ static int pa_sock_setsockopt(struct socket *sock, int level, int optname,
- 			break;
- 		}
- 
--		/* Periodic Advertising with Responses is not supported */
--		if (params.num_subevents) {
--			err = -EOPNOTSUPP;
--			break;
--		}
+ /* UART configuration */
+ #define AML_UART_XMIT_EN			BIT(12)
+ #define AML_UART_RECV_EN			BIT(13)
+ #define AML_UART_TIMEOUT_INT_EN			BIT(14)
+-#define AML_UART_CLK_SOURCE			40000000
 -
- 		pa_pi(sk)->params = params;
- 		break;
+-/* Controller event */
+-#define AML_EVT_EN				BIT(24)
  
-@@ -894,7 +936,65 @@ static int pa_data_sync(struct hci_dev *hdev, void *data)
- 	return hci_set_per_adv_data_sync(hdev, PA_INSTANCE);
+ /* RAM power control */
+ #define AML_RAM_POWER_ON			(0)
+ #define AML_RAM_POWER_OFF			(1)
+ 
+-/* RF configuration */
+-#define AML_RF_ANT_SINGLE			BIT(28)
+-#define AML_RF_ANT_DOUBLE			BIT(29)
+-
+ /* Memory transaction */
+ #define AML_MM_CTR_HARD_TRAS_EN			BIT(27)
+ 
+-/* Controller reset */
+-#define AML_CTR_CPU_RESET			BIT(8)
+-#define AML_CTR_MAC_RESET			BIT(9)
+-#define AML_CTR_PHY_RESET			BIT(10)
+-
+ enum {
+ 	FW_ICCM,
+ 	FW_DCCM
+@@ -86,10 +67,30 @@ struct aml_tci_rsp {
+ 	u8 status;
+ } __packed;
+ 
++struct aml_tci_data {
++	/* TCI operation addresses */
++	u32 addr_uart_mode;
++	u32 addr_fw_dw_evt;
++	u32 addr_rf_cfg;
++	u32 addr_hw_reset;
++	u32 addr_iccm_base;
++	u32 addr_dccm_base;
++	u32 addr_add_base;
++
++	/* TCI operation parameters */
++	u32 param_uart_clk_src;
++	u32 param_fw_dw_evt_en;
++	u32 param_fw_dw_evt_dis;
++	u32 param_rf_ant_single;
++	u32 param_rf_ant_double;
++	u32 param_hw_reset;
++};
++
+ struct aml_device_data {
+ 	int iccm_offset;
+ 	int dccm_offset;
+ 	bool is_coex;
++	const struct aml_tci_data *tci_data;
+ };
+ 
+ struct aml_serdev {
+@@ -169,18 +170,26 @@ static int aml_send_tci_cmd(struct hci_dev *hdev, u16 op_code, u32 op_addr,
+ static int aml_update_chip_baudrate(struct hci_dev *hdev, u32 baud)
+ {
+ 	u32 value;
++	struct hci_uart *hu = hci_get_drvdata(hdev);
++	struct aml_serdev *amldev = serdev_device_get_drvdata(hu->serdev);
++	const struct aml_device_data *data = amldev->aml_dev_data;
++	const struct aml_tci_data *tci_data = data->tci_data;
+ 
+-	value = ((AML_UART_CLK_SOURCE / baud) - 1) & 0x0FFF;
++	value = ((tci_data->param_uart_clk_src / baud) - 1) & 0x0FFF;
+ 	value |= AML_UART_XMIT_EN | AML_UART_RECV_EN | AML_UART_TIMEOUT_INT_EN;
+ 
+ 	return aml_send_tci_cmd(hdev, AML_TCI_CMD_UPDATE_BAUDRATE,
+-				  AML_OP_UART_MODE, &value, sizeof(value));
++				  tci_data->addr_uart_mode, &value, sizeof(value));
  }
  
--/* A message is the periodic advertising data of the train from now on.
-+static int pa_subevent_data_sync(struct hci_dev *hdev, void *data)
-+{
-+	struct sk_buff *skb = data;
-+	bool runs;
-+
-+	hci_dev_lock(hdev);
-+	runs = pa_train_runs(skb);
-+	hci_dev_unlock(hdev);
-+
-+	if (!runs)
-+		return 0;
-+
-+	return hci_set_per_adv_subevent_data_sync(hdev, PA_INSTANCE,
-+						  skb->data[0], skb->data + 1,
-+						  skb->len - 1);
-+}
-+
-+/* The data of subevents, as LE Set Periodic Advertising Subevent Data takes
-+ * it after its handle: their number, 1 to 15, and for each of them a struct
-+ * hci_le_per_adv_subevent_data. The controller is the one to know which
-+ * subevents it has asked for.
-+ */
-+static bool pa_subevent_data_valid(const struct bt_pa_params *params,
-+				   const u8 *data, size_t len)
-+{
-+	const struct hci_le_per_adv_subevent_data *sub;
-+	u8 num;
-+
-+	if (!len)
-+		return false;
-+
-+	num = *data++;
-+	len--;
-+
-+	if (!num || num > 0x0f)
-+		return false;
-+
-+	while (num--) {
-+		sub = (const void *)data;
-+
-+		if (len < sizeof(*sub) || len - sizeof(*sub) < sub->data_len)
-+			return false;
-+
-+		/* Without response slots the first one says nothing */
-+		if (sub->subevent >= params->num_subevents ||
-+		    (sub->response_slot_count &&
-+		     sub->response_slot_start + sub->response_slot_count >
-+		     params->num_response_slots))
-+			return false;
-+
-+		data += sizeof(*sub) + sub->data_len;
-+		len -= sizeof(*sub) + sub->data_len;
-+	}
-+
-+	return !len;
-+}
-+
-+/* A message is the periodic advertising data of the train from now on, or
-+ * the data of subevents if the train has subevents.
-  *
-  * One message of a socket at a time is queued for the controller: the next
-  * one waits until the command of this one was sent. It fails with -EAGAIN
-@@ -908,25 +1008,36 @@ static int pa_sock_sendmsg(struct socket *sock, struct msghdr *msg,
+ static int aml_start_chip(struct hci_dev *hdev)
  {
- 	struct sock *sk = sock->sk;
- 	struct pa_pinfo *pi = pa_pi(sk);
-+	hci_cmd_sync_work_func_t func;
- 	struct hci_dev *hdev;
- 	struct sk_buff *skb;
-+	u8 num_subevents = 0;
-+	size_t max;
- 	int err;
+ 	u32 value = 0;
+ 	int ret;
++	struct hci_uart *hu = hci_get_drvdata(hdev);
++	struct aml_serdev *amldev = serdev_device_get_drvdata(hu->serdev);
++	const struct aml_device_data *data = amldev->aml_dev_data;
++	const struct aml_tci_data *tci_data = data->tci_data;
  
- 	if (msg->msg_flags & MSG_OOB)
- 		return -EOPNOTSUPP;
+ 	value = AML_MM_CTR_HARD_TRAS_EN;
+ 	ret = aml_send_tci_cmd(hdev, AML_TCI_CMD_WRITE,
+@@ -190,9 +199,9 @@ static int aml_start_chip(struct hci_dev *hdev)
+ 		return ret;
  
--	if (len > HCI_MAX_PER_AD_LENGTH)
--		return -EMSGSIZE;
--
- 	lock_sock(sk);
+ 	/* controller hardware reset */
+-	value = AML_CTR_CPU_RESET | AML_CTR_MAC_RESET | AML_CTR_PHY_RESET;
++	value = tci_data->param_hw_reset;
+ 	ret = aml_send_tci_cmd(hdev, AML_TCI_CMD_HARDWARE_RESET,
+-			       AML_OP_HARDWARE_RST,
++			       tci_data->addr_hw_reset,
+ 			       &value, sizeof(value));
+ 	return ret;
+ }
+@@ -204,11 +213,15 @@ static int aml_send_firmware_segment(struct hci_dev *hdev,
+ 				     u32 offset)
+ {
+ 	u32 op_addr = 0;
++	struct hci_uart *hu = hci_get_drvdata(hdev);
++	struct aml_serdev *amldev = serdev_device_get_drvdata(hu->serdev);
++	const struct aml_device_data *data = amldev->aml_dev_data;
++	const struct aml_tci_data *tci_data = data->tci_data;
  
--	/* The start of the train sets its data, so not before that. After the
--	 * end of the train its reason is given once.
-+	/* The start of the train sets its data, so not before that. The
-+	 * parameters are not changed anymore then. After the end of the train
-+	 * its reason is given once.
- 	 */
--	if (sk->sk_state != BT_CONNECTED)
-+	if (sk->sk_state != BT_CONNECTED) {
- 		err = sock_error(sk) ? : -ENOTCONN;
--	else
--		err = bt_sock_wait_ready(sk, msg->msg_flags);
-+	} else {
-+		num_subevents = pi->params.num_subevents;
-+		if (num_subevents)
-+			max = 1 + HCI_MAX_PER_ADV_SUBEVENT_DATA_LEN;
-+		else
-+			max = HCI_MAX_PER_AD_LENGTH;
-+
-+		if (len > max)
-+			err = -EMSGSIZE;
-+		else
-+			err = bt_sock_wait_ready(sk, msg->msg_flags);
-+	}
+ 	if (fw_type == FW_ICCM)
+-		op_addr = AML_OP_ICCM_RAM_BASE  + offset;
++		op_addr = tci_data->addr_iccm_base  + offset;
+ 	else if (fw_type == FW_DCCM)
+-		op_addr = AML_OP_DCCM_RAM_BASE + offset;
++		op_addr = tci_data->addr_dccm_base + offset;
  
- 	/* The train may have ended during the wait, and its error may have
- 	 * been read by another thread.
-@@ -951,12 +1062,22 @@ static int pa_sock_sendmsg(struct socket *sock, struct msghdr *msg,
- 		return PTR_ERR(skb);
+ 	return aml_send_tci_cmd(hdev, AML_TCI_CMD_DOWNLOAD_BT_FW,
+ 			     op_addr, (u32 *)seg, seg_size);
+@@ -246,6 +259,8 @@ static int aml_download_firmware(struct hci_dev *hdev, const char *fw_name)
+ {
+ 	struct hci_uart *hu = hci_get_drvdata(hdev);
+ 	struct aml_serdev *amldev = serdev_device_get_drvdata(hu->serdev);
++	const struct aml_device_data *data = amldev->aml_dev_data;
++	const struct aml_tci_data *tci_data = data->tci_data;
+ 	const struct firmware *firmware = NULL;
+ 	const struct aml_fw_len *fw_len = NULL;
+ 	u8 *iccm_start = NULL, *dccm_start = NULL;
+@@ -254,9 +269,9 @@ static int aml_download_firmware(struct hci_dev *hdev, const char *fw_name)
+ 	int ret = 0;
+ 
+ 	/* Enable firmware download event */
+-	value = AML_EVT_EN;
++	value = tci_data->param_fw_dw_evt_en;
+ 	ret = aml_send_tci_cmd(hdev, AML_TCI_CMD_WRITE,
+-			       AML_OP_EVT_ENABLE,
++			       tci_data->addr_fw_dw_evt,
+ 			       &value, sizeof(value));
+ 	if (ret)
+ 		goto exit;
+@@ -319,9 +334,9 @@ static int aml_download_firmware(struct hci_dev *hdev, const char *fw_name)
  	}
  
-+	if (num_subevents) {
-+		if (!pa_subevent_data_valid(&pi->params, skb->data, skb->len)) {
-+			pa_send_destroy(hdev, skb, -EINVAL);
-+			return -EINVAL;
-+		}
-+
-+		func = pa_subevent_data_sync;
-+	} else {
-+		func = pa_data_sync;
-+	}
-+
- 	hci_dev_lock(hdev);
+ 	/* Disable firmware download event */
+-	value = 0;
++	value = tci_data->param_fw_dw_evt_dis;
+ 	ret = aml_send_tci_cmd(hdev, AML_TCI_CMD_WRITE,
+-			       AML_OP_EVT_ENABLE,
++			       tci_data->addr_fw_dw_evt,
+ 			       &value, sizeof(value));
+ 	if (ret)
+ 		goto exit;
+@@ -448,14 +463,18 @@ static int aml_check_bdaddr(struct hci_dev *hdev)
  
- 	/* The train may have ended meanwhile */
- 	if (pi->train)
--		err = hci_cmd_sync_queue(hdev, pa_data_sync, skb,
--					 pa_send_destroy);
-+		err = hci_cmd_sync_queue(hdev, func, skb, pa_send_destroy);
- 	else
- 		err = sock_error(sk) ? : -ENOTCONN;
+ static int aml_config_rf(struct hci_dev *hdev, bool is_coex)
+ {
+-	u32 value = AML_RF_ANT_DOUBLE;
++	struct hci_uart *hu = hci_get_drvdata(hdev);
++	struct aml_serdev *amldev = serdev_device_get_drvdata(hu->serdev);
++	const struct aml_device_data *data = amldev->aml_dev_data;
++	const struct aml_tci_data *tci_data = data->tci_data;
++	u32 value = tci_data->param_rf_ant_double;
  
-@@ -970,6 +1091,43 @@ static int pa_sock_sendmsg(struct socket *sock, struct msghdr *msg,
- 	return len;
+ 	/* Use a single antenna when co-existing with wifi */
+ 	if (is_coex)
+-		value = AML_RF_ANT_SINGLE;
++		value = tci_data->param_rf_ant_single;
+ 
+ 	return aml_send_tci_cmd(hdev, AML_TCI_CMD_WRITE,
+-				AML_OP_RF_CFG,
++				tci_data->addr_rf_cfg,
+ 				&value, sizeof(value));
  }
  
-+/* Only the controller of a train with subevents sends events to the socket.
-+ * The parameters do not change anymore once the train has started, and what
-+ * the socket has received stays readable after the end of the train.
-+ */
-+static int pa_sock_recvmsg(struct socket *sock, struct msghdr *msg,
-+			   size_t len, int flags)
-+{
-+	struct sock *sk = sock->sk;
-+	bool ended;
-+	int err = 0;
+@@ -728,12 +747,31 @@ static void aml_serdev_shutdown(struct serdev_device *serdev)
+ 	aml_power_off(amldev);
+ }
+ 
++static const struct aml_tci_data tci_data_w155s2 = {
++	.addr_uart_mode      = 0x00A30128,
++	.addr_fw_dw_evt      = 0x00A70014,
++	.addr_rf_cfg         = 0x00F03040,
++	.addr_hw_reset       = 0x00F03058,
++	.addr_iccm_base      = 0x00000000,
++	.addr_dccm_base      = 0x00D00000,
++	.addr_add_base       = 0x00000000,
 +
-+	lock_sock(sk);
++	.param_uart_clk_src  = 40000000,
++	.param_fw_dw_evt_en  = BIT(24),
++	.param_fw_dw_evt_dis = 0,
++	.param_rf_ant_single = BIT(28),
++	.param_rf_ant_double = BIT(29),
++	.param_hw_reset      = BIT(8) | BIT(9) | BIT(10),
++};
 +
-+	ended = sk->sk_state == BT_CLOSED;
-+
-+	if (sk->sk_state != BT_CONNECTED && !ended)
-+		err = -ENOTCONN;
-+	else if (!pa_pi(sk)->params.num_subevents)
-+		err = -EOPNOTSUPP;
-+
-+	release_sock(sk);
-+
-+	if (err)
-+		return err;
-+
-+	err = bt_sock_recvmsg(sock, msg, len, flags);
-+
-+	/* No message comes anymore once the train has ended. A read which
-+	 * does not wait fails then as one which waits does, and is not to be
-+	 * tried again.
-+	 */
-+	if (err == -EAGAIN && ended)
-+		err = -ENOTCONN;
-+
-+	return err;
-+}
-+
- static int pa_sock_release(struct socket *sock)
- {
- 	struct sock *sk = sock->sk;
-@@ -1060,7 +1218,7 @@ static const struct proto_ops pa_sock_ops = {
- 	.accept		= sock_no_accept,
- 	.getname	= sock_no_getname,
- 	.sendmsg	= pa_sock_sendmsg,
--	.recvmsg	= sock_no_recvmsg,
-+	.recvmsg	= pa_sock_recvmsg,
- 	.poll		= bt_sock_poll,
- 	.ioctl		= bt_sock_ioctl,
- 	.mmap		= sock_no_mmap,
+ static const struct aml_device_data data_w155s2 = {
+ 	.iccm_offset = 256 * 1024,
++	.tci_data = &tci_data_w155s2
+ };
+ 
+ static const struct aml_device_data data_w265s2 = {
+ 	.iccm_offset = 384 * 1024,
++	.tci_data = &tci_data_w155s2 /* w265s2 share the same tci data with w155s2 */
+ };
+ 
+ static const struct of_device_id aml_bluetooth_of_match[] = {
+
 -- 
-2.47.3
+2.42.0
 
