@@ -1,44 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.106.246.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618347;
-	b=zvJAKF6cQctlLexP9vdM3KA+2ZDltu4LO3mgl15T6Kytz6QH0YGhnBMtI8yz7mJ8ANUB
-	 AWnrnaPHyGg0qLZaoPddUGuqGj8Ct0dbtLr4nOqrtGImRD+D2Cz8zchK8967LsynX5HAl
-	 ZWfvIQfpYmc6k3VjgmtxP3tWHkmmpWb6q1utovzRxsJKd2jpxAUX2S2T6UdOIMea8jmq3
-	 TkjLoK94PTRbB6VqfeWZBXNk0VsJ7bKc5kH/h+9oUakNBCl1y0rlbsaKyZpIYI2t/4sza
-	 safSAaBmEWiluIflrFrzOT6slUvG7P/PFX+jSg5PhN0KAygxP0SRP7NbnsL93K1I2GA==
+	t=1798618855;
+	b=lNezcHt2kn1gFIvYhvjhMjjVkRXuNwqby8QFbq5XLlYQVmRecKX22UMcQkJOOwV1lf1h
+	 nHTF1LCYAs9OUUW0Qr2RFD6Xw9/YUFXQatd8tbgjvz7hM7bVEwVsUfYc90I48JLXGRGnt
+	 43KPjHgKN8PsWHpZstQ5POc0aZuT9EE6MpQLEcghYzrnzHWiWtmwvrbwnhNpicAsYoi2t
+	 BWtwcwLPYBFzkuQAOSHjzoircLsDkF4bhX+adfLGRUogR3j3ZsSVzs8NO4KElXBJY+cq/
+	 92SIPSFZBHXOU/HN3FfOrFwsKyCnrXHDPHtHqw4psHSTLHsJU8UNVdoiltCAlcXR7xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618347;
-	h=DMARC-Filter:Received:From:Subject:Date:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 CC:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=lWGvwtTlilM4Cdc1eKTGay3i3SrA8nMeVMkzDPQiYjo=;
-	b=M+hIwieOcGfVOQjBdibYckHfq+OlQFf3cGvD4e51cnsul5Y5GZN/ovVzlYrro1x2sW1o
-	 6qDOI1lMoHnqO/0B5iXQkyF/wg9WBXi8rWyD5bBmpqqi4Z3OCnzuMcHUIS9dLaF+IA+Q4
-	 yQA259qn+OPtu/agnWVFeMYRDMU/7LBqxqsrKoo8hyITkWm4WYC4f4kJqH7mlV5jz5/SV
-	 55zWJCKRgSu2rG3kxvadmC0Q330FMstLq3D+ltRpiW2+fywQHscTZlAOHV49lOLZRZ/IG
-	 MT52JqcM1DaUY7OniVtJc2BJG0MYOheQXFI1oGzTRtt9ZzNeFDxnBYuQIHZNWd5blug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798618855;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=g5zIbTnfKpGXovZjlBSceCPOaFu6p1h6hVn01nPMRHE=;
+	b=uD977dJa/15Y2dS3jdFdweaX5ZgYhlxeaYc840Igvcowj9114xr4KF7Jg+EKjvnUi4qI
+	 7PRertwNYg4EgK7JrdFLKTHcvorKs9yfj223cw57e+UNXvTWmuXikEg6yyTFGz71vNBAC
+	 yZsnMDUmtzsO+ehXToKLbdkP9n5x+Vx8radp+z4Ujsu7dWz28HSbED/lMEAo34kmfPjLI
+	 yUfUqaYq7d79tnZZU/32+sZggMD6BJKR0UNCk3+a5yj5ck+zE4NmDjZzssk4mfnloBc+n
+	 XAfQ3nZ8/R0AbYVUe7fHGgzb3+GDAO++z5aBy5NFb4zwsx7zgUNiE3T7XGR0jvRV3PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	arc=none smtp.remote-ip=64.106.246.77
-Received: from mailsc.amlogic.com (unknown [64.106.246.77])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EhEEjE97;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87D9D606A685;
-	Wed, 30 Dec 2026 08:12:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87D9D606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
-Received: from [127.0.1.1] (10.98.11.201) by mailsc.amlogic.com (10.8.11.35)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 30 Dec
- 2026 00:12:08 -0800
-From: Ye He <ye.he@amlogic.com>
-Subject: [PATCH v2 0/2] Bluetooth: hci_aml: prepare for Amlogic W165S1
- support
-Date: Wed, 30 Dec 2026 16:12:04 +0800
-Message-ID: <20261230-bt-aml-hci-aml-refactor-v2-0-731f534b475e@amlogic.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 759C4606A31F;
+	Wed, 30 Dec 2026 08:20:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 759C4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EhEEjE97
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=g5zIbTnfKpGXovZjlBSceCPOaFu6p1h6hVn01nPMRHE=;
+	b=EhEEjE97YKgVYgBLUe+u5oKZqY9akPv8UCndAwDJkVwdboe7GBjYrXyQ0QD6ul
+	Dt2TioMjAhahxyvGve0L8mw8/LKFb/K1kwZ57dH/3dWFBDK+Z6qZXqE/pfLl2bI5
+	fLJDJOPhCELttCP7qkcLzXTNR1aa7OhAudKgyNWMz/Dhg=
+Received: from NUCI9.lan (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wBXX5jRvjRrHj2URQ--.59330S2;
+	Wed, 30 Dec 2026 16:20:34 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: jjohnson@kernel.org, marcel@holtmann.org, luiz.dentz@gmail.com
+Cc: linux-wireless@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, brgl@kernel.org, yunseong.kim@est.tech
+Subject: Re: [PATCH v2 0/3] wifi: ath11k and Bluetooth hci_qca fixes
+Date: Wed, 30 Dec 2026 16:20:33 +0800
+Message-ID: <179861883308.15072.2940084189131726115@163.com>
+In-Reply-To: <river-v2-10-wireless-cover-20261228@163.com>
+References: <river-v2-10-wireless-cover-20261228@163.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -48,60 +64,22 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIANS8NGsC/4WNTQ7CIBBGr9LMWkwBS9SV9zBd8NcyiS0NNETTc
- HdHLuBq8ubNfN8B2Sf0Ge7dAckXzBhXAnHqwAa9zp6hIwbRC8WF7JnZmV5eLFhsM/lJ2z0mJrg
- xUrmLsbcB6Hsjg++W/ByJA2Y6+7Siwn/b/5mFM5JK6MkNvr9K+SAdZ7RnGxcYa61fWPyAxMAAA
- AA=
-X-Change-ID: 20261230-bt-aml-hci-aml-refactor-21bb36d4bc95
-To: Marcel Holtmann <marcel@holtmann.org>, Luiz Augusto von Dentz
-	<luiz.dentz@gmail.com>
-CC: <linux-bluetooth@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Ye He
-	<ye.he@amlogic.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798618328; l=1305;
- i=ye.he@amlogic.com; s=20250225; h=from:subject:message-id;
- bh=rcC0WA8aEZdwbzK3p8uIOMuWQpGLP6nPLdjVXYtaBdI=;
- b=/5uFBMqPmUztzNSZlXhFZncjCjicijsS3XC77ruauGxIO9yPr9SRnv6BfrKFbr8GfMjBF+BdD
- l5jOtlWnGUfCGZZiO4Et7YehuzFKtwUHQx/ft9iLu3lfVkuOMOigl+n
-X-Developer-Key: i=ye.he@amlogic.com; a=ed25519;
- pk=hiK/p0mkXYSkX8Ooa496DfgjnbtdcyXSPFwK2LN49CE=
-X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
- (10.8.11.35)
+X-CM-TRANSID:_____wBXX5jRvjRrHj2URQ--.59330S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxU5VbkUUUUU
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xPLz2s0vtNDugAA33
 
-Two cleanup patches preparing the hci_aml driver for the upcoming
-Amlogic W165S1 Bluetooth controller support.
+Hi all,
 
-Patch 1: move the hardcoded TCI register addresses and operation
-         parameters into per-device data (struct aml_tci_data),
-         no functional change.
+I'm withdrawing this v2 series. Patches 1/3 and 2/3 are backports of
+Yunseong Kim's ath11k series [1]; I should not resubmit them as separate
+patches. I'll defer to Yunseong's series.
 
-Patch 2: refactor the firmware download path, splitting firmware
-         parsing into legacy and extended format helpers and
-         preparing for the extended image layout (16-byte header
-         with an additional ADD segment).
+Patch 3/3 (Bluetooth hci_qca) also needs rework and will not be resent as-is.
 
-No functional change is intended for existing chips (w155s2, w265s2).
+[1] https://lore.kernel.org/linux-wireless/20261102-ath11k-oom-v1-0-f3c391bd6=
+3f3@est.tech/
 
----
-Changes in v2:
-- EDITME: describe what is new in this series revision.
-- EDITME: use bulletpoints and terse descriptions.
-- Link to v1: https://lore.kernel.org/r/20261230-bt-aml-hci-aml-refactor-v1-0-b62afd5e0833@amlogic.com
-
----
-Ye He (2):
-      Bluetooth: hci_aml: move TCI operation parameters into device data
-      Bluetooth: hci_aml: split firmware parsing into legacy and extended helpers
-
- drivers/bluetooth/hci_aml.c | 318 ++++++++++++++++++++++++++++++++++----------
- 1 file changed, 249 insertions(+), 69 deletions(-)
----
-base-commit: 0c7c851510a20a7151e0df64861ed380f17e07dc
-change-id: 20261230-bt-aml-hci-aml-refactor-21bb36d4bc95
-
-Best regards,
--- 
-Ye He <ye.he@amlogic.com>
+Thanks,
+River
 
