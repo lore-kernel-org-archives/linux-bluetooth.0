@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798675142;
-	b=lqf73d6R0toSrcgd+pHYzQhik5Mq8hyRqmtZ9j5cV2+2Gm+qBIvuw1uU3XldAMc9l0CA
-	 wudA/MC57lwUcq7/j823u4vvhUvgKsd+G2kLMF/OgWsmiYIbTJsWNdEXP/c0SwzxExtLt
-	 Vi2mIcnVNP+gRayb1gNArwZ8xc6gRW89eX9Y28UCkgGFZZRmrpZgRuASrjj0ezBVhElwb
-	 uzL4EBG4HpdcOeLqPwbWC3qColvP/vqZICOIjTrjnbCcOAhIIjzpLuUC9+mn31dPAe0zq
-	 J6FVihoz9oBXO1jtzHb+RpXEbq6f6FNu1+cEn+ao4n2cVH8lP17hoG646Rzp3I864kA==
+	t=1798675143;
+	b=mAc2peGEWv9PHeVESzMCfC0ZkYjfRhUN92Irnq+RU4cCk/UB9q9C7R7iX/+lexLY4RIY
+	 jMpELaSQWV9hQ286YrBMJAmmDo8OLrf9ygyhuHPuU+cRTRC9Tm/IoSSmlLMezRzJfWgl2
+	 qJQlffBgJXM/U1I10/FGAAxuLrbEJg484DrX4Vvg1loPU4KAir+yXoqyVnAVZPVwGBLUu
+	 skXyUleutn7o4tw1HBueH/fKre4KVYcgEBaMZngayJRi5318qbXG50b3liuj6ieZTFm9d
+	 5USArWO68JG3sjMKfFMUSxr12n6oMF4olkJ/YiwqiZQ1Um+akfrXjwcKLkamFsTK4PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798675142;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798675143;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=mDj1OspoD3jrT1Jz3tZMENq6jIS2mpPoBoGlOJoe+2s=;
-	b=CI9ukSS8b0OqyA73mmYKfhniilkEEafcuU3VrPywYsxKEoL8x5Dms3t8+30zn9cD76Yg
-	 AglfEeBlYGSlkGujhFH3Cd6v6pBo4oDf9775EojUQkjUHL4jxcd69bVtquCjlSxYLdF3j
-	 MA5SfSpoB7EaMjaH0FoKzjFmYY1sF3bLhTx2izx8FViRtZL1CPxlaeOerJn8Cn5fPmKYl
-	 pk3ys0gbnz2+52EdVyJGNGnXskpAjhDSlaFIGSoCqPCS4iSnBLeHjGkKFP/lg6nd5W5V1
-	 WQQ0HrLtbfgodc4fYNc1FWs37xUOt/TK18KvJrQ1OoV4YJhAugC9oh4b7D8VKGyH7iw==
+	bh=z9z9aumUyCMrU9Q6OhqPHYHrKJFFXuBY38ZgisKxFy8=;
+	b=td3PUoaS3RM25QozvxQ2zLmH6Jp03uSPFymOOOrIGVda8uQl8qxeLO4m0vuf/4S5ZGVl
+	 1eCtGlLhY1jnE3frJTcbzdODOU3NIKNEAfm7gygiJ7a/HaF5/v9P5PnaXv4JQKTbZ0059
+	 +HoSNnH4mv7vEuBzukGIm6/OgFAWRlH2ZcDJKGlTlVXREvlby2ZqFAdTZL5A1FwZJfyRJ
+	 FBpEtERBnXlRVVS+BzHX9rYahNJZtNuMlT0EhhA1I7xfP9nZ/4z7Ed/qZGFjHCU+nCHsZ
+	 sZ3wNSt0yBSs6AH8n7QMEun0K6DHXSBNv6u/xGP1RUhiqoelT0HVjwImDeb7hYO8flw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vnOMybRS;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UDZBJste;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFCD5606A686
-	for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 23:59:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFCD5606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B65A606A31F
+	for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 23:59:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B65A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vnOMybRS
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdd71a0288so49621285e9.1
-        for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 15:59:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UDZBJste
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so39948575e9.1
+        for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 15:59:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798675140; x=1799279940; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798675141; x=1799279941; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mDj1OspoD3jrT1Jz3tZMENq6jIS2mpPoBoGlOJoe+2s=;
-        b=vnOMybRSSsyxbVL0GCj+5a6K3vZWnMb3d/WNI21j/+RZpA6r8rCYAqKPYoAQfBgson
-         TZvr+mf0IaD2N+v5vj773p5BPMpNy+hbm7Utdg5gj1BFRhYKWkn5mYFuAorhGutzqFI2
-         2IFiEfq3Aez3sI6cKRlLh3cZBz58C13exzU+a9ay5psxqZrN/6vwDT/M5O+lVinzo32p
-         zurp7xAfdTMd0mbLPIWRjbv/PKz6/QucfWOax7WQudnzbMCw705g/BqbK4lhddpnKbTs
-         qJnX8b7g8w7SSWKbUCUCw6XkajqaokYogn9WeEtnbNeRM1X9CrqY+YfyYkDyqgseBP7a
-         94cQ==
+        bh=z9z9aumUyCMrU9Q6OhqPHYHrKJFFXuBY38ZgisKxFy8=;
+        b=UDZBJsteDUY5rXQZz3MlcTGgBaWCSgxDUeD6j9gUGmtczvjmfgXsLUQ7hSZGJ8fkMj
+         bJWn2radDYnvpESFyWpnqEm0sHZqk6ldhDF+3BCY1yVCqIDTiuWH1P62Auv4ZzYl6DTX
+         ODMAuszCHh4pDnHL+cjHlQg/Cfsp7x672PXGo0rhOgbCzZMjFuPyvzNs05ZaGB0CV0/l
+         B8RJXaRuIAsL/jiGdJjLCu9rXoCs69fs0BcWtU8V+34xv0C55HErfgU/ae0Oq6Q3/4TI
+         jW478LuSQErv46bIwHhTJgUZ0FC4GQT1vjmsNclf0PcXzkpsdAKeMe9kNFU1EH4b5Fj1
+         VrGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798675140; x=1799279940;
+        d=1e100.net; s=20260707; t=1798675141; x=1799279941;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mDj1OspoD3jrT1Jz3tZMENq6jIS2mpPoBoGlOJoe+2s=;
-        b=ddI/zL0vmCXiCEm+5koiwzgq52En53raGDUTzzvjS7o+NQe/vox8EiNLUj9Hp/LI2q
-         7QKKcHvV5ckJrvgBGfU7GmeaF1G12h1kIsfbs15d9jiH5erxd18EO9yeVB8gAZM9Xrar
-         Ub/mfqCvUCf0eyLv773jELJiTpPnW+P1sG5v3JNedM/e+w/zA+2wcz1MvXMjdo+WFdTp
-         NKQ1oWAbEcDu8XgJfLtc5uh0WaaltO0BSClwbQ1INihBTud8u8AsBuUVlzhjZEQ4X9VS
-         BJ0iaKzj5EswmVAALMUzjVhTYZbjXAYBLa7sX9F3gDsjNF4RtSs8wSUgbwHTBaxaQSt4
-         o8ZA==
-X-Gm-Message-State: AB4q+uF6pX7uGhkTvpKADTZ2gzeXAlmk7gDpH2JkTxGPfrFSAoBHE1Sr
-	BBc2f5wd6ICG9uVS6BOCW529ykuOsEiLEnIHzyeZbju5fLEVUKsBRM0VsMoXXHbO4XM=
-X-Gm-Gg: AZFdTZfIgkcw4saRR/oPH3SmGhyAx92H9ZmYsxQZGZv/8W/dchZR9kV0etMAJQwYCcH
-	tF5dPU5cSQeQExxz/jBwm6zGV3W6PAO/Us3MCOwekfIr+85WVRb2zFKN2zaBQHdjQZv0DxYhzR1
-	yAQ4AEDfVJ0r5vU0O6z4mO2Vrcj/wxnAz1B09KwXeF3PTzza3oEOD3vmLV2Laa65c5082adLif0
-	x31nl1tPlt3VekaXfEMVzGjDs1t53gAws+pJS/7fPvylSFzvPflaL6derWrDjHLpbdmUnM2/ABK
-	TrxqeHR4+abrK2KwXG4Vn28s9hH1uundUsEnIfg9lg1W+jCKr4behfGco+pTkTy9KIrFHoGHJhR
-	ECbTXGXT07y1axSCwfDOChQ7FeGajLqCwzW0c0wm0tXUIyFXngTdV0qbuvm7f0ad7C0khfyGUAT
-	izdHfIGBu/MAWd5P3uDkk8yTXJuss3BIIMQYKktUxylk+OpGvPHhKcKHqQ5gL1WbUP2/MlSGEkY
-	Jie9d6qqgYhXMSjoSkhvyPxlPpyBvEjpL2c8IHMd2RsltbZCvtUI0A4YJf8qwtsa8OAOP39l8DP
-	EUWsHvqKqtxNchO8BG0dnr787I/9s3pb74yLY84Ny9g62MkNDUj8MNE/ypBpTTg1f2HYaUiGLZN
-	0JZHw80+E9jhfmhIKqj/GZyLEgVAcuWmLtjPucyCNZWAROOWXcE0tEw==
-X-Received: by 2002:a05:600c:6995:b0:4bd:a1a5:4503 with SMTP id 5b1f17b1804b1-4bdcf80943bmr430536525e9.0.1798675139971;
-        Wed, 30 Dec 2026 15:58:59 -0800 (PST)
+        bh=z9z9aumUyCMrU9Q6OhqPHYHrKJFFXuBY38ZgisKxFy8=;
+        b=AHsSjG35DZgIHOlaGoIpfymsvUqTPeCIC+JRfJgzAm4P+oeI2gR1qZZd1jiGPuU5eR
+         4iqh1wyoeGeocu2WYJ7TQqdj7LEABAXD8e6mLR/SgMBSEzHG3juqW0nz+7y4gDbsXX0f
+         d3zvfKndli6oomn0pMinItpLOIQVWJBqeokDoVPtS/c29GhT6IOFDseM0D3+vorgLuWo
+         scgrXlKA36lKF9Z34/hOGDQ2ZTxSKtEUk8QumznQBZ0SnTF1HtA+HHPH/TxbIbSj2awr
+         tiRQGh/kpYmFwTu7fyhKIkLvzPsl1fxgH29VAMCI5b18+rgLSbn+RdB4JsWH0j7v1/1t
+         Jyiw==
+X-Gm-Message-State: AB4q+uEoQcMCysC2rfeAwqjNX5Dxdbtnx9SSDPA8ufF6MGN5Y8bjbPM0
+	8KPcW1ZhwGjwrfa86LKkqtuw5vf+UBcxcsPIDUYSV8PAEoapb+6q2Yp0pwSqT9482w8=
+X-Gm-Gg: AZFdTZe/SV9zDT+L9ddtEbE+QzmXUjhUSF2VbCQIS7ifRu6Bmkw1HbffUQJZDyURsDH
+	cqhuyDLE5Uy5Byyy4QKj4Dc19JhLm+ICgyVTiZAf6c8Ou0ivCH8T8yQiYvmZIMXQehaecULEdDG
+	R+TiZGBXPxZ1wzROGO+xUHRXgRTxw7NlCtwLkgju3Z+NAbYj1+8w/2Gv+8zfUMJ1MWIhd8pHW/Z
+	NZRoS8Qdi7lG0A5llsVwQN5qrqRRP0vuSq7r7j4e6BLOr9CzNLLa5T/ZlZJrT/9IYcY+F7/3Lll
+	20kO/daESviRGZR+zgDt0EcTxpMKkQEEM2D3JSWEy18QjcikIs9//QjU2tNRULxe/xg9LID9EBd
+	cjshSJonKqm3dumfLWP5GSmotQ8fYL9LlpOTnbikI7omQbhD4WvwWUeaSotiKopo7ljXTLmCvoU
+	qQcvtp2elOrvTym9c/YVFcy8V7xACe+xFc5UyExcykfRRwLlf6rMjEGIblIB+vT2Z4F3U0XQJbP
+	Z6AXSGY0KDg7PXIDoiZURZ+Knmf9aW0hl9K0y2D5VVX93+miy9csTt3a+AQVpMNHyO63bI7EjTW
+	7BrnNSzVdhz/iepR2Us8ge7c4u6NgPYZrqnF3JBGKwdZKs/pdao5ubgEu9rI5z3+nKnR7epm5UF
+	hZYcIMqs6YTyCS3SR5Yw39FImk+WUPtOcEUdWokRFqEqwJTDD63dOIg==
+X-Received: by 2002:a05:600c:1384:b0:4bd:d632:4302 with SMTP id 5b1f17b1804b1-4bdd6324795mr415066315e9.14.1798675141510;
+        Wed, 30 Dec 2026 15:59:01 -0800 (PST)
 Received: from laptop-noidea.tailb97658.ts.net ([5.253.4.34])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm872603555e9.3.2026.12.30.15.58.59
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm872603555e9.3.2026.12.30.15.59.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 15:58:59 -0800 (PST)
+        Wed, 30 Dec 2026 15:59:01 -0800 (PST)
 From: Juan Gallego Soler <jgallegohijo@gmail.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: Juan Gallego Soler <jgallegohijo@gmail.com>
-Subject: [PATCH BlueZ v2 5/6] unit/test-gatt: Add long write robustness tests
-Date: Thu, 31 Dec 2026 00:56:47 +0100
-Message-ID: <20261230235648.13741-6-jgallegohijo@gmail.com>
+Subject: [PATCH BlueZ v2 6/6] unit/test-hog: Add long Report value write tests
+Date: Thu, 31 Dec 2026 00:56:48 +0100
+Message-ID: <20261230235648.13741-7-jgallegohijo@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261230235648.13741-1-jgallegohijo@gmail.com>
 References: <20261221120338.89899-1-jgallegohijo@gmail.com>
@@ -99,186 +99,128 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add tests for a value longer than ATT_MTU - 3 octets written with
-bt_gatt_client_write_value, a queued long write, and the cancellation of
-a long write whose Prepare Write has been sent and of a queued one.
+Add Set Report of a Feature Report and an Output report with values of
+ATT_MTU - 2 octets, which are written with Prepare Write and Execute
+Write.
 
 Assisted-by: Claude:claude-opus-5-5
 ---
- unit/test-gatt.c | 153 +++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 153 insertions(+)
+ unit/test-hog.c | 62 +++++++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 58 insertions(+), 4 deletions(-)
 
-diff --git a/unit/test-gatt.c b/unit/test-gatt.c
-index de6dfe1ad..665a183bd 100644
---- a/unit/test-gatt.c
-+++ b/unit/test-gatt.c
-@@ -1224,6 +1224,123 @@ static const struct test_step test_long_write_12 = {
- 	.length = 0x03
+diff --git a/unit/test-hog.c b/unit/test-hog.c
+index be6952984..0f6a4e215 100644
+--- a/unit/test-hog.c
++++ b/unit/test-hog.c
+@@ -105,6 +105,8 @@ struct test_config {
+ 	 */
+ 	bool long_report_map;
+ 	size_t report_map_len;
++	/* Length of the Report value sent by Set Report or Output, if not 1 */
++	size_t report_len;
+ 	/* uHID event expected after the action */
+ 	uint32_t uhid_type;
+ 	const uint8_t *uhid_data;
+@@ -174,6 +176,7 @@ static void test_complete_cb(const void *user_data)
+ 
+ static void uhid_send(struct test_data *data, uint32_t type, uint8_t rtype)
+ {
++	size_t report_len = data->cfg->report_len ? : 1;
+ 	struct uhid_event ev;
+ 	ssize_t len;
+ 
+@@ -195,15 +198,15 @@ static void uhid_send(struct test_data *data, uint32_t type, uint8_t rtype)
+ 		ev.u.set_report.id = 2;
+ 		ev.u.set_report.rnum = 1;
+ 		ev.u.set_report.rtype = rtype;
+-		ev.u.set_report.size = 2;
++		ev.u.set_report.size = 1 + report_len;
+ 		ev.u.set_report.data[0] = 0x01;
+-		ev.u.set_report.data[1] = 0x42;
++		memset(&ev.u.set_report.data[1], 0x42, report_len);
+ 		break;
+ 	case UHID_OUTPUT:
+ 		ev.u.output.rtype = rtype;
+-		ev.u.output.size = 2;
++		ev.u.output.size = 1 + report_len;
+ 		ev.u.output.data[0] = 0x01;
+-		ev.u.output.data[1] = 0x07;
++		memset(&ev.u.output.data[1], 0x07, report_len);
+ 		break;
+ 	}
+ 
+@@ -547,6 +550,34 @@ static const uint8_t long_map_blob_rsp[HOG_GATT_CLIENT_MTU] = {
  };
+ static const uint8_t long_map_last_blob_rsp[34] = { 0x0d, [1 ... 33] = 0x01 };
  
 +/*
-+ * A value longer than ATT_MTU - 3 octets given to bt_gatt_client_write_value
-+ * is written with Prepare Write and Execute Write.
++ * A Report value one octet longer than a Write Request can carry is
++ * written with Prepare Write in chunks of HOG_GATT_CLIENT_MTU - 5 octets,
++ * then Execute Write.
 + */
-+static const struct test_step test_write_long_value_1 = {
-+	.handle = 0x0007,
-+	.func = test_write,
-+	.expected_att_ecode = 0,
-+	.value = long_data_2,
-+	.length = sizeof(long_data_2)
++#define LONG_REPORT_LEN		(HOG_GATT_CLIENT_MTU - 2)
++
++static const uint8_t long_feature_prep_req[HOG_GATT_CLIENT_MTU] = {
++	0x16, 0x13, 0x00, 0x00, 0x00, [5 ... HOG_GATT_CLIENT_MTU - 1] = 0x42
++};
++static const uint8_t long_feature_prep_rsp[HOG_GATT_CLIENT_MTU] = {
++	0x17, 0x13, 0x00, 0x00, 0x00, [5 ... HOG_GATT_CLIENT_MTU - 1] = 0x42
++};
++static const uint8_t long_output_prep_req[HOG_GATT_CLIENT_MTU] = {
++	0x16, 0x10, 0x00, 0x00, 0x00, [5 ... HOG_GATT_CLIENT_MTU - 1] = 0x07
++};
++static const uint8_t long_output_prep_rsp[HOG_GATT_CLIENT_MTU] = {
++	0x17, 0x10, 0x00, 0x00, 0x00, [5 ... HOG_GATT_CLIENT_MTU - 1] = 0x07
 +};
 +
-+static const uint8_t long_data_2_prep_req[512] = {
-+	0x16, 0x07, 0x00, 0x00, 0x00, [5 ... 511] = 0xff
-+};
++#define WRITE_LONG(hnd, req, rsp, value) \
++	IOV_ARRAY(req), \
++	IOV_ARRAY(rsp), \
++	IOV_DATA(0x16, hnd, 0x00, 0x3b, 0x00, value, value, value), \
++	IOV_DATA(0x17, hnd, 0x00, 0x3b, 0x00, value, value, value), \
++	IOV_DATA(0x18, 0x01), \
++	IOV_DATA(0x19)
 +
-+static const uint8_t long_data_2_prep_rsp[512] = {
-+	0x17, 0x07, 0x00, 0x00, 0x00, [5 ... 511] = 0xff
-+};
-+
-+static const uint8_t write_data_2[] = {0x04, 0x05, 0x06};
-+
-+static unsigned int long_write_pending;
-+static unsigned int long_write_destroyed;
-+
-+static void test_long_write_done_cb(bool success, bool reliable_error,
-+					uint8_t att_ecode, void *user_data)
-+{
-+	struct context *context = user_data;
-+
-+	g_assert(success);
-+	g_assert(long_write_pending);
-+
-+	if (!--long_write_pending)
-+		context_quit(context);
-+}
-+
-+static void test_long_write_canceled_cb(bool success, bool reliable_error,
-+					uint8_t att_ecode, void *user_data)
-+{
-+	g_assert_not_reached();
-+}
-+
-+static void test_long_write_destroy(void *user_data)
-+{
-+	long_write_destroyed++;
-+}
-+
-+static void test_long_write_queued(struct context *context)
-+{
-+	const struct test_step *step = context->data->step;
-+
-+	long_write_pending = 2;
-+
-+	g_assert(bt_gatt_client_write_long_value(context->client, false,
-+				step->handle, 0, write_data_1,
-+				sizeof(write_data_1), test_long_write_done_cb,
-+				context, NULL));
-+	/* Queued until the first long write completes */
-+	g_assert(bt_gatt_client_write_long_value(context->client, false,
-+				step->handle, 0, write_data_2,
-+				sizeof(write_data_2), test_long_write_done_cb,
-+				context, NULL));
-+}
-+
-+static const struct test_step test_long_write_queued_1 = {
-+	.handle = 0x0007,
-+	.func = test_long_write_queued,
-+};
-+
-+static void test_long_write_cancel(struct context *context)
-+{
-+	const struct test_step *step = context->data->step;
-+	unsigned int sent_id, queued_id;
-+
-+	long_write_pending = 1;
-+	long_write_destroyed = 0;
-+
-+	sent_id = bt_gatt_client_write_long_value(context->client, false,
-+				step->handle, 0, write_data_1,
-+				sizeof(write_data_1),
-+				test_long_write_canceled_cb, context,
-+				test_long_write_destroy);
-+	g_assert(sent_id);
-+
-+	g_assert(bt_gatt_client_write_long_value(context->client, false,
-+				step->handle, 0, write_data_2,
-+				sizeof(write_data_2), test_long_write_done_cb,
-+				context, NULL));
-+
-+	queued_id = bt_gatt_client_write_long_value(context->client, false,
-+				step->handle, 0, write_data_1,
-+				sizeof(write_data_1),
-+				test_long_write_canceled_cb, context,
-+				test_long_write_destroy);
-+	g_assert(queued_id);
-+
-+	/*
-+	 * Cancel the long write whose Prepare Write has been sent, and a
-+	 * queued one: the queued long write in between is written once the
-+	 * Execute Write discarding the prepared value completes.
-+	 */
-+	g_assert(bt_gatt_client_cancel(context->client, sent_id));
-+	g_assert(bt_gatt_client_cancel(context->client, queued_id));
-+}
-+
-+static void test_long_write_cancel_post(struct context *context)
-+{
-+	g_assert_cmpint(long_write_destroyed, ==, 2);
-+}
-+
-+static const struct test_step test_long_write_cancel_1 = {
-+	.handle = 0x0007,
-+	.func = test_long_write_cancel,
-+	.post_func = test_long_write_cancel_post,
-+};
-+
- static void test_reliable_write_cb(bool success, bool reliable_error,
- 					uint8_t att_ecode, void *user_data)
- {
-@@ -4689,6 +4806,42 @@ int main(int argc, char *argv[])
- 			raw_pdu(0x18, 0x01),
- 			raw_pdu(0x19));
+ #define READ_LONG_MAP_BLOB(offset...) \
+ 	IOV_DATA(0x0c, 0x05, 0x00, offset), \
+ 	IOV_ARRAY(long_map_blob_rsp)
+@@ -959,6 +990,19 @@ static const struct test_config cfg_output = {
+ 	.creates = 1,
+ };
  
-+	define_test_client("/robustness/write-value-long", test_client,
-+			service_db_1, &test_write_long_value_1,
-+			SERVICE_DATA_1_PDUS,
-+			array_pdu(long_data_2_prep_req),
-+			array_pdu(long_data_2_prep_rsp),
-+			raw_pdu(0x16, 0x07, 0x00, 0xfb, 0x01,
-+				0xff, 0xff, 0xff, 0xff, 0xff),
-+			raw_pdu(0x17, 0x07, 0x00, 0xfb, 0x01,
-+				0xff, 0xff, 0xff, 0xff, 0xff),
-+			raw_pdu(0x18, 0x01),
-+			raw_pdu(0x19));
++static const struct test_config cfg_set_long_feature = {
++	.action = ACT_SET_FEATURE,
++	.creates = 1,
++	.report_len = LONG_REPORT_LEN,
++	.uhid_type = UHID_SET_REPORT_REPLY,
++};
 +
-+	define_test_client("/robustness/long-write-queued", test_client,
-+			service_db_1, &test_long_write_queued_1,
-+			SERVICE_DATA_1_PDUS,
-+			raw_pdu(0x16, 0x07, 0x00, 0x00, 0x00, 0x01, 0x02, 0x03),
-+			raw_pdu(0x17, 0x07, 0x00, 0x00, 0x00, 0x01, 0x02, 0x03),
-+			raw_pdu(0x18, 0x01),
-+			raw_pdu(0x19),
-+			raw_pdu(0x16, 0x07, 0x00, 0x00, 0x00, 0x04, 0x05, 0x06),
-+			raw_pdu(0x17, 0x07, 0x00, 0x00, 0x00, 0x04, 0x05, 0x06),
-+			raw_pdu(0x18, 0x01),
-+			raw_pdu(0x19));
++static const struct test_config cfg_long_output = {
++	.action = ACT_OUTPUT,
++	.creates = 1,
++	.report_len = LONG_REPORT_LEN,
++};
 +
-+	define_test_client("/robustness/long-write-cancel", test_client,
-+			service_db_1, &test_long_write_cancel_1,
-+			SERVICE_DATA_1_PDUS,
-+			raw_pdu(0x16, 0x07, 0x00, 0x00, 0x00, 0x01, 0x02, 0x03),
-+			raw_pdu(0x17, 0x07, 0x00, 0x00, 0x00, 0x01, 0x02, 0x03),
-+			raw_pdu(0x18, 0x00),
-+			raw_pdu(0x19),
-+			raw_pdu(0x16, 0x07, 0x00, 0x00, 0x00, 0x04, 0x05, 0x06),
-+			raw_pdu(0x17, 0x07, 0x00, 0x00, 0x00, 0x04, 0x05, 0x06),
-+			raw_pdu(0x18, 0x01),
-+			raw_pdu(0x19));
-+
- 	define_test_client("/TP/GAW/CL/BI-07-C", test_client, service_db_1,
- 			&test_long_write_2,
- 			SERVICE_DATA_1_PDUS,
+ static const struct test_config cfg_suspend = {
+ 	.action = ACT_SUSPEND,
+ 	.creates = 1,
+@@ -1093,6 +1137,16 @@ int main(int argc, char *argv[])
+ 			"Feature Report]",
+ 			setup_basic, &cfg_set_feature,
+ 			ATTACH, WRITE(0x13, 0x42));
++	define_test("HOGP/RH/HGWF/BV-04-C [Write Report Characteristics - "
++			"Feature Report] - Long",
++			setup_basic, &cfg_set_long_feature,
++			ATTACH, WRITE_LONG(0x13, long_feature_prep_req,
++					long_feature_prep_rsp, 0x42));
++	define_test("HOGP/RH/HGWF/BV-02-C [Write Report Characteristics - "
++			"Output Report] - Long",
++			setup_basic, &cfg_long_output,
++			ATTACH, WRITE_LONG(0x10, long_output_prep_req,
++					long_output_prep_rsp, 0x07));
+ 	define_test("HOGP/RH/HGWF/BV-05-C [Write HID Control Point "
+ 			"Characteristics - Suspend]",
+ 			setup_basic, &cfg_suspend,
 -- 
 2.43.0
 
