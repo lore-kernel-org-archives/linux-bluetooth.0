@@ -1,97 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798652224;
-	b=bMXTyMlhuAL4GKCjAKJWub+s+Cfht9VKqzo53cEP6rMQuOcovPM18m/9Z6ttnNudMUvu
-	 rhGh0zmWcb3kuo+hWCOe+gpQL+S4Wox65FXqMSdwx3HhMK8FjBhqFYHCNc9SOGyhh0aao
-	 qZ32PFnTgACcfN4N0yhW9/pyQyv/JCtcWTHqWaBo9XGTddjmlmpxLGRLvhNLhxYmR8jwt
-	 zjEOXmrYyNhSXf2l4EJxBgzQWb49+s2sF6nXlWVb8NhPe/d14LnkRPsA+9mvDyId8/yWq
-	 qfuOEMXfxUhvewtXUgKqDH3XvG6JZSYUhhlsidCcGDBFlhPMsAcwpwR3dQJgKiSngdg==
+	t=1798652229;
+	b=245i104POoXwDNiMW3Rm74+45J80pEs3TXf2sMjIZthUgecjofNLQSMcOnETY7oP4fg3
+	 nt4BVTdUwVW1+qNIhlUL81uHWXFr08o/WxfY6Gzxc/I0/0q88MrHS3CMMYAZPqyQjVlXC
+	 RcT/Ou5K1a6hQ0EIBntoj1LBSwIKE1re8/oDazt2ThPdpjaMnIRKuiZBeQwzuwr4VBUq0
+	 3Xz+tdPqn7ccbnJ4wFfQCUAmA1vdITOWEt5lHvlJoib1AiFzadvSzSHtiUIb52Irp8z6/
+	 44wtvJhQYPoQ9OAbziMHLS+5OcRiXMfQyE4j5wpnxnDn2B6B/GjteFgtqMHNFv43vvQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798652224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798652229;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
 	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=h1VRE0CaOLlZALxYmDrcN9qRWdgG81+MXbCnWN+49lY=;
-	b=j9t1NMf/V1lCpKdz2pSvCI+3DbA8l8vQxJ3+eMH57F4SySreCnERKup8KbRK4iwqyFg0
-	 Hh7VVokT1PBZtuQCkb46gkRk+BDi3N8xp1bLksXgWWc2sgJw59vny0m0XeMwiXR4zLG9l
-	 DxDkuTDuawDsTJN/2hFdXY0VJFAeSt6MvSUeMG23b+Is0lLxVKzcEOVYlJvvWlPNle8gE
-	 e8fNCtK7TGtId7clr77uZRwecZtDBITl9jLYrylqBwTixT8PKzu/wq5S2ges8ynC9OWuk
-	 Uhp+OIlepLdNaQIIQJB4qWx2q9Te13z46nbyEe84V4TTZxbwhPiFg12SX+fv7y0eqrQ==
+	bh=aQ4WWq6ejMZjywWLI9SftPkIDUjYZnmhQPrYr1+5nAY=;
+	b=J2o7VVgFsnEx7v17UujoNLTBZWxJQSYLI8GZjYwPrGxohBFCiTpB6eaQVf2JbjixrrEl
+	 q1qayUSOvrrjgfIzFIoacTdBugzs3o9lt3x0CYtnXEGgFU2jiAn5Jla3mfqKiETrRmNIG
+	 vVqLVdgRTSjzPo9ooYGAN8YutR+vYVgqyvaC7h4SkSxPv8xPlcJtrMaPPTqxTE5mqeaAv
+	 sk+F6WtMkpSsKNJm68vjwbnHaCNgupxjPmW1+Gegcq2D/jkcw0HsfFhhOFaZGUXqOOYyy
+	 jm1EaWCxBQVbiDvsMvLarxcIhFIwpbVdpA7fabT6/MBCt44gq1SULMbAUAq7EgcxUKQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uLpyUdL9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
-Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="yAf3FR/+";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
+Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B46C606A31F
-	for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 17:37:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B46C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FED1606A683
+	for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 17:37:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FED1606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uLpyUdL9
-Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-68254bbaa18so2383172d50.1
-        for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 09:37:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798652223; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yAf3FR/+
+Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b9217a01f6so59515187b3.0
+        for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 09:37:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798652227; cv=none;
         d=google.com; s=arc-20260327;
-        b=YukTgpil1n4+RO3tdOZVIHgB39HcmXKZRrztF2pCclRj3b/AgFImTk0FIp4Pk2jM0S
-         aMsD7leCyYKw2+loudzv4lh69f63fj8qU8AZIdNtG8YSeQV8jhj+OqZR//d0TWMFYDCD
-         zaUvIdOYzhRDyq1SfyAvFQbOXlTzVVilCLX/LjkPgxOinl8h3jrH3V/np+rAaEVdTtaf
-         uEceKM7DNSTp8+4ji+zQbhD5LyQE5Zwo3BGTOoXAFpFwtatPNrA2AMum45AXIgn1EM9Z
-         oDfuS179EA6B0Qr1cWRE+IgY8Y349bLdX6ZJdceFYbFH2a8jqZ2BAx5lJeOt01YtFHdI
-         WWGA==
+        b=jfKuP94+6YuZcGLDNSHw2Qu2fpXwkrMOGUskKQb5jjU/3wj/BMTaIdmNsq4NzyenSs
+         BpgeS2NnWqX7L7D+ztB7jwhRYwhRxGnw+TtdQVlgJqlVcfQ8ixqW9OkaGTx/NzgwUSNd
+         2i566fzScBchGGaA9YiMc7ZwknPqKq9+BZIVDH9N+7gcVaEjlV+YeWXS7KyR5pIsoG38
+         IjLggh9ip7h1HWrsggYVSvs4RuPNrzBQvHffdpM3CTWOBzyBp+F/9W6VjPo9+a1yGytC
+         ft6jtgntk+v4oYZn5UrbGOte//IW6T5YhmfHZ/N/49FQUAMlwuvRxql94SHDAGtgBTW3
+         yPcg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=h1VRE0CaOLlZALxYmDrcN9qRWdgG81+MXbCnWN+49lY=;
+        bh=aQ4WWq6ejMZjywWLI9SftPkIDUjYZnmhQPrYr1+5nAY=;
         fh=4lGQI6056MBa4/oovMyIYaKLn+Wz/24RGvUivMmQP8E=;
-        b=lPX+mzTcpkxfnYmyZlw39+7yGYgH/xCm2LnD8NAhSCPyLOi3+pDPqcAj2Pecj14i8r
-         yOyY+l6+DWVfwaPdJGd7tu0BXSHZhvue75ZPMqG6mZ0MGxjOwuSg6esVQq7DA5cCmxHQ
-         Ix+SpqFlfDm3n/bpvqTVCQLBRpr4mAiHPNJjkxlSdJwc6vohXcmWyl99IQKZKEzY3Se/
-         OMRn+6Y8o7plw3B/UF+AJDnM+ZtTZI4Pl1bLEUpb6o6MQPS7mSM27yaXHNub7ugGnft/
-         OI1LwE2ulJ8f3sQ68kBZJGH8+Z89vNxtBsyyp6NNpIDhn0wBOOMKaN78nIO5ZzSX9TPx
-         RrUg==;
+        b=nhLWjzY9W+uqpnwlJifQcwZ+NlkmDxnPm24LnLrlV+LRT/q0vkQN90xrsFtsmZPRVU
+         o6lzwr4MovQd7kwI8mY8tzFrviyJ+Eb2HQ4YMQHPFWzwIPLr1xgO6peX7Y+pLvVhVRX3
+         iDDRGZJpT8/LaB0ajJvT29fGV59ZR2qSmh2g0BPfQiZ6EGQfdI7nEdN9o8k61G1+AhRe
+         9Gqw7NBWjsSZuh5cD5GNDYhUuPxsFQNlRagLFLGhouxWGSAAlzacX2vIncxwuTGs5bQB
+         n9iwE7hbx23VHLJNrL+M45OUeyTnNx5am0gADvYQ21TidiIHdtnezhmIhUfhKALmyHqB
+         9ZFA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798652223; x=1799257023; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798652227; x=1799257027; darn=vger.kernel.org;
         h=content-type:to:subject:message-id:date:from:mime-version:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=h1VRE0CaOLlZALxYmDrcN9qRWdgG81+MXbCnWN+49lY=;
-        b=uLpyUdL9FALAfpOhqHaimWjb+23/BdCrJ1Fvkiig+VqdzdYYnK4dOq4h18ps4fGy55
-         ju58B92y1ChTkRpb0H/ZLcqPZqH7JFyZ2fJBXs+9tuqRmXQ2yuGIpoY0C+VcHrFDI17l
-         WaU4PyN9LlE0HpG7cwSdxow9Wgg4UwvW1JTJir/C6X9K5k3d1mK4x183sdx4d5B8obMi
-         BPrDluJAJPj3HlpCB+kLpyDffv49hGwaQCOCJf2e9Syx0UY0yLepVQ3lGkoyI81rZWvB
-         diUGIQWimeBMuqSHtROB+l9eGfo7NQpmZYWcp6rz8ZBb/EEX97WDEfwl3UV4248/SCYM
-         zMVQ==
+        bh=aQ4WWq6ejMZjywWLI9SftPkIDUjYZnmhQPrYr1+5nAY=;
+        b=yAf3FR/+9xUHagp+pyZZyInyucL8YFQui8pWlzW9/A1+Y4gy67K3nDte7vXGpmg1hh
+         jgVYknV39/dWXXdbJhwwAXwBUTblTqoijCsHAcRhPX2Kxk5VR13g1pLC3k41rxVBPL6g
+         rvbyV4wZo56CNWTKI9Z31YtlFSDDOfqG8/dqdQNqtQirRes+lnymOF5rkAroOHCgak6l
+         KZmfrYuy9Cj3XiNxjxnaSaHp4P1Hp+nBKmJiJ7xPtmjymXqxS59zxg++6LWgzuEBoVGb
+         nLE6TNybaWKMkz3hkuBOXrDZ+StKTnUYgv8Ve+XMKXg4CvRQo0yBb8rCLsordrxk1iJF
+         zeTA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798652223; x=1799257023;
+        d=1e100.net; s=20260707; t=1798652227; x=1799257027;
         h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=h1VRE0CaOLlZALxYmDrcN9qRWdgG81+MXbCnWN+49lY=;
-        b=qoyq2in3cZNmHqh1BOPrTDxuAbRCT1LdfTNnlwkpHx6D4EpAMW9MR848b3PPYL7YAK
-         Qmm8wrBziMn69Az8v0dpIlUEP5uGOUYhzQ7SBMR7rEfNBJ2W4XU1tcgjRZoQkFvtfiLj
-         Vapmd5q3ffmHJcJDiyH1BCDFR9HzJS7CPpHvYTbJDt5y/1JiKPRsUdiARTNt/D8AYESM
-         ePFwq/bY24IunOkVcBDNpU8RcGhcuRbG9OYkW0xtblLskZAhEgNPcB9PoB+9uTNMn+oM
-         bpuPuz43HyR04GypF11azO2eWgx0uCr9bLoR3ok004i5oiLU4KfEt7eBA3rysddOTboH
-         GZQg==
-X-Gm-Message-State: AB4q+uECkL+oE7JY6FTYVYpqmI90rxdcsZU15DA8bEenLQNXVy6iSh0z
-	srNeko2yCbS5xoR5Kt2q4CQGoDCjgvcO3IWbXjiUxJw8QrdohdmsZqD4M1U048Emw3pUM7QUy8X
-	YDdPIuXzkXV0witNMsfJLk11jXHD38eLEaNTiZM1Pwp5I
-X-Gm-Gg: AZFdTZcnWSiOKlWLmQoImeGWGpQwKYTVopL+pDY/7B5KR1tNJQurISi7xZVegKy5I6t
-	4BmO1F9jKxnqap0YGa1iOC8LjNtLH29b0uxli9Dh40p9iwdYA1qARjavvf5KODTvewP8TK1vtv4
-	WX7Bi4Xy9r1iH9Yep4GM6/rXN5wKsWDku67oNovilQIJ3qAdzEqgg0MVv+VoTwegOftwl4HAtM9
-	x5w6CBzCFZrcBi/sY/NgDllpd+AFG7Uilz+46BFNcKcKtNxCeIgxKLAFS47yrrzRwQItvrbirxR
-	PyqTflyYnb6miD4mayMZYIDECqL0e0yp5HhgFU6sF4u618875VvuFmWdLT0tMNkkK0NVcBBvH8F
-	icsJeVWMbLTy4mmxlimarNu0MZnqVnzynkSQH7pNBrPj8URNKNY/JJS0tvg==
-X-Received: by 2002:a05:690e:14c8:b0:682:55e9:6362 with SMTP id
- 956f58d0204a3-68255e9670cmr3633544d50.71.1798652222711; Wed, 30 Dec 2026
- 09:37:02 -0800 (PST)
+        bh=aQ4WWq6ejMZjywWLI9SftPkIDUjYZnmhQPrYr1+5nAY=;
+        b=17rg3n9RlEOAQte0+71JsJ53Rm2ynEp8c1zUHtZme9GDr0khhoa5BkRXzSuoqkLa9z
+         JAX+nnyUH7Mt8TTS7xiaQuBdbEbFC+EpZCDi1Z4uTyl5Ht/MuaxXS54zWVzOaN1lB9f6
+         he9cQknIQt2JENOOVYaUj8XnPQcMVzB/YJ8ADxgcaVGflh6cX+vDpTokDqWhjHtix8pF
+         u7fOZ3UvIQp3ASp19BMG8i9bbVb+MkFy1WDA7opq2ncurJIhiDaUYwLBJVSXvH+v1oGI
+         /peFXjjIHWbls38h50G/zwxbd2/2nfjkmuqLTnKhpRH8b7uM6QuF3BeFdQEAACCYPuo5
+         DqGg==
+X-Gm-Message-State: AB4q+uH+5hRedms/PivSTRXc9C9hRnMWMxyby2slM43NioQRGjQjwSGI
+	Nbg0LKxYiID0Q7ixW7mlAxReYT+SaZaomysqrjLOxe6bUWvVFoLHen2+LpKDfmDG1+io7VGY7LR
+	VvY5EIPTjhUnRxM+ZOKoZXWDcS2vmWuisqT3I+VRDdkOd
+X-Gm-Gg: AZFdTZdFYEZ6W162RJRq7OD+AhepyGEQXlTYZUoQaCBOxZnIE6qvJSn79XjHa5agBqt
+	7hYK0/vS6nOQBZhbbjVnSecqkLuWpdWBmpyh77GXSpSdknW8z6nCskepmhjy1BmxqyPNOqsyJo1
+	sUyxIHdoWHHdj0MTxAVxI/7EDXd4S+nbgj28gvwuGjKlJYWUVImmjFHTW5x6GMwwDTDjHtci+I0
+	9HWNqPWgJZ5vnhssFUL5CXy/YujxCGGLKF2/R5eYz0qw/u4n670KMn2VWfHhYvSud6TEtDW2erB
+	2VTkj0OKJVfJuO2vSWr/8spjcGta2CWuJZfJ4r/qVgrOuzEGcwpA4lTUdYnRckxHul9GjX/KR8r
+	LAjkTYurhFTnGQc2tP9AzDz34c0ITQFlnKHQv8u2Unq5nX0MuoDv0154WEg==
+X-Received: by 2002:a05:690c:a85c:10b0:8b8:ec8c:8ba9 with SMTP id
+ 00721157ae682-8b919220e1amr60477487b3.18.1798652227388; Wed, 30 Dec 2026
+ 09:37:07 -0800 (PST)
 Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 30 Dec 2026 09:37:02 -0800
+ HTTPREST; Wed, 30 Dec 2026 09:37:05 -0800
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -102,96 +102,279 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: Yongyin Meng <mengslwyts@gmail.com>
-Date: Wed, 30 Dec 2026 09:37:02 -0800
-X-Gm-Features: Aa3M54ofma1wDDkKAixZTUuUu8iU_MyotuPDdirfySHxDgPKepak7Lw43MKPdl8
-Message-ID: <CAGutVTOnV8nOu=5We_K42fEER=2FXCrHEwpr67Vmjb5-=NKxog@mail.gmail.com>
-Subject: [PATCH] mpris-proxy: Handle termination signals in the main loop
+Date: Wed, 30 Dec 2026 09:37:05 -0800
+X-Gm-Features: Aa3M54r-H9AFiDpwHaxZjKkfTbiIRx12-gJ7KrPF0ppgngyylZYWsipWSnbIHiQ
+Message-ID: <CAGutVTOCf8Od5H7gi-etr386wt=tYbXz0gjdkMdqZbbU1szeRA@mail.gmail.com>
+Subject: [PATCH] shared/hog: Read uncached PnP ID before creating UHID device
 To: linux-bluetooth@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-g_main_loop_quit() takes the GMainContext lock. Calling it from a Unix
-signal handler deadlocks if the signal interrupted the thread holding
-that lock. A signal just before g_main_loop_run() can also be lost
-because starting the loop sets its running flag again.
+The Device Information profile can finish after the HoG report map, so
+the kernel can receive a HID device with vendor and product both zero.
+Read the PnP ID on the HoG GATT client so its existing idle handling
+waits for the identity. Continue without it when the characteristic is
+absent or unreadable.
 
-Use GLib's Unix signal sources for SIGTERM and SIGINT. They dispatch
-the quit callback from the main loop and preserve the existing D-Bus
-cleanup afterwards.
+Cover the UHID identity for the uncached, absent and failed read paths.
 
 Signed-off-by: slwyts <mengslwyts@gmail.com>
 ---
- tools/mpris-proxy.c | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ src/shared/hog.c | 57 ++++++++++++++++++++++++++++
+ unit/test-hog.c  | 97 +++++++++++++++++++++++++++++++++++++++++++++---
+ 2 files changed, 148 insertions(+), 6 deletions(-)
 
-diff --git a/tools/mpris-proxy.c b/tools/mpris-proxy.c
-index e06b9ea3..c8fc4f48 100644
---- a/tools/mpris-proxy.c
-+++ b/tools/mpris-proxy.c
-@@ -24,6 +24,7 @@
+diff --git a/src/shared/hog.c b/src/shared/hog.c
+index 1ef886e4..6dc5e208 100644
+--- a/src/shared/hog.c
++++ b/src/shared/hog.c
+@@ -67,6 +67,7 @@
+ #define HOG_INFO_FLAG_SCI_LOW_POWER	0x08
 
- #include <dbus/dbus.h>
- #include <glib.h>
-+#include <glib-unix.h>
+ #define HID_INFO_SIZE			4
++#define PNP_ID_SIZE			7
 
- #include "gdbus/gdbus.h"
-
-@@ -50,7 +51,6 @@
- #define MPRIS_PLAYER_PATH "/org/mpris/MediaPlayer2"
- #define ERROR_INTERFACE "org.mpris.MediaPlayer2.Error"
-
--static GMainLoop *main_loop;
- static GDBusProxy *adapter = NULL;
- static DBusConnection *sys = NULL;
- static DBusConnection *session = NULL;
-@@ -95,9 +95,10 @@ typedef int (* parse_metadata_func)
-(DBusMessageIter *iter, const char *key,
- static void dict_append_entry(DBusMessageIter *dict, const char *key, int type,
- 								void *val);
-
--static void sig_term(int sig)
-+static gboolean signal_quit(gpointer user_data)
- {
--	g_main_loop_quit(main_loop);
-+	g_main_loop_quit(user_data);
-+	return G_SOURCE_CONTINUE;
+ struct bt_hog {
+ 	int			ref_count;
+@@ -1379,6 +1380,55 @@ static void discovery_idle(void *user_data)
+ 	create_uhid(hog);
  }
 
- static DBusMessage *get_all(DBusConnection *conn, const char *name)
-@@ -2950,9 +2951,10 @@ static void obex_property_changed(GDBusProxy
-*proxy, const char *name,
- int main(int argc, char *argv[])
++static void find_pnp_id(struct gatt_db_attribute *attr, void *user_data)
++{
++	uint16_t *handle = user_data;
++	bt_uuid_t uuid, device_info;
++
++	if (*handle || !gatt_db_attribute_get_service_data(attr, NULL, NULL,
++								NULL, &uuid))
++		return;
++
++	bt_string_to_uuid(&device_info, DEVICE_INFORMATION_UUID);
++
++	if (!bt_uuid_cmp(&uuid, &device_info))
++		*handle = gatt_db_attribute_get_handle(attr);
++}
++
++static void pnp_id_read_cb(bool success, uint8_t att_ecode,
++					const uint8_t *value, uint16_t length,
++					void *user_data)
++{
++	struct bt_hog *hog = user_data;
++
++	if (!success) {
++		DBG(hog, "PnP ID read failed: 0x%02x", att_ecode);
++		return;
++	}
++
++	if (length != PNP_ID_SIZE) {
++		DBG(hog, "Malformed PnP ID: length %u", length);
++		return;
++	}
++
++	hog->vendor = get_le16(&value[1]);
++	hog->product = get_le16(&value[3]);
++	hog->version = get_le16(&value[5]);
++}
++
++static void read_pnp_id(struct bt_hog *hog)
++{
++	uint16_t handle = 0;
++	bt_uuid_t uuid;
++
++	bt_string_to_uuid(&uuid, PNPID_UUID);
++	gatt_db_find_by_type(hog->db, 0x0001, 0xffff, &uuid, find_pnp_id,
++								&handle);
++
++	if (handle)
++		read_char(hog, handle, false, pnp_id_read_cb, hog);
++}
++
+ bool bt_hog_attach(struct bt_hog *hog, struct bt_gatt_client *client)
  {
- 	GOptionContext *context;
-+	GMainLoop *main_loop;
- 	GError *error = NULL;
- 	guint owner_watch, properties_watch, signal_watch;
--	struct sigaction sa;
-+	guint sigterm_watch, sigint_watch;
+ 	const struct queue_entry *entry;
+@@ -1408,6 +1458,13 @@ bool bt_hog_attach(struct bt_hog *hog, struct
+bt_gatt_client *client)
+ 	if (created)
+ 		uhid_register(hog);
 
- 	/*
- 	 * stdout is a pipe to the journal when running as a service, so make
-@@ -3009,11 +3011,8 @@ int main(int argc, char *argv[])
- 							NULL, player_signal,
- 							NULL, NULL);
++	/*
++	 * DeviceInfo may not have read the peer's identity yet. Read it on
++	 * this client so UHID creation waits for the result.
++	 */
++	if (!created && !hog->vendor && !hog->product)
++		read_pnp_id(hog);
++
+ 	DBG(hog, "HoG discovering characteristics");
+ 	gatt_db_service_foreach_char(hog->attr, foreach_hog_chrc, hog);
 
--	memset(&sa, 0, sizeof(sa));
--	sa.sa_flags   = SA_NOCLDSTOP;
--	sa.sa_handler = sig_term;
--	sigaction(SIGTERM, &sa, NULL);
--	sigaction(SIGINT,  &sa, NULL);
-+	sigterm_watch = g_unix_signal_add(SIGTERM, signal_quit, main_loop);
-+	sigint_watch = g_unix_signal_add(SIGINT, signal_quit, main_loop);
+diff --git a/unit/test-hog.c b/unit/test-hog.c
+index be695298..38326fba 100644
+--- a/unit/test-hog.c
++++ b/unit/test-hog.c
+@@ -74,6 +74,7 @@
+ #define HOG_GATT_CLIENT_MTU	64
 
- 	client = g_dbus_client_new(sys, BLUEZ_BUS_NAME, BLUEZ_PATH);
+ #define REPORT_MAP_LEN		73
++#define PNP_ID_HANDLE		0x21
 
-@@ -3047,6 +3046,8 @@ int main(int argc, char *argv[])
- 	dbus_connection_unref(session);
- 	dbus_connection_unref(sys);
+ enum action {
+ 	ACT_NONE,
+@@ -91,8 +92,16 @@ enum action {
+ 	ACT_SCI,
+ };
 
-+	g_source_remove(sigterm_watch);
-+	g_source_remove(sigint_watch);
- 	g_main_loop_unref(main_loop);
++enum pnp_identity {
++	PNP_ID_CACHED,
++	PNP_ID_READ,
++	PNP_ID_MISSING,
++	PNP_ID_UNREADABLE,
++};
++
+ struct test_config {
+ 	enum action action;
++	enum pnp_identity identity;
+ 	/* Number of uHID devices created, once the Report Map is read */
+ 	unsigned int creates;
+ 	/* HID SCI modes to enable, the second once the first is notified */
+@@ -160,7 +169,8 @@ static void print_debug(const char *str, void *user_data)
 
- 	return 0;
+ static void test_done(struct test_data *data)
+ {
+-	if (data->io_done && data->uhid_done && data->sci_done)
++	if (data->io_done && data->uhid_done && data->sci_done &&
++					data->created >= data->cfg->creates)
+ 		tester_test_passed();
+ }
+
+@@ -311,10 +321,31 @@ static bool uhid_read(struct io *io, void *user_data)
+ 	g_assert_cmpint(len, ==, sizeof(ev));
+
+ 	if (ev.type == UHID_CREATE2) {
++		uint16_t vendor, product, version;
++
++		switch (data->cfg->identity) {
++		case PNP_ID_CACHED:
++			vendor = 0x0002;
++			product = 0x0001;
++			version = 0x0001;
++			break;
++		case PNP_ID_READ:
++			vendor = 0x0022;
++			product = 0x5081;
++			version = 0x0001;
++			break;
++		case PNP_ID_MISSING:
++		case PNP_ID_UNREADABLE:
++			vendor = 0;
++			product = 0;
++			version = 0;
++			break;
++		}
++
+ 		g_assert_cmpstr((char *) ev.u.create2.name, ==, "bluez-hog");
+-		g_assert_cmpint(ev.u.create2.vendor, ==, 0x0002);
+-		g_assert_cmpint(ev.u.create2.product, ==, 0x0001);
+-		g_assert_cmpint(ev.u.create2.version, ==, 0x0001);
++		g_assert_cmpint(ev.u.create2.vendor, ==, vendor);
++		g_assert_cmpint(ev.u.create2.product, ==, product);
++		g_assert_cmpint(ev.u.create2.version, ==, version);
+ 		g_assert_cmpint(ev.u.create2.bus, ==, BUS_BLUETOOTH);
+ 		g_assert_cmpint(ev.u.create2.rd_size, ==,
+ 				data->cfg->report_map_len ?
+@@ -328,6 +359,7 @@ static bool uhid_read(struct io *io, void *user_data)
+ 		if (++data->created == data->cfg->creates)
+ 			do_action(data);
+
++		test_done(data);
+ 		return true;
+ 	}
+
+@@ -361,9 +393,30 @@ static void sci_mode_cb(uint8_t mode, void *user_data)
+ 	test_done(data);
+ }
+
++static void add_pnp_id(struct bt_gatt_client *client)
++{
++	struct gatt_db *db = bt_gatt_client_get_db(client);
++	struct gatt_db_attribute *service, *attr;
++	bt_uuid_t uuid;
++
++	bt_string_to_uuid(&uuid, DEVICE_INFORMATION_UUID);
++	service = gatt_db_add_service(db, &uuid, true, 3);
++	g_assert(service);
++
++	bt_string_to_uuid(&uuid, PNPID_UUID);
++	attr = gatt_db_service_add_characteristic(service, &uuid,
++						BT_ATT_PERM_READ,
++						BT_GATT_CHRC_PROP_READ,
++						NULL, NULL, NULL);
++	g_assert(attr);
++	g_assert_cmpuint(gatt_db_attribute_get_handle(attr), ==, PNP_ID_HANDLE);
++	g_assert(gatt_db_service_set_active(service, true));
++}
++
+ static void test_hog(const void *user_data)
+ {
+ 	struct test_data *data = (void *) user_data;
++	bool cached = data->cfg->identity == PNP_ID_CACHED;
+ 	struct io *io;
+ 	int fds[2];
+
+@@ -386,8 +439,13 @@ static void test_hog(const void *user_data)
+ 	/* Not closed by bt_hog, see test_teardown */
+ 	data->uhid_fd = fds[0];
+
+-	data->hog = bt_hog_new(fds[0], "bluez-hog", 0x0002, 0x0001, 0x0001,
+-								0, NULL);
++	if (data->cfg->identity == PNP_ID_READ ||
++				data->cfg->identity == PNP_ID_UNREADABLE)
++		add_pnp_id(data->client);
++
++	data->hog = bt_hog_new(fds[0], "bluez-hog", cached ? 0x0002 : 0,
++					cached ? 0x0001 : 0,
++					cached ? 0x0001 : 0, 0, NULL);
+ 	g_assert(data->hog);
+
+ 	bt_hog_set_debug(data->hog, print_debug, "bt_hog: ", NULL);
+@@ -886,6 +944,21 @@ static const struct test_config cfg_attach = {
+ 	.creates = 1,
+ };
+
++static const struct test_config cfg_pnp_read = {
++	.creates = 1,
++	.identity = PNP_ID_READ,
++};
++
++static const struct test_config cfg_pnp_missing = {
++	.creates = 1,
++	.identity = PNP_ID_MISSING,
++};
++
++static const struct test_config cfg_pnp_unreadable = {
++	.creates = 1,
++	.identity = PNP_ID_UNREADABLE,
++};
++
+ static const struct test_config cfg_long_report_map = {
+ 	.action = ACT_NONE,
+ 	.creates = 1,
+@@ -1006,6 +1079,18 @@ int main(int argc, char *argv[])
+ {
+ 	tester_init(&argc, &argv);
+
++	define_test("HOG/Read uncached PnP ID",
++			setup_basic, &cfg_pnp_read,
++			READ(PNP_ID_HANDLE, 0x01, 0x22, 0x00, 0x81, 0x50,
++					0x01, 0x00), ATTACH);
++	define_test("HOG/Absent PnP ID",
++			setup_basic, &cfg_pnp_missing, ATTACH);
++	define_test("HOG/Unreadable PnP ID",
++			setup_basic, &cfg_pnp_unreadable,
++			IOV_DATA(0x0a, PNP_ID_HANDLE, 0x00),
++			IOV_DATA(0x01, 0x0a, PNP_ID_HANDLE, 0x00, 0x02),
++			ATTACH);
++
+ 	/* Discovery */
+ 	define_test("HOGP/RH/HGDC/BV-03-C [Discover Report Characteristics]",
+ 			setup_multi, &cfg_multi_attach,
 -- 
 2.53.0
