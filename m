@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798638876;
-	b=PSPqevoW0GHgHzVhKX1KRdbXtqKUW2l205Z3/x834qKZedSUMeJwrLLWM/XiayqDmglA
-	 pk3C+JyWhzSh+YYCnh9CBfjvKm2GIRNmtsP768pcGfdEuw7pNtqjIU0qLwXoJKt2E3ATe
-	 tHfUOKTU24ZRLp/6E2h/FZGeAphx9aTHwKcNyExQJSQ7VQvoSM7z2keu2PZGy5TbuUImZ
-	 yPm3leZvnQ+6N02PV7hMnC1/TVj/1Rvx9MrXVIy6Xyl72g6hnC34vctvpcsa+7mb+XjfC
-	 F8NzA5pxcxSpqePy5lbNwrTdT9xemcNdmcrxQmFIyLMinLxav8Hq1bCoqHKO90xHuog==
+	t=1798638878;
+	b=BnTTAhzufqfD1rsjC5eYzBgz7DJuAfM8aSGBRMm4oRd/G8uBL/zvZ9PB1VnKcerXRXte
+	 4rW3JXubaH/BMxhzgCs2uCS033Y8/iHbKC1E6kKhhlFXsHM8VJRRH//2WYkgtpr72/+fs
+	 ww1XzWWG9yROJFyBfGRkiGX1EU8Oy1lmA0Vqly30L6AHqC6fXMcQL8v1PkykgEPRwYOzJ
+	 FGhEegsL1tHqUeU7bHW+tMz8klSL276PiKe3Qs+lBuCMTSUV9snZp6DO8CMJrTeH4kd+x
+	 TNETLKKOwZmQhuIBQ4ig8Znbe0xG1fdAt52e+6Xtpku1adAkL6yRy7BLiYJ0JkowU0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798638876;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798638878;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=H8GwFKfKJHYV1e12FpX+bFZVN8bhEBhpKwFgWVj7mKc=;
-	b=Wt6fN6iTW3S9y86Skif/u+TGg3K+5Kkq55TwFpRcrASGBW6IbyWLNGnvYstoXVsCvcuE
-	 hdstB3Llj4qM1ANpRtC8qebPuU56GtmXcSG1RW2nucsA/JgDlgq2bCK/weRHyv1b6adtO
-	 DA/3tty0LnMQQBZqGn6OTSr0TLIyRJZImy5hbNOPoq3eoheDJ4VzP5tiCxIXAuazJm9he
-	 nWrAAs6vwsBPZOKce0GKwmd3RRzT/ACAPkXrU2VExEwMJ0JCpm0UBrEsDb+qMidwxcwBp
-	 adfetstcUOsBAOvJ0PxU+tzfMJLNM6TV6NJCSdcNyjn1lzu48YcCAPoT8kWYtWHhbSQ==
+	bh=74Ubs8f1fedBR4NDgqv5V1vTJArFHWYyN6TVQP5LrZ4=;
+	b=UXbCUWTGx3iDJhq8w9uqIzvbItisZaEPGFBUAl9+tNdBkgtHE0SAUg1ZRQGkLDkjinQB
+	 fE/d7viry+A/Bbdrifbz1LyGfQQc01rGvc+9Yx4p/QTXmzyr7XwsPTwqS0pQSH3JAz8LN
+	 sWEfREpLliO/2nZ6V3awptB46LWcM4UJ+GfibyE3zwGC8b3e3BZf2BMyWMSDnwnIZvUo1
+	 CsTyNRdmhhy6tzK8Gt04cdPoTrFw2XUaOSTGUOya+8r9WJXeNsxciTt7AnI4Z74x1hSMr
+	 UTQWYPTjCud7tD/L1wz1Jfyn7aluQMlSZvKAKwIPTLkX91hCFV+qLxaXPwKv1r/KndA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iuoxkp+P;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EjM9Am7E;
 	arc=none smtp.remote-ip=198.175.65.11
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33DB4606A335
-	for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 13:54:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33DB4606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE343606A682
+	for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 13:54:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE343606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iuoxkp+P
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EjM9Am7E
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798638876; x=1830174876;
+  t=1798638878; x=1830174878;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=H8GwFKfKJHYV1e12FpX+bFZVN8bhEBhpKwFgWVj7mKc=;
-  b=iuoxkp+PXBX9U85PHNwsX9M2S2EcjEhvgzq8vk8zqUmZ4+oK3KOClzIN
-   8g2ZzJiKb7Pp79hPQO2vCwJzcorBujbBHwBqO+nZx5o+q9UPiPJE3ab+p
-   zwBeO62JgIV8H9KpZ+D2bvNiNgdayl+aEbqGY6v8PJD7/3dFxYu7la6Ec
-   WDGWPDw1o69ihkMiBsz0Li/N1YEj2BU7wxH2lTM2PxQpHk7+HUApUhtSB
-   ilFt3N1xlGuEwth0+81kxi0u1xdlsNIKSlGWNIUlNGJjRz+laeueHrFzW
-   el1aPngdOKYPnDSohgG/xcuSqLJkt9atBbdhxahdrNcH1kf0Xu4j9O0SY
-   A==;
-X-CSE-ConnectionGUID: oF0FtC7/TACQAGTyQxvGYA==
-X-CSE-MsgGUID: 431wWSh/SjOXLG3BYCp7UA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7463399"
+  bh=74Ubs8f1fedBR4NDgqv5V1vTJArFHWYyN6TVQP5LrZ4=;
+  b=EjM9Am7EEOAbqJ5k1Zg38nlrG5CFpgJif1GdGCJ5YPcaCIU0LKwhSSTe
+   rK++4kUMTXNqjMKsplY9iHYWQ9FFm9Y5vQ4SWPitdWvMNO/uUo3M4apWw
+   0Oc6F7q7J/zAaCYYTDNMVsDGtWdp2nF25KmZ1xjzZl14ab1JKWkOBLzA/
+   ATdhS9Ol0AiPege52RupKY5cgbt45CGzGAe+CM99Qu157iTT2q62X4gC2
+   xxgG0bcunshJByeXytpJQYhMP+H/2HdKu6E9IvMRIzV+LIuHSmdjcF3XA
+   TWQcU6/GhXTMnSGyde4+prLpPHliD7erQzjOAbIJSzj8/2UCaSCDfV8kc
+   g==;
+X-CSE-ConnectionGUID: eJnbog1vSb2GAlY1Br1VYA==
+X-CSE-MsgGUID: 2B8cROcGS8SDYVeVF+KQFQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7463401"
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7463399"
+   d="scan'208";a="7463401"
 Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 05:54:36 -0800
-X-CSE-ConnectionGUID: NbBESrinSjyMh363HtSeuQ==
-X-CSE-MsgGUID: 1eHD+XDVR5qhxwgEKZZtEA==
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 05:54:37 -0800
+X-CSE-ConnectionGUID: YWBOsBLDTfO5ftS+BUPeqQ==
+X-CSE-MsgGUID: /RhVHciVS0G+CSe8jQIRjQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="21007527"
+   d="scan'208";a="21007532"
 Received: from weba0534.iind.intel.com ([10.66.185.45])
-  by fmviesa009.fm.intel.com with ESMTP; 30 Dec 2026 05:54:35 -0800
+  by fmviesa009.fm.intel.com with ESMTP; 30 Dec 2026 05:54:36 -0800
 From: Sai Teja Aluvala <aluvala.sai.teja@intel.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: kiran.k@intel.com,
 	chethan.tumkur.narayan@intel.com,
 	Sai Teja Aluvala <aluvala.sai.teja@intel.com>
-Subject: [PATCH v4 2/8] Bluetooth: btintel: Validate firmware CSS header and size first
-Date: Wed, 30 Dec 2026 15:16:48 +0530
-Message-ID: <1eac2ecff6846f00c6046968c07e9102cd5db474.1798594846.git.aluvala.sai.teja@intel.com>
+Subject: [PATCH v4 3/8] Bluetooth: btintel: Load the unlocker only while in IML
+Date: Wed, 30 Dec 2026 15:16:49 +0530
+Message-ID: <a72a9bbeb912c57ea3ef321ad8b0434c0074826b.1798594846.git.aluvala.sai.teja@intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1798594846.git.aluvala.sai.teja@intel.com>
 References: <cover.1798594846.git.aluvala.sai.teja@intel.com>
@@ -83,105 +83,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-btintel_download_fw_tlv() runs the version scan over the image before
-it checks the CSS header, and the header handling assumes the image is
-long enough to hold the header bytes it sends. The caller only rejects
-images shorter than the RSA header, so a truncated image can make the
-ECDSA or hybrid paths read past the end of the firmware buffer when
-they send their longer headers to the controller.
+On Scorpius Peak and newer the unlocker is loaded after the IML boots and
+before the operational firmware:
 
-Move the CSS header checks ahead of the version scan, and reject images
-that are not larger than the header bytes the selected download path
-consumes.
+  Boot ROM -> IML -> unlocker.sfi -> OPFW
 
-Fixes: 81ebea5352e5 ("Bluetooth: btintel: Functions to send firmware header / payload")
-Fixes: 21b51648f3f4 ("Bluetooth: btintel: Add support for hybrid signature for ScP2 onwards")
+The check runs on the version read after the boot, but doesn't test the
+image type. When setup starts with the controller already in IML, for
+example on a retry or when the driver binds to a controller left in IML,
+that boot brings up the operational firmware, so the controller is no
+longer in IML when the check is reached.
+
+If intel/unlocker.sfi exists, btintel_try_load_unlocker() then asks
+btintel_prepare_fw_download_tlv() for the unlocker. With the operational
+firmware running, that function requests the IML image instead of the
+unlocker, so the unlocker is never sent. Depending on the IML image, the
+download then either fails with -EINVAL and resets the controller to the
+bootloader, or reports that the firmware is already loaded, and
+INTEL_UNLOCKER_LOADED is set without anything having been sent.
+
+Only run the check when the controller is in IML.
+
+Fixes: 154a6e79ad38 ("Bluetooth: btintel: load unlocker.sfi to allow unsigned firmware")
 Signed-off-by: Sai Teja Aluvala <aluvala.sai.teja@intel.com>
 ---
- drivers/bluetooth/btintel.c | 62 +++++++++++++++++++++++++------------
- 1 file changed, 42 insertions(+), 20 deletions(-)
+ drivers/bluetooth/btintel.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/bluetooth/btintel.c b/drivers/bluetooth/btintel.c
-index ae7046081d25..9ccdeb89c020 100644
+index 9ccdeb89c020..cd07ba9023af 100644
 --- a/drivers/bluetooth/btintel.c
 +++ b/drivers/bluetooth/btintel.c
-@@ -1438,8 +1438,49 @@ static int btintel_download_fw_tlv(struct hci_dev *hdev,
- 				   const struct firmware *fw, u32 *boot_param,
- 				   u8 hw_variant, u8 sbe_type)
- {
--	int err;
- 	u32 css_header_ver;
-+	size_t hdr_len;
-+	int err;
-+
-+	/* iBT hardware variants 0x0b, 0x0c, 0x11, 0x12, 0x13, 0x14 support
-+	 * only RSA secure boot engine. Hence, the corresponding sfi file will
-+	 * have RSA header of 644 bytes followed by Command Buffer.
-+	 *
-+	 * iBT hardware variants 0x17, 0x18 onwards support both RSA and ECDSA
-+	 * secure boot engine. As a result, the corresponding sfi file will
-+	 * have RSA header of 644, ECDSA header of 320 bytes followed by
-+	 * Command Buffer.
-+	 *
-+	 * CSS Header byte positions 0x08 to 0x0B represent the CSS Header
-+	 * version: RSA(0x00010000) , ECDSA (0x00020000) , HYBRID (0x00069700)
-+	 *
-+	 * Validate the image before anything parses its contents.
-+	 */
-+	if (fw->size < CSS_HEADER_OFFSET + sizeof(u32)) {
-+		bt_dev_err(hdev, "Firmware too small (%zu bytes)", fw->size);
-+		return -EBADF;
-+	}
-+
-+	css_header_ver = get_unaligned_le32(fw->data + CSS_HEADER_OFFSET);
-+	if (css_header_ver != BTINTEL_RSA_HEADER_VER &&
-+	    css_header_ver != BTINTEL_HYBRID_HEADER_VER) {
-+		bt_dev_err(hdev, "Invalid CSS Header version: 0x%8.8x", css_header_ver);
-+		return -EINVAL;
-+	}
-+
-+	/* Header bytes consumed by each download path */
-+	if (css_header_ver == BTINTEL_HYBRID_HEADER_VER)
-+		hdr_len = BTINTEL_CMD_BUFFER_OFFSET;
-+	else if (hw_variant <= 0x14)
-+		hdr_len = RSA_HEADER_LEN;
-+	else
-+		hdr_len = RSA_HEADER_LEN + ECDSA_HEADER_LEN;
-+
-+	if (fw->size <= hdr_len) {
-+		bt_dev_err(hdev, "Firmware too small (%zu bytes, need > %zu)",
-+			   fw->size, hdr_len);
-+		return -EBADF;
-+	}
+@@ -4089,9 +4089,14 @@ int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
  
- 	/* Skip download if firmware has the same version */
- 	if (btintel_firmware_version(hdev, ver->min_fw_build_nn,
-@@ -1464,25 +1505,6 @@ static int btintel_download_fw_tlv(struct hci_dev *hdev,
- 	if (ver->img_type == BTINTEL_IMG_OP)
- 		return -EINVAL;
- 
--	/* iBT hardware variants 0x0b, 0x0c, 0x11, 0x12, 0x13, 0x14 support
--	 * only RSA secure boot engine. Hence, the corresponding sfi file will
--	 * have RSA header of 644 bytes followed by Command Buffer.
--	 *
--	 * iBT hardware variants 0x17, 0x18 onwards support both RSA and ECDSA
--	 * secure boot engine. As a result, the corresponding sfi file will
--	 * have RSA header of 644, ECDSA header of 320 bytes followed by
--	 * Command Buffer.
--	 *
--	 * CSS Header byte positions 0x08 to 0x0B represent the CSS Header
--	 * version: RSA(0x00010000) , ECDSA (0x00020000) , HYBRID (0x00069700)
--	 */
--	css_header_ver = get_unaligned_le32(fw->data + CSS_HEADER_OFFSET);
--	if (css_header_ver != BTINTEL_RSA_HEADER_VER &&
--	    css_header_ver != BTINTEL_HYBRID_HEADER_VER) {
--		bt_dev_err(hdev, "Invalid CSS Header version: 0x%8.8x", css_header_ver);
--		return -EINVAL;
--	}
--
- 	if (hw_variant <= 0x14) {
- 		if (sbe_type != 0x00) {
- 			bt_dev_err(hdev, "Invalid SBE type for hardware variant (%d)",
+ 	/* New unlocker flow (Scorpius Peak onwards):
+ 	 * Boot ROM -> IML -> unlocker.sfi -> OPFW
++	 *
++	 * The unlocker can only be loaded while the controller is in IML. If
++	 * setup started in IML, the boot above has already brought up the
++	 * operational firmware.
+ 	 */
+ 	if (hw_variant >= BTINTEL_HWID_SCP &&
+-	    ver->api_lock && ver->unlock_policy == 1) {
++	    ver->api_lock && ver->unlock_policy == 1 &&
++	    ver->img_type == BTINTEL_IMG_IML) {
+ 		err = btintel_try_load_unlocker(hdev, ver);
+ 		if (err)
+ 			return err;
 -- 
 2.53.0
 
