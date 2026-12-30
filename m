@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798632475;
-	b=nP4cMh+8iXaYTq35nROjky9KOcdtqmNU8OwVYF36H9/AFwiv6kXErbuP5R7b8XMoAjPt
-	 JodGBL0brEusmx0Ll/YspbxmRsH9us3vhJu8JXllUqFGH0AfZBsOl5glzUoPF2j63pGQP
-	 gBkJ3Hvw9/IYd0vjuy7RTSylzj+PkxywbRA2Tc7WqWfhUldjEXt0XkQ8TNi1Zil5AxhY9
-	 0TYkoscHujoxMtNmFeT4psFht+xmV/KbTsRfojnGOXcyBRT3nxkLGpIh6hkxcYPTA0gaK
-	 wszeRWKMOfBSR0qS7RiFmepylfI5+SLK+O6PrejRt3hciatdW68FlEI3pruzLiTPGvA==
+	t=1798632476;
+	b=KeIafZA12XYq8V9tP16E1qlWlPndk8Ls2xnK7oLMGfcupXJkGD6SpAAkV2h2+cqXyQcK
+	 FcUz15eUph5z499/ifGm79NuLsGlbi/q/0+ZOKmtCT7Fg92WJg4yuLDOp6RXzWi/kVix2
+	 WxCCfUkHfalm8JqQ/b9ijwMal17H20jWvtKVt11vlzDMI5I1bQ9aQfgvOW2gXgvUw2RdJ
+	 DYGnQqckpaBA5HzFVC4ZqXHIk6QLPv49ibbKoLYZ9/Ic6iY7P7/YZzxsxIqJd/qMpAhVk
+	 guG3T6WgVS0LI+PmorY5BOsWWEXiGF9wTFunSTI5vkwBPGQ+a2Am10pZNsKezJFh9oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798632475;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798632476;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=tPIaSeEDSi1yYrVV9GI+S/7fOnBJCqlm4+wNGRBL2cs=;
-	b=J3/mavU8ry4H3vSfqCoJbIOy8Sn6J/BPVuv2++qXLrci3T86jl85b9WcR/2yzh3UhFaM
-	 oNW11ANFES5hAA1xKT/YieJfsqlNgyx/WKtOcvkMB2KBzpUUJMM2NOmZB5bnSysrso3y8
-	 r4D/wxMAxIkYx+AnGjPYANE4bFeV8aR6pX4aG3Eua17G3JKwpbk/jIRb+rxt6fGIOYP+q
-	 9ZhH3LOpSqfrRxJAXCykcDKHHiK8MFVS4SLelDbQgExtnO2f/8w+reJk/mo+EGTeU8rwE
-	 A3MTOBc4l0laWYTTXqtIqbdvmhlGZLPzMbDxcF1M9xqvKTwVnbEgayUT1jIWGdH8Qtg==
+	bh=DraQxpau4QbkEKuS7BJgme6digjtUABwqSzcKIWi52w=;
+	b=4sfqyHWEwm1z/5qnQ9JmpSdtNLY74pguLa+IIifQe5xfGt4ytr/G8OjPq4Qr/oWhednJ
+	 QtMhb5G3iS5aKHIJx+6K7p1K+FDxaKdnU1p3USBovBmikB1ptl0wbJLlr38DP5X7V+EDH
+	 aRsrFxqoq0spizJ7gJ3nokpGOTMdxs1cPRCA64z1vekFEbX/qsAcMuCM5z7dBV9mvXvjp
+	 Jq3hDeVHUsHGHTL1bTziDohqcUBqrKsy5bJ9OCkn6LkpOY8MDZpwTJaMYlQWzVUiVblxH
+	 VqUgPqFIlUwycb/DPRkCQ0fz7j1pOHi3KCBka6r1aXE/OIH2Pc4sd1Rvbjc9tbP5azw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V2QXzWjG;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="OwJVs6/7";
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FDBC606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D128B606A31F
 	for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 12:07:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FDBC606A68C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D128B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V2QXzWjG
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd8156d20cso8344015e9.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OwJVs6/7
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ef47a892afso801576f8f.1
         for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 04:07:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798632474; x=1799237274; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tPIaSeEDSi1yYrVV9GI+S/7fOnBJCqlm4+wNGRBL2cs=;
-        b=V2QXzWjG2up9sWRqpKwxWaOoSfZu6mfMv2JwIPh7miSWRSOogApBRJjg1eGX9ST73Y
-         etnnqlxD2i6n/FzZASomX1ASkzvHnpEAb79euMZNX7aP6nkTmShoIQXCfCQwra7Qf4sM
-         8ns39D4emRlI02oGT9T7vIYxe4bA6n+w4Eg3QDNbR+XtBp2FHS2rZgspk5f0vTe5H7P/
-         0pBGVwiu6VrLMX80i/jwBz+3R11KAaOYvCCwXiLTxghycnE3vecVm4erMao+h0Mu9Hf5
-         JaNL1crcIbbBD6ek6reKi/kGBzUUhmE48PCGTaUrd5hP/ikCXPHi3uB2HRxfaiF8pv52
-         8/LQ==
+        bh=DraQxpau4QbkEKuS7BJgme6digjtUABwqSzcKIWi52w=;
+        b=OwJVs6/7QjEk69AGfMvRIMUtrgPn8uV+W24mkXzzLwjHbc+1JW2qhBz9XCsoaXqbz4
+         Xl7Nb+YxTRHKXVFxRn5jvard3uC9e6mDbAlkHvb3bh1iuafg/13QrgbsKD6UE+UT29o3
+         0o9pXI7RZ7BQgPLX5eAlsYy56hlv/7iBj0lEhUQZr15WMaT1CMTf4Kr1XMHV0Dnexyr0
+         vrWcOnAvvcXWvA8v7iEiANYMRJa/E1NCVBPLlQOYcXuICnHsllg16IR4xTDQWS/Nr17e
+         3esVlAlcS1x8GaGkRk+/174+RQTsunix3BM5kg5DHGhDZx0CwO8X8T8tmTfEvWI7QLfd
+         9d4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798632474; x=1799237274;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tPIaSeEDSi1yYrVV9GI+S/7fOnBJCqlm4+wNGRBL2cs=;
-        b=rtWlJUjx5RLz/4K1HCpFjtQe8wgipgTckqRiHQYR5LBweNJsHg5y3sKWZT4Qs5+nji
-         EbrtuTo6ofa51B6e9eWyZeDTzjLPxxhmO7Xt2jiUL145DMlwtbPpBqqo/rstUA+0rJCR
-         aJD+6teCpZM017stuxNw1evzayJ7CBrYLBbDyTN2eZ7uHAULh9dSkb2Jbbdpsbr/+T6V
-         IWgEr1yG23I6BWCjFb8IblJV6Rx+eW5gdCqlHlp/acT/IKxoEpjgi7zkAYt3XiymvfbY
-         FyaQYBdaKfX+lbMyvqCCrq3BSnws2yDFlhur1CpS+7UjorYHSZ4tuncz5YjVeHYVqkLB
-         dtEQ==
-X-Gm-Message-State: AB4q+uEhK1CxPkgXbwSygONbeOR4LuLa4W4irTWN3vClZuoGhFXqAx2F
-	xBzEpa7HyVfxj138Cu14GZl5JyTnWqoZATMSdLTN6c0uOoJnJ86iw8Vbt/ZmBQ==
-X-Gm-Gg: AZFdTZdoPjQgRUsh7YPxuemqE4hhXpNTVmqLErKT4rZWkSjT0EwkipwsfpefxIqeT/w
-	gddotMf2hVHDqo9yKciqMVxBkjOiRlbUoeSEsmbzSqaXKLhVpxU4IOJxtkQXXwm3Y3cutSEmXCN
-	/Frkjk42BpPGCI7kdUE0CWp1QHJh5BW2tF2Q1+rrRCkj82MVEiv87hoYPJq/Qvjjq2gZJXsmYhc
-	ltOnmAsTXU0SuWvAq/Cbd6F+kc/lEZSXD6betPO1P8xIFDP0bd4ozblc5tpzu1OKR/qHon9Mfcl
-	uwmAAD0frsydkDMdR6a+cKnHxGV2qACAhXLHkKduRhDfog1aqW8dmFQ8QJlvBZYdW3Tkm1284W4
-	YrbfEtzNPdXHJhoATRJfWU02SkYXf0C0YVuzB/MnWGZpCnP7OKfjthS7ReMdJ2ujVC/7X0oYiZu
-	o1CIz/I53tA1kB99bgfskRNQW7xupWq8ona59ZDZpkPg9KwNud0eZVq0EL9wIl5ympmg1YrhOyA
-	rR10eRFsUt9xAXWAWybvcTVnDpTiD2pGFEzDs4XZsqGw+9UIGdOi8H+KY+HWDU0Vu2vLbOwsFPy
-	sl9p76gnaNbfbWTLRfej8+q8tMMkk/TMbz546lrpNArscQiwtaA9KEFIUgYq+59DW0/SbgCt2Aw
+        bh=DraQxpau4QbkEKuS7BJgme6digjtUABwqSzcKIWi52w=;
+        b=igVfq0eqa8gPEZdzuQdtKRfIXqfTrZGtIAltI/YxGh44fXtM1TQF6eubDIE7+0EgPh
+         O/t8WtmKVM6XwVBbN80zYAZuQPO0YYG53jlDdL8XL3mSf2HPQShETnXqN4BGtOkoqCSM
+         yzJFHzACYwEvRcLIK6l86ciWxyXDFe2aKF9CEcf5W0Zgr7ddLn6ARkw+gn8hWKSJV1ER
+         ZaqpL7mJ0w9oCnkE1Qas9gbpxQwtG7Kl2ybzyayQLplvxwKkgEmTviAlxMu5OW9AcVUj
+         PwPFTM0eTTYJfCMO7DP4rU+fTsk14D0FTCZc2CBUGqdrnUW+dzaZp3iS8oogCrgda+jk
+         5Ymg==
+X-Gm-Message-State: AB4q+uHfaNG7w9qOnuN13vsg9WAXPYicjFAHi5lhWBy+gwo5fOW/VACv
+	PIjbw3ZNkhquoBOV5RmCqxPfc/pZQmypjymopSPfcyAD8/3MyYIO5BeHIsYJ/w==
+X-Gm-Gg: AZFdTZfp+iax9yen2w3ula6mOkx8DKcMTsnZ+0zbhZc459S9PoJedZsUl02tKWJVExk
+	yQysW6NTiYDQK9ja15IIiVe5qE/zV5KcUv7YBsr+21vlbbPsCbsv2pmOtzPj/mSvEqnW6b/mTIj
+	bSskQghfk8IPDSYKQ14zoTyaftARn7Gi/VylkfcEeE1gvEoETHpOeLKUVMH1lLGv5aCjL6x5ZA/
+	43WQS8Qe8WRWQ4MOzh/Fh30mnawIbBNk7QeFnuDwPkU3mqIFa5wU36Ycg1gsmdE8R9GH1fX5tI3
+	iH+5smxsle3Sr6HAijdQIGk+Sd2PQbwLgKjL7dRpPX7eoZbEDAN3NV2hT3tMWIJ+ZrZ1odmpJYQ
+	81+y8FEb6ZyRJ7qw3oIh1+igRZSTSZoBue3pts53eYV2mH1qN984LI+2yA67ClF8tcm08P2E0Iv
+	zwLNo+nlOhnVLXx8hX7jgCJri8zpv8A5s27RAi3lF6YtQLb9NpudhxSNR2gsG8iPbnFvXOgNxSA
+	xiuvkCyf+H0hVXl/pwBfS54VHWttYDEQ0j/BmO6galRrcZVGks8Teqehk8D4Ox0NaozK5aZjn5S
+	/YB8WmPSh/G0gSiLoH+H5radDlHI55IUv/xsFrlmW/J1qo8VnCMeoT1hHCTuuJLyxvTLjw6PaUE
 	=
-X-Received: by 2002:a05:6000:454f:b0:4f1:6ff0:ea3f with SMTP id ffacd0b85a97d-4f16ff0eaaamr7870527f8f.5.1798632473654;
-        Wed, 30 Dec 2026 04:07:53 -0800 (PST)
+X-Received: by 2002:a05:6000:610:b0:4f1:5817:ae39 with SMTP id ffacd0b85a97d-4f15817affcmr33989724f8f.5.1798632474268;
+        Wed, 30 Dec 2026 04:07:54 -0800 (PST)
 Received: from localhost.localdomain ([2001:9e8:b3bc:7f00:2919:6681:3446:5e6e])
         by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effb00e476sm50194183f8f.41.2026.12.30.04.07.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 04:07:53 -0800 (PST)
+        Wed, 30 Dec 2026 04:07:54 -0800 (PST)
 From: Roland Schober <rolandschober1968@gmail.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: Roland Schober <rolandschober1968@gmail.com>
-Subject: [RFC PATCH BlueZ 07/10] emulator/btdev: Allow disabling what is disabled
-Date: Wed, 30 Dec 2026 13:07:34 +0100
-Message-ID: <20261230120737.1566024-8-rolandschober1968@gmail.com>
+Subject: [RFC PATCH BlueZ 08/10] lib: Add BTPROTO_PA and PA socket definitions
+Date: Wed, 30 Dec 2026 13:07:35 +0100
+Message-ID: <20261230120737.1566024-9-rolandschober1968@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261230120737.1566024-1-rolandschober1968@gmail.com>
 References: <20261230120737.1566024-1-rolandschober1968@gmail.com>
@@ -98,53 +98,155 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-LE Set Extended Advertising Enable and LE Set Periodic Advertising
-Enable refused to disable an advertising set or a train which is not
-enabled with Command Disallowed. Disabling what is already disabled has
-no effect (Core, Vol 4, Part E, 7.8.56 and 7.8.63): succeed for it.
+Add the protocol number, the socket address, the two socket options
+and the message types of the periodic advertising socket.
 
-The kernel sends such a disable when the answer to an enable was lost,
-as the controller may have run it.
+A socket is one periodic advertising train of the local controller,
+plain or with responses (PAwR): bind() takes the address of the
+controller and the advertising SID, connect() to BDADDR_ANY starts
+the train and close() ends it.
 
-Assisted-by: Claude:claude-fable-5-2
-Assisted-by: Claude:claude-opus-5-6
+Assisted-by: Claude:claude-opus-5-5
 ---
- emulator/btdev.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ Makefile.am               |  3 +-
+ lib/bluetooth/bluetooth.h |  4 ++
+ lib/bluetooth/pa.h        | 91 +++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 97 insertions(+), 1 deletion(-)
+ create mode 100644 lib/bluetooth/pa.h
 
-diff --git a/emulator/btdev.c b/emulator/btdev.c
-index b6ac31f2b..014332317 100644
---- a/emulator/btdev.c
-+++ b/emulator/btdev.c
-@@ -5931,6 +5931,12 @@ static int cmd_set_ext_adv_enable(struct btdev *dev, const void *data,
- 			goto exit_complete;
- 		}
+diff --git a/Makefile.am b/Makefile.am
+index fe435bba2..9b1d6ae7a 100644
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -78,7 +78,8 @@ lib_headers = lib/bluetooth/bluetooth.h lib/bluetooth/hci.h lib/bluetooth/hci_li
+ 		lib/bluetooth/sco.h lib/bluetooth/l2cap.h lib/bluetooth/sdp.h lib/bluetooth/sdp_lib.h \
+ 		lib/bluetooth/rfcomm.h lib/bluetooth/bnep.h lib/bluetooth/cmtp.h lib/bluetooth/hidp.h
  
-+		/* Disabling a set which is already disabled has no effect
-+		 * (Core, Vol 4, Part E, 7.8.56)
-+		 */
-+		if (!cmd->enable && !ext_adv->enable)
-+			continue;
+-extra_headers = lib/bluetooth/mgmt.h lib/bluetooth/uuid.h lib/bluetooth/iso.h
++extra_headers = lib/bluetooth/mgmt.h lib/bluetooth/uuid.h lib/bluetooth/iso.h \
++		lib/bluetooth/pa.h
+ extra_sources = lib/bluetooth/uuid.c
+ 
+ BUILT_SOURCES = $(ell_built_sources) src/builtin.h
+diff --git a/lib/bluetooth/bluetooth.h b/lib/bluetooth/bluetooth.h
+index 58bb65d7b..119612090 100644
+--- a/lib/bluetooth/bluetooth.h
++++ b/lib/bluetooth/bluetooth.h
+@@ -39,6 +39,7 @@ extern "C" {
+ #define BTPROTO_HIDP	6
+ #define BTPROTO_AVDTP	7
+ #define BTPROTO_ISO	8
++#define BTPROTO_PA	9
+ 
+ #define SOL_HCI		0
+ #define SOL_L2CAP	6
+@@ -374,6 +375,9 @@ enum {
+ 
+ #define BT_PKT_SEQNUM		22
+ 
++#define BT_PA_PARAMS		23
++#define BT_PA_ADV_DATA		24
 +
- 		if (ext_adv->enable == cmd->enable) {
- 			status = BT_HCI_ERR_COMMAND_DISALLOWED;
- 			goto exit_complete;
-@@ -6623,6 +6629,15 @@ static int cmd_set_pa_enable(struct btdev *dev, const void *data, uint8_t len)
- 	if (!queue_find(dev->le_ext_adv, match_ext_adv_handle,
- 					UINT_TO_PTR(cmd->handle))) {
- 		status = BT_HCI_ERR_UNKNOWN_ADVERTISING_ID;
-+	} else if (!cmd->enable && (!dev->le_pa_enable ||
-+					cmd->handle != dev->le_pa_handle)) {
-+		/* Disabling a train which is already disabled has no effect
-+		 * (Core, Vol 4, Part E, 7.8.63)
-+		 */
-+		status = BT_HCI_ERR_SUCCESS;
-+		cmd_complete(dev, BT_HCI_CMD_LE_SET_PA_ENABLE, &status,
-+							sizeof(status));
-+		return 0;
- 	} else if (cmd->handle != dev->le_pa_handle ||
- 					dev->le_pa_enable == cmd->enable) {
- 		/* There is one train, on the set which has the parameters */
+ #define BT_SCM_PKT_SEQNUM	0x05
+ 
+ /* Byte order conversions */
+diff --git a/lib/bluetooth/pa.h b/lib/bluetooth/pa.h
+new file mode 100644
+index 000000000..b11bf811a
+--- /dev/null
++++ b/lib/bluetooth/pa.h
+@@ -0,0 +1,91 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++/*
++ *
++ *  BlueZ - Bluetooth protocol stack for Linux
++ *
++ */
++
++#ifndef __PA_H
++#define __PA_H
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++/* A socket is one periodic advertising train. bind() takes the address of
++ * the controller and the advertising SID of the train, connect() to
++ * BDADDR_ANY starts the train on that controller and does not use pa_sid.
++ * After -EINPROGRESS or -EINTR the train still starts: wait with poll() and
++ * read SO_ERROR, a second connect() fails with -EBADFD.
++ *
++ * close() queues the end of the train. Until that has run, connect() of
++ * another socket fails with -EBUSY.
++ */
++struct sockaddr_pa {
++	sa_family_t	pa_family;
++	bdaddr_t	pa_bdaddr;
++	uint8_t		pa_bdaddr_type;
++	uint8_t		pa_sid;
++};
++
++/* BT_PA_PARAMS, in the units of LE Set Periodic Advertising Parameters. With
++ * num_subevents 0 the train is plain periodic advertising, and the other
++ * fields of the subevents are 0. Otherwise it is Periodic Advertising with
++ * Responses.
++ *
++ * New fields are added at the end of this struct: version tells which
++ * fields are valid. Reserved fields are 0.
++ */
++#define BT_PA_PARAMS_VERSION_1	0x0001
++
++struct bt_pa_params {
++	uint16_t	version;
++	uint16_t	min_interval;		/* 1.25 ms */
++	uint16_t	max_interval;		/* 1.25 ms */
++	uint8_t		num_subevents;
++	uint8_t		subevent_interval;	/* 1.25 ms */
++	uint8_t		response_slot_delay;	/* 1.25 ms */
++	uint8_t		response_slot_spacing;	/* 0.125 ms */
++	uint8_t		num_response_slots;
++	uint8_t		reserved;
++};
++
++/* BT_PA_ADV_DATA is the data of the advertising set which announces the train,
++ * up to 251 octets. While BR/EDR is disabled, a Flags field of 3 octets is sent
++ * in front of data which has none, if it fits.
++ */
++
++/* sendmsg() sets the periodic advertising data of a train without subevents,
++ * up to 252 octets. An empty message removes the data.
++ *
++ * sendmsg() returns once the message is queued: an error of the controller is
++ * not reported, and close() drops a message which is still queued. The next
++ * sendmsg() waits until the message was sent. It fails with -EAGAIN on a
++ * socket which does not block, or after the send timeout (SO_SNDTIMEO, 20
++ * seconds by default).
++ */
++
++/* A train with subevents exchanges messages with its controller. Without
++ * subevents, recvmsg() fails with -EOPNOTSUPP.
++ *
++ * recvmsg() returns one event of the controller, as its parameters with a
++ * type in the place of the advertising handle:
++ */
++#define BT_PA_SUBEVENT_DATA_REQ	0x01	/* subevent_start,
++					 * subevent_data_count
++					 */
++#define BT_PA_RESPONSE_REPORT	0x02	/* subevent, tx_status, num_responses,
++					 * and the responses
++					 */
++
++/* sendmsg() takes the answer to BT_PA_SUBEVENT_DATA_REQ, as the parameters of
++ * LE Set Periodic Advertising Subevent Data without the advertising handle:
++ * num_subevents, and for each of them subevent, response_slot_start,
++ * response_slot_count, data_len and the data.
++ */
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif /* __PA_H */
 -- 
 2.47.3
 
