@@ -1,43 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.106.246.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620290;
-	b=Q9sGWlv3evQe/OfO26IwnwULbDdXXLDxRi1zV+AgreRAFBk+4Fh20mdf2pL10ozg7/uk
-	 48DBfTi2/CvhiaOtrBpQLFQYczeCr+IDmptlAxUpHcT62xfJBZRyILUNDuMw/QTY1t/gg
-	 c0rzujzwsoXy3vE62UE73lfKW2JP7Yt3v+yB6sBQ77tTXOuIlTgIzF4M7W925kptUf/JE
-	 9SL8G1EtCa8Lr8W/Eb9juGu/aB7NstRO9GKs7ORhIVFq9G1zZEjyeHfsmJ1VHuBWhfdoH
-	 ckStdQLzkXWFLlFCJB99ad+wTqS+eFkUt9AFzxo6h9Fq4tIKyKKoTWDSlKf2Tbq3PZQ==
+	t=1798620877;
+	b=g5VHzfdFFYGSixaA7+/zxzVugVDVl8nkZJdXqNTiZHMgN1GiN8XiZuEhQdI7IMWjHJmh
+	 mXioPDLTYiKWtY7kUP32rBwbw5uc+Sza/nDyoBt9pE8/bcwozNh3KAY2vWs5E+etleuyz
+	 4IGADR+aXCQprBbTwgbGP4yCR4Y2hbw1/yQqiFwO/uYnnoOz9W98SJPSOizFgC3IDHDZk
+	 clSCNSrAbLxYg8u6TypCmYMaETj0nDjNAweYgI+k0tgFxReqXMPXSIxQ0jTEfaVyNVa5v
+	 tjciPK3BWlgVuydXISYAoBT2vNB1XhcNkuGwglvDswqCYsATI2IDreUuIOUyJVhqERw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620290;
-	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=n3PwdivhUYHalvanbGD9MKGM1gEYGL/YGFQnjuMlU/4=;
-	b=O7qb6jVRGCMyJ/o9CYDnsMHcXC7OqbMYawI3r2Mti/nr7x6AIFAXy4dx3M6iQz0UyuUC
-	 lVrx8EMg1aqSHk+6y/cVk2fBjWeuoXxcbcncVxctDvsKu+C1P+cIixLyy/PzQZ2xc3yF7
-	 GD0yX1cbQlzQXBcHWRgJQ1ZZLXOdJHmk8Tz7ifHXSB23+GZe/57JLyajfnIMlHrDwWDXJ
-	 grtBvpVxbKGyJagwIW4iGFRyZgYDaiVCkN0v2dZ8VXD1yNZw5FDeMMwC4dxQ2PJYolQFq
-	 ZwkTHaTO/ijaFty1aAckqiwayq9IZuK6EDae2sZj6hCEqdJzdF49U18zQG4UMdLhPCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620877;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=kRH1WX/9uMxKWE2J21OQs1aWFdzp/CNqbz3J14PjxFc=;
+	b=HRqyEAIObrgRSX7gBIEq9MTVNOxeiY1ZQYttPSdBvxTRsKXlgfUF3OQSObyocC//nQRC
+	 bOgnuzqnWvOoFBKbNr5oM1f6nSiymtjmNhGD+Bc5yXvXuhtagrn2GahfOP0ezP0Ty5Vkj
+	 ZHSOQBvotDUBgexF6pxJFO3hQnYO6h114qMMwv5AKJuXmS938J8IF92BmcDV9Bg/0hiFu
+	 YtS+y86ImHJnbqFwjcEbaQA8IjmX8Bxv9fqPjHEjS4Pggkgjk07OgYgAP1qH9goqOU7td
+	 Cn+GNWBFfCotUwKXCn2rEem+5XKGWYGmqZVLkS1WiUOOh2eFlyQfWho6Qt+aGEsZ5jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	arc=none smtp.remote-ip=64.106.246.77
-Received: from mailsc.amlogic.com (unknown [64.106.246.77])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jIR0vqn9;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A06F5606A68E;
-	Wed, 30 Dec 2026 08:44:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A06F5606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
-Received: from [127.0.1.1] (10.98.11.201) by mailsc.amlogic.com (10.8.11.35)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 30 Dec
- 2026 00:44:43 -0800
-From: Ye He <ye.he@amlogic.com>
-Date: Wed, 30 Dec 2026 16:44:38 +0800
-Subject: [PATCH v3 2/2] Bluetooth: hci_aml: split firmware parsing into
- legacy and extended helpers
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C348606A31F
+	for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 08:54:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C348606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jIR0vqn9
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bf39370c4cso1987705e9.2
+        for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 00:54:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798620876; x=1799225676; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kRH1WX/9uMxKWE2J21OQs1aWFdzp/CNqbz3J14PjxFc=;
+        b=jIR0vqn9VjM8T2NzwDLfijrVBMuoz4/ld7mb44aR8nWLSfFj2IJM/qhNZsS+xOyYkz
+         d4+bIrzBMq7LDj6Jgs95BcqbQ8YGVWP0+QAnpbrRMQ7/KZKDqZA8DczFLM34dpyPTx2F
+         7bexEWs9HlZ1U54RPawK6FTkroVBHYUJwIjM4J3KGANU2GoRfgaAO7oqjK4GeCJcakIU
+         uwj9819S0oB2x1kxjdL4RrqUTEhTPN0N45hGut0IAT95aHpkQoOPZCrHsNm5qBjurqVs
+         LkBYaODLGdieDgtJ9FGGxERKNYhF5qOe+98uHafVePS8bS52wnhOI/l9dzOAnnDFARQa
+         jZxQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798620876; x=1799225676;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kRH1WX/9uMxKWE2J21OQs1aWFdzp/CNqbz3J14PjxFc=;
+        b=ntajdTzyfAw/M8MV/n/Hc0pF+vAX+GMIaNEvg8IGfBb7lCqUb1stFgJoaemB9rbYyg
+         bHku1dh4YMKKeEXkD2mLVm+ORphnpfDK+jb51ZXWlKjPvi6oixlL5TdhQucF/+zVy9j9
+         mtEi+bmpaWDo+62MBMN0QxCIpD1dqzIFHg3KNfd7WAnNzZ3QSx6QBGcJc6Qp2UpiXalB
+         5S5UTUl8hl3kaUcMIi6AZq+yB91n9EO0Zft3lI0i2ZGKQkJWh+U0ZZ3/fwbKrSWGroaY
+         pFoDw7eJB07w0upjHZXurNQk9ShmG6mGq3pics5oYwHGu5k4tu+YZpSc64bZuF8qLp8L
+         MRsQ==
+X-Gm-Message-State: AB4q+uGKCunYTNoHW9DyUsh20lzsmSIaoTD6r+dmacsy9I77LebimJrJ
+	nOWzRr8hJJYARCvkO3sOjw63Yfw7V4Ij1ROOOcNOoUt9jTERecU67DZntoyJag==
+X-Gm-Gg: AZFdTZe9UI58TiR6aOJpkhEyvMxxbTNQWs71LtJTQkSobZ96IOS/QSeAygQkR8RemEm
+	bJoqQcfT90gCljZXvx/xhFy41ltz2e+ziKYULw8kGbV8IcQA1jHvHtaXeh7TQNebZIz2amdYYYe
+	N2wI2AAgl6AVvDc3z07Vsp1LSTNvS0ifsBOtbrsuQvhIOFGe/P+caEoV1/Sy38o2Wpfa31W1b+u
+	d5G6AQDH64uUwd8GyuorPAoaCXPd8vOAdXc7FbiTwW7BQd0/EYqMxVinpm7wmwNCzsm+UREMCUO
+	Kx0T4qy5aFjsDt4sm+zsZtqb9QKHJFGNilZaAKZKAbNvkNIjFcwz8WkWUBbI22DLQlS16Cmbqrh
+	PKJQeCTtwE/NdTlRPqUvYlzZrooZkpgF2Pe5z7SDjAke/Q/4XiY6rbaBfhmcdVuVeiyrAx980sA
+	Er64JDAxWWLF4rjVvBkJ/bawpANNseZyMA0Yx6x/2Z2iTx3g20OcPRR9JC4Zqh+6z4ZbhuxmuPr
+	HUxZWyXxBtkEEe/O3vdmXeG9ZiQ4e+uENml041MptP9fHrDlzoClvcAxdFQrNFnPaREi/rMdkpO
+	z2tC8x7p2dXfuHxArScG58E1VoVoHmhZA3sFKAP7lxy2yLT+19bPVqW9of4luGIYhECUTgcyhHR
+	FeMonoyXaEoF4pawll5rb
+X-Received: by 2002:a5d:5d0d:0:b0:4f1:4171:251 with SMTP id ffacd0b85a97d-4f141710428mr35217889f8f.6.1798620875492;
+        Wed, 30 Dec 2026 00:54:35 -0800 (PST)
+Received: from localhost.localdomain ([2001:9e8:b3bc:7f00:2919:6681:3446:5e6e])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f01653ea71sm52831309f8f.13.2026.12.30.00.54.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 00:54:34 -0800 (PST)
+From: Roland Schober <rolandschober1968@gmail.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: Roland Schober <rolandschober1968@gmail.com>
+Subject: [RFC PATCH v9 0/6] Bluetooth: PA: Periodic advertising sockets
+Date: Wed, 30 Dec 2026 09:54:16 +0100
+Message-ID: <20261230085422.1462650-1-rolandschober1968@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -47,356 +92,100 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261230-bt-aml-hci-aml-refactor-v3-2-34f2cd41c7d4@amlogic.com>
-References: <20261230-bt-aml-hci-aml-refactor-v3-0-34f2cd41c7d4@amlogic.com>
-In-Reply-To: <20261230-bt-aml-hci-aml-refactor-v3-0-34f2cd41c7d4@amlogic.com>
-To: Marcel Holtmann <marcel@holtmann.org>, Luiz Augusto von Dentz
-	<luiz.dentz@gmail.com>
-CC: <linux-bluetooth@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Ye He
-	<ye.he@amlogic.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798620279; l=9524;
- i=ye.he@amlogic.com; s=20250225; h=from:subject:message-id;
- bh=vGujBudR2hJaxpz8LT00YAybOzz6QK37XDgy7wYVAYE=;
- b=vEOzz7dGxV1Os+EX4xpfb5sl16c8WFq6RQMAUSDKTS04XhttRVGnzx60qNJZgpuva3ypYA1qS
- 2rYilES3LLGCzWb4MX8J2fGPsGLXQsRe5ZsoCNAZam+AcC0pAyERKSb
-X-Developer-Key: i=ye.he@amlogic.com; a=ed25519;
- pk=hiK/p0mkXYSkX8Ooa496DfgjnbtdcyXSPFwK2LN49CE=
-X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
- (10.8.11.35)
+Content-Transfer-Encoding: 8bit
 
-Refactor the firmware download path: parse the firmware image into a
-struct aml_fw_image through format-specific helpers instead of doing
-inline pointer arithmetic.
+Hi Luiz,
 
-The legacy image has an 8-byte header (iccm_len, dccm_len) where
-iccm_len covers both the ROM and the ICCM payload. Prepare support for
-the extended image format, which uses a 16-byte header (rom_len,
-iccm_len, dccm_len, add_len) and carries an additional (ADD) segment
-downloaded after DCCM.
+this is v9 of the socket for periodic advertising [1], with the
+new finding of Sashiko on v8. BTPROTO_PA, advertiser side only, plain
+periodic advertising and Periodic Advertising with Responses (PAwR).
+A socket is one train:
 
-Signed-off-by: Ye He <ye.he@amlogic.com>
----
- drivers/bluetooth/hci_aml.c | 220 ++++++++++++++++++++++++++++++++++++--------
- 1 file changed, 181 insertions(+), 39 deletions(-)
+  bind()        controller and advertising SID
+  setsockopt()  BT_PA_PARAMS, BT_PA_ADV_DATA
+  connect()     to BDADDR_ANY: start the train
+  sendmsg()     periodic advertising data, or with PAwR subevent data
+  recvmsg()     with PAwR: subevent data requests, response reports
+  close()       end the train
 
-diff --git a/drivers/bluetooth/hci_aml.c b/drivers/bluetooth/hci_aml.c
-index 235913a14f643dcbcb5bb134e3e6c1057ba61558..f5b31cbd9c4db54b6cfb3544569b5cf75af982bd 100644
---- a/drivers/bluetooth/hci_aml.c
-+++ b/drivers/bluetooth/hci_aml.c
-@@ -51,16 +51,29 @@
- /* Memory transaction */
- #define AML_MM_CTR_HARD_TRAS_EN			BIT(27)
- 
--enum {
--	FW_ICCM,
--	FW_DCCM
-+enum aml_fw_format {
-+	FW_FORMAT_LEGACY,    /* 8-byte header: iccm + dccm, iccm contain both rom len & iccm len */
-+	FW_FORMAT_EXTENDED,  /* 16-byte header: rom + iccm + dccm + additional */
- };
- 
--struct aml_fw_len {
--	u32 iccm_len;
--	u32 dccm_len;
-+enum aml_fw_type {
-+	FW_ICCM,
-+	FW_DCCM,
-+	FW_ADD
- };
- 
-+struct aml_fw_len_legacy {
-+	__le32 iccm_len;
-+	__le32 dccm_len;
-+} __packed;
-+
-+struct aml_fw_len_extended {
-+	__le32 rom_len;
-+	__le32 iccm_len;
-+	__le32 dccm_len;
-+	__le32 add_len;
-+} __packed;
-+
- struct aml_tci_rsp {
- 	u8 num_cmd_packet;
- 	u16 opcode;
-@@ -87,9 +100,9 @@ struct aml_tci_data {
- };
- 
- struct aml_device_data {
--	int iccm_offset;
--	int dccm_offset;
- 	bool is_coex;
-+	enum aml_fw_format fw_format;
-+	u32 rom_size;    /* Legacy firmware only */
- 	const struct aml_tci_data *tci_data;
- };
- 
-@@ -103,6 +116,17 @@ struct aml_serdev {
- 	const char *firmware_name;
- };
- 
-+struct aml_fw_image {
-+	const u8 *iccm;
-+	u32 iccm_len;
-+
-+	const u8 *dccm;
-+	u32 dccm_len;
-+
-+	const u8 *add;
-+	u32 add_len;
-+};
-+
- struct aml_data {
- 	struct sk_buff *rx_skb;
- 	struct sk_buff_head txq;
-@@ -206,6 +230,107 @@ static int aml_start_chip(struct hci_dev *hdev)
- 	return ret;
- }
- 
-+static int aml_parse_fw_legacy(const struct firmware *fw,
-+			       const struct aml_device_data *data,
-+			       struct aml_fw_image *image)
-+{
-+	const struct aml_fw_len_legacy *fw_len;
-+	const u8 *fw_data;
-+	u32 iccm_len;
-+	u32 dccm_len;
-+	size_t payload_len;
-+
-+	if (fw->size < sizeof(*fw_len))
-+		return -EINVAL;
-+
-+	fw_len = (const struct aml_fw_len_legacy *)fw->data;
-+	fw_data = fw->data + sizeof(*fw_len);
-+	payload_len = fw->size - sizeof(*fw_len);
-+
-+	iccm_len = le32_to_cpu(fw_len->iccm_len);
-+	dccm_len = le32_to_cpu(fw_len->dccm_len);
-+
-+	/*
-+	 * Legacy firmware layout:
-+	 *   |------------|------------|
-+	 *   |     4B     |     4B     |
-+	 *   |------------|------------|
-+	 *   | ROM | ICCM |     DCCM   |
-+	 *   |------------|------------|
-+	 *
-+	 * iccm_len contains both ROM and ICCM length.
-+	 */
-+	if (data->rom_size > iccm_len)
-+		return -EINVAL;
-+
-+	/*
-+	 * Make sure the complete firmware payload fits in the
-+	 * firmware image.
-+	 */
-+	if ((u64)iccm_len + dccm_len > payload_len)
-+		return -EINVAL;
-+
-+	image->iccm = fw_data + data->rom_size;
-+	image->iccm_len = iccm_len - data->rom_size;
-+
-+	image->dccm = fw_data + iccm_len;
-+	image->dccm_len = dccm_len;
-+
-+	image->add = NULL;
-+	image->add_len = 0;
-+
-+	return 0;
-+}
-+
-+static int aml_parse_fw_extended(const struct firmware *fw,
-+				 struct aml_fw_image *image)
-+{
-+	const struct aml_fw_len_extended *fw_len;
-+	const u8 *fw_data;
-+	u32 rom_len;
-+	u32 iccm_len;
-+	u32 dccm_len;
-+	u32 add_len;
-+	size_t payload_len;
-+	u64 image_len;
-+
-+	if (fw->size < sizeof(*fw_len))
-+		return -EINVAL;
-+
-+	fw_len = (const struct aml_fw_len_extended *)fw->data;
-+	fw_data = fw->data + sizeof(*fw_len);
-+	payload_len = fw->size - sizeof(*fw_len);
-+
-+	rom_len = le32_to_cpu(fw_len->rom_len);
-+	iccm_len = le32_to_cpu(fw_len->iccm_len);
-+	dccm_len = le32_to_cpu(fw_len->dccm_len);
-+	add_len = le32_to_cpu(fw_len->add_len);
-+
-+	/*
-+	 * Extended firmware layout:
-+	 *   |------|------|------|------|
-+	 *   |  4B  |  4B  |  4B  |  4B  |
-+	 *   |------|------|------|------|
-+	 *   | ROM  | ICCM | DCCM | ADD  |
-+	 *   |------|------|------|------|
-+	 */
-+	image_len = (u64)rom_len + iccm_len + dccm_len + add_len;
-+
-+	if (image_len > payload_len)
-+		return -EINVAL;
-+
-+	image->iccm = fw_data + rom_len;
-+	image->iccm_len = iccm_len;
-+
-+	image->dccm = image->iccm + iccm_len;
-+	image->dccm_len = dccm_len;
-+
-+	image->add = image->dccm + dccm_len;
-+	image->add_len = add_len;
-+
-+	return 0;
-+}
-+
- static int aml_send_firmware_segment(struct hci_dev *hdev,
- 				     u8 fw_type,
- 				     u8 *seg,
-@@ -222,6 +347,8 @@ static int aml_send_firmware_segment(struct hci_dev *hdev,
- 		op_addr = tci_data->addr_iccm_base  + offset;
- 	else if (fw_type == FW_DCCM)
- 		op_addr = tci_data->addr_dccm_base + offset;
-+	else if (fw_type == FW_ADD)
-+		op_addr = tci_data->addr_add_base + offset;
- 
- 	return aml_send_tci_cmd(hdev, AML_TCI_CMD_DOWNLOAD_BT_FW,
- 			     op_addr, (u32 *)seg, seg_size);
-@@ -262,11 +389,9 @@ static int aml_download_firmware(struct hci_dev *hdev, const char *fw_name)
- 	const struct aml_device_data *data = amldev->aml_dev_data;
- 	const struct aml_tci_data *tci_data = data->tci_data;
- 	const struct firmware *firmware = NULL;
--	const struct aml_fw_len *fw_len = NULL;
--	u8 *iccm_start = NULL, *dccm_start = NULL;
--	u32 iccm_len, dccm_len;
-+	struct aml_fw_image image = { 0 };
- 	u32 value = 0;
--	int ret = 0;
-+	int ret;
- 
- 	/* Enable firmware download event */
- 	value = tci_data->param_fw_dw_evt_en;
-@@ -292,54 +417,67 @@ static int aml_download_firmware(struct hci_dev *hdev, const char *fw_name)
- 
- 	ret = request_firmware(&firmware, fw_name, &hdev->dev);
- 	if (ret < 0) {
--		bt_dev_err(hdev, "Failed to load <%s>:(%d)", fw_name, ret);
-+		bt_dev_err(hdev, "Failed to load <%s>: %d", fw_name, ret);
- 		goto exit;
- 	}
- 
--	if (firmware->size < sizeof(*fw_len)) {
--		bt_dev_err(hdev, "Firmware is too small for its header");
-+	switch (data->fw_format) {
-+	case FW_FORMAT_LEGACY:
-+		ret = aml_parse_fw_legacy(firmware, data, &image);
-+		break;
-+
-+	case FW_FORMAT_EXTENDED:
-+		ret = aml_parse_fw_extended(firmware, &image);
-+		break;
-+
-+	default:
-+		bt_dev_err(hdev, "Unsupported firmware format: %d",
-+			   data->fw_format);
- 		ret = -EINVAL;
--		goto exit;
-+		break;
- 	}
- 
--	fw_len = (const struct aml_fw_len *)firmware->data;
--	if (fw_len->iccm_len < amldev->aml_dev_data->iccm_offset ||
--	    fw_len->iccm_len > firmware->size - sizeof(*fw_len) ||
--	    fw_len->dccm_len > firmware->size - sizeof(*fw_len) -
--			fw_len->iccm_len) {
--		bt_dev_err(hdev, "Invalid firmware segment lengths");
--		ret = -EINVAL;
-+	if (ret) {
-+		bt_dev_err(hdev, "Failed to parse firmware <%s>: %d",
-+			   fw_name, ret);
- 		goto exit;
- 	}
- 
-+	bt_dev_info(hdev,
-+		    "Firmware: ICCM %u, DCCM %u, ADD %u bytes",
-+		    image.iccm_len, image.dccm_len, image.add_len);
-+
- 	/* Download ICCM */
--	iccm_start = (u8 *)(firmware->data) + sizeof(struct aml_fw_len)
--			+ amldev->aml_dev_data->iccm_offset;
--	iccm_len = fw_len->iccm_len - amldev->aml_dev_data->iccm_offset;
--	ret = aml_send_firmware(hdev, FW_ICCM, iccm_start, iccm_len,
--				amldev->aml_dev_data->iccm_offset);
-+	ret = aml_send_firmware(hdev, FW_ICCM,
-+				(u8 *)image.iccm, image.iccm_len, data->rom_size);
- 	if (ret) {
--		bt_dev_err(hdev, "Failed to send FW_ICCM (%d)", ret);
-+		bt_dev_err(hdev, "Failed to send FW_ICCM: %d", ret);
- 		goto exit;
- 	}
- 
- 	/* Download DCCM */
--	dccm_start = (u8 *)(firmware->data) + sizeof(struct aml_fw_len) + fw_len->iccm_len;
--	dccm_len = fw_len->dccm_len;
--	ret = aml_send_firmware(hdev, FW_DCCM, dccm_start, dccm_len,
--				amldev->aml_dev_data->dccm_offset);
-+	ret = aml_send_firmware(hdev, FW_DCCM,
-+				(u8 *)image.dccm, image.dccm_len, 0);
- 	if (ret) {
--		bt_dev_err(hdev, "Failed to send FW_DCCM (%d)", ret);
-+		bt_dev_err(hdev, "Failed to send FW_DCCM: %d", ret);
- 		goto exit;
- 	}
- 
-+	/* Download additional area */
-+	if (image.add_len) {
-+		ret = aml_send_firmware(hdev, FW_ADD,
-+					(u8 *)image.add, image.add_len, 0);
-+		if (ret) {
-+			bt_dev_err(hdev, "Failed to send FW_ADD: %d", ret);
-+			goto exit;
-+		}
-+	}
-+
- 	/* Disable firmware download event */
- 	value = tci_data->param_fw_dw_evt_dis;
- 	ret = aml_send_tci_cmd(hdev, AML_TCI_CMD_WRITE,
- 			       tci_data->addr_fw_dw_evt,
- 			       &value, sizeof(value));
--	if (ret)
--		goto exit;
- 
- exit:
- 	release_firmware(firmware);
-@@ -765,13 +903,17 @@ static const struct aml_tci_data tci_data_w155s2 = {
- };
- 
- static const struct aml_device_data data_w155s2 = {
--	.iccm_offset = 256 * 1024,
-+	.is_coex = 0,
-+	.fw_format = FW_FORMAT_LEGACY,
-+	.rom_size = 256 * 1024,
- 	.tci_data = &tci_data_w155s2
- };
- 
- static const struct aml_device_data data_w265s2 = {
--	.iccm_offset = 384 * 1024,
--	.tci_data = &tci_data_w155s2 /* w265s2 share the same tci data with w155s2 */
-+	.is_coex = 0,
-+	.fw_format = FW_FORMAT_LEGACY,
-+	.rom_size = 384 * 1024,
-+	.tci_data = &tci_data_w155s2  /* w265s2 share the same tci data with w155s2 */
- };
- 
- static const struct of_device_id aml_bluetooth_of_match[] = {
+One train per controller, and nothing else advertises while it runs.
+Suspend, power off, Set Low Energy off and a reset or the close of the
+controller end it with an error on the socket.
 
+Changes since v8:
+ - An LE connection attempt as peripheral which is queued behind the
+   start of a train is refused: the timeout of its directed advertising
+   disabled the set of the train.
+
+Known limits, the first three as before this series:
+ - If the disable of a pause is cancelled or times out, but the
+   controller has run it, the sets stay disabled.
+ - Set Advertising off which runs during a pause is undone at the
+   resume: connect() fails with -EBUSY until it is sent again.
+ - Advertising can stay paused, and connect() fails with -EBUSY then:
+   after a discovery with privacy which ends by its timeout (the set of
+   a running train stays disabled, unless an inquiry follows the scan),
+   and after a reset or the close of the controller during such a pause.
+ - After a power off between suspend and resume the controller still
+   counts as suspended: connect() fails with -EBUSY until the next
+   resume.
+ - A train which the controller refuses to end, or whose end is
+   cancelled, stays, without its socket, until the next suspend, power
+   off, reset, Set Low Energy off or close of the controller; its set
+   stays disabled after a pause.
+ - With privacy on a controller without LL privacy, the set of a train
+   keeps its address past the timeout, as an advertising instance does.
+ - connect() does not look for periodic advertising which a closed BIG
+   has left enabled on set 0x00: HCI_LE_PER_ADV is not cleared when the
+   controller is reset or closed, so a check would refuse a train
+   without a reason.
+ - The SoftDevice Controller of Nordic refuses LE Set Address
+   Resolution Enable during periodic advertising, which Core 6.3
+   permits (Vol 4, Part E, 7.8.44): Start Discovery fails with Busy
+   while a train runs, unless address resolution is off.
+
+Set Advertising with a static address fails on set 0x00 without this
+series as well; the fix is a patch of its own [2]. So is the fix for Set
+Advertising which does not come back after a power off or a reset [3].
+
+Tested with pa-tester, which I will send for BlueZ once the socket is
+applied (until then two Read Exp Feature cases of mgmt-tester fail, as
+the list has one more UUID), with the other testers, and on an nRF52840
+with one and two advertising sets against an ESP32-C6.
+
+[1] https://lore.kernel.org/linux-bluetooth/20261229205753.1380167-1-rolandschober1968@gmail.com/
+[2] https://lore.kernel.org/linux-bluetooth/20261228081652.294075-1-rolandschober1968@gmail.com/
+[3] https://lore.kernel.org/linux-bluetooth/20261228075744.257774-1-rolandschober1968@gmail.com/
+
+Thanks,
+Roland
+
+Roland Schober (6):
+  Bluetooth: hci: Add Periodic Advertising with Responses definitions
+  Bluetooth: PA: Add periodic advertising sockets
+  Bluetooth: Keep other advertising off the train of a PA socket
+  Bluetooth: PA: Set the periodic advertising data with sendmsg()
+  Bluetooth: PA: Add Periodic Advertising with Responses
+  Bluetooth: MGMT: Add the PA socket experimental feature
+
+ include/net/bluetooth/bluetooth.h |   80 +-
+ include/net/bluetooth/hci.h       |   60 ++
+ include/net/bluetooth/hci_core.h  |   14 +
+ include/net/bluetooth/hci_sync.h  |    6 +
+ include/net/bluetooth/pa.h        |   79 ++
+ net/bluetooth/Makefile            |    2 +-
+ net/bluetooth/af_bluetooth.c      |    4 +
+ net/bluetooth/hci_conn.c          |    7 +
+ net/bluetooth/hci_event.c         |   84 +-
+ net/bluetooth/hci_sync.c          |  213 ++++-
+ net/bluetooth/mgmt.c              |  176 +++-
+ net/bluetooth/pa.c                | 1282 +++++++++++++++++++++++++++++
+ 12 files changed, 1986 insertions(+), 21 deletions(-)
+ create mode 100644 include/net/bluetooth/pa.h
+ create mode 100644 net/bluetooth/pa.c
+
+
+base-commit: 0c7c851510a20a7151e0df64861ed380f17e07dc
 -- 
-2.42.0
+2.47.3
 
