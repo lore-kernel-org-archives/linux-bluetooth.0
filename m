@@ -1,73 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624260;
-	b=5FNuZ/WZUwIcuoko+fFtj+nxay7EwZa66DoE5xIh+EcXxdeh9z8pfPSa/fyhzWXTJsJ/
-	 cIQleSVBCEFqe1P+K+jkK8CchUmgE2A3SGj7WVYpCcwBY1wXA3AbryxHO1BQRAtpUH9sz
-	 wYAVMkWkfNyg4zVP5lz4PHK9XPL+E/SHUl/bU6Z1TPObVmoZKJJ95FWVCxNJgbmoyTOQk
-	 UlQtmEYF92MYyB7lWCKOYNbSQQqpLDOwQZ3v4I2rwl3x3KpO9ysLJPv1BcJveUV/uTvcl
-	 UlUX4G+qm8QG/P4NRpvgCb7HkNk1HJ2b8DdPTB/zYPMp0l4NgqVxz4iQKqmcF3Fd7Bg==
+	t=1798629282;
+	b=DLR9lKSgU+0IOxD4hyxV9ueP0648IrgTVpaaPEpjn3QwFiSGRt9rB7VNV8MWGJ+MzNu0
+	 yd8ry5RmSMzO8GCaRMFR7b2j6PIKf005xVkUhy9N3/KoYvLDOTf7HIn8eMBuHemJ++owb
+	 nyaJG4veKeX74ZBlFbRkk/gIPIjuAPFNkgAEhbMKXAtAzMJkk4xlcxFyZ5S6NXLXSDM81
+	 OfRY20MWxi6kTtb5YVNy0w9fHQnQOjoQ851hbKIn6IENAZzMU/QyeEIszBmG/qgXSfLbE
+	 oncurG8zyyGOeFeupt0JTgwvT3PLmIYuq98P5ur8a3/YyHnYXyp5awjzWKSFQ9AIgRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624260;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=kBl5FOd9vV5TNLTOptm1AFvhhG4la3UVZ0YhQ3XPFFE=;
-	b=kNw0MaB3PCrdSqGojclwdUupe+JoXCbQ1OJwgiQyaHQ/gvjbD9fsqdKzLdb20soYE23n
-	 EHv3SMlUCAcapR++nWMB4ambxuvEqk49yAwrMg8WyEUgEzLdLvaVvExmHqoGSBGvSkrz1
-	 8i2PtEaPPn5unObzRRxwgamAPecRPGjxvartldRobzn8J+Auir8c+6EKeHvImeGdK24Qu
-	 aIbM7St7EaVK1FRszNfhvUPfa8zIx4EdeW2enjMxImizcsYSmmRK4tZmN4wqyUBGlJSW+
-	 dLkME0r11IeqHai/h7PHjOr8vThAcbPhG6QVgp9oNb6o2umURQ/QJG+N02jmw9wMLug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798629282;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=ud4q1E/U8QLO98jUMSTLrE54AfVzkrPBeb8rhGtVd9o=;
+	b=qUmWMOhv6RPRO3TIxallgoDl0dbkxWnLWrJgu5ZpUi2EMhS93u6t+6NbfDHTp4qmN/0+
+	 wQNI0cwJH44DneB/2BHLiHlr9l4BgDnznLQBn9YM2d2cORKCJxBleTlfjoJ/tSctV3c2Q
+	 zxWxkfE6q9Cm0u7P/v8/+eeldUMwSKV+DY7uh4kVPM7lLtp6LQdYfiThjhfU1WI4UHXD9
+	 CPsl1fM3L9gtWVLD3JyX4E0NjvSpJUJYJaF7Qa1a/Xcaoua+yJEZpUxXofRMlnKubWIpY
+	 Du9ibul6KjGEArCsIEoR4y5QpS8vQHcv/N6La8VHc229DkVFpIadjuKQf/sXbXscGmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=pxxe8b+d;
-	arc=none smtp.remote-ip=203.205.221.153
-Received: from out203-205-221-153.mail.qq.com (out203-205-221-153.mail.qq.com [203.205.221.153])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hN6gOTzi;
+	arc=none smtp.remote-ip=209.85.161.46
+Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEF16606A31F
-	for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 09:50:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEF16606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7B4A606A31F
+	for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 11:14:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7B4A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=pxxe8b+d
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798624251; bh=kBl5FOd9vV5TNLTOptm1AFvhhG4la3UVZ0YhQ3XPFFE=;
-	h=From:To:Cc:Subject:Date;
-	b=pxxe8b+dUVFEIDVKuX5lZmdzM/5oR97s5Jk+7DS917Zv2LhH7+A3ypgAI6UcCSv+J
-	 pSjm5+xZB0P4WmsqlnF5YX0M+8EKwPyaI15CEphKG7+lRDGQpv7xjhiCv3Es7SLiWM
-	 sIfkGan+mXoC6DLWd8rVsLFpn30uw2IvLgvDt5cA=
-Received: from caitao123456-pc.. ([116.128.244.169])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id CB1110B0; Wed, 30 Dec 2026 17:50:49 +0800
-X-QQ-mid: xmsmtpt1798624249tkc3wq7pa
-Message-ID: <tencent_5D2AA06BBB75A3A5ED86BA0C9ACF613CF705@qq.com>
-X-QQ-XMAILINFO: Nas0IpQ89YT6nnrVaOTzdAvzuiFpZR6A/VLyO+HclQEt63c3/0qqxTaS2Spw/K
-	 XvjZnzl8vAiQ1d56nFWgUvWm0j2nttlzKZAmS7ffnlbCLsjOBKvgIEU8g6noKHE3RbDtrpLHfLby
-	 7/Ni9fKQJ4H4Kk7jTdacoQsbxiLbskx4+iQc+6L/pkkasROt0S9rA1hTOrFnVzgYcVrWW8S6w5T4
-	 IX6HmK4lyamqnnQhh/Yh8ftOz90st9BiDBmUCN1iIbtF87tZkAGBLAy2GFRYb7L6SAc2I+EiYs2C
-	 +6h24B3lPalXr+b1gikUGSMOKCDvSHooorXDpe+uIHxemcqJc/ODrzkZDQKT0dP8ImznDA5FlDDC
-	 7BfZA6nD66DfOKHhyG0vcoXsSnNQ8SkPgW6Pfyz7EVrDoWydo9Ajc2K3/eUVHoG2V31txR70zQH3
-	 jvQH92oFt8c9twRwyMsBssK46g9WyvkUmXyJr+aSoVMgF4hmWA7SVySbYM0S2TRpbgiWSZ4joX6D
-	 y/v46Kb2o4r2GAJc4++ywCMbcydliJlNxN4yimUl6K2A20sj8iD4blgWB3ENd8BbPnhaWW4aYCUU
-	 +FT+P8aVb5f/tvyj2+OOe3NPisaeM/q07iRUx1pU3i/ZYZFDDlSgpw6q7of4Em0v6YG6KhL+FuJZ
-	 oFtisftqN5ntrMbDwoGDhY3XT9H3nsju6G36AzOoI/off5IqjbAcVOS35kbMfHaZGW0cCKZjBtzS
-	 I2YFdPNfo9YMABwAooZoSS7W+UDK0t0+36ufBnk4RMsUdshUB+D1jPPTeswQQnQWsFlaOaB6qT21
-	 3x8vobXk7uBmWvmUo3qw3HiXeiu/BF/Q8trmNc0nJ+VOAt6z09tJBktaYq/V5GwqHy0wf+cikcaz
-	 KzENREhKs0UMFLAbeH0nNDvaePUuSpBaW7wQldMfDR/sKY6axrW+ElgGeYwAO0M8xF4YNDGjhjNr
-	 5wVZ5LtKJY40wBfBka53ipRhFXN94bTlyYdJ590fY6nv9ClQjq76VlFEWd0b/e+5UpAAZzu1y3cH
-	 N564q8HVY4oSIHQ8+7048SYpoOZW4WYm1k7kp9SA==
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Tao Cai <294305068@qq.com>
-To: linux-bluetooth@vger.kernel.org
-Cc: marcel@holtmann.org,
-	luiz.dentz@gmail.com,
-	Tao Cai <294305068@qq.com>
-Subject: [PATCH BlueZ] shared/att: Fix bt_att_set_security return value type
-Date: Wed, 30 Dec 2026 17:50:37 +0800
-X-OQ-MSGID: <20261230095046.495391-1-294305068@qq.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hN6gOTzi
+Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-6df5e315bd1so8586389eaf.2
+        for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 03:14:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798629280; x=1799234080; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ud4q1E/U8QLO98jUMSTLrE54AfVzkrPBeb8rhGtVd9o=;
+        b=hN6gOTzitDqyYLLoO1DNuIkJxSOwiuo5+K4EpsqVoZ4+qF8Pcka+mrFKVBtpO+jOFe
+         rMbt3Wt6FYkkbD3I8kVdYP560btk8e2+O5pe3IubFUOvuDZLtzdtXZzthPeQkB4ERLun
+         zjqNWn9nx5NYujtv0KKgwtN8nR80+RItM4JkPN+JLgoF0OFcSBWh62YOe0hE8KomFYZ5
+         /Q8/BHOh7FFk5giqkXfD0du167CpM7hfvq6JmoKCzE3mMQkmfKCi2jmNx/zUjCDGlC41
+         mZ2GbGNW2mooFfo1AA59r9Vs+uHyeqHq6Fiv/KI9fBFN4XFQoJOxbUW6U8+svoJ7sHrI
+         huEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798629280; x=1799234080;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ud4q1E/U8QLO98jUMSTLrE54AfVzkrPBeb8rhGtVd9o=;
+        b=kw2x2rlo3WGKTVdj20pN/Fg4Z/rnMonHjoDHKk+VCod6RZI+yRrVrla3g8IzM8trqJ
+         ElifnUZsJ0TDwKXJFkeEnaMOh7NYTfOSCue5tMfzYjle4ZL7znEokSfQ2pNXR+UgL104
+         p/3p1kjFxG0Jn9CWGNqdWkYB/YJBohp7iTTQVlRJEPJ+hgAVLTNrDrDHf3ROtMJcw/EN
+         iAxhZIDn7yZc8BJ58U++q5g5U/6AyJdqLA0qAETtSWbFqHDkS8uGeeTSlhG8ZgHxIXOj
+         FxuoLTHvNprgeQz+sppshH05OeHzU4jViL1Zghi0SrJ7+NakPkWe/suFP9pcja6AlimR
+         ZNgA==
+X-Gm-Message-State: AB4q+uHOP96pgbWtKeNRbNlOWXBLzW0rWyxa9/2ugWBUpCb/gzpoqNJ0
+	9bje0k9B0Gyrgykh9orgamCiwKXPQNa7ZEgQge9mWukecyDSR27Kdy3CJdf2le/9
+X-Gm-Gg: AZFdTZc3NILT6wedMx5q9FB9aziD7qtxawUjevo9v3p2efenkKD4x752DfZmBHF1wIg
+	LUto7/xx6q4YX0EMWcK239Gt46LjFCFto2lDH1XzqFz1vSmhSU8DXXaWO6tJE3kn/Q3eZEG7tC2
+	xeeuTsTgkYOSzwR7RuH9gvsnzumCk9Q+HU+tcOam7wAaO6MFsVBLO/Hbj84gSszQG5S5AiXApfE
+	3UzFv5Jh/SfCKAvKswJ2ouQtz74jTZlCvSxhIw6SPuzR3yh/AVJRPRZ0txkSisaATwo1Rt6F1VW
+	q3mzU3OpMwYGpPF4/XqmM/SZAcz2mi9phOy6ip3YXQY8rVwGkKnmOvrbj6U+fpsj803EfvwbgZT
+	U94TfuH+6HdTh992si3UTVsS+HwYrajXRA5LOc9w8E6x6Ibw/Juty11v+j2mZhYA9eG7uMJMGVY
+	B0UhfB7rrALhx4PD81c+8qCnsh3cp2OcuIt3bigtRBs9/ZwSBtsZvrIuJ/u8zDNXCJEI4jJZXJI
+	Vfa9ifi1CTVcM3B6AxT8OKl+zGFNStmhyUolpI8GmPe89Uz/1rMOUdHq07sdXxT8iScNYJpEctq
+	Dx6B1eOuUg==
+X-Received: by 2002:a05:6820:2d0c:b0:71b:3f51:48 with SMTP id 006d021491bc7-73abddb2f58mr17971483eaf.3.1798629280459;
+        Wed, 30 Dec 2026 03:14:40 -0800 (PST)
+Received: from [172.17.0.2] ([132.196.55.113])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-519b4a6e261sm22885026fac.11.2026.12.30.03.14.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 03:14:39 -0800 (PST)
+Message-ID: <6b34e79f.b7dfa6b4.56039.675b@mx.google.com>
+Date: Wed, 30 Dec 2026 03:14:39 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============1248167551025627815=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -77,31 +89,57 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, ye.he@amlogic.com
+Subject: RE: Bluetooth: hci_aml: prepare for Amlogic W165S1 support
+In-Reply-To: <20261230-bt-aml-hci-aml-refactor-v3-1-34f2cd41c7d4@amlogic.com>
+References: <20261230-bt-aml-hci-aml-refactor-v3-1-34f2cd41c7d4@amlogic.com>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-bt_att_set_security() returns bool, but on the no-channel path it
-returned -ENOTCONN. Since bool conversion treats any non-zero value as
-true, callers would believe the security level was set successfully
-even though no channel existed.
+--===============1248167551025627815==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Return false instead, matching the other error paths in the function.
+This is automated email and please do not reply to this email!
+
+Dear submitter,
+
+Thank you for submitting the patches to the linux bluetooth mailing list.
+This is a CI test results with your patch series:
+PW Link:https://patchwork.kernel.org/series/1256832/
+
+---Test result---
+
+Test Summary:
+CheckPatch                    PASS      1.15 seconds
+VerifyFixes                   PASS      0.10 seconds
+VerifySignedoff               PASS      0.10 seconds
+GitLint                       FAIL      0.52 seconds
+SubjectPrefix                 PASS      0.20 seconds
+BuildKernel                   PASS      19.04 seconds
+CheckAllWarning               PASS      21.85 seconds
+CheckSparse                   PASS      23.40 seconds
+BuildKernel32                 PASS      19.40 seconds
+CheckKernelLLVM               PASS      20.36 seconds
+TestRunnerSetup               PASS      463.39 seconds
+IncrementalBuild              PASS      20.89 seconds
+
+Details
+##############################
+Test: GitLint - FAIL
+Desc: Run gitlint
+Output:
+[v3,2/2] Bluetooth: hci_aml: split firmware parsing into legacy and extended helpers
+
+1: T1 Title exceeds max length (84>80): "[v3,2/2] Bluetooth: hci_aml: split firmware parsing into legacy and extended helpers"
+
+
+https://github.com/bluez/bluetooth-next/pull/1474
+
 ---
- src/shared/att.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Regards,
+Linux Bluetooth
 
-diff --git a/src/shared/att.c b/src/shared/att.c
-index 0dad42cac..faa71d1c4 100644
---- a/src/shared/att.c
-+++ b/src/shared/att.c
-@@ -2155,7 +2155,7 @@ bool bt_att_set_security(struct bt_att *att, int level)
- 
- 	chan = queue_peek_tail(att->chans);
- 	if (!chan)
--		return -ENOTCONN;
-+		return false;
- 
- 	return bt_att_chan_set_security(chan, level);
- }
--- 
-2.43.0
 
+--===============1248167551025627815==--
