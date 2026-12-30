@@ -1,101 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798649153;
-	b=zunHKpp4euk4FO1yg5u7o6NelK7oZGYz6j92k2gWHiBUKt97ATReweiEGwGGBrgeZ6MO
-	 WBedU8/kiWoe2TpiEF8X31OPj2Sv2U/aSuOuEpYpu+PgDSFr6TwuvrnIlvy82d62cXS4z
-	 EhKcxe2Q0HCe8lQkoPrveS0QGUStuObCnX4IVUQdRhDQyRsyjNqHb7qvrtkhHx+2yFiqf
-	 AD/UG9sFBoN7/0X9pcMhOxIFh9fXMwo8vlRb1t3lPsC5jKBKfZFzf8R4RlU+h1OA5wYqa
-	 0oofvTMUpdmy71sjebR5nOc5nnznIX3DDTWaEFq85PRq5hnnqMiCbGpIa0IwBxvsZJw==
+	t=1798652224;
+	b=bMXTyMlhuAL4GKCjAKJWub+s+Cfht9VKqzo53cEP6rMQuOcovPM18m/9Z6ttnNudMUvu
+	 rhGh0zmWcb3kuo+hWCOe+gpQL+S4Wox65FXqMSdwx3HhMK8FjBhqFYHCNc9SOGyhh0aao
+	 qZ32PFnTgACcfN4N0yhW9/pyQyv/JCtcWTHqWaBo9XGTddjmlmpxLGRLvhNLhxYmR8jwt
+	 zjEOXmrYyNhSXf2l4EJxBgzQWb49+s2sF6nXlWVb8NhPe/d14LnkRPsA+9mvDyId8/yWq
+	 qfuOEMXfxUhvewtXUgKqDH3XvG6JZSYUhhlsidCcGDBFlhPMsAcwpwR3dQJgKiSngdg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798649153;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798652224;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pXu16kDhrQ0tkxJCAPXe9eh4yvPcMyWb0ShOuOSRX7I=;
-	b=j4AN/BSp2B7ZUcV7UfIO1TRUxZrsCJvvV8YqLFQI6KsnxxrRHX67ZTA2iT5Q5Cqh/kG9
-	 IE/AoSuZ82amYC9LXrYoumNm143CcQQ4sqV4bdQtu18AYUoVDpqIa9VrHr5D2F9I5w7Uo
-	 UCYtwuy+IF4oeVzuzv0xBke9H9faUb/TpqJB//iI15w9KK6Bc9UZmRm3jLtOoS5bYcLJO
-	 /e1dqierxnGehvJRppqKLE82uLAyfxuez+V5DUCKN42lgL4hbgyNayx2Zg964TgR/I1EP
-	 kaJpwzNqhsMP2tLhj7g7zswTw2InDFd8eRVgzE/cyMEENtoO54Ql7s05yGA3bPX4qkQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
+	bh=h1VRE0CaOLlZALxYmDrcN9qRWdgG81+MXbCnWN+49lY=;
+	b=j9t1NMf/V1lCpKdz2pSvCI+3DbA8l8vQxJ3+eMH57F4SySreCnERKup8KbRK4iwqyFg0
+	 Hh7VVokT1PBZtuQCkb46gkRk+BDi3N8xp1bLksXgWWc2sgJw59vny0m0XeMwiXR4zLG9l
+	 DxDkuTDuawDsTJN/2hFdXY0VJFAeSt6MvSUeMG23b+Is0lLxVKzcEOVYlJvvWlPNle8gE
+	 e8fNCtK7TGtId7clr77uZRwecZtDBITl9jLYrylqBwTixT8PKzu/wq5S2ges8ynC9OWuk
+	 Uhp+OIlepLdNaQIIQJB4qWx2q9Te13z46nbyEe84V4TTZxbwhPiFg12SX+fv7y0eqrQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wUZdbk34;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uLpyUdL9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 040F9606A31F
-	for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 16:45:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 040F9606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B46C606A31F
+	for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 17:37:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B46C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wUZdbk34
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-681ed1a6cf0so6622047d50.0
-        for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 08:45:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798649152; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uLpyUdL9
+Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-68254bbaa18so2383172d50.1
+        for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 09:37:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798652223; cv=none;
         d=google.com; s=arc-20260327;
-        b=qenwB8ZRdewsVJGxqbjG/waV8gUr76Aq2oayQz+ciLDv+zK+q+8RD3kLFFfB25JdSO
-         k4oKXFqzf9xGW9AkK8WsILWHh9enhUkIS26A6VKAqqvxisGSWO765HqJTYbpQx0p8ufN
-         3TEIUWxUgVoQtCJpMQcLSwL1WxTDG5kI0rQ8RMqyApTOFnvx05K46SoKaGHzyMZdHffw
-         YPca5eCMtJ8GztG3qHrIXhZxcSZ+c/5psJfZeO9STsB3gYlOa40W84ShfTblGj8X3dcT
-         jy1YIQyTO+kUsQFLmR01tuKhzj6RONnjfJAowb77KNljonBpfRMqFex4OfKckwSbetoa
-         TdAg==
+        b=YukTgpil1n4+RO3tdOZVIHgB39HcmXKZRrztF2pCclRj3b/AgFImTk0FIp4Pk2jM0S
+         aMsD7leCyYKw2+loudzv4lh69f63fj8qU8AZIdNtG8YSeQV8jhj+OqZR//d0TWMFYDCD
+         zaUvIdOYzhRDyq1SfyAvFQbOXlTzVVilCLX/LjkPgxOinl8h3jrH3V/np+rAaEVdTtaf
+         uEceKM7DNSTp8+4ji+zQbhD5LyQE5Zwo3BGTOoXAFpFwtatPNrA2AMum45AXIgn1EM9Z
+         oDfuS179EA6B0Qr1cWRE+IgY8Y349bLdX6ZJdceFYbFH2a8jqZ2BAx5lJeOt01YtFHdI
+         WWGA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=pXu16kDhrQ0tkxJCAPXe9eh4yvPcMyWb0ShOuOSRX7I=;
-        fh=DKzw2spkJelnnB6SAfNR01pZE+ulGRrC25plcco7aec=;
-        b=acCejrVzV0d2GGkz3+xc2nt939s9c3FaqJVQkgEbCycC5kM5nPTs8Qc+tQ/qU76o3R
-         5CcnReqKBrYs5FBlFIX2VGz8GU3jrO2dDpaEcuqEL6if2U6BkWo2wbY2DUQNLmDInKil
-         gxQMcbmNxv5Y9wkY7v570Sa1fmEqKKDohH89slEVWo3ClGHM/blsVOnqjqarTYQ/Xrrl
-         d8LCgWqqzkPMtl+s4hAE+mzE+KBc7cVuOUkSmCqNQS9ddAMqxkJQDPTBppR+adppMfca
-         6D99zq+c8XnUSIwjQ8otpaiMOiEF7tP+rqXLAIrvZvM/P7VYqKgTwFLoV6lVI+Qjbi+1
-         2bAQ==;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=h1VRE0CaOLlZALxYmDrcN9qRWdgG81+MXbCnWN+49lY=;
+        fh=4lGQI6056MBa4/oovMyIYaKLn+Wz/24RGvUivMmQP8E=;
+        b=lPX+mzTcpkxfnYmyZlw39+7yGYgH/xCm2LnD8NAhSCPyLOi3+pDPqcAj2Pecj14i8r
+         yOyY+l6+DWVfwaPdJGd7tu0BXSHZhvue75ZPMqG6mZ0MGxjOwuSg6esVQq7DA5cCmxHQ
+         Ix+SpqFlfDm3n/bpvqTVCQLBRpr4mAiHPNJjkxlSdJwc6vohXcmWyl99IQKZKEzY3Se/
+         OMRn+6Y8o7plw3B/UF+AJDnM+ZtTZI4Pl1bLEUpb6o6MQPS7mSM27yaXHNub7ugGnft/
+         OI1LwE2ulJ8f3sQ68kBZJGH8+Z89vNxtBsyyp6NNpIDhn0wBOOMKaN78nIO5ZzSX9TPx
+         RrUg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798649152; x=1799253952; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pXu16kDhrQ0tkxJCAPXe9eh4yvPcMyWb0ShOuOSRX7I=;
-        b=wUZdbk34eSFLrD1A99SmIUKRsnFy0vtf15uQTrRNFsyljl2WewFDzJEHn7v7Nq4Fl9
-         UViROVU/jMyAWw24TpR5fjcpMjPwhnCMhPO9+17s8fLGsuuqTbiipAin+Y5p0JHr16fg
-         XMqoGYoElp0Ixwi4g2DiJheU38Kp1vf2fF6Or03Xm7OyzOZ4DdZuNo1FdLpRk+rK6W4U
-         dBIfD8enNknYr5jFMnOQbJX8EP8EQ/4Q3U6x7Hq0t7cLgrZfCwYnZxMfGe/RjKoEuox1
-         m5JUbmymA3lTYALEIsA0vdCpud1XUDNw2I4HmFaKs06VRea37JMMPFKyHiPgSHfFEcR/
-         XQxw==
+        d=gmail.com; s=20260707; t=1798652223; x=1799257023; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=h1VRE0CaOLlZALxYmDrcN9qRWdgG81+MXbCnWN+49lY=;
+        b=uLpyUdL9FALAfpOhqHaimWjb+23/BdCrJ1Fvkiig+VqdzdYYnK4dOq4h18ps4fGy55
+         ju58B92y1ChTkRpb0H/ZLcqPZqH7JFyZ2fJBXs+9tuqRmXQ2yuGIpoY0C+VcHrFDI17l
+         WaU4PyN9LlE0HpG7cwSdxow9Wgg4UwvW1JTJir/C6X9K5k3d1mK4x183sdx4d5B8obMi
+         BPrDluJAJPj3HlpCB+kLpyDffv49hGwaQCOCJf2e9Syx0UY0yLepVQ3lGkoyI81rZWvB
+         diUGIQWimeBMuqSHtROB+l9eGfo7NQpmZYWcp6rz8ZBb/EEX97WDEfwl3UV4248/SCYM
+         zMVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798649152; x=1799253952;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1798652223; x=1799257023;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pXu16kDhrQ0tkxJCAPXe9eh4yvPcMyWb0ShOuOSRX7I=;
-        b=rfru2ieEFGAnKafzog83fIpLIHDocS8JRC9iXrnAHVES4IkKMh0tXu2thGEAKMpJvf
-         E38WgSyZzFbY2SD1IJS3ZvsWpiaU6nq7xFKwiY4BqgXPx9ZanQpXgj61VveEuozQooQu
-         a+DAvgEK+78e8keHtHUvZ1ljZRY+jXM+FYXARMSkDboqI1lOrTAV1hYC5VRqZL/xouWa
-         uO5rBraGH0/C6g+x4AUQn/l/bfs7pU1i1jE0hJzyeHJbRhkvkRIjWUGOtJu0XA6M5P0h
-         CH6iRri3UUSWV+tUbmSzGGjMPMVLu0eqNitFkcdMzvRZYXChEWMLqftWKazSbB7Y93+Y
-         abtw==
-X-Gm-Message-State: AB4q+uEUmyu0MQwvkdwWy3Uj2OtXxPulWcJneMp6vdYGaXNFkAPbTJh2
-	CwouqeZnL2sBQlJeVvLCRZiCl/TZ5a43A02qFLeFR43C70K0yfoDhrnljZi8sPHh2MlnNI4obaA
-	KeSKCwAo7DQrqpnNNz3qa9JcvgRqtK2Y=
-X-Gm-Gg: AZFdTZfK8ok0Jdv8HoIb0uphHZeo/q8bNM2VQh5YVRxNntn7K2+c52lPJI01bcFAPnU
-	l43/RSV0hhGSlW1jeawYGLraK+T3Bb+MOlLdAItynTzY1fu8AnbRU6bn+fsAr9pkpcwuZpkc9Yq
-	DCZqANJrn8p8c3PHC1HdHO+GF2AsGQB1ROmfC7o9AE1hyEEyI2whWqlwLo+z7DSsDR3hLzb8ysa
-	uvkEL/wlosN7p6E14dpOPPYiFoRabVQEiV4nQFO+h2jv70UOAkiO2/t0PNyLO7lJHYVOutHDpqL
-	9BxwfIxNpf4hyc1wV7NaZJU02GGRhSsgA1ELxVBK1IZuTgpwoCPmN7109bE7vEhBBhRIvXJYF1p
-	DR5xTvPUoZyVZpvq1giGmDTG7eHWlZsvqJU02XdCiKWYpY99O2nnwGlLF2mbGRgX+IspowBwgmQ
-	RGGrQhewUaS6njC0Jb6AXqcta3ovWhzxnETRR1zX169VGvpJivkJRFYzg8ohRTpGfkA7oWCquUi
-	jlJJsopukP4koVhdbCDVl8ZrjFQlyw=
-X-Received: by 2002:a05:690e:4308:10b0:682:3a5:c2f8 with SMTP id
- 956f58d0204a3-6820ebc1560mr4092354d50.94.1798649151909; Wed, 30 Dec 2026
- 08:45:51 -0800 (PST)
+        bh=h1VRE0CaOLlZALxYmDrcN9qRWdgG81+MXbCnWN+49lY=;
+        b=qoyq2in3cZNmHqh1BOPrTDxuAbRCT1LdfTNnlwkpHx6D4EpAMW9MR848b3PPYL7YAK
+         Qmm8wrBziMn69Az8v0dpIlUEP5uGOUYhzQ7SBMR7rEfNBJ2W4XU1tcgjRZoQkFvtfiLj
+         Vapmd5q3ffmHJcJDiyH1BCDFR9HzJS7CPpHvYTbJDt5y/1JiKPRsUdiARTNt/D8AYESM
+         ePFwq/bY24IunOkVcBDNpU8RcGhcuRbG9OYkW0xtblLskZAhEgNPcB9PoB+9uTNMn+oM
+         bpuPuz43HyR04GypF11azO2eWgx0uCr9bLoR3ok004i5oiLU4KfEt7eBA3rysddOTboH
+         GZQg==
+X-Gm-Message-State: AB4q+uECkL+oE7JY6FTYVYpqmI90rxdcsZU15DA8bEenLQNXVy6iSh0z
+	srNeko2yCbS5xoR5Kt2q4CQGoDCjgvcO3IWbXjiUxJw8QrdohdmsZqD4M1U048Emw3pUM7QUy8X
+	YDdPIuXzkXV0witNMsfJLk11jXHD38eLEaNTiZM1Pwp5I
+X-Gm-Gg: AZFdTZcnWSiOKlWLmQoImeGWGpQwKYTVopL+pDY/7B5KR1tNJQurISi7xZVegKy5I6t
+	4BmO1F9jKxnqap0YGa1iOC8LjNtLH29b0uxli9Dh40p9iwdYA1qARjavvf5KODTvewP8TK1vtv4
+	WX7Bi4Xy9r1iH9Yep4GM6/rXN5wKsWDku67oNovilQIJ3qAdzEqgg0MVv+VoTwegOftwl4HAtM9
+	x5w6CBzCFZrcBi/sY/NgDllpd+AFG7Uilz+46BFNcKcKtNxCeIgxKLAFS47yrrzRwQItvrbirxR
+	PyqTflyYnb6miD4mayMZYIDECqL0e0yp5HhgFU6sF4u618875VvuFmWdLT0tMNkkK0NVcBBvH8F
+	icsJeVWMbLTy4mmxlimarNu0MZnqVnzynkSQH7pNBrPj8URNKNY/JJS0tvg==
+X-Received: by 2002:a05:690e:14c8:b0:682:55e9:6362 with SMTP id
+ 956f58d0204a3-68255e9670cmr3633544d50.71.1798652222711; Wed, 30 Dec 2026
+ 09:37:02 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 30 Dec 2026 09:37:02 -0800
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -105,220 +101,97 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <YY34FE-GAA6ctlRsvzgulObgMlqKn6XmC_kOiafSFUC2FnOpHinS6o-6fFCuJUBP4HMNiAok8ZQZFBTbsQRAGpgBZLv-LPNBwuBvthAd45E=@proton.me>
-In-Reply-To: <YY34FE-GAA6ctlRsvzgulObgMlqKn6XmC_kOiafSFUC2FnOpHinS6o-6fFCuJUBP4HMNiAok8ZQZFBTbsQRAGpgBZLv-LPNBwuBvthAd45E=@proton.me>
-From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Date: Wed, 30 Dec 2026 11:45:40 -0500
-X-Gm-Features: Aa3M54oqYQkyTnBEKe2XYyAryySRHiq3cy8NI-wl0ozH9l7kFTK8_BzafBOo-_8
-Message-ID: <CABBYNZLT04xVUZXGYXTbv6e2WZwHmxC6sORwujkHiqcOG4UD_A@mail.gmail.com>
-Subject: Re: [PATCH BlueZ] a2dp: Fix silent playback on dual-role Bluetooth devices
-To: Derya Silahtar <ddpasa@proton.me>, Pauli Virtanen <pav@iki.fi>
-Cc: "linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>
+From: Yongyin Meng <mengslwyts@gmail.com>
+Date: Wed, 30 Dec 2026 09:37:02 -0800
+X-Gm-Features: Aa3M54ofma1wDDkKAixZTUuUu8iU_MyotuPDdirfySHxDgPKepak7Lw43MKPdl8
+Message-ID: <CAGutVTOnV8nOu=5We_K42fEER=2FXCrHEwpr67Vmjb5-=NKxog@mail.gmail.com>
+Subject: [PATCH] mpris-proxy: Handle termination signals in the main loop
+To: linux-bluetooth@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Derya,
+g_main_loop_quit() takes the GMainContext lock. Calling it from a Unix
+signal handler deadlocks if the signal interrupted the thread holding
+that lock. A signal just before g_main_loop_run() can also be lost
+because starting the loop sets its running flag again.
 
-On Wed, Dec 30, 2026 at 8:50=E2=80=AFAM Derya Silahtar <ddpasa@proton.me> w=
-rote:
->
-> Since BlueZ 5.88, many Bluetooth audio devices connect successfully
-> but produce no audible sound, despite the audio transport being active
-> and media packets being transmitted normally.
->
-> These devices advertise both A2DP Sink and Source roles. Configuring
-> both transports simultaneously causes some devices to stop rendering
-> audio or reject subsequent playback requests.
->
-> This commit introduces a mechanism allowing profiles to skip redundant
-> automatic connections. For A2DP, when the remote device has
-> successfully connected as an Audio Sink and its Class of Device has
-> the Rendering bit set and the Capturing bit clear, BlueZ skips
-> automatically establishing the reverse Audio Source connection.
->
-> Fixes: eda4262191ba ("audio: Fix stale AVDTP connecting state")
-> Link: https://github.com/bluez/bluez/issues/2786
-> Link: https://github.com/bluez/bluez/issues/3088
-> Assisted-by: OpenCode:Qwen4-35B-A3B
-> ---
->  profiles/audio/a2dp.c | 23 +++++++++++++++++++++++
->  src/device.c          | 21 ++++++++++++++-------
->  src/profile.h         |  6 ++++++
->  3 files changed, 43 insertions(+), 7 deletions(-)
->
-> diff --git a/profiles/audio/a2dp.c b/profiles/audio/a2dp.c
-> index d4d100986..58d2e11bf 100644
-> --- a/profiles/audio/a2dp.c
-> +++ b/profiles/audio/a2dp.c
-> @@ -61,6 +61,9 @@
->
->  #define AVDTP_PSM 25
->
-> +#define COD_RENDERING BIT(18)
-> +#define COD_CAPTURING BIT(19)
-> +
->  #define MEDIA_ENDPOINT_INTERFACE "org.bluez.MediaEndpoint1"
->
->  struct a2dp_stream {
-> @@ -3681,6 +3684,25 @@ static void a2dp_sink_remove(struct btd_service *s=
-ervice)
->         sink_unregister(service);
->  }
->
-> +static bool skip_source_auto_connect(struct btd_service *service)
-> +{
-> +       struct btd_device *dev =3D btd_service_get_device(service);
-> +       uint32_t class =3D btd_device_get_class(dev);
-> +       struct btd_service *sink;
-> +
-> +       /*
-> +        * Some speakers advertise both roles but stop playing when both
-> +        * streams are opened. A2DP 1.4 section 5.5.1 requires a source
-> +        * to set Capturing. Prefer a working sink on rendering-only peer=
-s.
-> +        */
-> +       if (!(class & COD_RENDERING) || (class & COD_CAPTURING))
-> +               return false;
-> +
-> +       sink =3D btd_device_get_service(dev, A2DP_SINK_UUID);
-> +       return sink && btd_service_get_state(sink) =3D=3D
-> +                                               BTD_SERVICE_STATE_CONNECT=
-ED;
-> +}
-> +
->  static int a2dp_source_connect(struct btd_service *service)
->  {
->         struct btd_device *dev =3D btd_service_get_device(service);
-> @@ -3867,6 +3889,7 @@ static struct btd_profile a2dp_source_profile =3D {
->         .device_remove  =3D a2dp_source_remove,
->
->         .auto_connect   =3D true,
-> +       .skip_auto_connect =3D skip_source_auto_connect,
->         .connect        =3D a2dp_source_connect,
->         .disconnect     =3D a2dp_source_disconnect,
->
-> diff --git a/src/device.c b/src/device.c
-> index 062c99011..2f8b7ad67 100644
-> --- a/src/device.c
-> +++ b/src/device.c
-> @@ -2417,15 +2417,22 @@ static DBusMessage *dev_disconnect(DBusConnection=
- *conn, DBusMessage *msg,
->         return NULL;
->  }
->
-> -static int connect_next(struct btd_device *dev)
-> +static int connect_next(struct btd_device *dev, bool auto_connect)
->  {
->         struct btd_service *service;
-> +       struct btd_profile *p;
->         int err =3D -ENOENT;
->
->         while (dev->pending) {
->                 service =3D dev->pending->data;
-> +               p =3D btd_service_get_profile(service);
-> +
-> +               if (auto_connect && p->skip_auto_connect &&
-> +                                               p->skip_auto_connect(serv=
-ice))
-> +                       err =3D -EALREADY;
-> +               else
-> +                       err =3D btd_service_connect(service);
+Use GLib's Unix signal sources for SIGTERM and SIGINT. They dispatch
+the quit callback from the main loop and preserve the existing D-Bus
+cleanup afterwards.
 
-It should get to this. It should probably stop at probe since the
-record doesn't set the correct bits. That said, I wonder if we need a
-conflicts field, because the way AVDTP streams are established can
-create confusion. Since they all use the same PSM having more than one
-stream is not really specified. That is why we don't create multiple
-streams when multiple codecs are supported (one for each SEP), so we
-have to tear down and reconfigure.
+Signed-off-by: slwyts <mengslwyts@gmail.com>
+---
+ tools/mpris-proxy.c | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-That said I think @Pauli Virtanen have fixed something similar in the
-past by ordering the profiles, so only the first match creates the
-stream. I'm not sure how this reappeared with 5.88. We might want to
-create a functional test to reproduce this and avoid reintroducing it
-in the future.
+diff --git a/tools/mpris-proxy.c b/tools/mpris-proxy.c
+index e06b9ea3..c8fc4f48 100644
+--- a/tools/mpris-proxy.c
++++ b/tools/mpris-proxy.c
+@@ -24,6 +24,7 @@
 
->
-> -               err =3D btd_service_connect(service);
->                 if (!err)
->                         return 0;
->
-> @@ -2471,7 +2478,7 @@ static void device_profile_connected(struct btd_dev=
-ice *dev,
->         if (profile !=3D btd_service_get_profile(pending))
->                 return;
->
-> -       if (connect_next(dev) =3D=3D 0)
-> +       if (connect_next(dev, true) =3D=3D 0)
->                 return;
->
->  done:
-> @@ -2806,7 +2813,7 @@ static void device_browse_cb(struct btd_device *dev=
-, int err, void *user_data)
->         /* If there are not errors with discovery proceed conecting servi=
-ces */
->         if (!err) {
->                 dev->pending =3D create_pending_list(dev, NULL);
-> -               connect_next(dev);
-> +               connect_next(dev, true);
->         }
->  }
->
-> @@ -2854,7 +2861,7 @@ int btd_device_connect_services(struct btd_device *=
-dev, GSList *services)
->                 dev->pending =3D create_pending_list(dev, NULL);
->         }
->
-> -       return connect_next(dev);
-> +       return connect_next(dev, true);
->  }
->
->  DBusMessage *device_connect_profiles(struct btd_device *dev,
-> @@ -2895,7 +2902,7 @@ DBusMessage *device_connect_profiles(struct btd_dev=
-ice *dev,
->                 goto resolve_services;
->         }
->
-> -       err =3D connect_next(dev);
-> +       err =3D connect_next(dev, !uuid);
->         if (err < 0) {
->                 if (err =3D=3D -EALREADY)
->                         return dbus_message_new_method_return(msg);
-> @@ -5958,7 +5965,7 @@ void device_probe_profile(gpointer a, gpointer b)
->         device->pending =3D g_slist_append(device->pending, service);
->
->         if (g_slist_length(device->pending) =3D=3D 1)
-> -               connect_next(device);
-> +               connect_next(device, true);
->  }
->
->  void device_remove_profile(gpointer a, gpointer b)
-> diff --git a/src/profile.h b/src/profile.h
-> index 941dd2f54..a59beb15d 100644
-> --- a/src/profile.h
-> +++ b/src/profile.h
-> @@ -82,6 +82,12 @@ struct btd_profile {
->                                                 struct btd_adapter *adapt=
-er);
->         void (*adapter_remove) (struct btd_profile *p,
->                                                 struct btd_adapter *adapt=
-er);
-> +
-> +       /*
-> +        * Return true if an earlier service already satisfied the reques=
-t.
-> +        * Checked just before connecting, except for ConnectProfile.
-> +        */
-> +       bool (*skip_auto_connect)(struct btd_service *service);
->  };
->
->  void btd_profile_foreach(void (*func)(struct btd_profile *p, void *data)=
-,
-> --
-> 2.98.0
->
->
+ #include <dbus/dbus.h>
+ #include <glib.h>
++#include <glib-unix.h>
 
+ #include "gdbus/gdbus.h"
 
---=20
-Luiz Augusto von Dentz
+@@ -50,7 +51,6 @@
+ #define MPRIS_PLAYER_PATH "/org/mpris/MediaPlayer2"
+ #define ERROR_INTERFACE "org.mpris.MediaPlayer2.Error"
+
+-static GMainLoop *main_loop;
+ static GDBusProxy *adapter = NULL;
+ static DBusConnection *sys = NULL;
+ static DBusConnection *session = NULL;
+@@ -95,9 +95,10 @@ typedef int (* parse_metadata_func)
+(DBusMessageIter *iter, const char *key,
+ static void dict_append_entry(DBusMessageIter *dict, const char *key, int type,
+ 								void *val);
+
+-static void sig_term(int sig)
++static gboolean signal_quit(gpointer user_data)
+ {
+-	g_main_loop_quit(main_loop);
++	g_main_loop_quit(user_data);
++	return G_SOURCE_CONTINUE;
+ }
+
+ static DBusMessage *get_all(DBusConnection *conn, const char *name)
+@@ -2950,9 +2951,10 @@ static void obex_property_changed(GDBusProxy
+*proxy, const char *name,
+ int main(int argc, char *argv[])
+ {
+ 	GOptionContext *context;
++	GMainLoop *main_loop;
+ 	GError *error = NULL;
+ 	guint owner_watch, properties_watch, signal_watch;
+-	struct sigaction sa;
++	guint sigterm_watch, sigint_watch;
+
+ 	/*
+ 	 * stdout is a pipe to the journal when running as a service, so make
+@@ -3009,11 +3011,8 @@ int main(int argc, char *argv[])
+ 							NULL, player_signal,
+ 							NULL, NULL);
+
+-	memset(&sa, 0, sizeof(sa));
+-	sa.sa_flags   = SA_NOCLDSTOP;
+-	sa.sa_handler = sig_term;
+-	sigaction(SIGTERM, &sa, NULL);
+-	sigaction(SIGINT,  &sa, NULL);
++	sigterm_watch = g_unix_signal_add(SIGTERM, signal_quit, main_loop);
++	sigint_watch = g_unix_signal_add(SIGINT, signal_quit, main_loop);
+
+ 	client = g_dbus_client_new(sys, BLUEZ_BUS_NAME, BLUEZ_PATH);
+
+@@ -3047,6 +3046,8 @@ int main(int argc, char *argv[])
+ 	dbus_connection_unref(session);
+ 	dbus_connection_unref(sys);
+
++	g_source_remove(sigterm_watch);
++	g_source_remove(sigint_watch);
+ 	g_main_loop_unref(main_loop);
+
+ 	return 0;
+-- 
+2.53.0
