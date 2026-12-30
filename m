@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.106.246.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620289;
-	b=4xY0rEXVNSy9X3im758tBIPQJaZe7L+caDa9NssMTMkVFyjXKXBfx/Ao1PzmWspA5Jf5
-	 KDi6glRpb+bGVS2bVOKYQx8GHXz1pRC3Er+5LYBPSod8AshVTMNNoFGs8SHcE82B4vstQ
-	 wTJuhHexx79oqMm1BzMyXwjirYVvT0T9pZFlQo2kFWjYyEuZVF7m54rZcJXeyio3g8uCs
-	 kTpwYrO7p276bVgWtLAL4UjQOv+pEzM3G4fVmzLLGjaOo1NZRx3BdE9Qknqegs6tlBR0N
-	 8nRAAVuXhAtH1bPEYUr6p7o0wGezunQZA9+sIeeKxcFvwxkbJLz6cSqMRxhVe20z6sg==
+	t=1798620290;
+	b=Q9sGWlv3evQe/OfO26IwnwULbDdXXLDxRi1zV+AgreRAFBk+4Fh20mdf2pL10ozg7/uk
+	 48DBfTi2/CvhiaOtrBpQLFQYczeCr+IDmptlAxUpHcT62xfJBZRyILUNDuMw/QTY1t/gg
+	 c0rzujzwsoXy3vE62UE73lfKW2JP7Yt3v+yB6sBQ77tTXOuIlTgIzF4M7W925kptUf/JE
+	 9SL8G1EtCa8Lr8W/Eb9juGu/aB7NstRO9GKs7ORhIVFq9G1zZEjyeHfsmJ1VHuBWhfdoH
+	 ckStdQLzkXWFLlFCJB99ad+wTqS+eFkUt9AFzxo6h9Fq4tIKyKKoTWDSlKf2Tbq3PZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620289;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620290;
 	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=cQopXlLU0KM5WiINVOFjhMPCAvSHYWuMQheQ9A2rZrs=;
-	b=D5L+ugq2LYTFpYPRaXCLRIldncMg+jAvCmpAXfM5ilGZwMol/NAQgf1Mw/VuR+cDRZue
-	 UOKF2XL4DN5JRNBG2HAxqbSEQwK3L7Kv349Z1CgWdaLbr6B9UrR74KirayPpuKabskEXD
-	 XhTW754d1gCLU9Sk3vA2+UtLQuxzEOzmTyMcM06PYMboQ5XwDjm/en07wCElUhe+0yNLg
-	 Q+KP0fLJhvS8UiCd1H+7+5B9b7ke9Jg+izgaR7EIsEkr730UxpU1gnZY8Ay17cAqZ8ycg
-	 WuPRYuQmN+4SfDLmagNOwgwCOJJGpu4YwCaetwTWdkO5GWo07oDh5HlE1CfW81RfZyQ==
+	bh=n3PwdivhUYHalvanbGD9MKGM1gEYGL/YGFQnjuMlU/4=;
+	b=O7qb6jVRGCMyJ/o9CYDnsMHcXC7OqbMYawI3r2Mti/nr7x6AIFAXy4dx3M6iQz0UyuUC
+	 lVrx8EMg1aqSHk+6y/cVk2fBjWeuoXxcbcncVxctDvsKu+C1P+cIixLyy/PzQZ2xc3yF7
+	 GD0yX1cbQlzQXBcHWRgJQ1ZZLXOdJHmk8Tz7ifHXSB23+GZe/57JLyajfnIMlHrDwWDXJ
+	 grtBvpVxbKGyJagwIW4iGFRyZgYDaiVCkN0v2dZ8VXD1yNZw5FDeMMwC4dxQ2PJYolQFq
+	 ZwkTHaTO/ijaFty1aAckqiwayq9IZuK6EDae2sZj6hCEqdJzdF49U18zQG4UMdLhPCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amlogic.com;
 	spf=pass smtp.mailfrom=amlogic.com;
@@ -25,19 +25,19 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from mailsc.amlogic.com (unknown [64.106.246.77])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3507F606A683;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A06F5606A68E;
 	Wed, 30 Dec 2026 08:44:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3507F606A683
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A06F5606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Received: from [127.0.1.1] (10.98.11.201) by mailsc.amlogic.com (10.8.11.35)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 30 Dec
- 2026 00:44:41 -0800
+ 2026 00:44:43 -0800
 From: Ye He <ye.he@amlogic.com>
-Date: Wed, 30 Dec 2026 16:44:37 +0800
-Subject: [PATCH v3 1/2] Bluetooth: hci_aml: move TCI operation parameters
- into device data
+Date: Wed, 30 Dec 2026 16:44:38 +0800
+Subject: [PATCH v3 2/2] Bluetooth: hci_aml: split firmware parsing into
+ legacy and extended helpers
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -49,7 +49,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261230-bt-aml-hci-aml-refactor-v3-1-34f2cd41c7d4@amlogic.com>
+Message-ID: <20261230-bt-aml-hci-aml-refactor-v3-2-34f2cd41c7d4@amlogic.com>
 References: <20261230-bt-aml-hci-aml-refactor-v3-0-34f2cd41c7d4@amlogic.com>
 In-Reply-To: <20261230-bt-aml-hci-aml-refactor-v3-0-34f2cd41c7d4@amlogic.com>
 To: Marcel Holtmann <marcel@holtmann.org>, Luiz Augusto von Dentz
@@ -57,247 +57,342 @@ To: Marcel Holtmann <marcel@holtmann.org>, Luiz Augusto von Dentz
 CC: <linux-bluetooth@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Ye He
 	<ye.he@amlogic.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798620279; l=7909;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798620279; l=9524;
  i=ye.he@amlogic.com; s=20250225; h=from:subject:message-id;
- bh=AT+ljPuw+CSdaW5ZtCX2IgBaoD31ltbI3hk4E+yUjzk=;
- b=NtN70ZLTbZ9KE/+1e6hH3XSuLA0tPc1X2/cTrtsczP30xe4xDqT4/f511Flx7FJUxXVfqRgcX
- ce0l2erG5VpDc53au3HjlcODqGQ18krRY0t8dN+QD0TUrVfCZ7vVNqZ
+ bh=vGujBudR2hJaxpz8LT00YAybOzz6QK37XDgy7wYVAYE=;
+ b=vEOzz7dGxV1Os+EX4xpfb5sl16c8WFq6RQMAUSDKTS04XhttRVGnzx60qNJZgpuva3ypYA1qS
+ 2rYilES3LLGCzWb4MX8J2fGPsGLXQsRe5ZsoCNAZam+AcC0pAyERKSb
 X-Developer-Key: i=ye.he@amlogic.com; a=ed25519;
  pk=hiK/p0mkXYSkX8Ooa496DfgjnbtdcyXSPFwK2LN49CE=
 X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
  (10.8.11.35)
 
-Different Amlogic Bluetooth chips use different TCI register addresses
-and operation parameters. Move the hardcoded TCI addresses and
-parameters into per-device data (struct aml_tci_data) so that new
-chips can supply their own values.
+Refactor the firmware download path: parse the firmware image into a
+struct aml_fw_image through format-specific helpers instead of doing
+inline pointer arithmetic.
 
-No functional change intended.
+The legacy image has an 8-byte header (iccm_len, dccm_len) where
+iccm_len covers both the ROM and the ICCM payload. Prepare support for
+the extended image format, which uses a 16-byte header (rom_len,
+iccm_len, dccm_len, add_len) and carries an additional (ADD) segment
+downloaded after DCCM.
 
 Signed-off-by: Ye He <ye.he@amlogic.com>
 ---
- drivers/bluetooth/hci_aml.c | 102 ++++++++++++++++++++++++++++++--------------
- 1 file changed, 70 insertions(+), 32 deletions(-)
+ drivers/bluetooth/hci_aml.c | 220 ++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 181 insertions(+), 39 deletions(-)
 
 diff --git a/drivers/bluetooth/hci_aml.c b/drivers/bluetooth/hci_aml.c
-index 13c3a5811768e485f595ad17a180ecf4f2b8f54a..235913a14f643dcbcb5bb134e3e6c1057ba61558 100644
+index 235913a14f643dcbcb5bb134e3e6c1057ba61558..f5b31cbd9c4db54b6cfb3544569b5cf75af982bd 100644
 --- a/drivers/bluetooth/hci_aml.c
 +++ b/drivers/bluetooth/hci_aml.c
-@@ -36,40 +36,21 @@
- #define AML_BT_HCI_VENDOR_CMD			0xFC1A
- 
- /* TCI operation parameter in controller chip */
--#define AML_OP_UART_MODE			0x00A30128
--#define AML_OP_EVT_ENABLE			0x00A70014
- #define AML_OP_MEM_HARD_TRANS_EN		0x00A7000C
--#define AML_OP_RF_CFG				0x00F03040
- #define AML_OP_RAM_POWER_CTR			0x00F03050
--#define AML_OP_HARDWARE_RST			0x00F03058
--#define AML_OP_ICCM_RAM_BASE			0x00000000
--#define AML_OP_DCCM_RAM_BASE			0x00D00000
- 
- /* UART configuration */
- #define AML_UART_XMIT_EN			BIT(12)
- #define AML_UART_RECV_EN			BIT(13)
- #define AML_UART_TIMEOUT_INT_EN			BIT(14)
--#define AML_UART_CLK_SOURCE			40000000
--
--/* Controller event */
--#define AML_EVT_EN				BIT(24)
- 
- /* RAM power control */
- #define AML_RAM_POWER_ON			(0)
- #define AML_RAM_POWER_OFF			(1)
- 
--/* RF configuration */
--#define AML_RF_ANT_SINGLE			BIT(28)
--#define AML_RF_ANT_DOUBLE			BIT(29)
--
+@@ -51,16 +51,29 @@
  /* Memory transaction */
  #define AML_MM_CTR_HARD_TRAS_EN			BIT(27)
  
--/* Controller reset */
--#define AML_CTR_CPU_RESET			BIT(8)
--#define AML_CTR_MAC_RESET			BIT(9)
--#define AML_CTR_PHY_RESET			BIT(10)
--
- enum {
- 	FW_ICCM,
- 	FW_DCCM
-@@ -86,10 +67,30 @@ struct aml_tci_rsp {
- 	u8 status;
- } __packed;
- 
-+struct aml_tci_data {
-+	/* TCI operation addresses */
-+	u32 addr_uart_mode;
-+	u32 addr_fw_dw_evt;
-+	u32 addr_rf_cfg;
-+	u32 addr_hw_reset;
-+	u32 addr_iccm_base;
-+	u32 addr_dccm_base;
-+	u32 addr_add_base;
-+
-+	/* TCI operation parameters */
-+	u32 param_uart_clk_src;
-+	u32 param_fw_dw_evt_en;
-+	u32 param_fw_dw_evt_dis;
-+	u32 param_rf_ant_single;
-+	u32 param_rf_ant_double;
-+	u32 param_hw_reset;
-+};
-+
- struct aml_device_data {
- 	int iccm_offset;
- 	int dccm_offset;
- 	bool is_coex;
-+	const struct aml_tci_data *tci_data;
+-enum {
+-	FW_ICCM,
+-	FW_DCCM
++enum aml_fw_format {
++	FW_FORMAT_LEGACY,    /* 8-byte header: iccm + dccm, iccm contain both rom len & iccm len */
++	FW_FORMAT_EXTENDED,  /* 16-byte header: rom + iccm + dccm + additional */
  };
  
- struct aml_serdev {
-@@ -169,18 +170,26 @@ static int aml_send_tci_cmd(struct hci_dev *hdev, u16 op_code, u32 op_addr,
- static int aml_update_chip_baudrate(struct hci_dev *hdev, u32 baud)
- {
- 	u32 value;
-+	struct hci_uart *hu = hci_get_drvdata(hdev);
-+	struct aml_serdev *amldev = serdev_device_get_drvdata(hu->serdev);
-+	const struct aml_device_data *data = amldev->aml_dev_data;
-+	const struct aml_tci_data *tci_data = data->tci_data;
+-struct aml_fw_len {
+-	u32 iccm_len;
+-	u32 dccm_len;
++enum aml_fw_type {
++	FW_ICCM,
++	FW_DCCM,
++	FW_ADD
+ };
  
--	value = ((AML_UART_CLK_SOURCE / baud) - 1) & 0x0FFF;
-+	value = ((tci_data->param_uart_clk_src / baud) - 1) & 0x0FFF;
- 	value |= AML_UART_XMIT_EN | AML_UART_RECV_EN | AML_UART_TIMEOUT_INT_EN;
++struct aml_fw_len_legacy {
++	__le32 iccm_len;
++	__le32 dccm_len;
++} __packed;
++
++struct aml_fw_len_extended {
++	__le32 rom_len;
++	__le32 iccm_len;
++	__le32 dccm_len;
++	__le32 add_len;
++} __packed;
++
+ struct aml_tci_rsp {
+ 	u8 num_cmd_packet;
+ 	u16 opcode;
+@@ -87,9 +100,9 @@ struct aml_tci_data {
+ };
  
- 	return aml_send_tci_cmd(hdev, AML_TCI_CMD_UPDATE_BAUDRATE,
--				  AML_OP_UART_MODE, &value, sizeof(value));
-+				  tci_data->addr_uart_mode, &value, sizeof(value));
- }
+ struct aml_device_data {
+-	int iccm_offset;
+-	int dccm_offset;
+ 	bool is_coex;
++	enum aml_fw_format fw_format;
++	u32 rom_size;    /* Legacy firmware only */
+ 	const struct aml_tci_data *tci_data;
+ };
  
- static int aml_start_chip(struct hci_dev *hdev)
- {
- 	u32 value = 0;
- 	int ret;
-+	struct hci_uart *hu = hci_get_drvdata(hdev);
-+	struct aml_serdev *amldev = serdev_device_get_drvdata(hu->serdev);
-+	const struct aml_device_data *data = amldev->aml_dev_data;
-+	const struct aml_tci_data *tci_data = data->tci_data;
+@@ -103,6 +116,17 @@ struct aml_serdev {
+ 	const char *firmware_name;
+ };
  
- 	value = AML_MM_CTR_HARD_TRAS_EN;
- 	ret = aml_send_tci_cmd(hdev, AML_TCI_CMD_WRITE,
-@@ -190,9 +199,9 @@ static int aml_start_chip(struct hci_dev *hdev)
- 		return ret;
- 
- 	/* controller hardware reset */
--	value = AML_CTR_CPU_RESET | AML_CTR_MAC_RESET | AML_CTR_PHY_RESET;
-+	value = tci_data->param_hw_reset;
- 	ret = aml_send_tci_cmd(hdev, AML_TCI_CMD_HARDWARE_RESET,
--			       AML_OP_HARDWARE_RST,
-+			       tci_data->addr_hw_reset,
- 			       &value, sizeof(value));
++struct aml_fw_image {
++	const u8 *iccm;
++	u32 iccm_len;
++
++	const u8 *dccm;
++	u32 dccm_len;
++
++	const u8 *add;
++	u32 add_len;
++};
++
+ struct aml_data {
+ 	struct sk_buff *rx_skb;
+ 	struct sk_buff_head txq;
+@@ -206,6 +230,107 @@ static int aml_start_chip(struct hci_dev *hdev)
  	return ret;
  }
-@@ -204,11 +213,15 @@ static int aml_send_firmware_segment(struct hci_dev *hdev,
- 				     u32 offset)
- {
- 	u32 op_addr = 0;
-+	struct hci_uart *hu = hci_get_drvdata(hdev);
-+	struct aml_serdev *amldev = serdev_device_get_drvdata(hu->serdev);
-+	const struct aml_device_data *data = amldev->aml_dev_data;
-+	const struct aml_tci_data *tci_data = data->tci_data;
  
- 	if (fw_type == FW_ICCM)
--		op_addr = AML_OP_ICCM_RAM_BASE  + offset;
-+		op_addr = tci_data->addr_iccm_base  + offset;
++static int aml_parse_fw_legacy(const struct firmware *fw,
++			       const struct aml_device_data *data,
++			       struct aml_fw_image *image)
++{
++	const struct aml_fw_len_legacy *fw_len;
++	const u8 *fw_data;
++	u32 iccm_len;
++	u32 dccm_len;
++	size_t payload_len;
++
++	if (fw->size < sizeof(*fw_len))
++		return -EINVAL;
++
++	fw_len = (const struct aml_fw_len_legacy *)fw->data;
++	fw_data = fw->data + sizeof(*fw_len);
++	payload_len = fw->size - sizeof(*fw_len);
++
++	iccm_len = le32_to_cpu(fw_len->iccm_len);
++	dccm_len = le32_to_cpu(fw_len->dccm_len);
++
++	/*
++	 * Legacy firmware layout:
++	 *   |------------|------------|
++	 *   |     4B     |     4B     |
++	 *   |------------|------------|
++	 *   | ROM | ICCM |     DCCM   |
++	 *   |------------|------------|
++	 *
++	 * iccm_len contains both ROM and ICCM length.
++	 */
++	if (data->rom_size > iccm_len)
++		return -EINVAL;
++
++	/*
++	 * Make sure the complete firmware payload fits in the
++	 * firmware image.
++	 */
++	if ((u64)iccm_len + dccm_len > payload_len)
++		return -EINVAL;
++
++	image->iccm = fw_data + data->rom_size;
++	image->iccm_len = iccm_len - data->rom_size;
++
++	image->dccm = fw_data + iccm_len;
++	image->dccm_len = dccm_len;
++
++	image->add = NULL;
++	image->add_len = 0;
++
++	return 0;
++}
++
++static int aml_parse_fw_extended(const struct firmware *fw,
++				 struct aml_fw_image *image)
++{
++	const struct aml_fw_len_extended *fw_len;
++	const u8 *fw_data;
++	u32 rom_len;
++	u32 iccm_len;
++	u32 dccm_len;
++	u32 add_len;
++	size_t payload_len;
++	u64 image_len;
++
++	if (fw->size < sizeof(*fw_len))
++		return -EINVAL;
++
++	fw_len = (const struct aml_fw_len_extended *)fw->data;
++	fw_data = fw->data + sizeof(*fw_len);
++	payload_len = fw->size - sizeof(*fw_len);
++
++	rom_len = le32_to_cpu(fw_len->rom_len);
++	iccm_len = le32_to_cpu(fw_len->iccm_len);
++	dccm_len = le32_to_cpu(fw_len->dccm_len);
++	add_len = le32_to_cpu(fw_len->add_len);
++
++	/*
++	 * Extended firmware layout:
++	 *   |------|------|------|------|
++	 *   |  4B  |  4B  |  4B  |  4B  |
++	 *   |------|------|------|------|
++	 *   | ROM  | ICCM | DCCM | ADD  |
++	 *   |------|------|------|------|
++	 */
++	image_len = (u64)rom_len + iccm_len + dccm_len + add_len;
++
++	if (image_len > payload_len)
++		return -EINVAL;
++
++	image->iccm = fw_data + rom_len;
++	image->iccm_len = iccm_len;
++
++	image->dccm = image->iccm + iccm_len;
++	image->dccm_len = dccm_len;
++
++	image->add = image->dccm + dccm_len;
++	image->add_len = add_len;
++
++	return 0;
++}
++
+ static int aml_send_firmware_segment(struct hci_dev *hdev,
+ 				     u8 fw_type,
+ 				     u8 *seg,
+@@ -222,6 +347,8 @@ static int aml_send_firmware_segment(struct hci_dev *hdev,
+ 		op_addr = tci_data->addr_iccm_base  + offset;
  	else if (fw_type == FW_DCCM)
--		op_addr = AML_OP_DCCM_RAM_BASE + offset;
-+		op_addr = tci_data->addr_dccm_base + offset;
+ 		op_addr = tci_data->addr_dccm_base + offset;
++	else if (fw_type == FW_ADD)
++		op_addr = tci_data->addr_add_base + offset;
  
  	return aml_send_tci_cmd(hdev, AML_TCI_CMD_DOWNLOAD_BT_FW,
  			     op_addr, (u32 *)seg, seg_size);
-@@ -246,6 +259,8 @@ static int aml_download_firmware(struct hci_dev *hdev, const char *fw_name)
- {
- 	struct hci_uart *hu = hci_get_drvdata(hdev);
- 	struct aml_serdev *amldev = serdev_device_get_drvdata(hu->serdev);
-+	const struct aml_device_data *data = amldev->aml_dev_data;
-+	const struct aml_tci_data *tci_data = data->tci_data;
+@@ -262,11 +389,9 @@ static int aml_download_firmware(struct hci_dev *hdev, const char *fw_name)
+ 	const struct aml_device_data *data = amldev->aml_dev_data;
+ 	const struct aml_tci_data *tci_data = data->tci_data;
  	const struct firmware *firmware = NULL;
- 	const struct aml_fw_len *fw_len = NULL;
- 	u8 *iccm_start = NULL, *dccm_start = NULL;
-@@ -254,9 +269,9 @@ static int aml_download_firmware(struct hci_dev *hdev, const char *fw_name)
- 	int ret = 0;
+-	const struct aml_fw_len *fw_len = NULL;
+-	u8 *iccm_start = NULL, *dccm_start = NULL;
+-	u32 iccm_len, dccm_len;
++	struct aml_fw_image image = { 0 };
+ 	u32 value = 0;
+-	int ret = 0;
++	int ret;
  
  	/* Enable firmware download event */
--	value = AML_EVT_EN;
-+	value = tci_data->param_fw_dw_evt_en;
- 	ret = aml_send_tci_cmd(hdev, AML_TCI_CMD_WRITE,
--			       AML_OP_EVT_ENABLE,
-+			       tci_data->addr_fw_dw_evt,
- 			       &value, sizeof(value));
- 	if (ret)
+ 	value = tci_data->param_fw_dw_evt_en;
+@@ -292,54 +417,67 @@ static int aml_download_firmware(struct hci_dev *hdev, const char *fw_name)
+ 
+ 	ret = request_firmware(&firmware, fw_name, &hdev->dev);
+ 	if (ret < 0) {
+-		bt_dev_err(hdev, "Failed to load <%s>:(%d)", fw_name, ret);
++		bt_dev_err(hdev, "Failed to load <%s>: %d", fw_name, ret);
  		goto exit;
-@@ -319,9 +334,9 @@ static int aml_download_firmware(struct hci_dev *hdev, const char *fw_name)
  	}
  
- 	/* Disable firmware download event */
--	value = 0;
-+	value = tci_data->param_fw_dw_evt_dis;
- 	ret = aml_send_tci_cmd(hdev, AML_TCI_CMD_WRITE,
--			       AML_OP_EVT_ENABLE,
-+			       tci_data->addr_fw_dw_evt,
- 			       &value, sizeof(value));
- 	if (ret)
+-	if (firmware->size < sizeof(*fw_len)) {
+-		bt_dev_err(hdev, "Firmware is too small for its header");
++	switch (data->fw_format) {
++	case FW_FORMAT_LEGACY:
++		ret = aml_parse_fw_legacy(firmware, data, &image);
++		break;
++
++	case FW_FORMAT_EXTENDED:
++		ret = aml_parse_fw_extended(firmware, &image);
++		break;
++
++	default:
++		bt_dev_err(hdev, "Unsupported firmware format: %d",
++			   data->fw_format);
+ 		ret = -EINVAL;
+-		goto exit;
++		break;
+ 	}
+ 
+-	fw_len = (const struct aml_fw_len *)firmware->data;
+-	if (fw_len->iccm_len < amldev->aml_dev_data->iccm_offset ||
+-	    fw_len->iccm_len > firmware->size - sizeof(*fw_len) ||
+-	    fw_len->dccm_len > firmware->size - sizeof(*fw_len) -
+-			fw_len->iccm_len) {
+-		bt_dev_err(hdev, "Invalid firmware segment lengths");
+-		ret = -EINVAL;
++	if (ret) {
++		bt_dev_err(hdev, "Failed to parse firmware <%s>: %d",
++			   fw_name, ret);
  		goto exit;
-@@ -448,14 +463,18 @@ static int aml_check_bdaddr(struct hci_dev *hdev)
+ 	}
  
- static int aml_config_rf(struct hci_dev *hdev, bool is_coex)
- {
--	u32 value = AML_RF_ANT_DOUBLE;
-+	struct hci_uart *hu = hci_get_drvdata(hdev);
-+	struct aml_serdev *amldev = serdev_device_get_drvdata(hu->serdev);
-+	const struct aml_device_data *data = amldev->aml_dev_data;
-+	const struct aml_tci_data *tci_data = data->tci_data;
-+	u32 value = tci_data->param_rf_ant_double;
- 
- 	/* Use a single antenna when co-existing with wifi */
- 	if (is_coex)
--		value = AML_RF_ANT_SINGLE;
-+		value = tci_data->param_rf_ant_single;
- 
- 	return aml_send_tci_cmd(hdev, AML_TCI_CMD_WRITE,
--				AML_OP_RF_CFG,
-+				tci_data->addr_rf_cfg,
- 				&value, sizeof(value));
- }
- 
-@@ -728,12 +747,31 @@ static void aml_serdev_shutdown(struct serdev_device *serdev)
- 	aml_power_off(amldev);
- }
- 
-+static const struct aml_tci_data tci_data_w155s2 = {
-+	.addr_uart_mode      = 0x00A30128,
-+	.addr_fw_dw_evt      = 0x00A70014,
-+	.addr_rf_cfg         = 0x00F03040,
-+	.addr_hw_reset       = 0x00F03058,
-+	.addr_iccm_base      = 0x00000000,
-+	.addr_dccm_base      = 0x00D00000,
-+	.addr_add_base       = 0x00000000,
++	bt_dev_info(hdev,
++		    "Firmware: ICCM %u, DCCM %u, ADD %u bytes",
++		    image.iccm_len, image.dccm_len, image.add_len);
 +
-+	.param_uart_clk_src  = 40000000,
-+	.param_fw_dw_evt_en  = BIT(24),
-+	.param_fw_dw_evt_dis = 0,
-+	.param_rf_ant_single = BIT(28),
-+	.param_rf_ant_double = BIT(29),
-+	.param_hw_reset      = BIT(8) | BIT(9) | BIT(10),
-+};
+ 	/* Download ICCM */
+-	iccm_start = (u8 *)(firmware->data) + sizeof(struct aml_fw_len)
+-			+ amldev->aml_dev_data->iccm_offset;
+-	iccm_len = fw_len->iccm_len - amldev->aml_dev_data->iccm_offset;
+-	ret = aml_send_firmware(hdev, FW_ICCM, iccm_start, iccm_len,
+-				amldev->aml_dev_data->iccm_offset);
++	ret = aml_send_firmware(hdev, FW_ICCM,
++				(u8 *)image.iccm, image.iccm_len, data->rom_size);
+ 	if (ret) {
+-		bt_dev_err(hdev, "Failed to send FW_ICCM (%d)", ret);
++		bt_dev_err(hdev, "Failed to send FW_ICCM: %d", ret);
+ 		goto exit;
+ 	}
+ 
+ 	/* Download DCCM */
+-	dccm_start = (u8 *)(firmware->data) + sizeof(struct aml_fw_len) + fw_len->iccm_len;
+-	dccm_len = fw_len->dccm_len;
+-	ret = aml_send_firmware(hdev, FW_DCCM, dccm_start, dccm_len,
+-				amldev->aml_dev_data->dccm_offset);
++	ret = aml_send_firmware(hdev, FW_DCCM,
++				(u8 *)image.dccm, image.dccm_len, 0);
+ 	if (ret) {
+-		bt_dev_err(hdev, "Failed to send FW_DCCM (%d)", ret);
++		bt_dev_err(hdev, "Failed to send FW_DCCM: %d", ret);
+ 		goto exit;
+ 	}
+ 
++	/* Download additional area */
++	if (image.add_len) {
++		ret = aml_send_firmware(hdev, FW_ADD,
++					(u8 *)image.add, image.add_len, 0);
++		if (ret) {
++			bt_dev_err(hdev, "Failed to send FW_ADD: %d", ret);
++			goto exit;
++		}
++	}
 +
+ 	/* Disable firmware download event */
+ 	value = tci_data->param_fw_dw_evt_dis;
+ 	ret = aml_send_tci_cmd(hdev, AML_TCI_CMD_WRITE,
+ 			       tci_data->addr_fw_dw_evt,
+ 			       &value, sizeof(value));
+-	if (ret)
+-		goto exit;
+ 
+ exit:
+ 	release_firmware(firmware);
+@@ -765,13 +903,17 @@ static const struct aml_tci_data tci_data_w155s2 = {
+ };
+ 
  static const struct aml_device_data data_w155s2 = {
- 	.iccm_offset = 256 * 1024,
-+	.tci_data = &tci_data_w155s2
+-	.iccm_offset = 256 * 1024,
++	.is_coex = 0,
++	.fw_format = FW_FORMAT_LEGACY,
++	.rom_size = 256 * 1024,
+ 	.tci_data = &tci_data_w155s2
  };
  
  static const struct aml_device_data data_w265s2 = {
- 	.iccm_offset = 384 * 1024,
-+	.tci_data = &tci_data_w155s2 /* w265s2 share the same tci data with w155s2 */
+-	.iccm_offset = 384 * 1024,
+-	.tci_data = &tci_data_w155s2 /* w265s2 share the same tci data with w155s2 */
++	.is_coex = 0,
++	.fw_format = FW_FORMAT_LEGACY,
++	.rom_size = 384 * 1024,
++	.tci_data = &tci_data_w155s2  /* w265s2 share the same tci data with w155s2 */
  };
  
  static const struct of_device_id aml_bluetooth_of_match[] = {
