@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798675140;
-	b=pxReVpoSH72JFFj41vna3XHOn4kFGWHL9kdRFX+d6nsBJ1zsBi5pyTRDojfGqVkCHCNQ
-	 KeLKQOo0dE4xGr2y0uUn26hG+FI965+jPZOPZF0WY5wrS2JxBq2S2DlDs1u0saEMBoTxe
-	 vXei7fLiog7a3LVdMyUVGcQm5079EyjucdMk0PRd0Bd5oVtGUQKXhkzK9cg9kS2L2tXTJ
-	 kNFyZDb1J8Atp2d2F3s59az+Aie4BuZjmqDrfGH+vmmBmKNQZmLLz2F7nw2njvkFRCNiB
-	 vSUeAh5GYcPQ4u40SzXFnSiwE4foYgmqjC3DOtAWhDbb8Q03q8N3tkjtPkVejXnK7Qw==
+	t=1798675141;
+	b=2yuquuJJxxkvjyAAmtMW2EWGCR14l6Wg6h+fo0t2eHUAJAokgyMmiC0RevXqt/kQL+p+
+	 s1UGbxJQ1pWaDLDji6fAqg+6Majz5vlzPBm8e3zcxCnkuF+JeLXljRPMFPRuSdsy+UgDe
+	 VElAcbZU3KFB+nwq8jwJo7Eva4PlWjXdYiRndukVEQX4eHng6C2NfmMLAPKTPAM2bYN/6
+	 ckmpyG+F6cMyxWUhOs3f2ZEhOTVI/z+8wv8LQO8rWUMKwm4CgezFTra0LgFwdk/2eTnAP
+	 HuuoDNa5iWzVRRKiaW6CuRoupymjXUvWDXiHLP/gzmSoL4ewrPhdu6lq7+DuQl/OUJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798675140;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798675141;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Tz6L1/kmYsHUwGvvn0GHngZDRRu3RdVjPPofa4Npka8=;
-	b=ANe+1JFK11gdbzDH5bZdCVkyZqoyyyPO9hW2WqeXmdzTPo2/Z5fr4GFFrtBNURqU9Ri7
-	 4C/b0Y0QD2pAdowyTxrp4CFzqfgUTxS1oUkx4kJyToJWbzglYHeCSU9ZbSC+uxxn8k/Dv
-	 +4QOa55aFRhcqToiGqblVyDcFWShn23acbJqJJQ6bSUBGfgXiYMl5geLX0vsiNf8Is6Y3
-	 RPqiPu6EGEMvy1YRsPTB82GLiikCRlXWcg5XhRJ3ZWCXv7CzzKGgT1XTTc26+pa5vBEqh
-	 F7s3z/F0ybCSXVGmGUiQIdwX/jMlUYqLpxLdfXk1KvM1TyUVmxDRDWBIFc3YpKIca/A==
+	bh=XTmyYh8dhpdH609sVboejIY4Xqe3j5RRy9liAdbPses=;
+	b=Wi8lxr/C67XEK59VtTnoiHQTQLSNQnrczyE+OzXtVN3u6SPORLAaeYnA7Lfj1/kP3aUN
+	 cbCU9i63e/drSLDgxcN4SZY1vryxl9PG6ocAaiDuk24LDV90SNusMJgouRUVzf+78ii3E
+	 OMFRega8+WJV7kG6BblhyJZd03rb1gZ0rgkevy3SQyyJbUqNV+zjo0M6BC+kLk0y7zha+
+	 eRxrgZP3y/s1aR/bXO+M5Dmzsk95TsLL3HoulfVpklbVJNFxN0pol7fxNFxhtWqWSYhB5
+	 slEG0Z96roYlWl0FA6m+RByKsszfX3GWioe5FYQXRwzCoWZwHV9hK02jxJ5Jq1Y3CsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aCj7dAMN;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QgCRCh5c;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EDF6606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF7FE606A689
 	for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 23:59:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EDF6606A688
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF7FE606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aCj7dAMN
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdc09f8e68so67115275e9.1
-        for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 15:58:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QgCRCh5c
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bf3f0d44e6so12524965e9.1
+        for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 15:59:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798675138; x=1799279938; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798675139; x=1799279939; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Tz6L1/kmYsHUwGvvn0GHngZDRRu3RdVjPPofa4Npka8=;
-        b=aCj7dAMN8Hd83skqVu9QWeM+SJsW8VhxwGfodY96YYvkbR+0fbroU2bKw3n40EK1Tx
-         A4pAEMoYT5OJRnurSK50beXhIEfdu1b1LbXjbJoeN7DAflwm9hStghlkEd3bMLbMQkih
-         IsHcMkLVLEOK4JYsjqExhDSfcyEkvnDxCvkKLJ4O0Wro0ku4uGMeqOktxvV00mXQWyZL
-         psziS9NPhUtaL1H6LlvadiN7nevK+KL7a9p10TM0O/XtiVu7WPJyIZOjklhgE33jNMH3
-         ZKCUaT9P5unElZuO0Ti68KJu2Ir2j483E5nsZfCJKumGGW7GCzyc8FAX0G4NThkup6Bq
-         wzIA==
+        bh=XTmyYh8dhpdH609sVboejIY4Xqe3j5RRy9liAdbPses=;
+        b=QgCRCh5caf19UBfT4WcagWdbS/oZTmLG+MvNa1wPpdcGaYZCHjbMfnDVC29iUo+krY
+         x4iriXoihUWWeujHSZMAbzOJaj+aFYhLCuN/IxvGmhX/sElfFpcy8EfucWzoZFHHp0jK
+         XvUpPEEVJ5dFrcabCV+1fy4qN1erYEzbbC/LjftizQE2JEuH5pwnjzTW4xfvhDNR7x6Z
+         ypjK/f580h9+z6yMydWJd4jiHdXV11gswIEXLPuqQOFaUpt3wNrU8gbuamBU1bP2mrOt
+         ToGRzNGkfXJX8VewjrtWrFMWdX9fbPTelAFlhtMOdvnnHez6hV/ivl458gE0y90msIGS
+         eHnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798675138; x=1799279938;
+        d=1e100.net; s=20260707; t=1798675139; x=1799279939;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Tz6L1/kmYsHUwGvvn0GHngZDRRu3RdVjPPofa4Npka8=;
-        b=AXjh9mj3bkXWuFLC86deC4KIkJeIM/SbaFp19MdkKmljgURUPUgA6QhsiqBhLQT85u
-         pvxHHZtf3zG8FaTdikB6XpMFN9UYv3vAocMf8HypzAT5dl3O8H6Ull/nwYUhJ7zjjYBJ
-         v4tet3bNL8JJPrnPWN7tW2gSg5B6v4oeCLkbFsG52l3a8WLVP4WefC4xUwXGkcA8mdHu
-         NoRUUqbB+a5Ai6jLtfKvYMStgoPVONs1C7VngTZ6gFGRM4tTN3+1eml48ZFXuBin+bks
-         BzV5CfcFKfF4xbwldxgMDbCH3NxymV7zlJZTDTo2WH48SvhErHnoH6YvY29/zw8B7WR6
-         Dhmw==
-X-Gm-Message-State: AB4q+uFZ3ZfmcZuOMWtCT2QANk+jpP631+Q8UENl+EbFrfcOn9V32EFe
-	DP6CQfPQ1s7ZKqMEBxp2/1aH/z0aLFau8cBELPZf9x2Rtbj1gAsJeB9hqOhTG6CLi6Q=
-X-Gm-Gg: AZFdTZcUOQqDnnFVgCAGVzH4JqmI2NE6XomZaExVCXWqNJJcTpLEbSrx1xZAlbT2O0c
-	mc1PVNKq3yNb3mMVtwqZcky5S4EgO/FKwO8nc8D+1dLSd4FhykgRZj8GS3LfirWHUZA0RMm3iXn
-	MgdAkDOzlR8vc2GKwxry0F9qP6DxpMhdFeKtKp4tOVCq7imH6rKmrRxaDOiZR7iABXeN2/QsxiO
-	fwjKG7hMYffMayFw90ySfHoavsiK0mZrJrxieBfKGWYBcOdmUbjNdZsFHRZh+WleHSToNlv2f/C
-	FAGDMJnPz2Zon2ry0K0U+0T6WrQMhyr9uSSEkNe3gaMmC829NbICwhGDgzk8zRCxMm2ZLpUWxHt
-	XNkGQiS0HspvrTa7Efpg6gQR0PEBa5xtiBi0ldFgZCRrxcJnWJFK0qHusi5WlH8K1c7w9ZnGt58
-	g79IKcmp92eMI9ye/Aq6LZ87DBo1dCkgzyj9kZJ7XcsePu1Qp/6bX67HnkKer7M6wv5Mgo0J+kT
-	+Vq2qBDG2yvF0CVKjkj6XEtGw5b60s8tmqv4h2fqoo/r32yPIECm6SsdP7f788gSxk9v/P9w4Ah
-	Drj/FUscscRReIwgIJy4r8ReIu1YnuqpPPpib5WlA5WcGJXs7iilbuNgsfuZE+R3sPGIT7aQfmb
-	3wYk8QuoDifRs+tN9dYnuS4Hl42SznzoV7T4MfwCEbausSUkVXHIAGKJY9KD9I1VyOL480Mz66X
-	w=
-X-Received: by 2002:a05:600c:a06:b0:4bc:8888:bf00 with SMTP id 5b1f17b1804b1-4bdcf8b5dc6mr414100485e9.24.1798675138509;
-        Wed, 30 Dec 2026 15:58:58 -0800 (PST)
+        bh=XTmyYh8dhpdH609sVboejIY4Xqe3j5RRy9liAdbPses=;
+        b=dUc37CfBzUwwiSUeT02BWeBeaLJJVJuNLahd4iNhR4VHrh0vtASD8Jr5MeWOouPb8n
+         f0q+bHXIlSmdBh+DneY+1NfioQC0gLtlGI6HwGbhCwN9/XItlBQevtAmOeTgHVHqLt4+
+         KqqFbuDOBhugt55+jujyi7lPqdIE/qkzWjuPmcZI7BNGSAZLks3XvGg7HPgf0e3F+gMQ
+         K+FtounLE8gFIIDjtaJWVXk9isJ6+TV6nQwJz7+kPbIAsyYiTE0IzJgGVVQrLUShqlkN
+         MfsAWQXAzcvnNYY9RFbe/LyLsatkZXa6RVM9jGeINFyWO+buU45G+o7tv/oSPsLdPP/R
+         R3Zw==
+X-Gm-Message-State: AB4q+uHSAQ7xbLY99Wtfaqi3y6KrYgJaBKJk/Hr5lGPH6SA3WXtV48vg
+	SFiN/d3GMwL4hunztfZJdjIx9IIzMaBo7Q0SQWlNc8P8mR/ywMGnbsA2lBqZQtKA3IM=
+X-Gm-Gg: AZFdTZf6MnAAfClLZzQ9ZJ56kkYs8IGC7uBET2DNPzQh7r0y1xdJYTJyvYvwzfVRJTx
+	WqcXbTS49MadR9jKuyi/7QjPerMR6rXoilYCiivnbZdmkruWxA5L+4oUbZUEvHT8IuMiy+J8IU/
+	mD2lsxOdpfgV/1kTa7gjUbLyoL7FsW68oT+htKEZu7imkqoXv7cfhzgJ5omr3z2U1weXPiUKgJj
+	sCvzUHA94qBrWZ9wlZUpCIl5+DsBLIL6jlHkHvFVyOhiLChJiHFNjpdRiHTH5xhrcmY+zmvdu3s
+	nSKV8vbo7tl2b73QAHO1uhfSR3NImDDkDsjW3qoGc4ZxT/lzZQSwlyiIfbBQjq/M52Ov7b5zmtL
+	blYWcwieDlS+Cbg78qKNcydiCy4R66nPwmlXPs917BUrmoGXJoHeOVxT2wcS0E0075pV3py/drc
+	X9Uo7QzC9NXmrpOp/GLxgUmGDRBU3vetNeb3GJIN6ESi0QboreqA0D/nlMc+MXqblifdOBMdubY
+	yv0CYr+ma16sYX6f2NtsZVpweDuZAVA6J8HKwuL0wvJzFhIAS03fKfqUaMD8MQROI/L8QDfnFIJ
+	VzxJUsRm3nDVTSnIGmLjSyPtx4knvw3hXzT6eerKcz4FO7JjWGx9FqskmVRDpjSjKbHRahl14jY
+	7BpCv38aYSXfUxAjE12jF59RguqFMIP6e/ymubYso2nDiCkLpBmt05w==
+X-Received: by 2002:a05:600c:3509:b0:4bf:3937:a92 with SMTP id 5b1f17b1804b1-4bf39370bc8mr159781905e9.9.1798675139260;
+        Wed, 30 Dec 2026 15:58:59 -0800 (PST)
 Received: from laptop-noidea.tailb97658.ts.net ([5.253.4.34])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm872603555e9.3.2026.12.30.15.58.57
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm872603555e9.3.2026.12.30.15.58.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 15:58:57 -0800 (PST)
+        Wed, 30 Dec 2026 15:58:58 -0800 (PST)
 From: Juan Gallego Soler <jgallegohijo@gmail.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: Juan Gallego Soler <jgallegohijo@gmail.com>
-Subject: [PATCH BlueZ v2 3/6] shared/gatt-client: Use Write Long in bt_gatt_client_write_value
-Date: Thu, 31 Dec 2026 00:56:45 +0100
-Message-ID: <20261230235648.13741-4-jgallegohijo@gmail.com>
+Subject: [PATCH BlueZ v2 4/6] shared/hog: Don't report success for failed Get/Set Report
+Date: Thu, 31 Dec 2026 00:56:46 +0100
+Message-ID: <20261230235648.13741-5-jgallegohijo@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261230235648.13741-1-jgallegohijo@gmail.com>
 References: <20261221120338.89899-1-jgallegohijo@gmail.com>
@@ -100,104 +99,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A Write Request carries at most ATT_MTU - 3 octets of value, so a longer
-value given to bt_gatt_client_write_value is not written: the request
-is not sent and the write fails. Users such as hog then need to check
-the MTU and switch to bt_gatt_client_write_long_value themselves.
+bt_gatt_client completes a request that fails locally, for instance
+when it cannot send the next PDU of a long write, with an ATT error
+code of 0. Get Report and Set Report pass the ATT error code as the
+status of the reply, so such a failure is reported to uHID as success.
 
-Write values longer than ATT_MTU - 3 octets with Prepare Write and
-Execute Write in bt_gatt_client_write_value.
+Reply with EIO when a failed request has no ATT error code.
 
 Assisted-by: Claude:claude-opus-5-5
 ---
- src/shared/gatt-client.c | 63 ++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 61 insertions(+), 2 deletions(-)
+ src/shared/hog.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/src/shared/gatt-client.c b/src/shared/gatt-client.c
-index 557a99ba0..2e61d8474 100644
---- a/src/shared/gatt-client.c
-+++ b/src/shared/gatt-client.c
-@@ -3350,6 +3350,56 @@ done:
- 		op->callback(success, att_ecode, op->user_data);
+diff --git a/src/shared/hog.c b/src/shared/hog.c
+index 1ef886e42..2bd718391 100644
+--- a/src/shared/hog.c
++++ b/src/shared/hog.c
+@@ -699,11 +699,15 @@ static void set_report_reply(struct bt_hog *hog, uint8_t status)
+ static void set_report_cb(bool success, uint8_t att_ecode, void *user_data)
+ {
+ 	struct bt_hog *hog = user_data;
++	uint8_t status = 0;
+ 
+-	if (!success)
++	if (!success) {
+ 		DBG(hog, "Error setting Report value: 0x%02x", att_ecode);
++		/* A local failure has no ATT error code */
++		status = att_ecode ? : EIO;
++	}
+ 
+-	set_report_reply(hog, success ? 0 : att_ecode);
++	set_report_reply(hog, status);
  }
  
-+struct write_long_value_op {
-+	bt_gatt_client_callback_t callback;
-+	void *user_data;
-+	bt_gatt_client_destroy_func_t destroy;
-+};
-+
-+static void write_long_value_cb(bool success, bool reliable_error,
-+					uint8_t att_ecode, void *user_data)
-+{
-+	struct write_long_value_op *op = user_data;
-+
-+	if (op->callback)
-+		op->callback(success, att_ecode, op->user_data);
-+}
-+
-+static void write_long_value_op_free(void *data)
-+{
-+	struct write_long_value_op *op = data;
-+
-+	if (op->destroy)
-+		op->destroy(op->user_data);
-+
-+	free(op);
-+}
-+
-+static unsigned int write_long_value(struct bt_gatt_client *client,
-+					uint16_t value_handle,
-+					const uint8_t *value, uint16_t length,
-+					bt_gatt_client_callback_t callback,
-+					void *user_data,
-+					bt_gatt_client_destroy_func_t destroy)
-+{
-+	struct write_long_value_op *op;
-+	unsigned int id;
-+
-+	op = new0(struct write_long_value_op, 1);
-+	op->callback = callback;
-+	op->user_data = user_data;
-+	op->destroy = destroy;
-+
-+	id = bt_gatt_client_write_long_value(client, false, value_handle, 0,
-+						value, length,
-+						write_long_value_cb, op,
-+						write_long_value_op_free);
-+	if (!id)
-+		free(op);
-+
-+	return id;
-+}
-+
- unsigned int bt_gatt_client_write_value(struct bt_gatt_client *client,
- 					uint16_t value_handle,
- 					const uint8_t *value, uint16_t length,
-@@ -3359,12 +3409,21 @@ unsigned int bt_gatt_client_write_value(struct bt_gatt_client *client,
- {
- 	struct request *req;
- 	struct write_op *op;
--	uint8_t *pdu = newa(uint8_t, 2 + length);
--	struct iovec iov = { pdu, 0 };
-+	struct iovec iov = { };
+ static void set_report(struct uhid_event *ev, void *user_data)
+@@ -778,7 +782,8 @@ static void get_report_cb(bool success, uint8_t att_ecode,
  
- 	if (!client)
- 		return 0;
- 
-+	/*
-+	 * A Write Request carries at most ATT_MTU - 3 octets of value, write
-+	 * longer values with Prepare Write and Execute Write.
-+	 */
-+	if (length > bt_gatt_client_get_mtu(client) - 3)
-+		return write_long_value(client, value_handle, value, length,
-+						callback, user_data, destroy);
-+
-+	iov.iov_base = newa(uint8_t, 2 + length);
-+
- 	op = new0(struct write_op, 1);
- 
- 	req = request_create(client);
+ 	if (!success) {
+ 		DBG(hog, "Error reading Report value: 0x%02x", att_ecode);
+-		status = att_ecode;
++		/* A local failure has no ATT error code */
++		status = att_ecode ? : EIO;
+ 	} else if (!length) {
+ 		DBG(hog, "Error reading Report, length %d", length);
+ 		status = EIO;
 -- 
 2.43.0
 
