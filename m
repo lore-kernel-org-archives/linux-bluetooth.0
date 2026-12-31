@@ -1,93 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798675143;
-	b=mAc2peGEWv9PHeVESzMCfC0ZkYjfRhUN92Irnq+RU4cCk/UB9q9C7R7iX/+lexLY4RIY
-	 jMpELaSQWV9hQ286YrBMJAmmDo8OLrf9ygyhuHPuU+cRTRC9Tm/IoSSmlLMezRzJfWgl2
-	 qJQlffBgJXM/U1I10/FGAAxuLrbEJg484DrX4Vvg1loPU4KAir+yXoqyVnAVZPVwGBLUu
-	 skXyUleutn7o4tw1HBueH/fKre4KVYcgEBaMZngayJRi5318qbXG50b3liuj6ieZTFm9d
-	 5USArWO68JG3sjMKfFMUSxr12n6oMF4olkJ/YiwqiZQ1Um+akfrXjwcKLkamFsTK4PA==
+	t=1798675856;
+	b=cTzLVdbTzhl0hlIJ/MvPE333ETBymH426SdS+w6iEu8WRX/jyc0GkFoXaMwR3gKjoHf0
+	 csKXLXnzcMr7WFriiR2K+taOrv/hIyzMy7Z0z4VFerHxSjg87f5tYb5q7/HnDr4SXO+VS
+	 0hDZlGdBbskOwGZW+AelxH7d/CnRy0RZzues1j8yZfRbWDsultjnHfS8IfdmpIcteHHgw
+	 OvRKd9LkEI9tatfFz6Phfc0V2UHUGH+l0Ki9gqEf1kFth1I6m7jmgaMN41v1DkVD1fP8g
+	 mRasmuVOZGjnTDLW9fdyjTpAII+YpCe1eumQ1pS3LwH8R1WE/fASG3AjqDXDeYTEXPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798675143;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798675856;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=z9z9aumUyCMrU9Q6OhqPHYHrKJFFXuBY38ZgisKxFy8=;
-	b=td3PUoaS3RM25QozvxQ2zLmH6Jp03uSPFymOOOrIGVda8uQl8qxeLO4m0vuf/4S5ZGVl
-	 1eCtGlLhY1jnE3frJTcbzdODOU3NIKNEAfm7gygiJ7a/HaF5/v9P5PnaXv4JQKTbZ0059
-	 +HoSNnH4mv7vEuBzukGIm6/OgFAWRlH2ZcDJKGlTlVXREvlby2ZqFAdTZL5A1FwZJfyRJ
-	 FBpEtERBnXlRVVS+BzHX9rYahNJZtNuMlT0EhhA1I7xfP9nZ/4z7Ed/qZGFjHCU+nCHsZ
-	 sZ3wNSt0yBSs6AH8n7QMEun0K6DHXSBNv6u/xGP1RUhiqoelT0HVjwImDeb7hYO8flw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=qlEkwH1Vgp0FWkOn0Mb155Kiv02ibHLrRSpYQtJ6J+8=;
+	b=lHFZcmkWWkS2638YL1wwjS6PduEHP+2s5zOmSyqlHwq6WEC+mvV+gGXKj3v2vMFwmyqE
+	 MJFucANY3bV6UZas14aoxiPu2pJvjcUZ4ewoOYoXVjvvM5J4gKCX0/nKfTgwookEyHf7i
+	 tVhr+n8usfXyDiePdUSH2fe7Q0+AZ2V4CNSfv9md+OVYSszp+xrduqr3qMugLwMPJPoDK
+	 VVYgHcNiz3ll2BCwU7nQX3UF9b1oez2X61iNqH1YvGvDO898z4ILntNm4XA9mUJix6dfN
+	 D5Oq5GoBOORaGjzvfhgEUlNRuj/KJJFtmZhmrUZ9SSGKpYCp1bQwAVgelpbd9bIB/fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UDZBJste;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Spb5kuvJ;
+	arc=none smtp.remote-ip=209.85.222.173
+Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B65A606A31F
-	for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 23:59:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B65A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A8C0606A31F
+	for <linux-bluetooth@vger.kernel.org>; Thu, 31 Dec 2026 00:10:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A8C0606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UDZBJste
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so39948575e9.1
-        for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 15:59:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Spb5kuvJ
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-96409406075so448280885a.3
+        for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 16:10:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798675141; x=1799279941; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=z9z9aumUyCMrU9Q6OhqPHYHrKJFFXuBY38ZgisKxFy8=;
-        b=UDZBJsteDUY5rXQZz3MlcTGgBaWCSgxDUeD6j9gUGmtczvjmfgXsLUQ7hSZGJ8fkMj
-         bJWn2radDYnvpESFyWpnqEm0sHZqk6ldhDF+3BCY1yVCqIDTiuWH1P62Auv4ZzYl6DTX
-         ODMAuszCHh4pDnHL+cjHlQg/Cfsp7x672PXGo0rhOgbCzZMjFuPyvzNs05ZaGB0CV0/l
-         B8RJXaRuIAsL/jiGdJjLCu9rXoCs69fs0BcWtU8V+34xv0C55HErfgU/ae0Oq6Q3/4TI
-         jW478LuSQErv46bIwHhTJgUZ0FC4GQT1vjmsNclf0PcXzkpsdAKeMe9kNFU1EH4b5Fj1
-         VrGw==
+        d=gmail.com; s=20260707; t=1798675855; x=1799280655; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=qlEkwH1Vgp0FWkOn0Mb155Kiv02ibHLrRSpYQtJ6J+8=;
+        b=Spb5kuvJXHT8GiLCrqdCsdAMQVQbFzTztdMB7YJPk8TigWqfkdgs0nYctzFvD9sE5K
+         HCms2IS69l4Q+6kw2uAA52yGZNJofNFCFZHSOioJlWfifiRyLtmQymlVIxwaqZRVAevE
+         UUBCJhQnONeIynjFlUHAqvzxxq7IWlPiRIGj74ychGo27FgEnK3A5T1hFAgTQt93Ri0F
+         9Kzj2OfLcPqbccX8MopUrcmvXvNRp+3E0ZNevjKnMFd2cn+TZ+AGU+UUK8KvkjdBKWpv
+         NWBqqAN5xIBPxA5qeH5Q+xdYtl0YlK17Pw7ek9tTN8V+HQ+JdcRE4HaeE8ygbA4AmS/X
+         Lo7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798675141; x=1799279941;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=z9z9aumUyCMrU9Q6OhqPHYHrKJFFXuBY38ZgisKxFy8=;
-        b=AHsSjG35DZgIHOlaGoIpfymsvUqTPeCIC+JRfJgzAm4P+oeI2gR1qZZd1jiGPuU5eR
-         4iqh1wyoeGeocu2WYJ7TQqdj7LEABAXD8e6mLR/SgMBSEzHG3juqW0nz+7y4gDbsXX0f
-         d3zvfKndli6oomn0pMinItpLOIQVWJBqeokDoVPtS/c29GhT6IOFDseM0D3+vorgLuWo
-         scgrXlKA36lKF9Z34/hOGDQ2ZTxSKtEUk8QumznQBZ0SnTF1HtA+HHPH/TxbIbSj2awr
-         tiRQGh/kpYmFwTu7fyhKIkLvzPsl1fxgH29VAMCI5b18+rgLSbn+RdB4JsWH0j7v1/1t
-         Jyiw==
-X-Gm-Message-State: AB4q+uEoQcMCysC2rfeAwqjNX5Dxdbtnx9SSDPA8ufF6MGN5Y8bjbPM0
-	8KPcW1ZhwGjwrfa86LKkqtuw5vf+UBcxcsPIDUYSV8PAEoapb+6q2Yp0pwSqT9482w8=
-X-Gm-Gg: AZFdTZe/SV9zDT+L9ddtEbE+QzmXUjhUSF2VbCQIS7ifRu6Bmkw1HbffUQJZDyURsDH
-	cqhuyDLE5Uy5Byyy4QKj4Dc19JhLm+ICgyVTiZAf6c8Ou0ivCH8T8yQiYvmZIMXQehaecULEdDG
-	R+TiZGBXPxZ1wzROGO+xUHRXgRTxw7NlCtwLkgju3Z+NAbYj1+8w/2Gv+8zfUMJ1MWIhd8pHW/Z
-	NZRoS8Qdi7lG0A5llsVwQN5qrqRRP0vuSq7r7j4e6BLOr9CzNLLa5T/ZlZJrT/9IYcY+F7/3Lll
-	20kO/daESviRGZR+zgDt0EcTxpMKkQEEM2D3JSWEy18QjcikIs9//QjU2tNRULxe/xg9LID9EBd
-	cjshSJonKqm3dumfLWP5GSmotQ8fYL9LlpOTnbikI7omQbhD4WvwWUeaSotiKopo7ljXTLmCvoU
-	qQcvtp2elOrvTym9c/YVFcy8V7xACe+xFc5UyExcykfRRwLlf6rMjEGIblIB+vT2Z4F3U0XQJbP
-	Z6AXSGY0KDg7PXIDoiZURZ+Knmf9aW0hl9K0y2D5VVX93+miy9csTt3a+AQVpMNHyO63bI7EjTW
-	7BrnNSzVdhz/iepR2Us8ge7c4u6NgPYZrqnF3JBGKwdZKs/pdao5ubgEu9rI5z3+nKnR7epm5UF
-	hZYcIMqs6YTyCS3SR5Yw39FImk+WUPtOcEUdWokRFqEqwJTDD63dOIg==
-X-Received: by 2002:a05:600c:1384:b0:4bd:d632:4302 with SMTP id 5b1f17b1804b1-4bdd6324795mr415066315e9.14.1798675141510;
-        Wed, 30 Dec 2026 15:59:01 -0800 (PST)
-Received: from laptop-noidea.tailb97658.ts.net ([5.253.4.34])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm872603555e9.3.2026.12.30.15.59.00
+        d=1e100.net; s=20260707; t=1798675855; x=1799280655;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qlEkwH1Vgp0FWkOn0Mb155Kiv02ibHLrRSpYQtJ6J+8=;
+        b=Yq0FgT6ctumlkhGNSKaQCPazcQWRFEjSeN+JmahDJ1d4vpOWwzVJ9GUq067Dv1N76v
+         hrA9YLVxWBYbPn0juwybcaunL/0CXnAJgxrPpQFh5P8sFEop3+sxMWvlrQzSp856X/lG
+         GwqT5TqFooENFYOa995FQh3TXES/FJWu9ZhJOpeeFbvfM/Trv94xzF1Xx0GzxdaC7eHk
+         rZcK4J/DFnpuXrQXq0OkxVRtVFUJukeqi43w9wgqzcTPTyeQY4h9ewrdN7m1YahRf0qd
+         cUmzZRYhPhnnDd6cQIB1XFfFcaZF2opCr3OmmSwzBy5uc4bR8HAlYOOheiazLqOxjtic
+         8ESA==
+X-Gm-Message-State: AB4q+uFNtVA0HtYWaZ2X+yz7BUumlIJMtNBkpIZJDGjI+C4NfgFWte3F
+	u9D+hUxTzuovCU+iQDYFAD6+iKa0mVCZRVgUruUQX8Bg+6XUQIXEIg8uzDHJlw==
+X-Gm-Gg: AZFdTZcdkePklFIGoyhoTDvazvGEQkZt3H9qKjDtVkiNHIdytkU5OWNdIZFByrWx4rL
+	wzWzSisfAd3F9tC+9TbKl6TCeHAfL0G1IcMzZPWjDCwEPsC2xXV+Rp32m1o6prp0Ovl1trOqcbx
+	zFSrIVrO/PlCGcT1fmeGCZcuvlFq5dTSOFqq2RVAOKBFh3Opm2olL0aKSk5VYLBVHV8e9Y8fhHq
+	CY5tL+sl76OPezB7djLGgTY4ri5TkitN3ZN8Eplx0CQwJgCkUYbMZIf3Nv9wxHPi+H1fRxEemi0
+	invL78EFHwSKWKBVjcThwCrF9NktOefiD8k4+JjiayeITI+QO1h9mgvMG/Cth92SWtHQf5JOU00
+	AI0vj17pSfqa8GBukNCPFWcxFxKcABCK7zu1ILQBxfqPOh35KKevNfOIZybW3S16FRxYur5lVIN
+	zqIDpjaog3HPEaAiuY0s2QvVCgPit0MWAX4SUjYHoF5nwf7QdGpIklRbkSV6PSvx6YiY83zxTZi
+	UVsblxJ/VatVfc5HJZxax7OkKTJ7EhLDotYLWgRpHIWIFfA3diHlDyhoH+P598UP4OfEmIuuXU8
+	57NTphF8
+X-Received: by 2002:a05:620a:8f82:b0:956:35aa:e24e with SMTP id af79cd13be357-95635aae27bmr3357097685a.17.1798675855180;
+        Wed, 30 Dec 2026 16:10:55 -0800 (PST)
+Received: from [172.17.0.2] ([20.119.102.73])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-9582b99f58dsm1662468885a.43.2026.12.30.16.10.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 15:59:01 -0800 (PST)
-From: Juan Gallego Soler <jgallegohijo@gmail.com>
-To: linux-bluetooth@vger.kernel.org
-Cc: Juan Gallego Soler <jgallegohijo@gmail.com>
-Subject: [PATCH BlueZ v2 6/6] unit/test-hog: Add long Report value write tests
-Date: Thu, 31 Dec 2026 00:56:48 +0100
-Message-ID: <20261230235648.13741-7-jgallegohijo@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261230235648.13741-1-jgallegohijo@gmail.com>
-References: <20261221120338.89899-1-jgallegohijo@gmail.com>
- <20261230235648.13741-1-jgallegohijo@gmail.com>
+        Wed, 30 Dec 2026 16:10:54 -0800 (PST)
+Message-ID: <6b359d8e.bef4992b.4d221.ab68@mx.google.com>
+Date: Wed, 30 Dec 2026 16:10:54 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============3247045090103397187=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -97,130 +89,85 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, caffeinelobby@gmail.com
+Subject: RE: Bluetooth: btusb: Don't ask an AR3012's second interface for its version
+In-Reply-To: <6b359199.0aa58186.37a650.f65d@mx.google.com>
+References: <6b359199.0aa58186.37a650.f65d@mx.google.com>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-Add Set Report of a Feature Report and an Output report with values of
-ATT_MTU - 2 octets, which are written with Prepare Write and Execute
-Write.
+--===============3247045090103397187==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Assisted-by: Claude:claude-opus-5-5
+This is automated email and please do not reply to this email!
+
+Dear submitter,
+
+Thank you for submitting the patches to the linux bluetooth mailing list.
+This is a CI test results with your patch series:
+PW Link:https://patchwork.kernel.org/series/1257434/
+
+---Test result---
+
+Test Summary:
+CheckPatch                    FAIL      0.74 seconds
+VerifyFixes                   PASS      0.13 seconds
+VerifySignedoff               PASS      0.12 seconds
+GitLint                       FAIL      0.33 seconds
+SubjectPrefix                 PASS      0.13 seconds
+BuildKernel                   PASS      32.06 seconds
+CheckAllWarning               PASS      36.16 seconds
+CheckSparse                   PASS      38.51 seconds
+BuildKernel32                 PASS      31.24 seconds
+CheckKernelLLVM               PASS      33.69 seconds
+TestRunnerSetup               PASS      762.48 seconds
+IncrementalBuild              PASS      29.30 seconds
+
+Details
+##############################
+Test: CheckPatch - FAIL
+Desc: Run checkpatch.pl script
+Output:
+Bluetooth: btusb: Don't ask an AR3012's second interface for its version
+WARNING: Non-standard signature: Assisted-by:
+#133: 
+Assisted-by: Claude:claude-opus-5-6
+
+ERROR: Unrecognized email address: 'Claude:claude-opus-5-6'
+#133: 
+Assisted-by: Claude:claude-opus-5-6
+
+WARNING: From:/Signed-off-by: email name mismatch: 'From: Rio <caffeinelobby@gmail.com>' != 'Signed-off-by: Rio Abaco <caffeinelobby@gmail.com>'
+
+total: 1 errors, 2 warnings, 15 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15137022.patch has style problems, please review.
+
+NOTE: Ignored message types: UNKNOWN_COMMIT_ID
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+
+
+##############################
+Test: GitLint - FAIL
+Desc: Run gitlint
+Output:
+Bluetooth: btusb: Don't ask an AR3012's second interface for its version
+
+9: B3 Line contains hard tab characters (\t): "	Bluetooth: hci0: Failed to access otp area (-110)"
+
+
+https://github.com/bluez/bluetooth-next/pull/1480
+
 ---
- unit/test-hog.c | 62 +++++++++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 58 insertions(+), 4 deletions(-)
+Regards,
+Linux Bluetooth
 
-diff --git a/unit/test-hog.c b/unit/test-hog.c
-index be6952984..0f6a4e215 100644
---- a/unit/test-hog.c
-+++ b/unit/test-hog.c
-@@ -105,6 +105,8 @@ struct test_config {
- 	 */
- 	bool long_report_map;
- 	size_t report_map_len;
-+	/* Length of the Report value sent by Set Report or Output, if not 1 */
-+	size_t report_len;
- 	/* uHID event expected after the action */
- 	uint32_t uhid_type;
- 	const uint8_t *uhid_data;
-@@ -174,6 +176,7 @@ static void test_complete_cb(const void *user_data)
- 
- static void uhid_send(struct test_data *data, uint32_t type, uint8_t rtype)
- {
-+	size_t report_len = data->cfg->report_len ? : 1;
- 	struct uhid_event ev;
- 	ssize_t len;
- 
-@@ -195,15 +198,15 @@ static void uhid_send(struct test_data *data, uint32_t type, uint8_t rtype)
- 		ev.u.set_report.id = 2;
- 		ev.u.set_report.rnum = 1;
- 		ev.u.set_report.rtype = rtype;
--		ev.u.set_report.size = 2;
-+		ev.u.set_report.size = 1 + report_len;
- 		ev.u.set_report.data[0] = 0x01;
--		ev.u.set_report.data[1] = 0x42;
-+		memset(&ev.u.set_report.data[1], 0x42, report_len);
- 		break;
- 	case UHID_OUTPUT:
- 		ev.u.output.rtype = rtype;
--		ev.u.output.size = 2;
-+		ev.u.output.size = 1 + report_len;
- 		ev.u.output.data[0] = 0x01;
--		ev.u.output.data[1] = 0x07;
-+		memset(&ev.u.output.data[1], 0x07, report_len);
- 		break;
- 	}
- 
-@@ -547,6 +550,34 @@ static const uint8_t long_map_blob_rsp[HOG_GATT_CLIENT_MTU] = {
- };
- static const uint8_t long_map_last_blob_rsp[34] = { 0x0d, [1 ... 33] = 0x01 };
- 
-+/*
-+ * A Report value one octet longer than a Write Request can carry is
-+ * written with Prepare Write in chunks of HOG_GATT_CLIENT_MTU - 5 octets,
-+ * then Execute Write.
-+ */
-+#define LONG_REPORT_LEN		(HOG_GATT_CLIENT_MTU - 2)
-+
-+static const uint8_t long_feature_prep_req[HOG_GATT_CLIENT_MTU] = {
-+	0x16, 0x13, 0x00, 0x00, 0x00, [5 ... HOG_GATT_CLIENT_MTU - 1] = 0x42
-+};
-+static const uint8_t long_feature_prep_rsp[HOG_GATT_CLIENT_MTU] = {
-+	0x17, 0x13, 0x00, 0x00, 0x00, [5 ... HOG_GATT_CLIENT_MTU - 1] = 0x42
-+};
-+static const uint8_t long_output_prep_req[HOG_GATT_CLIENT_MTU] = {
-+	0x16, 0x10, 0x00, 0x00, 0x00, [5 ... HOG_GATT_CLIENT_MTU - 1] = 0x07
-+};
-+static const uint8_t long_output_prep_rsp[HOG_GATT_CLIENT_MTU] = {
-+	0x17, 0x10, 0x00, 0x00, 0x00, [5 ... HOG_GATT_CLIENT_MTU - 1] = 0x07
-+};
-+
-+#define WRITE_LONG(hnd, req, rsp, value) \
-+	IOV_ARRAY(req), \
-+	IOV_ARRAY(rsp), \
-+	IOV_DATA(0x16, hnd, 0x00, 0x3b, 0x00, value, value, value), \
-+	IOV_DATA(0x17, hnd, 0x00, 0x3b, 0x00, value, value, value), \
-+	IOV_DATA(0x18, 0x01), \
-+	IOV_DATA(0x19)
-+
- #define READ_LONG_MAP_BLOB(offset...) \
- 	IOV_DATA(0x0c, 0x05, 0x00, offset), \
- 	IOV_ARRAY(long_map_blob_rsp)
-@@ -959,6 +990,19 @@ static const struct test_config cfg_output = {
- 	.creates = 1,
- };
- 
-+static const struct test_config cfg_set_long_feature = {
-+	.action = ACT_SET_FEATURE,
-+	.creates = 1,
-+	.report_len = LONG_REPORT_LEN,
-+	.uhid_type = UHID_SET_REPORT_REPLY,
-+};
-+
-+static const struct test_config cfg_long_output = {
-+	.action = ACT_OUTPUT,
-+	.creates = 1,
-+	.report_len = LONG_REPORT_LEN,
-+};
-+
- static const struct test_config cfg_suspend = {
- 	.action = ACT_SUSPEND,
- 	.creates = 1,
-@@ -1093,6 +1137,16 @@ int main(int argc, char *argv[])
- 			"Feature Report]",
- 			setup_basic, &cfg_set_feature,
- 			ATTACH, WRITE(0x13, 0x42));
-+	define_test("HOGP/RH/HGWF/BV-04-C [Write Report Characteristics - "
-+			"Feature Report] - Long",
-+			setup_basic, &cfg_set_long_feature,
-+			ATTACH, WRITE_LONG(0x13, long_feature_prep_req,
-+					long_feature_prep_rsp, 0x42));
-+	define_test("HOGP/RH/HGWF/BV-02-C [Write Report Characteristics - "
-+			"Output Report] - Long",
-+			setup_basic, &cfg_long_output,
-+			ATTACH, WRITE_LONG(0x10, long_output_prep_req,
-+					long_output_prep_rsp, 0x07));
- 	define_test("HOGP/RH/HGWF/BV-05-C [Write HID Control Point "
- 			"Characteristics - Suspend]",
- 			setup_basic, &cfg_suspend,
--- 
-2.43.0
 
+--===============3247045090103397187==--
