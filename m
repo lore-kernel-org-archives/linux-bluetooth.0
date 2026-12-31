@@ -1,75 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798731071;
-	b=Nh7yFGcO8GRO950OPOfSOZR1nTvNCHstQnkHwklssIKlooY5qGOOIvj2lBZPltkndRHh
-	 ey83wuQlSv4BVy9va5yJLfM3XlD2IO4CwL/LNpSBT18l/Ok+oVcvGgqSjem3T16vHgjvf
-	 oyeP5mVjrq+0uNrGdEdReRw7KvApik9rszGc1GPNUaQI0+bHHXsfvddNPjz+qQf/xEVt/
-	 HE57kEv2uR11jQUhqOdWoppheFsZxO0vB2zKMnZZhOxgCQ+JI5idGyEQefAeG9Yf6tSuq
-	 O3xhq5MOLxLHsoCFcKm/snjhC4Td13fYpq5Bh5xW+JxdbLR8IILXKzDQeTjrsJG0E5g==
+	t=1798732102;
+	b=UJnDy2m24ZM9VYLcANgNQuqk91Rs/GQZnj7uwR4arOFhwiJ/VFsCgdxxXyOY6RUAo1v7
+	 qQADZ+Ue4aUfusHJhhhMPQeFkp9iSnUmkJns3uoo4buggI3R9Xut86pVxUB/hPId/q38Y
+	 xKAm+k0LBiMNRUlNhvwSsTniq2oJhmURt+piDv1S6JQQxc0N5065fq9qSSpAu7pp63VuL
+	 wnyWiH2qTkqYe0yCHP9MBA4SAy4sgvrS/Bm2RfH3M1fUTX4asUUVYNNxVOITeS+00W3qE
+	 kJRhxyllkOdMyoInmmq5pnzTM0N3DMBGJVez4KkoCU5HJZ5vAprK7D23ZN2kq5NG9cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798731071;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=rmVRYmDXvE/szj795GirWDxLa0MQMBtP2VGTN41wB7c=;
-	b=SquGRNMYltpjU8JTU3JaDkLHCbTGUeRyjQD/pNcO5DTRNNqAoJhJpLkAR/JD2gjij7ny
-	 4HXYcaIEVqgZsbnD2NmEYyHV8mXVMURNEgc6R3C8BNa3nleW8Inv6Ft7iz6zpRc6W9Hv3
-	 kDZmAYYAXGFPVgl1t5eBg75UQSZ/dxZKlRzjKzi/dHJaNghyMh/hegecnQDLoKoOf5qVi
-	 PScNux/3bXdemTlb2hPaJLWoIvc1Bs0FxoFSvG9FuzFH5/wFlruSnfsvuCblvqP4ImEKU
-	 oO3Kg9GWLXjL1FosijzahGLRYyL9LQtioMf5fiCdm4HoRRLD7HahpdXJwZ4KNQ0F0WQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798732102;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ZQBZHCT2UGYTcOM0AxBO/8ZmYqEAprK3V0HeN8MMG48=;
+	b=EASzIoZtdSaKBlKeRSsoCJDNu4r/7fk9SipGMi4zTiNWm5Z3bXv+jRCo6q7Ub+XrGPTU
+	 89iqqcHtgfjRVghBQZSfi+GWBMHRa/4baiU3680VyJzmKUT/1SP+E5dVtcl+dGL3BhDKP
+	 XGSJc71ZzuYqeE4A/+K7aCrjir6egBg5x1AVjv6YXfBrOuGB5BHUhacW+9I8ugqlqQ5u9
+	 uGpD9d1otniWl5uK722RPsnsz3wz3iu4MnvlT4OaqOpRCA7AZEj40S9Ieun5fODCF9c2b
+	 pIOHGlbomhUFqd6rJ9aTCt8ZOSLIFt3u7xH8iYTQzD3Uo3mydPM/AoTvCnMKf1JoBfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=fwxa02f0;
-	arc=none smtp.remote-ip=212.227.15.3
-Received: from mout.web.de (mout.web.de [212.227.15.3])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=5pypze2fd5cxhiftujnkinhj64.protonmail2 header.b=o0gqaEGa;
+	arc=none smtp.remote-ip=185.70.43.19
+Received: from mail-4319.protonmail.ch (mail-4319.protonmail.ch [185.70.43.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19038606A685
-	for <linux-bluetooth@vger.kernel.org>; Thu, 31 Dec 2026 15:31:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19038606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45756606A31F
+	for <linux-bluetooth@vger.kernel.org>; Thu, 31 Dec 2026 15:48:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45756606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=fwxa02f0
-DKIM2-Signature:  i=1; m=1; t=1798731067;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LWJsdWV0b290aEB2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:R6krZcam6NDAWbX7L/ZCVgjtZIJn
-   iNqfDpcRiLm+G2m1PRNXCaeN47GlFhdVAlER3M5acTeoEPF2FBV80A4ZA3okYrSfh7r6RTgRtAX
-   vBkqvvhg7B8vGuQE7EgGs3P+/wzgrj3lenmFbtbnh3gArNC2U+l36ZC0BFkF+ESEd5mnvp3uqbi
-   dfmhpAldwGBB2S9qrK32E2ZUbzbHPeo9jXLHfbi02znDRIalZwR9CDkeHACAqRn5oIMgRUOkff8
-   /nrXutVjdiFQMDxo2xALOHHavEOkHQ/aGLGnW9sGe3tefbQ6UvRxfuZDEMWzi6Hb2HDcrYtFhW8
-   fqeHtxxMxTXc6A==;
-Message-Instance:  m=1;
- h=sha256:
-   /nBFbNQvCOIRiZ/U/T3IVI4mb9/DKPOONF9IIQ8oC5Y=:
-   kxBTq6P0BY6WMq0Mlf3vvAJ/ORPB9EatO28MjR0h6zE=,
-  sha512:
-   p9U7NsSLZhCw/6bfNc9+BACzBB1CCi/syJNph+V/dIvMOEcZqTudtNUE9XM2bDcmn3HAGSrtSQXzdrzq5XhOiQ==:
-   Q+q0KSeUjYFtxbpDtug6rmwwmV3UkyPCWqYUGgys1R8Q8GcfX4KpVse6uoZrIH82h4XbrR38a0TAsz1YV9/BlA==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1798731057; x=1799335857; i=markus.elfring@web.de;
-	bh=rmVRYmDXvE/szj795GirWDxLa0MQMBtP2VGTN41wB7c=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=fwxa02f0/0wvehAbvnIP9fEep3+Dlfe3xDlN4ounvN+m5jY/GSXs2Oa2Q6SuVuqv
-	 BcY1oQGvmrEvRPxTulUgWQU3jBm732CDu5AZFWNdufbMFt/olGTArc9BgcjVa10m/
-	 uz0QlBEyDj+55sdeY8N3tVIs3XauizaDxsofW9xDghR5KjwoVin1Fji9T12rD2bvM
-	 Tr8icT88lxIBLTZGFMLNhBrTk3MItp6vC3+WP5/jauNTU/unjYig1NQ214P8siDun
-	 uLihoOQNbdImDXkNLaIqete3mKFPXkh5cD81twTXCm9dLt+m0sXNcKHt2Mi5bI9Pf
-	 fee84rW+AAqqlro+FA==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb005
- [213.165.67.108]) with ESMTPSA (Nemesis) id 1MDv9M-1xZLwz2Nmu-00GLqk; Thu, 31
- Dec 2026 16:30:57 +0100
-Message-ID: <b36505b0-715c-4010-b993-a889d83021a1@web.de>
-Date: Thu, 31 Dec 2026 16:30:53 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=5pypze2fd5cxhiftujnkinhj64.protonmail2 header.b=o0gqaEGa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=5pypze2fd5cxhiftujnkinhj64.protonmail2; t=1798732099;
+	x=1798991299; bh=ZQBZHCT2UGYTcOM0AxBO/8ZmYqEAprK3V0HeN8MMG48=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=o0gqaEGahdkREKh129ZmHl460uzr5BgZNY7jOpNu4j88J8VRUQ2lt6bL4ghBeOUS8
+	 QKNkJVwBiZuDdtVQzZevojwD/JOqXF0Dp/AfExjX1chkwfo9vrQrT1bFwAtntt6a7B
+	 aD/wV71vNEW1NJ0r13LRxYnbvAjEdjDeZfMUFdotSaL8z6po/g1KpsT5eoYoaOsGAO
+	 G8MTc9JiuNyratQ+7xo6XJIRYKCV6kh2wblJMBQMB8EPwnuMMvDT/LsKCUH5TD2h8k
+	 +F5nIomW9Yk7qIndifyb67dB/b5S7o1Pom2TM36YeOiU0jgJ/JBC+1N7Xt4NrptkDQ
+	 y3F1e+scyB4YQ==
+Date: Thu, 31 Dec 2026 15:48:13 +0000
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+From: Derya Silahtar <ddpasa@proton.me>
+Cc: Pauli Virtanen <pav@iki.fi>, "linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>
+Subject: Re: [PATCH BlueZ] a2dp: Fix silent playback on dual-role Bluetooth devices
+Message-ID: <aPGd3H8fDtiCfdOquEQ3TvvdUpdUP0RcpCqu2O9yMHeJShsPIBpVRkMTI0jOTrf5mh-KQBRvhkFQEJWPUwzzuExNlwUBFZ3U6CavBxyx2v4=@proton.me>
+In-Reply-To: <CABBYNZLT04xVUZXGYXTbv6e2WZwHmxC6sORwujkHiqcOG4UD_A@mail.gmail.com>
+References: <YY34FE-GAA6ctlRsvzgulObgMlqKn6XmC_kOiafSFUC2FnOpHinS6o-6fFCuJUBP4HMNiAok8ZQZFBTbsQRAGpgBZLv-LPNBwuBvthAd45E=@proton.me> <CABBYNZLT04xVUZXGYXTbv6e2WZwHmxC6sORwujkHiqcOG4UD_A@mail.gmail.com>
+Feedback-ID: 244657776:user:proton
+X-Pm-Message-ID: 248025fbf1868ec45245339dd0b534bd67749499
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -79,149 +64,404 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Junlin Li <junlin_0118@163.com>, linux-bluetooth@vger.kernel.org,
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
- Marcel Holtmann <marcel@holtmann.org>
-Cc: stable@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>,
- Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-References: <20261231121049.2952224-1-junlin_0118@163.com>
-Subject: Re: [PATCH v2] Bluetooth: hci_sync: serialize req_status, req_result
- and req_rsp
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261231121049.2952224-1-junlin_0118@163.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:n5FXAz0Z+/096533c+1/cD15O1BzBv9jd508dMxpArJH+JnGCuP
- zomJGjlAC72CuUjYEbz/JiM7JA8X/gxoUM1y7I8zEteTS0q7/DMbFr4xsDAnxTq5yDYITAZ
- CSw8IYCh/X6lT5EUAgfItYFagQ8NXIBwwaqp4hyELRhxS2TtxR4bZFhu33TTlkHGb/osN83
- +H+DW0hgLmkAfL1Kr/JkA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:UZl0wWjagks=;136mQmpP348/JYphu4EHnMGxMJA
- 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
 
-=E2=80=A6
-> +++ b/net/bluetooth/hci_sync.c
-=E2=80=A6
-> @@ -702,14 +717,21 @@ void hci_cmd_sync_clear(struct hci_dev *hdev)
-> =20
->  void hci_cmd_sync_cancel(struct hci_dev *hdev, int err)
->  {
-=E2=80=A6
-> +	spin_lock_irqsave(&hdev->req_wait_q.lock, flags);
-> +	if (hdev->req_status =3D=3D HCI_REQ_PEND) {
->  		hdev->req_result =3D err;
->  		WRITE_ONCE(hdev->req_status, HCI_REQ_CANCELED);
-> +		canceled =3D true;
-> +	}
-> +	spin_unlock_irqrestore(&hdev->req_wait_q.lock, flags);
-=E2=80=A6
+Hello Luiz,
 
-Would you become interested to apply a macro call like =E2=80=9Cscoped_gua=
-rd(spinlock_irqsave, &hdev->req_wait_q.lock)=E2=80=9D?
-https://elixir.bootlin.com/linux/v7.4/source/include/linux/spinlock.h#L642=
--L645
+I have an alternative patch (see next below), maybe this is a better approa=
+ch?
 
-Regards,
-Markus
+-Derya
+
+
+[PATCH BlueZ] a2dp: Reject Source profile on rendering-only devices
+
+A remote A2DP device may advertise both Source and Sink roles while its
+Class of Device only sets Rendering. Auto-connecting the Source role
+then opens a reverse stream after the playback stream is ready and can
+silence or wedge the device.
+
+Reject that contradictory Source profile while probing the device. Add a
+functional test that retains the Source SDP record but removes its
+Capturing class hint and verifies only the playback transport is
+created.
+
+Fixes: eda4262191ba ("audio: Fix stale AVDTP connecting state")
+Link: https://github.com/bluez/bluez/issues/2786
+Link: https://github.com/bluez/bluez/issues/3088
+Assisted-by: OpenCode:Qwen4-35B-A3B
+---
+ profiles/audio/a2dp.c        | 11 +++++
+ test/functional/test_a2dp.py | 79 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 90 insertions(+)
+
+diff --git a/profiles/audio/a2dp.c b/profiles/audio/a2dp.c
+index d4d100986..d1b3e1446 100644
+--- a/profiles/audio/a2dp.c
++++ b/profiles/audio/a2dp.c
+@@ -61,6 +61,9 @@
+=20
+ #define AVDTP_PSM 25
+=20
++#define COD_RENDERING=09BIT(18)
++#define COD_CAPTURING=09BIT(19)
++
+ #define MEDIA_ENDPOINT_INTERFACE "org.bluez.MediaEndpoint1"
+=20
+ struct a2dp_stream {
+@@ -3654,9 +3657,17 @@ const char *a2dp_setup_remote_path(struct a2dp_setup=
+ *setup)
+ static int a2dp_source_probe(struct btd_service *service)
+ {
+ =09struct btd_device *dev =3D btd_service_get_device(service);
++=09uint32_t class =3D btd_device_get_class(dev);
+=20
+ =09DBG("path %s", device_get_path(dev));
+=20
++=09/*
++=09 * A2DP requires Source devices to advertise Capturing. Ignore the
++=09 * contradictory Source record of an explicitly rendering-only peer.
++=09 */
++=09if ((class & (COD_RENDERING | COD_CAPTURING)) =3D=3D COD_RENDERING)
++=09=09return -ENOTSUP;
++
+ =09source_init(service);
+=20
+ =09return 0;
+diff --git a/test/functional/test_a2dp.py b/test/functional/test_a2dp.py
+index f76bd13fc..874375660 100644
+--- a/test/functional/test_a2dp.py
++++ b/test/functional/test_a2dp.py
+@@ -5,6 +5,7 @@ Tests for A2DP using bluetoothctl in VM instances
+ """
+=20
+ import logging
++import re
+ import signal
+ import socket
+ import subprocess
+@@ -21,6 +22,7 @@ from pytest_bluezenv import (
+     get_dbus,
+     host_config,
+     mainloop_wrap,
++    run,
+     wait_until,
+ )
+ from pytest_bluezenv.utils import bluez_src_dir
+@@ -36,6 +38,9 @@ pytestmark =3D [pytest.mark.vm]
+ A2DP_SOURCE_UUID =3D "0000110a-0000-1000-8000-00805f9b34fb"
+ A2DP_SINK_UUID =3D "0000110b-0000-1000-8000-00805f9b34fb"
+=20
++COD_RENDERING =3D 1 << 18
++COD_CAPTURING =3D 1 << 19
++
+ TRANSPORT_RE =3D r"Transport (/org/bluez/\S+/fd\d+)"
+=20
+=20
+@@ -68,6 +73,57 @@ def start_bluetoothctl(host, init_script):
+     return ctl
+=20
+=20
++def start_bluetoothctl_dual_role(host):
++    """Start bluetoothctl with both A2DP roles registered."""
++    exe =3D find_exe("client", "bluetoothctl")
++    ctl =3D host.pexpect.spawn([exe])
++
++    ctl.send("power on\n")
++    ctl.expect("Changing power on succeeded")
++
++    for index, uuid in enumerate((A2DP_SINK_UUID, A2DP_SOURCE_UUID)):
++        ctl.send(f"endpoint.register {uuid} 0x00\n")
++        ctl.expect(r"Auto Accept \(yes/no\):")
++        ctl.send("y\n")
++        ctl.expect(r"Max Transports \(auto/value\):")
++        ctl.send("a\n")
++        ctl.expect(f"Endpoint /local/endpoint/ep{index} registered")
++
++    return ctl
++
++
++def remove_local_uuid(host, uuid):
++    """Remove a kernel CoD/UUID hint without removing its SDP record."""
++    btmgmt =3D find_exe("tools", "btmgmt")
++    result =3D host.call(
++        run,
++        [btmgmt, "--index", "0", "rm-uuid", uuid],
++        stdout=3Dsubprocess.PIPE,
++        stderr=3Dsubprocess.STDOUT,
++        stdin=3Dsubprocess.DEVNULL,
++        encoding=3D"utf-8",
++    )
++    assert result.returncode =3D=3D 0, result.stdout
++
++    match =3D re.search(r"Class 0x([0-9a-f]+)", result.stdout, re.IGNORECA=
+SE)
++    assert match, result.stdout
++    return int(match.group(1), 16)
++
++
++@mainloop_wrap
++def transport_uuids():
++    """Return the UUID of every MediaTransport1 object of the host."""
++    objects =3D dbus.Interface(
++        get_dbus().get_object("org.bluez", "/"),
++        "org.freedesktop.DBus.ObjectManager",
++    ).GetManagedObjects()
++    return [
++        str(props["org.bluez.MediaTransport1"]["UUID"])
++        for props in objects.values()
++        if "org.bluez.MediaTransport1" in props
++    ]
++
++
+ def pair(host0, ctl0, host1, ctl1):
+     ctl0.send("scan on\n")
+     ctl0.expect(f"Controller {host0.bdaddr.upper()} Discovering: yes")
+@@ -166,6 +222,29 @@ def test_a2dp_transport_acquire(a2dp_hosts):
+     source.expect(f"Transport {transport} State: active")
+=20
+=20
++@a2dp_host_config
++def test_a2dp_rendering_only_dual_role(hosts):
++    host0, host1 =3D hosts
++
++    source =3D start_bluetoothctl_dual_role(host0)
++    sink =3D start_bluetoothctl_dual_role(host1)
++
++    # Keep the Source SDP record, but remove its service-class hint to
++    # simulate a rendering-only speaker which incorrectly advertises both
++    # A2DP roles.
++    class_of_device =3D remove_local_uuid(host1, A2DP_SOURCE_UUID)
++    assert class_of_device & COD_RENDERING
++    assert not class_of_device & COD_CAPTURING
++
++    pair(host0, source, host1, sink)
++
++    source.send(f"connect {host1.bdaddr}\n")
++    source.expect("Connection successful")
++
++    uuids =3D host0.call(transport_uuids)
++    assert sorted(uuids) =3D=3D [A2DP_SOURCE_UUID]
++
++
+ def start_bluetoothctl_manual_sink(host):
+     """
+     Start bluetoothctl registering an A2DP Sink endpoint that does not
+--=20
+2.98.0
+
+
+
+
+On Wednesday, December 30th, 2026 at 5:45 PM, Luiz Augusto von Dentz <luiz.=
+dentz@gmail.com> wrote:
+
+> Hi Derya,
+>=20
+> On Wed, Dec 30, 2026 at 8:50=E2=80=AFAM Derya Silahtar <ddpasa@proton.me>=
+ wrote:
+> >
+> > Since BlueZ 5.88, many Bluetooth audio devices connect successfully
+> > but produce no audible sound, despite the audio transport being active
+> > and media packets being transmitted normally.
+> >
+> > These devices advertise both A2DP Sink and Source roles. Configuring
+> > both transports simultaneously causes some devices to stop rendering
+> > audio or reject subsequent playback requests.
+> >
+> > This commit introduces a mechanism allowing profiles to skip redundant
+> > automatic connections. For A2DP, when the remote device has
+> > successfully connected as an Audio Sink and its Class of Device has
+> > the Rendering bit set and the Capturing bit clear, BlueZ skips
+> > automatically establishing the reverse Audio Source connection.
+> >
+> > Fixes: eda4262191ba ("audio: Fix stale AVDTP connecting state")
+> > Link: https://github.com/bluez/bluez/issues/2786
+> > Link: https://github.com/bluez/bluez/issues/3088
+> > Assisted-by: OpenCode:Qwen4-35B-A3B
+> > ---
+> >  profiles/audio/a2dp.c | 23 +++++++++++++++++++++++
+> >  src/device.c          | 21 ++++++++++++++-------
+> >  src/profile.h         |  6 ++++++
+> >  3 files changed, 43 insertions(+), 7 deletions(-)
+> >
+> > diff --git a/profiles/audio/a2dp.c b/profiles/audio/a2dp.c
+> > index d4d100986..58d2e11bf 100644
+> > --- a/profiles/audio/a2dp.c
+> > +++ b/profiles/audio/a2dp.c
+> > @@ -61,6 +61,9 @@
+> >
+> >  #define AVDTP_PSM 25
+> >
+> > +#define COD_RENDERING BIT(18)
+> > +#define COD_CAPTURING BIT(19)
+> > +
+> >  #define MEDIA_ENDPOINT_INTERFACE "org.bluez.MediaEndpoint1"
+> >
+> >  struct a2dp_stream {
+> > @@ -3681,6 +3684,25 @@ static void a2dp_sink_remove(struct btd_service =
+*service)
+> >         sink_unregister(service);
+> >  }
+> >
+> > +static bool skip_source_auto_connect(struct btd_service *service)
+> > +{
+> > +       struct btd_device *dev =3D btd_service_get_device(service);
+> > +       uint32_t class =3D btd_device_get_class(dev);
+> > +       struct btd_service *sink;
+> > +
+> > +       /*
+> > +        * Some speakers advertise both roles but stop playing when bot=
+h
+> > +        * streams are opened. A2DP 1.4 section 5.5.1 requires a source
+> > +        * to set Capturing. Prefer a working sink on rendering-only pe=
+ers.
+> > +        */
+> > +       if (!(class & COD_RENDERING) || (class & COD_CAPTURING))
+> > +               return false;
+> > +
+> > +       sink =3D btd_device_get_service(dev, A2DP_SINK_UUID);
+> > +       return sink && btd_service_get_state(sink) =3D=3D
+> > +                                               BTD_SERVICE_STATE_CONNE=
+CTED;
+> > +}
+> > +
+> >  static int a2dp_source_connect(struct btd_service *service)
+> >  {
+> >         struct btd_device *dev =3D btd_service_get_device(service);
+> > @@ -3867,6 +3889,7 @@ static struct btd_profile a2dp_source_profile =3D=
+ {
+> >         .device_remove  =3D a2dp_source_remove,
+> >
+> >         .auto_connect   =3D true,
+> > +       .skip_auto_connect =3D skip_source_auto_connect,
+> >         .connect        =3D a2dp_source_connect,
+> >         .disconnect     =3D a2dp_source_disconnect,
+> >
+> > diff --git a/src/device.c b/src/device.c
+> > index 062c99011..2f8b7ad67 100644
+> > --- a/src/device.c
+> > +++ b/src/device.c
+> > @@ -2417,15 +2417,22 @@ static DBusMessage *dev_disconnect(DBusConnecti=
+on *conn, DBusMessage *msg,
+> >         return NULL;
+> >  }
+> >
+> > -static int connect_next(struct btd_device *dev)
+> > +static int connect_next(struct btd_device *dev, bool auto_connect)
+> >  {
+> >         struct btd_service *service;
+> > +       struct btd_profile *p;
+> >         int err =3D -ENOENT;
+> >
+> >         while (dev->pending) {
+> >                 service =3D dev->pending->data;
+> > +               p =3D btd_service_get_profile(service);
+> > +
+> > +               if (auto_connect && p->skip_auto_connect &&
+> > +                                               p->skip_auto_connect(se=
+rvice))
+> > +                       err =3D -EALREADY;
+> > +               else
+> > +                       err =3D btd_service_connect(service);
+>=20
+> It should get to this. It should probably stop at probe since the
+> record doesn't set the correct bits. That said, I wonder if we need a
+> conflicts field, because the way AVDTP streams are established can
+> create confusion. Since they all use the same PSM having more than one
+> stream is not really specified. That is why we don't create multiple
+> streams when multiple codecs are supported (one for each SEP), so we
+> have to tear down and reconfigure.
+>=20
+> That said I think @Pauli Virtanen have fixed something similar in the
+> past by ordering the profiles, so only the first match creates the
+> stream. I'm not sure how this reappeared with 5.88. We might want to
+> create a functional test to reproduce this and avoid reintroducing it
+> in the future.
+>=20
+> >
+> > -               err =3D btd_service_connect(service);
+> >                 if (!err)
+> >                         return 0;
+> >
+> > @@ -2471,7 +2478,7 @@ static void device_profile_connected(struct btd_d=
+evice *dev,
+> >         if (profile !=3D btd_service_get_profile(pending))
+> >                 return;
+> >
+> > -       if (connect_next(dev) =3D=3D 0)
+> > +       if (connect_next(dev, true) =3D=3D 0)
+> >                 return;
+> >
+> >  done:
+> > @@ -2806,7 +2813,7 @@ static void device_browse_cb(struct btd_device *d=
+ev, int err, void *user_data)
+> >         /* If there are not errors with discovery proceed conecting ser=
+vices */
+> >         if (!err) {
+> >                 dev->pending =3D create_pending_list(dev, NULL);
+> > -               connect_next(dev);
+> > +               connect_next(dev, true);
+> >         }
+> >  }
+> >
+> > @@ -2854,7 +2861,7 @@ int btd_device_connect_services(struct btd_device=
+ *dev, GSList *services)
+> >                 dev->pending =3D create_pending_list(dev, NULL);
+> >         }
+> >
+> > -       return connect_next(dev);
+> > +       return connect_next(dev, true);
+> >  }
+> >
+> >  DBusMessage *device_connect_profiles(struct btd_device *dev,
+> > @@ -2895,7 +2902,7 @@ DBusMessage *device_connect_profiles(struct btd_d=
+evice *dev,
+> >                 goto resolve_services;
+> >         }
+> >
+> > -       err =3D connect_next(dev);
+> > +       err =3D connect_next(dev, !uuid);
+> >         if (err < 0) {
+> >                 if (err =3D=3D -EALREADY)
+> >                         return dbus_message_new_method_return(msg);
+> > @@ -5958,7 +5965,7 @@ void device_probe_profile(gpointer a, gpointer b)
+> >         device->pending =3D g_slist_append(device->pending, service);
+> >
+> >         if (g_slist_length(device->pending) =3D=3D 1)
+> > -               connect_next(device);
+> > +               connect_next(device, true);
+> >  }
+> >
+> >  void device_remove_profile(gpointer a, gpointer b)
+> > diff --git a/src/profile.h b/src/profile.h
+> > index 941dd2f54..a59beb15d 100644
+> > --- a/src/profile.h
+> > +++ b/src/profile.h
+> > @@ -82,6 +82,12 @@ struct btd_profile {
+> >                                                 struct btd_adapter *ada=
+pter);
+> >         void (*adapter_remove) (struct btd_profile *p,
+> >                                                 struct btd_adapter *ada=
+pter);
+> > +
+> > +       /*
+> > +        * Return true if an earlier service already satisfied the requ=
+est.
+> > +        * Checked just before connecting, except for ConnectProfile.
+> > +        */
+> > +       bool (*skip_auto_connect)(struct btd_service *service);
+> >  };
+> >
+> >  void btd_profile_foreach(void (*func)(struct btd_profile *p, void *dat=
+a),
+> > --
+> > 2.98.0
+> >
+> >
+>=20
+>=20
+> --
+> Luiz Augusto von Dentz
+> 
