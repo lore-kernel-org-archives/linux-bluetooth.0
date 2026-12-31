@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798725811;
-	b=CToT9XxfsuG8S6uWHDrLun2cSbZu7Wf2b7SX1meLZkcC/VYgtF8qULs9JiHTZB+Ee4m5
-	 ZP+gbOOoXlVbIgn1mUTU17u2O8MN30g6A75JHkd2X1xVpApGmO9m2W3IOV4pC8U6pKEon
-	 u+P1Yp05ilPDYqtiLhgim/gjH9ISlHzNQu6S1P2oZCqdoE74na4Oqmj0Isyp4DFSyqDiS
-	 9oGLDAWrEcYuX9PN3hluPgKezQUHyo3EH9TZvgmJlurZKjkBy63h1wp0eC4MxVHk+aDJ+
-	 4eN35c/tsj2rjG/4DQou1bQZvkWYLsrD+AH7mp0W9YtEq8Rmcztgb2yhZLmVV9s2SIw==
+	t=1798725812;
+	b=qzH8ubU8eC7LR5g0iGcu+9ZsbBEhJCGuMDgfm5cou9MJA2qk56DXQ7OgfvQnOW7fXkxF
+	 0xm+dKLeHtnyVxN1m+osyIoT+71jC60NNCgCJVsXZD6VUDTy4XgPZK2CS5H7QqFE4Zhhq
+	 +ruFX07koLJ9iRit+ddnDk16fwqbLOGrtu3/N3U4im0euAlzOZJiNb6laxAbn4LgkUHVd
+	 d0Pc/NV3zWbaHfdNGv/91JGOeEI8cMXe4v2yIF12yxTrQTynMVp8j0dE7gLXgxm/ImDxn
+	 5giTjbxEaTzVYwNuxG0g4JwB5ff+bQu+EGuDyT+vi8nBjk1r2MXP/fqgI7G23cgQ2ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798725811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798725812;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=609sJ6KY44clCkYIPl9myoU9n/QL12fuEVl0yP7Ph6M=;
-	b=ruCHm0ZlFFDHZ3M+lVYLH+7Sh49U+WLnpTF/kKEBjG8WVJvjJArW/l9jwaLPoZwZuWeB
-	 oI0LlKbaNK6fuG6guGz3eJmFFq1z6zHweVunG/u9PHfha1NTJ0nLTG7KBoBDfi4xbk3lp
-	 OWwEvQvz7CH1mMflwcO/JY4KQUDGdrskYlluNZF0pZKTlk5WIx0KisLp+IRP7Imru9Gsn
-	 pclJFfCh42I3S5RdBr9ALOY7PrtEfg/iwsnAvKl16r6m5YPbuOE/n5nKt4OyK50mNfZZi
-	 VfgZovzL3LjyFhmMJ9O2i/wU/JBM5Npastcm2KW6C5RM/zQh0j8b3IWG4PdMIUjtURw==
+	bh=gZbfYSmAmqfRwW7conqnowQlc7gO5wijAL7NfTeWBNE=;
+	b=jCDOZU7MJVi22ofhF0FWOlxchhGcR/gi0jdgiaYZ+masrYm4YuPKwuQkMdYTBr2pbgn5
+	 aoy+Nlhf2jQcvz2IlGC+7V1ETiZ5wmQ80jA07+SqUAL5Ehux1PSs5YDKjy+AFI0KPkUEo
+	 lQadE4iVlHgbagE402edAlkzamZu9Ee3NB4Zis+59u1Go2lpyb83eHxvOJldx/ZCW4WhK
+	 1ZdLvC6JFJvZJIRai5G3X6Jr83dwMc4vwW899xYmGxG8g9xjldTXcyQtNixLFD0yNAxIs
+	 sK5foK+fNjjRyKJWLXK0YEAS8FAWkR+WKpjElGW6Lt5FJZNYJashtG4BFHZkLUexxWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IEdIXmT4;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gRFFFVVQ;
 	arc=none smtp.remote-ip=198.175.65.12
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98BBD606A685
-	for <linux-bluetooth@vger.kernel.org>; Thu, 31 Dec 2026 14:03:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98BBD606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED79E606A697
+	for <linux-bluetooth@vger.kernel.org>; Thu, 31 Dec 2026 14:03:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED79E606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IEdIXmT4
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gRFFFVVQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798725810; x=1830261810;
+  t=1798725812; x=1830261812;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=609sJ6KY44clCkYIPl9myoU9n/QL12fuEVl0yP7Ph6M=;
-  b=IEdIXmT4LiZ9VtbQcvxhil0NtPYXtgUOnambIvrq0MU6H6Jy9l+JebO6
-   NLWj6woZMWxOWeX1TqW01dx7hwZVkq7JHIo2lXnP1xzlxXctQBB6uLvgV
-   KFwx95LBMQJX2Zt0Ezr2pVfVWlHXl+/QscqCc+2gli+T+rcTKjVvgU5XJ
-   KcCcXyA68qIaFfE05vOLp0cZ6hYT5TaEZw5lWfQdDSgkveKZUu9U0W2tF
-   hF2cXEDUynflBhIGr4feO3YVZN4haGfLeUonxdsTV7Xalxsa4xadJcfje
-   UrmSFZTxknA5f3NP92G7HLjKNxQD4tf/AQaWYaVzE3/Nr7GiJkfyWGyCi
+  bh=gZbfYSmAmqfRwW7conqnowQlc7gO5wijAL7NfTeWBNE=;
+  b=gRFFFVVQOTF83VIMmB4ghvQRjp7XJWYEbe7W1uDygA33CnoEENJJYsJI
+   T/s17tUDf3lPOL14SS+l12NmSXnsU4ETQrd+U35iX7g4RbUqM3NDmplQm
+   781sw+sW32Ky9/ul79GkmEXMV6VTOjAuaNjZCAl+ajNsk9cUHvKF5Pqbi
+   nYXSw76t1a/cqXjulFiQMuaZjLoYz4IodSGI6rJ+eA9ygpLIdX2tmUCCD
+   sB0Mz7EWIR8zH39cZeEZHf19+MZC9hQD13EXgTmd6LCBm23FnyMqFyS/2
+   hla5h+S1k6Mx1TOOmfTk+JTWekhFQCjj6Uq+1b8I+BuQLzqxZ/nLcZ64b
    A==;
-X-CSE-ConnectionGUID: 4U31jrwRRDWYAlQQo2L8NA==
-X-CSE-MsgGUID: Wr0D6vG8SKaglSgdKDG9hA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7542725"
+X-CSE-ConnectionGUID: H+pxRGoDQKuqswoM2hFJ8A==
+X-CSE-MsgGUID: XAcmrS0oQ3a00eExAqz65g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7542727"
 X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="7542725"
+   d="scan'208";a="7542727"
 Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 06:03:30 -0800
-X-CSE-ConnectionGUID: Skc2yXp1QgecF3OqZNHjQw==
-X-CSE-MsgGUID: MXHgNor8QRKEo6DNKlEkgA==
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 06:03:32 -0800
+X-CSE-ConnectionGUID: 8Twx6nsLTV6i/6TOvZ086g==
+X-CSE-MsgGUID: MtgL+2/1RNaV32T+bH09TQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="20562225"
+   d="scan'208";a="20562228"
 Received: from weba0534.iind.intel.com ([10.66.185.45])
-  by orviesa005.jf.intel.com with ESMTP; 31 Dec 2026 06:03:29 -0800
+  by orviesa005.jf.intel.com with ESMTP; 31 Dec 2026 06:03:31 -0800
 From: Sai Teja Aluvala <aluvala.sai.teja@intel.com>
 To: linux-bluetooth@vger.kernel.org
 Cc: kiran.k@intel.com,
 	chethan.tumkur.narayan@intel.com,
 	Sai Teja Aluvala <aluvala.sai.teja@intel.com>
-Subject: [PATCH v5 1/8] Bluetooth: btintel: Bounds-check commands in firmware version scan
-Date: Thu, 31 Dec 2026 15:25:42 +0530
-Message-ID: <082cd03d3514ab5f8d2a9b408b584598094020cf.1798710844.git.aluvala.sai.teja@intel.com>
+Subject: [PATCH v5 2/8] Bluetooth: btintel: Validate firmware CSS header and size first
+Date: Thu, 31 Dec 2026 15:25:43 +0530
+Message-ID: <4426138a5168508b7c93d2d9d239e651538d1a80.1798710844.git.aluvala.sai.teja@intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1798710844.git.aluvala.sai.teja@intel.com>
 References: <cover.1798710844.git.aluvala.sai.teja@intel.com>
@@ -83,61 +83,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-btintel_firmware_version() walks the commands of a firmware image and
-trusts the length of each one. A truncated or corrupt image makes it
-read past the end of the firmware buffer.
+btintel_download_fw_tlv() runs the version scan over the image before
+it checks the CSS header, and the header handling assumes the image is
+long enough to hold the header bytes it sends. The caller only rejects
+images shorter than the RSA header, so a truncated image can make the
+ECDSA or hybrid paths read past the end of the firmware buffer when
+they send their longer headers to the controller.
 
-Check that every command header and its parameters fit in the remaining
-data before using them, and that a Write Boot Params command is large
-enough for its parameters. The scan starts at the beginning of the image,
-so it can legitimately run off the end while stepping through the header
-without reaching any command. Stop the scan in that case, as it already
-did, and leave the bounds checks of the payload to the download, which
-walks the commands from the real command offset.
+Move the CSS header checks ahead of the version scan, and reject images
+that are not larger than the header bytes the selected download path
+consumes.
 
-Fixes: ac0565462e33 ("Bluetooth: btintel: Check firmware version before download")
+Fixes: 81ebea5352e5 ("Bluetooth: btintel: Functions to send firmware header / payload")
+Fixes: 21b51648f3f4 ("Bluetooth: btintel: Add support for hybrid signature for ScP2 onwards")
 Signed-off-by: Sai Teja Aluvala <aluvala.sai.teja@intel.com>
 ---
- drivers/bluetooth/btintel.c | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ drivers/bluetooth/btintel.c | 62 +++++++++++++++++++++++++------------
+ 1 file changed, 42 insertions(+), 20 deletions(-)
 
 diff --git a/drivers/bluetooth/btintel.c b/drivers/bluetooth/btintel.c
-index fc147773c201..92ecc417ab07 100644
+index 92ecc417ab07..8245bb839b94 100644
 --- a/drivers/bluetooth/btintel.c
 +++ b/drivers/bluetooth/btintel.c
-@@ -1334,6 +1334,19 @@ static bool btintel_firmware_version(struct hci_dev *hdev,
- 
- 	while (fw_ptr - fw->data < fw->size) {
- 		struct hci_command_hdr *cmd = (void *)(fw_ptr);
-+		size_t remain = fw->size - (fw_ptr - fw->data);
+@@ -1439,8 +1439,49 @@ static int btintel_download_fw_tlv(struct hci_dev *hdev,
+ 				   const struct firmware *fw, u32 *boot_param,
+ 				   u8 hw_variant, u8 sbe_type)
+ {
+-	int err;
+ 	u32 css_header_ver;
++	size_t hdr_len;
++	int err;
 +
-+		/* The scan starts in the image header, so it can run off the
-+		 * end without reaching a command. That is not an error: stop
-+		 * here and never read past the end. The payload download
-+		 * checks that every command fits, from the real command
-+		 * offset.
-+		 */
-+		if (remain < sizeof(*cmd) || cmd->plen > remain - sizeof(*cmd)) {
-+			bt_dev_dbg(hdev, "Version scan stopped at offset %zu",
-+				   (size_t)(fw_ptr - fw->data));
-+			break;
-+		}
- 
- 		/* Each SKU has a different reset parameter to use in the
- 		 * HCI_Intel_Reset command and it is embedded in the firmware
-@@ -1343,6 +1356,12 @@ static bool btintel_firmware_version(struct hci_dev *hdev,
- 		if (le16_to_cpu(cmd->opcode) == CMD_WRITE_BOOT_PARAMS) {
- 			struct cmd_write_boot_params *params;
- 
-+			if (cmd->plen < sizeof(*params)) {
-+				bt_dev_dbg(hdev, "Short Write Boot Params at offset %zu",
-+					   (size_t)(fw_ptr - fw->data));
-+				break;
-+			}
++	/* iBT hardware variants 0x0b, 0x0c, 0x11, 0x12, 0x13, 0x14 support
++	 * only RSA secure boot engine. Hence, the corresponding sfi file will
++	 * have RSA header of 644 bytes followed by Command Buffer.
++	 *
++	 * iBT hardware variants 0x17, 0x18 onwards support both RSA and ECDSA
++	 * secure boot engine. As a result, the corresponding sfi file will
++	 * have RSA header of 644, ECDSA header of 320 bytes followed by
++	 * Command Buffer.
++	 *
++	 * CSS Header byte positions 0x08 to 0x0B represent the CSS Header
++	 * version: RSA(0x00010000) , ECDSA (0x00020000) , HYBRID (0x00069700)
++	 *
++	 * Validate the image before anything parses its contents.
++	 */
++	if (fw->size < CSS_HEADER_OFFSET + sizeof(u32)) {
++		bt_dev_err(hdev, "Firmware too small (%zu bytes)", fw->size);
++		return -EBADF;
++	}
 +
- 			params = (void *)(fw_ptr + sizeof(*cmd));
++	css_header_ver = get_unaligned_le32(fw->data + CSS_HEADER_OFFSET);
++	if (css_header_ver != BTINTEL_RSA_HEADER_VER &&
++	    css_header_ver != BTINTEL_HYBRID_HEADER_VER) {
++		bt_dev_err(hdev, "Invalid CSS Header version: 0x%8.8x", css_header_ver);
++		return -EINVAL;
++	}
++
++	/* Header bytes consumed by each download path */
++	if (css_header_ver == BTINTEL_HYBRID_HEADER_VER)
++		hdr_len = BTINTEL_CMD_BUFFER_OFFSET;
++	else if (hw_variant <= 0x14)
++		hdr_len = RSA_HEADER_LEN;
++	else
++		hdr_len = RSA_HEADER_LEN + ECDSA_HEADER_LEN;
++
++	if (fw->size <= hdr_len) {
++		bt_dev_err(hdev, "Firmware too small (%zu bytes, need > %zu)",
++			   fw->size, hdr_len);
++		return -EBADF;
++	}
  
- 			*boot_addr = le32_to_cpu(params->boot_addr);
+ 	/* Skip download if firmware has the same version */
+ 	if (btintel_firmware_version(hdev, ver->min_fw_build_nn,
+@@ -1465,25 +1506,6 @@ static int btintel_download_fw_tlv(struct hci_dev *hdev,
+ 	if (ver->img_type == BTINTEL_IMG_OP)
+ 		return -EINVAL;
+ 
+-	/* iBT hardware variants 0x0b, 0x0c, 0x11, 0x12, 0x13, 0x14 support
+-	 * only RSA secure boot engine. Hence, the corresponding sfi file will
+-	 * have RSA header of 644 bytes followed by Command Buffer.
+-	 *
+-	 * iBT hardware variants 0x17, 0x18 onwards support both RSA and ECDSA
+-	 * secure boot engine. As a result, the corresponding sfi file will
+-	 * have RSA header of 644, ECDSA header of 320 bytes followed by
+-	 * Command Buffer.
+-	 *
+-	 * CSS Header byte positions 0x08 to 0x0B represent the CSS Header
+-	 * version: RSA(0x00010000) , ECDSA (0x00020000) , HYBRID (0x00069700)
+-	 */
+-	css_header_ver = get_unaligned_le32(fw->data + CSS_HEADER_OFFSET);
+-	if (css_header_ver != BTINTEL_RSA_HEADER_VER &&
+-	    css_header_ver != BTINTEL_HYBRID_HEADER_VER) {
+-		bt_dev_err(hdev, "Invalid CSS Header version: 0x%8.8x", css_header_ver);
+-		return -EINVAL;
+-	}
+-
+ 	if (hw_variant <= 0x14) {
+ 		if (sbe_type != 0x00) {
+ 			bt_dev_err(hdev, "Invalid SBE type for hardware variant (%d)",
 -- 
 2.53.0
 
