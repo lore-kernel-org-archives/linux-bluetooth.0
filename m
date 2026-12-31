@@ -1,96 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798678734;
-	b=DEqyoRQRb14znklnpDbVh+1FNbxxnBVzbB1BVq4CM3HEcfmTxN49tPuRzI09HwBC3iIQ
-	 XTQfjDh+Slv7f57BeTRiqJlzFvM0xM1dO1CtfbxrU9/nhxfQyYER9T0xJ5y4SA3ofv3n+
-	 45i07/DN93EexjhNBQXE5yE/oDRoH13dO7ANr6i/gDYeUUHw3oHMvlywqjjR5hxRS6P3h
-	 lsMMe6Y7yMErEwhH75mLNkFePdMeZBLJJVz/OoiIgLOzus5pPg36DXytzceZ7Y4RTkA6b
-	 uABWQ7x5iBEysUWAPEOG4P42SRsF1bsn0P13wE6dvzAdEj0HOnlEN8s6pOtag5LKxMg==
+	t=1798678828;
+	b=h/umowez+7Ymjn4Izkw3aMbA6HxUtzu1uzbbIAsk0oYqC2S0u0DoxXbE5zjIoa/mg1ve
+	 TFpW04mt0La/UyYKH0Dihru9QKAmbRhkeLnld+8A5cHPlNRARRFbBvYER5b+laVNVmyEh
+	 X2keSt1zJUTR2Nl2dfwgh4Te3okPEjYp5gawq0toZ4IdFGTzaarl5A/eIjykko4Qlvb6X
+	 uXw88EmwMMdZ9Ji8zp28ky7d+A3ptUTZBJIegAEZ/UvB/8aT/X7HHY2dovyL/3nkTC/tW
+	 Ir/vYtcsTMSej3nr/O4UUj5oFqR7MSbItvxkOqhc/awL6osZS/UBqQNmXQMev8SLfew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798678734;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798678828;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6bWgWBG7J4xiE4WicB0GtM+qa06TLKBKW1LsxlF0v54=;
-	b=VfDAMRfC0NlgYYWq1mSdsBvpntLqDdwHc5CgRBsaCYo/TWSVI53QcK/aeFWyHMosHfkG
-	 BBivHQCrhLQSnSvaMUZXsZDgRq7gbJX7OI+b1sv7M9JQk/xmmhl0/idGF2UeVxECX9FoS
-	 1QSsUTCkk7nD/8vqwQukhcvADr0PZU9ZvJLXEW5teoPwRxURGepDMiGl+opkgezhortJF
-	 3YKP7dbLaPas7vucACM/e7PE2k+X4EBNzMUdYxXZ2CwJvziR3hD1bGLgIN2s6ODkCp30y
-	 5p4xAmBeQnsmcEJwxkE0ZP58EIf6pZkMJpn/T/AS3DOoDH0v6J8ZEFmgkJxsb/hQDMw==
+	bh=TLBuF6ndfiZXTte1Rsr1tbmcx9VP7uFFZXGrtFa2ALg=;
+	b=wIXtrrqKxBpUwtlyC3InrQG9FBC6xRxa0i9p6qfCcSPjXeJeM++OWMOhgJOx/ZOKe/ki
+	 Ya5xv9xtb+znpljTVdOSru9GqUg3BSaeQXfG9HnnkyowQhXsDL352WW+RQtYOQ0ygl5O6
+	 qjukkZF8zU/38DNy2gPyPJxPmVPjuBq7RF6Vjpyv1FX2+vGmwywY7QP/7lE8NjaF1mxma
+	 gQtqoUbAZ42VQdsPlJO6isNayu44L9frRy46gQftqEWYSaW/Xu54xPB7l9+p+5cyia+cJ
+	 JFa0Qhiez0OHSLwtF/uGCwwsK+Tp115SnX1Ht9zJfWkVj7pwTWqIQODLFjNVWnJG8cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b8gUBBuP;
-	arc=none smtp.remote-ip=209.85.219.46
-Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YcRmZhKP;
+	arc=none smtp.remote-ip=209.85.219.51
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5C42606A31F
-	for <linux-bluetooth@vger.kernel.org>; Thu, 31 Dec 2026 00:58:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5C42606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CEF9606A31F
+	for <linux-bluetooth@vger.kernel.org>; Thu, 31 Dec 2026 01:00:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CEF9606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b8gUBBuP
-Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-926556efd5eso97097156d6.2
-        for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 16:58:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YcRmZhKP
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-92679414c12so36062396d6.1
+        for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 17:00:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798678733; x=1799283533; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798678827; x=1799283627; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6bWgWBG7J4xiE4WicB0GtM+qa06TLKBKW1LsxlF0v54=;
-        b=b8gUBBuPSILpi6YVBQKNsT0dlrfy/DIO6LT/U6GSNrWJLRnSOJEWwELLvqjGwBBhna
-         rfHtOHXJL/4s/ihjDTtMra47MTNLdawLq9xsX9CnajKsdHVwbzceVK13BHpZ5/MMWqzd
-         Dxg9IbPtmPTb9sck+Qqupo+lKxgrWtqfchd1LeitXxzH7nAbCuLVTol0g+kiReXChU90
-         xOzDCZp25aXQIN0HBsKU8tT/CSl5wi2WdIKNB0j5AzHGM7fEi4zActu4azQFeseIX4aW
-         dS8O1G+WFyb+bRBfQYIfN+RfYgYJb/b97k30xyGHjliWvRKf1tuCVijjmqfbE/aa+sil
-         j8tg==
+        bh=TLBuF6ndfiZXTte1Rsr1tbmcx9VP7uFFZXGrtFa2ALg=;
+        b=YcRmZhKPqLhnGcVD60ktTzoOS4vqDOC1nHPxjgGMXPqBmLW1IRRnqxLn43sHYlNgJi
+         TCTFyjtiqg8igW7zeoMDRlftXuBut/qLl3iE0pZNfcM36DcYb08xb+A1iwYNLVF9mzc3
+         Yo1DDI76Jw0D0mffGlQiPv1VHnSBTtgzDWVDwP5eOjsb5KwsdrxJLjLe06gCDwEFbZRH
+         b3WjUYbYdYzCVjFVk7e7fqTGAajZ27T4M9Jv5xxIQ6m8sYDC7EIXMQyOA+K5CEYgZDD1
+         A8FWCNI2zMcKQw+DSf4QfEfcu6ilYzS/YwRdrcUZ3sanInp1Vlg7CoRNaEt+JPcrJMSl
+         O8gg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798678733; x=1799283533;
+        d=1e100.net; s=20260707; t=1798678827; x=1799283627;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6bWgWBG7J4xiE4WicB0GtM+qa06TLKBKW1LsxlF0v54=;
-        b=UzvD+ZfRLmJ8Nl2WDpdsouYRJjaSFYQ7RhewjzlxMu8bBtex14K233w7DccdDUGqRq
-         W+kM8GwuPIuoDE2ZiL6gwRHwAtL9KUm2khO6NM7AQKvA9irDzGtNC9CvAoEPDcYb1oe/
-         rqyIswvQevBlt3qplG74JaugIe5mM13O63lI0WhwuVr55Q0wcwPU04rL9lhXCUGCwfMl
-         NGq4M2DItdubSxL0ZMzHmVt5m+TWPOvP1oW9QdxxJA7+DYLHGRfDK42GBAGqVXIc2PPZ
-         pct2WtUiylpQQgBkDt8/ruhQ9tuib3UWEiO7SOeX5ReCXDxaLHHWVR4aKCHg4AprJ4o9
-         vLSA==
-X-Forwarded-Encrypted: i=1; AL+hErEHOGMvoxkVC5XlXriUNs651ClnC4kh6H0foIxvdD8fPfLZaWvL5OYXY9NlnpArDTo1raxqIGGWqINPKykYSpE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFdEe1O45KeR+nwcI4l97x8sNXSaFvpYMQWUZu8YlsLfFDthyCB
-	Wat+MirXqwGKtBq/OO+04fHfHMfXLUw9o6MuKuDFrPysIAEWpUs3HAI6
-X-Gm-Gg: AZFdTZe12qur5UvEghqKkVLvh7VkA/mFeNkIejJ9fs2CXbFYJms80fSkiAZ7J9VVu2G
-	P2phOYBZT+ANaV3NXRyiCVKX99RvlLu1iTUN0aHUdyM1kd7U1eFItE/Qfm6N5yQ8m0ep4wOCT/4
-	acq8BWG3tSCGoVBcjOStv1MKDbZ98aQbE5pKzcwiMnsbNaBmdWahfNj1LCq/I1hlabB9T8E+TxL
-	FH5e27oJoV4RBlFfR0/Ic0+gFKiFVYCSGWBwu7gNSgkzE13Aofy8UzAWauPRw6HqWMitqD2U/bs
-	95wZd1reNbuPTw6wa3Wk9po7FeUPW/BxmZjIn3pAdnwGk60yMgR8lN/lwqIOB+OKTAUquUMke3I
-	396I/Q2hs1km0XP/zR19Yy/VYB/1MRvs6m0LcHXd/zpDsPdF4giG60k71ka9or7tOfJfgd9HZqJ
-	jh/DPQvrawg6So77YePTe14RU5ZqEBlBTORmORDx+RQdBeKCUYpidDmORzlKAZKJTjU43dmP/28
-	Ecl9753kB3ttHQhyyhw+M4eQs9gRX+NyCUy16JBUXranbOkzj4v0ueLfD94JDGNhxD3PQn1wFxK
-	MVXrvuHq8Ep3Tx7RENSZt+s7+qRHw7fpvDQm5V5hOogOR+NqkURTvkb5KaLCVhrAy7FUSI7QWlQ
-	345epGV0MaEvyb5Y+H0Yz7ke+KjaQaBM1C9gHOglAMGIUxuo=
-X-Received: by 2002:a05:6214:4a88:b0:926:56de:3f5f with SMTP id 6a1803df08f44-92656de405emr395905116d6.29.1798678732854;
-        Wed, 30 Dec 2026 16:58:52 -0800 (PST)
+        bh=TLBuF6ndfiZXTte1Rsr1tbmcx9VP7uFFZXGrtFa2ALg=;
+        b=QRu38CInEld6SM0TqPeBpqhq2/0O3h4qoaDRw+u9lJR7Ng21tLVN73LA8MCVQqDPDE
+         N4X3ArEiHAjGbY9Hi0u4qmh897CT2i3hPfiQNx28NR+fIeqNJSTe1DL+WfVleEH+NcSX
+         nzluYRBljVdUXyrNLR/K6UsrLk9UOXMd/XNDUweYHmUSa0NzO2n//Q81tp2Bqx+r0rvV
+         tIbPjU4LGYEIhg/nMMWJhfgB71L5q411tXIhlxjqk+gt4mp8JOxYO7jl5sO1HqEsXzwE
+         JH5aEFkrPv7ivFNn5nEuLYpnvijnm1snj5gk4b5w+PYpRlHnA4xsFGsLfZYqOM4IiTUd
+         zhLQ==
+X-Forwarded-Encrypted: i=1; AL+hErFQ3/DqPXwZrKOFGLPyODDVh6AI4qwEoGddHlTydz6SQe13DLC+mgeGkRjHq6IqA1VwEgl00pJcoZrjz12jZtA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFkOC6IWeydIxKzO+QavEr+Y4njHwxxurkOltcsVDmQ8X3Mn36v
+	sVZop7cUXBB8HMjjKMoVKAOFH6bfX3UGwTUo2vdSARsa+ffICfjXpZR7
+X-Gm-Gg: AZFdTZf/a8hOebQKV3YaI/81V74M8o9qRUqaSPx9ilBLAB2XJhzir4XmcQ6Jn38dZPT
+	NgPgrZH9OCvybG0oef577CooSmI4ykIzaEAv+Qv01UP4R6r+vByftQdtk213URcVLrWDXKIeqSW
+	t1Zdsy8gQ36bj8+bvafL3PwfZbJQaFkDEePFGq3HqDc5VIJ/pdE60/9Oyegdk70TP7IyIwpqSgg
+	RYXn65K+5SoMqZ0wzCSvlxEiSIwT0Ntub059mjJjegOKnOZUfCDzfZJRu31DSpvxMsVjAWgrUdT
+	Fr58mP1Q/aP3zhUCTwz0cGnS49tne3EOxQ+SAiCBrovIeMG+KvWwCqr8BTA0wgoZdD0HE4xFS+T
+	SjTBf6XSPj1ik2EPQWv1WixYCwCBKulKnq2hlPo26AMd6PnMGk7wLiDGmmzEdk7yeC6X8+Zyfqq
+	AXAWpOL74Fa1n7kM1yLjo11zQTGLz2zaLL7HGxPRzYIMC1PcGz5XpDp3UZ2CuTC04W5GxjE6Sgp
+	ME6AquBLt3vZz6uxVlcdr5TgmU2rcd/mC9QMI80FGLaPPSMfpodSl74V1W4AGNUsMWOhcD9Nx5t
+	+OrjA/be22fEMdTGBAOIP5NIYTtzWdEBH767dViS8XNKIJmL8Q8Jr1dS9ni1gQyEknUoc3aIk33
+	6z1+zoWnFDz1Gr1CpQbWB+tEGYg/PJTQ0f2yLxJS2u84RTdc=
+X-Received: by 2002:ad4:5d6a:0:b0:926:4a0a:95f6 with SMTP id 6a1803df08f44-9264a0a99d9mr509154366d6.37.1798678827114;
+        Wed, 30 Dec 2026 17:00:27 -0800 (PST)
 Received: from nagaette.mynetworksettings.com (pool-108-39-211-138.pitbpa.fios.verizon.net. [108.39.211.138])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92479c8e698sm285674606d6.39.2026.12.30.16.58.51
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-926608ba563sm165107266d6.11.2026.12.30.17.00.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 16:58:52 -0800 (PST)
+        Wed, 30 Dec 2026 17:00:26 -0800 (PST)
 From: Zero_Chaos <sidhayn@gmail.com>
-To: enghitalo@gmail.com
+To: zzzccc427@gmail.com
 Cc: marcel@holtmann.org,
 	luiz.dentz@gmail.com,
 	linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 3/6] Bluetooth: hci_event: Disconnect links that complete while being aborted
-Date: Wed, 30 Dec 2026 19:58:51 -0500
-Message-ID: <20261231005851.3571737-1-sidhayn@gmail.com>
+	linux-kernel@vger.kernel.org,
+	baijiaju1990@gmail.com,
+	jjzuming@gmail.com
+Subject: Re: [PATCH v3] Bluetooth: MGMT: Serialize power-on with power-off completion
+Date: Wed, 30 Dec 2026 20:00:27 -0500
+Message-ID: <20261231010027.3572018-1-sidhayn@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261008222616.2780570-4-enghitalo@gmail.com>
-References: <20261008222616.2780570-1-enghitalo@gmail.com> <20261008222616.2780570-4-enghitalo@gmail.com>
+In-Reply-To: <pm-bluetooth-objects-candidate-0063-v15-e728a3f8014489975c69@gmail.com>
+References: <pm-bluetooth-objects-candidate-0063-v15-e728a3f8014489975c69@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -104,88 +106,82 @@ Content-Transfer-Encoding: 8bit
 
 Hi,
 
-I hit this bug with LE on real hardware, reproduced it in a VM with an
-emulated controller, and tested this patch there. It fixes the cases I saw
-on the hardware. One similar case is left, an LE connect that runs into
-conn_timeout; a change for it is below.
+I hit this bug on real hardware, reproduced it in a VM with an emulated
+controller, and tested v3 there. It fixes the bug, but with more than one
+CPU it makes one mgmt-tester test time out. The CI did not see that, because
+test-runner starts its VM with one CPU.
 
-On real hardware: I found the bug in btmon captures of a scanner that makes
-many short LE connections, on an unpatched 7.3.10 with several USB
-adapters. LE Create Connection Cancel was answered with Command Disallowed
-16 times, always just after a successful LE Connection Complete. The kernel
-never reported or disconnected any of those 16 links. 12 were still up at
-the next HCI Reset, up to 11 s later; the controller reported the end of
-the other 4.
+On real hardware, an MT7925 (btusb) with an unpatched 7.3.10: Set Powered
+(on), sent right after the reply to Set Powered (off), is answered with
+Success at once, without Powered in the settings. The controller stays off.
+This was 1 of 1697 power cycles:
 
-In the VM: I reproduced it with hci_vhci and btvirt, and a proxy that holds
-LE Enhanced Connection Complete back until the cancel arrives. The kernels
-are bluetooth-next at 0c7c851510a2, without and with your patch 3 (alone,
-not the rest of the series):
+  @ MGMT Event: Command Complete  Set Powered      Success      51.474293
+  @ MGMT Command: Set Powered     Enabled                       51.474601
+  @ MGMT Event: Command Complete  Set Powered      Success      51.474627
+  @ MGMT Command: Start Discovery                               51.475111
+  @ MGMT Event: Command Complete  Start Discovery  Not Powered  51.475114
 
-                               without     patch 3      patch 3 and
-                                                        change below
-  L2CAP socket closed
-  while connecting             left up     disconnected  disconnected
-  Remove Device while
-  auto-connecting              left up     disconnected  disconnected
-  conn_timeout (20 s)          left up     left up       disconnected
-  cancelled in time            ok          ok            ok
+In the VM: for the race I used one CPU, hci_vhci and btvirt, on bluetooth-next
+0c7c851510a2 with usleep_range(1000, 1100) added to vhci_close_dev() and
+kmalloc-96 allocations between the two commands:
 
-Each was run at least twice, always with the same result.
+  without v3   209 of 10000 power cycles leave the controller off
+  with v3        0 of 10000
 
-The timeout case: when hci_le_create_conn_sync() gets -ETIMEDOUT it calls
-hci_le_connect_cancel_sync(), which sets HCI_CONN_CANCEL but no
-abort_reason. So the connection takes the handle, and
-create_le_conn_complete() deletes it without a disconnect.
+3000 more cycles of v3 with KASAN, lockdep and kmemleak reported nothing.
 
-The change below, on top of patch 3, disconnects the link in that case too.
-It also removes the hci_conn_drop() for HCI_CONN_CANCEL.
-create_le_conn_complete() drops the same reference, and with an earlier
-version that kept the call I once got the WARN_ON(refcnt < 0) in
-hci_conn_timeout().
+The problem is mgmt-tester (BlueZ 5.88, 515 tests):
 
-With both changes, KASAN, lockdep and kmemleak report nothing in 12 runs
-of the three cases. l2cap-tester, smp-tester, sco-tester, iso-tester and
-mgmt-tester (BlueZ 5.88) give the same results as without them; "L2CAP
-BR/EDR Client SSP - Success 2" and "ISO Connect - Reject" fail either way.
+                       1 CPU     2 CPUs      4 CPUs
+  without v3           passed    passed      passed
+  with v3              passed    timed out   timed out
+  with v3, changed     passed    passed      passed      (see below)
+
+With v3 it is always "Remove Device - Success 3", and the run stops there. To
+reproduce it: tools/test-runner -o -smp -o 4 -k bzImage -- tools/mgmt-tester
+
+The test sends Add Device and then Set Powered (on) to a controller that is
+already on. Add Device makes the kernel send Write Scan Enable. With more than
+one CPU that request has already started when Set Powered arrives, and
+set_powered() now waits for it to finish in hci_req_sync_lock():
+
+  [<0>] set_powered+0x67/0xd0
+  [<0>] hci_sock_sendmsg+0x5cd/0xae0
+  [<0>] sock_write_iter+0x190/0x1a0
+
+mgmt-tester is also the emulated controller, so it cannot answer Write Scan
+Enable while it is blocked, and that command times out after 2 s:
+
+  @ MGMT Command: Add Device                             36.464619
+  @ MGMT Command: Set Powered                            36.464640
+  < HCI Command: Write Scan Enable                       36.464640
+  @ MGMT Event: Command Complete    Set Powered          38.481985
+
+A real controller would answer, but the caller would still be blocked in
+sendmsg() until the running request is done, even if the controller is
+already on. bluetoothd sends its mgmt commands from its main loop.
+
+I had written a fix before I found yours. It keeps a reference to the
+command while set_powered_sync() works on it, so that nothing can be
+allocated at its address, and returns -ECANCELED if the command was answered
+meanwhile. No lock is needed in set_powered(). It does not cover a power off
+that is still queued when something else closes the device, which your
+dequeue and opcode check do.
+
+So I also tested the two combined: v3 with that reference instead of the
+hci_req_sync_lock() in set_powered(). 0 of 10000 power cycles fail, and
+mgmt-tester passes, as in the table. KASAN, lockdep and kmemleak report
+nothing for 3000 power cycles, nor do KASAN and lockdep for mgmt-tester.
 
 So the bug is confirmed on real hardware, and the fixes in the VM only: I
-have not yet run a patched kernel with the real adapters. I have not tested
-the rest of the series either.
+have not yet run a patched kernel with the real adapter.
 
-Would you like to add this to a v4? I can also send it as a separate patch,
-or send the reproducer.
+Would you like to use that combination for a v4? I can send the change on
+top of v3, and the reproducer.
 
-An AI assistant assisted me with the analysis, the change, the tests and
-this mail. I have read and reviewed all of it.
+An AI assistant assisted me with the analysis, the tests and this mail. I
+have read and reviewed all of it.
 
 Thanks,
 Zero_Chaos
-
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -6583,15 +6583,20 @@
- 	 * hci_conn_failed function which is triggered by the HCI
- 	 * request completion callbacks used for connecting.
- 	 */
--	if (status || hci_conn_complete_set_handle(conn, handle))
-+	if (status)
- 		goto unlock;
- 
--	/* Drop the connection if it has been aborted */
--	if (test_bit(HCI_CONN_CANCEL, conn->flags)) {
--		hci_conn_drop(conn);
-+	/* A connect attempt that timed out is cancelled without an abort
-+	 * reason, and create_le_conn_complete() then deletes the connection.
-+	 */
-+	if (test_bit(HCI_CONN_CANCEL, conn->flags) && !conn->abort_reason) {
-+		hci_disconnect_unused(hdev, handle, HCI_ERROR_REMOTE_USER_TERM);
- 		goto unlock;
- 	}
- 
-+	if (hci_conn_complete_set_handle(conn, handle))
-+		goto unlock;
-+
- 	if (conn->dst_type == ADDR_LE_DEV_PUBLIC)
- 		addr_type = BDADDR_LE_PUBLIC;
- 	else
