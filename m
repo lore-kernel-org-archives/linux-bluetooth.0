@@ -1,90 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798710234;
-	b=Fx/x0244hbiWRhPDxxn1x3Kbm/bLc7oGnAoRISnPosP8Puie9NNAugg/3VuPaUNicM0t
-	 E4MPd92BtXEkCQry6SVy3HB2044PwsNgYIt89TAj4COR+v9dWD4VrRX1PLI3IM0roAoU3
-	 kUzpO6/LC5wqpJiIvBoiiDAF8+i64JuKj89VykRXXIW1Rr/ZuIEkK3hsbjmfSVAW4pGnW
-	 FVFwTh1WVQr24geCWKHWqleDU+qnjUnxdd/vWse17Z17zFM7RURa8u5tlen1YlEeuKPSP
-	 mpQwIXUtEboWhUEgbU2o+TcNuee0He4cferXvCaOOAonTEIQ/W8dH7hAq1A4u/PZs2g==
+	t=1798710525;
+	b=KnnU1AUKT6XTBEmH+JlhOiT/L3eFGZ/MMNDU1pz84PytplWWHJ4wg+lAmqlbuqiN1e6u
+	 Jt1koLKsoIXYfzb/tN9bI/QF6h2zfjpYlt2DAmf2zbIZaMFW5/JfzlQEKnxcgFQ145wHN
+	 UB0pixGMU0SnzBOVxUSuG9HtLFNUB1yjMcOf9OuRRbzYvpJB3aIao4gSK/wTqngdGTdGP
+	 FAFi74xoaFyqp2MBCOVtx+aZTK1oe2X0Ty0tyGqaORFdaMz8Dxaaeq1KxN3J2+7Dc5pm4
+	 hbM8lR+Pa959H5ynKKGX/XMIr+aXVMjqhkLXUEbUkqu70kFpMsddEtQSu3P3/YM2atg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798710234;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ljdl+JCyWeYcQfrEMSMaAEi5X8G4RyvRos6enfkWRFg=;
-	b=oweQ4hEJpfpWVJrfO0WQIg+L+YP78jNONPfALurZYvGTI5IhhBNB78fD0Nn0pl+OmdS0
-	 +IRbPqDS1GNyTZwXb5uzh/xyXwaMDI5JAW60xCNGL72WOd86T9oucHHpMJtbjKaYD8Wj5
-	 YWMev/Xw7c2u5U+aPkKVlsBADhf7d0TNEDafqDCmpiGg1RD9wDxnAIMn2y5I1pD+BwkjT
-	 YyTMyvWFtW8HEBh/gtGDIpzAW9esh0vuB/IgHyA+fNbyHwSvhGjYE1aOuishGToTHSzWs
-	 THJZ7mIboRtKorAIJmZxdjl4HjnRPGRPnIlkkZCfSrnOye368vlnXNB94vfOq0Xh91g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798710525;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=MtiBfB9KXJHVdsFfXmubhtcMTMJCQg4R3PuqnySPbxk=;
+	b=F2sndv7NPJhB3qAMcq85hnivHV2RioBcLCPzbU7Q9VCL2vQoJuxMEV1s80h9Tgw9WYv3
+	 kFTGZaaon1ZEMg8QomCxRCNEIWa1P36cUNdX8Mj1td3TGr+QT0UzoGoO2dpHIfRnSCJbp
+	 lZqh9tSKU8KBfroq2sGSO+Snn+wpordHIZHYyuuRZtgBWEhPPFLlhXymY21/Ua+BpGcxu
+	 rLlGFfzFZg3reMNr3F6TceghS7U/fIlEJxpkGxezqmR5++6IxM4VIOJRsFB57Su96iAo9
+	 1KX3F/XBZcjbxKc350pA/DEWba74LRMbpB90LDN/VVtBrBlyQpqmegbfF/wXp2aPH+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QF6Z1pqh;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=c7XAALR4;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C0F606A68A
-	for <linux-bluetooth@vger.kernel.org>; Thu, 31 Dec 2026 09:43:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0C0F606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20C15606A31F;
+	Thu, 31 Dec 2026 09:48:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20C15606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QF6Z1pqh
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so70836165e9.3
-        for <linux-bluetooth@vger.kernel.org>; Thu, 31 Dec 2026 01:43:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798710232; x=1799315032; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ljdl+JCyWeYcQfrEMSMaAEi5X8G4RyvRos6enfkWRFg=;
-        b=QF6Z1pqh5+Wxp58EKNYu5yiYIW6VaEf+F5frLOO8lXbL/vQbhPUchJTChNcKVGMMEJ
-         1KUWL6x5+4PIPdV5TswTqGZYhLniFiAP1ZFTQWXolftHJjsg5SNiOCAR70z5wSlVqS6N
-         SfEMUFyWjWSqtRLS/pODZM0g2pP4n9/Pad8p4rvMOdZCviGbv9MOBcvoFnHikVB+HpV5
-         MnfbrVxSpY2cz/WIDwXNOUX7a1/j0BPqwWsD+fnQXjSWmOS/dcL5QoeYNzjvllqXpAMq
-         m2mZ8I6BS7FNJyw50Zqxo4bmAt4j/KVbi3GzE8xOig0bhWduBZHrJ68u8x02fzx8LahS
-         H2kA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798710232; x=1799315032;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ljdl+JCyWeYcQfrEMSMaAEi5X8G4RyvRos6enfkWRFg=;
-        b=OIxo2al5Y5hms21jMnafvHx16TAhIdYjCsjRQ2Vn6Bqe7qm96jXiUJEuASh/3iR23d
-         7X4VRlMtqsmVk1ZqHvttUF4IYLiKf2ddaqq9djMcnjRXI4hxzT+b9qxmM9i+ki9/ry42
-         vSCe8w2X3Gdx1KZvVYKWthEbkF8GwAzC9yfG0OKLRFDft6pAU3J+YWY0XhkBSxrknqu9
-         LhM0vLf72hmb2/kA8oHYlYsRdH6hvOsd5nbQX7cJXFQQsd6loXVejVJHqakR7xa2fWwY
-         2h1uq8QMFuJiL8p9wh4KP8IOh4qzld8ddp14NymNnH2qYL2H0SvzftbbB6tHeCxCD2Rz
-         zcAA==
-X-Gm-Message-State: AB4q+uH/qFT8yXXOAxcRtab38+U3Vdho5piIzpiDq9rK97HP7Mg4+bdZ
-	vLN03ivdutCXapNaJof01RVbTvUs40CE3N0b5a/D5U70P6r2LmRtk/9pQW847lhb
-X-Gm-Gg: AZFdTZfdcfZzcK0W8fZghZbAcZLA6FOQPTqJClDOGCfTSkoT7bPNGj6U8JyF9mFi2XI
-	e37FWYXF3IEimosSO5qNfwmAXPHbnd0ChF+PKMQ16BMHIPRlBKY5E/sNyFyYZ8DKtQYblW3BdlD
-	F19Nxy0Dc2RdQZuUwbKhpyR5lKMoHmXMVtWy2WAKP6sTZO2lWVFXa1Eomm8sL4VivLkNgIhZccG
-	D95DQzQu512bGkXP6ZpWQUeU8V6gnX3Ns1LpQD4NIJieaCsRlpim1mVHGezvGhvL/5REh4ypHjQ
-	dfxTTrhMinD/cTtGXM0dbOa3pFheIixR/XFU3fSONjNA7gXJRYl2cSLgCpyNMVU+GMWjsw1L5ny
-	jRdmSZiDF5RS2xusmZJmyvji7l7/3xOz+EHNjR70Q3LcngIPgOAtrfi9xYE3XYyDEHzdBVFPV3H
-	Qe7QR/PNuU4H5Of7pMYExLkKUrOvwVVT1epXvIuvHnCCrZXQXHIwWo/HWjQOrLL3H/bNPQLMSV4
-	u5MTLSJ6G1mh//Sejo7JC9kyU4lWkFjwcmBQryeLmRy4CHJmPv4lf1wospeMM5Kz267P/0KKoeE
-	N2Xy3ov3GKyo+i7sNJqLcGdEk68n/mApHHGP55TMwQupnOM3Ll9Ef3KdpUDJmS3MFBursMA2H6v
-	Xr5pouTxJJWPoP7+14UKEvA==
-X-Received: by 2002:a05:600c:3e85:b0:4bb:56bb:1196 with SMTP id 5b1f17b1804b1-4bdcf8cf2e5mr465411145e9.23.1798710232036;
-        Thu, 31 Dec 2026 01:43:52 -0800 (PST)
-Received: from ideapad-amd-linux ([80.117.238.158])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effa7a9f11sm55251394f8f.15.2026.12.31.01.43.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 01:43:51 -0800 (PST)
-From: Jacopo Labardi <jacopolabardi@gmail.com>
-To: linux-bluetooth@vger.kernel.org
-Cc: marcel@holtmann.org,
-	luiz.dentz@gmail.com,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH bluetooth-next] Bluetooth: SCO: Allow a 12 ms first attempt for transparent eSCO
-Date: Thu, 31 Dec 2026 10:43:40 +0100
-Message-ID: <20261231094340.146050-1-jacopolabardi@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=c7XAALR4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Mt
+	iBfB9KXJHVdsFfXmubhtcMTMJCQg4R3PuqnySPbxk=; b=c7XAALR4sIxoWwpO4q
+	dCgDwebpSTz1ru6+orkYzBWLUKQcfd88x9W8E4oVuenM3534eQJmLQr+L/EcuGRi
+	WjicDReWYHqs798ii85Tdxct7fHT9q1AuU6wqCd1M9cIcd+E9xf0iG1hoLqTrOAd
+	+6RAdkwAB7y5urN+LV18oqzrQ=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgDnr0rxJDZrWb_DPA--.20661S2;
+	Thu, 31 Dec 2026 17:48:34 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net] Bluetooth: hci_sync: order req_rsp and req_result before req_status
+Date: Thu, 31 Dec 2026 17:48:33 +0800
+Message-ID: <20261231094833.2932921-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -95,275 +62,99 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgDnr0rxJDZrWb_DPA--.20661S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCr48GF1DKFyDCw13JrW5ZFb_yoWrJr1xpr
+	Z8ZF4Yyry8Xa1IqF9Fya1IvF95Wa1IyrZrAr9aq397Aa17tw1Yyw18KFy2vF98CrZ5Zr4U
+	XFWjqFs09a48W3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jgvtAUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC+BKtQWs2JPJ-1wAA3l
 
-Some peers reject the usual transparent eSCO settings for a negotiated
-speech codec. On AirPods Pro 3 with HFP codec ID 256, enhanced setup
-at 13 and 8 ms returned completion status 0x20. A separate comparison
-with Setup Synchronous Connection (0x0428) failed at 13 ms and
-succeeded at 12 ms.
+hci_cmd_sync_complete() sets hdev->req_status to HCI_REQ_DONE before
+storing hdev->req_rsp, and takes hci_dev_lock() in between.  If the
+waiter in __hci_cmd_sync_sk() wakes early and observes HCI_REQ_DONE, it
+can read a stale or NULL req_rsp, clear req_status, and return -ENODATA
+while hci_cmd_sync_complete() subsequently writes a leaked skb into
+hdev->req_rsp for the next command to consume or drop.
 
-Let the audio gateway request a per-socket preference before connect().
-It knows which codec was negotiated. The kernel selects the HCI command
-and owns the retry state. Avoid inferring the codec from transparent
-transport or matching specific devices in the kernel.
+In addition, neither completion nor cancellation publishes req_status
+with release semantics paired with acquire semantics in
+__hci_cmd_sync_sk(), allowing weakly ordered CPUs to observe
+HCI_REQ_DONE or HCI_REQ_CANCELED before req_result and req_rsp.
 
-Use a u32 at SOL_SCO with SCO_SETUP_PREFERENCE. Zero selects the usual
-policy. SCO_SETUP_T2_12MS requests one attempt with the T2 packet type
-and retransmission effort but Max_Latency set to 12 ms. Read back the
-requested policy, not the negotiated link parameters.
+Free hdev->req_skb and store hdev->req_rsp and hdev->req_result before
+publishing HCI_REQ_DONE via smp_store_release().  Use
+smp_store_release() for HCI_REQ_CANCELED in both cancel helpers and
+pair them with smp_load_acquire() in __hci_cmd_sync_sk().
 
-Limit this to outgoing transparent 16-bit eSCO over HCI. Skip the hint
-if the command or either side's 2-Mbit support is unavailable. Leave
-the ordinary attempt index untouched so a retryable completion can
-still use the full standard table. A command status error can instead
-reach userspace directly.
+Found by LLM-assisted static analysis.
+Stress-tested in QEMU via /dev/vhci (KASAN + PROVE_LOCKING, 0 warnings);
+not tested on real hardware.
 
-With an earlier prototype, command-to-completion times on one setup
-were 354.0 and 625.7 ms with the preference, versus 3207.8 and 3047.7
-ms when tried last. These are setup times, not acoustic latency.
-The RFC itself was tested with a virtual HCI controller. All 79
-control cases and 33 additional cases passed, including rejection,
-exhaustion and unavailable capabilities.
-
-This RFC builds on "Bluetooth: hci_conn: Stop retrying exhausted eSCO
-settings" applied to bluetooth-next. Is a named preference at SOL_SCO
-appropriate, or would an existing option be a better fit? Option 3
-is provisional. No userspace ABI allocation is assumed.
-
-Automated code generation assisted with adapting the prototype,
-writing virtual controller tests and drafting this explanation.
-
-Signed-off-by: Jacopo Labardi <jacopolabardi@gmail.com>
+Fixes: 6a98e3836fa2 ("Bluetooth: Add helper for serialized HCI command execution")
+Fixes: cba6b758711c ("Bluetooth: hci_sync: Make use of hci_cmd_sync_queue set 2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Junlin Li <junlin_0118@163.com>
 ---
- include/net/bluetooth/hci_core.h |  3 ++-
- include/net/bluetooth/sco.h      |  5 ++++
- net/bluetooth/hci_conn.c         | 31 +++++++++++++++++++++----
- net/bluetooth/sco.c              | 39 +++++++++++++++++++++++++++++++-
- 4 files changed, 71 insertions(+), 7 deletions(-)
+ net/bluetooth/hci_sync.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
-index c3acafaae..9277ea25e 100644
---- a/include/net/bluetooth/hci_core.h
-+++ b/include/net/bluetooth/hci_core.h
-@@ -852,6 +852,7 @@ struct hci_conn {
- 	struct hci_link *link;
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index 9213e3ef9f26..3340969b5f49 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -28,9 +28,6 @@ static void hci_cmd_sync_complete(struct hci_dev *hdev, u8 result, u16 opcode,
+ 	if (READ_ONCE(hdev->req_status) != HCI_REQ_PEND)
+ 		return;
  
- 	struct bt_codec codec;
-+	bool sco_t2_12ms;
- 
- 	void (*connect_cfm_cb)	(struct hci_conn *conn, u8 status);
- 	void (*security_cfm_cb)	(struct hci_conn *conn, u8 status);
-@@ -1687,7 +1688,7 @@ struct hci_conn *hci_connect_acl(struct hci_dev *hdev, bdaddr_t *dst,
- 				 enum conn_reasons conn_reason, u16 timeout);
- struct hci_conn *hci_connect_sco(struct hci_dev *hdev, int type, bdaddr_t *dst,
- 				 __u16 setting, struct bt_codec *codec,
--				 u16 timeout);
-+				 bool t2_12ms, u16 timeout);
- struct hci_conn *hci_bind_cis(struct hci_dev *hdev, bdaddr_t *dst,
- 			      __u8 dst_type, struct bt_iso_qos_ext *qos,
- 			      u16 timeout);
-diff --git a/include/net/bluetooth/sco.h b/include/net/bluetooth/sco.h
-index 214409527..982a8312b 100644
---- a/include/net/bluetooth/sco.h
-+++ b/include/net/bluetooth/sco.h
-@@ -43,4 +43,9 @@ struct sco_conninfo {
- 	__u8  dev_class[3];
- };
- 
-+/* Outgoing setup preference (__u32), set before connect(). */
-+#define SCO_SETUP_PREFERENCE	0x03
-+#define SCO_SETUP_DEFAULT	0
-+#define SCO_SETUP_T2_12MS	1
-+
- #endif /* __SCO_H */
-diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
-index 47bffb3b7..eb86e12f9 100644
---- a/net/bluetooth/hci_conn.c
-+++ b/net/bluetooth/hci_conn.c
-@@ -417,7 +417,8 @@ static int hci_enhanced_setup_sync(struct hci_dev *hdev, void *data)
- 	return -EINVAL;
- }
- 
--static bool hci_setup_sync_conn(struct hci_conn *conn, __u16 handle)
-+static bool hci_setup_sync_conn(struct hci_conn *conn, __u16 handle,
-+				bool direct)
- {
- 	struct hci_dev *hdev = conn->hdev;
- 	struct hci_cp_setup_sync_conn cp;
-@@ -428,7 +429,8 @@ static bool hci_setup_sync_conn(struct hci_conn *conn, __u16 handle)
- 	conn->state = BT_CONNECT;
- 	conn->out = true;
- 
--	conn->attempt++;
-+	if (!direct)
-+		conn->attempt++;
- 
- 	cp.handle   = cpu_to_le16(handle);
- 
-@@ -438,6 +440,10 @@ static bool hci_setup_sync_conn(struct hci_conn *conn, __u16 handle)
- 
- 	switch (conn->setting & SCO_AIRMODE_MASK) {
- 	case SCO_AIRMODE_TRANSP:
-+		if (direct) {
-+			param = &esco_param_msbc[0];
-+			break;
-+		}
- 		if (!find_next_esco_param(conn, esco_param_msbc,
- 					  ARRAY_SIZE(esco_param_msbc)))
- 			return false;
-@@ -461,7 +467,7 @@ static bool hci_setup_sync_conn(struct hci_conn *conn, __u16 handle)
- 
- 	cp.retrans_effort = param->retrans_effort;
- 	cp.pkt_type = __cpu_to_le16(param->pkt_type);
--	cp.max_latency = __cpu_to_le16(param->max_latency);
-+	cp.max_latency = cpu_to_le16(direct ? 12 : param->max_latency);
- 
- 	if (hci_send_cmd(hdev, HCI_OP_SETUP_SYNC_CONN, sizeof(cp), &cp) < 0)
- 		return false;
-@@ -483,6 +489,16 @@ bool hci_setup_sync(struct hci_conn *conn, __u16 handle)
- 	int result;
- 	struct conn_handle_t *conn_handle;
- 
-+	/* Consume the hint once without advancing the normal T2/T1 index. */
-+	if (conn->sco_t2_12ms) {
-+		conn->sco_t2_12ms = false;
-+		if (conn->parent && (conn->hdev->commands[16] & 0x08) &&
-+		    lmp_esco_2m_capable(conn->hdev) &&
-+		    lmp_esco_2m_capable(conn->parent) &&
-+		    hci_setup_sync_conn(conn, handle, true))
-+			return true;
-+	}
-+
- 	if (enhanced_sync_conn_capable(conn->hdev)) {
- 		unsigned int count;
- 
-@@ -517,7 +533,7 @@ bool hci_setup_sync(struct hci_conn *conn, __u16 handle)
- 		return result == 0;
+-	hdev->req_result = result;
+-	WRITE_ONCE(hdev->req_status, HCI_REQ_DONE);
+-
+ 	/* Free the request command so it is not used as response */
+ 	hci_dev_lock(hdev);
+ 	kfree_skb(hdev->req_skb);
+@@ -47,6 +44,10 @@ static void hci_cmd_sync_complete(struct hci_dev *hdev, u8 result, u16 opcode,
+ 		hdev->req_rsp = skb_get(skb);
  	}
  
--	return hci_setup_sync_conn(conn, handle);
-+	return hci_setup_sync_conn(conn, handle, false);
++	hdev->req_result = result;
++	/* Order req_rsp and req_result before publishing HCI_REQ_DONE. */
++	smp_store_release(&hdev->req_status, HCI_REQ_DONE);
++
+ 	wake_up_interruptible(&hdev->req_wait_q);
  }
  
- struct le_conn_update_data {
-@@ -1955,7 +1971,7 @@ static struct hci_link *hci_conn_link(struct hci_conn *parent,
+@@ -182,7 +183,8 @@ struct sk_buff *__hci_cmd_sync_sk(struct hci_dev *hdev, u16 opcode, u32 plen,
+ 	if (err == -ERESTARTSYS)
+ 		return ERR_PTR(-EINTR);
  
- struct hci_conn *hci_connect_sco(struct hci_dev *hdev, int type, bdaddr_t *dst,
- 				 __u16 setting, struct bt_codec *codec,
--				 u16 timeout)
-+				 bool t2_12ms, u16 timeout)
- {
- 	struct hci_conn *acl;
- 	struct hci_conn *sco;
-@@ -1967,6 +1983,10 @@ struct hci_conn *hci_connect_sco(struct hci_dev *hdev, int type, bdaddr_t *dst,
- 		return acl;
- 
- 	sco = hci_conn_hash_lookup_ba(hdev, type, dst);
-+	if (sco && (t2_12ms || sco->sco_t2_12ms)) {
-+		hci_conn_drop(acl);
-+		return ERR_PTR(-EBUSY);
-+	}
- 	if (!sco) {
- 		sco = hci_conn_add_unset(hdev, type, dst, 0, HCI_ROLE_MASTER);
- 		if (IS_ERR(sco)) {
-@@ -1984,6 +2004,7 @@ struct hci_conn *hci_connect_sco(struct hci_dev *hdev, int type, bdaddr_t *dst,
- 
- 	sco->setting = setting;
- 	sco->codec = *codec;
-+	sco->sco_t2_12ms = t2_12ms;
- 
- 	if (acl->state == BT_CONNECTED &&
- 	    (sco->state == BT_OPEN || sco->state == BT_CLOSED)) {
-diff --git a/net/bluetooth/sco.c b/net/bluetooth/sco.c
-index b553f3ab5..372cb69dd 100644
---- a/net/bluetooth/sco.c
-+++ b/net/bluetooth/sco.c
-@@ -66,6 +66,7 @@ struct sco_pinfo {
- 	__u32		flags;
- 	__u16		setting;
- 	struct bt_codec codec;
-+	bool t2_12ms;
- 	struct sco_conn	*conn;
- 	struct delayed_work	timeout_work;
- };
-@@ -329,6 +330,7 @@ static int sco_connect(struct sock *sk)
- 	bdaddr_t src, dst;
- 	struct bt_codec codec;
- 	__u16 setting;
-+	bool t2_12ms;
- 	int err, type;
- 
- 	lock_sock(sk);
-@@ -336,6 +338,7 @@ static int sco_connect(struct sock *sk)
- 	bacpy(&dst, &sco_pi(sk)->dst);
- 	setting = sco_pi(sk)->setting;
- 	codec = sco_pi(sk)->codec;
-+	t2_12ms = sco_pi(sk)->t2_12ms;
- 	release_sock(sk);
- 
- 	BT_DBG("%pMR -> %pMR", &src, &dst);
-@@ -360,8 +363,14 @@ static int sco_connect(struct sock *sk)
+-	switch (READ_ONCE(hdev->req_status)) {
++	/* Pairs with smp_store_release() in complete and cancel paths. */
++	switch (smp_load_acquire(&hdev->req_status)) {
+ 	case HCI_REQ_DONE:
+ 		err = -bt_to_errno(hdev->req_result);
  		break;
+@@ -691,7 +693,8 @@ void hci_cmd_sync_cancel(struct hci_dev *hdev, int err)
+ 
+ 	if (READ_ONCE(hdev->req_status) == HCI_REQ_PEND) {
+ 		hdev->req_result = err;
+-		WRITE_ONCE(hdev->req_status, HCI_REQ_CANCELED);
++		/* Order req_result before publishing HCI_REQ_CANCELED. */
++		smp_store_release(&hdev->req_status, HCI_REQ_CANCELED);
+ 
+ 		queue_work(hdev->workqueue, &hdev->cmd_sync_cancel_work);
  	}
+@@ -712,7 +715,8 @@ void hci_cmd_sync_cancel_sync(struct hci_dev *hdev, int err)
+ 		 * propagated.
+ 		 */
+ 		hdev->req_result = err < 0 ? -err : err;
+-		WRITE_ONCE(hdev->req_status, HCI_REQ_CANCELED);
++		/* Order req_result before publishing HCI_REQ_CANCELED. */
++		smp_store_release(&hdev->req_status, HCI_REQ_CANCELED);
  
-+	if (t2_12ms && (type != ESCO_LINK || codec.data_path ||
-+			setting != BT_VOICE_TRANSPARENT_16BIT)) {
-+		err = -EOPNOTSUPP;
-+		goto unlock;
-+	}
-+
- 	hcon = hci_connect_sco(hdev, type, &dst,
--			       setting, &codec,
-+			       setting, &codec, t2_12ms,
- 			       READ_ONCE(sk->sk_sndtimeo));
- 	if (IS_ERR(hcon)) {
- 		err = PTR_ERR(hcon);
-@@ -1020,6 +1029,26 @@ static int sco_sock_setsockopt(struct socket *sock, int level, int optname,
- 		assign_bit(BT_SK_DEFER_SETUP, &bt_sk(sk)->flags, opt);
- 		break;
- 
-+	case SCO_SETUP_PREFERENCE:
-+		if (level != SOL_SCO) {
-+			err = -ENOPROTOOPT;
-+			break;
-+		}
-+		if (optlen != sizeof(opt) ||
-+		    (sk->sk_state != BT_OPEN && sk->sk_state != BT_BOUND)) {
-+			err = -EINVAL;
-+			break;
-+		}
-+		err = copy_safe_from_sockptr(&opt, sizeof(opt), optval, optlen);
-+		if (err)
-+			break;
-+		if (opt > SCO_SETUP_T2_12MS) {
-+			err = -EINVAL;
-+			break;
-+		}
-+		sco_pi(sk)->t2_12ms = opt;
-+		break;
-+
- 	case BT_VOICE:
- 		if (sk->sk_state != BT_OPEN && sk->sk_state != BT_BOUND &&
- 		    sk->sk_state != BT_CONNECT2) {
-@@ -1128,6 +1157,7 @@ static int sco_sock_getsockopt_old(struct socket *sock, int optname,
- 	struct sock *sk = sock->sk;
- 	struct sco_options opts;
- 	struct sco_conninfo cinfo;
-+	u32 pref;
- 	int err = 0;
- 	size_t len;
- 
-@@ -1138,6 +1168,13 @@ static int sco_sock_getsockopt_old(struct socket *sock, int optname,
- 	lock_sock(sk);
- 
- 	switch (optname) {
-+	case SCO_SETUP_PREFERENCE:
-+		pref = sco_pi(sk)->t2_12ms;
-+		len = min(len, sizeof(pref));
-+		if (copy_to_iter(&pref, len, &opt->iter_out) != len)
-+			err = -EFAULT;
-+		break;
-+
- 	case SCO_OPTIONS:
- 		if (sk->sk_state != BT_CONNECTED &&
- 		    !(sk->sk_state == BT_CONNECT2 &&
+ 		wake_up_interruptible(&hdev->req_wait_q);
+ 	}
+
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+-- 
+2.43.0
+
