@@ -1,88 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798723348;
-	b=KDHjx6wqjOngi5Ue3KxlEtW8L+hc11CM+rFC880FHjwWRPvnVHgCkV94ZabbOdKvzCx/
-	 85IwjoipBUEfipgThg7IMqf4RAOOj4hvESfIjyjiZMwOgyEaFAXjbEeygQUeO1AmCnMLf
-	 r5eN6iQVGbo6f5d9gQwnwlXernBFjwXcpfppNz0G16rNBWQWeEsJMYef5X9Lj9dzwFqFS
-	 soe7II75M/J26pY3qo0d6i5QvxNRidOpzpZzuyxxENricufM4GCS0nAONCvrxRcNRAKD3
-	 i2Ymr+RwLGyD/XXdhBaKC9w46YpMy0zLCTDC95DVLq+Qbl/O98McnSvTEvGR3ozxgmQ==
+	t=1798725810;
+	b=o8OwxStFCrz9dPadgsdW1mxItCYtQaaRnMaCXhjUVSna1sGDAn60H78azPSjfPhhmVuz
+	 gN/yhY9I7Xd1qJS+SDyKPlAcFtp8n5ZY4VNaF+02U8cJCk9SqXDPTGRwrk8F0B058mYzu
+	 ckOn0MdmDtJK2jgwHzTKA4+dds6gF/ePzV5zhJv90e/JZNutH/BbHHOb8JkoaMP7z94Bj
+	 dhVIDLyUW8q9NbTT9MFppqacpmYXjsfBoRIgu72NESpsvU+dMXCqFzf/6x66kUjRER+Mu
+	 9rynI/HkjGKtzE/i64sqNeOWyDr8RFxQKy/izbU2Htcc7tpy4lTwQ0acBhpH91d3iQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798723348;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798725810;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=EoiXBM48rHh0tksUegpNf9K2HJ7C2Uagkxf2HZeNI4I=;
-	b=K3kIM/LJmc6CfFjlE/vzMo5SkB+pzd6oNpTkQuZCxCWsBgGKlbOzPkvqdgrBvnOgQcWY
-	 CtE3x7XLUlfjFAix86HIJ29FnBjSp0aoNHiNxMDrBP8Re9LrYS4l4IKlHihaJNsJpx9Dx
-	 O1IHJd6eNolksMVVG4vTFaZHqzkv1daaZ009GIT0vbL4sDWNS4q8xJLXfhruKP6ktQ9Iv
-	 QwFm8KFri1bPZaMivdRsaWaJTHnZ5ndVKIVQUFeI4YqgU5/n73Qa9TP00m3Z6kgUVRsyp
-	 bTMa+eudKfHyMCYXkCbnP/lOmMCjG55tU7ENNQQfRLl/BxSml35xZVEksa4UnkC4ITQ==
+	bh=zhwHXvgJvXM2YcOjIW+MPT2pJxQbqXXz8YMXh47fC1k=;
+	b=rdsa2yb7loZcCNIGOJIFQdLFdv2zfi/wjYf8AMpnLP40KhhwVKMkqUqIi5Aw1C5DflEL
+	 hdk0ka1r9QDl4TW/1cfrA4VaBsAp88gzUrA1vZwrYBnqv1YE3bMoMQvSZ2nTsbURdbSPq
+	 I3Z7pgTgUUIh/l9QmAC5JUJM/JWIe6tM15d0cH30wncfO3IV0hwD33/vVlxig1UbJcyTG
+	 2HySFehQdSAFjsHSrImi4+BPGb33PsovQzeI7lODYzoBE1kD3C9Q1b4OIzI7K+cU12IHx
+	 rK2/Kc/3TEGELj1qGNOaOdXO056A2uKhW6uGzGNZYzSDrodXNj7SikYYxLPjz8R2TKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xv5P7rtu;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fLpt8jga;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43818606A31F
-	for <linux-bluetooth@vger.kernel.org>; Thu, 31 Dec 2026 13:22:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43818606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 845EE606A31F
+	for <linux-bluetooth@vger.kernel.org>; Thu, 31 Dec 2026 14:03:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 845EE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xv5P7rtu
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ef47a892afso899354f8f.1
-        for <linux-bluetooth@vger.kernel.org>; Thu, 31 Dec 2026 05:22:28 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fLpt8jga
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798723347; x=1799328147; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EoiXBM48rHh0tksUegpNf9K2HJ7C2Uagkxf2HZeNI4I=;
-        b=xv5P7rtuf0hjn3XnoWHL0IXqaSyy1GXZibEnZ+H5iH56E96JiOpVaLSxEEfKr7PUFB
-         iPKFDWbQej5ywmeOnDDlIkH5pGXWucT4pzM1eifTwbzAt7+F//cQ/Z6Ngz2CsYY0xWd9
-         QOD6JoBxaXIUC0SXQElWbd1V58PyCwHGKXVFeGySeH4d5XpW5A2GHf+E4hgVB/gkOPNR
-         eB/RsGUxPOecpcySiLv/9zJq9BIW/OHaH/l+L03zTlckNrjfI9sElmnqgwnqsXLg//s1
-         8D9xYgEGp38kzmayOegFDPGbmJJB4caH3/+h5S4AJ8uLNqoDiULCjSi8OJ8XshEOLKpy
-         T04A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798723347; x=1799328147;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EoiXBM48rHh0tksUegpNf9K2HJ7C2Uagkxf2HZeNI4I=;
-        b=DEpVDMlyW1DmZN1vetCSp8tAOrhxhF5vIleeK151ByKeDkNMfck2uxaG26vVygB/C7
-         UQQASFOXKCVU5xkRdXWeSoQSPQBWS8llN76Qe5Yj7YERUApgElHNWYNcpUW1CF4ptaan
-         qELnGh/KHp8FpQimBvYNOovlzPhhNaMiwr2fVZy8dvcjnoGe3PsOeak3OVyYJ/ERvg9o
-         j4nDM2deequvo8Kck1pnxoXNv0GTREzMmXeh+ogOm4afl/oFgsB9WSo472g4DwMwFkVD
-         rf8HX7WUsBI+HoJzdAsHzEW+T+ZvsreBldPucpMHBfNbzu7vzGGHjJdPzER0twvvh7vM
-         F5gw==
-X-Gm-Message-State: AB4q+uFPz4diDhWq718bsMjso3HMok9I7E2Yl832cLrwH6EVJcvlpoFj
-	YSDfHPHh/8RqLDQHVIxeuBjiD6aaAUqaPvF0Wzl0Iyj5b4cbfJTc6SkByjSoAf1+
-X-Gm-Gg: AZFdTZc93aPkF4Dfa/Sxeoy+KeW86Bk/2cdBQDIFyBjtZZFKS1oQFv4hFqdtLtB6NYG
-	yWwI93CBrcT3dv30CDKib+RI0qwM5AxBvgnYhVqVIH7RcamR6ugrXbm30uOc4C0MUYfiSs5z2Ko
-	aLSzslyh30NVTtYZs+1FWABcyZjCB3V4Q5OhhtKxcO0KhSyenfvhg1A4bd6VSXg+myiqFMT63NU
-	safTCZIxq0kNln+p6Cvt/V5xkPQUdfgvGks13m1UvXyIjgHtrcrgElD9JU6RhRZSB4ok1i1UuAI
-	8cv3sJKMnZDOX58utteUo+n5X4WXt5XNMhV510yTXU6a6V/SlE0SBsrxVzgKULdRsqVnCWBpPsj
-	97gzg7qf9pC6513NUVag3+TzYyX65zQ9BdNYYz5csg/HvDxa/rJu87bX9FUQa4OXIt5fOFfA4Yo
-	vWSyXXFcQKAOCpD3nuF3yTNGlg6U5ALDn1BAK6k137lmUPZlqdoXheJ3bssJt7BG8EK7mxtnnqu
-	HpfYehcIL4dqj1PjWN7dl+dmfRtpweomvoWFh6PapgIFoo1PmujOJNjrbXDilsI8kaHEL/XQY3G
-	a4Ik8koKk0ejvsHmtv3dKvb/E1OVWKkkaOH2nnqB0yR3bWMs5tcGK+FW9AWqh24BXp3m5lq46KY
-	=
-X-Received: by 2002:a05:600d:650f:10b0:4bf:4757:759e with SMTP id 5b1f17b1804b1-4bf475776abmr25815575e9.2.1798723346505;
-        Thu, 31 Dec 2026 05:22:26 -0800 (PST)
-Received: from localhost.localdomain ([2001:9e8:b38e:bf00:260d:f00f:b858:8c00])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad3e6esm679137775e9.2.2026.12.31.05.22.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 05:22:26 -0800 (PST)
-From: Roland Schober <rolandschober1968@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798725809; x=1830261809;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=zhwHXvgJvXM2YcOjIW+MPT2pJxQbqXXz8YMXh47fC1k=;
+  b=fLpt8jga82oEkozNyzwnW41qsgR2jqP/Xm2o4+0IFJNe+Xh4Oc9v/Kjg
+   M9chyXF9LMf8tVmRc6nYgAw2ku92pQi9MM/oTbSmGuVgNNx9/RqQ2xeHm
+   mZIILzdazTy0isnqPLDlN5dSzTrBe/86q1A7T6YgQMLLLBqTvOHMRZoqj
+   xUhgrbvrkTXgG6xzzvTqBMhxXRM1Weir8VBLPPg6E6Pr0pRMwOM9+dDs+
+   n6ZE968DddLrK+psTD9dBJC2k6PiXpn+pSH5BfmWrTiozM3C3UKrJ9kMu
+   ghhtQ+L+/VtFY7wdKekkiDHtPGgdPLewuITZCq4ICz9vD6QdNrf9+uyRn
+   A==;
+X-CSE-ConnectionGUID: ov+lpJQ+QPGf9WI0FakUrQ==
+X-CSE-MsgGUID: DbDgSq7FRcyIpiGymF22Wg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7542724"
+X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
+   d="scan'208";a="7542724"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 06:03:29 -0800
+X-CSE-ConnectionGUID: zJ1ZM9OJTKSNE0QElKrQgA==
+X-CSE-MsgGUID: Hrl1j07/RHypXJExLSvhVQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
+   d="scan'208";a="20562221"
+Received: from weba0534.iind.intel.com ([10.66.185.45])
+  by orviesa005.jf.intel.com with ESMTP; 31 Dec 2026 06:03:28 -0800
+From: Sai Teja Aluvala <aluvala.sai.teja@intel.com>
 To: linux-bluetooth@vger.kernel.org
-Cc: Roland Schober <rolandschober1968@gmail.com>
-Subject: [PATCH v2] Bluetooth: hci_sync: Terminate BIGs at power off
-Date: Thu, 31 Dec 2026 14:22:07 +0100
-Message-ID: <20261231132207.1983814-1-rolandschober1968@gmail.com>
-X-Mailer: git-send-email 2.47.3
+Cc: kiran.k@intel.com,
+	chethan.tumkur.narayan@intel.com,
+	Sai Teja Aluvala <aluvala.sai.teja@intel.com>
+Subject: [PATCH v5 0/8] Bluetooth: btintel: Add FSEQ support to the Intel BT driver
+Date: Thu, 31 Dec 2026 15:25:41 +0530
+Message-ID: <cover.1798710844.git.aluvala.sai.teja@intel.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -94,140 +80,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With a BIG running, hci_power_off_sync() sends LE Clear Advertising Sets
-while the periodic advertising of the BIG is still enabled. A controller
-answers that with Command Disallowed (Core specification, Vol 4, Part E,
-7.8.60), and the power off fails with it. On an nRF52840 with the
-SoftDevice Controller of Nordic:
+Some Intel controllers need an FSEQ image to be downloaded and executed
+before the operational firmware is loaded. This series adds that flow for
+PCIe controllers, along with fixes found while working on it.
 
-  Bluetooth: hci0: Opcode 0x203d failed: -16
+Patch 1 bounds-checks the commands walked by the firmware version scan.
 
-  # btmgmt power off
-  Set Powered for hci0 failed with status 0x0a (Busy)
+Patch 2 validates the firmware CSS header and size before the image is
+parsed or sent to the controller.
 
-What ends a BIG and its periodic advertising, terminate_big_sync(), is
-queued when the last BIS of the BIG is closed. At power off that is in
-hci_disconnect_all_sync(), after the sets are cleared, and the queued
-work runs behind the power off.
+Patch 3 runs the unlocker check after the IML boot only while the
+controller is in IML. It fixes the unlocker flow and is independent of
+FSEQ.
 
-The BlueZ emulator accepts the command in that state, so no tester
-shows it: there the power off succeeds, and LE Terminate BIG is never
-sent.
+Patch 4 parses the FSEQ TLVs from Read Version.
 
-Terminate the BIGs and disable periodic advertising before the
-advertising sets are cleared, in the order of terminate_big_sync().
-HCI_CONN_BIG_CREATED is cleared for a terminated BIG, so that nothing is
-left to terminate when its BIS connections are closed.
+Patch 5 handles the FSEQ executed event in btintel_pcie.
 
-The connections are looked through with hdev->lock held:
-hci_le_create_big_complete() sets the flag for all the BISes of a BIG
-under it.
+Patch 6 runs FSEQ before the operational firmware: it selects the image
+from the FSEQ pack, downloads it and waits for its execution. An image is
+matched on CNVi and platform ID.
 
-For a BIG on instance 0x00 only the BIG is terminated: the instance has
-no adv_info to say that its periodic advertising is enabled, and
-terminate_big_sync() does not disable it either. Such a BIG does not
-start on a controller, though: set 0x00 is set up with legacy PDUs, for
-which LE Set Periodic Advertising Parameters has to be refused (7.8.61).
-The nRF52840 answers Invalid HCI Command Parameters.
+Patch 7 purges stale RX events before a firmware retry.
 
-Fixes: eca0ae4aea66 ("Bluetooth: Add initial implementation of BIS connections")
-Assisted-by: Claude:claude-fable-5-2
-Signed-off-by: Roland Schober <rolandschober1968@gmail.com>
----
-v2:
- - Look through the connections with hdev->lock held.
- - Say what happens with a BIG on instance 0x00.
+Patch 8 runs FSEQ when setup starts in IML. The unlocker is loaded
+before FSEQ whenever it is required and not already loaded.
 
-v1: https://lore.kernel.org/linux-bluetooth/20261231101345.1921816-1-rolandschober1968@gmail.com/
+Changes in v5:
+- Based on the Sashiko reviews of v4 (sashiko.dev and netdev-ai).
+- Patch 1: reword the version scan comment and commit message, the
+  download checks that commands fit, not their contents.
+- Patch 4: reword the comment, only the host download of FSEQ is PCIe
+  only; document in the commit message that a too short FSEQ TLV fails
+  Read Version on PCIe.
+- Patch 6: reword the comment on the version check that FSEQ bypasses.
+- Patch 7: purge the RX queue once more after cancelling the RX work, as
+  an event queued by a late interrupt in between would otherwise stay
+  queued with its work cancelled.
+- Patch 7: describe the change as a defensive cleanup of the retry path,
+  a stale command complete being what it guards against.
+- Patch 8: correct the comment and commit message, the unlocker flag is
+  kept only while the controller is in IML and cleared in any other state;
+  limit the unlocker statements to the Scorpius Peak and newer flow.
 
-An earlier patch for this defect, "Bluetooth: hci_sync: Disable PA
-before removing an advertising set" [1], disabled periodic advertising
-where the advertising sets are removed, and did not terminate the BIG.
-This one changes the power off only.
+Previous versions and their Sashiko reviews:
+v4: https://lore.kernel.org/linux-bluetooth/cover.1798594846.git.aluvala.sai.teja@intel.com/
+    https://sashiko.dev/#/patchset/cover.1798594846.git.aluvala.sai.teja%40intel.com
+    https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1798594846.git.aluvala.sai.teja%40intel.com
+v3: https://lore.kernel.org/linux-bluetooth/cover.1798014685.git.aluvala.sai.teja@intel.com/
+    https://lore.kernel.org/linux-bluetooth/d2f92934be391de83e3898a45f6a7f1f34870aca.1798546312.git.aluvala.sai.teja@intel.com/
+    https://sashiko.dev/#/patchset/d2f92934be391de83e3898a45f6a7f1f34870aca.1798546312.git.aluvala.sai.teja%40intel.com
+v2: https://lore.kernel.org/linux-bluetooth/20261221090326.235024-1-aluvala.sai.teja@intel.com/
+    https://sashiko.dev/#/patchset/20261221090326.235024-1-aluvala.sai.teja%40intel.com
+v1: https://lore.kernel.org/linux-bluetooth/20261221082445.201586-1-aluvala.sai.teja@intel.com/
+    https://sashiko.dev/#/patchset/20261221082445.201586-1-aluvala.sai.teja%40intel.com
 
-Tested on an nRF52840 with the SoftDevice Controller, and with the
-iso-tester case of "iso-tester: Add a power off with a BIG" [2].
+Changes in v4:
+- Based on the Sashiko review of v3.
+- Patch 1: stop the version scan, instead of failing, when it runs off
+  the end of the image or meets a short Write Boot Params command. The
+  scan starts in the image header, so this is not an error; it only
+  avoids reading past the end. The function returns a bool again.
+- New patch 3: load the unlocker after the IML boots only while the
+  controller is in IML, not when it is already running the operational
+  firmware. Split out of the IML patch as it fixes the existing flow.
+- Patch 7 (was 6): purge the RX queue before cancelling the RX work, so a
+  running instance has nothing left to deliver.
+- Patch 8 (was 7): correct the comment and message about which state
+  drops the unlocker.
 
-[1] https://lore.kernel.org/linux-bluetooth/20261127213437.121157-1-rolandschober1968@gmail.com/
-[2] https://lore.kernel.org/linux-bluetooth/20261231114822.1928884-1-rolandschober1968@gmail.com/
+Changes in v3:
+- Split the single patch into a series of 7 logical patches.
+- Bounds-check the commands walked by the firmware version scan.
+- Validate the firmware CSS header and size before parsing.
+- Cancel the RX work and purge stale events before a firmware retry.
+- Load the unlocker before FSEQ on a retry if it is not already loaded,
+  and don't load it again after the IML boots.
+- Add Fixes tags to patches 1 and 2.
 
- net/bluetooth/hci_sync.c | 52 ++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
+Changes in v2:
+- Latch fseq_exec_result in btintel_wait_fseq_execution() so the logged
+  value matches the one that decided the result.
+- Flush rx_work and purge rx_skb_q before retrying the firmware download
+  in btintel_pcie_setup(), so a late FSEQ executed event from the failed
+  attempt cannot complete the next one.
 
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index 1213df28abd8..cfb664fd1c61 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -6776,8 +6776,58 @@ static int hci_disconnect_all_sync(struct hci_dev *hdev, u8 reason)
- 	return 0;
- }
- 
-+/* Terminate the BIGs and disable periodic advertising before the advertising
-+ * sets are cleared: LE Clear Advertising Sets is refused while periodic
-+ * advertising is enabled on a set. terminate_big_sync() does it when the last
-+ * BIS of a BIG is closed, but it is queued then, behind the power off.
-+ */
-+static void hci_terminate_bigs_sync(struct hci_dev *hdev)
-+{
-+	struct hci_conn *conn;
-+	unsigned int instance;
-+	u8 big;
-+
-+	while (1) {
-+		big = BT_ISO_QOS_BIG_UNSET;
-+
-+		/* hci_le_create_big_complete() sets the flag of all the BISes
-+		 * of a BIG with hdev->lock held.
-+		 */
-+		hci_dev_lock(hdev);
-+		rcu_read_lock();
-+
-+		list_for_each_entry_rcu(conn, &hdev->conn_hash.list, list) {
-+			if (conn->type != BIS_LINK ||
-+			    conn->role != HCI_ROLE_MASTER ||
-+			    !test_bit(HCI_CONN_BIG_CREATED, conn->flags))
-+				continue;
-+
-+			if (big == BT_ISO_QOS_BIG_UNSET)
-+				big = conn->iso_qos.bcast.big;
-+
-+			/* Leave nothing to terminate to terminate_big_sync() */
-+			if (conn->iso_qos.bcast.big == big)
-+				clear_bit(HCI_CONN_BIG_CREATED, conn->flags);
-+		}
-+
-+		rcu_read_unlock();
-+		hci_dev_unlock(hdev);
-+
-+		if (big == BT_ISO_QOS_BIG_UNSET)
-+			break;
-+
-+		hci_le_terminate_big_sync(hdev, big, HCI_ERROR_LOCAL_HOST_TERM);
-+	}
-+
-+	/* Does nothing for an instance without periodic advertising */
-+	for (instance = 1; instance <= hdev->le_num_of_adv_sets + 1; instance++)
-+		hci_disable_per_advertising_sync(hdev, instance);
-+}
-+
- /* This function perform power off HCI command sequence as follows:
-  *
-+ * Terminate BIGs
-+ * Disable Periodic Advertising
-  * Clear Advertising
-  * Stop Discovery
-  * Disconnect all connections
-@@ -6800,6 +6850,8 @@ static int hci_power_off_sync(struct hci_dev *hdev)
- 			goto out;
- 	}
- 
-+	hci_terminate_bigs_sync(hdev);
-+
- 	err = hci_clear_adv_sync(hdev, NULL, false);
- 	if (err)
- 		goto out;
+v1: Initial patch.
 
-base-commit: 0c7c851510a20a7151e0df64861ed380f17e07dc
+
+
+
+Sai Teja Aluvala (8):
+  Bluetooth: btintel: Bounds-check commands in firmware version scan
+  Bluetooth: btintel: Validate firmware CSS header and size first
+  Bluetooth: btintel: Load the unlocker only while in IML
+  Bluetooth: btintel: Parse FSEQ TLVs from Read Version
+  Bluetooth: btintel_pcie: Handle FSEQ executed event
+  Bluetooth: btintel: Run FSEQ before the operational firmware
+  Bluetooth: btintel_pcie: Purge stale RX events before firmware retry
+  Bluetooth: btintel: Run FSEQ when setup starts in IML
+
+ drivers/bluetooth/btintel.c      | 402 ++++++++++++++++++++++++++++---
+ drivers/bluetooth/btintel.h      |  12 +
+ drivers/bluetooth/btintel_pcie.c |  56 +++++
+ 3 files changed, 443 insertions(+), 27 deletions(-)
+
 -- 
-2.47.3
+2.53.0
 
