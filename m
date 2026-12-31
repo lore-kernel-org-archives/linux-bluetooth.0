@@ -1,98 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798678828;
-	b=h/umowez+7Ymjn4Izkw3aMbA6HxUtzu1uzbbIAsk0oYqC2S0u0DoxXbE5zjIoa/mg1ve
-	 TFpW04mt0La/UyYKH0Dihru9QKAmbRhkeLnld+8A5cHPlNRARRFbBvYER5b+laVNVmyEh
-	 X2keSt1zJUTR2Nl2dfwgh4Te3okPEjYp5gawq0toZ4IdFGTzaarl5A/eIjykko4Qlvb6X
-	 uXw88EmwMMdZ9Ji8zp28ky7d+A3ptUTZBJIegAEZ/UvB/8aT/X7HHY2dovyL/3nkTC/tW
-	 Ir/vYtcsTMSej3nr/O4UUj5oFqR7MSbItvxkOqhc/awL6osZS/UBqQNmXQMev8SLfew==
+	t=1798685513;
+	b=xTeMdAVWQObe0MpdvrQjs6ROurAqorrt8YvFaPN9OxZnP+OgSrbd/kLiP2nCQyERL7cn
+	 ydPLsGX7pQzk5IpX3eAKBf/P91olULOtW1wpefY5qdUCrGhh7R9nduTyhTFf47a4WtzyB
+	 G8dlm0sF7A+39QUXTEMFqXvYgG/U4Ihra4MEvSjykcRvFSEdSQ1IwTbfWHmrbz8M30oFR
+	 bz2PVnZF1MbQ+dqBozbbLvjp9Lpiv2FMsRjfZZxC/YGdo4HgjQOhM9r2s1dpBCo6s0vUE
+	 CDmTdXQJfO0YT/pfGp+0GwYr37HYc9VmB8GsmA1E2HZK+iJ4LOVFUFY2zKiTTyd36XQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798678828;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798685513;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=TLBuF6ndfiZXTte1Rsr1tbmcx9VP7uFFZXGrtFa2ALg=;
-	b=wIXtrrqKxBpUwtlyC3InrQG9FBC6xRxa0i9p6qfCcSPjXeJeM++OWMOhgJOx/ZOKe/ki
-	 Ya5xv9xtb+znpljTVdOSru9GqUg3BSaeQXfG9HnnkyowQhXsDL352WW+RQtYOQ0ygl5O6
-	 qjukkZF8zU/38DNy2gPyPJxPmVPjuBq7RF6Vjpyv1FX2+vGmwywY7QP/7lE8NjaF1mxma
-	 gQtqoUbAZ42VQdsPlJO6isNayu44L9frRy46gQftqEWYSaW/Xu54xPB7l9+p+5cyia+cJ
-	 JFa0Qhiez0OHSLwtF/uGCwwsK+Tp115SnX1Ht9zJfWkVj7pwTWqIQODLFjNVWnJG8cA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=p5bFjasTs7ly8HhJG1oQBXCwWnIYygZtYBg0GD7dG+4=;
+	b=Yariwm/cRx/ZRElCTTWglWSOKh1wbzPa9g1yd46Plx/9FLQjXHnSpzbmnAHzXHNaaDox
+	 /SO4tbeckHSTQUYZcYpecc+kwDARHKrx6pR00TI8uyLsPBKtzYGZkPJKEhym+sNfJhgZC
+	 f163RuZPuIvnXcAd35m6ir+j6h/NZiRQUhYGkIZPF/+kFNDSjb2TRxebnl36lFhfsrCPK
+	 wj087FhRv/CQNAnUFMIFT95JwR9OKdaFKDyRkFRBpSv4BTAXPvfAPbY/Eq9d/UYoIO931
+	 8ULTbQMj7Lmc6djxgYtU2dW7GEMEaR9cQnZvb3MtF7UX2EXZxQrK17nsshMZVORrnAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YcRmZhKP;
-	arc=none smtp.remote-ip=209.85.219.51
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="T3f/o+LH";
+	arc=none smtp.remote-ip=209.85.161.51
+Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CEF9606A31F
-	for <linux-bluetooth@vger.kernel.org>; Thu, 31 Dec 2026 01:00:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CEF9606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0945E606A31F
+	for <linux-bluetooth@vger.kernel.org>; Thu, 31 Dec 2026 02:51:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0945E606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YcRmZhKP
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-92679414c12so36062396d6.1
-        for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 17:00:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T3f/o+LH
+Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-7401ba7613aso2089323eaf.2
+        for <linux-bluetooth@vger.kernel.org>; Wed, 30 Dec 2026 18:51:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798678827; x=1799283627; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TLBuF6ndfiZXTte1Rsr1tbmcx9VP7uFFZXGrtFa2ALg=;
-        b=YcRmZhKPqLhnGcVD60ktTzoOS4vqDOC1nHPxjgGMXPqBmLW1IRRnqxLn43sHYlNgJi
-         TCTFyjtiqg8igW7zeoMDRlftXuBut/qLl3iE0pZNfcM36DcYb08xb+A1iwYNLVF9mzc3
-         Yo1DDI76Jw0D0mffGlQiPv1VHnSBTtgzDWVDwP5eOjsb5KwsdrxJLjLe06gCDwEFbZRH
-         b3WjUYbYdYzCVjFVk7e7fqTGAajZ27T4M9Jv5xxIQ6m8sYDC7EIXMQyOA+K5CEYgZDD1
-         A8FWCNI2zMcKQw+DSf4QfEfcu6ilYzS/YwRdrcUZ3sanInp1Vlg7CoRNaEt+JPcrJMSl
-         O8gg==
+        d=gmail.com; s=20260707; t=1798685512; x=1799290312; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=p5bFjasTs7ly8HhJG1oQBXCwWnIYygZtYBg0GD7dG+4=;
+        b=T3f/o+LHtZ8cMctWuGLrn3RS8kNX19NuvnmaDCLAOtZGOokX8q/UKmbkZ9pRXiHS0J
+         ORwmMMhbCmGymTtWPNG+uLfaRHg9UdACwEyAdRNka+Za3x3JAheBGnyQ/3IT8R0e+g9Y
+         fDpUk9rpEZGkC4p901vdJcCyGTk5lqYkVh4l5+3CyCZEGfum2JBepp8ZbfS9+e3Vv4ZQ
+         HEEOFDq1kuxniVzpUNBygbuqfjJPChpH25f7dCMcGhtzyYZ6HqBq2JnfOWp2wmIi15S8
+         Dp3IFtsfflL2y/BfWqqhRjes6K0OqHxjuXnuXHqkXmdlGelwGxWWwyU9eRz8fnN6qtbS
+         UP/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798678827; x=1799283627;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TLBuF6ndfiZXTte1Rsr1tbmcx9VP7uFFZXGrtFa2ALg=;
-        b=QRu38CInEld6SM0TqPeBpqhq2/0O3h4qoaDRw+u9lJR7Ng21tLVN73LA8MCVQqDPDE
-         N4X3ArEiHAjGbY9Hi0u4qmh897CT2i3hPfiQNx28NR+fIeqNJSTe1DL+WfVleEH+NcSX
-         nzluYRBljVdUXyrNLR/K6UsrLk9UOXMd/XNDUweYHmUSa0NzO2n//Q81tp2Bqx+r0rvV
-         tIbPjU4LGYEIhg/nMMWJhfgB71L5q411tXIhlxjqk+gt4mp8JOxYO7jl5sO1HqEsXzwE
-         JH5aEFkrPv7ivFNn5nEuLYpnvijnm1snj5gk4b5w+PYpRlHnA4xsFGsLfZYqOM4IiTUd
-         zhLQ==
-X-Forwarded-Encrypted: i=1; AL+hErFQ3/DqPXwZrKOFGLPyODDVh6AI4qwEoGddHlTydz6SQe13DLC+mgeGkRjHq6IqA1VwEgl00pJcoZrjz12jZtA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFkOC6IWeydIxKzO+QavEr+Y4njHwxxurkOltcsVDmQ8X3Mn36v
-	sVZop7cUXBB8HMjjKMoVKAOFH6bfX3UGwTUo2vdSARsa+ffICfjXpZR7
-X-Gm-Gg: AZFdTZf/a8hOebQKV3YaI/81V74M8o9qRUqaSPx9ilBLAB2XJhzir4XmcQ6Jn38dZPT
-	NgPgrZH9OCvybG0oef577CooSmI4ykIzaEAv+Qv01UP4R6r+vByftQdtk213URcVLrWDXKIeqSW
-	t1Zdsy8gQ36bj8+bvafL3PwfZbJQaFkDEePFGq3HqDc5VIJ/pdE60/9Oyegdk70TP7IyIwpqSgg
-	RYXn65K+5SoMqZ0wzCSvlxEiSIwT0Ntub059mjJjegOKnOZUfCDzfZJRu31DSpvxMsVjAWgrUdT
-	Fr58mP1Q/aP3zhUCTwz0cGnS49tne3EOxQ+SAiCBrovIeMG+KvWwCqr8BTA0wgoZdD0HE4xFS+T
-	SjTBf6XSPj1ik2EPQWv1WixYCwCBKulKnq2hlPo26AMd6PnMGk7wLiDGmmzEdk7yeC6X8+Zyfqq
-	AXAWpOL74Fa1n7kM1yLjo11zQTGLz2zaLL7HGxPRzYIMC1PcGz5XpDp3UZ2CuTC04W5GxjE6Sgp
-	ME6AquBLt3vZz6uxVlcdr5TgmU2rcd/mC9QMI80FGLaPPSMfpodSl74V1W4AGNUsMWOhcD9Nx5t
-	+OrjA/be22fEMdTGBAOIP5NIYTtzWdEBH767dViS8XNKIJmL8Q8Jr1dS9ni1gQyEknUoc3aIk33
-	6z1+zoWnFDz1Gr1CpQbWB+tEGYg/PJTQ0f2yLxJS2u84RTdc=
-X-Received: by 2002:ad4:5d6a:0:b0:926:4a0a:95f6 with SMTP id 6a1803df08f44-9264a0a99d9mr509154366d6.37.1798678827114;
-        Wed, 30 Dec 2026 17:00:27 -0800 (PST)
-Received: from nagaette.mynetworksettings.com (pool-108-39-211-138.pitbpa.fios.verizon.net. [108.39.211.138])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-926608ba563sm165107266d6.11.2026.12.30.17.00.26
+        d=1e100.net; s=20260707; t=1798685512; x=1799290312;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=p5bFjasTs7ly8HhJG1oQBXCwWnIYygZtYBg0GD7dG+4=;
+        b=QlNbZ5Srh3vC4iAPUuXwNzyeOmlxbvRVOfP97tkjqhy1tiShuUAUpNh3iQrioiRnrd
+         yXUTA6dqKfz/zY43pOnb0or1VoI01/1wm65xzt7rTmOQ5UvyrZtODXZCDrbHM8dfrEX6
+         kEOIhz7YpJsChK4ztJoSsDWvP8fk/eqhkLijcUmzG3wfjV2pa0ySVZIGVJayKlnmSI+E
+         9yD5530Wt3KPMygrQ3olcx6+DJyKutC18z7eLhQCaEgs6wUEfRpzG53IMAkJDG7D6sgs
+         YgH6cdkSDM2YxLVzUqT3aGUU2gfyOVyIEBlMyS0BchcG+v0ycAhEYLYLExQDGQJz+tHI
+         NMng==
+X-Gm-Message-State: AB4q+uGJex8ZgFOqhqE0UqVWXQ0IHWNxHJieAJiB+RF4YmQdBK9ZFyGF
+	FCOJm3gv898/kehNZt1DSSvXOVpsfVGWkbxInP0+yZ2s9sNaLyHXRilzsfNbLvjb
+X-Gm-Gg: AZFdTZc78Gqza1xCkbT4yXcHdkxL0l+zoeglnW1H+vTVP1GNT32tq58oCCic+UPHJnf
+	d0xOgTMptq8Kedlz9/pc6orJqM5992kFwdnG3GRM7GVuiHj6FS6XD9ndxKqFQwYqvY+FlABYt1S
+	PxUKBffKyK6jp5W1Vn2MW+QJM46mXGk4lp4ICDFRszdXCkV9WTfVcVrDqdhxAJda+IT5NR6QB2+
+	lp57lCI+Huma7XuYK3IK64QHf9IzonPFxs3D9OCWBExLE6upvCYdJlm7Lt+u0YJam4cxCclh9P+
+	3PGNKFkrXVRik22eHb8s7uigRZdUdpXI8g8sImBn/0Uz8Ag5inz7STczSMiAMiVW3dKFBjl+Eqx
+	K/dt7YRUdVfyXHeraWH7EwE4nMGJxhYExpSUAKdGKIaHbUZHnAj7U7yB0w6lY88vWyfUDfg5miU
+	oIeg66M3tDJyucuCZK2KHKYOnrhu6ubMDRtqVUuEQMCaNNLDHHJTHhKUbiGbjp4TgD2l9nalKBd
+	Jn9aPK7rzfXlJBEKBy8KKhwn+Hzeg3kGcjK2SymoAYR5WmU4Az8hhR7hD4qt9L51Tph3eB3Zevz
+	wGaj9g33ig==
+X-Received: by 2002:a05:6820:206:b0:71b:87ac:6eda with SMTP id 006d021491bc7-73ac80796camr18446627eaf.73.1798685511867;
+        Wed, 30 Dec 2026 18:51:51 -0800 (PST)
+Received: from [172.17.0.2] ([20.102.216.202])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-528f7acbbb8sm12878316fac.1.2026.12.30.18.51.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 17:00:26 -0800 (PST)
-From: Zero_Chaos <sidhayn@gmail.com>
-To: zzzccc427@gmail.com
-Cc: marcel@holtmann.org,
-	luiz.dentz@gmail.com,
-	linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	baijiaju1990@gmail.com,
-	jjzuming@gmail.com
-Subject: Re: [PATCH v3] Bluetooth: MGMT: Serialize power-on with power-off completion
-Date: Wed, 30 Dec 2026 20:00:27 -0500
-Message-ID: <20261231010027.3572018-1-sidhayn@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <pm-bluetooth-objects-candidate-0063-v15-e728a3f8014489975c69@gmail.com>
-References: <pm-bluetooth-objects-candidate-0063-v15-e728a3f8014489975c69@gmail.com>
+        Wed, 30 Dec 2026 18:51:51 -0800 (PST)
+Message-ID: <6b35c347.199aacf7.fa991.ebbb@mx.google.com>
+Date: Wed, 30 Dec 2026 18:51:51 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============0467536373604758411=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -102,86 +89,49 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, jgallegohijo@gmail.com
+Subject: RE: Use Write Long for long values in bt_gatt_client_write_value
+In-Reply-To: <20261230235648.13741-2-jgallegohijo@gmail.com>
+References: <20261230235648.13741-2-jgallegohijo@gmail.com>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-Hi,
+--===============0467536373604758411==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-I hit this bug on real hardware, reproduced it in a VM with an emulated
-controller, and tested v3 there. It fixes the bug, but with more than one
-CPU it makes one mgmt-tester test time out. The CI did not see that, because
-test-runner starts its VM with one CPU.
+This is automated email and please do not reply to this email!
 
-On real hardware, an MT7925 (btusb) with an unpatched 7.3.10: Set Powered
-(on), sent right after the reply to Set Powered (off), is answered with
-Success at once, without Powered in the settings. The controller stays off.
-This was 1 of 1697 power cycles:
+Dear submitter,
 
-  @ MGMT Event: Command Complete  Set Powered      Success      51.474293
-  @ MGMT Command: Set Powered     Enabled                       51.474601
-  @ MGMT Event: Command Complete  Set Powered      Success      51.474627
-  @ MGMT Command: Start Discovery                               51.475111
-  @ MGMT Event: Command Complete  Start Discovery  Not Powered  51.475114
+Thank you for submitting the patches to the linux bluetooth mailing list.
+This is a CI test results with your patch series:
+PW Link:https://patchwork.kernel.org/series/1257442/
 
-In the VM: for the race I used one CPU, hci_vhci and btvirt, on bluetooth-next
-0c7c851510a2 with usleep_range(1000, 1100) added to vhci_close_dev() and
-kmalloc-96 allocations between the two commands:
+---Test result---
 
-  without v3   209 of 10000 power cycles leave the controller off
-  with v3        0 of 10000
+Test Summary:
+CheckPatch                    PASS      2.76 seconds
+GitLint                       PASS      1.76 seconds
+BuildEll                      PASS      20.61 seconds
+BluezMake                     PASS      319.57 seconds
+MakeCheck                     PASS      14.87 seconds
+MakeDistcheck                 PASS      152.59 seconds
+CheckValgrind                 PASS      368.66 seconds
+CheckSmatch                   PASS      326.82 seconds
+bluezmakeextell               PASS      105.73 seconds
+TestFunctional                PASS      1905.62 seconds
+IncrementalBuild              PASS      394.12 seconds
+ScanBuild                     PASS      1222.64 seconds
 
-3000 more cycles of v3 with KASAN, lockdep and kmemleak reported nothing.
 
-The problem is mgmt-tester (BlueZ 5.88, 515 tests):
 
-                       1 CPU     2 CPUs      4 CPUs
-  without v3           passed    passed      passed
-  with v3              passed    timed out   timed out
-  with v3, changed     passed    passed      passed      (see below)
+https://github.com/bluez/bluez/pull/3119
 
-With v3 it is always "Remove Device - Success 3", and the run stops there. To
-reproduce it: tools/test-runner -o -smp -o 4 -k bzImage -- tools/mgmt-tester
+---
+Regards,
+Linux Bluetooth
 
-The test sends Add Device and then Set Powered (on) to a controller that is
-already on. Add Device makes the kernel send Write Scan Enable. With more than
-one CPU that request has already started when Set Powered arrives, and
-set_powered() now waits for it to finish in hci_req_sync_lock():
 
-  [<0>] set_powered+0x67/0xd0
-  [<0>] hci_sock_sendmsg+0x5cd/0xae0
-  [<0>] sock_write_iter+0x190/0x1a0
-
-mgmt-tester is also the emulated controller, so it cannot answer Write Scan
-Enable while it is blocked, and that command times out after 2 s:
-
-  @ MGMT Command: Add Device                             36.464619
-  @ MGMT Command: Set Powered                            36.464640
-  < HCI Command: Write Scan Enable                       36.464640
-  @ MGMT Event: Command Complete    Set Powered          38.481985
-
-A real controller would answer, but the caller would still be blocked in
-sendmsg() until the running request is done, even if the controller is
-already on. bluetoothd sends its mgmt commands from its main loop.
-
-I had written a fix before I found yours. It keeps a reference to the
-command while set_powered_sync() works on it, so that nothing can be
-allocated at its address, and returns -ECANCELED if the command was answered
-meanwhile. No lock is needed in set_powered(). It does not cover a power off
-that is still queued when something else closes the device, which your
-dequeue and opcode check do.
-
-So I also tested the two combined: v3 with that reference instead of the
-hci_req_sync_lock() in set_powered(). 0 of 10000 power cycles fail, and
-mgmt-tester passes, as in the table. KASAN, lockdep and kmemleak report
-nothing for 3000 power cycles, nor do KASAN and lockdep for mgmt-tester.
-
-So the bug is confirmed on real hardware, and the fixes in the VM only: I
-have not yet run a patched kernel with the real adapter.
-
-Would you like to use that combination for a v4? I can send the change on
-top of v3, and the reproducer.
-
-An AI assistant assisted me with the analysis, the tests and this mail. I
-have read and reviewed all of it.
-
-Thanks,
-Zero_Chaos
+--===============0467536373604758411==--
