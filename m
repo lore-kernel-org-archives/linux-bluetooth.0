@@ -1,102 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798787785;
-	b=ZD8JPQPhWN94tU4tv67NN41T02FDnA+F7PBtYu4QSKfOZMcUC0zX1q7UWj9SXmlC9ut+
-	 for9FWnMb22Hb26DkQE8KP7sp9x667N6LO3ppj70An9PaK9irPTGlfEBuOCEBkUiEiOVM
-	 gpWUgLY/PSuJkKqAXrUV5LYOoemctxrxxRQTMJ/FrCgP7V5D/RdvqKY12t8H8c0SSphSY
-	 +vd+6WYORY3xdOdae51jMGqcEXY2/EJ5bPnqBiEiiu/rNGVS60ahUH969v5z8y7/50B0E
-	 66JI1jdR3QMVX0Glsute4zq2MkZZZyxFrr/WMOHW504SvWgxlL8MhOgBdtOuRsViizw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798787785;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798789122;
+	b=2z4velu0og+B6WfnWkhGV0leXgDeD1fwrdvGwtzDdhxrYQq32b6lRfun6pf1XUeJdIEp
+	 7H+KMeWNvaQCnqIhft0pQRtACNCLthLGIpkmlyJxg4VPIPf8oUmEg01UBb8rV2dPkICNH
+	 kl/1q4gp/osGajGi7wHkVaBIFEdDzZ6jQz6v8uUHUBH84rXX8ln1pFbxIHU9wYbihVj6v
+	 6c+0KkdjhvRKyRUmf0BF6cYkvwAZg/5bLAGUazFSrCGgV7XYEZZV1LcHb6uUyxK2yH3l6
+	 JzT1HJ2Fd7ugRcmfcAxXWGJVWWdXY1FmY9zXvyuVWPvysKMfJMLEqXjq+7RwdGsq29g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798789122;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:In-Reply-To:References:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=u5SnuKLkitwvWqYzf1XRVJOgnX4HIcvXWXg2Qstbl/w=;
-	b=Ut5TU0G1TG/67AANyt4LBpyhiX6YbVzmjn+YYHa5lKinwgvf1sxalQ+gdFOHtM2Nwld6
-	 uefhsNAIhFrVIwdenTbh1PPOR7SbMq5KJcNrqaW0vu1qU+4+rD8GOmZYxBHClUP9OuNk5
-	 NOT6kRFGM52dHfQnNPeCtBItAbx6yVw6Rf0FV8UObh4A2qmfsRhZ1sb+eLBeSoh6R6LU3
-	 F7cSxDnbClTeDWxyCpyd95wQZExqh5P1tcjK5gpwxYc27HDlTB8k+dGfIHzQ72o28wiDU
-	 LKLKaIFqNL4Au+2KzRprEQ3GwlRJAbn2EIbQ1DRu3n9rSsNALrxYV+ZtRCRapb6jFEw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
+	 Reply-To;
+	bh=uRhcdAUunSX1i+U3F6TikKGrWajZ20YUYUncR52t4s0=;
+	b=0XnTuELdr29nohG51ePYwppvCa+czFetjFUIFpEDEDQPlt3JEKL+p+0akowARWCSJkIp
+	 frd6kFj2jeNz2NLuxXbh9Wkfm7oPA+ogUn32YJF+W6Z0XS3ctXVeM+OWDq0hbPea8/4/V
+	 9d1jhpuDCTP+UXXigAC93G3jya9qFk9Vy1Hykp9pmO/m77TVCGojJxN8tHk5xql2ir/Ta
+	 6MRZCYLD0OcIujkysH0oeCjRo0ezCtpK/JIxPWbVpfiR2HujhyocNyIr5CcKF0jTD2Iux
+	 uKwj32RF2gYopIUw/CZwQlPnGh1xf7RsNbRdB+wSs/k8xZYcnKRH/Ld0K0X9yjfesVw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pwFs9SMA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
-Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=POnYQ0LU;
+	arc=none smtp.remote-ip=209.85.161.47
+Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E88A606A31F
-	for <linux-bluetooth@vger.kernel.org>; Fri,  1 Jan 2027 07:16:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E88A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EE06606A31F
+	for <linux-bluetooth@vger.kernel.org>; Fri,  1 Jan 2027 07:38:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EE06606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pwFs9SMA
-Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-68254272790so4266108d50.2
-        for <linux-bluetooth@vger.kernel.org>; Thu, 31 Dec 2026 23:16:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798787784; cv=none;
-        d=google.com; s=arc-20260327;
-        b=FLM8kZWfXK/eTZj+4JiF2kSVLiCN9vU1uZ/1DeGEqkSjkE37t5+eYB+1eyrgvMy5CC
-         D8nK1K2U9cMVE96rO8iejQMgsSvPgBNvDwg7Eg5fTave3IbM8owmk34aasIKmKvp4hG+
-         xad4sbnrllXQImoyN07q5oBbVlu/oRb+6eRF+n1e03bsmxdLaRpHgEzfcf691gS8jN8m
-         E6zWdTzdzIlu6ajGB+ohORpiNxfUE/L0u9tjftkAxtV7MY+XoPHMCuORb1gMYbyMla5N
-         C91VwanLzc8XT8PSWakFHJjqHYkMC2z3sFfR2f2v0ypZ4Cn8iek2gG1nz4BbxEcTGYf3
-         joaQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:references
-         :in-reply-to:dkim-signature;
-        bh=u5SnuKLkitwvWqYzf1XRVJOgnX4HIcvXWXg2Qstbl/w=;
-        fh=w7htgp8l3eIJoSipJuUpELca7JGYXhq1d8YtUwfBf/k=;
-        b=JO2oS+c/6O3OM4VzBmQXfNMPYrBtxZgKewQUJNPI/Iol5X0bZ14boRjlZ9wpTVaykR
-         geI0AH5vawLdaw47u7ydR3ZvGpxQRb/Q3jhpOEmEptPKNQgSXjZhKN5q/DwcWXunb4T1
-         n6m/OWpaD0Ky7Ax1KlMxNZwd25+2yt7z57TpChxyNU/wprkZc6AZlZOX9C6PhLjk8SPk
-         Lv/+SmmlfPJZlRytcq2l30XXWuaTiVf44Vjk2n6F95Ef0rym2FmCR6GAHPw1Mc2Ai8cN
-         TTVmMVBgJgEs8+m/GDHuCCwFa3RFUuHjXNRsvhTWOQItnYX2fDkB/a8H7fXbY1zu2KAw
-         rF0Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=POnYQ0LU
+Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-6df5e315bd1so10342918eaf.2
+        for <linux-bluetooth@vger.kernel.org>; Thu, 31 Dec 2026 23:38:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798787784; x=1799392584; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=u5SnuKLkitwvWqYzf1XRVJOgnX4HIcvXWXg2Qstbl/w=;
-        b=pwFs9SMAq+2ehzR+3/HWFptTveexYbE+TDPfyFSpCAkfF10VoFItbpXa5XChJzTHN5
-         d8yPE/0uG8nbEcTxuiKDpMQMmGkOfcmrPUC0sZ+uLm/kWY9Shy5M2mTgbvMPB/QCZbzu
-         Eyt7BEgU9iJl8xKnmHe+v2HUmcjm6iCfXwUg6T4wh3UFEbmOLbffpQ2FYJEtj83cpuZm
-         QiWvIZ+ycZ5Lc93i/zqMRuoQuWr9KUJeDZGDtEcSqlQO0YB9KjHnPV6tUQJxJo79iawx
-         4lHVIOVjOHw8ecBa215VybrweF7sxaCM0RToDkT2g/bpBvqbtLTZvqDUgSNMSwOFMl09
-         7MiA==
+        d=gmail.com; s=20260707; t=1798789121; x=1799393921; darn=vger.kernel.org;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=uRhcdAUunSX1i+U3F6TikKGrWajZ20YUYUncR52t4s0=;
+        b=POnYQ0LULh2Yko3Q1d7K4zzq6DwLl+zO48D9+ztuPP12BALxZytDJx0FoOZSDP8hvL
+         NlxX/UOUhfbObK5Cgj/8qijCqWIizuLFUj7yXSWr8DK3lP5T4eKXXMa88qd5B1sIpNPE
+         tlcxk2o4G5F4r50sRBcw1DQCNyWqGlNagexJvQBYtgIpp3EXHkFTD+jDr/c1+kArfyBI
+         f5h7PFMdiq429hOWAGSByAquGKS0Bev5h5p8y4CPZgn1RASwPb6fTvflAiztoTH52sfA
+         suZZ4QbWlzgloHK7VoQsSPJKQCX2vXjVfVSZvUCQYYITEdegd+HDwDZUx6hCr/YHYKj/
+         yuLw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798787784; x=1799392584;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+        d=1e100.net; s=20260707; t=1798789121; x=1799393921;
+        h=reply-to:references:in-reply-to:subject:to:from:mime-version
+         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=u5SnuKLkitwvWqYzf1XRVJOgnX4HIcvXWXg2Qstbl/w=;
-        b=F4STCoSBFa8hxCwBgsj7mlA3LX7My/tugzZnPzl+yK2L983mg3EZIL+qT+SCIpIqym
-         9itblkgqtanppBucMg23qDHNMi/FV0tItSD427Q9ZKeG/X5KcUSk2dmY1jdX0tsk9Ulv
-         io/dOrxtXRL4XhkXjErS6utzriwcYYvgeA6sUNVXOY+UZPUYgQi0otXXW/tZajW+X29U
-         vH7nkqxlo8Ggg/1Pml4MylZTqRAI+hlz4hqax5mP9e0KgMt5E7nEGsopndffNTfGD+sC
-         zcnQzv7hh/TzxVYGYU5ymYkt2vXG3uZzV38yE8QtmgiAD+dHAPgRibVUyfii4w5jMy0A
-         sO1g==
-X-Gm-Message-State: AB4q+uHn22u1ogQ2CZb3uJkWubrxLPvChWP/BPsuOxFCBuiWnWomfoME
-	20DaNK5ot/PqhWo8nxiTKg5VbUKWngAQ3+AEECTEQ65VZ67KoRxqyhYmXY0i39VZTNVSmbMobW5
-	j7vjJHOd2DS4bUi8CWTYYsqxmsPy51DQBmoeVxDzuKB2Y
-X-Gm-Gg: AZFdTZfmYmEAvb01kb1QIPSZx3j5cXlYSM1ZLl4kM2/uOeyKQTnAT3iQ/0ogvXPo/ZZ
-	e+rSR8w2k17gs0//uqI6iIQdvKQgd1wQTL9GHRharefIPg4o2taOFDIu6HIXSnxT7nPOgWPiFQb
-	f6FY93tIiphlC7B7nTIYoPYGaX2I+K/qwFZS5mmHdf63ghXmQTwqZf5Nsi0NCYlTe4QTYApW8T8
-	GxqKVjpPNJ0uMVxF3+e43mUEb5Lcd4TyTvtOrAR6o6DPRCKMjxON3nSDAIIsjIIDu6QvAh23qIz
-	41PG6sRHEPyO1Qr8CjtKFNshH+kCfHPXDoIE/EjJ/RGDDf6Qdz1YDrDImI7uES2D4QEGPIPGxvR
-	cc7i+9E2ksQB6SS7r1nLm/0hsn3D4GAGFq9vt3fz8Sf1fRUzBL16F2yPfCe0ZL6enIBZ47V6h
-X-Received: by 2002:a05:690e:1489:b0:681:fa5e:f902 with SMTP id
- 956f58d0204a3-6820ebc7bbamr7606274d50.107.1798787784180; Thu, 31 Dec 2026
- 23:16:24 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 31 Dec 2026 23:16:23 -0800
-In-Reply-To: <CANqZBDkn1SwBNOOCnTSz3AOgdC_g3ZfyYu+PdFXdn1BSHefbZQ@mail.gmail.com>
-References: <CANqZBDkn1SwBNOOCnTSz3AOgdC_g3ZfyYu+PdFXdn1BSHefbZQ@mail.gmail.com>
+        bh=uRhcdAUunSX1i+U3F6TikKGrWajZ20YUYUncR52t4s0=;
+        b=BHvlp8nPbZiJFWvYEwPb7uA27Blx130dSk9SgQ4uq+lkGzNMfQxuEFI9SfmT6pGPIU
+         7+sm2590PPrA91yaCgTT2jcu8dfzWD/kYwjqmKioBMTvqODGr7egbdV9gFC5JQZeSRLp
+         DRylLa1foxKEWdd/80Nn153zq1+fasYrKizCpRKeIhv4ZdmJFK8simR1qWvYII8naeEL
+         /TXQv6zzC9gQ6xjBGuF7zXwTS7IUUrk9ooMBbrOHReOE4cEi4Ur9xVmuqpUr3xRMzbf8
+         pLRyeyfyUN7pA56MGwuxjzGCxrht08ZnN9CweyK0CbiZQ01bvqvIdYZ4gUhkAXqJsR7g
+         gmbg==
+X-Gm-Message-State: AB4q+uFVDEpaBERK24QKOeG7Mu0Sktlbmp4zelW7Cs59ZhVvMhbSo+b7
+	VW0Tsh22aRV1P7g+Iuoe4Hqs5OqMB02JSAZLxNRV9npxEL5lQyEd5jFES7FGQA==
+X-Gm-Gg: AZFdTZe7ELD22rZS0i4NL41/IjWx9n1thjumDgcWcDHhLLot4Drea+FYurUXhzh18bx
+	ERrTVt5NT8BKEqm15dNRZxoLnV50gvsJaiCdl46TqnnW6GywpEXq5rmZYH5pLQQHtKJA/xuYoT2
+	nTkEn4A/AX2/6d3foLLuVpiH4duB6ry7jV7G7jkuCWb+YWgw7+FNjGB78KDblRxuTcCRHxw6h3g
+	twAZArtTGXZEUnT1hlvBNDU2/r6byshahj9jscnODcnoF/ysLNmbj5plCL7ZZqdLguS1wFyvla+
+	mCO0Z/yP/GzSNX9yLXWUmuFCsVXCcUGjsPF263zf4jqr396ju/60drDL9k8xmfFYJd8g0DxNg+N
+	NsJ5p9Q/VN3Yfcsrk3aQyl6z3+Vy2DLy0xtRX2VM4KGrPb6JXCft56KrQYBRNJ1NaNTrnYlVbhX
+	X10pb0NEKsiLkwp4MvEwQEM6AS2zYpzZ9zvprtO4E1+JRa3k5iFbviGI/fZge4DjOrJnQbaaw2c
+	PCRN5d9Cs36itWK18yBrQ32oivSDtkuiBgSy2WGbMmfEQ8awBB3TAzmEJ+CLj18YlF/pHTPv5Nm
+	HbIKW6zi
+X-Received: by 2002:a05:6820:2214:b0:740:f0e5:8a54 with SMTP id 006d021491bc7-740f0e58df6mr20996059eaf.56.1798789121479;
+        Thu, 31 Dec 2026 23:38:41 -0800 (PST)
+Received: from [172.17.0.2] ([172.171.6.112])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6a4bff4esm29098491eaf.10.2026.12.31.23.38.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 23:38:40 -0800 (PST)
+Message-ID: <6b375800.51100f89.270b6f.2a47@mx.google.com>
+Date: Thu, 31 Dec 2026 23:38:40 -0800 (PST)
+Content-Type: multipart/mixed; boundary="===============3927857121224568517=="
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -106,55 +89,74 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Cristian Velasquez <cvelas1000@gmail.com>
-Date: Thu, 31 Dec 2026 23:16:23 -0800
-X-Gm-Features: Aa3M54qyoX1IjPeLfTAoKXjVeiDYSt5clDFWP5YuhLqKeK9LiNZyqP5ZPw_1Z7o
-Message-ID: <CANqZBD=04zHLBRV0nr5iXXvYzyYAHD2XzMgL1LqQbCs3gCJbVQ@mail.gmail.com>
-Subject: Re: [BUG] Bluetooth: btusb: RTL8761CU (0b05:1d70) permanently leaks 1
- ACL TX credit on every dlen==252 (usb_len==256) packet, causing A2DP stall
- and link tx timeout
-To: linux-bluetooth@vger.kernel.org
-Cc: marcel@holtmann.org, luiz.dentz@gmail.com, max.chou@realtek.com, 
-	hildawu@realtek.com
-Content-Type: text/plain; charset="UTF-8"
+From: bluez.test.bot@gmail.com
+To: linux-bluetooth@vger.kernel.org, l1za0.sec@gmail.com
+Subject: RE: Bluetooth: ISO: mark new connections as not holding hcon
+In-Reply-To: <20270101055137.3792778-1-l1za0.sec@gmail.com>
+References: <20270101055137.3792778-1-l1za0.sec@gmail.com>
+Reply-To: linux-bluetooth@vger.kernel.org
 
-Follow-up with additional experimental results (no patch attached; the inline
-diff in the initial bug report was only a test snippet):
+--===============3927857121224568517==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-1. Synthetic reproducer confirmed (6/6 = 100% failure in 6 seconds)
-   Running `l2ping -s 244 -c 10 -t 1 <PEER_BDADDR>` against 0b05:1d70
-   (generating HCI ACL TX packets with exact dlen == 252 / usb_len == 256)
-   reproduced the credit leak deterministically: every dlen == 252 packet
-   failed to return HCI_EV_NUM_COMP_PKTS, exhausting ACL credits and stalling
-   TX within seconds.
+This is automated email and please do not reply to this email!
 
-2. USB ZLP and 1-byte USB Bulk OUT padding do NOT fix it
-   Testing two targeted btusb experiments against `l2ping -s 244` with
-   acl_mtu kept at 1021:
-   - Setting URB_ZERO_PACKET on Bulk OUT when skb->len == 256: still leaked
-     6/6 credits on dlen == 252 (255 TX, 249 NUM_COMP, 6 missing = all 6
-     dlen == 252 packets).
-   - Padding the Bulk OUT URB from 256 to 257 bytes (__skb_put_padto to 257
-     while leaving hdr->dlen == 252): still leaked credits on every dlen == 252
-     packet (and disrupted subsequent frames).
-   This rules out a USB 256-byte ZLP / transfer-length boundary and indicates
-   the RTL8761CU controller/firmware (0x719ceee3) specifically drops/mishandles
-   HCI ACL packets with hdr->dlen == 252 (0x00fc).
+Dear submitter,
 
-3. Blanket acl_mtu = 251 clamp has a side effect; avoiding only dlen
-== 252 works
-   - With acl_mtu clamped to 251, Wmem stayed 0 and 100% of ACL packets
-     returned HCI_EV_NUM_COMP_PKTS (no credit leak), but fragmenting every
-     ~500B A2DP AAC frame into 3 HCI fragments caused the AirPods Pro 3 to go
-     silent after ~2 minutes despite 100% L2CAP reassembly and completion.
-   - Restoring stock btusb (acl_mtu = 1021, zero fragmentation) and avoiding
-     ONLY exact dlen == 252 frames (via a userspace WirePlumber LD_PRELOAD shim
-     that applies standard RFC 3550 RTP Padding P=1 + 1 trailing byte whenever
-     an A2DP AAC RTP payload is 248 bytes, turning dlen 252 -> 253) has already
-     intercepted 46 fatal packets over 22+ minutes of continuous playback with
-     zero stalls and full native AAC audio quality.
+Thank you for submitting the patches to the linux bluetooth mailing list.
+This is a CI test results with your patch series:
+PW Link:https://patchwork.kernel.org/series/1258186/
 
-This suggests the cleanest kernel-side workaround (if not fixed in RTL8761CU
-firmware) would be to keep acl_mtu at 1021 and split ONLY ACL frames whose
-length equals 252 (e.g., 250 + 2) in HCI/L2CAP fragmentation for affected
-RTL8761CU controllers, rather than clamping acl_mtu globally to 251.
+---Test result---
+
+Test Summary:
+CheckPatch                    FAIL      0.55 seconds
+VerifyFixes                   PASS      0.09 seconds
+VerifySignedoff               PASS      0.09 seconds
+GitLint                       PASS      0.27 seconds
+SubjectPrefix                 PASS      0.09 seconds
+BuildKernel                   PASS      24.23 seconds
+CheckAllWarning               PASS      27.07 seconds
+CheckSparse                   PASS      28.93 seconds
+BuildKernel32                 PASS      24.35 seconds
+CheckKernelLLVM               PASS      24.06 seconds
+TestRunnerSetup               PASS      566.77 seconds
+TestRunner_iso-tester         PASS      18.71 seconds
+IncrementalBuild              PASS      22.78 seconds
+
+Details
+##############################
+Test: CheckPatch - FAIL
+Desc: Run checkpatch.pl script
+Output:
+Bluetooth: ISO: mark new connections as not holding hcon
+WARNING: Reported-by: should be immediately followed by Closes: or Link: with a URL to the report
+#129: 
+Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+Fixes: fdfde532ab1c ("Bluetooth: ISO: fix refcounting of iso_conn")
+
+total: 0 errors, 1 warnings, 0 checks, 7 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15138845.patch has style problems, please review.
+
+NOTE: Ignored message types: UNKNOWN_COMMIT_ID
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+
+
+
+
+https://github.com/bluez/bluetooth-next/pull/1489
+
+---
+Regards,
+Linux Bluetooth
+
+
+--===============3927857121224568517==--
