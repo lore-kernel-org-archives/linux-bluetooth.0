@@ -1,85 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798789122;
-	b=2z4velu0og+B6WfnWkhGV0leXgDeD1fwrdvGwtzDdhxrYQq32b6lRfun6pf1XUeJdIEp
-	 7H+KMeWNvaQCnqIhft0pQRtACNCLthLGIpkmlyJxg4VPIPf8oUmEg01UBb8rV2dPkICNH
-	 kl/1q4gp/osGajGi7wHkVaBIFEdDzZ6jQz6v8uUHUBH84rXX8ln1pFbxIHU9wYbihVj6v
-	 6c+0KkdjhvRKyRUmf0BF6cYkvwAZg/5bLAGUazFSrCGgV7XYEZZV1LcHb6uUyxK2yH3l6
-	 JzT1HJ2Fd7ugRcmfcAxXWGJVWWdXY1FmY9zXvyuVWPvysKMfJMLEqXjq+7RwdGsq29g==
+	t=1798801365;
+	b=is7ZBqyKfYLD67NlzlnwgnCebET6p4h51cT7rCF7Z5RgpknLE+wZDS+Wf42NnYRn2M8p
+	 v1RHPlgauXgqcbIquk8B2tZTPd2vaq7/9EoGAX+JcVCrW7FEM8HiD8yT9yvv16Vcv8mhH
+	 8+EdrkftaZf4GyDQQjf3qUHtBkR2Ro7M7Esn1PViFdfi5B/9qJXXqxPkOphC9j0vWXt/i
+	 IWlwgyrOF8kfdly4+DghFCj/7twiSB+wBtDazH747SgAkVFQ2tljUgbYmj/xOwBOrln8Y
+	 zoKJ/iboJS94RJPdanG/5YZS8ZsFcUmIz6W6e0RlaRcO2nfQX3L6tnoO2/PCOzZv/sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798789122;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 Content-Type:MIME-Version:From:To:Subject:In-Reply-To:References:
-	 Reply-To;
-	bh=uRhcdAUunSX1i+U3F6TikKGrWajZ20YUYUncR52t4s0=;
-	b=0XnTuELdr29nohG51ePYwppvCa+czFetjFUIFpEDEDQPlt3JEKL+p+0akowARWCSJkIp
-	 frd6kFj2jeNz2NLuxXbh9Wkfm7oPA+ogUn32YJF+W6Z0XS3ctXVeM+OWDq0hbPea8/4/V
-	 9d1jhpuDCTP+UXXigAC93G3jya9qFk9Vy1Hykp9pmO/m77TVCGojJxN8tHk5xql2ir/Ta
-	 6MRZCYLD0OcIujkysH0oeCjRo0ezCtpK/JIxPWbVpfiR2HujhyocNyIr5CcKF0jTD2Iux
-	 uKwj32RF2gYopIUw/CZwQlPnGh1xf7RsNbRdB+wSs/k8xZYcnKRH/Ld0K0X9yjfesVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798801365;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=oSgM10UY6HhMMqOdbx/Ap21e3gb8awot31x93ML26vU=;
+	b=pBawwbjCB6Wma4MovX5UzZrFcgDhAIqajBZG5cKfLoHfiq5+Ry8B25hi7+NN7mHbcJq/
+	 1nCyXF8jcFl2yS8kGneRf9qVRZ13j9Kc1OJwpiazlmXmP9YBYRos7hSoQkPGtM8v01pnR
+	 ptzeaSV/LVR3daL3hrUGtMflzN20acgn334suGfkLMIGU7hv9T+smaPHwJQ3jBltZQkWe
+	 fAkljSiuOE2xcnUz7IEivo3aQa7B/SdWvV7CTYsE7FDI731h0oK/j5XB6kWybWgz2tbSr
+	 Fm12mpc8ad9gO0cuuB4fHgKg0h+WIpo3VOg1XXZP7qTSNYujC33RukPVdnPuB8iPR9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=POnYQ0LU;
-	arc=none smtp.remote-ip=209.85.161.47
-Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=rSmmitKC;
+	arc=none smtp.remote-ip=109.224.244.20
+Received: from mail-24420.protonmail.ch (mail-24420.protonmail.ch [109.224.244.20])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EE06606A31F
-	for <linux-bluetooth@vger.kernel.org>; Fri,  1 Jan 2027 07:38:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EE06606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C2B3606A683
+	for <linux-bluetooth@vger.kernel.org>; Fri,  1 Jan 2027 11:02:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C2B3606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=POnYQ0LU
-Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-6df5e315bd1so10342918eaf.2
-        for <linux-bluetooth@vger.kernel.org>; Thu, 31 Dec 2026 23:38:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798789121; x=1799393921; darn=vger.kernel.org;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=uRhcdAUunSX1i+U3F6TikKGrWajZ20YUYUncR52t4s0=;
-        b=POnYQ0LULh2Yko3Q1d7K4zzq6DwLl+zO48D9+ztuPP12BALxZytDJx0FoOZSDP8hvL
-         NlxX/UOUhfbObK5Cgj/8qijCqWIizuLFUj7yXSWr8DK3lP5T4eKXXMa88qd5B1sIpNPE
-         tlcxk2o4G5F4r50sRBcw1DQCNyWqGlNagexJvQBYtgIpp3EXHkFTD+jDr/c1+kArfyBI
-         f5h7PFMdiq429hOWAGSByAquGKS0Bev5h5p8y4CPZgn1RASwPb6fTvflAiztoTH52sfA
-         suZZ4QbWlzgloHK7VoQsSPJKQCX2vXjVfVSZvUCQYYITEdegd+HDwDZUx6hCr/YHYKj/
-         yuLw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798789121; x=1799393921;
-        h=reply-to:references:in-reply-to:subject:to:from:mime-version
-         :content-type:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=uRhcdAUunSX1i+U3F6TikKGrWajZ20YUYUncR52t4s0=;
-        b=BHvlp8nPbZiJFWvYEwPb7uA27Blx130dSk9SgQ4uq+lkGzNMfQxuEFI9SfmT6pGPIU
-         7+sm2590PPrA91yaCgTT2jcu8dfzWD/kYwjqmKioBMTvqODGr7egbdV9gFC5JQZeSRLp
-         DRylLa1foxKEWdd/80Nn153zq1+fasYrKizCpRKeIhv4ZdmJFK8simR1qWvYII8naeEL
-         /TXQv6zzC9gQ6xjBGuF7zXwTS7IUUrk9ooMBbrOHReOE4cEi4Ur9xVmuqpUr3xRMzbf8
-         pLRyeyfyUN7pA56MGwuxjzGCxrht08ZnN9CweyK0CbiZQ01bvqvIdYZ4gUhkAXqJsR7g
-         gmbg==
-X-Gm-Message-State: AB4q+uFVDEpaBERK24QKOeG7Mu0Sktlbmp4zelW7Cs59ZhVvMhbSo+b7
-	VW0Tsh22aRV1P7g+Iuoe4Hqs5OqMB02JSAZLxNRV9npxEL5lQyEd5jFES7FGQA==
-X-Gm-Gg: AZFdTZe7ELD22rZS0i4NL41/IjWx9n1thjumDgcWcDHhLLot4Drea+FYurUXhzh18bx
-	ERrTVt5NT8BKEqm15dNRZxoLnV50gvsJaiCdl46TqnnW6GywpEXq5rmZYH5pLQQHtKJA/xuYoT2
-	nTkEn4A/AX2/6d3foLLuVpiH4duB6ry7jV7G7jkuCWb+YWgw7+FNjGB78KDblRxuTcCRHxw6h3g
-	twAZArtTGXZEUnT1hlvBNDU2/r6byshahj9jscnODcnoF/ysLNmbj5plCL7ZZqdLguS1wFyvla+
-	mCO0Z/yP/GzSNX9yLXWUmuFCsVXCcUGjsPF263zf4jqr396ju/60drDL9k8xmfFYJd8g0DxNg+N
-	NsJ5p9Q/VN3Yfcsrk3aQyl6z3+Vy2DLy0xtRX2VM4KGrPb6JXCft56KrQYBRNJ1NaNTrnYlVbhX
-	X10pb0NEKsiLkwp4MvEwQEM6AS2zYpzZ9zvprtO4E1+JRa3k5iFbviGI/fZge4DjOrJnQbaaw2c
-	PCRN5d9Cs36itWK18yBrQ32oivSDtkuiBgSy2WGbMmfEQ8awBB3TAzmEJ+CLj18YlF/pHTPv5Nm
-	HbIKW6zi
-X-Received: by 2002:a05:6820:2214:b0:740:f0e5:8a54 with SMTP id 006d021491bc7-740f0e58df6mr20996059eaf.56.1798789121479;
-        Thu, 31 Dec 2026 23:38:41 -0800 (PST)
-Received: from [172.17.0.2] ([172.171.6.112])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6a4bff4esm29098491eaf.10.2026.12.31.23.38.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 23:38:40 -0800 (PST)
-Message-ID: <6b375800.51100f89.270b6f.2a47@mx.google.com>
-Date: Thu, 31 Dec 2026 23:38:40 -0800 (PST)
-Content-Type: multipart/mixed; boundary="===============3927857121224568517=="
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=rSmmitKC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1798801359; x=1799060559;
+	bh=oSgM10UY6HhMMqOdbx/Ap21e3gb8awot31x93ML26vU=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=rSmmitKCVIjNTKUKmsQWxKupI1mQdoWasnv3ru2hXsRoCfirwamo1biEOqN2LtnPo
+	 Ppqd9Gk2YYQSktn4aQW/jHh/96N9G0KnvFfr9THBtvWiUbySLErFYMxBb9BALtl2kX
+	 //ro163wH11qTwhpTRoxkuPc7PGtMegTTspL3/JDBX1tu6B/FIQQM4XdimQz7p7VDa
+	 Jiyn2zFhaEzPHVEtHCUQI+MYqztkBOq3PuStQoWa5B99z7EXf2JaTpYhRT50Grv2WP
+	 w7YSLfnQgmkLzkCyHmY/zJsiwYX3JNIdJyd4wNCFc8oZY9DWIpuBEcWB+jJixE+0Q0
+	 StSDPwlmkOYZw==
+Date: Fri, 01 Jan 2027 11:02:32 +0000
+To: Marcel Holtmann <marcel@holtmann.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+From: Yun Wang <arsenova@a7snv.com>
+Cc: linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, Sasha Levin <sashal@kernel.org>, Sebastian Reichel <sre@kernel.org>, Zhao Li <enderaoelyther@gmail.com>
+Subject: [PATCH] Bluetooth: hci_nokia: Limit the wait for the UART to drain
+Message-ID: <20270101110226.3329362-1-arsenova@a7snv.com>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: 2513b5b3efb2a6fe6bdc03809eaf987476c169e5
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -89,74 +61,105 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bluez.test.bot@gmail.com
-To: linux-bluetooth@vger.kernel.org, l1za0.sec@gmail.com
-Subject: RE: Bluetooth: ISO: mark new connections as not holding hcon
-In-Reply-To: <20270101055137.3792778-1-l1za0.sec@gmail.com>
-References: <20270101055137.3792778-1-l1za0.sec@gmail.com>
-Reply-To: linux-bluetooth@vger.kernel.org
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
---===============3927857121224568517==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+nokia_dequeue() waits without a deadline until the UART has sent all
+data. When the controller stops taking data, write_work never finishes.
 
-This is automated email and please do not reply to this email!
+Since commit ee43bade37c4 ("Bluetooth: hci_serdev: serialize flush with
+transmit work"), close and reset wait for write_work, so they hang too.
+Unbinding the driver hangs with or without that commit.
 
-Dear submitter,
+Wait for 0.5 seconds at most. If data is left after that, return NULL
+without putting the controller to sleep or turning flow control off, so
+that no data is lost. The controller then stays awake until the next
+transmission.
 
-Thank you for submitting the patches to the linux bluetooth mailing list.
-This is a CI test results with your patch series:
-PW Link:https://patchwork.kernel.org/series/1258186/
+After a time-out the controller is still awake in nokia_close(), so drop
+the runtime PM reference there. Turn flow control off as well, otherwise
+closing the port would wait for 30 seconds.
 
----Test result---
+Sasha Levin found this by reading the code. I reproduced it in QEMU with
+an emulated Nokia controller that stops taking data, not on real
+hardware.
 
-Test Summary:
-CheckPatch                    FAIL      0.55 seconds
-VerifyFixes                   PASS      0.09 seconds
-VerifySignedoff               PASS      0.09 seconds
-GitLint                       PASS      0.27 seconds
-SubjectPrefix                 PASS      0.09 seconds
-BuildKernel                   PASS      24.23 seconds
-CheckAllWarning               PASS      27.07 seconds
-CheckSparse                   PASS      28.93 seconds
-BuildKernel32                 PASS      24.35 seconds
-CheckKernelLLVM               PASS      24.06 seconds
-TestRunnerSetup               PASS      566.77 seconds
-TestRunner_iso-tester         PASS      18.71 seconds
-IncrementalBuild              PASS      22.78 seconds
+On an unmodified kernel, close, reset and unbind hang in all 3 boots
+each. With this change they return after at most about 1, 3.5 and 0.7
+seconds, and the adapter works again after unbind and bind.
 
-Details
-##############################
-Test: CheckPatch - FAIL
-Desc: Run checkpatch.pl script
-Output:
-Bluetooth: ISO: mark new connections as not holding hcon
-WARNING: Reported-by: should be immediately followed by Closes: or Link: with a URL to the report
-#129: 
-Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-Fixes: fdfde532ab1c ("Bluetooth: ISO: fix refcounting of iso_conn")
+If the controller only turns CTS off for 5 seconds, no data is lost. For
+this test I added a switch to the 8250 driver, which is not part of this
+patch.
 
-total: 0 errors, 1 warnings, 0 checks, 7 lines checked
-
-NOTE: For some of the reported defects, checkpatch may be able to
-      mechanically convert to the typical style using --fix or --fix-inplace.
-
-/home/runner/work/bluetooth-next/bluetooth-next/src/patch/15138845.patch has style problems, please review.
-
-NOTE: Ignored message types: UNKNOWN_COMMIT_ID
-
-NOTE: If any of the errors are false positives, please report
-      them to the maintainer, see CHECKPATCH in MAINTAINERS.
-
-
-
-
-https://github.com/bluez/bluetooth-next/pull/1489
-
+Fixes: 7bb318680e86 ("Bluetooth: add nokia driver")
+Fixes: ee43bade37c4 ("Bluetooth: hci_serdev: serialize flush with transmit =
+work")
+Reported-by: Sasha Levin <sashal@kernel.org>
+Closes: https://lore.kernel.org/all/2026-12-26-1-daily-reply-0001@kernel.or=
+g/
+Cc: stable@vger.kernel.org
+Signed-off-by: Yun Wang <arsenova@a7snv.com>
 ---
-Regards,
-Linux Bluetooth
+
+Notes:
+    Sasha is holding ee43bade37c4 back from 6.12.y until this is fixed:
+    https://lore.kernel.org/all/2026-12-30-1-daily-reply-0001@kernel.org/
+
+ drivers/bluetooth/hci_nokia.c | 22 ++++++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/bluetooth/hci_nokia.c b/drivers/bluetooth/hci_nokia.c
+index 2866d4b54a53..405ed04140d5 100644
+--- a/drivers/bluetooth/hci_nokia.c
++++ b/drivers/bluetooth/hci_nokia.c
+@@ -116,6 +116,9 @@ struct hci_nokia_neg_evt {
+ #define SETUP_BAUD_RATE=09=09921600
+ #define INIT_BAUD_RATE=09=09120000
+=20
++/* At MAX_BAUD_RATE a full tty buffer (4 KiB) is sent in about 11 ms */
++#define NOKIA_TX_TIMEOUT=09msecs_to_jiffies(500)
++
+ struct nokia_bt_dev {
+ =09struct hci_uart hu;
+ =09struct serdev_device *serdev;
+@@ -516,7 +519,14 @@ static int nokia_close(struct hci_uart *hu)
+ =09gpiod_set_value(btdev->reset, 1);
+ =09gpiod_set_value(btdev->wakeup_bt, 0);
+=20
+-=09pm_runtime_disable(&btdev->serdev->dev);
++=09if (btdev->tx_enabled) {
++=09=09btdev->tx_enabled =3D false;
++=09=09pm_runtime_put_noidle(dev);
++=09}
++=09pm_runtime_disable(dev);
++
++=09/* With flow control on, closing the port waits up to 30 seconds */
++=09nokia_flow_control(btdev->serdev, false);
+=20
+ =09return 0;
+ }
+@@ -669,7 +679,15 @@ static struct sk_buff *nokia_dequeue(struct hci_uart *=
+hu)
+ =09=09pm_runtime_get_sync(dev);
+ =09=09gpiod_set_value_cansleep(btdev->wakeup_bt, 1);
+ =09} else {
+-=09=09serdev_device_wait_until_sent(btdev->serdev, 0);
++=09=09unsigned long timeout =3D jiffies + NOKIA_TX_TIMEOUT;
++
++=09=09/* Close, reset and unbind wait for this work, so set a limit */
++=09=09serdev_device_wait_until_sent(btdev->serdev, NOKIA_TX_TIMEOUT);
++
++=09=09/* Data may be left: turning flow control off would lose it */
++=09=09if (time_after_eq(jiffies, timeout))
++=09=09=09return NULL;
++
+ =09=09gpiod_set_value_cansleep(btdev->wakeup_bt, 0);
+ =09=09pm_runtime_put(dev);
+ =09}
+
+base-commit: 480c38b8e2c8cd8ea46fd741cab0ec0ab3df684d
+--=20
+2.98.0
 
 
---===============3927857121224568517==--
