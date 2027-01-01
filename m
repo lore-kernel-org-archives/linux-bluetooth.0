@@ -1,60 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798809010;
-	b=vuqvo7YFTHxvWdWwgvFSs2HPQDDEzge8B6H7mUJr1ov07OERKwWRxWCZFgEqmkL5JYGF
-	 JA1/YowBzS14s318BllXmQ6rs+siPp/ZDW7kYjxJXvv4L3XJA4vbgkBDFyn9c5nNQcYQD
-	 rqsI1Igx+m/ZqE4CQbGjJCjIgTZJiYJdGdvlPVKJ2HW9c07/znZtURpt3P92EYjKgBohQ
-	 Wlif0sh5iFDTFB4WWIUsHVJnd0ds3WuOPV4dsapfQJO8dAhFjZ2H3QN0dTsf8Buhx3Zy+
-	 lJ1ufELFPLwXpH8zfcKcWvcOjoa8AR1m4IQn8cr+MtrktwArGUvYPjGbWIvMQGY3c6A==
+	t=1798809930;
+	b=HphgmPLADt3zuOBtT+R0tnVrqdOU7ueHs8jr6jf5X7gQ2xThtphbZB5O7AXGsLtUO0MD
+	 B5jQU4EEX9S7G+uMV0mv4cUlcqKE8wAyDRX4h/97BwttSncyr1c1IrqyzYKa79pytPTQS
+	 RRiZR1KI45Njd03qyoFgNeQrMmohuF6fGPKJuC/sfiiPvT9BPDUrzsbTkzIWXrWloBCgL
+	 XYpbdWEDA6k2N7vPPMdFMWsMyPLzPjHRBjcIBP0ywBlnq6rGgXRpFsAoh0QrKTpbg1t++
+	 yGzD1kjDyoSpvZlzRq+PHY9aASxtocWoEyE5erU9Lldx2PWVJJAqLrXUHlPX8iLkc6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798809010;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=hMHhM01S3TIj0L4UCacLpjpB8AK05wG2tEvY+BJ/3JE=;
-	b=ITOxlrK8l9GMBPKoKn4tPw0aXpUx6tVv/JApkWFoHYhaFneQEu1P2xInVABjGCGf0VDv
-	 9lbPn0qNk4VCekKzyyOt9kdGPsADnf47dtbZrgjYmWDumU+X5P4TFHYlj/AGnh0mI4awH
-	 61r2Ilo3OFRUhQjp2z3bXWJ8SrhenbRAvEDVTzj4kCeXYGnJxDJerQj6G9Pp+j93K04og
-	 fC0986pYTQmeK86CdHwsa/iTBIbTdQ7knpfETm3H/czsCV08pkwPAjx8AAuWRgNfH/ATO
-	 8usBvwTOq/C/6zesKSs6cxF7+trLh+E/X/3iWloA7zHAMd31wvB330B/n28uCVw40gQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798809930;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mkBcHFnO3V2cwxFD5rdZaNsKGnTaMaF9J25+2nMrsxo=;
+	b=GdnMtpRXoDqzluRVf62CuTGfQULHI4ykoNrQydlQUOBoJdIUtBjDsbIVOzy5TxdeuHOs
+	 DE6uP98/BwSgmCT9nnvuxFVdgZqSQ16qSCjYZtm/5eJsq4EbwedsgUsE6d6vZBMqCUqpY
+	 EdPAFVzgMK8vOViQfrtwznFuHa5zhkB4sKiqQegIIRbzBUlnvEnMQjuUH4GeIqSDlfCLO
+	 Ncjlekc4WqxhEjig8IL2D/C+1psTR/tMNW1SYWhyuDITxKKfLoj0cwvMxEwqNnpy/eexY
+	 Tmv0seqzbbbv+7m0Lj12Z9wdhHAkDQpEJ10/jrZEJP35yUlXOVIcPfkSGhwcf3E4e2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=K1wbbIAk;
-	arc=none smtp.remote-ip=109.224.244.22
-Received: from mail-24422.protonmail.ch (mail-24422.protonmail.ch [109.224.244.22])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Al8t2SXA;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0129606A683;
-	Fri,  1 Jan 2027 13:10:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0129606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7718A606A687
+	for <linux-bluetooth@vger.kernel.org>; Fri,  1 Jan 2027 13:25:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7718A606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=K1wbbIAk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1798809007; x=1799068207;
-	bh=hMHhM01S3TIj0L4UCacLpjpB8AK05wG2tEvY+BJ/3JE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=K1wbbIAkpPswghXsYhQFHky5BP/vUa4ywIaoj4970No8Jg0t4/DZPJWrrSPIIS86H
-	 Mjr3fwOaaQoTrIkBVUG07zYUR2vd+hR20wTnTRVNwix2q1p9XlnyYlQHl9vFKMEMjs
-	 +K/YWmpAf/Bil36TDK3kjpt2R78vjT7nSg8JqNK23dGh38adGDaGYLk/y4UA9zleP3
-	 0ds/n4480Esq+OK+GQNl61K94wdf2Khoc/L9TatofdKxpiZpP8Zyc3VQBHl3G9uYH2
-	 ObTRk+y7/pqzgt5DAyxk4TwFzNgkBkuBE9cs9YANSWteGiX7mK6jJMBWP5HEeLSzmj
-	 N1YYHJ6CCuO7w==
-Date: Fri, 01 Jan 2027 13:10:01 +0000
-To: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
-From: Yun Wang <arsenova@a7snv.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev, Shuai Zhang <shuai.zhang@oss.qualcomm.com>
-Subject: [PATCH 6.1.y v3 3/3] Bluetooth: hci_serdev: Unregister HCI before freeing the TX buffer
-Message-ID: <20270101130909.3415159-4-arsenova@a7snv.com>
-In-Reply-To: <20270101130909.3415159-1-arsenova@a7snv.com>
-References: <mjDo960Edrk-ApEpEpPDNxU3JgaJ6m3yYhLQxHYvi-ocfRrny8YvCImbSQCMkspnAcpGh3uTe5udsN76UBmzkQ2jEtJXWkYNHwMtOOFHK70=@a7snv.com> <2026-12-30-1-daily-reply-0001@kernel.org> <20270101130909.3415159-1-arsenova@a7snv.com>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: 75913c42cfcdb21a5f37d24e549da9c1f3be950b
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Al8t2SXA
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4efb90d8790so5585682f8f.0
+        for <linux-bluetooth@vger.kernel.org>; Fri, 01 Jan 2027 05:25:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798809929; x=1799414729; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mkBcHFnO3V2cwxFD5rdZaNsKGnTaMaF9J25+2nMrsxo=;
+        b=Al8t2SXAsxeK3NErvcxkeQGA+CLY4sgYLUdCVUVcYEuMfq+NzJalvGtAI3qFu7fHmt
+         OL6DKENykr6RFjx0O+yPh81Jjs+aPAVTeNiLbUKwsW3lp8bJhmUDmMeXTNt6/2LM5X74
+         dILuWEDaE2Hkvu+CH6MStdk3zM2n6ZY057sOYG4qtL2F4Je/U9kp5LyqlBszqqK1h5EJ
+         6KcO22+Yn73+TRQ2VdJMUsQuNH+h9bEm0JIONX/XzZXLhIwbHIJ45AjFjmPDbU3UvrJF
+         5F4hiqCTaRuNXt0kmx3MHop49xwbgEEikjsJ6drfqkgdO0CP/a7pWOdA3QwuQZa8H70m
+         mWlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798809929; x=1799414729;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mkBcHFnO3V2cwxFD5rdZaNsKGnTaMaF9J25+2nMrsxo=;
+        b=fcXt6GatZRa0iaKkS89J3ZyZmTheJ1PnLssFl9BRQIjoCR0NHkqoPg0/s+rBXrjeyk
+         PyqRm2KJBttTtoZBg1kybkMMlg+Jq1sVqsUwUgthLuhn9I8dBTJ7ZeiT4qiF5HggNI6s
+         mohpQLciiadrh6WMYBOQptywSdiKVlr2rJwcWdM1Bd/DzOlmwKPXAqPmalDhwqDAvduO
+         JLrkJINnR8H1auAz/r5Z55CWdhnMC3nc9aJAMJZP2HDxZ9vJ6EdGi9BhIt+pUGmq4y9H
+         9RYSuBAhm1S/HzWsy89vCGk2SrUkpDqHm19TO9dc1BtgI0kRwbfUAk3P06mFvyUFAr48
+         YVKQ==
+X-Gm-Message-State: AB4q+uHT99qDqfucB/X9sjRszoMHns6IFNljp1kKvAO00xpddWSv7YnW
+	BYjDvonsunRwsV6nNQUw9FfB9yztXv72MKhlW6uvZQwFNJAI/7rFwlBuEReW5Q==
+X-Gm-Gg: AZFdTZeyf6iDyPGZvJNlmp6NEgPFAbETI9T/1bJIjNd0jLBQxCMMUANQ24ij2AJIDKK
+	lIQlCUVi3xDWMe7ZcUeD1lWMMoJHgcIHYdh7bBpiPPQgnszHD7pXP0wgK0Q6IWggo94ybwd2tZK
+	LU/FtTLP8XmMU61RNZe5E2AzSx5LcRGEVTXinjNrB655bhPsAKTXR+4n5kq3ljSchAm2winffYI
+	LM2KFLUNAWBdPv68aScFzJU9GZ57r/X3+HYeHUGFFO3a5vABaBkmUCKVrF8QGeJp9fvrN8gMU3G
+	a4peOSa0jYUZ+jo6hOQ9mhOP6eXfESgfUYc643AzEeJ8YjvPbIz/ldjpaJuVivKun6sco6t+x7e
+	ou7cW87EDdtRsilSZ44g2LFd8zD8qxH0Sk2jCbf9VrGZ3aKi2qdWNWWJ3kpngdRKm6M8DMvBygo
+	Gq04w28m09GXAUBiDo4nYOFWDBqgfW5UkOzi5a6sB+z2O0x4QuKMJATBTkqpwWWbEkfRSBlF1zV
+	JVQv2t5dEKr2fq/DYIVhHZTxgJOPn2J1vRLHcvLWjDrN/da84bmzXwJy88J2Wf91GUDy8M+DeaX
+	+kqQZbRY96lpsHmKKs53zOQ2D0lnlgmsrndZU6F0xp5cwMszfIQEq4UivdAE7dS0jMwfXXR1ubj
+	KdMrBQxp+5DeoSGdawoAxVA==
+X-Received: by 2002:a05:6000:188e:b0:4f1:5768:1422 with SMTP id ffacd0b85a97d-4f157681706mr37260865f8f.39.1798809928625;
+        Fri, 01 Jan 2027 05:25:28 -0800 (PST)
+Received: from ideapad-amd-linux ([178.99.251.193])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm59104780f8f.55.2027.01.01.05.25.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 05:25:28 -0800 (PST)
+From: Jacopo Labardi <jacopolabardi@gmail.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: marcel@holtmann.org,
+	luiz.dentz@gmail.com,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH bluetooth-next v2 1/2] Bluetooth: hci_conn: Stop retrying exhausted eSCO settings
+Date: Fri,  1 Jan 2027 14:23:39 +0100
+Message-ID: <20270101132340.340272-2-jacopolabardi@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20270101132340.340272-1-jacopolabardi@gmail.com>
+References: <20270101132340.340272-1-jacopolabardi@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -64,124 +98,65 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-From: Michael McAllister <me@michaelmcallister.org>
+A controller may report Unsupported LMP Parameter Value for both
+transparent eSCO settings. The synchronous connection complete handler
+asks hci_setup_sync() for another setting and leaves the connection
+pending if a retry was queued.
 
-commit 0b70f26a31f3ffd2e4fa3f29f23a0da86dcb1bf5 upstream.
+For enhanced setup we only discover that the list is exhausted inside
+the queued work. No HCI command is sent and the destroy callback only
+drops the reference. The waiting socket has to time out. Legacy setup
+already returns false on exhaustion.
 
-Unregister frees hu->tx_skb before hci_unregister_dev() waits for an
-in-flight HCI close or reset. That path can still flush the same frame,
-causing a use-after-free or double free.
+Check the number of attempts against the selected table before
+queueing another enhanced setup. Return false on exhaustion so the
+event handler completes the failed connection. Leave parameter
+selection and the legacy setup path unchanged.
 
-Unregister HCI first, before clearing protocol readiness and cancelling
-write_work. Skip the HCI flush and close callbacks during unregister;
-the transport teardown frees the frame and closes the protocol and port
-once setup and HCI close have finished.
+With vhci, reject T2 and T1 with completion status 0x20. A blocking
+SCO connect with a two-second send timeout previously waited for that
+timeout. It now fails with EOPNOTSUPP after the second completion, as
+it does on the legacy path. This is reproducible with
+BT_VOICE_TRANSPARENT and the standard mSBC settings.
 
-Flush controller TX after stopping UART work, before protocol and port
-close, so previously accepted bytes are discarded rather than drained.
+On both bluetooth and bluetooth-next, 21 of 79 virtual controller
+cases exceeded 1.15 seconds before the change and none did afterwards.
 
-Fixes: 21139b3ac62a ("Bluetooth: hci_serdev: Fix use-after-free in hci_uart=
-_unregister_device()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Michael McAllister <me@michaelmcallister.org>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ ee43bade37c4 and 62fd917f6d2d are not in this tree, they need
-  disable_work(). Split __hci_uart_flush() out of hci_uart_flush(), as
-  62fd917f6d2d does, so that hci_uart_close() checks HCI_UNREGISTER only
-  once and never closes the port without flushing it. ]
-Signed-off-by: Yun Wang <arsenova@a7snv.com>
+The change, virtual controller reproducer and changelog were
+generated with automated assistance to investigate retry exhaustion
+and compare both setup paths in QEMU.
+
+Fixes: e07a06b4eb41 ("Bluetooth: Convert SCO configure_datapath to hci_sync")
+Signed-off-by: Jacopo Labardi <jacopolabardi@gmail.com>
 ---
- drivers/bluetooth/hci_serdev.c | 29 ++++++++++++++++++++++-------
- 1 file changed, 22 insertions(+), 7 deletions(-)
+ net/bluetooth/hci_conn.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/drivers/bluetooth/hci_serdev.c b/drivers/bluetooth/hci_serdev.=
-c
-index 57836a3e4ad1..16316d569a5a 100644
---- a/drivers/bluetooth/hci_serdev.c
-+++ b/drivers/bluetooth/hci_serdev.c
-@@ -91,7 +91,7 @@ static void hci_uart_write_work(struct work_struct *work)
- /* ------- Interface to HCI layer ------ */
-=20
- /* Reset device */
--static int hci_uart_flush(struct hci_dev *hdev)
-+static void __hci_uart_flush(struct hci_dev *hdev)
- {
- =09struct hci_uart *hu  =3D hci_get_drvdata(hdev);
-=20
-@@ -102,12 +102,20 @@ static int hci_uart_flush(struct hci_dev *hdev)
- =09}
-=20
- =09if (!test_bit(HCI_UART_PROTO_READY, &hu->flags))
--=09=09return 0;
-+=09=09return;
-=20
- =09/* Flush any pending characters in the driver and discipline. */
- =09serdev_device_write_flush(hu->serdev);
-=20
- =09hu->proto->flush(hu);
-+}
+diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
+index 1556cc3a2..47bffb3b7 100644
+--- a/net/bluetooth/hci_conn.c
++++ b/net/bluetooth/hci_conn.c
+@@ -484,6 +484,21 @@ bool hci_setup_sync(struct hci_conn *conn, __u16 handle)
+ 	struct conn_handle_t *conn_handle;
+ 
+ 	if (enhanced_sync_conn_capable(conn->hdev)) {
++		unsigned int count;
 +
-+static int hci_uart_flush(struct hci_dev *hdev)
-+{
-+=09if (hci_dev_test_flag(hdev, HCI_UNREGISTER))
-+=09=09return 0;
++		/* Queuing work tells the caller to wait for another HCI
++		 * completion. There won't be one if the table is exhausted.
++		 */
++		if (conn->codec.id != BT_CODEC_CVSD)
++			count = ARRAY_SIZE(esco_param_msbc);
++		else if (conn->parent && lmp_esco_capable(conn->parent))
++			count = ARRAY_SIZE(esco_param_cvsd);
++		else
++			count = ARRAY_SIZE(sco_param_cvsd);
 +
-+=09__hci_uart_flush(hdev);
-=20
- =09return 0;
- }
-@@ -144,10 +152,13 @@ static int hci_uart_close(struct hci_dev *hdev)
-=20
- =09BT_DBG("hdev %p", hdev);
-=20
-+=09if (hci_dev_test_flag(hdev, HCI_UNREGISTER))
-+=09=09return 0;
++		if (conn->attempt >= count)
++			return false;
 +
- =09if (!test_bit(HCI_UART_PROTO_READY, &hu->flags))
- =09=09return 0;
-=20
--=09hci_uart_flush(hdev);
-+=09__hci_uart_flush(hdev);
- =09hdev->flush =3D NULL;
-=20
- =09/* When QUIRK HCI_QUIRK_NON_PERSISTENT_SETUP is set by driver,
-@@ -402,6 +413,10 @@ void hci_uart_unregister_device(struct hci_uart *hu)
- =09/* Wait for init_ready to finish to prevent registration races */
- =09cancel_work_sync(&hu->init_ready);
-=20
-+=09/* Drain HCI setup before clearing protocol readiness. */
-+=09if (test_bit(HCI_UART_REGISTERED, &hu->flags))
-+=09=09hci_unregister_dev(hdev);
-+
- =09proto_ready =3D test_bit(HCI_UART_PROTO_READY, &hu->flags);
- =09if (proto_ready) {
- =09=09/* Clear HCI_UART_PROTO_READY under the write lock so a
-@@ -423,16 +438,16 @@ void hci_uart_unregister_device(struct hci_uart *hu)
- =09cancel_work_sync(&hu->write_work);
-=20
- =09/* Free any partially transmitted frame left over by write_work now
--=09 * that the transmit path is fully quiesced. hci_uart_close() would
--=09 * skip hci_uart_flush() because HCI_UART_PROTO_READY is cleared.
-+=09 * that the transmit path is fully quiesced. The HCI close and flush
-+=09 * callbacks leave transport teardown to us during unregister.
- =09 */
- =09if (hu->tx_skb) {
- =09=09kfree_skb(hu->tx_skb);
- =09=09hu->tx_skb =3D NULL;
- =09}
-=20
--=09if (test_bit(HCI_UART_REGISTERED, &hu->flags))
--=09=09hci_unregister_dev(hdev);
-+=09if (proto_ready)
-+=09=09serdev_device_write_flush(hu->serdev);
-=20
- =09/* Close the protocol before freeing hdev (intrinsically purges queues)=
-.
- =09 * Some protocol close handlers (e.g. qca_close) may still access the
---=20
-2.98.0
-
-
+ 		conn_handle = kzalloc_obj(*conn_handle);
+ 
+ 		if (!conn_handle)
