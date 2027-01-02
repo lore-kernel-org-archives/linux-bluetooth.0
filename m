@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798907433;
-	b=npH9Cgr1EE27dWg8GJGcbb4mg7jwSN9XD2V/gF0/DuuhH2G51E74QvmzZZuz+KSqH3uk
-	 hszjZZTEgDiBYyL+2nMFN7A5d3n+3rSgqW8lD2EXts/NegNJj0sNRb9JeTYV4n4aBXGEh
-	 0PcZ85O4Rm9gET9dfhIsyQWkH6Z9uM0QDDp3YmoGrjlzgtfp4O0fZSdL/vW25o08oTf4p
-	 BGx2RA39ycuVADknToFn0t5tKhw1TV/U1GVtU4XsxSvcru+7uUHMbc8a/B09R8v2bucv1
-	 dJDCRN4OUypmg+VIeDwecbGWUvAcpugeWIoq5ajpN6i7IgvQEWL1x7gmgTGMTACGK7w==
+	t=1798907431;
+	b=oN9x4Fprni2ciVokLN3I6XA1Gjm2+AC6oTScI2UB2yI8tWdFD+kGlQKyHRppp+LO/bF2
+	 QlJaeraJ/lLK3yvBgbX2AweoqnqaXCjL/3OQ/Nuq8sA9q62s1DRDqqcFR8Y8147G6Vtp1
+	 9PVq5xPKDM6UU5ePtIsl1yoQInpEHAmDWEELLsFY4UKPb2teuujn06R8/Qucjm3oTLpNG
+	 n+0Z+juTLZxalgfavMyCDnxsv3S8DuByJVo+BLnRfoBGm+ed8fflECATf3D8PfP9DQ8AJ
+	 oSh+Nc2iK8D3Vintw4Sln4Kocl4xa5/ZpjHk1uU4w5XjD/eMVD/N0tKpLzvMeW7bIrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798907433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798907431;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=BwYLLWrrgYsqHPqeJ6q0QbmTz1LeSBdbhvH7C9wVKg0=;
-	b=gT3/aJ6yh+9EerZHN/PZf5GZFtbgPQl7Og2495DtXbRbWA1oI5kaNO5XHSNSHFntguxC
-	 tF7GUPCbCuidTeGiq5kIdNxBkU2vy7p3dLFp411SQSImaZv/hYNxTGYdO7LIdBHLRTd6n
-	 qazvotBvUCmM5BlL8hckUJo2UDZ6mRSKiSZVF21c2vLKFSM6VzbnF2tgmsY6gTN+AGKU6
-	 3lnt9CUyqqbrrhWr9WXGCrEr8iSXKuhAJW9fScfIBZ1YKyMTxoE55ibPG4MdSQTCk/H4Y
-	 37uyJcoQBMg+P6upK2IlV91Hul+moZCLW2XNcqYXBFZC8Uh8exq1y3qxyavgycLLicA==
+	bh=vzd9EtK3Ton2BeQEJ5OmTBgUkO/BV5rAdrIVpale5cM=;
+	b=C1Ig9gsUuauUkX3BLgJsqWKsDimA4HPwmGBdi8bCeuECoV6V1W3K8kdpmu+aCs8Yw9Bw
+	 K37MzoUY+vBoavpHB3udn2580bj8+zdaK1jZigoJfVehyK1HLSkZwvdSDw/YdFzVELbsY
+	 qGkfM9WmDSssuPatDFUSEKaJqpugcEKs1jjX4Az65vKwl1zVmNnobJA1Pccu7xcvrljKX
+	 hJAJi0aKo/Xe9No7daCBsNZSypXLe7cDujScgCnVmBcd2bD/ufHOjNc+s9sCavwzGx+8c
+	 o+Vt7WgWk4NOtlHtEdo6+hGRzeDYMiZo6mRHB1W2ALmvgGn46oCQ58myMlpmpPxAgCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MeAwWVDA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G0iCCuvj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD091606A683;
-	Sat,  2 Jan 2027 16:30:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MeAwWVDA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCCB51F000E1;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E506606A31F;
 	Sat,  2 Jan 2027 16:30:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G0iCCuvj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 091771F000D2;
+	Sat,  2 Jan 2027 16:30:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798907433;
-	bh=BwYLLWrrgYsqHPqeJ6q0QbmTz1LeSBdbhvH7C9wVKg0=;
+	s=k20260515; t=1798907431;
+	bh=vzd9EtK3Ton2BeQEJ5OmTBgUkO/BV5rAdrIVpale5cM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MeAwWVDAximO5ZVejQJ9aqerRatHcqX6AIfbb3OJVR/eQRFPbXNCGswUpykwTnQvv
-	 L/gfuaAXM1W8BFQNvRVaQHTt2sM0gbJ/oEjZ6bBcInxbOX1+wK5H+LVXgAORZwcVvs
-	 bNEYvbw+SBFUJgvVGvfZch/7mALrFvH1Gn5znahUy5wwV7jtaeU640eRsCYxq/Vp9Y
-	 ORKe48DUJOTdKJ2ShfWxIX1h6P6EK+LZweDjOgr2Zaf5lXQIInb/aEUq1Vlrg+zIaF
-	 21x1hviyZkKUD6kJedGCzmU5wGe/McdhY10As8zAQfNJLRp2GK8T9YuZpagD5bH+Yj
-	 oUqwTcjYrwenA==
+	b=G0iCCuvj4cJqSanaHNdoXzJ+5n/K+p21sKG3pDuuLRzc3KuK/1L3hOfyFfcTehB4X
+	 U1ezPREwZWGTqkI2Rxc+ZBG9pkr6T8CvqBQptp0EPaxb54Zuman9kkk6CdtgprYleU
+	 0LQCkqBKEwqoB9xurXfpGSJbj5oJzJIRUy/9aMkzg74Jdlf5XLJW8N8aJR310DMp8D
+	 MNM/lmoUl2rYvzh/El3MAVn7mzy+g3/uEWNNvVIQGR8WpKEEELPXWJtQGD7UeFSokG
+	 LAy3rL3U4PVMLEa/us+zs51gVhEW7P24mQ1UBrmqgDWzq8g7/fUPnJHTxXK5PCJK9y
+	 uih3WceFPVR0g==
 From: Sasha Levin <sashal@kernel.org>
 To: Yun Wang <arsenova@a7snv.com>,
 	stable@vger.kernel.org
@@ -55,12 +55,12 @@ Cc: Sasha Levin <sashal@kernel.org>,
 	linux-arm-msm@vger.kernel.org,
 	regressions@lists.linux.dev,
 	Shuai Zhang <shuai.zhang@oss.qualcomm.com>
-Subject: Re: [PATCH 6.1.y v3 0/3] Bluetooth: hci_serdev: fix hang when unbinding during setup
-Date: Sat,  2 Jan 2027 11:30:08 -0500
-Message-ID: <2027-01-01-1-daily-reply-0017@kernel.org>
+Subject: Re: [PATCH 6.6.y v3 0/3] Bluetooth: hci_serdev: fix hang when unbinding during setup
+Date: Sat,  2 Jan 2027 11:30:07 -0500
+Message-ID: <2027-01-01-1-daily-reply-0016@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20270101130909.3415159-1-arsenova@a7snv.com>
-References: <20270101130909.3415159-1-arsenova@a7snv.com>
+In-Reply-To: <20270101125030.3405472-1-arsenova@a7snv.com>
+References: <20270101125030.3405472-1-arsenova@a7snv.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -72,11 +72,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Fri, Jan 01, 2027 at 01:09:20PM +0000, Yun Wang wrote:
-> These are the backports for 6.1.y, on top of 6.1.197. v3 fixes the race
+On Fri, Jan 01, 2027 at 12:50:41PM +0000, Yun Wang wrote:
+> These are the backports for 6.6.y, on top of 6.6.167. v3 fixes the race
 > in patch 3 that Sashiko found [1].
 
-Queued the series for 6.1, thanks.
+Queued the series for 6.6, thanks.
 
 -- 
 Thanks,
