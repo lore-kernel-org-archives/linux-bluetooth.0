@@ -1,47 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798896974;
-	b=cMJoYnEWu8Euo9NOXDIXX6N0TZw6TGzW2Hybx4mT/Tg1qH1oWMTfMfYjbKpqBqQCtQfR
-	 M3tPmHgGiWbDfmUXxENsh0JXkHhBdQFX6O/PZwmxtcBkEDkArPoaLLLRDOpCR9exEZPQC
-	 U8Kw9T+s3pQr3a21se6WjOts9U7xa4ZyNt+f74mR8uZePlwwVRtFfPe8CWrQtUmA5qmxN
-	 C9RCLqWH6ZfHpoSI+3N9QSMlnKHjPdQq0cYp4o8eeLssq5r06GcpiqDCo9NytfXctkC6X
-	 xzHK4OwfWXB1rKI0KfVuKcoVJiIOBPeiXaJzw92NtQku2ivXlOnneD27jDR/dTHsNQg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798896974;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=YhwOZut4I6ezWSOigKNpgb/dp5is9AuqkpVCLXj5p4o=;
-	b=PHwckCLqIBfojg9DZgcZa7pmX8Kjeq9pHn+c3xFqr8P7baI1Bl1vxLh5Rv9RhQIR+kOm
-	 0TPx66MgGJ25Oe6P1g6RtAFAK5OAybIYow6WyN9u7dHXk+qu/RbGA8jlOcW/11qmsQZfm
-	 FRcWndzm/hzNKtqMWg7eNCOR0q8lhr3YcE0Ti4O41WDMDeqBS4lXAKVd/KYowV47MWPWq
-	 J0EARUnYaoXuNpxH72qaEpg0VeoAoUH/leNu5HaNDQyYk1SI6tzsRTG3G+lUVf/KrNMkR
-	 ayW51I7NMdl/DlnnU1MYoYE06dH5gC4U3vXN1BH7nBRvKCOovJFcs6o/Z2bpLyjIBxw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WVzacVFu;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798898877;
+	b=33VQhQwAhQuKgsIZcpN/SC1Kq4KQHa2MLujSHqxUK5Oaa+ln1SlrNu88XRQ2q4t3xcHd
+	 eFLF9E6MGEvy9LwuNzkq4KdGhk6xq9M5soSC2G/GXAv+zLjbzsygJ0Hr30iW+RgHivMSV
+	 uDQoinga8BVxYnbTFBTsqRvAgkRojZkfsjs9WCAllxCwHpf3/Jfdpht4CZ/ZHM7lAaSzG
+	 XfWu1UhP4rZVNzHOFPYNGIM+5KF6UADZCPtZGMqHeUioqL1J0eg8dlAqC8qy+FYnAKJFC
+	 hw6HR6fU2FcFcFSYKAVGrvwOn7E/byZz1ep43MkFD9ciV5zog9XC3AaYPaJScLrELgg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798898877;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=RBRjwXtf38R/cjIIF1gvQggesF7W3CzEKeP9rjq4SRU=;
+	b=ufdzgBcucQf/ugEyOER47R7Bg4j5rptJD9qpSICgXKNlmMea1qb56T38D2i8gI4agFCb
+	 aCNdNhoEv/kaeqreVbAaDzTyW8o1VbOaswkj/wnK8PDANd0CzBvFzt8NnWrYq4yeIPkAy
+	 W+j5TGw4cueUvB87Qlxbo11KxVKswu3o0Jo7ycf/XbtjbNm0xnd6XuBTcN02pG/QNAL6N
+	 /tZEd9NrmV0vA5Dus0OyrM0rwXEvJz4nZGC506SCyohIre7ROaDwStWz9ztqEsqGbGssN
+	 nISacjeEF5I1ZmxhyPH3kHPCGW4JYXO5z0TVp+eFeEFPdBwWIVGwurv5eW7TJVnyB3A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EBJMiP/+";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BE03606A31F;
-	Sat,  2 Jan 2027 13:36:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A915F606A31F;
+	Sat,  2 Jan 2027 14:07:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WVzacVFu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2AD31F000C4;
-	Sat,  2 Jan 2027 13:36:11 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBJMiP/+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798898877;
+	b=212PdYDAWoAJaV6o+ii7Fy4xGiBoiRFSHmcxZujSSaW2FkN4mf5ftYxlBGlbLbp4fg+H
+	 f5Kh5iihH0F6TgUQy8OyNECc8KXPfncCVIkiNO8R0AG9/Wc6iyKwDISKvKHH8VM4AeQYl
+	 D3d6ABTOvzp37UkTJrojHdp/Oya2uebaGlp+/5xVxaINUlI3008mKF/92OGoWsQfZB44J
+	 VXwkupE+XCAK96lzZM3TNY8W1vEcfE7HnliGLnMJzTubrUQBxtq8kvxfBcJ2U1dbSEuhs
+	 rKi9qXy6ZZPnkII3Bjxsf+E38NDzDkjFpTviewNS529tpO9f/tlM7BFR7UrF6NtalNA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798898877;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=RBRjwXtf38R/cjIIF1gvQggesF7W3CzEKeP9rjq4SRU=;
+	b=WnFHpq3sWgvP2JLzpH9fN/jMnv/JTjsBFUHi6pctxgkJr/7nRf+hoY1s8j5cyEJiseen
+	 sqWV3f5zn+S7tZ8Z2uKYxXpdvqxfIAZg56At2caYHuGXXmV8IMEfYfWMfRqyXeyi2nT1m
+	 1d+Yui0pWo2pD5uck00Nk9y0OZB4LjKs5KYifqvqygapqWcG+h+MJwh++PrIlQUhWphJ8
+	 1u5r/zumejw1tybOT/9aekwirV59kj6HvZuf7LbGzXhJhN4uyJgUV6xBYPV55FUZVp+ib
+	 P/sPvPZg+guC54yxIo/NqV51MZfVhNDzd7RiFWwYunPBAa8EsDx2Gjb8prFhfyzqQ3g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id CA27D1F000C4;
+	Sat,  2 Jan 2027 14:07:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798896973;
-	bh=YhwOZut4I6ezWSOigKNpgb/dp5is9AuqkpVCLXj5p4o=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=WVzacVFu6Yiiaw7nccvIHPvP5eOzLg5PblAkLLTcU0VUwL4jrAzCp0KfxnNUD+kve
-	 hR7JTsaiywfscJs3GCPvSjIkMIcvFhCrd4k7sMSQXuxC81SqRYA1rlPuzz2Zih/5rZ
-	 uJ4n2qK1c38MN1w5fBwFz3r6kuWDo5LC1v5apJYfrsi16yly/W3o4UtbQ/0uKMMs7c
-	 cH4mpvjHgMW+qx2/AjNaTgWalJfW5zyvWLIlHOVnxTkZdKW1xpqaMpsiaKZitXlA2F
-	 2cnnD38+cMbxR/CVlNgY0CtsnY+CuFPGyGTLK1x4mR9czE69S9UXTlULNsNajsKgxW
-	 V7e+wQBeTW9/g==
-Message-ID: <4120bb28-3eed-4cf1-8947-d8bbf07c855b@kernel.org>
-Date: Sat, 2 Jan 2027 14:36:10 +0100
+	s=k20260515; t=1798898877;
+	bh=RBRjwXtf38R/cjIIF1gvQggesF7W3CzEKeP9rjq4SRU=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=EBJMiP/+5xDhdkA/mt0GBft4mJ4Ki8rmbtCHdWZHrykQ8FLHVjCZgwl+NKmKyhDCg
+	 flUZDstAlW6kw6Mkx0T1kRBFxVYXUtTNRDcCUpXrqpsyErSFgw4GLxuI/XUHFeW21Y
+	 LQtyHCJAQdxW/lZAIKtYpgzviTjLph3obZWL7Lclm9J4RZ8wJ7o4PYrwxVRoPQqNI+
+	 QMPkXEri8xYBd/kDeeXK92M+6Q4lfWnLmYwb+itqjZ1g+y86WimThBYPnN7ty2YMgP
+	 ZhKQb/8Fq6+/0uclvep/AMjiBE0h7GMEw48Hs64OGmORXbJ1ZSotRBLeZ6Tg3O3AyU
+	 OyYl2P68PQK7Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5C687595C1;
+	Sat,  2 Jan 2027 14:07:56 +0000 (UTC)
+From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
+Subject: [PATCH 0/2] Bluetooth: hci_sync: Cache scan response and EIR data
+ after success
+Date: Sat, 02 Jan 2027 22:07:48 +0800
+Message-Id: <20270102-patch-fix-bt-hci-sync-cache-after-success-v1-0-98c36d86af92@gmail.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -51,80 +84,63 @@ List-Unsubscribe: <mailto:linux-bluetooth+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] Bluetooth: hci_bcm4377: add ack mechanism for
- sleeping
-To: Anisse Astier <anisse@astier.eu>, Janne Grunau <j@jannau.net>,
- Neal Gompa <neal@gompa.dev>, Marcel Holtmann <marcel@holtmann.org>,
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-bluetooth@vger.kernel.org
-References: <20270102103644.350119-1-anisse@astier.eu>
- <20270102103644.350119-3-anisse@astier.eu>
-Content-Language: en-US
-From: Sven Peter <sven@kernel.org>
-In-Reply-To: <20270102103644.350119-3-anisse@astier.eu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNwQrCMBCE4Vcpe3YhCUrEVxEP6To16yGWbCpK6
+ bsb9fgdZv6VDFVhdBpWqniq6aN0+N1AklO5gfXaTcGF6LwLPKcmmSd98dg4i7K9i7AkyeA0NVS
+ 2RQRmHOFjcAeMe3+k/jdX9Nmvdb78bct4h7RvgLbtA8ft1SWNAAAA
+X-Change-ID: 20270102-patch-fix-bt-hci-sync-cache-after-success-7e17205eb418
+To: Marcel Holtmann <marcel@holtmann.org>, 
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>, 
+ linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Pavee Zheng <pavee.zheng@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798898875; l=1387;
+ i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
+ bh=zStNJqqL9s8iEpuIp8Y/737ALZnE2tGWc2NMB3yUMdk=;
+ b=eaop6w4U7b/hHlJxI9M6rNsWSg6xgSfeFb52hqH++GMlfl1PwG4xysnY94KYrHmpmwvOKMShm
+ hvQ4hQdW2VkDajxTK+h5c9w10WSq3Wz+JrB3hyjGR/YN6Nx08aR92s6
+X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
+ pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
+X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
+ auth_id=1729
+X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
+Reply-To: pavee.zheng@gmail.com
+
+Commit e3671e6b14ec ("Bluetooth: hci_sync: Cache legacy advertising data
+after success") fixed hci_set_adv_data_sync() so that hdev->adv_data is
+only updated after the controller accepts HCI_OP_LE_SET_ADV_DATA.
+
+Two sibling functions in net/bluetooth/hci_sync.c still populate their
+memcmp() caches before sending the HCI command:
+
+  1. __hci_set_scan_rsp_data_sync() caches hdev->scan_rsp_data before
+     HCI_OP_LE_SET_SCAN_RSP_DATA.
+  2. hci_update_eir_sync() caches hdev->eir before HCI_OP_WRITE_EIR.
+
+Fix both so retries after suspend cancellation or controller errors do
+not hit the memcmp() fast path and leave stale data in the controller.
+
+Notes:
+- Prepared with assistance from an AI coding assistant; all code and
+  analysis were reviewed manually.
+- Verified with scripts/checkpatch.pl --strict; not compiled on a Linux
+  build host or tested on physical Bluetooth hardware or mgmt-tester.
+
+---
+Pavee Zheng (2):
+      Bluetooth: hci_sync: Cache legacy scan response data after success
+      Bluetooth: hci_sync: Cache EIR data after success
+
+ net/bluetooth/hci_sync.c | 27 +++++++++++++++++----------
+ 1 file changed, 17 insertions(+), 10 deletions(-)
+---
+base-commit: 0c7c851510a20a7151e0df64861ed380f17e07dc
+change-id: 20270102-patch-fix-bt-hci-sync-cache-after-success-7e17205eb418
+
+Best regards,
+--  
+Pavee Zheng <pavee.zheng@gmail.com>
 
 
-
-On 02.01.27 11:36, Anisse Astier wrote:
-> This fixes a race on wakeup, which is easier to reproduce when using
-> deeper PCIe ASPM powersave. Its symptom is that bluetooth becomes
-> unfunctionnal after a resume (until next suspend), and the following
-> message in dmesg:
-> 
->    Bluetooth: hci0: command 0x0c01 tx timeout
->    Bluetooth: hci0: Opcode 0x0c01 failed: -110
-> 
-> The observed race seems to be the following: in bcm4377_resume,
-> UNQUIESCE is written to bar0 SLEEP_CONTROL, then we get a call tree of:
-> hci_resume_dev() > hci_resume_sync() > hci_set_event_mask_sync() -> ...
-> post work, then workqueue thread continues
-> ... -> bcm4377_hci_send_frame() -> bcm4377_enqueue()
-> and the latter writes AWAKE to the same bar0 SLEEP_CONTROL register, a
-> few us later. Adding an msleep works around the race.
-> 
-> After some debugging on the unused peripheral info, a field seems to be
-> used to signal the readiness/sleep status of the device.
-> 
-> An IRQ is also sent when this happen. Use this field to synchronize
-> resume and suspend device sleep status, which fixes the race.
-> 
-> Using the debugging present in this commit, interrupts can be observed,
-> but no sleep_status change while: (dis)connecting headphones, playing
-> audio over bluetooth, sending play/pause commands, turning `bluetoothctl
-> power` off/on and BLE scanning. It reinforces the diagnosis that this
-> field is for {,UN}QUIESCE command synchronization.
-> 
-> Tested on J293 laptop / BCM4378 hardware.
-> 
-> Signed-off-by: Anisse Astier <anisse@astier.eu>
-> ---
->   drivers/bluetooth/hci_bcm4377.c | 68 ++++++++++++++++++++++++++-------
->   1 file changed, 55 insertions(+), 13 deletions(-)
-> 
-> diff --git a/drivers/bluetooth/hci_bcm4377.c b/drivers/bluetooth/hci_bcm4377.c
-> index 6a7d117cf23e..7d9c07765fec 100644
-> --- a/drivers/bluetooth/hci_bcm4377.c
-> +++ b/drivers/bluetooth/hci_bcm4377.c
-> @@ -36,6 +36,7 @@ enum bcm4377_chip {
->   
->   #define BCM4377_TIMEOUT msecs_to_jiffies(1000)
->   #define BCM4377_BOOT_TIMEOUT msecs_to_jiffies(5000)
-> +#define BCM4377_SLEEP_TIMEOUT msecs_to_jiffies(200)
-
-Are the 200 msec an educated guess here? IIRC we had to increase the 
-other timeouts for some of the hardware variants compared to M1 because 
-that chip's firmware seems to be much faster for some reason.
-Might be good to test this on the four(?) generations the driver 
-supports and/or bump the timeout a bit just to be sure.
-
-Either way,
-
-Reviewed-by: Sven Peter <sven@kernel.org>
-
-
-
-Sven
