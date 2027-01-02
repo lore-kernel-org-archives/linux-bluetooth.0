@@ -1,62 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.48.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798869521;
-	b=FFVHWpI1hTrxpLy3hY7WR1DP8r1YP8QskscVcZsMcqgckGJTaETjPbTY1/+abVylFJdD
-	 G0vsXG0vQOCB9EJP2YpeRZ8V8ZZETkdQ4gcGBoF1yy7U+Y6outM1iXTcrrlLD2rc9InOV
-	 /qCgEa+wxbw1Rs6zs1S4VreIG8mkqyf4OhPXkveyscBx1xSRbrMKoi7NbBgisJocgRedp
-	 769eADfJrZhqmzZd/Ev6AywoMkedij/bHvpAwkK0PJKPkOq/IFOaBmGjUNUrfYRmfzERF
-	 DNSlXo6B7U8gD7L9CsDX/ui5BE9huD9cqCfQq3wxM3j75FiqOYFUYZp+MOoy4lYToFA==
+	t=1798880960;
+	b=TRYUfLKbTBdPp3D/mS74hCQ94k10tOewDplnrmj/PkuizyJkNtTMI4nA7wF5PHFoz7PR
+	 Gkn4Hv7NI3ZqfI40HQg9skErl/G5NPNz+tdcCSsVSZIwv4mPfq5Y+3kHkPQij1MnpjqM7
+	 0d0atr640BUhVEYFflCxV81f9iOo5N2m93sgalayzeZVI33HW9E499Ip09P234d+Tu9vc
+	 nm0VXdUMyhFyfLGrfk4fR+59DLBSD+1flJT69SZSI+qNji5TZUuERwWUQhRRfl3VtlxO6
+	 elH+MxznbDGs3jn9YDPPfUWTtR0jp8W4t0R/BDqgd15Je9cVWf/wo8d+XSpb/TPBPsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798869521;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Mailer:From:To:Cc:
-	 Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:
-	 Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=JbUgBFBZvVWW57uDjLernuJu1OAErCURhiYQutt5i8s=;
-	b=BMun1s8HV/1Mzs6gZZyyt48waDX9GrUVaet7JNLWeXM2LndDHeLaZoQ2tjRQRmHBU/TB
-	 LE9/PQYOlWPyek+8QaHqSh3sFNNSG+5zafyh9bbnnWIKgsIwGIATHWaZjzT+D3w/3GtB/
-	 L44TalXgmkQXfdRYqNTCc4WUdstCF+tfxdzQBa/ycC4yZrdr8VHbt9Kg+oC4Y4Dt0cIya
-	 HxXEtEM4mRqFyBYPBYckHjohQ9FFcx1Lnzgo7vHtwZFYU1VT5/vznwVQT/mFVIGkFNx7t
-	 67EZtYgvupx8cMnXXy+L/5c+zhneqQjE2WrHHHtI06ICMGIYkGSV0aL2XsPw9nzAFzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798880960;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=+nsgxakc/0SiLfrW+HMb7N/n0lxz4+a2YQxZbWnbta8=;
+	b=rRMOSR8WMrea6bYC+huaxJP/lRTkLZfz+SDhbs9Tm7cqfbX8CyjzZGFseuv5a1aV8wVB
+	 JLaTohX83wbBO2Ud8k6FDPl1m70C/zBObQOjDgVQQCYxmN6AAo+Sls2pbzQnL+BPcU1rD
+	 YbL4MfDXM4n8liS+F+cnAvBqmTg6LKI9dcTA3pWO0xkdsqWQ1+Kklrpw6msNBiuRd3Nd4
+	 h3jtSXmsP32QSFPZriXLHl/MIFjOig7M3Ft+01evk+9Hn/mEWj3QcWHclIma5JbJ2a2eX
+	 rtnPGwbtGzQ5X4QWqROJf2fDy0L1Wv2vuU7mx2acpzwPHJ+I3prVhv2FgTmVzlQBs7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alanhan.org;
-	spf=pass smtp.mailfrom=rsend.alanhan.org;
-	dkim=pass header.d=alanhan.org header.i=@alanhan.org header.a=rsa-sha256 header.s=resend header.b="Fj//o59s";
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b="cvUHFej/";
-	arc=none smtp.remote-ip=54.240.48.56
-Received: from a48-56.smtp-out.amazonses.com (a48-56.smtp-out.amazonses.com [54.240.48.56])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZlcOUd2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61614606A31F
-	for <linux-bluetooth@vger.kernel.org>; Sat,  2 Jan 2027 05:58:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61614606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alanhan.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.alanhan.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0524E606A31F;
+	Sat,  2 Jan 2027 09:09:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alanhan.org header.i=@alanhan.org header.a=rsa-sha256 header.s=resend header.b=Fj//o59s;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=cvUHFej/
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=alanhan.org; t=1798869520;
-	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=2jK9hXjFMZelCh+5KCvLc0NDZJMdcrprWEEagC2JspY=;
-	b=Fj//o59sUVj/HzlCLT9bnZY4HOjCo4TLwpvkgqoAPQr9kFd6fkIqoVqi/xJkYRmI
-	iDrlLDsv0g22FmQHERDtO8EDcV5cEFecozKqVg85zjvzKMUdIA5vdDssaiQHORxnsdT
-	NqkcshFDcHqFWMkNfJ0sfiEbJzllsIHPxMiBE5NY=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1798869520;
-	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=2jK9hXjFMZelCh+5KCvLc0NDZJMdcrprWEEagC2JspY=;
-	b=cvUHFej/+PlSn0nLTYWcSM/GHBGsYTfbzU+VWCPlWrOUfl9jso35hcH432Q6AgeO
-	TG1mgT34gaINIRCj4125i4Px0ULHj6lV4MWT1es+Vh/Pe6k3ymJe7GehWq//6aaNOef
-	/itb7NR2/yv0ijMx9U9udMishLX5q/AQxUP3XJwQ=
-X-Mailer: git-send-email 2.56.1
-From: Alan Han <mail@alanhan.org>
-To: linux-bluetooth@vger.kernel.org
-Cc: Alan Han <mail@alanhan.org>
-Subject: [PATCH BlueZ] adapter: Ignore duplicate disconnects per bearer
-Message-ID: <010001a2d4fa8f8c-533e50c7-43fe-4251-8a98-4d0081532c85-000000@email.amazonses.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 2 Jan 2027 05:58:40 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZlcOUd2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EBB21F000CA;
+	Sat,  2 Jan 2027 09:09:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798880959;
+	bh=+nsgxakc/0SiLfrW+HMb7N/n0lxz4+a2YQxZbWnbta8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gZlcOUd2s3peLKMdOwfPDgz95WNtTKIua5FofIpTtm6ftZDcLVVdwFljP+cDVt1wt
+	 mgO9TbkaZj8a9okR6OIh7D0L5JVa3AueOJwPeknR/fvrCLaqL7qbt6dhxKCvC3oStN
+	 csR7cAxWS4Ai3aYCnLal9s32oqll0xjCjAtIzEl9ZmPv8+o391aZupn9J7/WeNQHRX
+	 HlGsbGZoFBxs5K9V70mSp5ncuLtlCCbi7eNPS4q/Gsp8xigg2aPtmYjbfBwX0zNv+1
+	 v9gdW3NZiPeNJBfr2UFs9Lh+JL5SxtmKdOiQGvjOlh6yNEfkfZ5VN4cc0wYYTR55gN
+	 I6CuoUxtwsqwg==
+Date: Sat, 2 Jan 2027 10:09:15 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>, 
+	Marcel Holtmann <marcel@holtmann.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Balakrishna Godavarthi <quic_bgodavar@quicinc.com>, 
+	Rocky Liao <quic_rjliao@quicinc.com>, linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v6 1/2] Bluetooth: dt-bindings: add qcom,qca6595-bt
+Message-ID: <20270102-industrious-amphibian-jaguar-af21b7@quoll>
+References: <20261225-qca6595-bt-support-v6-0-873611105267@oss.qualcomm.com>
+ <20261225-qca6595-bt-support-v6-1-873611105267@oss.qualcomm.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -67,107 +62,27 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.us-east-1.vgFXeSiVAt85GvfAmBVNT+6EzY7IJhDkXKFYpe4AC6OSZFitnVkZWhhNHfdAxX0OyTrlG12MGuIKmfQHgjCVheXJ5Kh2pOdeL/Uw/ghMs4hDUC5pskvI6gEHDkfwgKCPANbxf49hQXifap5BFB8RSiwWinWLqMkqzAYfR1RypOo=:1.us-east-1.bUdgMqWxfG2SVsrQjgiKGviqCgupN9bd/NLnQooLs3w=:AmazonSES
-X-SES-Outgoing: 2027.01.02-54.240.48.56
+Content-Disposition: inline
+In-Reply-To: <20261225-qca6595-bt-support-v6-1-873611105267@oss.qualcomm.com>
 
-When a local MGMT_OP_DISCONNECT produces both a command complete
-response and a MGMT_EV_DEVICE_DISCONNECTED event, dev_disconnected()
-runs twice for the same bearer. The second call logs "No matching
-connection for device" on single-bearer links and invokes
-disconnect_notify() a second time even on dual-bearer links.
+On Fri, Dec 25, 2026 at 11:16:20PM +0800, Junlin Zhang wrote:
+> Add device tree binding documentation for the Qualcomm QCA6595
+> (Genoa) Bluetooth controller. QCA6595 is a UART-based Bluetooth
+> controller in M.2 Key-E form factor. When the PCIe device
+> (0x17CB:0x1102) is enumerated, the pwrseq-pcie-m2 driver
 
-Skip disconnection handling for a known device when the reported bearer
-is already disconnected, and only notify disconnect listeners when an
-active bearer connection was removed.
+How 0x17CB:0x1102 is relevant here? What's that?
 
-Fixes: 396b3b62c9c1 ("core: Add API =
-to monitor device disconnections")
-Assisted-by: Antigravity:Gemini
----
- src/adapter.c | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+),=
- 5 deletions(-)
+> automatically creates a serdev child node; no regulator supplies
+> or enable GPIOs are needed in the Device Tree.
 
-diff --git a/src/adapter.c b/src/adapter.c
-index c0afb97f7..40174efa7 100644
---- a/src/adapter.c
-+++ b/src/adapter.c
-@@ -8100,7 +8100,7 @@ static bool link_connected(struct btd_adapter =
-*adapter,
- 	return connected;
- }
-=20
--static void adapter_remove_connection=
-(struct btd_adapter *adapter,
-+static bool adapter_remove_connection(struct=
- btd_adapter *adapter,
- 						struct btd_device *device,
- 						uint8_t bdaddr_type,
- 						uint8_t reason,
-@@ -8115,9 +8115,12 @@ =
-static void adapter_remove_connection(struct btd_adapter *adapter,
-=20
- 	if (!g_slist_find(adapter->connections, device)) {
- 		btd_error(adapter->dev_id, "No matching connection for device");
--		return;
-+		return false;
- 	}
-=20
-+	if (!btd_device_bdaddr_type_connected=
-(device, bdaddr_type))
-+		return false;
-+
- 	device_remove_connection(device=
-, bdaddr_type, &remove_device, reason);
-=20
- 	/* Requests of a link that =
-connected meanwhile are not cancelled */
-@@ -8126,7 +8129,7 @@ static void =
-adapter_remove_connection(struct btd_adapter *adapter,
-=20
- 	/* If another bearer is still connected */
- 	if (btd_device_bearer_is_con=
-nected(device))
--		return;
-+		return true;
-=20
- 	adapter->connections =3D =
-g_slist_remove(adapter->connections, device);
-=20
-@@ -8139,6 +8142,8 @@ =
-static void adapter_remove_connection(struct btd_adapter *adapter,
- 		if (removed)
- 			*removed =3D true;
- 	}
-+
-+	return true;
- }
-=20
- static void adapter_stop(struct btd_adapter *adapter)
-@@ -9141,13 +9146,18 @@ static void dev_disconnected(struct btd_adapter =
-*adapter,
- 	if (device) {
- 		bool removed;
-=20
-+		if (!=
-btd_device_bdaddr_type_connected(device, addr->type))
-+			return;
-+
- 		/* The device connected again before this was processed: its
- 		 * pending requests belong to the new link.
- 		 */
- 		reconnected =3D link_connected(adapter, device, addr->type);
-=20
--		adapter_remove_connection(adapter, device, addr->type, reason,
--						&removed);
-+		if (!adapter_remove_connection(adapter, device, =
-addr->type,
-+							reason, &removed))
-+			return;
-+
- 		/* No need to continue if device was removed from the adapter,
- 		 * as it will be freed and the disconnect notify will be called
- 		 * in the device free callback.
---=20
-2.54.0 (Apple Git-157)
+Not entirely true and you received feedback on this already. Devices
+need power. They do have other pins (like reset or enable) as well.
+
+Unless, you add it for a fully discoverable PCI device with no
+representation in DTS. Post DTS to disprove it. Otherwise why do we add
+discoverable devices to the bindings?
+
+Best regards,
+Krzysztof
 
