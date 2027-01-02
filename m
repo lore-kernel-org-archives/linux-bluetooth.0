@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798907431;
-	b=oN9x4Fprni2ciVokLN3I6XA1Gjm2+AC6oTScI2UB2yI8tWdFD+kGlQKyHRppp+LO/bF2
-	 QlJaeraJ/lLK3yvBgbX2AweoqnqaXCjL/3OQ/Nuq8sA9q62s1DRDqqcFR8Y8147G6Vtp1
-	 9PVq5xPKDM6UU5ePtIsl1yoQInpEHAmDWEELLsFY4UKPb2teuujn06R8/Qucjm3oTLpNG
-	 n+0Z+juTLZxalgfavMyCDnxsv3S8DuByJVo+BLnRfoBGm+ed8fflECATf3D8PfP9DQ8AJ
-	 oSh+Nc2iK8D3Vintw4Sln4Kocl4xa5/ZpjHk1uU4w5XjD/eMVD/N0tKpLzvMeW7bIrA==
+	t=1798907430;
+	b=LoF24XSLQh/qxQZGkVzvotA75/LAltjyfyq9Z6ohLEb4zGrq9J2JvM+Z4AaEWsmUR4OW
+	 bXGVgGs/GRqWaqMym92zFcQoFP7tDUNz0EMNpsvHDsBXIV++voLBy6leWqFGcee7RioIx
+	 0IBjFvWJ/uGS3v0Ov1dL308dUgZpc/KIaQ4RUSJsKF1kquYp680eFyJwIjzuRhGpE40he
+	 Joy0sUkB0xUp8SjloUckXMZi4Kyn8zk6/FSWVjgojoMXZHFlHxDC7sdL4qOKJU1nXYB/j
+	 nCq+D0fpwHeU46jCthCprJOETj8xspWX9ULnEo+rR1kFhoo3NK24J6/yWowhR4qWKJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798907431;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798907430;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=vzd9EtK3Ton2BeQEJ5OmTBgUkO/BV5rAdrIVpale5cM=;
-	b=C1Ig9gsUuauUkX3BLgJsqWKsDimA4HPwmGBdi8bCeuECoV6V1W3K8kdpmu+aCs8Yw9Bw
-	 K37MzoUY+vBoavpHB3udn2580bj8+zdaK1jZigoJfVehyK1HLSkZwvdSDw/YdFzVELbsY
-	 qGkfM9WmDSssuPatDFUSEKaJqpugcEKs1jjX4Az65vKwl1zVmNnobJA1Pccu7xcvrljKX
-	 hJAJi0aKo/Xe9No7daCBsNZSypXLe7cDujScgCnVmBcd2bD/ufHOjNc+s9sCavwzGx+8c
-	 o+Vt7WgWk4NOtlHtEdo6+hGRzeDYMiZo6mRHB1W2ALmvgGn46oCQ58myMlpmpPxAgCA==
+	bh=L36cvidtcM0uetUGC0QDays9Sf5G2QqoJSHHcmWOSEM=;
+	b=QRHek32D95lyh6Y7Lolib0n4YCB/4diUPi7OLF3nNqyoxDtM2DMPS2Gu6lx7k/yegW07
+	 DiDQHFROFO88mIyTjxwOYXKdIE5pUADNC/EW4/GrdABFcifcBnBJQidQERmJodRkPp+di
+	 wbC3sG/hCeRLnxuF/tlguOJFg7IfcypSGGLsT4u3kQXJ7NDo/E9dxWquB4dm5gxmdvFRG
+	 ouu6XHIu4eWCjrJ38AyM5MG0g+b1+1Jf76R45r9KnZelkS8caemDrG0GcgZXbsBm8FOVC
+	 w/9y0vnUViexocAp6ifUK/YGZ+XRelSeUY60a1+BsjoobXUGLfDHfphStNfajfwkfFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G0iCCuvj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nf8OMm9g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E506606A31F;
-	Sat,  2 Jan 2027 16:30:31 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G0iCCuvj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 091771F000D2;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ACB7606A687;
 	Sat,  2 Jan 2027 16:30:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nf8OMm9g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FEE61F000E1;
+	Sat,  2 Jan 2027 16:30:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798907431;
-	bh=vzd9EtK3Ton2BeQEJ5OmTBgUkO/BV5rAdrIVpale5cM=;
+	s=k20260515; t=1798907429;
+	bh=L36cvidtcM0uetUGC0QDays9Sf5G2QqoJSHHcmWOSEM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G0iCCuvj4cJqSanaHNdoXzJ+5n/K+p21sKG3pDuuLRzc3KuK/1L3hOfyFfcTehB4X
-	 U1ezPREwZWGTqkI2Rxc+ZBG9pkr6T8CvqBQptp0EPaxb54Zuman9kkk6CdtgprYleU
-	 0LQCkqBKEwqoB9xurXfpGSJbj5oJzJIRUy/9aMkzg74Jdlf5XLJW8N8aJR310DMp8D
-	 MNM/lmoUl2rYvzh/El3MAVn7mzy+g3/uEWNNvVIQGR8WpKEEELPXWJtQGD7UeFSokG
-	 LAy3rL3U4PVMLEa/us+zs51gVhEW7P24mQ1UBrmqgDWzq8g7/fUPnJHTxXK5PCJK9y
-	 uih3WceFPVR0g==
+	b=nf8OMm9gHDE8OZP16cpLXJvYusjVmK2oqSMx7iPYgzFYewIcHzW1+EBqNg+yQyCnh
+	 cEo+OuEBs/Mkeq6dZIBsyXjz7jXPuxx7WYYkd6jcbZgbesQF8ie0IDqY7Y2OANkLC8
+	 SQKmaPKDbtkgDcBPQz30DP34tDvki6yoTnEILotr4EEPP/EQDHbKhe3qlHNlomlHNb
+	 SnQ0RHRAFiqiIohSKNDc73zDHEyAWtviJl1jvju3XxIA0HXdlbsxWJCJy5ADmBdNjH
+	 FXdoJDSEkpWfSxMmAe0KyGdWtseIHPQBBqwCCRqKMLtsR6o8cugnqLu1y7N+mqHTHu
+	 YDenN9xNFAF8Q==
 From: Sasha Levin <sashal@kernel.org>
 To: Yun Wang <arsenova@a7snv.com>,
 	stable@vger.kernel.org
@@ -54,13 +54,14 @@ Cc: Sasha Levin <sashal@kernel.org>,
 	linux-bluetooth@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	regressions@lists.linux.dev,
+	Zhao Li <enderaoelyther@gmail.com>,
 	Shuai Zhang <shuai.zhang@oss.qualcomm.com>
-Subject: Re: [PATCH 6.6.y v3 0/3] Bluetooth: hci_serdev: fix hang when unbinding during setup
-Date: Sat,  2 Jan 2027 11:30:07 -0500
-Message-ID: <2027-01-01-1-daily-reply-0016@kernel.org>
+Subject: Re: [PATCH 6.12.y v3 0/3] Bluetooth: hci_serdev: fix hang when unbinding during setup
+Date: Sat,  2 Jan 2027 11:30:06 -0500
+Message-ID: <2027-01-01-1-daily-reply-0015@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20270101125030.3405472-1-arsenova@a7snv.com>
-References: <20270101125030.3405472-1-arsenova@a7snv.com>
+In-Reply-To: <20270101122000.3353833-1-arsenova@a7snv.com>
+References: <20270101122000.3353833-1-arsenova@a7snv.com>
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -72,11 +73,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Fri, Jan 01, 2027 at 12:50:41PM +0000, Yun Wang wrote:
-> These are the backports for 6.6.y, on top of 6.6.167. v3 fixes the race
-> in patch 3 that Sashiko found [1].
+On Fri, Jan 01, 2027 at 12:20:09PM +0000, Yun Wang wrote:
+> These are the backports for 6.12.y, on top of 6.12.124. As you asked, they match the 6.6.y series: ee43bade37c4 ("Bluetooth:
+> hci_serdev: serialize flush with transmit work") and 62fd917f6d2d
+> ("Bluetooth: hci_serdev: stop write_work before closing the port") are left out, so
+> the two races they fix stay open for now. I sent a fix for the hang on hci_nokia to linux-bluetooth [1].
 
-Queued the series for 6.6, thanks.
+Queued the series for 6.12, thanks.
 
 -- 
 Thanks,
