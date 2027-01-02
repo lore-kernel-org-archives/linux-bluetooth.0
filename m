@@ -1,80 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798898877;
-	b=33VQhQwAhQuKgsIZcpN/SC1Kq4KQHa2MLujSHqxUK5Oaa+ln1SlrNu88XRQ2q4t3xcHd
-	 eFLF9E6MGEvy9LwuNzkq4KdGhk6xq9M5soSC2G/GXAv+zLjbzsygJ0Hr30iW+RgHivMSV
-	 uDQoinga8BVxYnbTFBTsqRvAgkRojZkfsjs9WCAllxCwHpf3/Jfdpht4CZ/ZHM7lAaSzG
-	 XfWu1UhP4rZVNzHOFPYNGIM+5KF6UADZCPtZGMqHeUioqL1J0eg8dlAqC8qy+FYnAKJFC
-	 hw6HR6fU2FcFcFSYKAVGrvwOn7E/byZz1ep43MkFD9ciV5zog9XC3AaYPaJScLrELgg==
+	t=1798898878;
+	b=T2M5dbzkWa8B6MrF12RhQYsoEowINDfjahZCPXowcRIrD/87tcmm4YNnqH3RkUaLMxmB
+	 fFZ9ijrNIby25r/mNXFMjWjw1wVbOKBpZhMmKu3+hPooWj8ZyOwlDdb6yJvj3nw7xCNzL
+	 rBeBQgygiNeKnmlLm2Xadcnej6cQ8rS2eMHy+A1e0WfaPCOzsLMCjcczCfTa5KTeEM3kU
+	 MVPxLIvB1AiUDh+o+2sR8ZKGay41GXiQH4wPC+7bgsgMnLLZPs9gQKP3Gspb3pO7I/bbr
+	 jS6FMaKaGjWKRlJ3i4B+KKjAidWMdEIFe+E7hCV42obIcBSi9CGhZYFSB05ZtiYr3UQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798898877;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=RBRjwXtf38R/cjIIF1gvQggesF7W3CzEKeP9rjq4SRU=;
-	b=ufdzgBcucQf/ugEyOER47R7Bg4j5rptJD9qpSICgXKNlmMea1qb56T38D2i8gI4agFCb
-	 aCNdNhoEv/kaeqreVbAaDzTyW8o1VbOaswkj/wnK8PDANd0CzBvFzt8NnWrYq4yeIPkAy
-	 W+j5TGw4cueUvB87Qlxbo11KxVKswu3o0Jo7ycf/XbtjbNm0xnd6XuBTcN02pG/QNAL6N
-	 /tZEd9NrmV0vA5Dus0OyrM0rwXEvJz4nZGC506SCyohIre7ROaDwStWz9ztqEsqGbGssN
-	 nISacjeEF5I1ZmxhyPH3kHPCGW4JYXO5z0TVp+eFeEFPdBwWIVGwurv5eW7TJVnyB3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798898878;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=dsQs0+Umx3elzyP9EBfO3JJ7PRuZGHIZepOOBC4nrwY=;
+	b=ZZmMFSLvrZW+mXGEs/CMBje+FuqVDeM5spWjr256FNeYIHn4iaCYEMQ9hvByAcQcDMqK
+	 SsSqppmN6uNOKBaUODmmoag5yYVgcKDzVF4aAEKIISCMR96/9trc1PvFFXvBB6IQ4W7hq
+	 8mQ/LZ9ZP4h5StiydpJQXH9y9akxRPCDGXZwZWvTbdp+Rht7uK0eNxa8BOJF2IU05/vuv
+	 +h1/n6rewMHZSA6hvEje0zt710FeJQytNxP71tZD6K+CUtsfnnXYNm47j25Mqtcx+JKoX
+	 K+xRzXf0yLvFVsSPkdhOJ+RYU6TWM/oPRLGeGRRxyGxuB8QVH86z0tpKU2Rj1CZoaSw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EBJMiP/+";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a78FqPkO;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A915F606A31F;
-	Sat,  2 Jan 2027 14:07:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D259F606A68C;
+	Sat,  2 Jan 2027 14:07:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBJMiP/+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a78FqPkO
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798898877;
-	b=212PdYDAWoAJaV6o+ii7Fy4xGiBoiRFSHmcxZujSSaW2FkN4mf5ftYxlBGlbLbp4fg+H
-	 f5Kh5iihH0F6TgUQy8OyNECc8KXPfncCVIkiNO8R0AG9/Wc6iyKwDISKvKHH8VM4AeQYl
-	 D3d6ABTOvzp37UkTJrojHdp/Oya2uebaGlp+/5xVxaINUlI3008mKF/92OGoWsQfZB44J
-	 VXwkupE+XCAK96lzZM3TNY8W1vEcfE7HnliGLnMJzTubrUQBxtq8kvxfBcJ2U1dbSEuhs
-	 rKi9qXy6ZZPnkII3Bjxsf+E38NDzDkjFpTviewNS529tpO9f/tlM7BFR7UrF6NtalNA==
+	t=1798898878;
+	b=hlrHU/Ey3LyWxHQMjXvRRV/iUrjb6nDeqcoO0EmTajerAfuDptq7wDEK/6ArKy3esNvV
+	 LqOj2h2eIiu+7ImlK0iYInLnaRxOuxYpVxS+3RCL4UJvxq9AEaMtomMdnOOPW3pI9heCn
+	 deBJqO1KuUftnWS8SE3l6JfGBTBJMeuRiqhEgYENyZhTDDNgVHGSDXOsg6RekH5rzNj+n
+	 dge1bPjr1JdypI3u4iHvcHI6WjYthf1rMOtYEqv2irpQlqq2T0QpKmKWuks65QG+EQFsP
+	 azX7T2lQ4V1DtzA+3LGzh1BtKAq2OKxaB9Fvslk1Jp+qNvf6bkiqPaQRRDrWGHo/yzg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798898877;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=RBRjwXtf38R/cjIIF1gvQggesF7W3CzEKeP9rjq4SRU=;
-	b=WnFHpq3sWgvP2JLzpH9fN/jMnv/JTjsBFUHi6pctxgkJr/7nRf+hoY1s8j5cyEJiseen
-	 sqWV3f5zn+S7tZ8Z2uKYxXpdvqxfIAZg56At2caYHuGXXmV8IMEfYfWMfRqyXeyi2nT1m
-	 1d+Yui0pWo2pD5uck00Nk9y0OZB4LjKs5KYifqvqygapqWcG+h+MJwh++PrIlQUhWphJ8
-	 1u5r/zumejw1tybOT/9aekwirV59kj6HvZuf7LbGzXhJhN4uyJgUV6xBYPV55FUZVp+ib
-	 P/sPvPZg+guC54yxIo/NqV51MZfVhNDzd7RiFWwYunPBAa8EsDx2Gjb8prFhfyzqQ3g==
+	c=relaxed/relaxed; t=1798898878;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=dsQs0+Umx3elzyP9EBfO3JJ7PRuZGHIZepOOBC4nrwY=;
+	b=WCbJOAJ9TMEu0dCXb0pJeDoOWrSIvhsDTGW5jL/XWAdQjSRrbrpWbMxj8K3zDCoQt8e8
+	 wKOhX685ketbJdjbcx5odWfCviEbmbe/itNULY+MIcCjpldWpZAekbFQV4C8MuCzzLcWL
+	 HFHajSr81IJsi84RSSJOMd161tfHcJiIsPfCXGixfSecbJ8xEHIoH1bAVSTZzTZJQWfcN
+	 b/NQ5RQig8vqXYzFgDlqUD20oQSVhBXoK7tNhnmkqION6sybtY9I0Cimp2N5NIe8axsx4
+	 h2VmY0qg+0/G95chIYtRwZ0jvzE3njNZ7scVSKCMwvpcgKRcLGQ7o0+pwO5gh/o4qmw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CA27D1F000C4;
-	Sat,  2 Jan 2027 14:07:56 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4410F1F000CA;
+	Sat,  2 Jan 2027 14:07:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798898877;
-	bh=RBRjwXtf38R/cjIIF1gvQggesF7W3CzEKeP9rjq4SRU=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=EBJMiP/+5xDhdkA/mt0GBft4mJ4Ki8rmbtCHdWZHrykQ8FLHVjCZgwl+NKmKyhDCg
-	 flUZDstAlW6kw6Mkx0T1kRBFxVYXUtTNRDcCUpXrqpsyErSFgw4GLxuI/XUHFeW21Y
-	 LQtyHCJAQdxW/lZAIKtYpgzviTjLph3obZWL7Lclm9J4RZ8wJ7o4PYrwxVRoPQqNI+
-	 QMPkXEri8xYBd/kDeeXK92M+6Q4lfWnLmYwb+itqjZ1g+y86WimThBYPnN7ty2YMgP
-	 ZhKQb/8Fq6+/0uclvep/AMjiBE0h7GMEw48Hs64OGmORXbJ1ZSotRBLeZ6Tg3O3AyU
-	 OyYl2P68PQK7Q==
+	s=k20260515; t=1798898878;
+	bh=dsQs0+Umx3elzyP9EBfO3JJ7PRuZGHIZepOOBC4nrwY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=a78FqPkOEImdsJRvY5CQvNm9/cbdDmksKWz+IydotTmRnMNg3ecJ9+yDcX2g+Tqhr
+	 IpKCzR33aQihs3uMNa8C07umzXzcnORM8qSqPZAfFMKXRx0T+SfdWrfMtRy5cljgfB
+	 gIM0LiXXkNKNYKi1TJWZKIrNGi3sVw/MuoAqLvOgvA4lyl1tzBqS5VVAHtw5R2GaOK
+	 vq3nWCqAVoFPWo75nUqSsuWdi/EwEsZW097YFgrppBjy95kjmHlE97Wm47r8DaE4aT
+	 KJlrv/5+eOfqMehtf9/9db+c1tHioM4LCRDVn5vjRLU2NkOXt5S9aqU/BeuJ3hNz/C
+	 GbhsxZGj7GPLg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5C687595C1;
-	Sat,  2 Jan 2027 14:07:56 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id CB81C595D6;
+	Sat,  2 Jan 2027 14:07:57 +0000 (UTC)
 From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Subject: [PATCH 0/2] Bluetooth: hci_sync: Cache scan response and EIR data
- after success
-Date: Sat, 02 Jan 2027 22:07:48 +0800
-Message-Id: <20270102-patch-fix-bt-hci-sync-cache-after-success-v1-0-98c36d86af92@gmail.com>
+Date: Sat, 02 Jan 2027 22:07:50 +0800
+Subject: [PATCH 2/2] Bluetooth: hci_sync: Cache EIR data after success
 X-Mailing-List: linux-bluetooth@vger.kernel.org
 List-Id: <linux-bluetooth.vger.kernel.org>
 List-Post: <mailto:linux-bluetooth@vger.kernel.org>
@@ -85,62 +83,86 @@ List-Owner: <mailto:linux-bluetooth+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNwQrCMBCE4Vcpe3YhCUrEVxEP6To16yGWbCpK6
- bsb9fgdZv6VDFVhdBpWqniq6aN0+N1AklO5gfXaTcGF6LwLPKcmmSd98dg4i7K9i7AkyeA0NVS
- 2RQRmHOFjcAeMe3+k/jdX9Nmvdb78bct4h7RvgLbtA8ft1SWNAAAA
-X-Change-ID: 20270102-patch-fix-bt-hci-sync-cache-after-success-7e17205eb418
+Message-Id: <20270102-patch-fix-bt-hci-sync-cache-after-success-v1-2-98c36d86af92@gmail.com>
+References: <20270102-patch-fix-bt-hci-sync-cache-after-success-v1-0-98c36d86af92@gmail.com>
+In-Reply-To: <20270102-patch-fix-bt-hci-sync-cache-after-success-v1-0-98c36d86af92@gmail.com>
 To: Marcel Holtmann <marcel@holtmann.org>, 
  Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 Cc: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>, 
  linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Pavee Zheng <pavee.zheng@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798898875; l=1387;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798898875; l=1791;
  i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
- bh=zStNJqqL9s8iEpuIp8Y/737ALZnE2tGWc2NMB3yUMdk=;
- b=eaop6w4U7b/hHlJxI9M6rNsWSg6xgSfeFb52hqH++GMlfl1PwG4xysnY94KYrHmpmwvOKMShm
- hvQ4hQdW2VkDajxTK+h5c9w10WSq3Wz+JrB3hyjGR/YN6Nx08aR92s6
+ bh=N2sSrTpgkNGhv8tEBCKeP5HoHKepUG76BYbbpBae1ns=;
+ b=8gVc7uQ6nJpXdBR4LxWQrxgHKJZqZVFiJXzmenDaQONxWWBftIaECjYvA4vSX5xiYGCncZuG1
+ SAZMGBo5XP0BViLZ4BcXncmuhtDJVLY2GK3d0wH1jt7mXEmbAHZI8BR
 X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
  pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
 X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
  auth_id=1729
 X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
 Reply-To: pavee.zheng@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Commit e3671e6b14ec ("Bluetooth: hci_sync: Cache legacy advertising data
-after success") fixed hci_set_adv_data_sync() so that hdev->adv_data is
-only updated after the controller accepts HCI_OP_LE_SET_ADV_DATA.
+From: Pavee Zheng <pavee.zheng@gmail.com>
 
-Two sibling functions in net/bluetooth/hci_sync.c still populate their
-memcmp() caches before sending the HCI command:
+If suspend cancels Write Extended Inquiry Response or the controller
+returns an error, caching cp.data into hdev->eir before sending the
+command makes a subsequent retry hit the memcmp() fast path and skip
+the write, leaving the controller with stale EIR data.
 
-  1. __hci_set_scan_rsp_data_sync() caches hdev->scan_rsp_data before
-     HCI_OP_LE_SET_SCAN_RSP_DATA.
-  2. hci_update_eir_sync() caches hdev->eir before HCI_OP_WRITE_EIR.
+Release hdev->lock right after eir_create(), since all hdev->eir
+accesses are serialized by hci_req_sync_lock(), and update hdev->eir
+only after __hci_cmd_sync_status() succeeds.
 
-Fix both so retries after suspend cancellation or controller errors do
-not hit the memcmp() fast path and leave stale data in the controller.
-
-Notes:
-- Prepared with assistance from an AI coding assistant; all code and
-  analysis were reviewed manually.
-- Verified with scripts/checkpatch.pl --strict; not compiled on a Linux
-  build host or tested on physical Bluetooth hardware or mgmt-tester.
-
+Fixes: 161510ccf91c ("Bluetooth: hci_sync: Make use of hci_cmd_sync_queue set 1")
+Cc: stable@vger.kernel.org
+Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
 ---
-Pavee Zheng (2):
-      Bluetooth: hci_sync: Cache legacy scan response data after success
-      Bluetooth: hci_sync: Cache EIR data after success
+ net/bluetooth/hci_sync.c | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
- net/bluetooth/hci_sync.c | 27 +++++++++++++++++----------
- 1 file changed, 17 insertions(+), 10 deletions(-)
----
-base-commit: 0c7c851510a20a7151e0df64861ed380f17e07dc
-change-id: 20270102-patch-fix-bt-hci-sync-cache-after-success-7e17205eb418
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index 284775e0ddf8..4091233a92d9 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -925,6 +925,7 @@ EXPORT_SYMBOL(hci_cmd_sync_dequeue);
+ int hci_update_eir_sync(struct hci_dev *hdev)
+ {
+ 	struct hci_cp_write_eir cp;
++	int err;
+ 
+ 	bt_dev_dbg(hdev, "");
+ 
+@@ -944,17 +945,19 @@ int hci_update_eir_sync(struct hci_dev *hdev)
+ 
+ 	hci_dev_lock(hdev);
+ 	eir_create(hdev, cp.data);
++	hci_dev_unlock(hdev);
+ 
+-	if (memcmp(cp.data, hdev->eir, sizeof(cp.data)) == 0) {
+-		hci_dev_unlock(hdev);
++	if (memcmp(cp.data, hdev->eir, sizeof(cp.data)) == 0)
+ 		return 0;
+-	}
++
++	err = __hci_cmd_sync_status(hdev, HCI_OP_WRITE_EIR, sizeof(cp), &cp,
++				    HCI_CMD_TIMEOUT);
++	if (err)
++		return err;
+ 
+ 	memcpy(hdev->eir, cp.data, sizeof(cp.data));
+-	hci_dev_unlock(hdev);
+ 
+-	return __hci_cmd_sync_status(hdev, HCI_OP_WRITE_EIR, sizeof(cp), &cp,
+-				     HCI_CMD_TIMEOUT);
++	return 0;
+ }
+ 
+ static u8 get_service_classes(struct hci_dev *hdev)
 
-Best regards,
---  
-Pavee Zheng <pavee.zheng@gmail.com>
+-- 
+Git-157)
 
 
